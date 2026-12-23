@@ -1396,7 +1396,7 @@ macos.desktopimportpage.takeoutphotos.issue.notphotos.body = o app solstone não
 
 macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = isto parece { $kind }, e não Google Fotos. escolha com "escolher arquivos…".
 
-macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = nenhum Google Fotos encontrado aqui
+macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = nada do Google Fotos encontrado aqui
 
 macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = você pode escolher até 128 partes do arquivo compactado por vez, então esta seleção foi limpa, inclusive as partes escolhidas antes. escolha todas as partes de novo, em lotes de até 128, usando "adicionar mais partes…" antes de começar uma única análise. este limite não significa que você precise de uma exportação nova, e as importações anteriores e qualquer importação em pausa permanecem intactas.
 
@@ -1454,7 +1454,7 @@ macos.desktopimportpage.takeoutphotos.recap.suppressed = { $count ->
 
 macos.desktopimportpage.takeoutphotos.review.body = a análise terminou. revise as fotos escolhidas, o intervalo de datas e os detalhes no seu diário antes de qualquer coisa entrar. a sua exportação fica onde está.
 
-macos.desktopimportpage.takeoutphotos.review.bodyresuming = a análise da exportação sem alterações terminou. confirme no seu diário para importar as fotos restantes. a sua exportação fica onde está.
+macos.desktopimportpage.takeoutphotos.review.bodyresuming = a nova análise da exportação sem alterações terminou. confirme no seu diário para importar as fotos restantes. a sua exportação fica onde está.
 
 macos.desktopimportpage.takeoutphotos.review.heading = pronto para revisar no seu diário
 
@@ -1462,7 +1462,7 @@ macos.desktopimportpage.takeoutphotos.review.headingresuming = pronto para confi
 
 macos.desktopimportpage.takeoutphotos.scan.localdetail = lendo os detalhes das fotos e comparando as datas neste computador. nenhuma foto importada ainda.
 
-macos.desktopimportpage.takeoutphotos.scan.localheading = analisando a sua exportação no lugar…
+macos.desktopimportpage.takeoutphotos.scan.localheading = analisando a sua exportação no próprio lugar…
 
 macos.desktopimportpage.takeoutphotos.scan.partcounter = parte { $done } de { $total }
 
@@ -1516,7 +1516,7 @@ macos.desktopimportpage.takeoutphotos.transfer.arrived = { $count ->
    *[other] { $display } fotos chegaram ao seu diário.
 }
 
-macos.desktopimportpage.takeoutphotos.transfer.availability = as fotos que o seu diário guarda aparecem nos dias delas quando o seu diário as descreve.
+macos.desktopimportpage.takeoutphotos.transfer.availability = as fotos que o seu diário guardar aparecem nos dias delas quando o seu diário as descrever.
 
 macos.desktopimportpage.takeoutphotos.transfer.heading = importando as fotos escolhidas…
 
@@ -1552,17 +1552,17 @@ macos.desktopimportpage.takeoutphotos.transfer.unsupportedskipped = { $count ->
    *[other] { $display } fotos em formatos não aceitos foram ignoradas durante a análise.
 }
 
-macos.desktopimportpage.takeoutphotos.unsupported.body = o seu diário precisa de uma atualização para escolher fotos de uma análise do Google Takeout no lugar. a sua exportação fica onde está e não é copiada.
+macos.desktopimportpage.takeoutphotos.unsupported.body = o seu diário precisa de uma atualização para escolher fotos de uma análise do Google Takeout no próprio lugar. a sua exportação fica onde está e não é copiada.
 
 macos.desktopimportpage.takeoutphotos.unsupported.heading = atualize o seu diário para importar fotos do Google Takeout
 
-macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = a cópia já não está, então isto só a tira daqui.
+macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = a cópia já não existe, então isto só a tira daqui.
 
-macos.desktopimportpage.thecopyonthisdeviceismissing = a cópia neste dispositivo não está aqui
+macos.desktopimportpage.thecopyonthisdeviceismissing = a cópia neste dispositivo não foi encontrada
 
 macos.desktopimportpage.thereisntenoughroomonthisdevice = não há espaço suficiente neste dispositivo
 
-macos.desktopimportpage.thiscouldntbereadadditagain = não foi possível ler isto. adicione de novo.
+macos.desktopimportpage.thiscouldntbereadadditagain = não foi possível ler isto. adicione de novo
 
 macos.desktopimportpage.thisdevicecantconvertthisphoto = este dispositivo não consegue converter esta foto
 
@@ -1603,9 +1603,9 @@ macos.desktopimportpage.tileprogressmore.plural = { $count ->
 }
 
 macos.desktopimportpage.tileready.plural = { $count ->
-    [one] { $count } pronto no seu diário
-    [many] { $count } de prontos no seu diário
-   *[other] { $count } prontos no seu diário
+    [one] { $count } pronta no seu diário
+    [many] { $count } de prontas no seu diário
+   *[other] { $count } prontas no seu diário
 }
 
 macos.desktopimportpage.tilevalue = { $state }. { $subline }.
@@ -1646,7 +1646,7 @@ macos.desktopsource.goesalongwithit = vai junto
 
 macos.desktopsource.lasttakenin = última recepção
 
-macos.desktopsource.leftout = de fora
+macos.desktopsource.leftout = fica de fora
 
 macos.desktopsource.microphones = microfones
 
@@ -1662,13 +1662,13 @@ macos.glow.close.a11y = fechar o glow
 
 macos.glow.editor.placeholder.a11y = pensamento digitado
 
-macos.glow.guide.desktop.body = no modo de voz, o microfone está ligado, e o que você compartilha vai direto para o seu diário. os glows também ensinam ao seu diário a sua própria voz.
+macos.glow.guide.desktop.body = no modo de voz, o seu microfone está ativado, e o que você compartilha vai direto para o seu diário. os glows também ensinam a sua própria voz ao seu diário.
 
 macos.glow.guide.desktop.cta = entendi
 
 macos.glow.guide.desktop.title = como o glow funciona
 
-macos.glow.guide.footer.desktop = digitar deixa o som do microfone desligado. sair, minimizar ou bloquear a tela também encerra o glow.
+macos.glow.guide.footer.desktop = digitar deixa o som do microfone desligado. trocar de janela, minimizar ou bloquear a tela também encerra o glow.
 
 macos.glow.guide.footer.shortcuts.desktop = você também pode definir um atalho de teclado nas configurações do glow para abrir um glow de qualquer lugar.
 
@@ -1702,7 +1702,7 @@ macos.glow.menu.item = abrir o glow
 
 macos.glow.mode.type.a11y = passar a digitar
 
-macos.glow.mode.voice.a11y = passar à voz
+macos.glow.mode.voice.a11y = mudar para a voz
 
 macos.glow.name = glow
 
@@ -1750,7 +1750,7 @@ macos.glow.state.miclost = microfone desconectado · passou para digitação
 
 macos.glow.state.micmissing = nenhum microfone encontrado · só digitação
 
-macos.glow.state.micselectedmissing = o microfone selecionado está sem conexão · só digitação
+macos.glow.state.micselectedmissing = o microfone selecionado não está conectado · só digitação
 
 macos.glow.state.micunavailable = microfone indisponível · só digitação
 
@@ -1764,13 +1764,13 @@ macos.glow.state.savefailed.storagefull = não foi possível salvar um glow porq
 
 macos.glow.state.sendconflict = não foi possível adicionar um glow ao seu diário, e ele ficou neste dispositivo.
 
-macos.importlogic.yourjournalcouldntacceptthis = não foi possível aceitar isto no seu diário.
+macos.importlogic.yourjournalcouldntacceptthis = o seu diário não conseguiu aceitar isto.
 
 macos.info.cfbundledisplayname = solstone
 
 macos.info.cfbundlename = solstone
 
-macos.info.nsappleeventsusagedescription = o app solstone lê as suas notas do Apple Notes neste mac quando você as importa, e tudo vai para o seu diário.
+macos.info.nsappleeventsusagedescription = o app solstone lê as suas notas do app Notas neste mac quando você as importa, e tudo vai para o seu diário.
 
 macos.info.nsdesktopfolderusagedescription = o app solstone recebe as capturas de tela na Mesa quando você ativa as capturas de tela, ou notas e arquivos das pastas que você escolhe, ou verifica a Mesa em busca de exportações quando você pede, e só o que você escolhe vai para o seu diário.
 
@@ -1792,7 +1792,7 @@ macos.info.nssystemaudiorecordingusagedescription = o app solstone recebe o que 
 
 macos.journalauth.callback.received = você pode fechar esta aba e voltar ao seu diário para ver o resultado.
 
-macos.journalauth.callback.rejected = não foi possível concluir a entrada nesta página. volte ao seu diário para ver em que pé está, ou comece de novo lá.
+macos.journalauth.callback.rejected = esta página não conseguiu concluir o acesso. volte ao seu diário para ver em que pé está, ou comece de novo lá.
 
 macos.journallocalhttpclient.noanswer = sem resposta:{ $slot0 }{ $value0 }
 
@@ -1802,15 +1802,15 @@ macos.journallocalhttpclient.theanswerheldno = a resposta não tinha um link uti
 
 macos.journalupdatedestinationview.openingjournal = abrindo o journal…
 
-macos.journalupdatedestinationview.openjournalapp = abrir o app journal
+macos.journalupdatedestinationview.openjournalapp = abrir o app diário
 
 macos.logs.exportfailed = não foi possível ler os registros recentes neste mac. tente novamente.
 
 macos.logs.previewsubset = mostrando as { $shown } mais novas de { $total } entradas. salvar grava todas.
 
-macos.migration.checkingforthejournalapp = procurando o app journal
+macos.migration.checkingforthejournalapp = procurando o app diário
 
-macos.migration.checkingthejournalapp = verificando o app journal
+macos.migration.checkingthejournalapp = verificando o app diário
 
 macos.migration.checkingthesavedjournalkey = verificando a chave salva do diário
 
@@ -1818,9 +1818,9 @@ macos.migration.couldntfindapplicationssolstonedidnot = não foi possível encon
 
 macos.migration.gettingjournalready = preparando o journal
 
-macos.migration.gettingthejournalapp = obtendo o app journal
+macos.migration.gettingthejournalapp = obtendo o app diário
 
-macos.migration.installingthejournalapp = instalando o app journal
+macos.migration.installingthejournalapp = instalando o app diário
 
 macos.migration.journaldidntfinishsetupintime = o journal não terminou a configuração a tempo. o solstone não alterou o link do seu diário.
 
@@ -1828,27 +1828,27 @@ macos.migration.journalhandoffcouldntfinishsolstonedid = a passagem para o journ
 
 macos.migration.journalhandoffstoppedsolstonedidnotchange = a passagem para o journal parou. o solstone não alterou o link do seu diário.
 
-macos.migration.journalisstillopenquitjournaland = o journal ainda está aberto. saia do journal e tente novamente.
+macos.migration.journalisstillopenquitjournaland = o journal ainda está aberto. encerre o journal e tente novamente.
 
-macos.migration.linkingsolstonetothejournalapp = ligando o solstone ao app journal
+macos.migration.linkingsolstonetothejournalapp = vinculando o solstone ao app diário
 
 macos.migration.openingjournal = abrindo o journal
 
 macos.migration.preparingyourjournal = preparando o seu diário
 
-macos.migration.readytomoveyourjournalintoits = pronto para mover o seu diário para o app próprio
+macos.migration.readytomoveyourjournalintoits = pronto para mover o seu diário para um app próprio
 
 macos.migration.sendingkeptsegmentstoyourjournal = enviando os segmentos guardados para o seu diário
 
 macos.migration.solstonecouldntfindyourjournalfolder = o solstone não encontrou a pasta do seu diário. abra as configurações e escolha o seu diário de novo.
 
-macos.migration.thejournalappisntavailableyet = o app journal ainda não está disponível. o solstone está mantendo tudo a salvo neste mac
+macos.migration.thejournalappisntavailableyet = o app diário ainda não está disponível. o solstone está mantendo tudo a salvo neste mac
 
 macos.migration.thisjournaldidntacceptsolstones = este diário não aceitou a chave salva do solstone. o solstone não alterou o seu link.
 
 macos.migration.waitingforjournaltofinishsetup = aguardando o journal terminar a configuração
 
-macos.migration.yourjournalappisready = o app journal está pronto
+macos.migration.yourjournalappisready = o seu app diário está pronto
 
 macos.pause.deckhours = { $count ->
     [one] em pausa, { $count } hora restante
@@ -1862,13 +1862,13 @@ macos.pause.deckhoursminutes = { $count ->
    *[other] em pausa, { $count } horas { $minutes } min restantes
 }
 
-macos.pause.menuhours = em pausa, { $hours } h restantes
+macos.pause.menuhours = em pausa, tempo restante: { $hours } h
 
-macos.pause.menuhoursminutes = em pausa, { $hours } h { $minutes } min restantes
+macos.pause.menuhoursminutes = em pausa, tempo restante: { $hours } h { $minutes } min
 
-macos.pause.menuminutes = em pausa, { $minutes } min restantes
+macos.pause.menuminutes = em pausa, tempo restante: { $minutes } min
 
-macos.pause.menuseconds = em pausa, { $seconds } s restantes
+macos.pause.menuseconds = em pausa, tempo restante: { $seconds } s
 
 macos.pausemanager.hrs = { $value0 }{ $slot0 }h
 
@@ -1932,17 +1932,17 @@ macos.screenshot.screenshots2 = capturas de tela
 
 macos.screenshot.screenshotsalreadyinyour = capturas de tela que já estão no seu diário não são importadas de novo.
 
-macos.screenshot.screenshotsnowsaveto = as capturas de tela agora salvam em { $name }. o app solstone precisa de acesso a essa pasta.
+macos.screenshot.screenshotsnowsaveto = as capturas de tela agora são salvas em { $name }. o app solstone precisa de acesso a essa pasta.
 
-macos.screenshot.screenshotsonthismac = as capturas de tela neste mac salvam na sua { $name }. o app solstone precisa de acesso a essa pasta.
+macos.screenshot.screenshotsonthismac = as capturas de tela neste mac são salvas na sua { $name }. o app solstone precisa de acesso a essa pasta.
 
-macos.screenshot.screenshotsyoutakewhile = capturas de tela que você tira enquanto está em pausa não entram.
+macos.screenshot.screenshotsyoutakewhile = capturas de tela que você tira enquanto isto está em pausa não entram.
 
 macos.screenshot.startfromtoday = começar a partir de hoje
 
-macos.screenshot.thelast30days = últimos 30 dias
+macos.screenshot.thelast30days = os últimos 30 dias
 
-macos.screenshot.thelast6months = últimos 6 meses
+macos.screenshot.thelast6months = os últimos 6 meses
 
 macos.screenshot.thelastyear = o último ano
 
@@ -2062,9 +2062,9 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = não é possível encontrar o app solstone
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = verificado no Safari, no Chrome, no Edge e no Brave, e no Firefox e no Firefox Beta a partir da versão 162. versões mais antigas do Firefox, o Firefox Developer Edition e o Nightly, navegadores feitos sobre o Firefox, como Zen ou LibreWolf, outros navegadores, versões beta e de prévia do Chrome, do Edge e do Brave, e apps web adicionados ao Dock a partir do Safari não são verificados; para deixar um de fora, adicione-o aos apps excluídos. quando você troca de aba ou de página, o app solstone para por um momento de receber a sua tela enquanto verifica, e por alguns segundos quando a página é uma que você deixa de fora. enquanto uma janela do Chrome, do Edge, do Brave ou do Firefox mostra duas páginas lado a lado, o solstone não consegue saber quais sites ela mostra, então, depois de um momento, esse navegador fica de fora do que o app solstone recebe da sua tela até a janela mostrar uma página de novo. o Firefox também fica de fora do que o app solstone recebe da sua tela enquanto o menu principal, um painel do Firefox, uma prévia de aba, a Biblioteca ou a barra lateral do chatbot de IA estão abertos. um site mostrado dentro da página de outro site não é reconhecido. também não é um site aberto num painel lateral ou numa barra lateral do Chrome, do Edge ou do Brave, nem na barra lateral de uma extensão no Firefox. o título da aba de um site deixado de fora ainda pode aparecer na barra de abas do navegador. a imagem no Dock de uma janela de navegador minimizada ainda pode aparecer. uma página que muda sem mudar o título da janela, ou uma página aberta por menos de meio segundo, pode passar despercebida e, no Chrome, no Edge ou no Brave, a imagem dela pode continuar na tela, e ir para o seu diário, por alguns segundos depois que você sai dela. a extensão do solstone também usa esta lista: no Safari, onde ela vem com este app, e a partir da versão 0.5.0 nos outros navegadores. um site que você deixa de fora na extensão aparece aqui, e um que você para de deixar de fora lá sai desta lista, então janelas do Safari, do Chrome, do Edge, do Brave e do Firefox que o mostram voltam a ir para o seu diário, na sua tela e na atividade na tela. com uma extensão mais antiga, deixe o site de fora na extensão também. enquanto algum site estiver de fora, o Picture in Picture do Safari, e de outros apps que usam o reprodutor do próprio macOS, fica de fora do que o app solstone recebe da sua tela. o Picture in Picture do Chrome, do Edge ou do Brave conta como uma janela desse navegador: enquanto mostra algo de um site que você deixa de fora, esse navegador fica de fora do que o app solstone recebe da sua tela. enquanto o Picture in Picture do Firefox está aberto, o Firefox fica de fora do que o app solstone recebe da sua tela, seja o que for que ele mostre.
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = verificado no Safari, no Chrome, no Edge e no Brave, e no Firefox e no Firefox Beta a partir da versão 162. versões mais antigas do Firefox, o Firefox Developer Edition e o Nightly, navegadores feitos sobre o Firefox, como Zen ou LibreWolf, outros navegadores, versões beta e de prévia do Chrome, do Edge e do Brave, e apps web adicionados ao Dock a partir do Safari não são verificados; para deixar um de fora, adicione-o aos apps excluídos. quando você troca de aba ou de página, o app solstone para por um momento de receber a sua tela enquanto verifica, e por alguns segundos quando a página é uma que você deixa de fora. enquanto uma janela do Chrome, do Edge, do Brave ou do Firefox mostra duas páginas lado a lado, o solstone não consegue saber quais sites ela mostra, então, depois de um momento, esse navegador fica de fora do que o app solstone recebe da sua tela até a janela mostrar uma página de novo. o Firefox também fica de fora do que o app solstone recebe da sua tela enquanto o menu principal, um painel do Firefox, uma prévia de aba, a Biblioteca ou a barra lateral do chatbot de IA estão abertos. um site mostrado dentro da página de outro site não é reconhecido. também não é reconhecido um site aberto num painel lateral ou numa barra lateral do Chrome, do Edge ou do Brave, nem na barra lateral de uma extensão no Firefox. o título da aba de um site deixado de fora ainda pode aparecer na barra de abas do navegador. a imagem no Dock de uma janela de navegador minimizada ainda pode aparecer. uma página que muda sem mudar o título da janela, ou uma página aberta por menos de meio segundo, pode passar despercebida e, no Chrome, no Edge ou no Brave, a imagem dela pode continuar na tela, e ir para o seu diário, por alguns segundos depois que você sai dela. a extensão solstone também usa esta lista: no Safari, onde ela vem com este app, e a partir da versão 0.5.0 nos outros navegadores. um site que você deixa de fora na extensão aparece aqui, e um que você para de deixar de fora lá sai desta lista, então janelas do Safari, do Chrome, do Edge, do Brave e do Firefox que o mostram voltam a ir para o seu diário, na sua tela e na atividade na tela. com uma extensão mais antiga, deixe o site de fora na extensão também. enquanto algum site estiver de fora, o Picture in Picture do Safari, e de outros apps que usam o reprodutor do próprio macOS, fica de fora do que o app solstone recebe da sua tela. o Picture in Picture do Chrome, do Edge ou do Brave conta como uma janela desse navegador: enquanto mostra algo de um site que você deixa de fora, esse navegador fica de fora do que o app solstone recebe da sua tela. enquanto o Picture in Picture do Firefox está aberto, o Firefox fica de fora do que o app solstone recebe da sua tela, seja o que for que ele mostre.
 
-macos.uicopy.checkingfor = procurando{ $slot0 }{ $value0 }…
+macos.uicopy.checkingfor = verificando{ $slot0 }{ $value0 }…
 
 macos.uicopy.chrome = Chrome
 
@@ -2092,11 +2092,11 @@ macos.uicopy.safarileftoutofscreen = Safari de fora da tela →
 
 macos.uicopy.screenandaudiocouldntstartcheckpermissionsins = não foi possível iniciar a tela e o áudio. confira as permissões nas configurações e tente novamente.
 
-macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = a tela e o áudio pararam e não foi possível iniciá-los de novo por conta própria.
+macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = a tela e o áudio pararam e não conseguiram reiniciar por conta própria.
 
 macos.uicopy.screenandcomputersoundunavailablemicrophoneis = tela e som do computador indisponíveis. o microfone está em execução.
 
-macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = o solstone não consegue ler endereços de página em{ $slot0 }{ $value0 }{ $slot1 }agora, então{ $slot2 }{ $value1 }{ $slot3 }fica de fora do que ele recebe da sua tela até conseguir.
+macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = o solstone não consegue ler endereços de página no{ $slot0 }{ $value0 }{ $slot1 }agora, então o{ $slot2 }{ $value1 }{ $slot3 }fica de fora do que ele recebe da sua tela até conseguir.
 
 macos.uicopy.thingsneedattention.plural = { $count ->
     [one] { $count } coisa precisa de atenção
@@ -2106,17 +2106,17 @@ macos.uicopy.thingsneedattention.plural = { $count ->
 
 macos.uicopy.thisjournallinkisntvalid = este link do diário não é válido.
 
-macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = para verificar, o solstone lê o endereço da página que cada janela do Safari, do Chrome, do Edge, do Brave e do Firefox mostra, com{ $slot0 }{ $value0 }, e compara com esta lista neste mac. o endereço vai para a atividade na tela, a menos que você desative os endereços de navegador. ler esses endereços no Firefox ativa o suporte de acessibilidade do próprio Firefox, que usa um pouco mais de memória e continua ligado até você sair do Firefox.
+macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = para verificar, o solstone lê o endereço da página que cada janela do Safari, do Chrome, do Edge, do Brave e do Firefox mostra, com{ $slot0 }{ $value0 }, e compara com esta lista neste mac. o endereço vai para a atividade na tela, a menos que você desative os endereços de navegador. ler esses endereços no Firefox ativa o suporte de acessibilidade do próprio Firefox, que usa um pouco mais de memória e continua ativado até você encerrar o Firefox.
 
-macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = para deixar sites de fora, o solstone precisa de{ $slot0 }{ $value0 }, para ler qual site cada janela do Safari, do Chrome, do Edge, do Brave e do Firefox mostra. quando é permitido, a atividade na tela também adiciona endereços de navegador ao seu diário, exceto os sites que você deixa de fora. você pode desativar os endereços em atividade na tela.
+macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = para deixar sites de fora, o solstone precisa de{ $slot0 }{ $value0 }, para ler qual site cada janela do Safari, do Chrome, do Edge, do Brave e do Firefox mostra. quando é permitido, a atividade na tela também adiciona endereços de navegador ao seu diário, exceto os dos sites que você deixa de fora. você pode desativar os endereços em atividade na tela.
 
-macos.uicopy.turnedoffinsafari = desativado no Safari
+macos.uicopy.turnedoffinsafari = desativada no Safari
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = até ser permitido, estes sites não ficam de fora do seu diário.
 
 macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = enquanto um site que você deixa de fora aparece em qualquer janela do Safari, do Chrome, do Edge, do Brave ou do Firefox na sua tela (Firefox a partir da versão 162), mesmo uma atrás de outras janelas, esse navegador fica de fora do que o app solstone recebe da sua tela, e o título e o endereço do site ficam de fora da atividade na tela. o resto da sua tela continua indo para o seu diário. deixar bank.com de fora também deixa login.bank.com de fora.
 
-macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = com{ $slot0 }{ $value0 }, a atividade na tela pode adicionar endereços de navegador ao seu diário, e títulos de janela quando a gravação de tela não está disponível. verificar os navegadores em busca dos sites que você deixa de fora usa o mesmo acesso, esteja esta configuração ativada ou desativada.
+macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = com{ $slot0 }{ $value0 }, a atividade na tela pode adicionar endereços de navegador ao seu diário, e títulos de janela quando a gravação da tela não está disponível. verificar os navegadores em busca dos sites que você deixa de fora usa o mesmo acesso, esteja esta configuração ativada ou desativada.
 
 macos.unknownjournalnotice.relink = parear de novo
 
@@ -2134,11 +2134,11 @@ macos.updates.anupdateneedsachoicefirst = uma atualização precisa de uma escol
 
 macos.updates.automaticchecksareoffyoucanstill = as verificações automáticas estão desativadas. você ainda pode verificar manualmente.
 
-macos.updates.checkingforupdates = procurando atualizações
+macos.updates.checkingforupdates = buscando atualizações
 
-macos.updates.chooseupdatesinthejournalapps = escolha atualizações na barra lateral do app journal.
+macos.updates.chooseupdatesinthejournalapps = escolha atualizações na barra lateral do app diário.
 
-macos.updates.debugreleasenotes130 = ### Added{ $ws }- você agora pode executar a análise na tela inteiramente no seu próprio Mac com Apple Silicon. escolha a opção no dispositivo nas configurações, e esse trabalho roda neste computador, sem que nada sobre essas imagens da tela vá para um provedor de nuvem. é uma opção que você ativa, só visão por enquanto, e precisa de um Mac com pelo menos 16 GB de memória. um download único do modelo acontece na primeira vez que você ativa.{ $ws }- a barra de menus agora avisa quando o seu diário precisa de atenção e abre as configurações para reiniciar ou configurar.{ $ws }- você agora pode usar a sua conta da Anthropic ou da OpenAI no solstone sem instalar nada à parte. ative o provedor nas configurações e cole a sua chave, e o solstone instala o que precisa por conta própria.{ $ws2 }### Changed{ $ws }- a visão da linha do tempo foi refeita. ela cabe em qualquer largura de janela, mostra de onde cada entrada veio com um link para aquele dia, e atualiza no lugar conforme os dias novos se acumulam.{ $ws }- listas de tarefas longas carregam mais rápido. o solstone agora mostra uma primeira tela focada, com um controle "mostrar mais", em vez de montar a lista inteira logo de início.{ $ws }- parear um celular está mais confiável, e o estado em pausa no menu agora diz "em pausa - 8 min restantes", para o tempo de pausa que falta ficar claro quando o solstone retoma.{ $ws2 }### Fixed{ $ws }- vídeos e áudios no seu diário que não tocavam agora tocam corretamente, com uma mensagem mais clara no arquivo raro que ainda não consegue.{ $ws }- quando a transcrição encontrava um trecho denso de fala, ela podia falhar de vez; agora ela se recupera por conta própria, e os segmentos que falharam passam a aparecer, em vez de sumir em silêncio.{ $ws }- às vezes as páginas travavam ao carregar na primeira abertura, e os ícones de pausa e de erro na barra de menus tinham perdido o sol na 1.2.1. os dois foram resolvidos, junto com melhorias internas de estabilidade.
+macos.updates.debugreleasenotes130 = ### Adicionado{ $ws }- você agora pode executar a análise da tela inteiramente no seu próprio Mac com Apple Silicon. escolha nas configurações a opção de análise no dispositivo, e esse trabalho roda neste computador, sem que nada sobre essas imagens da tela vá para um provedor de nuvem. é uma opção que você ativa, só visão por enquanto, e precisa de um Mac com pelo menos 16 GB de memória. um download único do modelo acontece na primeira vez que você ativa.{ $ws }- a barra de menus agora avisa quando o seu diário precisa de atenção e abre as configurações para reiniciar ou configurar.{ $ws }- você agora pode usar a sua conta da Anthropic ou da OpenAI no solstone sem instalar nada à parte. ative o provedor nas configurações e cole a sua chave, e o solstone instala o que precisa por conta própria.{ $ws2 }### Alterado{ $ws }- a visão da linha do tempo foi refeita. ela cabe em qualquer largura de janela, mostra de onde cada entrada veio com um link para aquele dia, e se atualiza no próprio lugar conforme os dias novos se acumulam.{ $ws }- listas de tarefas longas carregam mais rápido. o solstone agora mostra uma primeira tela focada, com um controle "mostrar mais", em vez de montar a lista inteira logo de início.{ $ws }- parear um celular está mais confiável, e o estado em pausa no menu agora diz "em pausa - tempo restante: 8 min", para o tempo de pausa que falta ficar claro quando o solstone retoma.{ $ws2 }### Corrigido{ $ws }- vídeos e áudios no seu diário que não tocavam agora tocam corretamente, com uma mensagem mais clara nos raros arquivos que ainda não tocam.{ $ws }- quando a transcrição encontrava um trecho denso de fala, ela podia falhar de vez; agora ela se recupera por conta própria, e os segmentos que falharam passam a aparecer, em vez de sumir em silêncio.{ $ws }- às vezes as páginas travavam ao carregar na primeira abertura, e os ícones de pausa e de erro na barra de menus tinham perdido o sol na 1.2.1. os dois foram resolvidos, junto com melhorias internas de estabilidade.
 
 macos.updates.debugstate = estado de depuração
 
@@ -2174,7 +2174,7 @@ macos.updates.isreadytodownload = { $value } { $version } está pronto para baix
 
 macos.updates.isreadywhenyouare = { $value } { $version } está pronto quando você estiver
 
-macos.updates.itllbeappliedthenexttime = será aplicado na próxima vez que você sair e abrir { $value } de novo.
+macos.updates.itllbeappliedthenexttime = será aplicada na próxima vez que você encerrar e abrir { $value } de novo.
 
 macos.updates.journalupdatehelp = ajuda para atualizar o journal
 
@@ -2188,13 +2188,13 @@ macos.updates.lastcheckedversionfound = última verificação { $relative } · v
 
 macos.updates.lastcheckedversionreadytoinstall = última verificação { $relative } · versão { $version } pronta para instalar
 
-macos.updates.launcherror = não foi possível abrir o app journal deste diário. siga a ajuda para atualizar o journal.
+macos.updates.launcherror = não foi possível abrir o app diário deste diário. siga a ajuda para atualizar o journal.
 
-macos.updates.launcherror2 = não foi possível abrir o app journal. siga a ajuda para atualizar o journal.
+macos.updates.launcherror2 = não foi possível abrir o app diário. siga a ajuda para atualizar o journal.
 
 macos.updates.lookingforthelatestversionnow = procurando a versão mais recente agora.
 
-macos.updates.nousagedataiseversentupdate = as verificações de atualização baixam arquivos de atualização assinados de updates.solstone.app e deixam registros comuns de servidor, como visitar qualquer site. nenhum dado de uso é enviado.
+macos.updates.nousagedataiseversentupdate = as buscas de atualização baixam arquivos de atualização assinados de updates.solstone.app e deixam registros comuns de servidor, como visitar qualquer site. nenhum dado de uso é enviado.
 
 macos.updates.ofdownloaded = { $received } de { $total } baixados.
 
@@ -2216,9 +2216,9 @@ macos.updates.theupdateisdownloadedandreadywhen = a atualização está baixada 
 
 macos.updates.theupdateisdownloadedandwillinstall = a atualização está baixada e será instalada quando { $value } abrir de novo. { $restartexplanation }
 
-macos.updates.thisbuildcantcheckforupdates = este build não consegue verificar atualizações por conta própria. baixe a mais recente em { $host }.
+macos.updates.thisbuildcantcheckforupdates = este build não consegue buscar atualizações por conta própria. baixe a mais recente em { $host }.
 
-macos.updates.updatechecksarentrunningrightnow = as verificações de atualização não estão em execução agora
+macos.updates.updatechecksarentrunningrightnow = as buscas de atualização não estão em execução agora
 
 macos.updates.updatesareunavailableinthisbuild = as atualizações não estão disponíveis neste build
 
@@ -2236,7 +2236,7 @@ macos.updates.wecouldntcheckrightnowversion = não foi possível verificar agora
 
 macos.updates.willletyouknowwhentheupdate = { $value } avisa quando a atualização estiver pronta para instalar.
 
-macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = uma atualização está pronta há alguns dias. reinicie o{ $slot0 }{ $value0 }{ $slot1 }app agora para instalá-la, ou escolha depois.{ $slot2 }{ $value1 }
+macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = uma atualização está pronta há alguns dias. reinicie o app{ $slot0 }{ $value0 }{ $slot1 }agora para instalá-la, ou escolha depois.{ $slot2 }{ $value1 }
 
 macos.updatescopy.deferredupdate = atualização adiada
 
@@ -2248,7 +2248,7 @@ macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 
 
 macos.updatescopy.later = depois
 
-macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = o seu diário fica indisponível enquanto o app journal reinicia.
+macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = o seu diário fica indisponível enquanto o app diário reinicia.
 
 macos.version.journalunknown = diário desconhecido
 
