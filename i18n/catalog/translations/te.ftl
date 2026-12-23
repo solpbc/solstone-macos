@@ -94,7 +94,7 @@ macos.app.solstonejournallinkneedsattention = solstone · జర్నల్ ల
 
 macos.app.synccheckcomplete = సింక్ తనిఖీ పూర్తయింది
 
-macos.app.synchasntcheckedyet = సింక్ ఇంకా సరిచూడలేదు
+macos.app.synchasntcheckedyet = సింక్ ఇంకా తనిఖీ చేయలేదు
 
 macos.app.syncingtoyourjournal = మీ జర్నల్‌కు సింక్ అవుతోంది
 
@@ -314,15 +314,15 @@ macos.copy.settingsattentionjournal = జర్నల్ సెటప్ కా�
 
 macos.copy.settingsattentionpermissions = అనుమతులు కావాలి
 
-macos.copy.settingsattentionprivatewindows = Safari, Chrome, Edge మరియు Brave ప్రైవేట్ విండోలను సరిచూడలేకపోతోంది
+macos.copy.settingsattentionprivatewindows = Safari, Chrome, Edge మరియు Brave ప్రైవేట్ విండోలను తనిఖీ చేయలేకపోతోంది
 
 macos.copy.settingsattentionupdateavailable = అప్‌డేట్ అందుబాటులో ఉంది
 
-macos.copy.settingsattentionupdatecheckfailed = అప్‌డేట్‌లు సరిచూడలేకపోయింది
+macos.copy.settingsattentionupdatecheckfailed = అప్‌డేట్‌ల తనిఖీ విఫలమైంది
 
 macos.copy.settingsdiagnosticsappversion = యాప్ వెర్షన్
 
-macos.copy.settingsdiagnosticscheckedat = సరిచూసిన సమయం
+macos.copy.settingsdiagnosticscheckedat = తనిఖీ చేసిన సమయం
 
 macos.copy.settingsdiagnosticshide = డయాగ్నస్టిక్స్ దాచండి
 
@@ -428,7 +428,7 @@ macos.copy.settingspermissionsscreenwaiting = System Settings‌లో solstone�
 
 macos.copy.settingsprereqpermissions = అనుమతులు కూడా ఇవ్వాల్సి ఉంటుంది →
 
-macos.copy.settingssetupgrouptitle = నా సెటప్ సరిచూడండి
+macos.copy.settingssetupgrouptitle = నా సెటప్‌ను తనిఖీ చేయండి
 
 macos.copy.settingssetupjournalappaction = జర్నల్ సెట్టింగ్‌లు తెరవండి →
 
@@ -444,7 +444,7 @@ macos.copy.settingssetupscreenrecordingaction = యాక్సెస్ ఇవ�
 
 macos.copy.settingssetupscreenrecordinglabel = స్క్రీన్ రికార్డింగ్
 
-macos.copy.settingssetupsharedcouldnotcheck = సరిచూడలేకపోయింది
+macos.copy.settingssetupsharedcouldnotcheck = తనిఖీ చేయలేకపోయింది
 
 macos.copy.settingssetupsharednotgranted = అనుమతి ఇవ్వలేదు
 
@@ -564,7 +564,7 @@ macos.copy.sourcesbrowserpaused = solstone ఎక్స్‌టెన్షన�
 
 macos.copy.sourcesbrowserregistrationbroken = మీ బ్రౌజర్‌లు ఈ mac‌లోని solstone యాప్‌ను కనుగొనలేవు.
 
-macos.copy.sourcesbrowsersafarioff = Safari‌లో ఆఫ్. ఆన్ చేయడానికి ఎక్స్‌టెన్షన్‌ల కింద solstone‌ను సరిచూడండి.
+macos.copy.sourcesbrowsersafarioff = Safari‌లో ఆఫ్. ఆన్ చేయడానికి ఎక్స్‌టెన్షన్‌ల కింద solstone చెక్‌బాక్స్‌ను ఎంచుకోండి.
 
 macos.copy.sourcesbrowsersafarion = Safari‌లో ఆన్
 
@@ -572,7 +572,7 @@ macos.copy.sourcesbrowsersafarisettingsaction = Safari సెట్టింగ�
 
 macos.copy.sourcesbrowsersafarisettingsfailed = Safari సెట్టింగ్‌లు తెరవలేకపోయింది. Safari‌లో సెట్టింగ్‌లు తెరచి, తర్వాత ఎక్స్‌టెన్షన్‌లు తెరవండి.
 
-macos.copy.sourcesbrowsersafariunavailable = Safari‌లోని solstone ఎక్స్‌టెన్షన్‌ను సరిచూడలేకపోయింది
+macos.copy.sourcesbrowsersafariunavailable = Safari‌లోని solstone ఎక్స్‌టెన్షన్‌ను తనిఖీ చేయలేకపోయింది
 
 macos.copy.sourcesbrowsersnohistory = ఇంకా ఏ బ్రౌజర్ కనెక్ట్ కాలేదు
 
@@ -612,13 +612,13 @@ macos.copy.stepof = దశ { $n } / { $m }
 
 macos.copy.theappisntavailable = యాప్ అందుబాటులో లేదు
 
-macos.copy.theappsconnectioncouldntbe = యాప్ కనెక్షన్‌ను సరిచూడలేకపోయింది
+macos.copy.theappsconnectioncouldntbe = యాప్ కనెక్షన్‌ను తనిఖీ చేయలేకపోయింది
 
-macos.copy.theappsfilescouldntbe = యాప్ ఫైల్‌లను సరిచూడలేకపోయింది
+macos.copy.theappsfilescouldntbe = యాప్ ఫైల్‌లను తనిఖీ చేయలేకపోయింది
 
 macos.copy.thebrowsersetupcouldntbechanged = బ్రౌజర్ సెటప్‌ను మార్చలేకపోయింది
 
-macos.copy.thesetupcouldntbechecked = సెటప్‌ను సరిచూడలేకపోయింది
+macos.copy.thesetupcouldntbechecked = సెటప్‌ను తనిఖీ చేయలేకపోయింది
 
 macos.copy.thismacissetupfora = ఈ mac { $address } జర్నల్ కోసం సెటప్ అయింది; మళ్ళీ లింక్ చేయడానికి ఆ జర్నల్ పెయిరింగ్ లింక్ కావాలి. దాని నెట్‌వర్క్ వీక్షణ నుండి తెచ్చి కింద పేస్ట్ చేయండి.
 
@@ -656,7 +656,7 @@ macos.desktop.shared.app.settingsdiagnosticson = ఆన్
 
 macos.desktop.shared.app.sourcestitle = మూలాలు
 
-macos.desktop.shared.copy.checkagain = మళ్ళీ సరిచూడండి
+macos.desktop.shared.copy.checkagain = మళ్ళీ తనిఖీ చేయండి
 
 macos.desktop.shared.copy.choosedevice = ఒక పరికరాన్ని ఎంచుకోండి
 
@@ -668,7 +668,7 @@ macos.desktop.shared.copy.decisionrefusedtitle = ఎంపికకు శ్ర
 
 macos.desktop.shared.copy.decisionunknownbody = మీ జర్నల్ ఇంకా ఫలితాన్ని నిర్ధారించలేదు.
 
-macos.desktop.shared.copy.decisionunknowntitle = మీ ఎంపికను సరిచూస్తోంది
+macos.desktop.shared.copy.decisionunknowntitle = మీ ఎంపికను తనిఖీ చేస్తోంది
 
 macos.desktop.shared.copy.deferchoice = ఇప్పుడు కాదు
 
@@ -794,9 +794,9 @@ macos.desktop.shared.setup.wizardpausefailure2 = కొనసాగించం�
 
 macos.desktop.shared.updates.automaticupdates = స్వయంచాలక అప్‌డేట్‌లు
 
-macos.desktop.shared.updates.checkforupdatesautomatically = అప్‌డేట్‌ల కోసం స్వయంచాలకంగా సరిచూడండి
+macos.desktop.shared.updates.checkforupdatesautomatically = అప్‌డేట్‌ల కోసం స్వయంచాలకంగా తనిఖీ చేయండి
 
-macos.desktop.shared.updates.checknow = ఇప్పుడు సరిచూడండి
+macos.desktop.shared.updates.checknow = ఇప్పుడు తనిఖీ చేయండి
 
 macos.desktop.shared.updates.dismiss = వదిలివేయండి
 
@@ -812,7 +812,7 @@ macos.desktop.shared.updates.everyweek = ప్రతి వారం
 
 macos.desktop.shared.updates.howoften = ఎంత తరచుగా
 
-macos.desktop.shared.updates.nevercheckedforupdates = అప్‌డేట్‌ల కోసం ఇప్పటివరకు సరిచూడలేదు
+macos.desktop.shared.updates.nevercheckedforupdates = అప్‌డేట్‌ల కోసం ఇప్పటివరకు తనిఖీ చేయలేదు
 
 macos.desktop.shared.updates.textcontent = పూర్తి రిలీజ్ నోట్స్‌ను ఆన్‌లైన్‌లో చదవండి
 
@@ -832,7 +832,7 @@ macos.desktopglance.connectedallcaughtup = కనెక్ట్ అయి ఉ�
 
 macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = మీరు ఇక్కడ ఎంచుకునే లేదా ఈ విండోపైకి లాగి వదిలే ఏ ఫైల్‌నైనా చేరుస్తుంది. అది ఏ రకం ఫైలో మీ జర్నల్ గుర్తిస్తుంది.
 
-macos.desktopimportpage.checkingyourjournal = మీ జర్నల్‌ను సరిచూస్తోంది.
+macos.desktopimportpage.checkingyourjournal = మీ జర్నల్‌ను తనిఖీ చేస్తోంది.
 
 macos.desktopimportpage.choosefiles = ఫైల్‌లు ఎంచుకోండి…
 
@@ -938,7 +938,7 @@ macos.desktopshellmodel.audio = ఆడియో
 
 macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = ఈ mac‌ను జర్నల్‌తో పెయిరింగ్ చేసిన తర్వాత బ్రౌజర్ పేజీలు రావడం మొదలవుతుంది.
 
-macos.desktopshellmodel.checkforupdates = అప్‌డేట్‌లు సరిచూడండి…
+macos.desktopshellmodel.checkforupdates = అప్‌డేట్‌ల కోసం తనిఖీ చేయండి…
 
 macos.desktopshellmodel.chooseavaulttostart = ప్రారంభించడానికి ఒక వాల్ట్‌ను ఎంచుకోండి.
 
@@ -1112,11 +1112,11 @@ macos.menu.quitsolstone = solstone నుండి నిష్క్రమి�
 
 macos.menu.yourjournalneedsanewlink = మీ జర్నల్‌కు కొత్త లింక్ కావాలి →
 
-macos.migration.checkingforthejournalapp = జర్నల్ యాప్ కోసం సరిచూస్తోంది
+macos.migration.checkingforthejournalapp = జర్నల్ యాప్ కోసం తనిఖీ చేస్తోంది
 
-macos.migration.checkingthejournalapp = జర్నల్ యాప్‌ను సరిచూస్తోంది
+macos.migration.checkingthejournalapp = జర్నల్ యాప్‌ను తనిఖీ చేస్తోంది
 
-macos.migration.checkingthesavedjournalkey = సేవ్ అయిన జర్నల్ కీని సరిచూస్తోంది
+macos.migration.checkingthesavedjournalkey = సేవ్ అయిన జర్నల్ కీని తనిఖీ చేస్తోంది
 
 macos.migration.couldntfindapplicationssolstonedidnot = /Applications కనుగొనలేకపోయింది. solstone మీ జర్నల్ లింక్‌ను మార్చలేదు.
 
@@ -1216,7 +1216,7 @@ macos.screenshot.ascreenshotalreadyin = మీరు ఫోల్డర్ న�
 
 macos.screenshot.ascreenshotcopiedto = క్లిప్‌బోర్డ్‌కు కాపీ చేసిన స్క్రీన్‌షాట్ సేవ్ కాదు, కాబట్టి అది స్వీకరించబడదు.
 
-macos.screenshot.checking = సరిచూస్తోంది…
+macos.screenshot.checking = తనిఖీ చేస్తోంది…
 
 macos.screenshot.chooseafolder = ఫోల్డర్‌ను ఎంచుకోండి…
 
@@ -1230,7 +1230,7 @@ macos.screenshot.from = { $line } నుండి
 
 macos.screenshot.frombeforetoday = ఈ రోజుకు ముందు
 
-macos.screenshot.lastchecked = చివరిసారి సరిచూసింది
+macos.screenshot.lastchecked = చివరిసారి తనిఖీ చేసింది
 
 macos.screenshot.moreaboutthis = దీని గురించి మరింత
 
@@ -1292,7 +1292,7 @@ macos.settings.alreadyallowedreopensolstone = ఇప్పటికే అను
 
 macos.settings.alreadypaired = ఇప్పటికే పెయిర్ అయింది ✓
 
-macos.settings.alsochecksafarichromeedgeandbrave = Safari, Chrome, Edge మరియు Brave‌ను కూడా సరిచూడండి
+macos.settings.alsochecksafarichromeedgeandbrave = Safari, Chrome, Edge మరియు Brave‌ను కూడా తనిఖీ చేయండి
 
 macos.settings.audioprocessing = ఆడియో ప్రాసెసింగ్
 
@@ -1304,7 +1304,7 @@ macos.settings.browseraddresses = బ్రౌజర్ చిరునామా
 
 macos.settings.browseraddressesareunavailable = బ్రౌజర్ చిరునామాలు అందుబాటులో లేవు
 
-macos.settings.checkedonfirefox157settoenglish = ఇంగ్లీష్‌లో సెట్ చేసిన Firefox 157లో సరిచూశాం. బ్రౌజర్ అప్‌డేట్ లేదా మరో భాష వల్ల విండో శీర్షిక మారవచ్చు. అప్పుడు ప్రైవేట్ విండో మీ జర్నల్‌కు చేరవచ్చు. Firefox ప్రైవేట్ విండోలకు వాడే గుర్తుతో వెబ్ పేజీ శీర్షిక ముగిస్తే, ఆ పేజీని చూపే సాధారణ Firefox విండో కూడా మినహాయించబడుతుంది. Safari, Chrome, Edge, Brave ఆ శీర్షికలో ప్రైవేట్ మోడ్‌ను చూపవు. కింద ఉన్న ఆప్షన్ వాటిని వేరే విధంగా సరిచూస్తుంది. ఇతర బ్రౌజర్‌లను సరిచూడదు కాబట్టి వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి. ఒక బ్రౌజర్‌లోని అన్ని విండోలను మినహాయించాలంటే, పైన ఉన్న మినహాయించిన యాప్‌ల జాబితాకు ఆ బ్రౌజర్‌ను చేర్చండి.
+macos.settings.checkedonfirefox157settoenglish = ఇంగ్లీష్‌లో సెట్ చేసిన Firefox 157లో తనిఖీ చేశాం. బ్రౌజర్ అప్‌డేట్ లేదా మరో భాష వల్ల విండో శీర్షిక మారవచ్చు. అప్పుడు ప్రైవేట్ విండో మీ జర్నల్‌కు చేరవచ్చు. Firefox ప్రైవేట్ విండోలకు వాడే గుర్తుతో వెబ్ పేజీ శీర్షిక ముగిస్తే, ఆ పేజీని చూపే సాధారణ Firefox విండో కూడా మినహాయించబడుతుంది. Safari, Chrome, Edge, Brave ఆ శీర్షికలో ప్రైవేట్ మోడ్‌ను చూపవు. కింద ఉన్న ఆప్షన్ వాటిని వేరే విధంగా తనిఖీ చేస్తుంది. ఇతర బ్రౌజర్‌లలో ప్రైవేట్ విండోలను గుర్తించదు కాబట్టి వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి. ఒక బ్రౌజర్‌లోని అన్ని విండోలను మినహాయించాలంటే, పైన ఉన్న మినహాయించిన యాప్‌ల జాబితాకు ఆ బ్రౌజర్‌ను చేర్చండి.
 
 macos.settings.chooseanopenapp = తెరిచి ఉన్న యాప్‌ను ఎంచుకోండి…
 
@@ -1420,9 +1420,9 @@ macos.settings.privatebrowsing = ప్రైవేట్ బ్రౌజిం�
 
 macos.settings.protectedvideo = రక్షిత వీడియో
 
-macos.settings.readsthewindowtitleandmatchesprivate = ఇంగ్లీష్‌లో సెట్ చేసిన Firefoxలో విండో శీర్షికను చదివి ప్రైవేట్ విండోలను గుర్తిస్తుంది. Safari, Chrome, Edge, Brave ఆ శీర్షికలో ప్రైవేట్ మోడ్‌ను చూపవు. కింద ఉన్న ఆప్షన్ వాటిని వేరే విధంగా సరిచూస్తుంది. ఇతర బ్రౌజర్‌లను సరిచూడదు కాబట్టి వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి. ఒక బ్రౌజర్‌లోని విండోలన్నీ మినహాయించాలంటే, దాన్ని మినహాయించిన యాప్‌లకు చేర్చండి.
+macos.settings.readsthewindowtitleandmatchesprivate = ఇంగ్లీష్‌లో సెట్ చేసిన Firefoxలో విండో శీర్షికను చదివి ప్రైవేట్ విండోలను గుర్తిస్తుంది. Safari, Chrome, Edge, Brave ఆ శీర్షికలో ప్రైవేట్ మోడ్‌ను చూపవు. కింద ఉన్న ఆప్షన్ వాటిని వేరే విధంగా తనిఖీ చేస్తుంది. ఇతర బ్రౌజర్‌లలో ప్రైవేట్ విండోలను గుర్తించదు కాబట్టి వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి. ఒక బ్రౌజర్‌లోని విండోలన్నీ మినహాయించాలంటే, దాన్ని మినహాయించిన యాప్‌లకు చేర్చండి.
 
-macos.settings.recheckalldaysincludingpreviouslysynced = ఇప్పటికే సింక్ అయిన రోజులతో సహా అన్నింటినీ మళ్ళీ సరిచూడండి
+macos.settings.recheckalldaysincludingpreviouslysynced = ఇప్పటికే సింక్ అయిన రోజులతో సహా అన్నింటినీ మళ్ళీ తనిఖీ చేయండి
 
 macos.settings.redditfacebooketc = reddit, facebook, మొదలైనవి.
 
@@ -1470,7 +1470,7 @@ macos.settings.thisissolstoneformacosthesolstone = ఇది macos కోసం 
 
 macos.settings.thislinkisforadifferentjournal = ఈ లింక్ మరో జర్నల్ కోసం. దానికి మార్చాలా?
 
-macos.settings.thisreadsthewindowtitleandkeeps = ఇది విండో టైటిల్‌ను చదివి Firefox ప్రైవేట్ విండోలను మీ జర్నల్ నుండి మినహాయిస్తుంది. కొత్త Firefox విండో సరిచూస్తున్న కొద్ది సేపు మీ జర్నల్ నుండి మినహాయించబడుతుంది.
+macos.settings.thisreadsthewindowtitleandkeeps = ఇది విండో టైటిల్‌ను చదివి Firefox ప్రైవేట్ విండోలను మీ జర్నల్ నుండి మినహాయిస్తుంది. కొత్త Firefox విండోను తనిఖీ చేసే కొద్దిసేపు దాన్ని మీ జర్నల్ నుండి మినహాయిస్తుంది.
 
 macos.settings.titlepatterns = టైటిల్ నమూనాలు
 
@@ -1516,7 +1516,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = టైప్ 
 
 macos.settingsview.calculating = లెక్కిస్తోంది
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = ఇంగ్లీష్‌లో ఉన్న Safari 27, Chrome 154, Edge 154 మరియు Brave 1.96 పై సరిచూశాం; బ్రౌజర్ అప్‌డేట్ లేదా ఇంకో భాష టైటిల్‌ను మార్చవచ్చు, అప్పుడు అక్కడి ప్రైవేట్ విండో మీ జర్నల్‌కు చేరవచ్చు. ఈ బ్రౌజర్‌ల కొత్త విండో సరిచూస్తున్న కొద్ది సేపు మీ జర్నల్ నుండి మినహాయించబడుతుంది. దీన్ని ఆఫ్ చేయడం చదవడాన్ని ఆపుతుంది; యాక్సెస్‌ను కూడా తీసివేయాలంటే, System Settings లో, Privacy & Security కింద{ $slot0 }{ $value0 } లో solstone‌ను ఆఫ్ చేయండి.
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = ఇంగ్లీష్‌లో ఉన్న Safari 27, Chrome 154, Edge 154 మరియు Brave 1.96 పై తనిఖీ చేశాం; బ్రౌజర్ అప్‌డేట్ లేదా ఇంకో భాష టైటిల్‌ను మార్చవచ్చు, అప్పుడు అక్కడి ప్రైవేట్ విండో మీ జర్నల్‌కు చేరవచ్చు. ఈ బ్రౌజర్‌లలో కొత్త విండోను తనిఖీ చేసే కొద్దిసేపు దాన్ని మీ జర్నల్ నుండి మినహాయిస్తుంది. దీన్ని ఆఫ్ చేయడం చదవడాన్ని ఆపుతుంది; యాక్సెస్‌ను కూడా తీసివేయాలంటే, System Settings లో, Privacy & Security కింద{ $slot0 }{ $value0 } లో solstone‌ను ఆఫ్ చేయండి.
 
 macos.settingsview.disablemicrophone = మైక్రోఫోన్‌ను డిసేబుల్ చేయండి
 
@@ -1528,9 +1528,9 @@ macos.settingsview.silencemusicincomputersound = కంప్యూటర్ శ
 
 macos.settingsview.silencesportionsofcomputersoundwheremusicisde = సంగీతం గుర్తించబడి మాట లేని కంప్యూటర్ శబ్ద భాగాలను నిశ్శబ్దం చేస్తుంది.
 
-macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = దీనికి{ $slot0 }{ $value0 } కావాలి. solstone దీనితో ఈ బ్రౌజర్‌లు యాక్సెసిబిలిటీ టూల్స్‌కు ఇచ్చే విండో టైటిల్‌లను చదువుతుంది, యాక్సెస్ పని చేస్తోందని సరిచూస్తుంది. దీన్ని అనుమతిస్తే స్క్రీన్ కార్యకలాపం మీ జర్నల్‌కు బ్రౌజర్ చిరునామాలను కూడా చేర్చగలదు, మీరు స్క్రీన్ కార్యకలాపం కింద దాన్ని ఆఫ్ చేయకపోతే. దీన్ని ఆన్ చేయడం దాన్ని అడుగుతుంది.
+macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = దీనికి{ $slot0 }{ $value0 } కావాలి. solstone దీనితో ఈ బ్రౌజర్‌లు యాక్సెసిబిలిటీ టూల్స్‌కు ఇచ్చే విండో టైటిల్‌లను చదువుతుంది, యాక్సెస్ పని చేస్తోందో లేదో తనిఖీ చేస్తుంది. దీన్ని అనుమతిస్తే స్క్రీన్ కార్యకలాపం మీ జర్నల్‌కు బ్రౌజర్ చిరునామాలను కూడా చేర్చగలదు, మీరు స్క్రీన్ కార్యకలాపం కింద దాన్ని ఆఫ్ చేయకపోతే. దీన్ని ఆన్ చేయడం దాన్ని అడుగుతుంది.
 
-macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = దీన్ని ఆన్ చేస్తే{ $slot0 }{ $value0 } కోసం అడుగుతుంది. solstone దీనితో ఈ బ్రౌజర్‌ల విండో టైటిల్‌లను చదువుతుంది, యాక్సెస్ పని చేస్తోందని సరిచూస్తుంది. దీన్ని అనుమతిస్తే స్క్రీన్ కార్యకలాపం మీ జర్నల్‌కు బ్రౌజర్ చిరునామాలను కూడా చేర్చగలదు, మీరు స్క్రీన్ కార్యకలాపం కింద దాన్ని ఆఫ్ చేయకపోతే.
+macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = దీన్ని ఆన్ చేస్తే{ $slot0 }{ $value0 } కోసం అడుగుతుంది. solstone దీనితో ఈ బ్రౌజర్‌ల విండో టైటిల్‌లను చదువుతుంది, యాక్సెస్ పని చేస్తోందో లేదో తనిఖీ చేస్తుంది. దీన్ని అనుమతిస్తే స్క్రీన్ కార్యకలాపం మీ జర్నల్‌కు బ్రౌజర్ చిరునామాలను కూడా చేర్చగలదు, మీరు స్క్రీన్ కార్యకలాపం కింద దాన్ని ఆఫ్ చేయకపోతే.
 
 macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = { $slot0 }{ $value0 } కోసం వేచి ఉంది. System Settings లో solstone‌ను అనుమతించండి; అది మీ mac పాస్‌వర్డ్‌ను అడుగుతుంది. అప్పటి వరకు Safari, Chrome, Edge మరియు Brave లోని ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి.
 
@@ -1612,7 +1612,7 @@ macos.ui.always = ఎప్పుడూ
 
 macos.ui.browsers = బ్రౌజర్‌లు
 
-macos.ui.checking = సరిచూస్తోంది
+macos.ui.checking = తనిఖీ చేస్తోంది
 
 macos.ui.choose = ఎంచుకోండి
 
@@ -1734,7 +1734,7 @@ macos.ui.terminaltmuxisnt = టర్మినల్: tmux ఇన్‌స్ట
 
 macos.ui.thatfolderisnt = ఆ ఫోల్డర్ Obsidian వాల్ట్ కాదు, కాబట్టి ఏదీ పంపలేదు.
 
-macos.ui.thecheckofyour = మీ జర్నల్ మార్క్‌ను సరిచూడడం పూర్తి కాలేదు. అంతమాత్రాన రెండు మార్క్‌లు సరిపోలడం లేదని కాదు.
+macos.ui.thecheckofyour = మీ జర్నల్ మార్క్ తనిఖీ పూర్తి కాలేదు. అంతమాత్రాన రెండు మార్క్‌లు సరిపోలడం లేదని కాదు.
 
 macos.ui.thejournalrunningon = ఈ mac లో నడుస్తున్న జర్నల్ మీది కాదు, కాబట్టి solstone యాప్ దానితో కనెక్ట్ కాదు, దాన్ని తెరవదు, దాని మార్క్ చూపించదు. పంచుకున్న mac లో, అది సాధారణంగా మరొకరి జర్నల్.
 
@@ -1792,9 +1792,9 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = solstone యాప్ కనబడలేదు
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = Safari, Chrome, Edge, Braveలో solstone సరిచూస్తుంది. Firefox, Firefox Betaలో 162 వెర్షన్ నుంచి సరిచూస్తుంది. పాత Firefox వెర్షన్‌లు, Firefox Developer Edition, Nightly, Zen లేదా LibreWolf వంటి Firefox ఆధారిత బ్రౌజర్‌లు, ఇతర బ్రౌజర్‌లు, Chrome, Edge, Brave బీటా లేదా ప్రివ్యూ వెర్షన్‌లు, Safari నుంచి Dockకు చేర్చిన వెబ్ యాప్‌లు తనిఖీ పరిధిలోకి రావు. వాటిలో దేన్నైనా మినహాయించాలంటే మినహాయించిన యాప్‌ల జాబితాలో చేర్చండి. మీరు ట్యాబ్ లేదా పేజీ మార్చినప్పుడు, solstone యాప్ తనిఖీ చేస్తున్నంతసేపు మీ స్క్రీన్ నుంచి డేటా తీసుకోవడం కొద్దిసేపు ఆపుతుంది. మీరు మినహాయించిన పేజీ అయితే కొన్ని సెకన్లు ఆపుతుంది. Chrome, Edge, Brave లేదా Firefox విండో రెండు పేజీలను పక్కపక్కన చూపిస్తే, అవి ఏ వెబ్‌సైట్‌లోనివో solstone గుర్తించలేదు. కొద్దిసేపటి తర్వాత ఆ బ్రౌజర్ నుంచి స్క్రీన్ డేటా తీసుకోవడం ఆగుతుంది. ఆ విండో మళ్ళీ ఒకే పేజీ చూపించే వరకు అదే స్థితి కొనసాగుతుంది. Firefox ప్రధాన మెనూ, Firefox ప్యానెల్, ట్యాబ్ ప్రివ్యూ, Library లేదా AI చాట్‌బాట్ సైడ్‌బార్ తెరిచి ఉన్నప్పుడూ ఆ బ్రౌజర్ నుంచి స్క్రీన్ డేటా స్వీకరించబడదు. ఒక వెబ్‌సైట్ పేజీలో కనిపించే మరో వెబ్‌సైట్‌ను గుర్తించలేదు. Chrome, Edge, Brave సైడ్ ప్యానెల్ లేదా సైడ్‌బార్‌లో తెరిచిన సైట్, Firefox ఎక్స్‌టెన్షన్ సైడ్‌బార్‌లో తెరిచిన సైట్ కూడా గుర్తించబడవు. మీరు మినహాయించిన సైట్ ట్యాబ్ టైటిల్ బ్రౌజర్ ట్యాబ్ బార్‌లో ఇంకా కనిపించవచ్చు. చిన్నదిగా చేసి Dockలో ఉంచిన బ్రౌజర్ విండో చిత్రం కూడా కనిపించవచ్చు. విండో టైటిల్ మారకుండా మారిన పేజీ లేదా అర సెకను కంటే తక్కువసేపు తెరిచిన పేజీ తనిఖీలో కనిపించకపోవచ్చు. Chrome, Edge లేదా Braveలో ఆ పేజీ నుంచి బయటకు వచ్చాక కూడా కొన్ని సెకన్ల పాటు దాని చిత్రం స్క్రీన్‌పై ఉండి మీ జర్నల్‌లోకి వెళ్ళవచ్చు. solstone ఎక్స్‌టెన్షన్ కూడా ఈ జాబితాను వాడుతుంది. Safariలో అది ఈ యాప్‌తో వస్తుంది. ఇతర బ్రౌజర్‌లలో 0.5.0 వెర్షన్ నుంచి ఈ జాబితాను వాడుతుంది. ఎక్స్‌టెన్షన్‌లో మీరు మినహాయించిన సైట్ ఇక్కడ కనిపిస్తుంది. అక్కడ మినహాయింపు తీసేస్తే అది ఈ జాబితా నుంచి పోతుంది. ఆ సైట్‌ను చూపించే Safari, Chrome, Edge, Brave, Firefox విండోలు స్క్రీన్ డేటా, స్క్రీన్ కార్యకలాపం ద్వారా మళ్ళీ మీ జర్నల్‌లోకి వెళ్తాయి. పాత ఎక్స్‌టెన్షన్ వాడుతుంటే దానిలోనూ సైట్‌ను మినహాయించండి. ఏదైనా వెబ్‌సైట్ మినహాయించి ఉంటే, Safari లేదా macOS సొంత ప్లేయర్ వాడే యాప్‌ల Picture in Picture డేటాను solstone యాప్ మీ స్క్రీన్ నుంచి స్వీకరించదు. Chrome, Edge లేదా Braveలో Picture in Picture ఆ బ్రౌజర్ విండోగానే లెక్క. మీరు మినహాయించిన సైట్ నుంచి అది ఏదైనా చూపిస్తున్నంతసేపూ ఆ బ్రౌజర్ నుంచి స్క్రీన్ డేటా స్వీకరించబడదు. Firefoxలో Picture in Picture తెరిచి ఉంటే, అది ఏది చూపించినా Firefox నుంచి స్క్రీన్ డేటా స్వీకరించబడదు.
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = Safari, Chrome, Edge, Braveలో, అలాగే 162 వెర్షన్ నుంచి Firefox, Firefox Betaలో తనిఖీ చేశాం. పాత Firefox వెర్షన్‌లు, Firefox Developer Edition, Nightly, Zen లేదా LibreWolf వంటి Firefox ఆధారిత బ్రౌజర్‌లు, ఇతర బ్రౌజర్‌లు, Chrome, Edge, Brave బీటా లేదా ప్రివ్యూ వెర్షన్‌లు, Safari నుంచి Dockకు చేర్చిన వెబ్ యాప్‌లు తనిఖీ పరిధిలోకి రావు. వాటిలో దేన్నైనా మినహాయించాలంటే మినహాయించిన యాప్‌ల జాబితాలో చేర్చండి. మీరు ట్యాబ్ లేదా పేజీ మార్చినప్పుడు, solstone యాప్ తనిఖీ చేస్తున్నంతసేపు మీ స్క్రీన్ నుంచి డేటా తీసుకోవడం కొద్దిసేపు ఆపుతుంది. మీరు మినహాయించిన పేజీ అయితే కొన్ని సెకన్లు ఆపుతుంది. Chrome, Edge, Brave లేదా Firefox విండో రెండు పేజీలను పక్కపక్కన చూపిస్తే, అవి ఏ వెబ్‌సైట్‌లోనివో solstone గుర్తించలేదు. కొద్దిసేపటి తర్వాత ఆ బ్రౌజర్ నుంచి స్క్రీన్ డేటా తీసుకోవడం ఆగుతుంది. ఆ విండో మళ్ళీ ఒకే పేజీ చూపించే వరకు అదే స్థితి కొనసాగుతుంది. Firefox ప్రధాన మెనూ, Firefox ప్యానెల్, ట్యాబ్ ప్రివ్యూ, Library లేదా AI చాట్‌బాట్ సైడ్‌బార్ తెరిచి ఉన్నప్పుడూ ఆ బ్రౌజర్ నుంచి స్క్రీన్ డేటా స్వీకరించబడదు. ఒక వెబ్‌సైట్ పేజీలో కనిపించే మరో వెబ్‌సైట్‌ను గుర్తించలేదు. Chrome, Edge, Brave సైడ్ ప్యానెల్ లేదా సైడ్‌బార్‌లో తెరిచిన సైట్, Firefox ఎక్స్‌టెన్షన్ సైడ్‌బార్‌లో తెరిచిన సైట్ కూడా గుర్తించబడవు. మీరు మినహాయించిన సైట్ ట్యాబ్ టైటిల్ బ్రౌజర్ ట్యాబ్ బార్‌లో ఇంకా కనిపించవచ్చు. చిన్నదిగా చేసి Dockలో ఉంచిన బ్రౌజర్ విండో చిత్రం కూడా కనిపించవచ్చు. విండో టైటిల్ మారకుండా మారిన పేజీ లేదా అర సెకను కంటే తక్కువసేపు తెరిచిన పేజీ తనిఖీలో కనిపించకపోవచ్చు. Chrome, Edge లేదా Braveలో ఆ పేజీ నుంచి బయటకు వచ్చాక కూడా కొన్ని సెకన్ల పాటు దాని చిత్రం స్క్రీన్‌పై ఉండి మీ జర్నల్‌లోకి వెళ్ళవచ్చు. solstone ఎక్స్‌టెన్షన్ కూడా ఈ జాబితాను వాడుతుంది. Safariలో అది ఈ యాప్‌తో వస్తుంది. ఇతర బ్రౌజర్‌లలో 0.5.0 వెర్షన్ నుంచి ఈ జాబితాను వాడుతుంది. ఎక్స్‌టెన్షన్‌లో మీరు మినహాయించిన సైట్ ఇక్కడ కనిపిస్తుంది. అక్కడ మినహాయింపు తీసేస్తే అది ఈ జాబితా నుంచి పోతుంది. ఆ సైట్‌ను చూపించే Safari, Chrome, Edge, Brave, Firefox విండోలు స్క్రీన్ డేటా, స్క్రీన్ కార్యకలాపం ద్వారా మళ్ళీ మీ జర్నల్‌లోకి వెళ్తాయి. పాత ఎక్స్‌టెన్షన్ వాడుతుంటే దానిలోనూ సైట్‌ను మినహాయించండి. ఏదైనా వెబ్‌సైట్ మినహాయించి ఉంటే, Safari లేదా macOS సొంత ప్లేయర్ వాడే యాప్‌ల Picture in Picture డేటాను solstone యాప్ మీ స్క్రీన్ నుంచి స్వీకరించదు. Chrome, Edge లేదా Braveలో Picture in Picture ఆ బ్రౌజర్ విండోగానే లెక్క. మీరు మినహాయించిన సైట్ నుంచి అది ఏదైనా చూపిస్తున్నంతసేపూ ఆ బ్రౌజర్ నుంచి స్క్రీన్ డేటా స్వీకరించబడదు. Firefoxలో Picture in Picture తెరిచి ఉంటే, అది ఏది చూపించినా Firefox నుంచి స్క్రీన్ డేటా స్వీకరించబడదు.
 
-macos.uicopy.checkingfor = సరిచూస్తోంది{ $slot0 }{ $value0 }…
+macos.uicopy.checkingfor = తనిఖీ చేస్తోంది{ $slot0 }{ $value0 }…
 
 macos.uicopy.chrome = Chrome
 
@@ -1840,7 +1840,7 @@ macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = అనుమతి�
 
 macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = మీరు మినహాయించిన వెబ్‌సైట్ Safari, Chrome, Edge, Brave లేదా Firefox విండోలో కనిపిస్తున్నంతసేపు solstone యాప్ ఆ బ్రౌజర్ నుంచి స్క్రీన్ డేటా స్వీకరించదు. Firefoxలో ఇది 162 వెర్షన్ నుంచి వర్తిస్తుంది. ఆ విండో ఇతర విండోల వెనుక ఉన్నా ఇదే వర్తిస్తుంది. వెబ్‌సైట్ టైటిల్, చిరునామా స్క్రీన్ కార్యకలాపంలో చేరవు. మీ స్క్రీన్‌లో మిగతాది మీ జర్నల్‌లోకి వెళ్తూనే ఉంటుంది. bank.comను మినహాయిస్తే login.bank.com కూడా మినహాయించబడుతుంది.
 
-macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = { $slot0 }{ $value0 }తో, కార్యకలాపం బ్రౌజర్ చిరునామాలను మీ జర్నల్‌కు చేర్చగలదు, స్క్రీన్ రికార్డింగ్ అందుబాటులో లేనప్పుడు విండో టైటిల్‌లు కూడా. మీరు మినహాయించిన వెబ్‌సైట్‌ల కోసం బ్రౌజర్‌లను సరిచూడటం అదే యాక్సెస్‌ను వాడుతుంది, ఈ సెట్టింగ్ ఆన్‌లో ఉన్నా ఆఫ్‌లో ఉన్నా.
+macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = { $slot0 }{ $value0 }తో, కార్యకలాపం బ్రౌజర్ చిరునామాలను మీ జర్నల్‌కు చేర్చగలదు, స్క్రీన్ రికార్డింగ్ అందుబాటులో లేనప్పుడు విండో టైటిల్‌లు కూడా. మీరు మినహాయించిన వెబ్‌సైట్‌ల కోసం బ్రౌజర్‌లను తనిఖీ చేయడం అదే యాక్సెస్‌ను వాడుతుంది, ఈ సెట్టింగ్ ఆన్‌లో ఉన్నా ఆఫ్‌లో ఉన్నా.
 
 macos.unknownjournalnotice.relink = మళ్ళీ పెయిరింగ్ చేయండి
 
@@ -1856,9 +1856,9 @@ macos.updates.aninstallhandoffisalreadyinprogress = ఒక ఇన్‌స్ట
 
 macos.updates.anupdateneedsachoicefirst = ఒక అప్‌డేట్‌కు ముందు ఒక ఎంపిక కావాలి
 
-macos.updates.automaticchecksareoffyoucanstill = అప్‌డేట్‌లను ఆటోమేటిక్‌గా సరిచూడడం ఆఫ్‌లో ఉంది. మీరు స్వయంగా సరిచూడవచ్చు.
+macos.updates.automaticchecksareoffyoucanstill = ఆటోమేటిక్ అప్‌డేట్ తనిఖీలు ఆఫ్‌లో ఉన్నాయి. మీరు ఇప్పటికీ తనిఖీని స్వయంగా ప్రారంభించవచ్చు.
 
-macos.updates.checkingforupdates = అప్‌డేట్‌లు సరిచూస్తోంది
+macos.updates.checkingforupdates = అప్‌డేట్‌ల కోసం తనిఖీ చేస్తోంది
 
 macos.updates.chooseupdatesinthejournalapps = జర్నల్ యాప్ సైడ్‌బార్‌లో అప్‌డేట్‌లు ఎంచుకోండి.
 
@@ -1880,7 +1880,7 @@ macos.updates.downloadinganupdateinthebackground = బ్యాక్‌గ్�
 
 macos.updates.downloadinginthebackground = బ్యాక్‌గ్రౌండ్‌లో { $version } డౌన్‌లోడ్ అవుతోంది…
 
-macos.updates.enableautomaticchecks = అప్‌డేట్‌లను ఆటోమేటిక్‌గా సరిచూడడం ఎనేబుల్ చేయండి
+macos.updates.enableautomaticchecks = ఆటోమేటిక్ అప్‌డేట్ తనిఖీలను ఆన్ చేయండి
 
 macos.updates.finalizing = ముగిస్తోంది
 
@@ -1902,15 +1902,15 @@ macos.updates.itllbeappliedthenexttime = మీరు { $value }‌ను క్
 
 macos.updates.journalupdatehelp = జర్నల్ అప్‌డేట్ సహాయం
 
-macos.updates.lastchecked = చివరిసారి సరిచూసింది { $relative }
+macos.updates.lastchecked = చివరిసారి తనిఖీ చేసింది { $relative }
 
-macos.updates.lastcheckedcheckfailed = చివరిసారి సరిచూసింది { $relative } · సరిచూపు విఫలమైంది
+macos.updates.lastcheckedcheckfailed = చివరిసారి తనిఖీ చేసింది { $relative } · తనిఖీ విఫలమైంది
 
-macos.updates.lastcheckednoupdatefound = చివరిసారి సరిచూసింది { $relative } · అప్‌డేట్ దొరకలేదు
+macos.updates.lastcheckednoupdatefound = చివరిసారి తనిఖీ చేసింది { $relative } · అప్‌డేట్ దొరకలేదు
 
-macos.updates.lastcheckedversionfound = చివరిసారి సరిచూసింది { $relative } · వెర్షన్ { $version } దొరికింది
+macos.updates.lastcheckedversionfound = చివరిసారి తనిఖీ చేసింది { $relative } · వెర్షన్ { $version } దొరికింది
 
-macos.updates.lastcheckedversionreadytoinstall = చివరిసారి సరిచూసింది { $relative } · వెర్షన్ { $version } ఇన్‌స్టాల్ చేయడానికి సిద్ధంగా ఉంది
+macos.updates.lastcheckedversionreadytoinstall = చివరిసారి తనిఖీ చేసింది { $relative } · వెర్షన్ { $version } ఇన్‌స్టాల్ చేయడానికి సిద్ధంగా ఉంది
 
 macos.updates.launcherror = ఈ జర్నల్ కోసం జర్నల్ యాప్‌ను తెరవలేకపోయింది. జర్నల్ అప్‌డేట్ సహాయం అనుసరించండి.
 
@@ -1918,7 +1918,7 @@ macos.updates.launcherror2 = జర్నల్ యాప్‌ను తెర�
 
 macos.updates.lookingforthelatestversionnow = ఇప్పుడు తాజా వెర్షన్‌ను వెతుకుతోంది.
 
-macos.updates.nousagedataiseversentupdate = అప్‌డేట్ సరిచూపులు updates.solstone.app నుండి సంతకం చేసిన ఫైల్‌లను తెస్తాయి, ఏ వెబ్‌సైట్ లాగే సాధారణ సర్వర్ లాగ్‌లను ఉంచుతాయి. వినియోగ డేటా పంపబడదు.
+macos.updates.nousagedataiseversentupdate = అప్‌డేట్ తనిఖీలు updates.solstone.app నుండి సంతకం చేసిన ఫైల్‌లను తెస్తాయి, ఏ వెబ్‌సైట్ లాగే సాధారణ సర్వర్ లాగ్‌లను ఉంచుతాయి. వినియోగ డేటా పంపబడదు.
 
 macos.updates.ofdownloaded = { $received } / { $total } డౌన్‌లోడ్ అయింది.
 
@@ -1940,9 +1940,9 @@ macos.updates.theupdateisdownloadedandreadywhen = అప్‌డేట్ డ�
 
 macos.updates.theupdateisdownloadedandwillinstall = అప్‌డేట్ డౌన్‌లోడ్ అయింది, { $value } మళ్ళీ తెరిచినప్పుడు ఇన్‌స్టాల్ అవుతుంది. { $restartexplanation }
 
-macos.updates.thisbuildcantcheckforupdates = ఈ బిల్డ్ దానంతట అదే అప్‌డేట్‌లు సరిచూడలేదు. తాజాదాన్ని { $host } నుండి డౌన్‌లోడ్ చేయండి.
+macos.updates.thisbuildcantcheckforupdates = ఈ బిల్డ్‌తో అప్‌డేట్‌ల కోసం ఆటోమేటిక్‌గా తనిఖీ చేయడం సాధ్యం కాదు. తాజాదాన్ని { $host } నుండి డౌన్‌లోడ్ చేయండి.
 
-macos.updates.updatechecksarentrunningrightnow = అప్‌డేట్ సరిచూపులు ఇప్పుడు నడవడం లేదు
+macos.updates.updatechecksarentrunningrightnow = అప్‌డేట్ తనిఖీలు ఇప్పుడు నడవడం లేదు
 
 macos.updates.updatesareunavailableinthisbuild = ఈ బిల్డ్‌లో అప్‌డేట్‌లు అందుబాటులో లేవు
 
@@ -1954,9 +1954,9 @@ macos.updates.versionisavailable = వెర్షన్ { $version } అంద�
 
 macos.updates.waitingfortheupdatertofinish = అప్‌డేటర్ ముగించడం కోసం వేచి ఉంది
 
-macos.updates.wecouldntcheckrightnow = ఇప్పుడు సరిచూడలేకపోయింది.
+macos.updates.wecouldntcheckrightnow = ఇప్పుడు తనిఖీ చేయలేకపోయింది.
 
-macos.updates.wecouldntcheckrightnowversion = ఇప్పుడు సరిచూడలేకపోయింది. వెర్షన్ { $version } ముందు దొరికింది.
+macos.updates.wecouldntcheckrightnowversion = ఇప్పుడు తనిఖీ చేయలేకపోయింది. వెర్షన్ { $version } ముందు దొరికింది.
 
 macos.updates.willletyouknowwhentheupdate = అప్‌డేట్ ఇన్‌స్టాల్ చేయడానికి సిద్ధమైనప్పుడు { $value } తెలియజేస్తుంది.
 
@@ -2347,7 +2347,7 @@ macos.desktopshellmodel.items.plural = { $count ->
 
 macos.desktopimportpage.paused = పాజ్ అయి ఉంది
 
-macos.desktopimportpage.checkingfile = ఫైల్‌ను సరిచూస్తోంది
+macos.desktopimportpage.checkingfile = ఫైల్‌ను తనిఖీ చేస్తోంది
 
 macos.desktopimportpage.tileprogress = మొత్తం { $total }లో { $sent }
 
@@ -2359,7 +2359,7 @@ macos.desktopimportpage.tileprogressmore.plural =
 
 macos.desktopimportpage.progressbytes = మొత్తం { $total }లో { $sent } ({ $percent }%)
 
-macos.desktopimportpage.checkingcompletefile = పూర్తి ఫైల్‌ను సరిచూస్తోంది
+macos.desktopimportpage.checkingcompletefile = పూర్తి ఫైల్‌ను తనిఖీ చేస్తోంది
 
 macos.desktopimportpage.pauseddetail = మొత్తం { $total }లో { $sent } వద్ద పాజ్ అయింది. వీలైనప్పుడు ఇక్కడి నుండే కొనసాగుతుంది.
 
@@ -2501,7 +2501,7 @@ macos.folders.facetoffline = మీ జర్నల్ ఆఫ్‌లైన్�
 
 macos.folders.preview = ప్రివ్యూ
 
-macos.folders.checkingfolder = ఈ ఫోల్డర్‌ను సరిచూస్తోంది…
+macos.folders.checkingfolder = ఈ ఫోల్డర్‌ను తనిఖీ చేస్తోంది…
 
 macos.folders.previewspan =
     { $count ->
@@ -2823,7 +2823,7 @@ macos.deck.quiet.heading.background = {
 
 macos.desktopimportpage.applenotes.button = Apple Notes నుండి దిగుమతి చేయండి
 
-macos.desktopimportpage.applenotes.checkagain = అన్ని నోట్‌లను మళ్ళీ సరిచూడండి
+macos.desktopimportpage.applenotes.checkagain = అన్ని నోట్‌లను మళ్ళీ తనిఖీ చేయండి
 
 macos.desktopimportpage.applenotes.degraded.plural = {
     $count ->
@@ -2881,11 +2881,11 @@ macos.info.nsappleeventsusagedescription = మీరు దిగుమతి �
 
 macos.social.join.discard = ఆహ్వానాన్ని వదలండి
 
-macos.social.join.feedback.needsupdate = ఇప్పుడే సరిచూసింది. మీ జర్నల్ ఈ ఆహ్వానాన్ని ఇంకా తెరవలేకపోతోంది.
+macos.social.join.feedback.needsupdate = ఇప్పుడే తనిఖీ చేసింది. మీ జర్నల్ ఈ ఆహ్వానాన్ని ఇంకా తెరవలేకపోతోంది.
 
-macos.social.join.feedback.notready = ఇప్పుడే సరిచూసింది. మీ జర్నల్ ఇంకా సెటప్ అవుతోంది లేదా రీస్టోర్ అవుతోంది.
+macos.social.join.feedback.notready = ఇప్పుడే తనిఖీ చేసింది. మీ జర్నల్ ఇంకా సెటప్ అవుతోంది లేదా రీస్టోర్ అవుతోంది.
 
-macos.social.join.feedback.unreachable = ఇప్పుడు మీ జర్నల్‌ను సరిచూడలేకపోయింది. ఆహ్వానం ఇంకా ఈ పరికరంలోనే సేవ్ అయి ఉంది. కాసేపట్లో మళ్ళీ ప్రయత్నించండి.
+macos.social.join.feedback.unreachable = ఇప్పుడు మీ జర్నల్‌ను తనిఖీ చేయలేకపోయింది. ఆహ్వానం ఇంకా ఈ పరికరంలోనే సేవ్ అయి ఉంది. కాసేపట్లో మళ్ళీ ప్రయత్నించండి.
 
 macos.social.join.needsupdate.body = ఈ ఆహ్వానానికి పంచుకోవడానికి మద్దతు ఇచ్చే మీ జర్నల్ కొత్త వెర్షన్ అవసరం. ఆహ్వానం ఈ పరికరంలోనే సేవ్ అయి ఉంటుంది, కాబట్టి దాన్ని మళ్ళీ పంపాల్సిన అవసరం లేదు. మీ జర్నల్ అప్‌డేట్ అయిన తర్వాత మళ్ళీ ప్రయత్నించండి.
 
@@ -3014,7 +3014,7 @@ macos.photos.tile.scanning = మీ లైబ్రరీని స్కాన�
 
 macos.photos.tile.choose = స్కాన్ అయింది. ఏవి రావాలో ఎంచుకోవడానికి మీ జర్నల్ తెరవండి.
 
-macos.photos.tile.progress = మొత్తం { $total } వాటిలో { $done } సరిచూసింది
+macos.photos.tile.progress = తనిఖీ అయినవి: { $done } / { $total }
 
 macos.photos.tile.paused = పాజ్ అయి ఉంది. ఫోటోలేవీ రావడం లేదు.
 
@@ -3044,7 +3044,7 @@ macos.photos.page.scandone = స్కాన్ పూర్తయింది. 
 
 macos.photos.action.choose = ఏవి రావాలో ఎంచుకోండి
 
-macos.photos.page.progress = మొత్తం { $total } ఫోటోలలో { $done } సరిచూసింది
+macos.photos.page.progress = మొత్తం { $total }లో { $done } ఫోటోలను తనిఖీ చేసింది
 
 macos.photos.page.steady.widen = తాజాగా ఉంది. మీ జర్నల్‌లో కాలపరిధిని పెంచవచ్చు, మినహాయించిన వాటి సంఖ్యలు చూడవచ్చు, పాజ్ చేయవచ్చు లేదా ఆఫ్ చేయవచ్చు.
 
@@ -3072,19 +3072,19 @@ macos.photos.reason.offlater = System Settingsలో ఫోటో యాక్�
 
 macos.photos.reason.albumcheck = మీరు తీసిన ఫోటోలు ఏవో మీ జర్నల్ నిర్ధారించలేకపోయింది. మీ ఫోటోలు తప్పిపోకుండా ఫోటో సింక్ ఆగింది. solstone అప్‌డేట్ ఉందో సరిచూడండి.
 
-macos.photos.tile.checkretrying = కొత్త ఫోటోల కోసం సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నిస్తుంది.
+macos.photos.tile.checkretrying = కొత్త ఫోటోల కోసం తనిఖీ చేయలేకపోయింది. మళ్ళీ ప్రయత్నిస్తుంది.
 
-macos.photos.page.checkretrying = solstone యాప్ కొత్త ఫోటోల కోసం సరిచూడలేకపోయింది. తర్వాతిసారి సరిచూసేటప్పుడు మళ్ళీ ప్రయత్నిస్తుంది.
+macos.photos.page.checkretrying = solstone యాప్ కొత్త ఫోటోల కోసం తనిఖీ చేయలేకపోయింది. తర్వాతి తనిఖీలో మళ్ళీ ప్రయత్నిస్తుంది.
 
-macos.photos.tile.checkfailed = కొత్త ఫోటోల కోసం సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నించడానికి తెరవండి.
+macos.photos.tile.checkfailed = కొత్త ఫోటోల కోసం తనిఖీ చేయలేకపోయింది. మళ్ళీ ప్రయత్నించడానికి తెరవండి.
 
-macos.photos.reason.checkfailed = solstone యాప్ కొత్త ఫోటోల కోసం సరిచూడలేకపోయింది. తర్వాతిసారి సరిచూసేటప్పుడు మళ్ళీ ప్రయత్నిస్తుంది. ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అలాగే ఉంటుంది.
+macos.photos.reason.checkfailed = solstone యాప్ కొత్త ఫోటోల కోసం తనిఖీ చేయలేకపోయింది. తర్వాతి తనిఖీలో మళ్ళీ ప్రయత్నిస్తుంది. ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అలాగే ఉంటుంది.
 
 macos.photos.tile.scanfailed = మీ లైబ్రరీ స్కాన్ పూర్తి చేయలేకపోయింది.
 
-macos.photos.reason.scanfailed = solstone యాప్ మీ లైబ్రరీ స్కాన్ పూర్తి చేయలేకపోయింది. తర్వాతిసారి సరిచూసేటప్పుడు మళ్ళీ ప్రయత్నిస్తుంది.
+macos.photos.reason.scanfailed = solstone యాప్ మీ లైబ్రరీ స్కాన్ పూర్తి చేయలేకపోయింది. తర్వాతి తనిఖీలో మళ్ళీ ప్రయత్నిస్తుంది.
 
-macos.photos.action.checknow = ఇప్పుడు సరిచూడండి
+macos.photos.action.checknow = ఇప్పుడు తనిఖీ చేయండి
 
 macos.photos.tile.drive = మీ ఫోటో లైబ్రరీ ఉన్న డ్రైవ్ కోసం వేచి ఉంది.
 
@@ -3113,11 +3113,11 @@ macos.desktopimportpage.discovery.actioncancel = రద్దు చేయండ
 
 macos.desktopimportpage.discovery.actioncheckagain = మళ్ళీ తనిఖీ చేయండి
 
-macos.desktopimportpage.discovery.actioncheckanother = మరో ఫోల్డర్ తనిఖీ చేయండి…
+macos.desktopimportpage.discovery.actioncheckanother = మరో ఫోల్డర్‌ను తనిఖీ చేయండి…
 
 macos.desktopimportpage.discovery.actioncheckdefault = { $folder } ఫోల్డర్‌ను తనిఖీ చేయండి
 
-macos.desktopimportpage.discovery.actionchecknow = ఇప్పుడే తనిఖీ చేయండి
+macos.desktopimportpage.discovery.actionchecknow = ఇప్పుడు తనిఖీ చేయండి
 
 macos.desktopimportpage.discovery.actionchooseanother = మరో ఫోల్డర్ ఎంచుకోండి…
 
@@ -3139,7 +3139,7 @@ macos.desktopimportpage.discovery.actionreveal = Finderలో చూపండి
 
 macos.desktopimportpage.discovery.actionshowagain = మళ్ళీ చూపండి
 
-macos.desktopimportpage.discovery.actionswitchrepeat = పునరావృత తనిఖీలను { $folder } ఫోల్డర్‌కు మార్చండి
+macos.desktopimportpage.discovery.actionswitchrepeat = పదేపదే చేసే తనిఖీలను { $folder } ఫోల్డర్‌కు మార్చండి
 
 macos.desktopimportpage.discovery.actiontryagain = మళ్ళీ ప్రయత్నించండి
 
@@ -3225,7 +3225,7 @@ macos.desktopimportpage.discovery.emptypartial = { $folder } ఫోల్డర�
 
 macos.desktopimportpage.discovery.heading = ఎగుమతులను కనుగొనండి
 
-macos.desktopimportpage.discovery.issueaccess = solstone యాప్ ఈ అంశాన్ని తెరవలేకపోయింది. ఫోల్డర్ అనుమతులను తనిఖీ చేయండి లేదా మరో ఫోల్డర్ ఎంచుకోండి.
+macos.desktopimportpage.discovery.issueaccess = solstone యాప్ ఈ అంశాన్ని తెరవలేకపోయింది. ఫోల్డర్ అనుమతులను సరిచూడండి లేదా మరో ఫోల్డర్ ఎంచుకోండి.
 
 macos.desktopimportpage.discovery.issuechanged = చివరి తనిఖీ తర్వాత ఈ అంశం మారింది. అప్‌డేట్ చేసిన వివరాలను సమీక్షించి మళ్ళీ ఎంచుకోండి.
 
@@ -3233,7 +3233,7 @@ macos.desktopimportpage.discovery.issuefailed = ఈ అంశాన్ని ద
 
 macos.desktopimportpage.discovery.issuegone = ఆ అంశం ఇక { $folder } ఫోల్డర్‌లో లేదు. జాబితాను రిఫ్రెష్ చేయడానికి మళ్ళీ తనిఖీ చేయండి.
 
-macos.desktopimportpage.discovery.issueunavailable = ఈ దిగుమతి కోసం మీ జర్నల్‌ను నిర్ధారించడం సాధ్యం కాలేదు. మీ జర్నల్ కనెక్షన్ తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.
+macos.desktopimportpage.discovery.issueunavailable = ఈ దిగుమతి కోసం మీ జర్నల్‌ను నిర్ధారించడం సాధ్యం కాలేదు. మీ జర్నల్ కనెక్షన్‌ను సరిచూసి మళ్ళీ ప్రయత్నించండి.
 
 macos.desktopimportpage.discovery.kindblogger = సంభావ్య Blogger ఎగుమతి
 
@@ -3275,12 +3275,12 @@ macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = మొత�
 macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = మిశ్రమ ZIP · మీరు దీన్ని ఎంచుకుంటే, Google Photosతో సహా మొత్తం ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Google Keepని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు; పూర్తయ్యాక మీ జర్నల్ అప్‌లోడ్ చేసిన కాపీని తొలగిస్తుంది.
 macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = మిశ్రమ ZIP · మీరు దీన్ని ఎంచుకుంటే, Google Photosతో సహా మొత్తం ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు; పూర్తయ్యాక మీ జర్నల్ అప్‌లోడ్ చేసిన కాపీని తొలగిస్తుంది.
 macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = మిశ్రమ ZIP · మీరు దీన్ని ఎంచుకుంటే, Google Photosతో సహా మొత్తం ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Google Keep మరియు Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు; పూర్తయ్యాక మీ జర్నల్ అప్‌లోడ్ చేసిన కాపీని తొలగిస్తుంది.
-macos.desktopimportpage.discovery.confirmwithphotoskeepsized = Google Photosతో సహా మొత్తం { $size } ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Google Keepని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
-macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = Google Photosతో సహా మొత్తం ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Google Keepని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
-macos.desktopimportpage.discovery.confirmwithphotosbloggersized = Google Photosతో సహా మొత్తం { $size } ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
-macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = Google Photosతో సహా మొత్తం ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = Google Photosతో సహా మొత్తం { $size } ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Google Keep మరియు Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = Google Photosతో సహా మొత్తం ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Google Keep మరియు Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = Google Photosతో సహా మొత్తం { $size } ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Google Keepని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = Google Photosతో సహా మొత్తం ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Google Keepని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = Google Photosతో సహా మొత్తం { $size } ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = Google Photosతో సహా మొత్తం ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = Google Photosతో సహా మొత్తం { $size } ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Google Keep మరియు Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = Google Photosతో సహా మొత్తం ఫైల్ దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ దిగుమతి Google Keep మరియు Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
 macos.desktopimportpage.discovery.confirmbtnsendentire = మొత్తం ఫైల్ పంపండి
 
 macos.desktopimportpage.discovery.onetimeaccess = solstone యాప్‌కు { $folder } యాక్సెస్ లేదు. System Settings › Privacy & Security › Files & Foldersలో యాక్సెస్ ఇవ్వండి లేదా మరో ఫోల్డర్ ఎంచుకోండి.
@@ -3291,7 +3291,7 @@ macos.desktopimportpage.discovery.onetimecloudheadline = solstone యాప్ {
 
 macos.desktopimportpage.discovery.otherheader = ఒకసారి తనిఖీ · { $folder }
 
-macos.desktopimportpage.discovery.othersubnote = పునరావృత తనిఖీలు { $repeatfolder } ఫోల్డర్‌లోనే ఉంటాయి.
+macos.desktopimportpage.discovery.othersubnote = పదేపదే చేసే తనిఖీలు { $repeatfolder } ఫోల్డర్‌లోనే ఉంటాయి.
 
 macos.desktopimportpage.discovery.overlaponetime = "ఫోల్డర్‌లు"లో కూడా { $folder } సింక్ అవుతోంది. ఇక్కడ ఎగుమతుల కోసం తనిఖీ చేయడం వేరుగా ఉంటుంది మరియు "ఫోల్డర్‌లు"లో సింక్‌ను మార్చదు.
 
@@ -3343,13 +3343,13 @@ macos.desktopimportpage.discovery.repeatmeta = చివరి తనిఖీ {
 
 macos.desktopimportpage.discovery.repeatmetapartial = చివరి తనిఖీ { $when } · కొన్ని అంశాలు దాటవేయబడ్డాయి
 
-macos.desktopimportpage.discovery.repeatoptinempty = మీరు ఇంకా రాని ఎగుమతిని అభ్యర్థించి ఉంటే, solstone యాప్ ప్రారంభమైనప్పుడు, ఈ mac మేల్కొన్నప్పుడు, మీరు దిగుమతి తెరిచినప్పుడు మరియు యాప్ నడుస్తున్నప్పుడు సుమారు ప్రతి 15 నిమిషాలకు { $folder } ఫోల్డర్‌ను యాప్ మళ్ళీ తనిఖీ చేయగలదు. పునరావృత తనిఖీలు ఇక్కడి లోకల్ ZIP ఫైల్‌లలోని, అలాగే అన్‌ప్యాక్ చేసిన ఏదైనా Apple Journal ఎగుమతి ఫోల్డర్‌లోని ఫైల్ జాబితాలను కూడా పరిశీలిస్తాయి మరియు కొత్త ఎగుమతి వచ్చినప్పుడు దిగుమతిపై సంఖ్యను చూపుతాయి.
+macos.desktopimportpage.discovery.repeatoptinempty = మీరు ఇంకా రాని ఎగుమతిని అభ్యర్థించి ఉంటే, solstone యాప్ ప్రారంభమైనప్పుడు, ఈ mac మేల్కొన్నప్పుడు, మీరు దిగుమతి తెరిచినప్పుడు మరియు యాప్ నడుస్తున్నప్పుడు సుమారు ప్రతి 15 నిమిషాలకు { $folder } ఫోల్డర్‌ను యాప్ మళ్ళీ తనిఖీ చేయగలదు. పదేపదే చేసే తనిఖీలు ఇక్కడి లోకల్ ZIP ఫైల్‌లలోని, అలాగే అన్‌ప్యాక్ చేసిన ఏదైనా Apple Journal ఎగుమతి ఫోల్డర్‌లోని ఫైల్ జాబితాలను కూడా పరిశీలిస్తాయి మరియు కొత్త ఎగుమతి వచ్చినప్పుడు దిగుమతిపై సంఖ్యను చూపుతాయి.
 
 macos.desktopimportpage.discovery.repeatoptinenable = { $folder } ఫోల్డర్‌ను తనిఖీ చేస్తూ ఉండండి
 
 macos.desktopimportpage.discovery.repeatoptinheading = { $folder } ఫోల్డర్‌ను తనిఖీ చేస్తూ ఉండాలా?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = solstone యాప్ ప్రారంభమైనప్పుడు, ఈ mac మేల్కొన్నప్పుడు, మీరు దిగుమతి తెరిచినప్పుడు మరియు యాప్ నడుస్తున్నప్పుడు సుమారు ప్రతి 15 నిమిషాలకు { $folder } ఫోల్డర్‌ను యాప్ మళ్ళీ తనిఖీ చేయగలదు. పునరావృత తనిఖీలు ఇక్కడి లోకల్ ZIP ఫైల్‌లలోని, అలాగే అన్‌ప్యాక్ చేసిన ఏదైనా Apple Journal ఎగుమతి ఫోల్డర్‌లోని ఫైల్ జాబితాలను కూడా పరిశీలిస్తాయి. ఈ తనిఖీ ఫలితాలు అలాగే ఉంటాయి; తర్వాత వచ్చే కొత్త ఎగుమతులు మాత్రమే దిగుమతిపై సంఖ్యను చూపుతాయి.
+macos.desktopimportpage.discovery.repeatoptinmatches = solstone యాప్ ప్రారంభమైనప్పుడు, ఈ mac మేల్కొన్నప్పుడు, మీరు దిగుమతి తెరిచినప్పుడు మరియు యాప్ నడుస్తున్నప్పుడు సుమారు ప్రతి 15 నిమిషాలకు { $folder } ఫోల్డర్‌ను యాప్ మళ్ళీ తనిఖీ చేయగలదు. పదేపదే చేసే తనిఖీలు ఇక్కడి లోకల్ ZIP ఫైల్‌లలోని, అలాగే అన్‌ప్యాక్ చేసిన ఏదైనా Apple Journal ఎగుమతి ఫోల్డర్‌లోని ఫైల్ జాబితాలను కూడా పరిశీలిస్తాయి. ఈ తనిఖీ ఫలితాలు అలాగే ఉంటాయి; తర్వాత వచ్చే కొత్త ఎగుమతులు మాత్రమే దిగుమతిపై సంఖ్యను చూపుతాయి.
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = ఇప్పుడు కాదు
 
@@ -3393,7 +3393,7 @@ macos.desktopimportpage.discovery.switchbody = { $oldfolder } తనిఖీ �
 
 macos.desktopimportpage.discovery.switchconfirm = ఫోల్డర్ మార్చండి
 
-macos.desktopimportpage.discovery.switchheading = పునరావృత తనిఖీలను { $newfolder } ఫోల్డర్‌కు మార్చాలా?
+macos.desktopimportpage.discovery.switchheading = పదేపదే చేసే తనిఖీలను { $newfolder } ఫోల్డర్‌కు మార్చాలా?
 
 macos.desktopimportpage.discovery.switchkeep = { $oldfolder } ఫోల్డర్‌నే ఉంచండి
 
@@ -3409,7 +3409,7 @@ macos.desktopimportpage.tilediscoverya11y.plural = { $count ->
    *[other] దిగుమతి, { $count } సంభావ్య ఎగుమతులు
 }
 
-macos.info.nsdesktopfolderusagedescription = మీరు స్క్రీన్‌షాట్‌లను ఆన్ చేసినప్పుడు solstone యాప్ Desktopలోని స్క్రీన్‌షాట్‌లను స్వీకరిస్తుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్‌లు, ఫైల్‌లను స్వీకరిస్తుంది, లేదా మీరు అడిగినప్పుడు Desktopలో ఎగుమతులను తనిఖీ చేస్తుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.
+macos.info.nsdesktopfolderusagedescription = మీరు స్క్రీన్‌షాట్‌లను ఆన్ చేసినప్పుడు solstone యాప్ Desktopలోని స్క్రీన్‌షాట్‌లను స్వీకరిస్తుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్‌లు, ఫైల్‌లను స్వీకరిస్తుంది, లేదా మీరు అడిగినప్పుడు Desktopలో ఎగుమతుల కోసం తనిఖీ చేస్తుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.
 
 macos.info.nsdocumentsfolderusagedescription = మీరు అడిగినప్పుడు solstone యాప్ Documentsలో ఎగుమతుల కోసం వెతుకుతుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్‌లు, స్క్రీన్‌షాట్‌లు లేదా ఫైల్‌లను స్వీకరిస్తుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.
 
@@ -3550,15 +3550,15 @@ macos.desktopimportpage.takeoutphotos.details.unsupported = { $count ->
     [one] మద్దతు లేని ఫార్మాట్‌లోని 1 ఫోటోను దాటవేసింది
    *[other] మద్దతు లేని ఫార్మాట్‌లలోని { $display } ఫోటోలను దాటవేసింది
 }
-macos.desktopimportpage.takeoutphotos.empty.noeligible.body = ఈ ఎగుమతిలో సరిచూడటానికి అర్హమైన JPEG లేదా PNG ఫోటోలేవీ solstone యాప్‌కు కనబడలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
-macos.desktopimportpage.takeoutphotos.empty.noeligible.heading = సరిచూడటానికి అర్హమైన ఫోటోలు లేవు
+macos.desktopimportpage.takeoutphotos.empty.noeligible.body = ఈ ఎగుమతిలో తనిఖీ చేయడానికి అర్హమైన JPEG లేదా PNG ఫోటోలేవీ solstone యాప్‌కు కనబడలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
+macos.desktopimportpage.takeoutphotos.empty.noeligible.heading = తనిఖీ చేయడానికి అర్హమైన ఫోటోలు లేవు
 macos.desktopimportpage.takeoutphotos.empty.nomemorable.body = { $count ->
-    [one] సరిచూసిన 1 ఫోటో గుర్తుండిపోయే ఫోటోగా ఎంపిక కాలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
-   *[other] సరిచూసిన { $display } ఫోటోలలో ఏదీ గుర్తుండిపోయే ఫోటోగా ఎంపిక కాలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
+    [one] తనిఖీ చేసిన 1 ఫోటో గుర్తుండిపోయే ఫోటోగా ఎంపిక కాలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
+   *[other] తనిఖీ చేసిన { $display } ఫోటోలలో ఏదీ గుర్తుండిపోయే ఫోటోగా ఎంపిక కాలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
 }
 macos.desktopimportpage.takeoutphotos.empty.nomemorable.heading = తీసుకురావడానికి గుర్తుండిపోయే ఫోటోలు లేవు
-macos.desktopimportpage.takeoutphotos.empty.nophotos.body = ఈ ఎగుమతిలో సరిచూడటానికి ఫోటో ఫైల్‌లేవీ solstone యాప్‌కు కనబడలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
-macos.desktopimportpage.takeoutphotos.empty.nophotos.heading = సరిచూడటానికి ఫోటోలు కనబడలేదు
+macos.desktopimportpage.takeoutphotos.empty.nophotos.body = ఈ ఎగుమతిలో తనిఖీ చేయడానికి ఫోటో ఫైల్‌లేవీ solstone యాప్‌కు కనబడలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
+macos.desktopimportpage.takeoutphotos.empty.nophotos.heading = తనిఖీ చేయడానికి ఫోటోలు కనబడలేదు
 macos.desktopimportpage.takeoutphotos.failed.archive.body = ఒకటి లేదా అంతకంటే ఎక్కువ ఆర్కైవ్ భాగాలు పాడై ఉన్నట్టు లేదా అసంపూర్తిగా ఉన్నట్టు కనిపిస్తున్నాయి. సమస్య ఉన్న భాగాన్ని మళ్ళీ డౌన్‌లోడ్ చేయండి లేదా Google Takeout నుండి కొత్త ఎగుమతి కోరండి. తర్వాత మళ్ళీ ప్రయత్నించండి. ఏమీ కాపీ కాలేదు.
 macos.desktopimportpage.takeoutphotos.failed.archive.bodypartial = ఒకటి లేదా అంతకంటే ఎక్కువ ఆర్కైవ్ భాగాలు పాడై ఉన్నట్టు లేదా అసంపూర్తిగా ఉన్నట్టు కనిపిస్తున్నాయి. సమస్య ఉన్న భాగాన్ని మళ్ళీ డౌన్‌లోడ్ చేయండి లేదా Google Takeout నుండి కొత్త ఎగుమతి కోరండి. తర్వాత మిగిలిన ఫోటోలను తీసుకురావడానికి మళ్ళీ స్కాన్ చేయండి. మీ ఎగుమతి ఉన్న చోటే ఉంటుంది.
 macos.desktopimportpage.takeoutphotos.failed.archive.heading = ఈ ఆర్కైవ్‌ను చదవలేకపోయింది
@@ -3588,7 +3588,7 @@ macos.desktopimportpage.takeoutphotos.how.b3 = మీరు నిర్ధా�
 macos.desktopimportpage.takeoutphotos.how.b4 = పంచుకున్న ఫోటోలలో మీరు ఫేవరెట్‌లుగా గుర్తించనివి చేరవు.
 macos.desktopimportpage.takeoutphotos.how.b5 = ఈ వెర్షన్ JPEG, PNG ఫోటోలను చదువుతుంది; వీడియోలను దాటవేస్తుంది, HEIC లాంటి ఇతర ఫోటో ఫార్మాట్‌లను దాటవేసి లెక్కిస్తుంది.
 macos.desktopimportpage.takeoutphotos.how.b6 = మీరు నిర్ధారించాక ఎంచుకున్న ఫోటోల కోసం TGZ ఆర్కైవ్‌లను లోకల్‌గా రెండోసారి చదవాల్సి ఉంటుంది.
-macos.desktopimportpage.takeoutphotos.how.b7 = క్లౌడ్‌లో మాత్రమే ఉన్న ఫైల్‌ల ప్లేస్‌హోల్డర్‌లు డౌన్‌లోడ్ కావు. ఇది ఎప్పుడూ Googleలో సైన్ ఇన్ చేయదు, దానంతట అదే మీ ఎగుమతిని సరిచూస్తూ ఉండదు.
+macos.desktopimportpage.takeoutphotos.how.b7 = క్లౌడ్‌లో మాత్రమే ఉన్న ఫైల్‌ల ప్లేస్‌హోల్డర్‌లు డౌన్‌లోడ్ కావు. ఇది ఎప్పుడూ Googleలో సైన్ ఇన్ చేయదు, దానంతట అదే మీ ఎగుమతిని తనిఖీ చేస్తూ ఉండదు.
 macos.desktopimportpage.takeoutphotos.how.trigger = స్కాన్ ఎలా పని చేస్తుంది
 macos.desktopimportpage.takeoutphotos.interrupted.changedheading = పాజ్ అయి ఉంది · ఎగుమతి మారింది
 macos.desktopimportpage.takeoutphotos.interrupted.changedscanbody = స్కాన్ జరుగుతున్నప్పుడు ఎగుమతి మారింది, కాబట్టి కొత్త స్కాన్ మొదలుపెట్టండి. మీ జర్నల్‌లోకి ఏమీ వెళ్ళలేదు.
@@ -3677,8 +3677,8 @@ macos.desktopimportpage.takeoutphotos.scan.localdetail = ఫోటో వివ�
 macos.desktopimportpage.takeoutphotos.scan.localheading = మీ ఎగుమతిని ఉన్న చోటే స్కాన్ చేస్తోంది…
 macos.desktopimportpage.takeoutphotos.scan.partcounter = మొత్తం { $total } భాగాల్లో భాగం { $done }
 macos.desktopimportpage.takeoutphotos.scan.photoschecked = { $count ->
-    [one] 1 ఫోటో సరిచూసింది
-   *[other] { $display } ఫోటోలు సరిచూసింది
+    [one] 1 ఫోటో తనిఖీ అయింది
+   *[other] { $display } ఫోటోలు తనిఖీ అయ్యాయి
 }
 macos.desktopimportpage.takeoutphotos.scan.photosfound = { $count ->
     [one] 1 ఫోటో దొరికింది
@@ -3757,8 +3757,8 @@ macos.pairing.details = పూర్తి మార్క్
 macos.addmore.local.claudecode = Claude Code లో మీరు టైప్ చేసినది, దానికి ముందరి జవాబు, ప్రతి సెషన్ చివరి జవాబు
 macos.addmore.local.codex = Codex లో మీరు టైప్ చేసినది, దానికి ముందరి జవాబు, ప్రతి సెషన్ చివరి జవాబు
 macos.agents.automationwarning = మీరు స్వయంగా టైప్ చేసే సెషన్‌లకు మాత్రమే దీన్ని వాడండి. ఇక్కడ వేరే టూల్ { $agent } ను నడుపుతుంటే లేదా దాన్ని ర్యాపర్‌లో ఉంచుతుంటే దీన్ని వాడకండి, ఎందుకంటే ఆటోమేటెడ్ ఇన్‌పుట్ మీ ఇన్‌పుట్ లాగే కనిపిస్తుంది.
-macos.agents.checking = సెషన్‌లు సరిచూస్తోంది…
-macos.agents.checkingdetail = మీ { $agent } సెషన్‌లను సరిచూస్తోంది…
+macos.agents.checking = సెషన్‌లను తనిఖీ చేస్తోంది…
+macos.agents.checkingdetail = మీ { $agent } సెషన్‌లను తనిఖీ చేస్తోంది…
 macos.agents.choicehelper = "ఆన్‌లోనే ఉంచండి" ఎంచుకుంటే, మీ ప్రస్తుత చరిత్ర మీ జర్నల్‌లోకి వెళ్తుంది, కొత్త సెషన్‌ల కోసం ఆ మూలం ఆన్‌లోనే ఉంటుంది. "ఒక్కసారి దిగుమతి చేయండి" ఎంచుకుంటే, మీ ప్రస్తుత చరిత్రను ఒక్కసారి తీసుకువస్తారు, ఆ మూలం ఆఫ్‌లోనే ఉంటుంది.
 macos.agents.claudecode.takesin = Claude Code లో మీరు టైప్ చేసినదాన్నీ, దానికి ముందరి జవాబునూ, సెషన్ 30 నిమిషాలు పని లేకుండా ఉన్న తర్వాత ప్రతి సెషన్ చివరి జవాబునూ solstone యాప్ స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది. టూల్ అవుట్‌పుట్, నాన్-ఇంటరాక్టివ్ లేదా SDK సెషన్‌లు మినహాయించబడతాయి. Claude Code ఉంచిన ట్రాన్స్క్రిప్ట్‌ల కంటే పాత ప్రాంప్ట్‌లు జవాబులు లేకుండా వస్తాయి.
 macos.agents.codex.takesin = Codex లో మీరు టైప్ చేసినదాన్నీ, దానికి ముందరి జవాబునూ, సెషన్ 30 నిమిషాలు పని లేకుండా ఉన్న తర్వాత ప్రతి సెషన్ చివరి జవాబునూ solstone యాప్ స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది. టూల్ అవుట్‌పుట్, నాన్-ఇంటరాక్టివ్ లేదా SDK సెషన్‌లు మినహాయించబడతాయి.
@@ -3901,9 +3901,9 @@ macos.app.pairingmismatch = ఇది మీరు పెయిర్ అయి�
 macos.dashboardlock.note.notouchid = ఈ macలోని solstone యాప్‌లో ఉన్న జర్నల్ విండోకు ఆన్‌లో ఉంది. మీ mac పాస్‌వర్డ్‌ను వాడుతుంది. మీరు జర్నల్ PIN కూడా సెట్ చేస్తేనే మీ బ్రౌజర్‌లో తెరిచిన పేజీలు లాక్ అవుతాయి.
 macos.dashboardlock.togglefailed = డాష్‌బోర్డ్ లాక్ మార్చడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.
 macos.deck.unpinfailed = ఈ టైల్‌ను తీసివేయడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.
-macos.desktopimportpage.discovery.neverchecked = ఇంకా సరిచూడలేదు
+macos.desktopimportpage.discovery.neverchecked = ఇంకా తనిఖీ చేయలేదు
 macos.desktopshellmodel.syncblocked = మీ జర్నల్ ప్రస్తుతం కొత్త అంశాలను స్వీకరించడం లేదు
-macos.desktopstatuspane.cantcheckwaiting = ఈ పరికరంలో ఏవి వేచి ఉన్నాయో ప్రస్తుతం సరిచూడటం సాధ్యం కాదు
+macos.desktopstatuspane.cantcheckwaiting = ఈ పరికరంలో ఏవి వేచి ఉన్నాయో ప్రస్తుతం తనిఖీ చేయడం సాధ్యం కాదు
 macos.desktopstatuspane.status = స్థితి
 macos.desktopstatuspane.unwrittenremovefailed = ఈ పరికరం నుండి ఈ కాపీని తీసివేయడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.
 macos.desktopstatuspane.waitingonthisdevice = ఈ పరికరంలో వేచి ఉన్నాయి

@@ -432,7 +432,7 @@ macos.copy.settingspermissionslivepausedactivityhint = enquanto este app está e
 
 macos.copy.settingspermissionslivepausedhint = nada de novo deste app entra no seu diário enquanto ele está em pausa.
 
-macos.copy.settingspermissionsmicdenied = o acesso ao microfone está desativado. se você não viu ou recusou a pergunta, ative o solstone nos Ajustes do Sistema.
+macos.copy.settingspermissionsmicdenied = o acesso ao microfone está desativado. se você não viu ou recusou a solicitação de permissão, ative o solstone nos Ajustes do Sistema.
 
 macos.copy.settingspermissionsmicrestricted = o acesso ao microfone está restrito por este mac.
 
@@ -772,7 +772,7 @@ macos.desktopshellmodel.tmuxisntinstalled = o tmux não está instalado.
 
 macos.desktopshellmodel.turnitonanytime = você pode ativar quando quiser.
 
-macos.desktopshellmodel.updateready = atualização pronta · instala quando você sair e reabrir
+macos.desktopshellmodel.updateready = atualização pronta · instala quando você encerrar e reabrir
 
 macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }aguardando
 
@@ -936,13 +936,13 @@ macos.folders.cloud.previewoff.storage = { $count ->
 
 macos.folders.cloud.previewon.icloud = { $count ->
     [one] { $count } destes baixa primeiro do iCloud ({ $size })
-    [many] { $count } de arquivos destes baixam primeiro do iCloud ({ $size })
+    [many] { $count } destes baixam primeiro do iCloud ({ $size })
    *[other] { $count } destes baixam primeiro do iCloud ({ $size })
 }
 
 macos.folders.cloud.previewon.storage = { $count ->
     [one] { $count } destes baixa primeiro do armazenamento na nuvem ({ $size })
-    [many] { $count } de arquivos destes baixam primeiro do armazenamento na nuvem ({ $size })
+    [many] { $count } destes baixam primeiro do armazenamento na nuvem ({ $size })
    *[other] { $count } destes baixam primeiro do armazenamento na nuvem ({ $size })
 }
 
@@ -1498,7 +1498,7 @@ macos.screenshots.cannotread = { $count ->
 
 macos.settings.activity = atividade na tela
 
-macos.settings.activityfollowsyourexclusionsitcontinueswhile = a atividade segue as suas exclusões. ela continua enquanto a tela e o áudio dão lugar a um vídeo protegido. um título não significa que você assistiu ou leu.
+macos.settings.activityfollowsyourexclusionsitcontinueswhile = a atividade na tela segue o que você deixa de fora. ela continua enquanto a tela e o áudio dão lugar a um vídeo protegido. um título não significa que você assistiu ou leu.
 
 macos.settings.address = endereço
 
@@ -1754,7 +1754,7 @@ macos.settings.wantsolstonesnotestoshowup = quer que as notas do solstone apare�
 
 macos.settings.websitesyouleaveout = sites que você deixa de fora
 
-macos.settings.whenonsegmentsyourjournalhasconfirmed = quando ativado, os segmentos que o seu diário confirmou são movidos para uma pasta separada neste mac, em vez de removidos. eles se acumulam até você mesmo excluí-los.
+macos.settings.whenonsegmentsyourjournalhasconfirmed = quando ativado, os segmentos que o seu diário confirmou são movidos para uma pasta separada neste mac, em vez de removidos. eles se acumulam até você excluí-los por conta própria.
 
 macos.settings.where = onde
 
@@ -1762,7 +1762,7 @@ macos.settings.windowsfromtheseappsarealwaysexcluded = as janelas destes apps fi
 
 macos.settings.windowtitlesareunavailable = os títulos das janelas estão indisponíveis
 
-macos.settings.workingwithacodingagenthandit = trabalhando com um agente de código? passe este contexto para ele.
+macos.settings.workingwithacodingagenthandit = trabalhando com um agente de programação? passe este contexto para ele.
 
 macos.settings.x = { $value }x
 

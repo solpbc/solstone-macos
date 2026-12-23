@@ -184,9 +184,9 @@ macos.dashboardlock.heading = bloqueio do painel
 
 macos.dashboardlock.locked = o painel do seu diário está bloqueado
 
-macos.dashboardlock.note = ativada para a janela do diário no app solstone neste mac. usa Touch ID, apple watch ou a senha do seu mac. as páginas abertas no seu navegador só são bloqueadas se você também definir um PIN do diário.
+macos.dashboardlock.note = ativado para a janela do diário no app solstone neste mac. usa Touch ID, apple watch ou a senha do seu mac. as páginas abertas no seu navegador só são bloqueadas se você também definir um PIN do diário.
 
-macos.dashboardlock.note.notouchid = ativada para a janela do diário no app solstone neste mac. usa a senha do seu mac. as páginas abertas no seu navegador só são bloqueadas se você também definir um PIN do diário.
+macos.dashboardlock.note.notouchid = ativado para a janela do diário no app solstone neste mac. usa a senha do seu mac. as páginas abertas no seu navegador só são bloqueadas se você também definir um PIN do diário.
 
 macos.dashboardlock.password = desbloquear com a senha do mac
 
@@ -954,7 +954,7 @@ macos.desktopimportpage.resumingfrom = retomando a partir de { $sent } de { $tot
 
 macos.desktopimportpage.reviewdetail = salva no seu diário. veja a prévia e confirme para começar.
 
-macos.desktopimportpage.reviewdetailhour = salvo no seu diário. revise em até uma hora, antes que o seu diário remova a cópia que aguarda.
+macos.desktopimportpage.reviewdetailhour = salva no seu diário. revise em até uma hora, antes que o seu diário remova a cópia que aguarda.
 
 macos.desktopimportpage.reviewexpired = a cópia que aguardava no seu diário expirou. este dispositivo ainda guarda o arquivo.
 
@@ -1161,7 +1161,7 @@ macos.desktopimportpage.takeoutphotos.completed.stayedout.allleftout = { $count 
 }
 
 macos.desktopimportpage.takeoutphotos.completed.stayedout.allsuppressed = { $count ->
-    [one] a { $display } foto escolhida já tinha sido removida do seu diário e continuou de fora.
+    [one] { $display } foto escolhida já tinha sido removida do seu diário e continuou de fora.
     [many] todas as { $display } de fotos escolhidas já tinham sido removidas do seu diário e continuaram de fora.
    *[other] todas as { $display } fotos escolhidas já tinham sido removidas do seu diário e continuaram de fora.
 }
@@ -1241,7 +1241,7 @@ macos.desktopimportpage.takeoutphotos.empty.noeligible.body = o app solstone nã
 macos.desktopimportpage.takeoutphotos.empty.noeligible.heading = nenhuma foto elegível para verificar
 
 macos.desktopimportpage.takeoutphotos.empty.nomemorable.body = { $count ->
-    [one] nenhuma foto memorável saiu da { $display } foto verificada. a sua exportação permanece intacta.
+    [one] nenhuma foto memorável saiu de { $display } foto verificada. a sua exportação permanece intacta.
     [many] nenhuma foto memorável saiu das { $display } de fotos verificadas. a sua exportação permanece intacta.
    *[other] nenhuma foto memorável saiu das { $display } fotos verificadas. a sua exportação permanece intacta.
 }
@@ -1778,7 +1778,7 @@ macos.info.nsdocumentsfolderusagedescription = o app solstone procura exportaç�
 
 macos.info.nsdownloadsfolderusagedescription = o app solstone procura exportações que você pede para verificar em Downloads, ou recebe notas, capturas de tela ou arquivos das pastas que você escolhe, e só o que você escolhe vai para o seu diário.
 
-macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. all rights reserved.
+macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. todos os direitos reservados.
 
 macos.info.nslocalnetworkusagedescription = o app solstone recebe o que você compartilha com ele, e tudo isso vai para o seu diário.
 
@@ -1806,7 +1806,7 @@ macos.journalupdatedestinationview.openjournalapp = abrir o app do diário
 
 macos.logs.exportfailed = não foi possível ler os registros recentes neste mac. tente novamente.
 
-macos.logs.previewsubset = mostrando as { $shown } mais novas de { $total } entradas. salvar grava todas.
+macos.logs.previewsubset = mostrando as { $shown } mais recentes de { $total } entradas. salvar grava todas.
 
 macos.migration.checkingforthejournalapp = procurando o app do diário
 
@@ -2047,9 +2047,9 @@ macos.status.neverempty = nada adicionado ainda · nada em espera
 macos.status.neverwaiting = nada adicionado ainda · { $waiting } em espera
 
 macos.status.relinkwaiting = { $count ->
-    [one] { $count } segmento aguardando neste mac. pareie de novo nas configurações do diário para retomar a sincronização.
-    [many] { $count } de segmentos aguardando neste mac. pareie de novo nas configurações do diário para retomar a sincronização.
-   *[other] { $count } segmentos aguardando neste mac. pareie de novo nas configurações do diário para retomar a sincronização.
+    [one] { $count } segmento aguardando neste mac. vincule de novo nas configurações do diário para retomar a sincronização.
+    [many] { $count } de segmentos aguardando neste mac. vincule de novo nas configurações do diário para retomar a sincronização.
+   *[other] { $count } segmentos aguardando neste mac. vincule de novo nas configurações do diário para retomar a sincronização.
 }
 
 macos.terminalcontinuityplan.status = estado{ $slot0 }{ $value0 }
