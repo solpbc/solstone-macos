@@ -24,7 +24,7 @@ macos.addmore.journal.fallback = gerencie o e-mail e outras sincronizações dir
 
 macos.addmore.journal.loading = carregando fontes do diário…
 
-macos.addmore.journal.notready = termine de conectar este mac ao seu diário para adicionar sincronizações do diário.
+macos.addmore.journal.notready = termine de conectar este mac em "seu diário" para adicionar sincronizações do diário.
 
 macos.addmore.journal.opensources = abrir fontes no seu diário
 
@@ -70,7 +70,7 @@ macos.addmore.section.import = importar de outro app
 
 macos.addmore.section.journal = conectar ao seu diário
 
-macos.addmore.section.otherdevices = disponível nos seus outros dispositivos
+macos.addmore.section.otherdevices = disponíveis nos seus outros dispositivos
 
 macos.addmore.section.thismac = neste mac
 
@@ -86,12 +86,12 @@ macos.appplacementrepair.openapplications = abrir Aplicativos
 
 macos.appplacementrepair.solstonecouldntmoveitself = o solstone não conseguiu se mover
 
-macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = o solstone está aberto num lugar que pode não encontrar de novo na próxima abertura, então o macOS pode não lembrar a permissão de gravação da tela. instale o solstone em Aplicativos, um lugar confiável, e ele reabre.
+macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = o solstone está em execução a partir de um local que talvez ele não encontre de novo na próxima abertura, então o macOS pode não lembrar a permissão de gravação da tela. instale o solstone em Aplicativos, um local confiável, e ele reabre.
 
 macos.audio.recovered = { $count ->
-    [one] { $names } parou antes e voltou. parte deste segmento pode estar faltando.
-    [many] { $names } pararam antes e voltaram. parte deste segmento pode estar faltando.
-   *[other] { $names } pararam antes e voltaram. parte deste segmento pode estar faltando.
+    [one] { $names } parou mais cedo e voltou. parte deste segmento pode estar faltando.
+    [many] { $names } pararam mais cedo e voltaram. parte deste segmento pode estar faltando.
+   *[other] { $names } pararam mais cedo e voltaram. parte deste segmento pode estar faltando.
 }
 
 macos.audio.recovering = { $count ->
@@ -168,7 +168,7 @@ macos.copy.connectednowlastpage = conectado agora · última página { $relative
 
 macos.copy.connectedto = conectado a { $mark }
 
-macos.copy.couldntopenthestorepagein = não foi possível abrir a página da loja em { $browser }.
+macos.copy.couldntopenthestorepagein = não foi possível abrir a página da loja no { $browser }.
 
 macos.copy.couldntrepair = não foi possível reparar: { $reason }
 
@@ -220,7 +220,7 @@ macos.copy.journalmarkmismatchsupport = enviar e-mail para support@solstone.app
 
 macos.copy.journalmarkmismatchtitle = o microfone fica desativado até você ativar. o que você ativa entra no seu diário.
 
-macos.copy.journalmarkunverifiedbody = não foi possível salvar o progresso da configuração.
+macos.copy.journalmarkunverifiedbody = não foi possível salvar o progresso da configuração inicial.
 
 macos.copy.journalmodeanothermachinelabel = outro dispositivo
 
@@ -280,13 +280,13 @@ macos.copy.menubarsourcesoffopensettings2 = as duas fontes estão desativadas ·
 
 macos.copy.menubarsyncpaused = ativado, sincronização em pausa
 
-macos.copy.microphonealwayscallmode = definido como sempre, este fone fica no modo de chamada, então tudo o que você ouve por ele soa como uma ligação.
+macos.copy.microphonealwayscallmode = na opção "sempre", este fone fica no modo de chamada, então tudo o que você ouve por ele soa como uma ligação.
 
 macos.copy.microphoneinputschanged = as entradas desta interface mudaram. escolha uma entrada para o seu diário.
 
 macos.copy.microphonelayoutunavailable = não foi possível ler as entradas desta interface.
 
-macos.copy.microphonemodehelp = um fone bluetooth fica com o som pior enquanto o microfone dele está aberto, então, por padrão, ele só entra no seu diário enquanto outro app, como um app de ligação, já estiver usando ele.
+macos.copy.microphonemodehelp = um fone bluetooth fica com o som pior enquanto o microfone dele está aberto, então, por padrão, ele só entra no seu diário enquanto outro app, como um app de ligação, já o estiver usando.
 
 macos.copy.microphonemodewheninuse = quando outro app o usa
 
@@ -294,7 +294,7 @@ macos.copy.microphoneneedschoice = esta interface tem mais de duas entradas. esc
 
 macos.copy.microphonesemptyaccessdescription = verifique o acesso ao microfone nas permissões.
 
-macos.copy.microphonesemptyconnectdescription = conecte um microfone. no bluetooth, verifique se ele está conectado nos Ajustes do Sistema.
+macos.copy.microphonesemptyconnectdescription = conecte um microfone. se for bluetooth, verifique se ele está conectado nos Ajustes do Sistema.
 
 macos.copy.microphonesemptyopenpermissions = abrir permissões
 
@@ -306,7 +306,7 @@ macos.copy.microphoneslistcaption = todo microfone ativado entra no seu diário.
 
 macos.copy.on = ativado · { $host }
 
-macos.copy.pairingdisconnectconfirm = desconectar este mac do seu diário? o seu diário guarda tudo. você pode parear de novo quando quiser.
+macos.copy.pairingdisconnectconfirm = desconectar este mac do seu diário? o seu diário mantém tudo. você pode parear de novo quando quiser.
 
 macos.copy.pairingnotentitledrecovery = o seu diário está pareado, mas não está no plano pago, então não consegue sincronizar pela internet. você ainda pode conectar a ele diretamente, sem o plano, sempre que o seu diário estiver acessível.
 
@@ -338,11 +338,11 @@ macos.copy.settingsattentionjournal = falta configurar o diário
 
 macos.copy.settingsattentionpermissions = permissões necessárias
 
-macos.copy.settingsattentionprivatewindows = não foi possível verificar as janelas privadas no Safari, no Chrome, no Edge e no Brave
+macos.copy.settingsattentionprivatewindows = não é possível verificar as janelas privadas no Safari, no Chrome, no Edge e no Brave
 
 macos.copy.settingsattentionupdateavailable = atualização disponível
 
-macos.copy.settingsattentionupdatecheckfailed = falha ao verificar a atualização
+macos.copy.settingsattentionupdatecheckfailed = falha ao buscar atualizações
 
 macos.copy.settingsdiagnosticsappversion = versão do app
 
@@ -362,7 +362,7 @@ macos.copy.settingsdiagnosticslastjournalconnection = última conexão do diári
 
 macos.copy.settingsdiagnosticsnoconnection = ainda sem conexão
 
-macos.copy.settingsdiagnosticsnolinkrefusals = nada recusado nem terminado antes
+macos.copy.settingsdiagnosticsnolinkrefusals = nada recusado nem encerrado antes do fim
 
 macos.copy.settingsdiagnosticsnorecentcodes = nenhum código de estado recente
 
@@ -386,11 +386,11 @@ macos.copy.settingslogexportempty = nenhum registro nas últimas 24 horas
 
 macos.copy.settingslogexportfailed = não foi possível ler os registros recentes
 
-macos.copy.settingslogexportintro = leia até as últimas 24 horas de registros do solstone neste mac. salve uma cópia se quiser.
+macos.copy.settingslogexportintro = leia os registros do solstone neste mac de até 24 horas atrás. salve uma cópia se quiser.
 
 macos.copy.settingslogexportpartial = não foi possível ler alguns registros
 
-macos.copy.settingslogexportpreviewsubset = mostrando as %d mais novas de %d entradas. salvar grava todas.
+macos.copy.settingslogexportpreviewsubset = mostrando as %d mais recentes de %d entradas. salvar grava todas.
 
 macos.copy.settingslogexportworking = lendo registros recentes…
 
@@ -400,7 +400,7 @@ macos.copy.settingsnextcheckstatus = próximo: verificar o estado →
 
 macos.copy.settingsnextconnectjournal = próximo: conectar o seu diário →
 
-macos.copy.settingsnextgrantpermissions = próximo: permitir as permissões →
+macos.copy.settingsnextgrantpermissions = próximo: permitir o acesso →
 
 macos.copy.settingsobservationattention = precisa da sua atenção
 
@@ -440,7 +440,7 @@ macos.copy.settingspermissionsmicrophonebreadcrumb = Ajustes do Sistema › Priv
 
 macos.copy.settingspermissionsopensystemsettings = abrir Ajustes do Sistema →
 
-macos.copy.settingspermissionsscreenexplainer = permita, para que o que você compartilha possa entrar no seu diário.
+macos.copy.settingspermissionsscreenexplainer = permita o acesso para que o que você compartilha possa entrar no seu diário.
 
 macos.copy.settingspermissionsscreenrecordingbreadcrumb = Ajustes do Sistema › Privacidade e Segurança › Gravação da Tela e do Áudio do Sistema
 
@@ -450,7 +450,7 @@ macos.copy.settingspermissionsscreenreopen = já ativou? reabra o solstone
 
 macos.copy.settingspermissionsscreenwaiting = aguardando você ativar o solstone nos Ajustes do Sistema…
 
-macos.copy.settingsprereqpermissions = você também precisa permitir as permissões →
+macos.copy.settingsprereqpermissions = você também precisa permitir o acesso →
 
 macos.copy.settingssetupgrouptitle = verificar minha configuração
 
@@ -496,7 +496,7 @@ macos.copy.setupconnectjournalchoice = conectar a um diário que você já tem
 
 macos.copy.setupconnecttoyourjournal = conectar ao seu diário
 
-macos.copy.setupcouldntfinish = não foi possível terminar a configuração. tente novamente.
+macos.copy.setupcouldntfinish = não foi possível terminar a configuração inicial. tente novamente.
 
 macos.copy.setupcouldntinstalljournalapp = não foi possível instalar o app diário em Aplicativos. baixe-o, arraste-o para Aplicativos e digite o nome e a senha de um administrador quando o seu mac pedir. depois, tente novamente.
 
@@ -582,9 +582,9 @@ macos.copy.sourcesbrowserneedsappupdate = precisa de uma atualização do app so
 
 macos.copy.sourcesbrowserneedsextupdate = precisa de uma atualização da extensão
 
-macos.copy.sourcesbrowsernewerextension = a extensão do solstone num navegador precisa de um app solstone mais novo. veja em atualizações.
+macos.copy.sourcesbrowsernewerextension = a extensão solstone num navegador precisa de um app solstone mais novo. veja em atualizações.
 
-macos.copy.sourcesbrowserpaused = em pausa com o resto do app solstone, a menos que a extensão do solstone esteja definida para continuar. pausar não segura o que já foi recebido.
+macos.copy.sourcesbrowserpaused = em pausa com o resto do app solstone, a menos que a extensão solstone esteja definida para continuar. pausar não segura o que já foi recebido.
 
 macos.copy.sourcesbrowserregistrationbroken = os seus navegadores não encontram o app solstone neste mac.
 
@@ -596,7 +596,7 @@ macos.copy.sourcesbrowsersafarisettingsaction = abrir os ajustes do Safari
 
 macos.copy.sourcesbrowsersafarisettingsfailed = não foi possível abrir os ajustes do Safari. no Safari, abra os ajustes e depois extensões.
 
-macos.copy.sourcesbrowsersafariunavailable = não é possível verificar a extensão do solstone no Safari
+macos.copy.sourcesbrowsersafariunavailable = não é possível verificar a extensão solstone no Safari
 
 macos.copy.sourcesbrowsersnohistory = nenhum navegador conectado ainda
 
@@ -604,7 +604,7 @@ macos.copy.sourcesbrowserstale = algumas páginas do navegador esperam há mais 
 
 macos.copy.sourcesbrowserunknown = o estado do navegador ainda não é conhecido.
 
-macos.copy.sourcesgrantorchange = permita abaixo, ou ative a outra fonte no lugar.
+macos.copy.sourcesgrantorchange = permita o acesso abaixo, ou ative a outra fonte no lugar.
 
 macos.copy.sourceshelp = o que você ativa aqui entra no seu diário.
 
@@ -624,7 +624,7 @@ macos.copy.sourcesrestart = reiniciar agora
 
 macos.copy.sourcesrestartready = permitido. o solstone precisa reiniciar antes que o que está na sua tela possa entrar no seu diário.
 
-macos.copy.sourcesscreendenied = permissão da tela não permitida. o microfone pode funcionar sozinho.
+macos.copy.sourcesscreendenied = acesso à tela não permitido. o microfone pode funcionar sozinho.
 
 macos.copy.sourcessegmentsexplainer = as telas e o áudio que você ativa aqui entram no seu diário em segmentos de cinco minutos. até o seu diário confirmar o recebimento, eles aguardam neste mac. por padrão, a cópia local confirmada é removida.
 
@@ -646,9 +646,9 @@ macos.copy.thesetupcouldntbechecked = não foi possível verificar a configuraç
 
 macos.copy.thismacissetupfora = este mac está configurado para um diário em { $address }, então vincular de novo exige um link de pareamento desse diário. pegue um na página de rede dele e cole abaixo.
 
-macos.copy.tried = tentou { $last }
+macos.copy.tried = tentado: { $last }
 
-macos.copy.triedand = tentou { $value } e { $last }
+macos.copy.triedand = tentados: { $value } e { $last }
 
 macos.copy.yourjournalendedrequestsearlylast.native = o seu diário encerrou{ $slot0 }{ $value0 }{ $slot1 }pedidos antes do fim · último{ $slot2 }{ $value1 }
 
@@ -656,9 +656,9 @@ macos.copy.yourjournalturnedawayrequestsatits.native = o seu diário recusou{ $s
 
 macos.desktopshellmodel.activitycouldntbesavedcheckfreespaceonthismac = não foi possível salvar a atividade. confira o espaço livre neste mac.
 
-macos.desktopshellmodel.activityisstillon = a atividade ainda está ativada.
+macos.desktopshellmodel.activityisstillon = a atividade na tela ainda está ativada.
 
-macos.desktopshellmodel.addthesolstoneextensiontoabrowseronthismac = adicione a extensão do solstone a um navegador neste mac.
+macos.desktopshellmodel.addthesolstoneextensiontoabrowseronthismac = adicione a extensão solstone a um navegador neste mac.
 
 macos.desktopshellmodel.ascreencouldntstart = uma tela não conseguiu iniciar.
 
@@ -716,11 +716,11 @@ macos.desktopshellmodel.notes.plural = { $count ->
 
 macos.desktopshellmodel.nothingyet = nada ainda
 
-macos.desktopshellmodel.notreachingyourjournalrightnow = não chega ao seu diário agora
+macos.desktopshellmodel.notreachingyourjournalrightnow = sem conectar ao seu diário agora
 
 macos.desktopshellmodel.offlinewaiting = offline ·{ $slot0 }{ $value0 }{ $slot1 }aguardando
 
-macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = nos sites que você permite, a extensão do solstone recebe o texto da página e o layout aproximado, e tudo isso entra no seu diário.
+macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = nos sites que você permite, a extensão solstone recebe o texto da página e o layout aproximado, e tudo isso entra no seu diário.
 
 macos.desktopshellmodel.opensettings = abrir configurações
 
@@ -866,7 +866,7 @@ macos.folders.choosefolder = escolher uma pasta
 
 macos.folders.cloud.confirmbody.icloud = ativar isto baixa só os arquivos cujo conteúdo pode entrar. o que corresponde entra no seu diário, e cada cópia baixada é removida deste mac depois. os seus arquivos continuam no iCloud, sem alteração. os downloads aguardam durante o Modo Pouca Energia, no repouso ou numa conexão limitada ou com modo de poucos dados.
 
-macos.folders.cloud.confirmbody.storage = ativar isto baixa só os arquivos cujo conteúdo pode entrar. o que corresponde entra no seu diário, e a cópia baixada fica neste mac até o app de armazenamento liberar a cópia baixada. os seus arquivos continuam no armazenamento na nuvem, sem alteração. os downloads aguardam durante o Modo Pouca Energia, no repouso ou numa conexão limitada ou com modo de poucos dados.
+macos.folders.cloud.confirmbody.storage = ativar isto baixa só os arquivos cujo conteúdo pode entrar. o que corresponde entra no seu diário, e a cópia baixada fica neste mac até o seu app de armazenamento liberá-la. os seus arquivos continuam no armazenamento na nuvem, sem alteração. os downloads aguardam durante o Modo Pouca Energia, no repouso ou numa conexão limitada ou com modo de poucos dados.
 
 macos.folders.cloud.confirmsize = cerca de { $size } para baixar.
 
@@ -891,27 +891,27 @@ macos.folders.cloud.heading.icloud = iCloud
 macos.folders.cloud.heading.storage = armazenamento na nuvem
 
 macos.folders.cloud.hold.lowpower = { $count ->
-    [one] { $count } arquivo aguarda para baixar. em pausa enquanto o Modo Pouca Energia está ativado.
-    [many] { $count } de arquivos aguardam para baixar. em pausa enquanto o Modo Pouca Energia está ativado.
-   *[other] { $count } arquivos aguardam para baixar. em pausa enquanto o Modo Pouca Energia está ativado.
+    [one] { $count } arquivo aguarda download. em pausa enquanto o Modo Pouca Energia está ativado.
+    [many] { $count } de arquivos aguardam download. em pausa enquanto o Modo Pouca Energia está ativado.
+   *[other] { $count } arquivos aguardam download. em pausa enquanto o Modo Pouca Energia está ativado.
 }
 
 macos.folders.cloud.hold.metered = { $count ->
-    [one] { $count } arquivo aguarda para baixar. em pausa numa conexão limitada ou com modo de poucos dados.
-    [many] { $count } de arquivos aguardam para baixar. em pausa numa conexão limitada ou com modo de poucos dados.
-   *[other] { $count } arquivos aguardam para baixar. em pausa numa conexão limitada ou com modo de poucos dados.
+    [one] { $count } arquivo aguarda download. em pausa numa conexão limitada ou com modo de poucos dados.
+    [many] { $count } de arquivos aguardam download. em pausa numa conexão limitada ou com modo de poucos dados.
+   *[other] { $count } arquivos aguardam download. em pausa numa conexão limitada ou com modo de poucos dados.
 }
 
 macos.folders.cloud.hold.offline = { $count ->
-    [one] { $count } arquivo aguarda para baixar. em pausa enquanto offline.
-    [many] { $count } de arquivos aguardam para baixar. em pausa enquanto offline.
-   *[other] { $count } arquivos aguardam para baixar. em pausa enquanto offline.
+    [one] { $count } arquivo aguarda download. em pausa enquanto este mac está offline.
+    [many] { $count } de arquivos aguardam download. em pausa enquanto este mac está offline.
+   *[other] { $count } arquivos aguardam download. em pausa enquanto este mac está offline.
 }
 
 macos.folders.cloud.hold.sleeping = { $count ->
-    [one] { $count } arquivo aguarda para baixar. em pausa enquanto este mac está em repouso.
-    [many] { $count } de arquivos aguardam para baixar. em pausa enquanto este mac está em repouso.
-   *[other] { $count } arquivos aguardam para baixar. em pausa enquanto este mac está em repouso.
+    [one] { $count } arquivo aguarda download. em pausa enquanto este mac está em repouso.
+    [many] { $count } de arquivos aguardam download. em pausa enquanto este mac está em repouso.
+   *[other] { $count } arquivos aguardam download. em pausa enquanto este mac está em repouso.
 }
 
 macos.folders.cloud.offnote.icloud = o conteúdo de arquivos guardados só no iCloud não entra até você ativar isto ou abri-los neste mac.
@@ -920,7 +920,7 @@ macos.folders.cloud.offnote.storage = o conteúdo de arquivos guardados só no a
 
 macos.folders.cloud.onnote.icloud = só são baixados os arquivos cujo conteúdo pode entrar. o que corresponde entra no seu diário, e cada cópia baixada é removida deste mac depois.
 
-macos.folders.cloud.onnote.storage = só são baixados os arquivos cujo conteúdo pode entrar. o que corresponde entra no seu diário, e a cópia baixada fica neste mac até o app de armazenamento liberar a cópia baixada.
+macos.folders.cloud.onnote.storage = só são baixados os arquivos cujo conteúdo pode entrar. o que corresponde entra no seu diário, e a cópia baixada fica neste mac até o seu app de armazenamento liberá-la.
 
 macos.folders.cloud.previewoff.icloud = { $count ->
     [one] mais { $count } está só no iCloud ({ $size })
@@ -968,7 +968,7 @@ macos.folders.estdays = { $count ->
    *[other] { $count } dias
 }
 
-macos.folders.estgloss = arquivos alterados dentro de 5 minutos compartilham um segmento. arquivos só de detalhes não consomem pensamentos.
+macos.folders.estgloss = arquivos alterados num intervalo de 5 minutos compartilham um segmento. arquivos só de detalhes não consomem pensamentos.
 
 macos.folders.estheading = trabalho estimado no seu diário
 
@@ -1044,7 +1044,7 @@ macos.folders.kind.transcripts = transcrições
 
 macos.folders.kind.transcripts.desc = legendas e transcrições salvas.
 
-macos.folders.kindsgoingforward = as alterações nestes tipos valem daqui para a frente. o que já está no seu diário continua.
+macos.folders.kindsgoingforward = as alterações nestes tipos valem daqui para a frente. o que já está no seu diário continua lá.
 
 macos.folders.label = pastas
 
@@ -1066,7 +1066,7 @@ macos.folders.norepeat = itens que já estão no seu diário não são importado
 
 macos.folders.nothinguntilconfirm = nada desta pasta entra até você confirmar.
 
-macos.folders.off = esta pasta está desativada. o que já está no seu diário continua.
+macos.folders.off = esta pasta está desativada. o que já está no seu diário continua lá.
 
 macos.folders.oneintro = enquanto isto está ativado, o app solstone recebe as alterações de { $folder } e as adiciona ao seu diário em segmentos de cinco minutos.
 
@@ -1080,7 +1080,7 @@ macos.folders.overlapbody = arquivos nos dois lugares podem entrar no seu diári
 
 macos.folders.overlapchoose = escolher outra pasta
 
-macos.folders.overlapfact = se sobrepõe a { $other }.
+macos.folders.overlapfact = sobrepõe-se a { $other }.
 
 macos.folders.overlapfolder = sua pasta { $name }
 
@@ -1128,7 +1128,7 @@ macos.folders.photos.scanolder = analisar fotos mais antigas
 
 macos.folders.photos.setupintro = o app solstone analisa os detalhes das fotos primeiro para o seu diário poder contar o que há aqui. nenhuma foto entra até você escolher até onde voltar, no seu diário.
 
-macos.folders.photos.statuschoose = análise concluída. abra o seu diário para ver as contagens e escolher o que chega.
+macos.folders.photos.statuschoose = análise concluída. abra o seu diário para ver as contagens e escolher o que entra.
 
 macos.folders.photos.statuscounts = { $selected ->
     [one] { $inJournal } de { $selectedDisplay } foto escolhida no seu diário
@@ -1154,7 +1154,7 @@ macos.folders.photos.statusoriginals = { $count ->
 
 macos.folders.photos.statuspaused = a seleção de fotos está em pausa. nenhuma foto está entrando.
 
-macos.folders.photos.statusscanning = analisando os detalhes das fotos… nenhuma foto chega durante a análise.
+macos.folders.photos.statusscanning = analisando os detalhes das fotos… nenhuma foto está entrando durante a análise.
 
 macos.folders.photos.statusscanpaused = análise de fotos em pausa. mantenha o app solstone aberto para terminar de analisar os detalhes.
 
@@ -1222,7 +1222,7 @@ macos.folders.refusedstorage = esse app de armazenamento não deixa o app solsto
 
 macos.folders.remove = remover pasta
 
-macos.folders.removebody = nada mais desta pasta vai entrar no seu diário. o que já está no seu diário continua, e nada em { $folder } muda.
+macos.folders.removebody = nada mais desta pasta vai entrar no seu diário. o que já está no seu diário continua lá, e nada em { $folder } muda.
 
 macos.folders.removeheading = remover { $folder } do app solstone?
 
@@ -1230,9 +1230,9 @@ macos.folders.repointfailed = não foi possível mudar para essa pasta. tente no
 
 macos.folders.scopenote = inclui subpastas. downloads incompletos aguardam até terminar. arquivos ocultos são ignorados.
 
-macos.folders.split = { $on } ativado · { $paused } em pausa
+macos.folders.split = ativadas: { $on } · em pausa: { $paused }
 
-macos.folders.stays = o que já está no seu diário continua se você apagar um arquivo da pasta, pausar ou desativar isto.
+macos.folders.stays = o que já está no seu diário continua lá se você excluir um arquivo da pasta, pausar ou desativar isto.
 
 macos.folders.tileprogress = { $folder } · { $done } de { $total } no seu diário
 
@@ -1302,11 +1302,11 @@ macos.local.doorhaveonesub = cole um link de pareamento do seu diário
 
 macos.local.existing = eu já tenho um diário
 
-macos.local.find = abra o painel do seu diário no computador em que ele roda, ou em qualquer dispositivo já pareado com ele.
+macos.local.find = abra o painel do seu diário no computador em que ele está em execução, ou em qualquer dispositivo já pareado com ele.
 
 macos.local.injournal = no seu diário
 
-macos.local.more = num celular, comece por mais.
+macos.local.more = num celular, comece por "mais".
 
 macos.local.range = conecte o seu diário primeiro, para escolher até onde voltar só uma vez.
 
@@ -1410,7 +1410,7 @@ macos.photos.page.alreadygranted = o acesso às fotos já está ativado para o a
 
 macos.photos.page.checkretrying = o app solstone não conseguiu verificar se há fotos novas. ele tenta de novo na próxima verificação.
 
-macos.photos.page.off = as fotos estão desativadas. o que já está no seu diário continua.
+macos.photos.page.off = as fotos estão desativadas. o que já está no seu diário continua lá.
 
 macos.photos.page.progress = { $done } de { $total } fotos verificadas
 
@@ -1430,7 +1430,7 @@ macos.photos.page.whatittakesin = enquanto isto está ativado, o app solstone l�
 
 macos.photos.reason.albumcheck = o seu diário não conseguiu confirmar quais fotos você tirou, então a sincronização de fotos parou em vez de deixar de receber as suas fotos. verifique se há uma atualização do solstone.
 
-macos.photos.reason.checkfailed = o app solstone não conseguiu verificar se há fotos novas. ele tenta de novo na próxima verificação. o que já está no seu diário continua.
+macos.photos.reason.checkfailed = o app solstone não conseguiu verificar se há fotos novas. ele tenta de novo na próxima verificação. o que já está no seu diário continua lá.
 
 macos.photos.reason.declined = o app solstone não consegue ler as suas fotos. ative o solstone nos Ajustes do Sistema para ativar isto.
 
@@ -1438,7 +1438,7 @@ macos.photos.reason.drive = a sua biblioteca de fotos está num disco que não e
 
 macos.photos.reason.journaltooold = aguardando uma atualização do diário.
 
-macos.photos.reason.offlater = o acesso às fotos está desativado nos Ajustes do Sistema, então nada de novo entra deste mac. o que já está no seu diário continua.
+macos.photos.reason.offlater = o acesso às fotos está desativado nos Ajustes do Sistema, então nada de novo entra deste mac. o que já está no seu diário continua lá.
 
 macos.photos.reason.restricted = as fotos estão desativadas para o app solstone por uma restrição neste mac.
 
