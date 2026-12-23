@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - in the solstone app on your mac, lines that count things now read right when there is only one, such as "1 of 1 note in your journal".
 - in languages other than English, lines that count things in the solstone app on your mac, such as how many folders are on or how long a pause has left, now use the right form when there is only one.
+- in languages other than English, the note that a folder overlaps with another folder, your Obsidian vault or your screenshots folder now reads right.
 
 ## [2.0.106] - 2026-12-22
 
