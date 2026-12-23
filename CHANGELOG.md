@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - the solstone app on your mac now does less background work when scanning folders you've added or your Obsidian vault, in settings and the journal window, and while your screen is locked.
 - if your mac hasn't reached your journal for a long time, the solstone app now reconnects on its own once it can reach your journal on your home network or VPN again. before, on some setups it could forget your journal and ask you to pair again.
 - in the solstone app on your mac, lines that count things now read right when there is only one, such as "1 of 1 note in your journal".
-- if you use the solstone app on your mac in another language, lines that count things, such as how many folders are on or how long a pause has left, will read right once their new translations arrive. until then, those lines show in english.
+- in languages other than English, lines that count things in the solstone app on your mac, such as how many folders are on or how long a pause has left, now use the right form when there is only one.
 
 ## [2.0.105] - 2026-12-21
 
