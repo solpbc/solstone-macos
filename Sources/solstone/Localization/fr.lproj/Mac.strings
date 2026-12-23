@@ -27,7 +27,7 @@
 	<key>m6d61636f732e6164646d6f72652e696d706f72742e62726f777365616c6c2e737562</key>
 	<string>journaux intimes, notes, conversations IA, blogs, entraînements et corps, calendrier et audio</string>
 	<key>m6d61636f732e6164646d6f72652e696d706f72742e66616c6c6261636b</key>
-	<string>ouvre ton journal pour parcourir les outils d’importation guidés d’autres apps.</string>
+	<string>ouvre ton journal pour parcourir les outils d’importation guidés pour d’autres apps.</string>
 	<key>m6d61636f732e6164646d6f72652e696d706f72742e66696c652e737562</key>
 	<string>PDF, audio, images, notes ou exports d’apps</string>
 	<key>m6d61636f732e6164646d6f72652e696d706f72742e66696c652e7469746c65</key>
@@ -39,7 +39,7 @@
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6c6f6164696e67</key>
 	<string>chargement des sources du journal…</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6e6f747265616479</key>
-	<string>termine la connexion de ce mac dans ton journal pour ajouter des synchronisations du journal.</string>
+	<string>termine la connexion de ce mac dans "ton journal" pour ajouter des synchronisations du journal.</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573</key>
 	<string>ouvrir les sources dans ton journal</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
@@ -145,7 +145,7 @@
 	<key>m6d61636f732e6170702e66696e69736873657474696e677570696e7468656a6f75726e616c617070</key>
 	<string>termine la configuration dans l’app journal. ton journal apparaîtra ici quand il sera prêt</string>
 	<key>m6d61636f732e6170702e66697273746c617374726570656174</key>
-	<string>⁨%1$@⁩ · début ⁨%2$@⁩ · fin ⁨%3$@⁩ · répétition ⁨%4$@⁩</string>
+	<string>⁨%1$@⁩ · première fois ⁨%2$@⁩ · dernière fois ⁨%3$@⁩ · répétition ⁨%4$@⁩</string>
 	<key>m6d61636f732e6170702e6861676f</key>
 	<string>il y a ⁨%1$@⁩ h</string>
 	<key>m6d61636f732e6170702e696e76616c69646a6f75726e616c61646472657373</key>
@@ -161,7 +161,7 @@
 	<key>m6d61636f732e6170702e6d696e61676f2e6e6174697665</key>
 	<string>il y a ⁨%1$@⁩ min</string>
 	<key>m6d61636f732e6170702e6e6f6163717569726572617661696c61626c65</key>
-	<string>acquisition indisponible</string>
+	<string>impossible d’obtenir l’app journal</string>
 	<key>m6d61636f732e6170702e6e6f7468696e67746f616464796574</key>
 	<string>rien à ajouter pour l’instant</string>
 	<key>m6d61636f732e6170702e6f70656e6a6f75726e616c73657474696e6773</key>
@@ -263,23 +263,23 @@
 	<key>m6d61636f732e636170747572652e726573756d65</key>
 	<string>Impossible de reprendre après ⁨%1$@⁩ : ⁨%2$@⁩</string>
 	<key>m6d61636f732e636170747572652e726573756d657061757365646561646c696e65</key>
-	<string>fin de la pause</string>
+	<string>la fin de la pause</string>
 	<key>m6d61636f732e636170747572652e726573756d6570726f746563746564766964656f636c6561726564</key>
-	<string>fin de la vidéo protégée</string>
+	<string>la fin de la vidéo protégée</string>
 	<key>m6d61636f732e636170747572652e726573756d657265636f76657279</key>
-	<string>récupération</string>
+	<string>la récupération</string>
 	<key>m6d61636f732e636170747572652e726573756d65756e6c6f636b</key>
-	<string>déverrouillage</string>
+	<string>le déverrouillage</string>
 	<key>m6d61636f732e636170747572652e726573756d6575736572</key>
-	<string>action manuelle</string>
+	<string>une action manuelle</string>
 	<key>m6d61636f732e636170747572652e726573756d6577616b65</key>
-	<string>sortie de veille</string>
+	<string>la sortie de veille</string>
 	<key>m6d61636f732e636170747572652e726f746174696f6e74696d656f7574</key>
 	<string>Le délai de rotation du segment a expiré</string>
 	<key>m6d61636f732e636170747572652e73637265656e73686f74</key>
 	<string>Impossible de créer le module de capture d’écran pour l’écran ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e73616d656d6163</key>
-	<string>connexion à ton journal sur ce mac</string>
+	<string>connecté à ton journal sur ce mac</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e7468726f7567686a6f75726e616c</key>
 	<string>la synchronisation peut se connecter via ton journal</string>
 	<key>m6d61636f732e636f70792e6163636573736962696c69747963617574696f6e</key>
@@ -295,7 +295,7 @@
 	<key>m6d61636f732e636f70792e636f6e6e65637465646e6f776c61737470616765</key>
 	<string>connexion active · dernière page ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f70792e636f6e6e6563746564746f</key>
-	<string>connexion à ⁨%1$@⁩</string>
+	<string>connecté à ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f70792e636f756c646e746f70656e74686573746f726570616765696e</key>
 	<string>impossible d’ouvrir la page de la boutique dans ⁨%1$@⁩.</string>
 	<key>m6d61636f732e636f70792e636f756c646e74726570616972</key>
@@ -407,7 +407,7 @@
 	<key>m6d61636f732e636f70792e6d656e7562617273796e63706175736564</key>
 	<string>activé, synchronisation en pause</string>
 	<key>m6d61636f732e636f70792e6d6963726f70686f6e65616c7761797363616c6c6d6f6465</key>
-	<string>réglé sur toujours, ce casque reste en appel, donc ce que tu entends par lui sonne comme un appel.</string>
+	<string>réglé sur toujours, ce casque reste en mode appel, donc ce que tu y entends sonne comme un appel.</string>
 	<key>m6d61636f732e636f70792e6d6963726f70686f6e65696e707574736368616e676564</key>
 	<string>les entrées de cette interface ont changé. choisis une entrée pour ton journal.</string>
 	<key>m6d61636f732e636f70792e6d6963726f70686f6e656c61796f7574756e617661696c61626c65</key>
@@ -455,11 +455,11 @@
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e66696e6973686564</key>
 	<string>l’association ne s’est pas terminée. réessaie.</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e726561636861626c65</key>
-	<string>impossible d’accéder à ton journal sur ce mac. vérifie que l’app journal est ouverte, puis réessaie.</string>
+	<string>impossible de joindre ton journal sur ce mac. vérifie que l’app journal est ouverte, puis réessaie.</string>
 	<key>m6d61636f732e636f70792e73637265656e696e74616b65636f756c646e6f747374617274</key>
-	<string>un écran n’a pas pu démarrer. ouvre les paramètres.</string>
+	<string>impossible de démarrer la réception d’un écran. ouvre les paramètres.</string>
 	<key>m6d61636f732e636f70792e73637265656e696e74616b6573746f70706564</key>
-	<string>un écran ne parvient pas. ouvre les paramètres.</string>
+	<string>rien ne parvient d’un écran. ouvre les paramètres.</string>
 	<key>m6d61636f732e636f70792e73657474696e6773617474656e74696f6e6a6f75726e616c</key>
 	<string>journal à configurer</string>
 	<key>m6d61636f732e636f70792e73657474696e6773617474656e74696f6e7065726d697373696f6e73</key>
@@ -517,7 +517,7 @@
 	<key>m6d61636f732e636f70792e73657474696e67736c6f676578706f72747061727469616c</key>
 	<string>certains logs n’ont pas pu être lus</string>
 	<key>m6d61636f732e636f70792e73657474696e67736c6f676578706f727470726576696577737562736574</key>
-	<string>affichage des %%d entrées les plus récentes sur %%d. enregistrer écrit toutes les entrées.</string>
+	<string>affichage des %%d entrées les plus récentes sur %%d. l’enregistrement écrit toutes les entrées.</string>
 	<key>m6d61636f732e636f70792e73657474696e67736c6f676578706f7274776f726b696e67</key>
 	<string>lecture des logs récents en cours…</string>
 	<key>m6d61636f732e636f70792e73657474696e67736c6f676578706f727477726974656661696c6564</key>
@@ -535,7 +535,7 @@
 	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e6e6f6a6f75726e616c</key>
 	<string>activé · aucun journal</string>
 	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e6e6f747265616368696e67</key>
-	<string>activé · n’atteint pas ton journal</string>
+	<string>activé · ne joint pas ton journal</string>
 	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e6f6273657276696e67</key>
 	<string>activé · joint ton journal</string>
 	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e70726f746563746564766964656f</key>
@@ -575,7 +575,7 @@
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e72656f70656e</key>
 	<string>tu l’as déjà activé ? rouvre solstone</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e77616974696e67</key>
-	<string>en attente que tu actives solstone dans Réglages Système…</string>
+	<string>en attendant que tu actives solstone dans Réglages Système…</string>
 	<key>m6d61636f732e636f70792e73657474696e67737072657265717065726d697373696f6e73</key>
 	<string>tu devras aussi accorder les autorisations →</string>
 	<key>m6d61636f732e636f70792e73657474696e6773736574757067726f75707469746c65</key>
@@ -741,7 +741,7 @@
 	<key>m6d61636f732e636f70792e736f75726365736e6f6e656772616e746564</key>
 	<string>ce que tu as activé n’est pas encore autorisé</string>
 	<key>m6d61636f732e636f70792e736f75726365736e6f6e65726561736f6e</key>
-	<string>l’app ne reçoit rien de nouveau tant que tu ne réactives pas une source. ce qui est déjà conservé n’est pas retenu.</string>
+	<string>l’app ne reçoit rien de nouveau tant que tu ne réactives pas une source. désactiver les sources ne retient pas ce qui est déjà conservé sur ce mac.</string>
 	<key>m6d61636f732e636f70792e736f75726365736e6f6e65726561736f6e32</key>
 	<string>rien n’entre dans ton journal tant que tu ne réactives pas une source.</string>
 	<key>m6d61636f732e636f70792e736f75726365736f70656e616374696f6e</key>
@@ -779,21 +779,21 @@
 	<key>m6d61636f732e64617368626f6172646c6f636b2e62726f77736572</key>
 	<string>dans ton navigateur, le verrouillage exige un code PIN du journal.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e64697361626c65</key>
-	<string>désactiver le verrouillage ici</string>
+	<string>désactiver le verrouillage du tableau de bord sur ce mac</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e656e61626c65</key>
-	<string>activer le verrouillage ici</string>
+	<string>activer le verrouillage du tableau de bord sur ce mac</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e68656164696e67</key>
-	<string>verrouillage</string>
+	<string>verrouillage du tableau de bord</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e6c6f636b6564</key>
-	<string>tableau de bord verrouillé</string>
+	<string>le tableau de bord de ton journal est verrouillé</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e6e6f7465</key>
-	<string>activé pour la fenêtre du journal dans l’app solstone sur ce mac. utilise Touch ID, l’apple watch ou le mot de passe mac. dans ton navigateur, il faut un code PIN du journal.</string>
+	<string>activé pour la fenêtre du journal dans l’app solstone sur ce mac. il se déverrouille avec Touch ID, l’apple watch ou le mot de passe de ton mac. les pages ouvertes dans ton navigateur ne se verrouillent que si tu définis aussi un code PIN du journal.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e6e6f74652e6e6f746f7563686964</key>
 	<string>activé pour la fenêtre du journal dans l’app solstone sur ce mac. utilise le mot de passe de ton mac. les pages ouvertes dans ton navigateur ne se verrouillent que si tu définis aussi un code PIN du journal.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e70617373776f7264</key>
-	<string>mot de passe du mac</string>
+	<string>déverrouiller avec le mot de passe du mac</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e706175736564</key>
-	<string>verrouillage du tableau de bord activé, sans mot de passe sur ce mac. cette app ne peut pas le verrouiller. ton code PIN du journal fonctionne toujours s’il est défini. configure un mot de passe dans Réglages Système ou désactive ici.</string>
+	<string>verrouillage du tableau de bord activé, mais ce mac n’a pas de mot de passe d’ouverture de session pour l’instant. cette app ne peut donc pas le verrouiller. ton code PIN du journal le verrouille toujours, si tu en as défini un. configure un mot de passe dans Réglages Système ou désactive le verrouillage ici.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7265747279</key>
 	<string>non déverrouillé. réessaie.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e73657474696e6773</key>
@@ -803,13 +803,13 @@
 	<key>m6d61636f732e64617368626f6172646c6f636b2e746f67676c656661696c6564</key>
 	<string>impossible de modifier le verrouillage du tableau de bord. réessaie.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e746f756368</key>
-	<string>Touch ID ou mot de passe du mac</string>
+	<string>déverrouiller avec Touch ID ou le mot de passe du mac</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7475726e6f6666</key>
 	<string>désactiver le verrouillage du tableau de bord</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e756e617661696c61626c65</key>
 	<string>déverrouillage indisponible. réessaie ou ouvre Réglages Système.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e756e6c6f636b</key>
-	<string>déverrouiller le tableau</string>
+	<string>déverrouiller le tableau de bord de ton journal</string>
 	<key>m6d61636f732e6465636b2e646973636f766572792e65796562726f77</key>
 	<string>trouvé sur ce mac</string>
 	<key>m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6f6e65</key>
@@ -1149,7 +1149,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6865616c7468756e73697a6564</key>
 	<string>tout le fichier part vers ton journal pour le traitement d’importation. ton journal le conserve une heure pour te laisser prévisualiser et confirmer avant d’ajouter quoi que ce soit, puis supprime automatiquement la copie envoyée dès la fin du traitement.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c666f6c646572</key>
-	<string>ce Mac regroupe les entrées, photos et fichiers audio de ce dossier en un seul export vers ton journal pour le traitement d’importation, en convertissant les photos si besoin. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.</string>
+	<string>ce mac regroupe les entrées, photos et fichiers audio de ce dossier en un seul export vers ton journal pour le traitement d’importation, en convertissant les photos si besoin. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a697073697a6564</key>
 	<string>ce mac regroupe les entrées, photos et fichiers audio de ce fichier de ⁨%1$@⁩ en un seul export pour ton journal pour le traitement d’importation, en convertissant les photos si besoin. s’il ne s’agit pas d’un export Apple Journal ou qu’il ne peut pas être regroupé, rien ne va dans ton journal. ton journal vérifie l’export et retire automatiquement la copie téléversée une fois l’importation terminée.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a6970756e73697a6564</key>
@@ -1205,7 +1205,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736233</key>
 	<string>ignore les fichiers présents uniquement dans le cloud, les téléchargements en cours, les fichiers cachés, les liens et les archives chiffrées ou illisibles.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736234</key>
-	<string>reste séparée de tes dossiers synchronisés ; désactiver la vérification les laisse intacts.</string>
+	<string>reste séparée de tes dossiers synchronisés ; désactiver la vérification les laisse intacts.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c73746f67676c65</key>
 	<string>ce que regarde la vérification</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6469736d6973736564746f67676c65</key>
@@ -1243,13 +1243,13 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646b656570626c6f67676572</key>
 	<string>export Google Keep et Blogger possible</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d61636a6f75726e616c70616972</key>
-	<string>un dossier et un fichier ZIP ont tous deux été trouvés ici. choisis-en un à importer ; l’app solstone ne peut pas savoir si leur contenu est identique.</string>
+	<string>un dossier et un fichier ZIP ont tous deux été trouvés ici. choisis-en un à importer ; l’app solstone ne peut pas savoir si leur contenu est identique.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d65746173697a6564</key>
 	<string>⁨%1$@⁩ · ⁨%2$@⁩ · ⁨%3$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d657461756e73697a6564</key>
 	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617467656d696e69</key>
-	<string>ZIP mixte · choisir cet élément envoie tout le fichier vers ton journal pour le traitement d’importation ; ton journal supprime la copie envoyée une fois terminé, sauf si garder les fichiers d’origine est activé pour Gemini.</string>
+	<string>ZIP mixte · choisir cet élément envoie tout le fichier vers ton journal pour le traitement d’importation ; ton journal supprime la copie envoyée une fois terminé, sauf si garder les fichiers d’origine est activé pour Gemini.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c626c6f67676572</key>
 	<string>analyser les photos fonctionne sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Blogger, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seul Blogger est importé.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c6b656570</key>
@@ -1263,7 +1263,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f7465736b656570626c6f67676572</key>
 	<string>ZIP mixte · si tu choisis cet élément, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep et Blogger, jamais Google Photos, et ton journal supprime la copie envoyée une fois terminé.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574</key>
-	<string>ZIP mixte · choisir cet élément envoie tout le fichier vers ton journal pour le traitement d’importation ; ton journal supprime la copie envoyée une fois terminé.</string>
+	<string>ZIP mixte · choisir cet élément envoie tout le fichier vers ton journal pour le traitement d’importation ; ton journal supprime la copie envoyée une fois terminé.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6e65766572636865636b6564</key>
 	<string>pas encore vérifié</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65616363657373</key>
@@ -1277,9 +1277,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f746865727375626e6f7465</key>
 	<string>les vérifications répétées restent sur ⁨%1$@⁩.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f7665726c61706f6e6574696d65</key>
-	<string>⁨%1$@⁩ est aussi synchronisé dans dossiers. la recherche d’exports ici est séparée et laisse la synchronisation dans dossiers intacte.</string>
+	<string>⁨%1$@⁩ est aussi synchronisé dans "dossiers". la recherche d’exports ici est séparée et laisse la synchronisation dans "dossiers" intacte.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f7665726c6170726570656174</key>
-	<string>⁨%1$@⁩ est aussi synchronisé dans dossiers. la recherche d’exports ici est séparée ; désactiver cette option le laisse synchronisé dans dossiers.</string>
+	<string>⁨%1$@⁩ est aussi synchronisé dans "dossiers". la recherche d’exports ici est séparée ; désactiver cette option le laisse synchronisé dans "dossiers".</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6563686970</key>
 	<string>trop volumineux</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6564657461696c73697a6564</key>
@@ -1337,17 +1337,17 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656e61626c65</key>
 	<string>continuer à vérifier ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e68656164696e67</key>
-	<string>continuer à vérifier ⁨%1$@⁩ ?</string>
+	<string>continuer à vérifier ⁨%1$@⁩ ?</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6d617463686573</key>
-	<string>l’app solstone peut vérifier de nouveau ⁨%1$@⁩ à son démarrage, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici. les résultats de cette vérification restent tels quels ; seuls les nouveaux exports qui arrivent ensuite affichent un nombre sur importation.</string>
+	<string>l’app solstone peut vérifier de nouveau ⁨%1$@⁩ à son démarrage, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici. les résultats de cette vérification restent tels quels ; seuls les nouveaux exports qui arrivent ensuite affichent un nombre sur importation.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6e6f746e6f77</key>
 	<string>pas maintenant</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f706564656661756c74</key>
-	<string>vérifie ⁨%1$@⁩ pour trouver des exports que ton journal peut importer. la vérification lit les noms de fichiers, ainsi que les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé présent, y compris les ZIP sans rapport ; le contenu des entrées reste fermé, et rien ne part vers ton journal tant que tu ne choisis pas un élément.</string>
+	<string>vérifie ⁨%1$@⁩ pour trouver des exports que ton journal peut importer. la vérification lit les noms de fichiers, ainsi que les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé présent, y compris les ZIP sans rapport ; le contenu des entrées reste fermé, et rien ne part vers ton journal tant que tu ne choisis pas un élément.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f70656d616e75616c</key>
-	<string>choisis un dossier local à vérifier pour trouver des exports que ton journal peut importer. la vérification lit les noms de fichiers, ainsi que les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé présent, y compris les ZIP sans rapport ; le contenu des entrées reste fermé, et rien ne part vers ton journal tant que tu ne choisis pas un élément.</string>
+	<string>choisis un dossier local à vérifier pour trouver des exports que ton journal peut importer. la vérification lit les noms de fichiers, ainsi que les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé présent, y compris les ZIP sans rapport ; le contenu des entrées reste fermé, et rien ne part vers ton journal tant que tu ne choisis pas un élément.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564626f6479</key>
-	<string>l’app solstone ignore les fichiers cloud pour qu’aucun téléchargement ne se déclenche tout seul, ainsi que les téléchargements en cours, les liens, les éléments cachés, les fichiers ZIP chiffrés ou illisibles, les archives dépassant la limite de liste et les éléments restants si un très grand dossier atteint la limite de vérification.</string>
+	<string>l’app solstone ignore les fichiers présents uniquement dans le cloud pour qu’aucun téléchargement ne se déclenche tout seul, ainsi que les téléchargements en cours, les liens, les éléments cachés, les fichiers ZIP chiffrés ou illisibles, les archives dépassant la limite de liste et les éléments restants si un très grand dossier atteint la limite de vérification.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b69707065646c696d6974</key>
 	<string>certains éléments dans ⁨%1$@⁩ n’ont pas pu être vérifiés.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564746f67676c65</key>
@@ -1355,7 +1355,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c697467756964616e6365</key>
 	<string>pour importer proprement, demande un export Google Takeout plus petit contenant uniquement le produit voulu.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73746f70706564</key>
-	<string>vérification de ⁨%1$@⁩ arrêtée ; ses suggestions et éléments masqués enregistrés ont été effacés. les importations déjà choisies ne sont pas touchées.</string>
+	<string>vérification de ⁨%1$@⁩ arrêtée ; ses suggestions et éléments masqués enregistrés ont été effacés. les importations déjà choisies ne sont pas touchées.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73746f707065646d61636e6f7465</key>
 	<string>cela oublie le dossier dans l’app solstone sans modifier Fichiers et dossiers dans Réglages Système.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e737769746368626f6479</key>
@@ -1363,11 +1363,11 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e737769746368636f6e6669726d</key>
 	<string>changer de dossier</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73776974636868656164696e67</key>
-	<string>passer les vérifications répétées sur ⁨%1$@⁩ ?</string>
+	<string>passer les vérifications répétées sur ⁨%1$@⁩ ?</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7377697463686b656570</key>
 	<string>garder ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e786467686f6d65</key>
-	<string>aucun dossier Téléchargements séparé n’est défini sur cet ordinateur. l’app solstone ne vérifiera pas tout ton dossier personnel ; choisis plutôt un dossier précis.</string>
+	<string>aucun dossier Téléchargements séparé n’est défini sur cet ordinateur. l’app solstone ne vérifiera pas tout ton dossier personnel ; choisis plutôt un dossier précis.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e65787069726564</key>
 	<string>expiré</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e66696c6573</key>
@@ -1763,7 +1763,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e73656c656374696e6768656164696e67</key>
 	<string>sélection des photos mémorables en cours avec ton journal…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e617474656e74696f6e</key>
-	<string>photos Google Takeout · ouvre "importation" pour voir pourquoi</string>
+	<string>photos Google Takeout · ouvre "importer" pour voir pourquoi</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e706175736564</key>
 	<string>photos Google Takeout</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e726576696577</key>
@@ -1821,9 +1821,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e796f75726a6f75726e616c73746f70706564616363657074696e6774686973646576696365696d706f72747377</key>
 	<string>ton journal n’accepte plus cet appareil. les importations restent en attente ici jusqu’à ce que tu associes de nouveau cet appareil.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6368726f6d652e636c6f736564</key>
-	<string>fermé</string>
+	<string>fermée</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6368726f6d652e6f70656e</key>
-	<string>ouvert</string>
+	<string>ouverte</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6368726f6d652e73696465626172</key>
 	<string>barre latérale</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6163746976697479636f756c646e7462657361766564636865636b6672656573706163656f6e746869736d6163</key>
@@ -1835,7 +1835,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6173637265656e636f756c646e747374617274</key>
 	<string>un écran n’a pas pu démarrer.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6173637265656e69736e74636f6d696e677468726f756768</key>
-	<string>un écran ne parvient pas.</string>
+	<string>les données d’un écran n’arrivent pas.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e617564696f</key>
 	<string>audio</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e62726f77736572706167657373746172746f6e6365796f7570616972746869736d616377697468616a6f75726e</key>
@@ -1879,7 +1879,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73657474696e677570</key>
 	<string>configuration en cours</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73696e6365</key>
-	<string>⁨%1$@⁩, depuis ⁨%2$@⁩</string>
+	<string>⁨%1$@⁩, depuis le ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63626c6f636b6564</key>
 	<string>ton journal n’accepte pas de nouveaux éléments pour l’instant</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
@@ -1957,7 +1957,7 @@
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e737461747573</key>
 	<string>état</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e7468697372656d6f766573746865636f70796f6e74686973646576696365736f77686174796f75726a6f75726e</key>
-	<string>cela supprime la copie sur cet appareil. ce que ton journal n’a pas reçu n’y arrivera pas.</string>
+	<string>cette action retire la copie de cet appareil. ce que ton journal n’a pas reçu n’y arrivera pas.</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e756e7772697474656e72656d6f76656661696c6564</key>
 	<string>impossible de retirer cette copie de cet appareil. réessaie.</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e676f6e74686973646576696365</key>
@@ -1989,7 +1989,7 @@
 	<key>m6d61636f732e666f6c646572732e63686f6f7365666f6c646572</key>
 	<string>choisir un dossier</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e69636c6f7564</key>
-	<string>activer cette option télécharge seulement les fichiers dont le contenu pourrait être reçu. ce qui correspond va dans ton journal, puis chaque copie téléchargée est supprimée de ce mac. tes fichiers restent dans iCloud, sans modification. les téléchargements attendent en mode économie d’énergie, en veille ou sur une connexion limitée ou en mode Faibles données.</string>
+	<string>activer cette option télécharge seulement les fichiers dont le contenu pourrait être reçu. ce qui correspond va dans ton journal, puis chaque copie téléchargée est retirée de ce mac. tes fichiers restent dans iCloud, sans modification. les téléchargements attendent en mode économie d’énergie, en veille ou sur une connexion limitée ou en mode Faibles données.</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e73746f72616765</key>
 	<string>activer cette option télécharge seulement les fichiers dont le contenu pourrait être reçu. ce qui correspond va dans ton journal. la copie téléchargée reste sur ce mac jusqu’à ce que ton app de stockage la libère. tes fichiers restent dans le stockage cloud, sans modification. les téléchargements attendent en mode économie d’énergie, en veille ou sur une connexion limitée ou en mode Faibles données.</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d73697a65</key>
@@ -2007,7 +2007,7 @@
 	<key>m6d61636f732e666f6c646572732e636c6f75642e6f66666e6f74652e73746f72616765</key>
 	<string>le contenu des fichiers stockés uniquement dans le stockage cloud ne peut pas être reçu avant que tu actives cette option ou que tu ouvres ces fichiers sur ce mac.</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e69636c6f7564</key>
-	<string>seuls les fichiers dont le contenu pourrait être reçu sont téléchargés. ce qui correspond va dans ton journal, puis chaque copie téléchargée est supprimée de ce mac.</string>
+	<string>seuls les fichiers dont le contenu pourrait être reçu sont téléchargés. ce qui correspond va dans ton journal, puis chaque copie téléchargée est retirée de ce mac.</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e73746f72616765</key>
 	<string>seuls les fichiers dont le contenu pourrait être reçu sont téléchargés. ce qui correspond va dans ton journal. la copie téléchargée reste sur ce mac jusqu’à ce que ton app de stockage la libère.</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e69636c6f7564</key>
@@ -2379,7 +2379,7 @@
 	<key>m6d61636f732e6d6967726174696f6e2e636865636b696e677468656a6f75726e616c617070</key>
 	<string>vérification de l’app journal en cours</string>
 	<key>m6d61636f732e6d6967726174696f6e2e636865636b696e6774686573617665646a6f75726e616c6b6579</key>
-	<string>vérification de la clé de journal enregistrée en cours</string>
+	<string>vérification en cours de la clé de journal enregistrée</string>
 	<key>m6d61636f732e6d6967726174696f6e2e636f756c646e7466696e646170706c69636174696f6e73736f6c73746f6e656469646e6f74</key>
 	<string>impossible de trouver /Applications. solstone n’a pas modifié le lien avec ton journal.</string>
 	<key>m6d61636f732e6d6967726174696f6e2e67657474696e676a6f75726e616c7265616479</key>
@@ -2429,11 +2429,11 @@
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c6d616b657375726569747372756e6e696e677468656e</key>
 	<string>impossible de joindre ton journal. vérifie qu’il est en cours d’exécution, puis réessaie.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f63616c6e6574776f726b61636365737369736f6666</key>
-	<string>l’accès au réseau local est désactivé pour l’app solstone. elle n’a donc pas pu accéder à ton journal. active solstone dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessaie.</string>
+	<string>l’accès au réseau local est désactivé pour l’app solstone. elle n’a donc pas pu joindre ton journal. active solstone dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessaie.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f7374746865636f6e6e656374696f6e746f796f75726a6f75726e616c6265666f72656974616e7377657265</key>
 	<string>la connexion à ton journal s’est coupée avant sa réponse. réessaie.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e67636f756c646e747265616368796f75726a6f75726e616c636865636b796f7572636f6e6e6563</key>
-	<string>impossible d’accéder à ton journal pour l’associer. vérifie ta connexion et réessaie.</string>
+	<string>impossible de joindre ton journal pour l’associer. vérifie ta connexion et réessaie.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e67636f756c646e7473746172746f6e746869736d6163747279616761696e</key>
 	<string>l’association n’a pas pu démarrer sur ce mac. réessaie.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b61646472657373747970656973756e737570706f72746564</key>
@@ -2521,7 +2521,7 @@
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6465636c696e6564</key>
 	<string>l’app solstone ne peut pas lire tes photos. active solstone dans Réglages Système pour activer cette source.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6472697665</key>
-	<string>ta photothèque se trouve sur un disque qui n’est pas connecté. les photos arriveront de nouveau depuis ce mac dès son retour.</string>
+	<string>ta photothèque se trouve sur un disque qui n’est pas connecté. les photos arriveront de nouveau depuis ce mac dès que le disque sera reconnecté.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6a6f75726e616c746f6f6f6c64</key>
 	<string>en attente d’une mise à jour du journal.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6f66666c61746572</key>
@@ -2559,7 +2559,7 @@
 	<key>m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65</key>
 	<string>impossible d’ouvrir ta photothèque.</string>
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e626f6479</key>
-	<string>cela arrête les photos pour ton journal et retire les détails de la bibliothèque analysée. les photos déjà dans ton journal y restent, et rien ne change dans ta photothèque.</string>
+	<string>cela arrête les photos pour ton journal et retire les détails de la photothèque analysée. les photos déjà dans ton journal y restent, et rien ne change dans ta photothèque.</string>
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e7469746c65</key>
 	<string>désactiver les photos ?</string>
 	<key>m6d61636f732e73637265656e73686f742e616363657373746f796f7572666f6c646572</key>
@@ -2868,7 +2868,7 @@ fichiers : ~/Library/Application Support/Solstone/captures/
 logs : /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h
 adresse de ton journal : ⁨%3$@⁩
 
-si la réception ne tourne pas, vérifie accueil.
+si la réception ne tourne pas, vérifie l’accueil.
 si la synchronisation ne se fait pas, vérifie ton journal.
 source : https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e746869736a6f75726e616c646f65736e7468617665686973746f7279796574</key>
@@ -2886,7 +2886,7 @@ source : https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273616e64736f756e64</key>
 	<string>activer les bannières et les sons</string>
 	<key>m6d61636f732e73657474696e67732e756e6c6f636b746869736d6163746f6f70656e6974</key>
-	<string>déverrouille ce mac pour l’ouvrir.</string>
+	<string>déverrouille ce mac pour ouvrir l’historique.</string>
 	<key>m6d61636f732e73657474696e67732e756e73796e6365647365676d656e74736172656e6576657264656c65746564</key>
 	<string>les segments non synchronisés ne sont jamais supprimés.</string>
 	<key>m6d61636f732e73657474696e67732e757064617465796f75726a6f75726e616c746f726561646e6f74696669636174696f6e686973746f7279</key>
@@ -2942,7 +2942,7 @@ source : https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e63656d75736963696e636f6d7075746572736f756e64</key>
 	<string>couper la musique dans le son de l’ordinateur</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e636573706f7274696f6e736f66636f6d7075746572736f756e6477686572656d7573696369736465</key>
-	<string>coupe les passages du son de l’ordinateur où de la musique est détectée sans parole.</string>
+	<string>cette option coupe les passages du son de l’ordinateur où de la musique est détectée sans que personne ne parle.</string>
 	<key>m6d61636f732e73657474696e6773766965772e746869736e65656473736f6c73746f6e65757365736974746f7265616474686577696e646f777469746c657374</key>
 	<string>cette option requiert ⁨%1$@⁩. solstone s’en sert pour lire les titres de fenêtres que ces navigateurs fournissent aux outils d’accessibilité et vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité. activer cette option déclenche la demande d’autorisation.</string>
 	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e61736b73666f72736f6c73746f6e65757365736974746f726561647468657365</key>
@@ -3054,7 +3054,7 @@ source : https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e7465726d696e616c2e68656c7065726661696c6564</key>
 	<string>la réception du terminal s’est arrêtée et n’a pas pu redémarrer toute seule.</string>
 	<key>m6d61636f732e7465726d696e616c2e6d6f76656661696c6564</key>
-	<string>impossible de déplacer solstone for tmux pour l’instant. réessaie.</string>
+	<string>impossible de déplacer solstone pour tmux pour l’instant. réessaie.</string>
 	<key>m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070</key>
 	<string>transférer solstone pour tmux dans cette app</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e646966666572656e746a6f75726e616c</key>
@@ -3086,7 +3086,7 @@ source : https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e756e6b6e6f776e</key>
 	<string>raison indisponible</string>
 	<key>m6d61636f732e7465726d696e616c2e756e7265616461626c65</key>
-	<string>impossible de lire l’enregistrement du déplacement de solstone for tmux. contacte l’assistance et ne le supprime pas.</string>
+	<string>impossible de lire l’enregistrement du déplacement de solstone pour tmux. contacte l’assistance et ne le supprime pas.</string>
 	<key>m6d61636f732e7465726d696e616c636f6e74696e75697479706c616e2e737461747573</key>
 	<string>état ⁨%1$@⁩</string>
 	<key>m6d61636f732e7465726d696e616c74616b656f7665722e6a6f75726e616c756e726561636861626c65</key>
@@ -3286,7 +3286,7 @@ pour les commandes du journal, choisis "ouvrir le terminal d’administration" d
 	<key>m6d61636f732e7569636f70792e636f6d7075746572736f756e64</key>
 	<string>son de l’ordinateur</string>
 	<key>m6d61636f732e7569636f70792e636f707974686566756c6c6c696e6b66726f6d796f757263686174616e646f70656e6974616761696e</key>
-	<string>copie le lien complet de ta conversation et rouvre-le.</string>
+	<string>copie le lien complet depuis ta discussion et rouvre-le.</string>
 	<key>m6d61636f732e7569636f70792e65646765</key>
 	<string>Edge</string>
 	<key>m6d61636f732e7569636f70792e66697265666f78</key>

@@ -128,7 +128,7 @@
 	<key>m6d61636f732e757064617465732e6c6f6f6b696e67666f727468656c617465737476657273696f6e6e6f77</key>
 	<string>recherche de la dernière version en cours.</string>
 	<key>m6d61636f732e757064617465732e6e6f75736167656461746169736576657273656e74757064617465</key>
-	<string>les vérifications récupèrent des fichiers de mise à jour signés sur updates.solstone.app et laissent des logs serveur ordinaires, comme la visite d’un site web. aucune donnée d’utilisation n’est envoyée.</string>
+	<string>les vérifications de mises à jour récupèrent des fichiers de mise à jour signés sur updates.solstone.app et laissent des logs serveur ordinaires, comme la visite d’un site web. aucune donnée d’utilisation n’est envoyée.</string>
 	<key>m6d61636f732e757064617465732e6f66646f776e6c6f61646564</key>
 	<string>⁨%1$@⁩ téléchargés sur ⁨%2$@⁩.</string>
 	<key>m6d61636f732e757064617465732e707265706172696e67746865646f776e6c6f61646564757064617465</key>
@@ -156,7 +156,7 @@
 	<key>m6d61636f732e757064617465732e76657273696f6e6973617661696c61626c65</key>
 	<string>la version ⁨%1$@⁩ est disponible</string>
 	<key>m6d61636f732e757064617465732e77616974696e67666f7274686575706461746572746f66696e697368</key>
-	<string>fin de l’outil de mise à jour</string>
+	<string>en attente : l’outil de mise à jour n’a pas encore terminé</string>
 	<key>m6d61636f732e757064617465732e7765636f756c646e74636865636b72696768746e6f77</key>
 	<string>on n’a pas pu vérifier pour l’instant.</string>
 	<key>m6d61636f732e757064617465732e7765636f756c646e74636865636b72696768746e6f7776657273696f6e</key>

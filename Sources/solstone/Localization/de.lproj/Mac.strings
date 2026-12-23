@@ -39,7 +39,7 @@
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6c6f6164696e67</key>
 	<string>Journal-Quellen werden geladen…</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6e6f747265616479</key>
-	<string>schließ die Verbindung dieses Macs unter deinem Journal ab, um Journal-Abgleiche hinzuzufügen.</string>
+	<string>schließ die Verbindung dieses Macs unter "dein Journal" ab, um Journal-Abgleiche hinzuzufügen.</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573</key>
 	<string>Quellen in deinem Journal öffnen</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
@@ -183,7 +183,7 @@
 	<key>m6d61636f732e6170702e7265616479</key>
 	<string>⁨%1$@⁩: bereit</string>
 	<key>m6d61636f732e6170702e72656c696e6b696e6a6f75726e616c73657474696e6773746f726573756d65</key>
-	<string>verknüpfe in den Journal-Einstellungen neu, um den Abgleich fortzusetzen.</string>
+	<string>stelle die Verknüpfung in den Journal-Einstellungen neu her, um den Abgleich fortzusetzen.</string>
 	<key>m6d61636f732e6170702e726570616972656461746c61756e6368</key>
 	<string>⁨%1$@⁩: beim Start repariert</string>
 	<key>m6d61636f732e6170702e7365676d656e74736f6e746869736d6163</key>
@@ -539,7 +539,7 @@
 	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e6f6273657276696e67</key>
 	<string>an · dein Journal erreichbar</string>
 	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e70726f746563746564766964656f</key>
-	<string>pausiert für geschütztes Video</string>
+	<string>pausiert bei geschütztem Video</string>
 	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e73617665646c6f63616c6c79</key>
 	<string>an · auf diesem Mac gespeichert, dein Journal gerade nicht erreichbar</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73636865636b737461747573</key>
@@ -669,9 +669,9 @@
 	<key>m6d61636f732e636f70792e736574757077656c636f6d65686561646c696e65</key>
 	<string>willkommen bei solstone.</string>
 	<key>m6d61636f732e636f70792e73686f72746375746572726f72636d646f726374726c</key>
-	<string>nutze Befehl oder Control mit einer weiteren Taste.</string>
+	<string>nutze die Befehls- oder Control-Taste mit einer weiteren Taste.</string>
 	<key>m6d61636f732e636f70792e73686f72746375746572726f72636f6e666c696374</key>
-	<string>dieses Tastaturkürzel verwendet der Mac. wähle ein anderes.</string>
+	<string>dieses Tastaturkürzel wird von macOS verwendet. wähle ein anderes.</string>
 	<key>m6d61636f732e636f70792e73686f72746375746572726f72756e617661696c61626c65</key>
 	<string>dieses Tastaturkürzel ist nicht verfügbar. wähle ein anderes.</string>
 	<key>m6d61636f732e636f70792e73686f72746375746d656e757265636f76657279</key>
@@ -689,9 +689,9 @@
 	<key>m6d61636f732e636f70792e736f757263657362726f7773657263616e6e6f747374617274</key>
 	<string>Browserseiten: Start gerade nicht möglich.</string>
 	<key>m6d61636f732e636f70792e736f757263657362726f7773657264656c69766572796661696c6564</key>
-	<string>auf diesem Mac behalten, dein Journal gerade nicht erreichbar</string>
+	<string>auf diesem Mac behalten, es kommt gerade nicht in deinem Journal an</string>
 	<key>m6d61636f732e636f70792e736f757263657362726f77736572646973636172646661696c6564</key>
-	<string>das Verwerfen ist nicht gelungen. der Rest ist noch auf diesem Mac.</string>
+	<string>das Verwerfen konnte nicht abgeschlossen werden. der Rest ist noch auf diesem Mac.</string>
 	<key>m6d61636f732e636f70792e736f757263657362726f77736572647261696e696e67</key>
 	<string>Browserseiten sind aus. aus deinen Browsern wird nichts Neues entgegengenommen. was schon auf diesem Mac gespeichert ist, kann weiter gesendet werden.</string>
 	<key>m6d61636f732e636f70792e736f757263657362726f7773657266756c6c</key>
@@ -711,7 +711,7 @@
 	<key>m6d61636f732e636f70792e736f757263657362726f777365726e65776572657874656e73696f6e</key>
 	<string>die solstone-Erweiterung in einem Browser braucht eine neuere solstone-App. schau unter Aktualisierungen.</string>
 	<key>m6d61636f732e636f70792e736f757263657362726f77736572706175736564</key>
-	<string>pausiert mit dem Rest der solstone-App, außer wenn die solstone-Erweiterung so eingestellt ist, dass sie weiterläuft. pausieren hält nicht zurück, was schon entgegengenommen wurde.</string>
+	<string>pausiert mit dem Rest der solstone-App, außer wenn die solstone-Erweiterung so eingestellt ist, dass sie weiterläuft. das Pausieren hält nicht zurück, was schon entgegengenommen wurde.</string>
 	<key>m6d61636f732e636f70792e736f757263657362726f77736572726567697374726174696f6e62726f6b656e</key>
 	<string>deine Browser finden die solstone-App auf diesem Mac nicht.</string>
 	<key>m6d61636f732e636f70792e736f757263657362726f777365727361666172696f6666</key>
@@ -753,7 +753,7 @@
 	<key>m6d61636f732e636f70792e736f757263657373637265656e64656e696564</key>
 	<string>Bildschirmberechtigung nicht gewährt. das Mikrofon kann allein laufen.</string>
 	<key>m6d61636f732e636f70792e736f75726365737365676d656e74736578706c61696e6572</key>
-	<string>Bildschirmdaten und Ton, die du hier einschaltest, gehen in Fünf-Minuten-Segmenten in dein Journal. bis dein Journal den Empfang bestätigt bleiben sie auf diesem Mac. die bestätigte lokale Kopie wird standardmäßig entfernt.</string>
+	<string>Bildschirmdaten und Ton, die du hier einschaltest, gehen in Fünf-Minuten-Segmenten in dein Journal. bis dein Journal den Empfang bestätigt, bleiben sie auf diesem Mac. die bestätigte lokale Kopie wird standardmäßig entfernt.</string>
 	<key>m6d61636f732e636f70792e736f7572636573756e617661696c61626c65</key>
 	<string>die Quelle, die du eingeschaltet hast, ist nicht gestartet</string>
 	<key>m6d61636f732e636f70792e736f7572636573756e617661696c61626c65726561736f6e</key>
@@ -761,7 +761,7 @@
 	<key>m6d61636f732e636f70792e737465706f66</key>
 	<string>Schritt ⁨%1$@⁩ von ⁨%2$@⁩</string>
 	<key>m6d61636f732e636f70792e74686561707069736e74617661696c61626c65</key>
-	<string>App ist nicht verfügbar</string>
+	<string>die App ist nicht verfügbar</string>
 	<key>m6d61636f732e636f70792e74686561707073636f6e6e656374696f6e636f756c646e746265</key>
 	<string>die Verbindung der App konnte nicht geprüft werden</string>
 	<key>m6d61636f732e636f70792e7468656170707366696c6573636f756c646e746265</key>
@@ -771,7 +771,7 @@
 	<key>m6d61636f732e636f70792e7468657365747570636f756c646e746265636865636b6564</key>
 	<string>die Ersteinrichtung konnte nicht geprüft werden</string>
 	<key>m6d61636f732e636f70792e746869736d616369737365747570666f7261</key>
-	<string>dieser Mac ist für ein Journal unter ⁨%1$@⁩ eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus dessen Ansicht Netzwerk. füge ihn unten ein.</string>
+	<string>dieser Mac ist für ein Journal unter ⁨%1$@⁩ eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus dessen Netzwerkansicht. füge ihn unten ein.</string>
 	<key>m6d61636f732e636f70792e7472696564</key>
 	<string>versucht ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f70792e7472696564616e64</key>
@@ -789,7 +789,7 @@
 	<key>m6d61636f732e64617368626f6172646c6f636b2e6e6f7465</key>
 	<string>für das Journal-Fenster in der solstone-App auf diesem Mac an. nutzt Touch ID, Apple Watch oder dein Mac-Passwort. im Browser geöffnete Seiten sind nur gesperrt, wenn du auch eine Journal-PIN festlegst.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e6e6f74652e6e6f746f7563686964</key>
-	<string>an für das Journal-Fenster in der solstone-App auf diesem Mac. nutzt dein Mac-Passwort. Seiten, die in deinem Browser geöffnet werden, werden nur gesperrt, wenn du auch eine Journal-PIN festlegst.</string>
+	<string>für das Journal-Fenster in der solstone-App auf diesem Mac an. nutzt dein Mac-Passwort. Seiten, die in deinem Browser geöffnet werden, werden nur gesperrt, wenn du auch eine Journal-PIN festlegst.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e70617373776f7264</key>
 	<string>Mac-Passwort zum Entsperren</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e706175736564</key>
@@ -797,7 +797,7 @@
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7265747279</key>
 	<string>Entsperrung nicht abgeschlossen. versuch es noch einmal.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e73657474696e6773</key>
-	<string>Geräteeinstellungen</string>
+	<string>Geräteeinstellungen öffnen</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7365747570</key>
 	<string>richte in den Systemeinstellungen ein Mac-Passwort ein, um hier die Geräteentsperrung zu nutzen. du kannst auch eine Journal-PIN in den Einstellungen deines Journals festlegen.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e746f67676c656661696c6564</key>
@@ -829,7 +829,7 @@
 	<key>m6d61636f732e6465636b2e74696c652e613131792e6b696e64</key>
 	<string>Kachel</string>
 	<key>m6d61636f732e6465636b2e74696c652e613131792e6d6f766564</key>
-	<string>auf ⁨%1$@⁩ von ⁨%2$@⁩ verschoben</string>
+	<string>auf Position ⁨%1$@⁩ von ⁨%2$@⁩ verschoben</string>
 	<key>m6d61636f732e6465636b2e74696c652e6d656e752e6561726c696572</key>
 	<string>nach vorn verschieben</string>
 	<key>m6d61636f732e6465636b2e74696c652e6d656e752e6c61746572</key>
@@ -1101,7 +1101,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e6469736d697373</key>
 	<string>verwerfen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e6572726f72</key>
-	<string>dieser Schritt konnte nicht abgeschlossen werden. versuche es erneut.</string>
+	<string>dieser Schritt konnte nicht abgeschlossen werden. versuch es noch einmal.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f7274</key>
 	<string>importieren…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f7274626c6f67676572</key>
@@ -1159,9 +1159,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f67676572756e73697a6564</key>
 	<string>die gesamte Datei geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Blogger übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d6978656467656d696e6973697a6564</key>
-	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Gemini-Aktivitäten übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für Gemini in deinem Journal eingeschaltet.</string>
+	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Gemini-Aktivitäten übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer "Originale behalten" ist für Gemini in deinem Journal eingeschaltet.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d6978656467656d696e69756e73697a6564</key>
-	<string>die gesamte Datei geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Gemini-Aktivitäten übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für Gemini in deinem Journal eingeschaltet.</string>
+	<string>die gesamte Datei geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Gemini-Aktivitäten übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer "Originale behalten" ist für Gemini in deinem Journal eingeschaltet.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570626c6f6767657273697a6564</key>
 	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Google Keep und Blogger übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570626c6f67676572756e73697a6564</key>
@@ -1175,25 +1175,25 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726175746f72656d6f7665756e73697a6564</key>
 	<string>diese Datei geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726b65657061626c6573697a6564</key>
-	<string>diese Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet.</string>
+	<string>diese Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer "Originale behalten" ist für dieses Format in deinem Journal eingeschaltet.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726b65657061626c65756e73697a6564</key>
-	<string>diese Datei geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet.</string>
+	<string>diese Datei geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer "Originale behalten" ist für dieses Format in deinem Journal eingeschaltet.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f73626c6f6767657273697a6564</key>
-	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
+	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Blogger, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f73626c6f67676572756e73697a6564</key>
-	<string>die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
+	<string>die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Blogger, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570626c6f6767657273697a6564</key>
-	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
+	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570626c6f67676572756e73697a6564</key>
-	<string>die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
+	<string>die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b65657073697a6564</key>
-	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
+	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570756e73697a6564</key>
-	<string>die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
+	<string>die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64656665726d61726b</key>
 	<string>bestätige die mark deines Journals, bevor du nach Exporten suchst. du kannst Dateien weiterhin manuell wählen.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64656665726f66666c696e65</key>
-	<string>dein Journal ist gerade nicht erreichbar, daher kann diese App nicht prüfen, welche Exportformate es unterstützt. wähle Dateien manuell oder versuche es erneut, sobald eine Verbindung besteht.</string>
+	<string>dein Journal ist gerade nicht erreichbar, daher kann diese App nicht prüfen, welche Exportformate es unterstützt. wähle Dateien manuell oder versuch es noch einmal, sobald eine Verbindung besteht.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6465666572756e706169726564</key>
 	<string>verbinde ein Journal, um hier Exporte zu finden. dein Journal teilt dieser App mit, welche Formate es unterstützt. du kannst Dateien weiterhin manuell wählen.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6465666572756e737570706f72746564</key>
@@ -1205,7 +1205,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736233</key>
 	<string>überspringt reine Cloud-Platzhalter, laufende Downloads, versteckte Dateien, Links sowie verschlüsselte oder unlesbare Archive.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736234</key>
-	<string>bleibt getrennt von deinen synchronisierten Ordnern; das Ausschalten der Prüfung lässt sie unverändert.</string>
+	<string>bleibt getrennt von deinen abgeglichenen Ordnern; das Ausschalten der Prüfung lässt sie unverändert.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c73746f67676c65</key>
 	<string>was die Prüfung ansieht</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6469736d6973736564746f67676c65</key>
@@ -1225,7 +1225,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565676f6e65</key>
 	<string>dieses Element ist nicht mehr in ⁨%1$@⁩. prüfe erneut, um die Liste zu aktualisieren.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565756e617661696c61626c65</key>
-	<string>dein Journal konnte für diesen Import nicht bestätigt werden. prüfe die Verbindung zu deinem Journal und versuche es erneut.</string>
+	<string>dein Journal konnte für diesen Import nicht bestätigt werden. prüfe die Verbindung zu deinem Journal und versuch es noch einmal.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e64626c6f67676572</key>
 	<string>möglicher Blogger-Export</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e6463686174</key>
@@ -1249,19 +1249,19 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d657461756e73697a6564</key>
 	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617467656d696e69</key>
-	<string>gemischte ZIP-Datei · wenn du diese wählst, wird die gesamte Datei zur Importverarbeitung an dein Journal übertragen; dein Journal entfernt die hochgeladene Kopie danach wieder, außer Originale behalten ist für Gemini eingeschaltet.</string>
+	<string>gemischte ZIP-Datei · wenn du diese wählst, wird die gesamte Datei zur Importverarbeitung an dein Journal übertragen; dein Journal entfernt die hochgeladene Kopie danach wieder, außer "Originale behalten" ist für Gemini eingeschaltet.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c626c6f67676572</key>
-	<string>das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Blogger zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Blogger wird übernommen.</string>
+	<string>das Scannen von Fotos läuft direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. wenn du Blogger importierst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos, und nur Blogger wird übernommen.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c6b656570</key>
-	<string>das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Google Keep zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Google Keep wird übernommen.</string>
+	<string>das Scannen von Fotos läuft direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. wenn du Google Keep importierst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos, und nur Google Keep wird übernommen.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c6b656570626c6f67676572</key>
-	<string>das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Google Keep und Blogger zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Google Keep und Blogger werden übernommen.</string>
+	<string>das Scannen von Fotos läuft direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. wenn du Google Keep und Blogger importierst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos, und nur Google Keep und Blogger werden übernommen.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f746573626c6f67676572</key>
-	<string>gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder.</string>
+	<string>gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Blogger, niemals Google Fotos, und dein Journal entfernt die hochgeladene Kopie danach wieder.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f7465736b656570</key>
-	<string>gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder.</string>
+	<string>gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep, niemals Google Fotos, und dein Journal entfernt die hochgeladene Kopie danach wieder.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f7465736b656570626c6f67676572</key>
-	<string>gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder.</string>
+	<string>gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Fotos, und dein Journal entfernt die hochgeladene Kopie danach wieder.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574</key>
 	<string>gemischte ZIP-Datei · wenn du diese wählst, wird die gesamte Datei zur Importverarbeitung an dein Journal übertragen; dein Journal entfernt die hochgeladene Kopie danach wieder.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6e65766572636865636b6564</key>
@@ -1277,9 +1277,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f746865727375626e6f7465</key>
 	<string>wiederholte Prüfungen bleiben auf ⁨%1$@⁩.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f7665726c61706f6e6574696d65</key>
-	<string>⁨%1$@⁩ wird auch unter Ordner synchronisiert. die Exportprüfung hier ist davon getrennt und lässt die Synchronisierung unter Ordner unverändert.</string>
+	<string>⁨%1$@⁩ wird auch unter Ordner abgeglichen. die Exportprüfung hier ist davon getrennt und lässt den Abgleich unter Ordner unverändert.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f7665726c6170726570656174</key>
-	<string>⁨%1$@⁩ wird auch unter Ordner synchronisiert. die Exportprüfung hier ist davon getrennt; das Ausschalten hier lässt die Synchronisierung unter Ordner weiterlaufen.</string>
+	<string>⁨%1$@⁩ wird auch unter Ordner abgeglichen. die Exportprüfung hier ist davon getrennt; das Ausschalten hier lässt den Abgleich unter Ordner weiterlaufen.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6563686970</key>
 	<string>zu groß</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6564657461696c73697a6564</key>
@@ -1321,11 +1321,11 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d697865646b656570626c6f67676572</key>
 	<string>ZIP-Liste passt zu Google Keep und Blogger zusammen mit weiteren Dateien.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f73626c6f67676572</key>
-	<string>ZIP-Liste passt zu Google Photos und Blogger.</string>
+	<string>ZIP-Liste passt zu Google Fotos und Blogger.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f736b656570</key>
-	<string>ZIP-Liste passt zu Google Photos und Google Keep.</string>
+	<string>ZIP-Liste passt zu Google Fotos und Google Keep.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f736b656570626c6f67676572</key>
-	<string>ZIP-Liste passt zu Google Photos, Google Keep und Blogger.</string>
+	<string>ZIP-Liste passt zu Google Fotos, Google Keep und Blogger.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e72657065617461637469766569646c65</key>
 	<string>⁨%1$@⁩ wird automatisch geprüft</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d657461</key>
@@ -1343,9 +1343,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6e6f746e6f77</key>
 	<string>jetzt nicht</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f706564656661756c74</key>
-	<string>prüfe ⁨%1$@⁩ auf Exporte, die dein Journal importieren kann. die Prüfung liest Dateinamen sowie Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern dort, auch in nicht zugehörigen ZIP-Dateien; Inhalte bleiben geschlossen, und nichts gelangt in dein Journal, bis du ein Element wählst.</string>
+	<string>prüfe ⁨%1$@⁩ auf Exporte, die dein Journal importieren kann. die Prüfung liest Dateinamen sowie Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern dort, auch in nicht zugehörigen ZIP-Dateien; die Inhalte der Einträge bleiben geschlossen, und nichts gelangt in dein Journal, bis du ein Element wählst.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f70656d616e75616c</key>
-	<string>wähle einen lokalen Ordner, um ihn auf Exporte zu prüfen, die dein Journal importieren kann. die Prüfung liest Dateinamen sowie Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern dort, auch in nicht zugehörigen ZIP-Dateien; Inhalte bleiben geschlossen, und nichts gelangt in dein Journal, bis du ein Element wählst.</string>
+	<string>wähle einen lokalen Ordner, um ihn auf Exporte zu prüfen, die dein Journal importieren kann. die Prüfung liest Dateinamen sowie Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern dort, auch in nicht zugehörigen ZIP-Dateien; die Inhalte der Einträge bleiben geschlossen, und nichts gelangt in dein Journal, bis du ein Element wählst.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564626f6479</key>
 	<string>die solstone-App überspringt Cloud-Platzhalter, damit nichts von selbst heruntergeladen wird, ebenso laufende Downloads, Links, versteckte Elemente, verschlüsselte oder unlesbare ZIP-Dateien, Archive über dem Listenlimit und verbleibende Elemente, wenn ein sehr großer Ordner das Prüflimit erreicht.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b69707065646c696d6974</key>
@@ -1355,11 +1355,11 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c697467756964616e6365</key>
 	<string>für einen sauberen Import fordere einen kleineren Google Takeout-Export nur mit dem gewünschten Produkt an.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73746f70706564</key>
-	<string>Prüfung von ⁨%1$@⁩ beendet und gespeicherte Vorschläge sowie Verwerfungen gelöscht. bereits gewählte Importe bleiben unberührt.</string>
+	<string>Prüfung von ⁨%1$@⁩ beendet und gespeicherte Vorschläge sowie die Liste verworfener Vorschläge gelöscht. bereits gewählte Importe bleiben unberührt.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73746f707065646d61636e6f7465</key>
-	<string>dadurch vergisst die solstone-App den Ordner, ohne Dateien und Ordner in den Systemeinstellungen zu ändern.</string>
+	<string>dadurch vergisst die solstone-App den Ordner, ohne "Dateien &amp; Ordner" in den Systemeinstellungen zu ändern.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e737769746368626f6479</key>
-	<string>die Prüfung von ⁨%1$@⁩ wird beendet und gespeicherte Verwerfungen werden gelöscht. bereits gewählte Importe bleiben unberührt.</string>
+	<string>die Prüfung von ⁨%1$@⁩ wird beendet und die gespeicherte Liste verworfener Vorschläge wird gelöscht. bereits gewählte Importe bleiben unberührt.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e737769746368636f6e6669726d</key>
 	<string>Ordner wechseln</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73776974636868656164696e67</key>
@@ -1383,9 +1383,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696d706f72747377616974756e74696c796f75726a6f75726e616c697375706461746564</key>
 	<string>Importe warten, bis dein Journal aktualisiert ist.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696e73756666696369656e747370616365</key>
-	<string>am Speicherort deines Journals reicht der Platz für diese Datei mit ⁨%1$@⁩ nicht aus. Gib dort Speicherplatz frei oder brich unvollständige Importe ab. Versuchs dann erneut.</string>
+	<string>am Speicherort deines Journals reicht der Platz für diese Datei mit ⁨%1$@⁩ nicht aus. gib dort Speicherplatz frei oder brich unvollständige Importe ab. versuch es dann noch einmal.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696e746567726974796d69736d61746368</key>
-	<string>die Datei ist nicht unversehrt angekommen. Versuche, sie erneut zu senden.</string>
+	<string>die Datei ist nicht unversehrt angekommen. versuch, sie erneut zu senden.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696e796f75726a6f75726e616c</key>
 	<string>hat dein Journal erreicht.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696e796f75726a6f75726e616c72656c6174697665</key>
@@ -1423,7 +1423,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e706175736564</key>
 	<string>pausiert</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e70617573656464657461696c</key>
-	<string>bei ⁨%1$@⁩ von ⁨%2$@⁩ pausiert. Sobald es möglich ist, geht es hier weiter.</string>
+	<string>bei ⁨%1$@⁩ von ⁨%2$@⁩ pausiert. sobald es möglich ist, geht es hier weiter.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7061757365647375626c696e65</key>
 	<string>bei ⁨%1$@⁩ von ⁨%2$@⁩ pausiert</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e70726f67726573736279746573</key>
@@ -1451,7 +1451,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72656d6f7665</key>
 	<string>entfernen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72656d6f766532</key>
-	<string>entfernen ⁨%1$@⁩?</string>
+	<string>⁨%1$@⁩ entfernen?</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726573756d696e6766726f6d</key>
 	<string>weiter ab ⁨%1$@⁩ von ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72657669657764657461696c</key>
@@ -1465,9 +1465,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7265766965776974656d696e796f75726a6f75726e616c</key>
 	<string>⁨%1$@⁩ in deinem Journal prüfen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e73617665646f6e74686973646576696365</key>
-	<string>gespeichert auf diesem Gerät: ⁨%1$@⁩</string>
+	<string>auf diesem Gerät gespeichert: ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e736176696e676f6e746869736465766963656f66</key>
-	<string>wird gespeichert auf diesem Gerät: ⁨%1$@⁩ von ⁨%2$@⁩</string>
+	<string>wird auf diesem Gerät gespeichert: ⁨%1$@⁩ von ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e73637265656e73686f7473636f6d65696e6f6e74686569726f776e</key>
 	<string>Bildschirmfotos, die du machst</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e73656e64616761696e746f726576696577</key>
@@ -1585,15 +1585,15 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e67756172616e746565</key>
 	<string>gescannt wird direkt am Speicherort. es wird nicht das gesamte Archiv kopiert, nur erinnerungswürdige Fotos werden importiert, und dein Export bleibt die Hauptkopie.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f73</key>
-	<string>möglicher Google Photos-Export</string>
+	<string>möglicher Export aus Google Fotos</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f736d697865646578706f7274</key>
-	<string>möglicher Google Photos-Export · gemischter Export</string>
+	<string>möglicher Export aus Google Fotos · gemischter Export</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f736d697865647a6970</key>
-	<string>möglicher Google Photos-Export · gemischte ZIP-Datei</string>
+	<string>möglicher Export aus Google Fotos · gemischte ZIP-Datei</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6d69786564636176656174</key>
-	<string>andere Google Takeout-Produkte in diesem Export werden hier nicht importiert. fordere einen separaten Export ohne Google Photos an, um ein anderes unterstütztes Google Takeout-Produkt zu importieren.</string>
+	<string>andere Google-Takeout-Produkte in diesem Export werden hier nicht importiert. fordere einen separaten Export ohne Google Fotos an, um ein anderes unterstütztes Google-Takeout-Produkt zu importieren.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e726561736f6e70686f746f73</key>
-	<string>ZIP-Liste passt zu Google Photos.</string>
+	<string>ZIP-Liste passt zu Google Fotos.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f656c696769626c652e626f6479</key>
 	<string>die solstone-App hat in diesem Export keine geeigneten JPEG- oder PNG-Fotos zum Prüfen gefunden. dein Export bleibt unverändert.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f656c696769626c652e68656164696e67</key>
@@ -1805,7 +1805,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7472796e6f776974656d</key>
 	<string>jetzt versuchen, ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e75706c6f616465787069726564</key>
-	<string>dieser unvollständige Import wartet nicht mehr in deinem Journal. Versuchs erneut, um von vorn zu beginnen.</string>
+	<string>dieser unvollständige Import wartet nicht mehr in deinem Journal. versuch es erneut, um von vorn zu beginnen.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e77616974696e67</key>
 	<string>wartet</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e77616974696e67666f726a6f75726e616c</key>
@@ -1953,7 +1953,7 @@
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e6f6e74686973646576696365</key>
 	<string>auf diesem Gerät</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e72656d6f7665</key>
-	<string>entfernen ⁨%1$@⁩?</string>
+	<string>⁨%1$@⁩ entfernen?</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e737461747573</key>
 	<string>Status</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e7468697372656d6f766573746865636f70796f6e74686973646576696365736f77686174796f75726a6f75726e</key>
@@ -1979,19 +1979,19 @@
 	<key>m6d61636f732e666f6c646572732e616c72656164796164646564</key>
 	<string>⁨%1$@⁩ wurde bereits hinzugefügt.</string>
 	<key>m6d61636f732e666f6c646572732e6261636b66696c6c737461747573</key>
-	<string>ältere Tage werden nach den neueren verarbeitet. Den Fortschritt siehst du unter Status in deinem Journal.</string>
+	<string>ältere Tage werden nach den neueren verarbeitet. den Fortschritt siehst du unter Status in deinem Journal.</string>
 	<key>m6d61636f732e666f6c646572732e6272696e67696e6f6c646572</key>
 	<string>ältere Dateien übernehmen</string>
 	<key>m6d61636f732e666f6c646572732e636865636b696e67666f6c646572</key>
-	<string>dieser Ordner wird geprüft …</string>
+	<string>dieser Ordner wird geprüft…</string>
 	<key>m6d61636f732e666f6c646572732e63686f6f736561746c656173746f6e65</key>
 	<string>wähle mindestens einen Typ zur Übernahme aus.</string>
 	<key>m6d61636f732e666f6c646572732e63686f6f7365666f6c646572</key>
 	<string>Ordner wählen</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e69636c6f7564</key>
-	<string>wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Danach wird jede heruntergeladene Kopie von diesem Mac entfernt. Deine Dateien bleiben unverändert in iCloud. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus.</string>
+	<string>wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. was passt, gelangt in dein Journal. danach wird jede heruntergeladene Kopie von diesem Mac entfernt. deine Dateien bleiben unverändert in iCloud. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus.</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e73746f72616765</key>
-	<string>wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt. Deine Dateien bleiben unverändert im Cloudspeicher. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus.</string>
+	<string>wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. was passt, gelangt in dein Journal. die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt. deine Dateien bleiben unverändert im Cloudspeicher. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus.</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d73697a65</key>
 	<string>Download von etwa ⁨%1$@⁩.</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d7469746c652e69636c6f7564</key>
@@ -2007,9 +2007,9 @@
 	<key>m6d61636f732e666f6c646572732e636c6f75642e6f66666e6f74652e73746f72616765</key>
 	<string>die Inhalte von Dateien, die nur im Cloudspeicher gespeichert sind, werden erst übernommen, wenn du diese Option einschaltest oder sie auf diesem Mac öffnest.</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e69636c6f7564</key>
-	<string>es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Danach wird jede heruntergeladene Kopie von diesem Mac entfernt.</string>
+	<string>es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. was passt, gelangt in dein Journal. danach wird jede heruntergeladene Kopie von diesem Mac entfernt.</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e73746f72616765</key>
-	<string>es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt.</string>
+	<string>es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. was passt, gelangt in dein Journal. die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt.</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e69636c6f7564</key>
 	<string>aus iCloud herunterladen</string>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e73746f72616765</key>
@@ -2019,9 +2019,9 @@
 	<key>m6d61636f732e666f6c646572732e65737468656164696e67</key>
 	<string>geschätzter Aufwand in deinem Journal</string>
 	<key>m6d61636f732e666f6c646572732e6573746f66666c696e65</key>
-	<string>Schätzung nicht verfügbar, solange dein Journal offline ist. Du kannst trotzdem bestätigen. Die Dateien warten dann auf diesem Mac.</string>
+	<string>Schätzung nicht verfügbar, solange dein Journal offline ist. du kannst trotzdem bestätigen. die Dateien warten dann auf diesem Mac.</string>
 	<key>m6d61636f732e666f6c646572732e657374756e706169726564</key>
-	<string>verbinde ein Journal, um eine Schätzung zu sehen. Du kannst trotzdem bestätigen. Die Dateien warten dann auf diesem Mac.</string>
+	<string>verbinde ein Journal, um eine Schätzung zu sehen. du kannst trotzdem bestätigen. die Dateien warten dann auf diesem Mac.</string>
 	<key>m6d61636f732e666f6c646572732e65737476616c756573</key>
 	<string>⁨%1$@⁩ · ⁨%2$@⁩ · ⁨%3$@⁩</string>
 	<key>m6d61636f732e666f6c646572732e666163657468656164696e67</key>
@@ -2059,7 +2059,7 @@
 	<key>m6d61636f732e666f6c646572732e6b696e642e6f74686572</key>
 	<string>andere Dateien (nur Namen und Details)</string>
 	<key>m6d61636f732e666f6c646572732e6b696e642e6f746865722e64657363</key>
-	<string>Installationsprogramme, Audio- und Videodateien und andere Dateien. Übernommen werden nur Namen, Größen und Dateidetails. Die Dateiinhalte bleiben außen vor.</string>
+	<string>Installationsprogramme, Audio- und Videodateien und andere Dateien. übernommen werden nur Namen, Größen und Dateidetails, niemals die Dateiinhalte.</string>
 	<key>m6d61636f732e666f6c646572732e6b696e642e70686f746f73</key>
 	<string>Fotos</string>
 	<key>m6d61636f732e666f6c646572732e6b696e642e70686f746f732e64657363</key>
@@ -2073,7 +2073,7 @@
 	<key>m6d61636f732e666f6c646572732e6b696e642e7472616e736372697074732e64657363</key>
 	<string>Untertitel und gespeicherte Transkripte.</string>
 	<key>m6d61636f732e666f6c646572732e6b696e6473676f696e67666f7277617264</key>
-	<string>Änderungen an dieser Auswahl gelten ab jetzt. Was schon in deinem Journal ist, bleibt dort.</string>
+	<string>Änderungen an dieser Auswahl gelten ab jetzt. was schon in deinem Journal ist, bleibt dort.</string>
 	<key>m6d61636f732e666f6c646572732e6c6162656c</key>
 	<string>Ordner</string>
 	<key>m6d61636f732e666f6c646572732e6d697373696e67</key>
@@ -2083,17 +2083,17 @@
 	<key>m6d61636f732e666f6c646572732e6e6f7468696e67756e74696c636f6e6669726d</key>
 	<string>aus diesem Ordner wird erst etwas übernommen, wenn du bestätigst.</string>
 	<key>m6d61636f732e666f6c646572732e6f6666</key>
-	<string>dieser Ordner ist ausgeschaltet. Was schon in deinem Journal ist, bleibt dort.</string>
+	<string>dieser Ordner ist ausgeschaltet. was schon in deinem Journal ist, bleibt dort.</string>
 	<key>m6d61636f732e666f6c646572732e6f6e65696e74726f</key>
 	<string>wenn die Quelle eingeschaltet ist, nimmt die solstone-App Änderungen aus ⁨%1$@⁩ entgegen und fügt sie deinem Journal in Fünf-Minuten-Segmenten hinzu.</string>
 	<key>m6d61636f732e666f6c646572732e6f70656e666f6c646572</key>
 	<string>⁨%1$@⁩ öffnen</string>
 	<key>m6d61636f732e666f6c646572732e6f746865726f6666</key>
-	<string>nur Dateien der gewählten Typen gelangen in dein Journal. Ist eine davon zu groß oder kann sie nicht gelesen werden, gelangen nur ihr Name und ihre Details hinein.</string>
+	<string>nur Dateien der gewählten Typen gelangen in dein Journal. ist eine davon zu groß oder kann sie nicht gelesen werden, gelangen nur ihr Name und ihre Details hinein.</string>
 	<key>m6d61636f732e666f6c646572732e6f746865726f6e</key>
-	<string>bei Dateien anderer oder unbekannter Typen gelangen nur Namen und Details in dein Journal. Das gilt auch für Dateien der gewählten Typen, die zu groß sind oder nicht gelesen werden können.</string>
+	<string>bei Dateien anderer oder unbekannter Typen gelangen nur Namen und Details in dein Journal. das gilt auch für Dateien der gewählten Typen, die zu groß sind oder nicht gelesen werden können.</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c6170626f6479</key>
-	<string>Dateien, die sich an beiden Orten befinden, können doppelt in dein Journal gelangen. Du kannst einen anderen Ordner wählen oder diesen trotzdem verwenden.</string>
+	<string>Dateien, die sich an beiden Orten befinden, können doppelt in dein Journal gelangen. du kannst einen anderen Ordner wählen oder diesen trotzdem verwenden.</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617063686f6f7365</key>
 	<string>anderen Ordner wählen</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617066616374</key>
@@ -2171,19 +2171,19 @@
 	<key>m6d61636f732e666f6c646572732e707265766965777a65726f</key>
 	<string>0 vorhandene Elemente ausgewählt</string>
 	<key>m6d61636f732e666f6c646572732e72656675736564</key>
-	<string>die solstone-App kann diesen Ordner nicht öffnen. Wähle einen anderen Ordner.</string>
+	<string>die solstone-App kann diesen Ordner nicht öffnen. wähle einen anderen Ordner.</string>
 	<key>m6d61636f732e666f6c646572732e7265667573656473746f72616765</key>
-	<string>diese Speicher-App erlaubt der solstone-App nicht, den Ordner zu öffnen. Wähle einen Ordner auf diesem Mac.</string>
+	<string>diese Speicher-App erlaubt der solstone-App nicht, den Ordner zu öffnen. wähle einen Ordner auf diesem Mac.</string>
 	<key>m6d61636f732e666f6c646572732e72656d6f7665</key>
 	<string>Ordner entfernen</string>
 	<key>m6d61636f732e666f6c646572732e72656d6f7665626f6479</key>
-	<string>aus diesem Ordner gelangt nichts mehr in dein Journal. Was schon in deinem Journal ist, bleibt dort, und in ⁨%1$@⁩ ändert sich nichts.</string>
+	<string>aus diesem Ordner gelangt nichts mehr in dein Journal. was schon in deinem Journal ist, bleibt dort, und in ⁨%1$@⁩ ändert sich nichts.</string>
 	<key>m6d61636f732e666f6c646572732e72656d6f766568656164696e67</key>
 	<string>⁨%1$@⁩ aus der solstone-App entfernen?</string>
 	<key>m6d61636f732e666f6c646572732e7265706f696e746661696c6564</key>
 	<string>zu diesem Ordner konnte nicht gewechselt werden. versuch es noch einmal.</string>
 	<key>m6d61636f732e666f6c646572732e73636f70656e6f7465</key>
-	<string>Unterordner sind inbegriffen. Downloads werden erst nach Abschluss berücksichtigt. Versteckte Dateien werden übersprungen.</string>
+	<string>Unterordner sind inbegriffen. Downloads werden erst nach Abschluss berücksichtigt. versteckte Dateien werden übersprungen.</string>
 	<key>m6d61636f732e666f6c646572732e7374617973</key>
 	<string>was schon in deinem Journal ist, bleibt dort, wenn du eine Datei aus dem Ordner löschst, pausierst oder die Quelle ausschaltest.</string>
 	<key>m6d61636f732e666f6c646572732e74776f</key>
@@ -2219,7 +2219,7 @@
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e63617074696f6e2e6d6163</key>
 	<string>esc, ⌘W oder oben rechts auf × zeigen</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e7469746c65</key>
-	<string>fertig</string>
+	<string>beenden</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e63617074696f6e2e6d6163</key>
 	<string>⌘G in der App · Menüleiste</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e7469746c65</key>
@@ -2283,7 +2283,7 @@
 	<key>m6d61636f732e676c6f772e73746174652e6d696364656e6965642e6465736b746f70</key>
 	<string>Mikrofon ist aus · nur Tippen</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d69636c6f7374</key>
-	<string>Mikrofon getrennt · zu Tippen gewechselt</string>
+	<string>Mikrofon getrennt · zum Tippen gewechselt</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d69636d697373696e67</key>
 	<string>kein Mikrofon gefunden · nur Tippen</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d696373656c65637465646d697373696e67</key>
@@ -2429,7 +2429,7 @@
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c6d616b657375726569747372756e6e696e677468656e</key>
 	<string>dein Journal war nicht erreichbar. stelle sicher, dass es läuft, dann versuch es noch einmal.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f63616c6e6574776f726b61636365737369736f6666</key>
-	<string>der Zugriff auf das lokale Netzwerk ist für die solstone-App ausgeschaltet. Deshalb konnte sie dein Journal nicht erreichen. Schalte solstone unter Systemeinstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk ein und versuch es erneut.</string>
+	<string>der Zugriff auf das lokale Netzwerk ist für die solstone-App ausgeschaltet. deshalb konnte sie dein Journal nicht erreichen. schalte solstone unter Systemeinstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk ein und versuch es erneut.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f7374746865636f6e6e656374696f6e746f796f75726a6f75726e616c6265666f72656974616e7377657265</key>
 	<string>dein Journal hat vor dem Verbindungsabbruch nicht geantwortet. versuch es noch einmal.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e67636f756c646e747265616368796f75726a6f75726e616c636865636b796f7572636f6e6e6563</key>
@@ -2503,7 +2503,7 @@
 	<key>m6d61636f732e70686f746f732e706167652e6f6666</key>
 	<string>Fotos sind aus. was schon in deinem Journal ist, bleibt.</string>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e646f6e65</key>
-	<string>Prüfung abgeschlossen. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit zurück.</string>
+	<string>Prüfung abgeschlossen. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit es zurückgehen soll.</string>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e7374617274696e67</key>
 	<string>deine Fotomediathek wird geprüft… nur Details, noch keine Fotos übernommen.</string>
 	<key>m6d61636f732e70686f746f732e706167652e7374656164792e616c6c</key>
@@ -2713,7 +2713,7 @@
 	<key>m6d61636f732e73657474696e67732e6966736f6c73746f6e6569736f6e696e73797374656d73657474696e6773</key>
 	<string>wenn solstone in den Systemeinstellungen eingeschaltet ist und erneutes Öffnen nicht hilft, entferne solstone über die Minusschaltfläche aus der Liste. schalte diese Option dann aus und wieder ein.</string>
 	<key>m6d61636f732e73657474696e67732e6b65657061637469766974796f6e7768696c65706175736564</key>
-	<string>Bildschirmaktivität bei Pause an lassen</string>
+	<string>Bildschirmaktivität bei Pause anlassen</string>
 	<key>m6d61636f732e73657474696e67732e6b656570636f6e6669726d65647365676d656e7473666f72646562756767696e67</key>
 	<string>bestätigte Segmente zur Fehlersuche behalten</string>
 	<key>m6d61636f732e73657474696e67732e6b6565707072697661746577696e646f77736f75746f66796f75726a6f75726e616c</key>
@@ -2729,7 +2729,7 @@
 	<key>m6d61636f732e73657474696e67732e6c6f63616c616464726573736e616d65706f72746f726874747073</key>
 	<string>lokale Adresse, name:port oder https://...</string>
 	<key>m6d61636f732e73657474696e67732e6c6f6f6b696e67666f72796f75726a6f75726e616c6f6e746869736d6163</key>
-	<string>sucht nach deinem Journal auf diesem Mac</string>
+	<string>auf diesem Mac wird nach deinem Journal gesucht</string>
 	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e67616c65727473686973746f7279737461797368657265</key>
 	<string>macOS blockiert Hinweise. der Verlauf bleibt hier.</string>
 	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e677468657365796f7563616e7475726e</key>
@@ -2886,7 +2886,7 @@ Quelle: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273616e64736f756e64</key>
 	<string>Banner und Ton einschalten</string>
 	<key>m6d61636f732e73657474696e67732e756e6c6f636b746869736d6163746f6f70656e6974</key>
-	<string>entsperre diesen Mac, um ihn zu öffnen.</string>
+	<string>entsperre diesen Mac, um den Verlauf zu öffnen.</string>
 	<key>m6d61636f732e73657474696e67732e756e73796e6365647365676d656e74736172656e6576657264656c65746564</key>
 	<string>nicht abgeglichene Segmente werden nie gelöscht.</string>
 	<key>m6d61636f732e73657474696e67732e757064617465796f75726a6f75726e616c746f726561646e6f74696669636174696f6e686973746f7279</key>
@@ -2912,7 +2912,7 @@ Quelle: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e78</key>
 	<string>⁨%1$@⁩-fach</string>
 	<key>m6d61636f732e73657474696e67732e796f7563616e7265766965776f727265766f6b657468657365616e7974696d65</key>
-	<string>du kannst sie jederzeit prüfen oder widerrufen in</string>
+	<string>du kannst sie jederzeit prüfen oder widerrufen unter</string>
 	<key>m6d61636f732e73657474696e67732e796f75726a6f75726e616c697367657474696e676974736f776e617070</key>
 	<string>dein Journal bekommt seine eigene App</string>
 	<key>m6d61636f732e73657474696e67732e796f75726a6f75726e616c69736e74726561636861626c6572696768746e6f77796f75726c6f63616c616c657274707265666572656e636562656c6f7769737374696c6c7361766564</key>
@@ -2922,7 +2922,7 @@ Quelle: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
 	<string>die Bildschirmaktivität läuft weiter, wenn du pausierst und wenn Bildschirm und Computerton aus sind.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616464736170706e616d657377696e646f777469746c6573616e646163746976656f7269646c6574696d65746f</key>
-	<string>fügt deinem Journal App-Namen, Fenstertitel und aktive Zeit oder Zeit im Leerlauf hinzu, und Browseradressen, wenn du ⁨%1$@⁩ erlaubst. es startet und pausiert mit Bildschirm und Computerton.</string>
+	<string>fügt deinem Journal App-Namen, Fenstertitel und aktive Zeit oder Zeit im Leerlauf hinzu, und Browseradressen, wenn du ⁨%1$@⁩ erlaubst. die Bildschirmaktivität startet und pausiert mit Bildschirm und Computerton.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616c6c6f77666f726163746976697479</key>
 	<string>erlauben ⁨%1$@⁩ für die Bildschirmaktivität</string>
 	<key>m6d61636f732e73657474696e6773766965772e6170706e616d65</key>
@@ -3080,7 +3080,7 @@ Quelle: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e72657175657374696e76616c6964</key>
 	<string>Anfrage wurde nicht angenommen</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e73656c667265706c6163656d656e74</key>
-	<string>selbe Kopplung</string>
+	<string>dieselbe Kopplung</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e746172676574636f6e666c696374</key>
 	<string>bereits ersetzt</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e756e6b6e6f776e</key>
@@ -3140,13 +3140,13 @@ Quelle: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e75692e6c696e6b6564</key>
 	<string>verknüpft</string>
 	<key>m6d61636f732e75692e6d61636f736861736f6666666f72</key>
-	<string>Mac hat ⁨%1$@⁩ für solstone aus.</string>
+	<string>macOS hat ⁨%1$@⁩ für solstone aus.</string>
 	<key>m6d61636f732e75692e6d6f76656974</key>
 	<string>es verschieben</string>
 	<key>m6d61636f732e75692e6d6f7665736f6c73746f6e65666f72746d7578</key>
 	<string>solstone für tmux hereinholen?</string>
 	<key>m6d61636f732e75692e6d6f76696e67736f6c73746f6e65666f72746d7578</key>
-	<string>holt solstone für tmux herein</string>
+	<string>solstone für tmux wird in diese App verschoben</string>
 	<key>m6d61636f732e75692e6e65777465726d696e616c686973746f727966726f6d</key>
 	<string>neuer Terminalverlauf ab hier, und was schon in deinem Journal ist, bleibt (⁨%1$@⁩)</string>
 	<key>m6d61636f732e75692e6e6f6964656e7469747970726573656e746564</key>
@@ -3294,11 +3294,11 @@ für Befehle des Journals wähle "Admin-Terminal öffnen" im Menü der Journal-A
 	<key>m6d61636f732e7569636f70792e6c6566746f75746f6673637265656e</key>
 	<string>⁨%1$@⁩ vom Bildschirm ausgelassen →</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e657065726d697373696f6e6e6f746772616e74656473637265656e616e64636f6d707574</key>
-	<string>Mikrofonberechtigung nicht gewährt. Bildschirm und Computeraudio können eigenständig laufen.</string>
+	<string>Mikrofonberechtigung nicht gewährt. Bildschirm und Computerton können eigenständig laufen.</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e6573637265656e616e64636f6d7075746572736f756e64</key>
-	<string>Mikrofon, Bildschirm und Computeraudio</string>
+	<string>Mikrofon, Bildschirm und Computerton</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e65756e617661696c61626c6573637265656e616e64636f6d7075746572736f756e646172</key>
-	<string>Mikrofon nicht verfügbar. Bildschirm und Computeraudio laufen.</string>
+	<string>Mikrofon nicht verfügbar. Bildschirm und Computerton laufen.</string>
 	<key>m6d61636f732e7569636f70792e6e6f74636f6e6e6563746564796574</key>
 	<string>noch nicht verbunden</string>
 	<key>m6d61636f732e7569636f70792e73616661726969736c6566746f75746f6677686174746865736f6c73746f6e6561707074616b6573696e66726f</key>
@@ -3310,7 +3310,7 @@ für Befehle des Journals wähle "Admin-Terminal öffnen" im Menü der Journal-A
 	<key>m6d61636f732e7569636f70792e73637265656e616e64617564696f73746f70706564616e64636f756c646e747374617274616761696e6f6e7468</key>
 	<string>Bildschirm und Audio sind gestoppt und konnten nicht von selbst wieder starten.</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64756e617661696c61626c656d6963726f70686f6e656973</key>
-	<string>Bildschirm und Computeraudio nicht verfügbar. das Mikrofon läuft.</string>
+	<string>Bildschirm und Computerton nicht verfügbar. das Mikrofon läuft.</string>
 	<key>m6d61636f732e7569636f70792e736f6c73746f6e6563616e747265616470616765616464726573736573696e72696768746e6f77736f73746179</key>
 	<string>solstone kann Seitenadressen in ⁨%1$@⁩ gerade nicht lesen, deshalb wird ⁨%2$@⁩ bei der Annahme von Bildschirmdaten ausgelassen, bis es sie wieder lesen kann.</string>
 	<key>m6d61636f732e7569636f70792e746869736a6f75726e616c6c696e6b69736e7476616c6964</key>

@@ -550,7 +550,7 @@ macos.copy.sourcesbrowserheadlinewaiting = 已开启 · 正在等待浏览器连
 
 macos.copy.sourcesbrowserintakeoff = 浏览器页面已关闭。不会从你的浏览器收下新内容。
 
-macos.copy.sourcesbrowserlostandheld = 有些浏览器页面没能留住，所以它们不会进入你的 journal。现在没有在收下新的浏览器页面。
+macos.copy.sourcesbrowserlostandheld = 有些浏览器页面没能留住，所以它们不会进入你的 journal。现在不会收下新的浏览器页面。
 
 macos.copy.sourcesbrowserneedsappupdate = 需要更新 solstone 应用
 
@@ -740,7 +740,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscardcommit = 丢弃页面
 
 macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = 仍在等待发送的浏览器页面会从这台设备上移除。
 
-macos.desktop.shared.copy.sourcesbrowserheld = 现在没有在收下新的浏览器页面。
+macos.desktop.shared.copy.sourcesbrowserheld = 现在不会收下新的浏览器页面。
 
 macos.desktop.shared.copy.sourcesbrowserpages = 浏览器页面
 
@@ -2997,9 +2997,9 @@ macos.desktopimportpage.discovery.confirmhealthunsized = 整个文件会传到�
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = 这台 mac 会将此文件夹中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = 这台 mac 会将这个 { $size } 文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = 这台 mac 会将这个 { $size } 文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple“手记”导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = 这台 mac 会将这个文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = 这台 mac 会将这个文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple“手记”导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = 尽管本次导入只接收 Blogger，整个 { $size } 文件仍会传到你的 journal 进行导入处理。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
 
@@ -3033,7 +3033,7 @@ macos.desktopimportpage.discovery.deferunpaired = 连接 journal 即可在这里
 
 macos.desktopimportpage.discovery.deferunsupported = 更新你的 journal 即可在这里查找支持的导出。你仍可手动选择文件。
 
-macos.desktopimportpage.discovery.detailsb1 = 仅查看你所选文件夹直接包含的文件和任何已解压的 Apple Journal 导出文件夹（AppleJournalEntries），以及那里本地 ZIP 文件内的文件列表。
+macos.desktopimportpage.discovery.detailsb1 = 仅查看你所选文件夹直接包含的文件和任何已解压的 Apple“手记”导出文件夹（AppleJournalEntries），以及那里本地 ZIP 文件内的文件列表。
 
 macos.desktopimportpage.discovery.detailsb2 = 绝不读取条目内容、解压归档，或将文件名、路径或匹配项发送出这台电脑。
 
@@ -3047,17 +3047,17 @@ macos.desktopimportpage.discovery.dismissedtoggle = 已忽略（{ $count }）
 
 macos.desktopimportpage.discovery.emptyclean = 在 { $folder } 中未找到支持的导出。
 
-macos.desktopimportpage.discovery.emptypartial = 在 { $folder } 中未找到支持的导出，但有部分项目未能检查。
+macos.desktopimportpage.discovery.emptypartial = 在 { $folder } 中未找到支持的导出，但有部分条目未能检查。
 
 macos.desktopimportpage.discovery.heading = 查找导出
 
-macos.desktopimportpage.discovery.issueaccess = solstone 应用无法打开此项目。检查文件夹权限或选择其他文件夹。
+macos.desktopimportpage.discovery.issueaccess = solstone 应用无法打开此项。检查文件夹权限或选择其他文件夹。
 
-macos.desktopimportpage.discovery.issuechanged = 此项目自上次检查后已发生变化。查看更新后的详细信息并重新选择。
+macos.desktopimportpage.discovery.issuechanged = 此项自上次检查后已发生变化。查看更新后的详细信息并重新选择。
 
-macos.desktopimportpage.discovery.issuefailed = 无法为此项目做好导入准备。未向你的 journal 发送任何内容。
+macos.desktopimportpage.discovery.issuefailed = 无法为此项做好导入准备。未向你的 journal 发送任何内容。
 
-macos.desktopimportpage.discovery.issuegone = 该项目已不在 { $folder } 中。再次检查以刷新列表。
+macos.desktopimportpage.discovery.issuegone = 该项已不在 { $folder } 中。再次检查以刷新列表。
 
 macos.desktopimportpage.discovery.issueunavailable = 无法为此次导入确认你的 journal。检查 journal 连接后重试。
 
@@ -3071,7 +3071,7 @@ macos.desktopimportpage.discovery.kindgemini = 可能的 Gemini 活动导出
 
 macos.desktopimportpage.discovery.kindhealth = 可能的 Apple Health 导出
 
-macos.desktopimportpage.discovery.kindjournal = 可能的 Apple Journal 导出
+macos.desktopimportpage.discovery.kindjournal = 可能的 Apple“手记”导出
 
 macos.desktopimportpage.discovery.kindkeep = 可能的 Google Keep 导出
 
@@ -3147,9 +3147,9 @@ macos.desktopimportpage.discovery.reasongemini = ZIP 列表匹配 Gemini 活动�
 
 macos.desktopimportpage.discovery.reasonhealth = ZIP 列表匹配 Apple Health 导出。
 
-macos.desktopimportpage.discovery.reasonjournalfolder = 文件夹匹配 Apple Journal 导出结构。
+macos.desktopimportpage.discovery.reasonjournalfolder = 文件夹匹配 Apple“手记”导出结构。
 
-macos.desktopimportpage.discovery.reasonjournalzip = ZIP 列表匹配 Apple Journal 导出。
+macos.desktopimportpage.discovery.reasonjournalzip = ZIP 列表匹配 Apple“手记”导出。
 
 macos.desktopimportpage.discovery.reasonkeep = ZIP 列表匹配 Google Keep 导出。
 
@@ -3167,31 +3167,31 @@ macos.desktopimportpage.discovery.repeatactiveidle = 正在自动检查 { $folde
 
 macos.desktopimportpage.discovery.repeatmeta = 上次检查 { $when }
 
-macos.desktopimportpage.discovery.repeatmetapartial = 上次检查 { $when } · 已跳过部分项目
+macos.desktopimportpage.discovery.repeatmetapartial = 上次检查 { $when } · 已跳过部分条目
 
-macos.desktopimportpage.discovery.repeatoptinempty = 如果你申请的导出尚未到达，solstone 应用可在启动时、这台 mac 唤醒时、你打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表，并在新导出到达时在“导入”上显示数量。
+macos.desktopimportpage.discovery.repeatoptinempty = 如果你申请的导出尚未到达，solstone 应用可在启动时、这台 mac 唤醒时、你打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件内以及任何已解压的 Apple“手记”导出文件夹内的文件列表，并在新导出到达时在“导入”上显示数量。
 
 macos.desktopimportpage.discovery.repeatoptinenable = 继续检查 { $folder }
 
 macos.desktopimportpage.discovery.repeatoptinheading = 继续检查 { $folder } 吗？
 
-macos.desktopimportpage.discovery.repeatoptinmatches = solstone 应用可在启动时、这台 mac 唤醒时、你打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在“导入”上显示数量。
+macos.desktopimportpage.discovery.repeatoptinmatches = solstone 应用可在启动时、这台 mac 唤醒时、你打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件内以及任何已解压的 Apple“手记”导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在“导入”上显示数量。
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = 暂不
 
-macos.desktopimportpage.discovery.scopedefault = 在 { $folder } 中查找你的 journal 可导入的导出。检查会读取那里的文件名、本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表（包括不相关的 ZIP 文件）；条目内容保持关闭，在你选择项目之前不会向你的 journal 发送任何内容。
+macos.desktopimportpage.discovery.scopedefault = 在 { $folder } 中查找你的 journal 可导入的导出内容。检查会读取该文件夹中的文件名，以及本地 ZIP 文件中的文件列表（不相关的 ZIP 文件也会检查），还会读取该文件夹中所有已解压的 Apple“手记”导出文件夹里的文件列表。检查不会打开条目内容；在你选择某一项之前，不会向你的 journal 发送任何内容。
 
-macos.desktopimportpage.discovery.scopemanual = 选择一个本地文件夹，查找你的 journal 可导入的导出。检查会读取那里的文件名、本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表（包括不相关的 ZIP 文件）；条目内容保持关闭，在你选择项目之前不会向你的 journal 发送任何内容。
+macos.desktopimportpage.discovery.scopemanual = 选择一个本地文件夹，查找你的 journal 可导入的导出内容。检查会读取该文件夹中的文件名，以及本地 ZIP 文件中的文件列表（不相关的 ZIP 文件也会检查），还会读取该文件夹中所有已解压的 Apple“手记”导出文件夹里的文件列表。检查不会打开条目内容；在你选择某一项之前，不会向你的 journal 发送任何内容。
 
-macos.desktopimportpage.discovery.skippedbody = solstone 应用会跳过云端占位符以免自行触发下载，同时也会跳过正在下载的文件、链接、隐藏项目、加密或无法读取的 ZIP 文件、超出列表上限的归档，以及超大文件夹达到检查上限后的剩余项目。
+macos.desktopimportpage.discovery.skippedbody = solstone 应用会跳过云端占位符以免自行触发下载，同时也会跳过正在下载的文件、链接、隐藏条目、加密或无法读取的 ZIP 文件、超出列表上限的归档，以及超大文件夹达到检查上限后的剩余条目。
 
 macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
-   *[other] 已跳过 { $folder } 中 { $count } 个未能检查的项目。
+   *[other] 已跳过 { $folder } 中未能检查的 { $count } 项。
 }
 
-macos.desktopimportpage.discovery.skippedlimit = { $folder } 中有部分项目未能检查。
+macos.desktopimportpage.discovery.skippedlimit = { $folder } 中有部分条目未能检查。
 
-macos.desktopimportpage.discovery.skippedtoggle = 为什么跳过了部分项目
+macos.desktopimportpage.discovery.skippedtoggle = 为什么跳过了部分条目
 
 macos.desktopimportpage.discovery.splitgap.plural = { $count ->
    *[other] 此处缺少第 { $missing } 卷，且总卷数未知。solstone 应用不会自动合并分卷。

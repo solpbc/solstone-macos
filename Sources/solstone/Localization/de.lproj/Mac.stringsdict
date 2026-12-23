@@ -45,9 +45,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ Segment auf diesem Mac behalten</string>
+			<string>⁨%2$@⁩ auf diesem Mac behaltenes Segment</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ Segmente auf diesem Mac behalten</string>
+			<string>⁨%2$@⁩ auf diesem Mac behaltene Segmente</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e617564696f2e7265636f7665726564</key>
@@ -717,9 +717,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>ZIP-Liste passt in 1 Teil zu Google Photos.</string>
+			<string>ZIP-Liste passt in 1 Teil zu Google Fotos.</string>
 			<key>other</key>
-			<string>ZIP-Listen passen in ⁨%2$@⁩ Teilen zu Google Photos.</string>
+			<string>ZIP-Listen passen in ⁨%2$@⁩ Teilen zu Google Fotos.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f6d656d6f7261626c652e626f6479</key>
@@ -1453,9 +1453,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>1 Datei wartet auf den Download. Pausiert, solange der Stromsparmodus eingeschaltet ist.</string>
+			<string>1 Datei wartet auf den Download. pausiert, solange der Stromsparmodus eingeschaltet ist.</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ Dateien warten auf den Download. Pausiert, solange der Stromsparmodus eingeschaltet ist.</string>
+			<string>⁨%2$@⁩ Dateien warten auf den Download. pausiert, solange der Stromsparmodus eingeschaltet ist.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6d657465726564</key>
@@ -1469,9 +1469,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>1 Datei wartet auf den Download. Pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus.</string>
+			<string>1 Datei wartet auf den Download. pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus.</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ Dateien warten auf den Download. Pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus.</string>
+			<string>⁨%2$@⁩ Dateien warten auf den Download. pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6f66666c696e65</key>
@@ -1485,9 +1485,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>1 Datei wartet auf den Download. Pausiert, solange dieser Mac offline ist.</string>
+			<string>1 Datei wartet auf den Download. pausiert, solange dieser Mac offline ist.</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ Dateien warten auf den Download. Pausiert, solange dieser Mac offline ist.</string>
+			<string>⁨%2$@⁩ Dateien warten auf den Download. pausiert, solange dieser Mac offline ist.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e736c656570696e67</key>
@@ -1501,9 +1501,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>1 Datei wartet auf den Download. Pausiert, solange dieser Mac im Ruhezustand ist.</string>
+			<string>1 Datei wartet auf den Download. pausiert, solange dieser Mac im Ruhezustand ist.</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ Dateien warten auf den Download. Pausiert, solange dieser Mac im Ruhezustand ist.</string>
+			<string>⁨%2$@⁩ Dateien warten auf den Download. pausiert, solange dieser Mac im Ruhezustand ist.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e69636c6f7564</key>
@@ -1661,9 +1661,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>der Inhalt von 1 Datei konnte nicht hinzugefügt werden. Deshalb wurden nur ihre Details übernommen.</string>
+			<string>der Inhalt von 1 Datei konnte nicht hinzugefügt werden. deshalb wurden nur ihre Details übernommen.</string>
 			<key>other</key>
-			<string>die Inhalte von ⁨%2$@⁩ Dateien konnten nicht hinzugefügt werden. Deshalb wurden nur ihre Details übernommen.</string>
+			<string>die Inhalte von ⁨%2$@⁩ Dateien konnten nicht hinzugefügt werden. deshalb wurden nur ihre Details übernommen.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e6d616e79</key>

@@ -90,23 +90,23 @@
 	<key>m6d61636f732e757064617465732e646f776e6c6f61646564</key>
 	<string>⁨%1$@⁩ scaricati.</string>
 	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67</key>
-	<string>scaricamento ⁨%1$@⁩</string>
+	<string>scaricamento di ⁨%1$@⁩ in corso</string>
 	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67616e757064617465696e7468656261636b67726f756e64</key>
-	<string>scaricamento di un aggiornamento in secondo piano…</string>
+	<string>scaricamento in corso di un aggiornamento in secondo piano…</string>
 	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67696e7468656261636b67726f756e64</key>
-	<string>scaricamento di ⁨%1$@⁩ in secondo piano…</string>
+	<string>scaricamento in corso di ⁨%1$@⁩ in secondo piano…</string>
 	<key>m6d61636f732e757064617465732e656e61626c656175746f6d61746963636865636b73</key>
 	<string>attiva la ricerca automatica</string>
 	<key>m6d61636f732e757064617465732e66696e616c697a696e67</key>
-	<string>finalizzazione</string>
+	<string>finalizzazione in corso</string>
 	<key>m6d61636f732e757064617465732e66696e697368696e677570696e7468656261636b67726f756e64</key>
-	<string>completamento di ⁨%1$@⁩ in secondo piano…</string>
+	<string>completamento in corso di ⁨%1$@⁩ in secondo piano…</string>
 	<key>m6d61636f732e757064617465732e66696e697368696e677570696e7468656261636b67726f756e6432</key>
-	<string>completamento in secondo piano…</string>
+	<string>completamento in corso in secondo piano…</string>
 	<key>m6d61636f732e757064617465732e696e7374616c6c616e6472657374617274</key>
 	<string>installa e riavvia ⁨%1$@⁩</string>
 	<key>m6d61636f732e757064617465732e696e7374616c6c696e67</key>
-	<string>installazione ⁨%1$@⁩</string>
+	<string>installazione di ⁨%1$@⁩ in corso</string>
 	<key>m6d61636f732e757064617465732e697368616e64696e676f6666746f746865696e7374616c6c6572</key>
 	<string>⁨%1$@⁩ sta passando al programma di installazione.</string>
 	<key>m6d61636f732e757064617465732e69737265616479746f646f776e6c6f6164</key>
@@ -164,7 +164,7 @@
 	<key>m6d61636f732e757064617465732e77696c6c6c6574796f756b6e6f777768656e746865757064617465</key>
 	<string>⁨%1$@⁩ ti avviserà quando l'aggiornamento è pronto da installare.</string>
 	<key>m6d61636f732e75706461746573636f70792e616e7570646174656861736265656e7265616479666f726166657764617973726573746172747468656170706e</key>
-	<string>un aggiornamento è pronto da qualche giorno. riavvia l'app di ⁨%1$@⁩ ora per installarlo, oppure scegli più tardi. ⁨%2$@⁩</string>
+	<string>un aggiornamento è pronto da qualche giorno. riavvia l'app di ⁨%1$@⁩ ora per installarlo, oppure scegli "più tardi". ⁨%2$@⁩</string>
 	<key>m6d61636f732e75706461746573636f70792e6465666572726564757064617465</key>
 	<string>aggiornamento rinviato</string>
 	<key>m6d61636f732e75706461746573636f70792e646566657272656475706461746532</key>

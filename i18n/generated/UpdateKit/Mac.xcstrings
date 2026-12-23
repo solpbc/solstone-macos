@@ -2323,7 +2323,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ descargado."
+            "value": "descargado: ⁨%1$@⁩."
           }
         },
         "fr": {
@@ -2375,7 +2375,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "lädt ⁨%1$@⁩ herunter"
+            "value": "⁨%1$@⁩ wird heruntergeladen"
           }
         },
         "en-US": {
@@ -2405,7 +2405,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scaricamento ⁨%1$@⁩"
+            "value": "scaricamento di ⁨%1$@⁩ in corso"
           }
         },
         "my": {
@@ -2439,7 +2439,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "lädt eine Aktualisierung im Hintergrund herunter…"
+            "value": "eine Aktualisierung wird im Hintergrund heruntergeladen…"
           }
         },
         "en-US": {
@@ -2469,7 +2469,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scaricamento di un aggiornamento in secondo piano…"
+            "value": "scaricamento in corso di un aggiornamento in secondo piano…"
           }
         },
         "my": {
@@ -2503,7 +2503,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "lädt ⁨%1$@⁩ im Hintergrund herunter…"
+            "value": "⁨%1$@⁩ wird im Hintergrund heruntergeladen…"
           }
         },
         "en-US": {
@@ -2533,7 +2533,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scaricamento di ⁨%1$@⁩ in secondo piano…"
+            "value": "scaricamento in corso di ⁨%1$@⁩ in secondo piano…"
           }
         },
         "my": {
@@ -2631,7 +2631,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "wird fertig"
+            "value": "wird abgeschlossen"
           }
         },
         "en-US": {
@@ -2661,7 +2661,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "finalizzazione"
+            "value": "finalizzazione in corso"
           }
         },
         "my": {
@@ -2695,7 +2695,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "macht ⁨%1$@⁩ im Hintergrund fertig…"
+            "value": "⁨%1$@⁩ wird im Hintergrund fertiggestellt…"
           }
         },
         "en-US": {
@@ -2725,7 +2725,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "completamento di ⁨%1$@⁩ in secondo piano…"
+            "value": "completamento in corso di ⁨%1$@⁩ in secondo piano…"
           }
         },
         "my": {
@@ -2789,7 +2789,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "completamento in secondo piano…"
+            "value": "completamento in corso in secondo piano…"
           }
         },
         "my": {
@@ -2917,7 +2917,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "installazione ⁨%1$@⁩"
+            "value": "installazione di ⁨%1$@⁩ in corso"
           }
         },
         "my": {
@@ -2963,7 +2963,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ está traspasando al instalador."
+            "value": "⁨%1$@⁩ está haciendo el traspaso al instalador."
           }
         },
         "fr": {
@@ -3527,7 +3527,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "sucht gerade nach der neuesten Version."
+            "value": "gerade wird nach der neuesten Version gesucht."
           }
         },
         "en-US": {
@@ -3609,7 +3609,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "les vérifications récupèrent des fichiers de mise à jour signés sur updates.solstone.app et laissent des logs serveur ordinaires, comme la visite d’un site web. aucune donnée d’utilisation n’est envoyée."
+            "value": "les vérifications de mises à jour récupèrent des fichiers de mise à jour signés sur updates.solstone.app et laissent des logs serveur ordinaires, comme la visite d’un site web. aucune donnée d’utilisation n’est envoyée."
           }
         },
         "hi": {
@@ -3667,7 +3667,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ de ⁨%2$@⁩ descargado."
+            "value": "descargado: ⁨%1$@⁩ de ⁨%2$@⁩."
           }
         },
         "fr": {
@@ -4505,7 +4505,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "fin de l’outil de mise à jour"
+            "value": "en attente : l’outil de mise à jour n’a pas encore terminé"
           }
         },
         "hi": {
@@ -4773,7 +4773,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "un aggiornamento è pronto da qualche giorno. riavvia l'app di ⁨%1$@⁩ ora per installarlo, oppure scegli più tardi. ⁨%2$@⁩"
+            "value": "un aggiornamento è pronto da qualche giorno. riavvia l'app di ⁨%1$@⁩ ora per installarlo, oppure scegli \"più tardi\". ⁨%2$@⁩"
           }
         },
         "my": {

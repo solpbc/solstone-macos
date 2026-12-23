@@ -583,7 +583,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die solstone-App sucht auf deine Anforderung hin in Downloads nach Exporten oder übernimmt Notizen, Bildschirmfotos oder Dateien aus Ordnern, die du wählst, und nur das, was du wählst, gelangt in dein Journal."
+            "value": "die solstone-App sucht auf deine Anforderung hin im Ordner Downloads nach Exporten oder nimmt Notizen, Bildschirmfotos oder Dateien aus Ordnern entgegen, die du wählst, und nur das, was du wählst, gelangt in dein Journal."
           }
         },
         "en-US": {
@@ -613,7 +613,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'app di solstone cerca in Download le esportazioni che le chiedi di controllare, oppure riceve note, schermate o file dalle cartelle che scegli, e solo ciò che scegli va nel tuo diario."
+            "value": "l'app di solstone cerca in Download le esportazioni che le chiedi di controllare, oppure prende note, screenshot o file dalle cartelle che scegli, e solo ciò che scegli va nel tuo diario."
           }
         },
         "my": {
@@ -647,7 +647,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die solstone-App sucht auf deine Anforderung hin in Dokumente nach Exporten oder übernimmt Notizen, Bildschirmfotos oder Dateien aus Ordnern, die du wählst, und nur das, was du wählst, gelangt in dein Journal."
+            "value": "die solstone-App sucht auf deine Anforderung hin im Ordner Dokumente nach Exporten oder nimmt Notizen, Bildschirmfotos oder Dateien aus Ordnern entgegen, die du wählst, und nur das, was du wählst, gelangt in dein Journal."
           }
         },
         "en-US": {
@@ -677,7 +677,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'app di solstone cerca in Documenti le esportazioni che le chiedi di controllare, oppure riceve note, schermate o file dalle cartelle che scegli, e solo ciò che scegli va nel tuo diario."
+            "value": "l'app di solstone cerca in Documenti le esportazioni che le chiedi di controllare, oppure prende note, screenshot o file dalle cartelle che scegli, e solo ciò che scegli va nel tuo diario."
           }
         },
         "my": {
@@ -711,7 +711,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die solstone-App übernimmt Bildschirmfotos vom Schreibtisch, wenn du Bildschirmfotos einschaltest, oder Notizen und Dateien aus Ordnern, die du wählst, oder prüft den Schreibtisch auf Anfrage nach Exporten, und nur das, was du wählst, gelangt in dein Journal."
+            "value": "die solstone-App nimmt Bildschirmfotos vom Schreibtisch entgegen, wenn du Bildschirmfotos einschaltest, oder sie nimmt Notizen und Dateien aus Ordnern entgegen, die du wählst, oder sie prüft den Schreibtisch auf Anfrage nach Exporten, und nur das, was du wählst, gelangt in dein Journal."
           }
         },
         "en-US": {
@@ -741,7 +741,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'app di solstone riceve le schermate dalla Scrivania quando attivi le schermate, oppure note e file dalle cartelle che scegli, oppure controlla la Scrivania in cerca di esportazioni quando glielo chiedi, e solo ciò che scegli va nel tuo diario."
+            "value": "l'app di solstone prende gli screenshot dalla Scrivania quando attivi gli screenshot, oppure note e file dalle cartelle che scegli, oppure controlla la Scrivania in cerca di esportazioni quando glielo chiedi, e solo ciò che scegli va nel tuo diario."
           }
         },
         "my": {

@@ -793,7 +793,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ouvre ton journal pour parcourir les outils d’importation guidés d’autres apps."
+            "value": "ouvre ton journal pour parcourir les outils d’importation guidés pour d’autres apps."
           }
         },
         "hi": {
@@ -1159,7 +1159,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "schließ die Verbindung dieses Macs unter deinem Journal ab, um Journal-Abgleiche hinzuzufügen."
+            "value": "schließ die Verbindung dieses Macs unter \"dein Journal\" ab, um Journal-Abgleiche hinzuzufügen."
           }
         },
         "en-US": {
@@ -1171,13 +1171,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "termina de conectar esta mac en tu diario para agregar sincronizaciones del diario."
+            "value": "termina de conectar esta mac en \"tu diario\" para agregar sincronizaciones del diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "termine la connexion de ce mac dans ton journal pour ajouter des synchronisations du journal."
+            "value": "termine la connexion de ce mac dans \"ton journal\" pour ajouter des synchronisations du journal."
           }
         },
         "hi": {
@@ -3091,7 +3091,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "la app de solstone recibe lo que escribiste en Claude Code junto con la respuesta anterior y la última respuesta de cada sesión cuando la sesión lleva 30 minutos sin actividad. todo va a tu diario. la salida de herramientas y las sesiones no interactivas o de SDK quedan fuera. las indicaciones más antiguas que las transcripciones guardadas de Claude Code llegan sin respuestas."
+            "value": "la app de solstone recibe lo que escribiste en Claude Code junto con la respuesta anterior, y recibe la última respuesta de cada sesión cuando la sesión lleva 30 minutos sin actividad. todo va a tu diario. la salida de herramientas y las sesiones no interactivas o de SDK quedan fuera. las indicaciones más antiguas que las transcripciones guardadas de Claude Code llegan sin respuestas."
           }
         },
         "fr": {
@@ -3155,7 +3155,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "la app de solstone recibe lo que escribiste en Codex junto con la respuesta anterior y la última respuesta de cada sesión cuando la sesión lleva 30 minutos sin actividad. todo va a tu diario. la salida de herramientas y las sesiones no interactivas o de SDK quedan fuera."
+            "value": "la app de solstone recibe lo que escribiste en Codex junto con la respuesta anterior, y recibe la última respuesta de cada sesión cuando la sesión lleva 30 minutos sin actividad. todo va a tu diario. la salida de herramientas y las sesiones no interactivas o de SDK quedan fuera."
           }
         },
         "fr": {
@@ -3667,7 +3667,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "hay problemas con tus sesiones de ⁨%1$@⁩. revisa que los registros de sesión de ⁨%1$@⁩ se puedan leer y que se pueda conectar con tu diario y esté actualizado; luego vuelve a intentarlo."
+            "value": "hay problemas con tus sesiones de ⁨%1$@⁩. revisa que los registros de sesión de ⁨%1$@⁩ se puedan leer y que tu diario esté accesible y actualizado; luego vuelve a intentarlo."
           }
         },
         "fr": {
@@ -5137,7 +5137,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ · début ⁨%2$@⁩ · fin ⁨%3$@⁩ · répétition ⁨%4$@⁩"
+            "value": "⁨%1$@⁩ · première fois ⁨%2$@⁩ · dernière fois ⁨%3$@⁩ · répétition ⁨%4$@⁩"
           }
         },
         "hi": {
@@ -5649,7 +5649,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "acquisition indisponible"
+            "value": "impossible d’obtenir l’app journal"
           }
         },
         "hi": {
@@ -6335,7 +6335,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "verknüpfe in den Journal-Einstellungen neu, um den Abgleich fortzusetzen."
+            "value": "stelle die Verknüpfung in den Journal-Einstellungen neu her, um den Abgleich fortzusetzen."
           }
         },
         "en-US": {
@@ -6474,13 +6474,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ Segment auf diesem Mac behalten"
+                      "value": "⁨%2$@⁩ auf diesem Mac behaltenes Segment"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ Segmente auf diesem Mac behalten"
+                      "value": "⁨%2$@⁩ auf diesem Mac behaltene Segmente"
                     }
                   }
                 }
@@ -7079,7 +7079,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ listo"
+            "value": "⁨%1$@⁩ listos"
           }
         },
         "fr": {
@@ -7097,7 +7097,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ pronto"
+            "value": "⁨%1$@⁩ pronti"
           }
         },
         "my": {
@@ -7225,7 +7225,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone · il link del diario richiede attenzione"
+            "value": "solstone · il collegamento al diario richiede attenzione"
           }
         },
         "my": {
@@ -10327,13 +10327,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "el fin de la pausa"
+            "value": "que terminara la pausa"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "fin de la pause"
+            "value": "la fin de la pause"
           }
         },
         "hi": {
@@ -10391,13 +10391,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "el fin de la pausa por video protegido"
+            "value": "que terminara la pausa por video protegido"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "fin de la vidéo protégée"
+            "value": "la fin de la vidéo protégée"
           }
         },
         "hi": {
@@ -10455,13 +10455,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "recuperación"
+            "value": "una recuperación"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "récupération"
+            "value": "la récupération"
           }
         },
         "hi": {
@@ -10473,7 +10473,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "ripristino"
+            "value": "il ripristino"
           }
         },
         "my": {
@@ -10519,13 +10519,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "desbloqueo"
+            "value": "un desbloqueo"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "déverrouillage"
+            "value": "le déverrouillage"
           }
         },
         "hi": {
@@ -10537,7 +10537,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "sblocco"
+            "value": "lo sblocco"
           }
         },
         "my": {
@@ -10589,7 +10589,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "action manuelle"
+            "value": "une action manuelle"
           }
         },
         "hi": {
@@ -10653,7 +10653,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "sortie de veille"
+            "value": "la sortie de veille"
           }
         },
         "hi": {
@@ -10845,7 +10845,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "connexion à ton journal sur ce mac"
+            "value": "connecté à ton journal sur ce mac"
           }
         },
         "hi": {
@@ -11357,7 +11357,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "connexion à ⁨%1$@⁩"
+            "value": "connecté à ⁨%1$@⁩"
           }
         },
         "hi": {
@@ -14941,7 +14941,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "réglé sur toujours, ce casque reste en appel, donc ce que tu entends par lui sonne comme un appel."
+            "value": "réglé sur toujours, ce casque reste en mode appel, donc ce que tu y entends sonne comme un appel."
           }
         },
         "hi": {
@@ -16847,7 +16847,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "tu diario en esta mac no aceptó la solicitud de vinculación. vuelve a intentarlo, o pega un enlace de vinculación de la vista de red de tu diario abajo."
+            "value": "tu diario en esta mac no aceptó la solicitud de vinculación. vuelve a intentarlo, o pega abajo un enlace de vinculación de la vista de red de tu diario."
           }
         },
         "fr": {
@@ -16865,7 +16865,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "il diario su questo mac ha rifiutato la richiesta di collegamento. riprova o incolla sotto un link di abbinamento dalla vista rete."
+            "value": "il diario su questo mac non ha accettato la richiesta di collegamento. riprova o incolla sotto un link di abbinamento dalla vista rete."
           }
         },
         "my": {
@@ -16911,7 +16911,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "tu diario en esta mac devolvió algo que la app de solstone no pudo usar. vuelve a intentarlo, o pega un enlace de vinculación de la vista de red de tu diario abajo."
+            "value": "tu diario en esta mac devolvió algo que la app de solstone no pudo usar. vuelve a intentarlo, o pega abajo un enlace de vinculación de la vista de red de tu diario."
           }
         },
         "fr": {
@@ -17045,7 +17045,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "impossible d’accéder à ton journal sur ce mac. vérifie que l’app journal est ouverte, puis réessaie."
+            "value": "impossible de joindre ton journal sur ce mac. vérifie que l’app journal est ouverte, puis réessaie."
           }
         },
         "hi": {
@@ -17109,7 +17109,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "un écran n’a pas pu démarrer. ouvre les paramètres."
+            "value": "impossible de démarrer la réception d’un écran. ouvre les paramètres."
           }
         },
         "hi": {
@@ -17173,7 +17173,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "un écran ne parvient pas. ouvre les paramètres."
+            "value": "rien ne parvient d’un écran. ouvre les paramètres."
           }
         },
         "hi": {
@@ -17953,7 +17953,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "link del diario"
+            "value": "collegamento al diario"
           }
         },
         "my": {
@@ -19029,7 +19029,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "affichage des %%d entrées les plus récentes sur %%d. enregistrer écrit toutes les entrées."
+            "value": "affichage des %%d entrées les plus récentes sur %%d. l’enregistrement écrit toutes les entrées."
           }
         },
         "hi": {
@@ -19605,7 +19605,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "activé · n’atteint pas ton journal"
+            "value": "activé · ne joint pas ton journal"
           }
         },
         "hi": {
@@ -19715,7 +19715,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "pausiert für geschütztes Video"
+            "value": "pausiert bei geschütztem Video"
           }
         },
         "en-US": {
@@ -20885,7 +20885,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "en attente que tu actives solstone dans Réglages Système…"
+            "value": "en attendant que tu actives solstone dans Réglages Système…"
           }
         },
         "hi": {
@@ -20897,7 +20897,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "in attesa che attivi solstone in Impostazioni di Sistema…"
+            "value": "in attesa che tu attivi solstone in Impostazioni di Sistema…"
           }
         },
         "my": {
@@ -23375,7 +23375,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "1Password, Bitwarden y las demás apps de gestión de contraseñas que aparecen en la configuración quedan fuera. los gestores de tu navegador no quedan fuera."
+            "value": "1Password, Bitwarden y las demás apps de gestión de contraseñas que aparecen en la configuración quedan fuera. un gestor de contraseñas dentro de tu navegador no."
           }
         },
         "fr": {
@@ -23875,7 +23875,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "nutze Befehl oder Control mit einer weiteren Taste."
+            "value": "nutze die Befehls- oder Control-Taste mit einer weiteren Taste."
           }
         },
         "en-US": {
@@ -23939,7 +23939,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dieses Tastaturkürzel verwendet der Mac. wähle ein anderes."
+            "value": "dieses Tastaturkürzel wird von macOS verwendet. wähle ein anderes."
           }
         },
         "en-US": {
@@ -24515,7 +24515,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "auf diesem Mac behalten, dein Journal gerade nicht erreichbar"
+            "value": "auf diesem Mac behalten, es kommt gerade nicht in deinem Journal an"
           }
         },
         "en-US": {
@@ -24579,7 +24579,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "das Verwerfen ist nicht gelungen. der Rest ist noch auf diesem Mac."
+            "value": "das Verwerfen konnte nicht abgeschlossen werden. der Rest ist noch auf diesem Mac."
           }
         },
         "en-US": {
@@ -25017,7 +25017,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "有些浏览器页面没能留住，所以它们不会进入你的 journal。现在没有在收下新的浏览器页面。"
+            "value": "有些浏览器页面没能留住，所以它们不会进入你的 journal。现在不会收下新的浏览器页面。"
           }
         }
       }
@@ -25219,7 +25219,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "pausiert mit dem Rest der solstone-App, außer wenn die solstone-Erweiterung so eingestellt ist, dass sie weiterläuft. pausieren hält nicht zurück, was schon entgegengenommen wurde."
+            "value": "pausiert mit dem Rest der solstone-App, außer wenn die solstone-Erweiterung so eingestellt ist, dass sie weiterläuft. das Pausieren hält nicht zurück, was schon entgegengenommen wurde."
           }
         },
         "en-US": {
@@ -25231,7 +25231,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "en pausa con la app de solstone, salvo si la extensión de solstone sigue activa. lo ya recibido puede seguir enviándose."
+            "value": "en pausa con el resto de la app de solstone, salvo que la extensión de solstone esté configurada para seguir. pausar no detiene el envío de lo que ya se recibió."
           }
         },
         "fr": {
@@ -26197,7 +26197,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "l’app ne reçoit rien de nouveau tant que tu ne réactives pas une source. ce qui est déjà conservé n’est pas retenu."
+            "value": "l’app ne reçoit rien de nouveau tant que tu ne réactives pas une source. désactiver les sources ne retient pas ce qui est déjà conservé sur ce mac."
           }
         },
         "hi": {
@@ -26563,7 +26563,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bildschirmdaten und Ton, die du hier einschaltest, gehen in Fünf-Minuten-Segmenten in dein Journal. bis dein Journal den Empfang bestätigt bleiben sie auf diesem Mac. die bestätigte lokale Kopie wird standardmäßig entfernt."
+            "value": "Bildschirmdaten und Ton, die du hier einschaltest, gehen in Fünf-Minuten-Segmenten in dein Journal. bis dein Journal den Empfang bestätigt, bleiben sie auf diesem Mac. die bestätigte lokale Kopie wird standardmäßig entfernt."
           }
         },
         "en-US": {
@@ -26703,7 +26703,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "quizá otra app use el dispositivo o esté desconectado."
+            "value": "quizá el dispositivo esté ocupado por otra app o desconectado."
           }
         },
         "fr": {
@@ -26819,7 +26819,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "App ist nicht verfügbar"
+            "value": "die App ist nicht verfügbar"
           }
         },
         "en-US": {
@@ -27139,7 +27139,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dieser Mac ist für ein Journal unter ⁨%1$@⁩ eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus dessen Ansicht Netzwerk. füge ihn unten ein."
+            "value": "dieser Mac ist für ein Journal unter ⁨%1$@⁩ eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus dessen Netzwerkansicht. füge ihn unten ein."
           }
         },
         "en-US": {
@@ -27215,7 +27215,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "se intentó ⁨%1$@⁩"
+            "value": "se probó con ⁨%1$@⁩"
           }
         },
         "fr": {
@@ -27279,7 +27279,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "se intentó ⁨%1$@⁩ y ⁨%2$@⁩"
+            "value": "se probó con ⁨%1$@⁩ y ⁨%2$@⁩"
           }
         },
         "fr": {
@@ -27361,7 +27361,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "pagine del browser bloccate solo se imposti anche un PIN del diario."
+            "value": "le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario."
           }
         },
         "my": {
@@ -27413,7 +27413,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "désactiver le verrouillage ici"
+            "value": "désactiver le verrouillage du tableau de bord sur ce mac"
           }
         },
         "hi": {
@@ -27425,7 +27425,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "disattiva il blocco del pannello su questo mac"
+            "value": "disattivare il blocco del pannello su questo mac"
           }
         },
         "my": {
@@ -27477,7 +27477,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "activer le verrouillage ici"
+            "value": "activer le verrouillage du tableau de bord sur ce mac"
           }
         },
         "hi": {
@@ -27489,7 +27489,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "attiva il blocco del pannello su questo mac"
+            "value": "attivare il blocco del pannello su questo mac"
           }
         },
         "my": {
@@ -27541,7 +27541,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "verrouillage"
+            "value": "verrouillage du tableau de bord"
           }
         },
         "hi": {
@@ -27605,7 +27605,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "tableau de bord verrouillé"
+            "value": "le tableau de bord de ton journal est verrouillé"
           }
         },
         "hi": {
@@ -27617,7 +27617,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "il pannello è bloccato"
+            "value": "il pannello del tuo diario è bloccato"
           }
         },
         "my": {
@@ -27669,7 +27669,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "activé pour la fenêtre du journal dans l’app solstone sur ce mac. utilise Touch ID, l’apple watch ou le mot de passe mac. dans ton navigateur, il faut un code PIN du journal."
+            "value": "activé pour la fenêtre du journal dans l’app solstone sur ce mac. il se déverrouille avec Touch ID, l’apple watch ou le mot de passe de ton mac. les pages ouvertes dans ton navigateur ne se verrouillent que si tu définis aussi un code PIN du journal."
           }
         },
         "hi": {
@@ -27681,7 +27681,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "attivo per finestra del diario nell'app di solstone su questo mac. Touch ID, apple watch o password del mac. pagine del browser bloccate solo se imposti anche un PIN del diario."
+            "value": "attivo per la finestra del diario nell'app di solstone su questo mac. usa Touch ID, apple watch o la password del mac. le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario."
           }
         },
         "my": {
@@ -27715,7 +27715,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "an für das Journal-Fenster in der solstone-App auf diesem Mac. nutzt dein Mac-Passwort. Seiten, die in deinem Browser geöffnet werden, werden nur gesperrt, wenn du auch eine Journal-PIN festlegst."
+            "value": "für das Journal-Fenster in der solstone-App auf diesem Mac an. nutzt dein Mac-Passwort. Seiten, die in deinem Browser geöffnet werden, werden nur gesperrt, wenn du auch eine Journal-PIN festlegst."
           }
         },
         "en-US": {
@@ -27797,7 +27797,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "mot de passe du mac"
+            "value": "déverrouiller avec le mot de passe du mac"
           }
         },
         "hi": {
@@ -27809,7 +27809,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "con la password del mac"
+            "value": "sblocca con la password del mac"
           }
         },
         "my": {
@@ -27861,7 +27861,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "verrouillage du tableau de bord activé, sans mot de passe sur ce mac. cette app ne peut pas le verrouiller. ton code PIN du journal fonctionne toujours s’il est défini. configure un mot de passe dans Réglages Système ou désactive ici."
+            "value": "verrouillage du tableau de bord activé, mais ce mac n’a pas de mot de passe d’ouverture de session pour l’instant. cette app ne peut donc pas le verrouiller. ton code PIN du journal le verrouille toujours, si tu en as défini un. configure un mot de passe dans Réglages Système ou désactive le verrouillage ici."
           }
         },
         "hi": {
@@ -27971,7 +27971,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geräteeinstellungen"
+            "value": "Geräteeinstellungen öffnen"
           }
         },
         "en-US": {
@@ -28181,7 +28181,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touch ID ou mot de passe du mac"
+            "value": "déverrouiller avec Touch ID ou le mot de passe du mac"
           }
         },
         "hi": {
@@ -28193,7 +28193,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touch ID o la password del mac"
+            "value": "sblocca con Touch ID o la password del mac"
           }
         },
         "my": {
@@ -28373,7 +28373,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "déverrouiller le tableau"
+            "value": "déverrouiller le tableau de bord de ton journal"
           }
         },
         "hi": {
@@ -28385,7 +28385,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "sblocca il pannello"
+            "value": "sbloccare il pannello del tuo diario"
           }
         },
         "my": {
@@ -28907,7 +28907,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "ocultar fuentes en curso discretamente"
+            "value": "ocultar fuentes que funcionan discretamente"
           }
         },
         "fr": {
@@ -29035,7 +29035,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "mostrar fuentes en curso discretamente"
+            "value": "mostrar fuentes que funcionan discretamente"
           }
         },
         "fr": {
@@ -29218,19 +29218,19 @@
                   "many": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "en curso discretamente (⁨%2$@⁩)"
+                      "value": "funcionando discretamente (⁨%2$@⁩)"
                     }
                   },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "en curso discretamente (1)"
+                      "value": "funcionando discretamente (1)"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "en curso discretamente (⁨%2$@⁩)"
+                      "value": "funcionando discretamente (⁨%2$@⁩)"
                     }
                   }
                 }
@@ -29847,7 +29847,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "auf ⁨%1$@⁩ von ⁨%2$@⁩ verschoben"
+            "value": "auf Position ⁨%1$@⁩ von ⁨%2$@⁩ verschoben"
           }
         },
         "en-US": {
@@ -30069,7 +30069,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "rimuovi da inizio"
+            "value": "rimuovi dalla schermata di inizio"
           }
         },
         "my": {
@@ -31477,7 +31477,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "salvataggio della tua scelta"
+            "value": "salvataggio della tua scelta in corso"
           }
         },
         "my": {
@@ -31733,7 +31733,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "controllo della tua scelta"
+            "value": "controllo della tua scelta in corso"
           }
         },
         "my": {
@@ -34317,7 +34317,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "现在没有在收下新的浏览器页面。"
+            "value": "现在不会收下新的浏览器页面。"
           }
         }
       }
@@ -39119,7 +39119,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dieser Schritt konnte nicht abgeschlossen werden. versuche es erneut."
+            "value": "dieser Schritt konnte nicht abgeschlossen werden. versuch es noch einmal."
           }
         },
         "en-US": {
@@ -39131,7 +39131,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "este paso no pudo terminar. inténtalo de nuevo."
+            "value": "este paso no pudo terminar. vuelve a intentarlo."
           }
         },
         "fr": {
@@ -39707,7 +39707,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "intentar de nuevo"
+            "value": "reintentar"
           }
         },
         "fr": {
@@ -39963,7 +39963,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ revisada · ⁨%2$@⁩"
+            "value": "carpeta ⁨%1$@⁩ revisada · ⁨%2$@⁩"
           }
         },
         "fr": {
@@ -39981,7 +39981,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "controllata ⁨%1$@⁩ · ⁨%2$@⁩"
+            "value": "cartella ⁨%1$@⁩ controllata · ⁨%2$@⁩"
           }
         },
         "my": {
@@ -40667,13 +40667,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "esta Mac empaqueta las entradas, fotos y audio de esta carpeta en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. tu diario la revisa y elimina automáticamente la copia subida al terminar la importación."
+            "value": "esta mac empaqueta las entradas, fotos y audio de esta carpeta en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. tu diario la revisa y elimina automáticamente la copia subida al terminar la importación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ce Mac regroupe les entrées, photos et fichiers audio de ce dossier en un seul export vers ton journal pour le traitement d’importation, en convertissant les photos si besoin. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
+            "value": "ce mac regroupe les entrées, photos et fichiers audio de ce dossier en un seul export vers ton journal pour le traitement d’importation, en convertissant les photos si besoin. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
           }
         },
         "hi": {
@@ -40685,7 +40685,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questo Mac impacchetta le voci, le foto e l'audio di questa cartella in un'unica esportazione per il tuo diario per l'elaborazione dell'importazione, convertendo le foto se serve. il tuo diario la controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
+            "value": "questo mac impacchetta le annotazioni, le foto e l'audio di questa cartella in un'unica esportazione da inviare al tuo diario per l'importazione, convertendo le foto se serve. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione."
           }
         },
         "my": {
@@ -40749,7 +40749,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questo mac impacchetta gli elementi, le foto e l'audio di questo file da ⁨%1$@⁩ in un'unica esportazione per il tuo diario per l'elaborazione dell'importazione, convertendo le foto se serve. se non è un'esportazione di Apple Journal o non può essere impacchettato, non va nulla nel tuo diario. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione."
+            "value": "questo mac impacchetta le annotazioni, le foto e l'audio di questo file da ⁨%1$@⁩ in un'unica esportazione da inviare al tuo diario per l'importazione, convertendo le foto se serve. se il file non è un'esportazione di Apple Journal o non può essere impacchettato, non va nulla nel tuo diario. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione."
           }
         },
         "my": {
@@ -40773,7 +40773,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这台 mac 会将这个 ⁨%1$@⁩ 文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。"
+            "value": "这台 mac 会将这个 ⁨%1$@⁩ 文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple“手记”导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。"
           }
         }
       }
@@ -40813,7 +40813,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questo mac impacchetta gli elementi, le foto e l'audio di questo file in un'unica esportazione per il tuo diario per l'elaborazione dell'importazione, convertendo le foto se serve. se non è un'esportazione di Apple Journal o non può essere impacchettato, non va nulla nel tuo diario. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione."
+            "value": "questo mac impacchetta le annotazioni, le foto e l'audio di questo file in un'unica esportazione da inviare al tuo diario per l'importazione, convertendo le foto se serve. se il file non è un'esportazione di Apple Journal o non può essere impacchettato, non va nulla nel tuo diario. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione."
           }
         },
         "my": {
@@ -40837,7 +40837,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这台 mac 会将这个文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。"
+            "value": "这台 mac 会将这个文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple“手记”导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。"
           }
         }
       }
@@ -40975,7 +40975,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Gemini-Aktivitäten übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für Gemini in deinem Journal eingeschaltet."
+            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Gemini-Aktivitäten übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer \"Originale behalten\" ist für Gemini in deinem Journal eingeschaltet."
           }
         },
         "en-US": {
@@ -41005,7 +41005,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per Gemini nel tuo diario."
+            "value": "l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che \"conserva gli originali\" sia attivo per Gemini nel tuo diario."
           }
         },
         "my": {
@@ -41039,7 +41039,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Gemini-Aktivitäten übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für Gemini in deinem Journal eingeschaltet."
+            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Gemini-Aktivitäten übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer \"Originale behalten\" ist für Gemini in deinem Journal eingeschaltet."
           }
         },
         "en-US": {
@@ -41069,7 +41069,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'intero file va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per Gemini nel tuo diario."
+            "value": "l'intero file va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che \"conserva gli originali\" sia attivo per Gemini nel tuo diario."
           }
         },
         "my": {
@@ -41487,7 +41487,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "diese Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet."
+            "value": "diese Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer \"Originale behalten\" ist für dieses Format in deinem Journal eingeschaltet."
           }
         },
         "en-US": {
@@ -41517,7 +41517,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questo file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per questo formato nel tuo diario."
+            "value": "questo file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che \"conserva gli originali\" sia attivo per questo formato nel tuo diario."
           }
         },
         "my": {
@@ -41551,7 +41551,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "diese Datei geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet."
+            "value": "diese Datei geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer \"Originale behalten\" ist für dieses Format in deinem Journal eingeschaltet."
           }
         },
         "en-US": {
@@ -41581,7 +41581,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questo file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per questo formato nel tuo diario."
+            "value": "questo file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che \"conserva gli originali\" sia attivo per questo formato nel tuo diario."
           }
         },
         "my": {
@@ -41615,7 +41615,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Blogger, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch."
           }
         },
         "en-US": {
@@ -41679,7 +41679,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Blogger, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch."
           }
         },
         "en-US": {
@@ -41743,7 +41743,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch."
           }
         },
         "en-US": {
@@ -41807,7 +41807,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch."
           }
         },
         "en-US": {
@@ -41871,7 +41871,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch."
           }
         },
         "en-US": {
@@ -41935,7 +41935,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch."
           }
         },
         "en-US": {
@@ -42063,7 +42063,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dein Journal ist gerade nicht erreichbar, daher kann diese App nicht prüfen, welche Exportformate es unterstützt. wähle Dateien manuell oder versuche es erneut, sobald eine Verbindung besteht."
+            "value": "dein Journal ist gerade nicht erreichbar, daher kann diese App nicht prüfen, welche Exportformate es unterstützt. wähle Dateien manuell oder versuch es noch einmal, sobald eine Verbindung besteht."
           }
         },
         "en-US": {
@@ -42075,7 +42075,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "no se puede alcanzar tu diario ahora, así que esta app no puede confirmar qué formatos de exportación admite. elige archivos manualmente o inténtalo de nuevo al reconectar."
+            "value": "no se puede conectar con tu diario ahora, así que esta app no puede confirmar qué formatos de exportación admite. elige archivos manualmente o inténtalo de nuevo al reconectar."
           }
         },
         "fr": {
@@ -42267,7 +42267,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "mira solo los archivos y cualquier carpeta descomprimida de Apple Journal (AppleJournalEntries) directamente dentro de la carpeta que elijas, además de las listas de archivos dentro de archivos ZIP locales allí."
+            "value": "mira solo los archivos y cualquier carpeta de exportación de Apple Journal descomprimida (AppleJournalEntries) directamente dentro de la carpeta que elijas, además de las listas de archivos dentro de archivos ZIP locales allí."
           }
         },
         "fr": {
@@ -42285,7 +42285,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "guarda solo i file ed eventuali cartelle estratte di Apple Journal (AppleJournalEntries) direttamente nella cartella scelta, oltre agli elenchi di file nei file ZIP locali presenti."
+            "value": "guarda solo i file ed eventuali cartelle di esportazione Apple Journal estratte (AppleJournalEntries) direttamente nella cartella scelta, oltre agli elenchi di file nei file ZIP locali presenti."
           }
         },
         "my": {
@@ -42309,7 +42309,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅查看你所选文件夹直接包含的文件和任何已解压的 Apple Journal 导出文件夹（AppleJournalEntries），以及那里本地 ZIP 文件内的文件列表。"
+            "value": "仅查看你所选文件夹直接包含的文件和任何已解压的 Apple“手记”导出文件夹（AppleJournalEntries），以及那里本地 ZIP 文件内的文件列表。"
           }
         }
       }
@@ -42349,7 +42349,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "non legge mai il contenuto delle voci, non estrae archivi e non invia nomi di file, percorsi o corrispondenze fuori da questo computer."
+            "value": "non legge mai il contenuto degli elementi, non estrae archivi e non invia nomi di file, percorsi o corrispondenze fuori da questo computer."
           }
         },
         "my": {
@@ -42395,7 +42395,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "omite marcadores solo en la nube, descargas activas, archivos ocultos, enlaces y archivos cifrados o ilegibles."
+            "value": "omite archivos que solo están en la nube, descargas activas, archivos ocultos, enlaces y archivos comprimidos cifrados o ilegibles."
           }
         },
         "fr": {
@@ -42447,7 +42447,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "bleibt getrennt von deinen synchronisierten Ordnern; das Ausschalten der Prüfung lässt sie unverändert."
+            "value": "bleibt getrennt von deinen abgeglichenen Ordnern; das Ausschalten der Prüfung lässt sie unverändert."
           }
         },
         "en-US": {
@@ -42465,7 +42465,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "reste séparée de tes dossiers synchronisés ; désactiver la vérification les laisse intacts."
+            "value": "reste séparée de tes dossiers synchronisés ; désactiver la vérification les laisse intacts."
           }
         },
         "hi": {
@@ -42733,7 +42733,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "nessuna esportazione supportata trovata in ⁨%1$@⁩, ma alcuni elementi non sono stati controllati."
+            "value": "nessuna esportazione supportata trovata in ⁨%1$@⁩, ma non è stato possibile controllare alcuni elementi."
           }
         },
         "my": {
@@ -42757,7 +42757,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 ⁨%1$@⁩ 中未找到支持的导出，但有部分项目未能检查。"
+            "value": "在 ⁨%1$@⁩ 中未找到支持的导出，但有部分条目未能检查。"
           }
         }
       }
@@ -42885,7 +42885,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone 应用无法打开此项目。检查文件夹权限或选择其他文件夹。"
+            "value": "solstone 应用无法打开此项。检查文件夹权限或选择其他文件夹。"
           }
         }
       }
@@ -42949,7 +42949,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此项目自上次检查后已发生变化。查看更新后的详细信息并重新选择。"
+            "value": "此项自上次检查后已发生变化。查看更新后的详细信息并重新选择。"
           }
         }
       }
@@ -43013,7 +43013,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法为此项目做好导入准备。未向你的 journal 发送任何内容。"
+            "value": "无法为此项做好导入准备。未向你的 journal 发送任何内容。"
           }
         }
       }
@@ -43077,7 +43077,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "该项目已不在 ⁨%1$@⁩ 中。再次检查以刷新列表。"
+            "value": "该项已不在 ⁨%1$@⁩ 中。再次检查以刷新列表。"
           }
         }
       }
@@ -43087,7 +43087,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dein Journal konnte für diesen Import nicht bestätigt werden. prüfe die Verbindung zu deinem Journal und versuche es erneut."
+            "value": "dein Journal konnte für diesen Import nicht bestätigt werden. prüfe die Verbindung zu deinem Journal und versuch es noch einmal."
           }
         },
         "en-US": {
@@ -43099,7 +43099,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "no se pudo confirmar tu diario para esta importación. revisa la conexión con tu diario e inténtalo de nuevo."
+            "value": "no se pudo confirmar tu diario para esta importación. revisa la conexión con tu diario y vuelve a intentarlo."
           }
         },
         "fr": {
@@ -43373,7 +43373,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "possibile esportazione attività Gemini"
+            "value": "possibile esportazione di attività Gemini"
           }
         },
         "my": {
@@ -43525,7 +43525,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "可能的 Apple Journal 导出"
+            "value": "可能的 Apple“手记”导出"
           }
         }
       }
@@ -43681,7 +43681,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "un dossier et un fichier ZIP ont tous deux été trouvés ici. choisis-en un à importer ; l’app solstone ne peut pas savoir si leur contenu est identique."
+            "value": "un dossier et un fichier ZIP ont tous deux été trouvés ici. choisis-en un à importer ; l’app solstone ne peut pas savoir si leur contenu est identique."
           }
         },
         "hi": {
@@ -43855,7 +43855,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "gemischte ZIP-Datei · wenn du diese wählst, wird die gesamte Datei zur Importverarbeitung an dein Journal übertragen; dein Journal entfernt die hochgeladene Kopie danach wieder, außer Originale behalten ist für Gemini eingeschaltet."
+            "value": "gemischte ZIP-Datei · wenn du diese wählst, wird die gesamte Datei zur Importverarbeitung an dein Journal übertragen; dein Journal entfernt die hochgeladene Kopie danach wieder, außer \"Originale behalten\" ist für Gemini eingeschaltet."
           }
         },
         "en-US": {
@@ -43873,7 +43873,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZIP mixte · choisir cet élément envoie tout le fichier vers ton journal pour le traitement d’importation ; ton journal supprime la copie envoyée une fois terminé, sauf si garder les fichiers d’origine est activé pour Gemini."
+            "value": "ZIP mixte · choisir cet élément envoie tout le fichier vers ton journal pour le traitement d’importation ; ton journal supprime la copie envoyée une fois terminé, sauf si garder les fichiers d’origine est activé pour Gemini."
           }
         },
         "hi": {
@@ -43885,7 +43885,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine, salvo che conserva gli originali sia attivo per Gemini."
+            "value": "ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine, salvo che \"conserva gli originali\" sia attivo per Gemini."
           }
         },
         "my": {
@@ -43919,7 +43919,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Blogger zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Blogger wird übernommen."
+            "value": "das Scannen von Fotos läuft direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. wenn du Blogger importierst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos, und nur Blogger wird übernommen."
           }
         },
         "en-US": {
@@ -43983,7 +43983,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Google Keep zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Google Keep wird übernommen."
+            "value": "das Scannen von Fotos läuft direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. wenn du Google Keep importierst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos, und nur Google Keep wird übernommen."
           }
         },
         "en-US": {
@@ -44047,7 +44047,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Google Keep und Blogger zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Google Keep und Blogger werden übernommen."
+            "value": "das Scannen von Fotos läuft direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. wenn du Google Keep und Blogger importierst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos, und nur Google Keep und Blogger werden übernommen."
           }
         },
         "en-US": {
@@ -44111,7 +44111,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder."
+            "value": "gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Blogger, niemals Google Fotos, und dein Journal entfernt die hochgeladene Kopie danach wieder."
           }
         },
         "en-US": {
@@ -44175,7 +44175,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder."
+            "value": "gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep, niemals Google Fotos, und dein Journal entfernt die hochgeladene Kopie danach wieder."
           }
         },
         "en-US": {
@@ -44239,7 +44239,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder."
+            "value": "gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Fotos, und dein Journal entfernt die hochgeladene Kopie danach wieder."
           }
         },
         "en-US": {
@@ -44321,7 +44321,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZIP mixte · choisir cet élément envoie tout le fichier vers ton journal pour le traitement d’importation ; ton journal supprime la copie envoyée une fois terminé."
+            "value": "ZIP mixte · choisir cet élément envoie tout le fichier vers ton journal pour le traitement d’importation ; ton journal supprime la copie envoyée une fois terminé."
           }
         },
         "hi": {
@@ -44751,7 +44751,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ wird auch unter Ordner synchronisiert. die Exportprüfung hier ist davon getrennt und lässt die Synchronisierung unter Ordner unverändert."
+            "value": "⁨%1$@⁩ wird auch unter Ordner abgeglichen. die Exportprüfung hier ist davon getrennt und lässt den Abgleich unter Ordner unverändert."
           }
         },
         "en-US": {
@@ -44769,7 +44769,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ est aussi synchronisé dans dossiers. la recherche d’exports ici est séparée et laisse la synchronisation dans dossiers intacte."
+            "value": "⁨%1$@⁩ est aussi synchronisé dans \"dossiers\". la recherche d’exports ici est séparée et laisse la synchronisation dans \"dossiers\" intacte."
           }
         },
         "hi": {
@@ -44815,7 +44815,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ wird auch unter Ordner synchronisiert. die Exportprüfung hier ist davon getrennt; das Ausschalten hier lässt die Synchronisierung unter Ordner weiterlaufen."
+            "value": "⁨%1$@⁩ wird auch unter Ordner abgeglichen. die Exportprüfung hier ist davon getrennt; das Ausschalten hier lässt den Abgleich unter Ordner weiterlaufen."
           }
         },
         "en-US": {
@@ -44833,7 +44833,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ est aussi synchronisé dans dossiers. la recherche d’exports ici est séparée ; désactiver cette option le laisse synchronisé dans dossiers."
+            "value": "⁨%1$@⁩ est aussi synchronisé dans \"dossiers\". la recherche d’exports ici est séparée ; désactiver cette option le laisse synchronisé dans \"dossiers\"."
           }
         },
         "hi": {
@@ -45549,7 +45549,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'elenco ZIP corrisponde a un'esportazione attività Gemini."
+            "value": "l'elenco ZIP corrisponde a un'esportazione di attività Gemini."
           }
         },
         "my": {
@@ -45701,7 +45701,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "文件夹匹配 Apple Journal 导出结构。"
+            "value": "文件夹匹配 Apple“手记”导出结构。"
           }
         }
       }
@@ -45765,7 +45765,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZIP 列表匹配 Apple Journal 导出。"
+            "value": "ZIP 列表匹配 Apple“手记”导出。"
           }
         }
       }
@@ -46159,7 +46159,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZIP-Liste passt zu Google Photos und Blogger."
+            "value": "ZIP-Liste passt zu Google Fotos und Blogger."
           }
         },
         "en-US": {
@@ -46223,7 +46223,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZIP-Liste passt zu Google Photos und Google Keep."
+            "value": "ZIP-Liste passt zu Google Fotos und Google Keep."
           }
         },
         "en-US": {
@@ -46287,7 +46287,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZIP-Liste passt zu Google Photos, Google Keep und Blogger."
+            "value": "ZIP-Liste passt zu Google Fotos, Google Keep und Blogger."
           }
         },
         "en-US": {
@@ -46533,7 +46533,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "上次检查 ⁨%1$@⁩ · 已跳过部分项目"
+            "value": "上次检查 ⁨%1$@⁩ · 已跳过部分条目"
           }
         }
       }
@@ -46597,7 +46597,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "如果你申请的导出尚未到达，solstone 应用可在启动时、这台 mac 唤醒时、你打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 ⁨%1$@⁩。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表，并在新导出到达时在“导入”上显示数量。"
+            "value": "如果你申请的导出尚未到达，solstone 应用可在启动时、这台 mac 唤醒时、你打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 ⁨%1$@⁩。重复检查同样会查看这里本地 ZIP 文件内以及任何已解压的 Apple“手记”导出文件夹内的文件列表，并在新导出到达时在“导入”上显示数量。"
           }
         }
       }
@@ -46689,7 +46689,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "continuer à vérifier ⁨%1$@⁩ ?"
+            "value": "continuer à vérifier ⁨%1$@⁩ ?"
           }
         },
         "hi": {
@@ -46753,7 +46753,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "l’app solstone peut vérifier de nouveau ⁨%1$@⁩ à son démarrage, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici. les résultats de cette vérification restent tels quels ; seuls les nouveaux exports qui arrivent ensuite affichent un nombre sur importation."
+            "value": "l’app solstone peut vérifier de nouveau ⁨%1$@⁩ à son démarrage, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici. les résultats de cette vérification restent tels quels ; seuls les nouveaux exports qui arrivent ensuite affichent un nombre sur importation."
           }
         },
         "hi": {
@@ -46789,7 +46789,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone 应用可在启动时、这台 mac 唤醒时、你打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 ⁨%1$@⁩。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在“导入”上显示数量。"
+            "value": "solstone 应用可在启动时、这台 mac 唤醒时、你打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 ⁨%1$@⁩。重复检查同样会查看这里本地 ZIP 文件内以及任何已解压的 Apple“手记”导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在“导入”上显示数量。"
           }
         }
       }
@@ -46863,7 +46863,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "prüfe ⁨%1$@⁩ auf Exporte, die dein Journal importieren kann. die Prüfung liest Dateinamen sowie Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern dort, auch in nicht zugehörigen ZIP-Dateien; Inhalte bleiben geschlossen, und nichts gelangt in dein Journal, bis du ein Element wählst."
+            "value": "prüfe ⁨%1$@⁩ auf Exporte, die dein Journal importieren kann. die Prüfung liest Dateinamen sowie Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern dort, auch in nicht zugehörigen ZIP-Dateien; die Inhalte der Einträge bleiben geschlossen, und nichts gelangt in dein Journal, bis du ein Element wählst."
           }
         },
         "en-US": {
@@ -46875,13 +46875,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "revisa ⁨%1$@⁩ para buscar exportaciones que tu diario puede importar. la revisión lee nombres de archivo y las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal allí, incluidos archivos ZIP no relacionados; el contenido de las entradas permanece cerrado y nada va a tu diario hasta que elijas un elemento."
+            "value": "revisa ⁨%1$@⁩ para buscar exportaciones que tu diario puede importar. la revisión lee nombres de archivo y las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación de Apple Journal descomprimida allí, incluidos archivos ZIP no relacionados; el contenido de las entradas permanece cerrado y nada va a tu diario hasta que elijas un elemento."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "vérifie ⁨%1$@⁩ pour trouver des exports que ton journal peut importer. la vérification lit les noms de fichiers, ainsi que les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé présent, y compris les ZIP sans rapport ; le contenu des entrées reste fermé, et rien ne part vers ton journal tant que tu ne choisis pas un élément."
+            "value": "vérifie ⁨%1$@⁩ pour trouver des exports que ton journal peut importer. la vérification lit les noms de fichiers, ainsi que les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé présent, y compris les ZIP sans rapport ; le contenu des entrées reste fermé, et rien ne part vers ton journal tant que tu ne choisis pas un élément."
           }
         },
         "hi": {
@@ -46893,7 +46893,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "controlla ⁨%1$@⁩ per cercare esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal presenti, inclusi ZIP non correlati; il contenuto delle voci resta chiuso e nulla va nel tuo diario finché non scegli un elemento."
+            "value": "controlla ⁨%1$@⁩ per cercare esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi dei file contenuti negli ZIP locali presenti nella cartella, compresi gli ZIP non pertinenti, e nelle eventuali cartelle di esportazione Apple Journal già decompresse. il contenuto degli elementi resta chiuso e nulla va nel tuo diario finché non scegli un elemento."
           }
         },
         "my": {
@@ -46917,7 +46917,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 ⁨%1$@⁩ 中查找你的 journal 可导入的导出。检查会读取那里的文件名、本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表（包括不相关的 ZIP 文件）；条目内容保持关闭，在你选择项目之前不会向你的 journal 发送任何内容。"
+            "value": "在 ⁨%1$@⁩ 中查找你的 journal 可导入的导出内容。检查会读取该文件夹中的文件名，以及本地 ZIP 文件中的文件列表（不相关的 ZIP 文件也会检查），还会读取该文件夹中所有已解压的 Apple“手记”导出文件夹里的文件列表。检查不会打开条目内容；在你选择某一项之前，不会向你的 journal 发送任何内容。"
           }
         }
       }
@@ -46927,7 +46927,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "wähle einen lokalen Ordner, um ihn auf Exporte zu prüfen, die dein Journal importieren kann. die Prüfung liest Dateinamen sowie Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern dort, auch in nicht zugehörigen ZIP-Dateien; Inhalte bleiben geschlossen, und nichts gelangt in dein Journal, bis du ein Element wählst."
+            "value": "wähle einen lokalen Ordner, um ihn auf Exporte zu prüfen, die dein Journal importieren kann. die Prüfung liest Dateinamen sowie Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern dort, auch in nicht zugehörigen ZIP-Dateien; die Inhalte der Einträge bleiben geschlossen, und nichts gelangt in dein Journal, bis du ein Element wählst."
           }
         },
         "en-US": {
@@ -46939,13 +46939,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "elige una carpeta local para buscar exportaciones que tu diario puede importar. la revisión lee nombres de archivo y las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal allí, incluidos archivos ZIP no relacionados; el contenido de las entradas permanece cerrado y nada va a tu diario hasta que elijas un elemento."
+            "value": "elige una carpeta local para buscar exportaciones que tu diario puede importar. la revisión lee nombres de archivo y las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación de Apple Journal descomprimida allí, incluidos archivos ZIP no relacionados; el contenido de las entradas permanece cerrado y nada va a tu diario hasta que elijas un elemento."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "choisis un dossier local à vérifier pour trouver des exports que ton journal peut importer. la vérification lit les noms de fichiers, ainsi que les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé présent, y compris les ZIP sans rapport ; le contenu des entrées reste fermé, et rien ne part vers ton journal tant que tu ne choisis pas un élément."
+            "value": "choisis un dossier local à vérifier pour trouver des exports que ton journal peut importer. la vérification lit les noms de fichiers, ainsi que les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé présent, y compris les ZIP sans rapport ; le contenu des entrées reste fermé, et rien ne part vers ton journal tant que tu ne choisis pas un élément."
           }
         },
         "hi": {
@@ -46957,7 +46957,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scegli una cartella locale da controllare per esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal presenti, inclusi ZIP non correlati; il contenuto delle voci resta chiuso e nulla va nel tuo diario finché non scegli un elemento."
+            "value": "scegli una cartella locale in cui cercare esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi dei file contenuti negli ZIP locali presenti nella cartella, compresi gli ZIP non pertinenti, e nelle eventuali cartelle di esportazione Apple Journal già decompresse. il contenuto degli elementi resta chiuso e nulla va nel tuo diario finché non scegli un elemento."
           }
         },
         "my": {
@@ -46981,7 +46981,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "选择一个本地文件夹，查找你的 journal 可导入的导出。检查会读取那里的文件名、本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表（包括不相关的 ZIP 文件）；条目内容保持关闭，在你选择项目之前不会向你的 journal 发送任何内容。"
+            "value": "选择一个本地文件夹，查找你的 journal 可导入的导出内容。检查会读取该文件夹中的文件名，以及本地 ZIP 文件中的文件列表（不相关的 ZIP 文件也会检查），还会读取该文件夹中所有已解压的 Apple“手记”导出文件夹里的文件列表。检查不会打开条目内容；在你选择某一项之前，不会向你的 journal 发送任何内容。"
           }
         }
       }
@@ -47003,13 +47003,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "la app de solstone omite marcadores en la nube para que nada se descargue solo, junto con descargas activas, enlaces, elementos ocultos, archivos ZIP cifrados o ilegibles, archivos que superan el límite de listado y los elementos restantes si una carpeta muy grande alcanza el límite de revisión."
+            "value": "la app de solstone omite los archivos que solo están en la nube para que nada se descargue solo, junto con descargas activas, enlaces, elementos ocultos, archivos ZIP cifrados o ilegibles, archivos comprimidos que superan el límite de listado y los elementos restantes si una carpeta muy grande alcanza el límite de revisión."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "l’app solstone ignore les fichiers cloud pour qu’aucun téléchargement ne se déclenche tout seul, ainsi que les téléchargements en cours, les liens, les éléments cachés, les fichiers ZIP chiffrés ou illisibles, les archives dépassant la limite de liste et les éléments restants si un très grand dossier atteint la limite de vérification."
+            "value": "l’app solstone ignore les fichiers présents uniquement dans le cloud pour qu’aucun téléchargement ne se déclenche tout seul, ainsi que les téléchargements en cours, les liens, les éléments cachés, les fichiers ZIP chiffrés ou illisibles, les archives dépassant la limite de liste et les éléments restants si un très grand dossier atteint la limite de vérification."
           }
         },
         "hi": {
@@ -47045,7 +47045,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone 应用会跳过云端占位符以免自行触发下载，同时也会跳过正在下载的文件、链接、隐藏项目、加密或无法读取的 ZIP 文件、超出列表上限的归档，以及超大文件夹达到检查上限后的剩余项目。"
+            "value": "solstone 应用会跳过云端占位符以免自行触发下载，同时也会跳过正在下载的文件、链接、隐藏条目、加密或无法读取的 ZIP 文件、超出列表上限的归档，以及超大文件夹达到检查上限后的剩余条目。"
           }
         }
       }
@@ -47324,7 +47324,7 @@
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "已跳过 ⁨%2$@⁩ 中 ⁨%3$@⁩ 个未能检查的项目。"
+                      "value": "已跳过 ⁨%2$@⁩ 中未能检查的 ⁨%3$@⁩ 项。"
                     }
                   }
                 }
@@ -47369,7 +47369,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "alcuni elementi in ⁨%1$@⁩ non sono stati controllati."
+            "value": "non è stato possibile controllare alcuni elementi in ⁨%1$@⁩."
           }
         },
         "my": {
@@ -47393,7 +47393,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ 中有部分项目未能检查。"
+            "value": "⁨%1$@⁩ 中有部分条目未能检查。"
           }
         }
       }
@@ -47457,7 +47457,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "为什么跳过了部分项目"
+            "value": "为什么跳过了部分条目"
           }
         }
       }
@@ -48383,7 +48383,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prüfung von ⁨%1$@⁩ beendet und gespeicherte Vorschläge sowie Verwerfungen gelöscht. bereits gewählte Importe bleiben unberührt."
+            "value": "Prüfung von ⁨%1$@⁩ beendet und gespeicherte Vorschläge sowie die Liste verworfener Vorschläge gelöscht. bereits gewählte Importe bleiben unberührt."
           }
         },
         "en-US": {
@@ -48401,7 +48401,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "vérification de ⁨%1$@⁩ arrêtée ; ses suggestions et éléments masqués enregistrés ont été effacés. les importations déjà choisies ne sont pas touchées."
+            "value": "vérification de ⁨%1$@⁩ arrêtée ; ses suggestions et éléments masqués enregistrés ont été effacés. les importations déjà choisies ne sont pas touchées."
           }
         },
         "hi": {
@@ -48413,7 +48413,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "controllo di ⁨%1$@⁩ interrotto e suggerimenti ed elementi ignorati salvati cancellati. le importazioni già scelte non cambiano."
+            "value": "controllo di ⁨%1$@⁩ interrotto; cancellati i suggerimenti salvati e l'elenco degli elementi ignorati. le importazioni già scelte non cambiano."
           }
         },
         "my": {
@@ -48447,7 +48447,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dadurch vergisst die solstone-App den Ordner, ohne Dateien und Ordner in den Systemeinstellungen zu ändern."
+            "value": "dadurch vergisst die solstone-App den Ordner, ohne \"Dateien & Ordner\" in den Systemeinstellungen zu ändern."
           }
         },
         "en-US": {
@@ -48511,7 +48511,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die Prüfung von ⁨%1$@⁩ wird beendet und gespeicherte Verwerfungen werden gelöscht. bereits gewählte Importe bleiben unberührt."
+            "value": "die Prüfung von ⁨%1$@⁩ wird beendet und die gespeicherte Liste verworfener Vorschläge wird gelöscht. bereits gewählte Importe bleiben unberührt."
           }
         },
         "en-US": {
@@ -48657,7 +48657,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "passer les vérifications répétées sur ⁨%1$@⁩ ?"
+            "value": "passer les vérifications répétées sur ⁨%1$@⁩ ?"
           }
         },
         "hi": {
@@ -48785,7 +48785,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "aucun dossier Téléchargements séparé n’est défini sur cet ordinateur. l’app solstone ne vérifiera pas tout ton dossier personnel ; choisis plutôt un dossier précis."
+            "value": "aucun dossier Téléchargements séparé n’est défini sur cet ordinateur. l’app solstone ne vérifiera pas tout ton dossier personnel ; choisis plutôt un dossier précis."
           }
         },
         "hi": {
@@ -49279,7 +49279,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "am Speicherort deines Journals reicht der Platz für diese Datei mit ⁨%1$@⁩ nicht aus. Gib dort Speicherplatz frei oder brich unvollständige Importe ab. Versuchs dann erneut."
+            "value": "am Speicherort deines Journals reicht der Platz für diese Datei mit ⁨%1$@⁩ nicht aus. gib dort Speicherplatz frei oder brich unvollständige Importe ab. versuch es dann noch einmal."
           }
         },
         "en-US": {
@@ -49343,7 +49343,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die Datei ist nicht unversehrt angekommen. Versuche, sie erneut zu senden."
+            "value": "die Datei ist nicht unversehrt angekommen. versuch, sie erneut zu senden."
           }
         },
         "en-US": {
@@ -51127,7 +51127,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "bei ⁨%1$@⁩ von ⁨%2$@⁩ pausiert. Sobald es möglich ist, geht es hier weiter."
+            "value": "bei ⁨%1$@⁩ von ⁨%2$@⁩ pausiert. sobald es möglich ist, geht es hier weiter."
           }
         },
         "en-US": {
@@ -52307,7 +52307,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "entfernen ⁨%1$@⁩?"
+            "value": "⁨%1$@⁩ entfernen?"
           }
         },
         "en-US": {
@@ -52755,7 +52755,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "gespeichert auf diesem Gerät: ⁨%1$@⁩"
+            "value": "auf diesem Gerät gespeichert: ⁨%1$@⁩"
           }
         },
         "en-US": {
@@ -52819,7 +52819,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "wird gespeichert auf diesem Gerät: ⁨%1$@⁩ von ⁨%2$@⁩"
+            "value": "wird auf diesem Gerät gespeichert: ⁨%1$@⁩ von ⁨%2$@⁩"
           }
         },
         "en-US": {
@@ -63127,7 +63127,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "möglicher Google Photos-Export"
+            "value": "möglicher Export aus Google Fotos"
           }
         },
         "en-US": {
@@ -63191,7 +63191,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "möglicher Google Photos-Export · gemischter Export"
+            "value": "möglicher Export aus Google Fotos · gemischter Export"
           }
         },
         "en-US": {
@@ -63255,7 +63255,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "möglicher Google Photos-Export · gemischte ZIP-Datei"
+            "value": "möglicher Export aus Google Fotos · gemischte ZIP-Datei"
           }
         },
         "en-US": {
@@ -63319,7 +63319,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "andere Google Takeout-Produkte in diesem Export werden hier nicht importiert. fordere einen separaten Export ohne Google Photos an, um ein anderes unterstütztes Google Takeout-Produkt zu importieren."
+            "value": "andere Google-Takeout-Produkte in diesem Export werden hier nicht importiert. fordere einen separaten Export ohne Google Fotos an, um ein anderes unterstütztes Google-Takeout-Produkt zu importieren."
           }
         },
         "en-US": {
@@ -63383,7 +63383,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZIP-Liste passt zu Google Photos."
+            "value": "ZIP-Liste passt zu Google Fotos."
           }
         },
         "en-US": {
@@ -63458,13 +63458,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "ZIP-Liste passt in 1 Teil zu Google Photos."
+                      "value": "ZIP-Liste passt in 1 Teil zu Google Fotos."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "ZIP-Listen passen in ⁨%2$@⁩ Teilen zu Google Photos."
+                      "value": "ZIP-Listen passen in ⁨%2$@⁩ Teilen zu Google Fotos."
                     }
                   }
                 }
@@ -73379,13 +73379,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "fotos de Google Takeout · abre importación para ver por qué"
+            "value": "fotos de Google Takeout · abre \"importar\" para ver por qué"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos Google Takeout · ouvre \"importation\" pour voir pourquoi"
+            "value": "photos Google Takeout · ouvre \"importer\" pour voir pourquoi"
           }
         },
         "hi": {
@@ -76544,19 +76544,19 @@
                   "many": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ exports possibles"
+                      "value": "⁨%2$@⁩ d’exportations possibles"
                     }
                   },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ export possible"
+                      "value": "⁨%2$@⁩ exportation possible"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ exports possibles"
+                      "value": "⁨%2$@⁩ exportations possibles"
                     }
                   }
                 }
@@ -76828,19 +76828,19 @@
                   "many": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "importation, ⁨%2$@⁩ exports possibles"
+                      "value": "importation, ⁨%2$@⁩ d’exportations possibles"
                     }
                   },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "importation, ⁨%2$@⁩ export possible"
+                      "value": "importation, ⁨%2$@⁩ exportation possible"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "importation, ⁨%2$@⁩ exports possibles"
+                      "value": "importation, ⁨%2$@⁩ exportations possibles"
                     }
                   }
                 }
@@ -78687,7 +78687,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dieser unvollständige Import wartet nicht mehr in deinem Journal. Versuchs erneut, um von vorn zu beginnen."
+            "value": "dieser unvollständige Import wartet nicht mehr in deinem Journal. versuch es erneut, um von vorn zu beginnen."
           }
         },
         "en-US": {
@@ -79211,13 +79211,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "cerrado"
+            "value": "cerrada"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "fermé"
+            "value": "fermée"
           }
         },
         "hi": {
@@ -79275,13 +79275,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "abierto"
+            "value": "abierta"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ouvert"
+            "value": "ouverte"
           }
         },
         "hi": {
@@ -79665,7 +79665,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "un écran ne parvient pas."
+            "value": "les données d’un écran n’arrivent pas."
           }
         },
         "hi": {
@@ -83623,13 +83623,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, desde ⁨%2$@⁩"
+            "value": "⁨%1$@⁩, desde el ⁨%2$@⁩"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, depuis ⁨%2$@⁩"
+            "value": "⁨%1$@⁩, depuis le ⁨%2$@⁩"
           }
         },
         "hi": {
@@ -83641,7 +83641,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, da ⁨%2$@⁩"
+            "value": "⁨%1$@⁩, dal giorno ⁨%2$@⁩"
           }
         },
         "my": {
@@ -86349,7 +86349,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "non è stato possibile controllare cosa è in attesa su questo dispositivo ora"
+            "value": "al momento non è possibile controllare cosa è in attesa su questo dispositivo"
           }
         },
         "my": {
@@ -86831,7 +86831,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "entfernen ⁨%1$@⁩?"
+            "value": "⁨%1$@⁩ entfernen?"
           }
         },
         "en-US": {
@@ -86977,7 +86977,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "cela supprime la copie sur cet appareil. ce que ton journal n’a pas reçu n’y arrivera pas."
+            "value": "cette action retire la copie de cet appareil. ce que ton journal n’a pas reçu n’y arrivera pas."
           }
         },
         "hi": {
@@ -87663,7 +87663,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "ältere Tage werden nach den neueren verarbeitet. Den Fortschritt siehst du unter Status in deinem Journal."
+            "value": "ältere Tage werden nach den neueren verarbeitet. den Fortschritt siehst du unter Status in deinem Journal."
           }
         },
         "en-US": {
@@ -87693,7 +87693,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "i giorni meno recenti vengono elaborati dopo quelli recenti. segui l'avanzamento nello stato del tuo diario."
+            "value": "i giorni meno recenti vengono elaborati dopo quelli recenti. segui l'avanzamento nella pagina \"stato\" del tuo diario."
           }
         },
         "my": {
@@ -88238,19 +88238,19 @@
                   "many": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "impossibile leggere ⁨%2$@⁩ di file."
+                      "value": "non è stato possibile leggere ⁨%2$@⁩ di file."
                     }
                   },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "impossibile leggere 1 file."
+                      "value": "non è stato possibile leggere 1 file."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "impossibile leggere ⁨%2$@⁩ file."
+                      "value": "non è stato possibile leggere ⁨%2$@⁩ file."
                     }
                   }
                 }
@@ -88359,7 +88359,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dieser Ordner wird geprüft …"
+            "value": "dieser Ordner wird geprüft…"
           }
         },
         "en-US": {
@@ -88551,7 +88551,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Danach wird jede heruntergeladene Kopie von diesem Mac entfernt. Deine Dateien bleiben unverändert in iCloud. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus."
+            "value": "wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. was passt, gelangt in dein Journal. danach wird jede heruntergeladene Kopie von diesem Mac entfernt. deine Dateien bleiben unverändert in iCloud. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus."
           }
         },
         "en-US": {
@@ -88569,7 +88569,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "activer cette option télécharge seulement les fichiers dont le contenu pourrait être reçu. ce qui correspond va dans ton journal, puis chaque copie téléchargée est supprimée de ce mac. tes fichiers restent dans iCloud, sans modification. les téléchargements attendent en mode économie d’énergie, en veille ou sur une connexion limitée ou en mode Faibles données."
+            "value": "activer cette option télécharge seulement les fichiers dont le contenu pourrait être reçu. ce qui correspond va dans ton journal, puis chaque copie téléchargée est retirée de ce mac. tes fichiers restent dans iCloud, sans modification. les téléchargements attendent en mode économie d’énergie, en veille ou sur une connexion limitée ou en mode Faibles données."
           }
         },
         "hi": {
@@ -88615,7 +88615,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt. Deine Dateien bleiben unverändert im Cloudspeicher. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus."
+            "value": "wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. was passt, gelangt in dein Journal. die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt. deine Dateien bleiben unverändert im Cloudspeicher. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus."
           }
         },
         "en-US": {
@@ -89578,13 +89578,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 Datei wartet auf den Download. Pausiert, solange der Stromsparmodus eingeschaltet ist."
+                      "value": "1 Datei wartet auf den Download. pausiert, solange der Stromsparmodus eingeschaltet ist."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ Dateien warten auf den Download. Pausiert, solange der Stromsparmodus eingeschaltet ist."
+                      "value": "⁨%2$@⁩ Dateien warten auf den Download. pausiert, solange der Stromsparmodus eingeschaltet ist."
                     }
                   }
                 }
@@ -89862,13 +89862,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 Datei wartet auf den Download. Pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus."
+                      "value": "1 Datei wartet auf den Download. pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ Dateien warten auf den Download. Pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus."
+                      "value": "⁨%2$@⁩ Dateien warten auf den Download. pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus."
                     }
                   }
                 }
@@ -90146,13 +90146,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 Datei wartet auf den Download. Pausiert, solange dieser Mac offline ist."
+                      "value": "1 Datei wartet auf den Download. pausiert, solange dieser Mac offline ist."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ Dateien warten auf den Download. Pausiert, solange dieser Mac offline ist."
+                      "value": "⁨%2$@⁩ Dateien warten auf den Download. pausiert, solange dieser Mac offline ist."
                     }
                   }
                 }
@@ -90298,19 +90298,19 @@
                   "many": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ di file da scaricare. in pausa finché sei non in linea."
+                      "value": "⁨%2$@⁩ di file da scaricare. in pausa mentre non sei in linea."
                     }
                   },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 file da scaricare. in pausa finché sei non in linea."
+                      "value": "1 file da scaricare. in pausa mentre non sei in linea."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ file da scaricare. in pausa finché sei non in linea."
+                      "value": "⁨%2$@⁩ file da scaricare. in pausa mentre non sei in linea."
                     }
                   }
                 }
@@ -90430,13 +90430,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 Datei wartet auf den Download. Pausiert, solange dieser Mac im Ruhezustand ist."
+                      "value": "1 Datei wartet auf den Download. pausiert, solange dieser Mac im Ruhezustand ist."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ Dateien warten auf den Download. Pausiert, solange dieser Mac im Ruhezustand ist."
+                      "value": "⁨%2$@⁩ Dateien warten auf den Download. pausiert, solange dieser Mac im Ruhezustand ist."
                     }
                   }
                 }
@@ -90831,7 +90831,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Danach wird jede heruntergeladene Kopie von diesem Mac entfernt."
+            "value": "es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. was passt, gelangt in dein Journal. danach wird jede heruntergeladene Kopie von diesem Mac entfernt."
           }
         },
         "en-US": {
@@ -90849,7 +90849,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "seuls les fichiers dont le contenu pourrait être reçu sont téléchargés. ce qui correspond va dans ton journal, puis chaque copie téléchargée est supprimée de ce mac."
+            "value": "seuls les fichiers dont le contenu pourrait être reçu sont téléchargés. ce qui correspond va dans ton journal, puis chaque copie téléchargée est retirée de ce mac."
           }
         },
         "hi": {
@@ -90895,7 +90895,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt."
+            "value": "es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. was passt, gelangt in dein Journal. die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt."
           }
         },
         "en-US": {
@@ -93203,7 +93203,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schätzung nicht verfügbar, solange dein Journal offline ist. Du kannst trotzdem bestätigen. Die Dateien warten dann auf diesem Mac."
+            "value": "Schätzung nicht verfügbar, solange dein Journal offline ist. du kannst trotzdem bestätigen. die Dateien warten dann auf diesem Mac."
           }
         },
         "en-US": {
@@ -93233,7 +93233,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "la stima non è disponibile mentre il tuo diario è non in linea. puoi comunque confermare e i file resteranno in attesa su questo mac."
+            "value": "la stima non è disponibile mentre il tuo diario non è in linea. puoi comunque confermare e i file resteranno in attesa su questo mac."
           }
         },
         "my": {
@@ -93835,7 +93835,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "verbinde ein Journal, um eine Schätzung zu sehen. Du kannst trotzdem bestätigen. Die Dateien warten dann auf diesem Mac."
+            "value": "verbinde ein Journal, um eine Schätzung zu sehen. du kannst trotzdem bestätigen. die Dateien warten dann auf diesem Mac."
           }
         },
         "en-US": {
@@ -94377,7 +94377,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "faccette non disponibili mentre il tuo diario è non in linea."
+            "value": "faccette non disponibili mentre il tuo diario non è in linea."
           }
         },
         "my": {
@@ -94486,13 +94486,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "der Inhalt von 1 Datei konnte nicht hinzugefügt werden. Deshalb wurden nur ihre Details übernommen."
+                      "value": "der Inhalt von 1 Datei konnte nicht hinzugefügt werden. deshalb wurden nur ihre Details übernommen."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "die Inhalte von ⁨%2$@⁩ Dateien konnten nicht hinzugefügt werden. Deshalb wurden nur ihre Details übernommen."
+                      "value": "die Inhalte von ⁨%2$@⁩ Dateien konnten nicht hinzugefügt werden. deshalb wurden nur ihre Details übernommen."
                     }
                   }
                 }
@@ -94638,19 +94638,19 @@
                   "many": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "impossibile aggiungere il contenuto di ⁨%2$@⁩ di file. sono arrivati solo i loro dettagli."
+                      "value": "non è stato possibile aggiungere il contenuto di ⁨%2$@⁩ di file. sono arrivati solo i loro dettagli."
                     }
                   },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "impossibile aggiungere il contenuto di 1 file. sono arrivati solo i suoi dettagli."
+                      "value": "non è stato possibile aggiungere il contenuto di 1 file. sono arrivati solo i suoi dettagli."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "impossibile aggiungere il contenuto di ⁨%2$@⁩ file. sono arrivati solo i loro dettagli."
+                      "value": "non è stato possibile aggiungere il contenuto di ⁨%2$@⁩ file. sono arrivati solo i loro dettagli."
                     }
                   }
                 }
@@ -95335,7 +95335,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Installationsprogramme, Audio- und Videodateien und andere Dateien. Übernommen werden nur Namen, Größen und Dateidetails. Die Dateiinhalte bleiben außen vor."
+            "value": "Installationsprogramme, Audio- und Videodateien und andere Dateien. übernommen werden nur Namen, Größen und Dateidetails, niemals die Dateiinhalte."
           }
         },
         "en-US": {
@@ -95783,7 +95783,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Änderungen an dieser Auswahl gelten ab jetzt. Was schon in deinem Journal ist, bleibt dort."
+            "value": "Änderungen an dieser Auswahl gelten ab jetzt. was schon in deinem Journal ist, bleibt dort."
           }
         },
         "en-US": {
@@ -96671,7 +96671,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dieser Ordner ist ausgeschaltet. Was schon in deinem Journal ist, bleibt dort."
+            "value": "dieser Ordner ist ausgeschaltet. was schon in deinem Journal ist, bleibt dort."
           }
         },
         "en-US": {
@@ -97147,7 +97147,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "nur Dateien der gewählten Typen gelangen in dein Journal. Ist eine davon zu groß oder kann sie nicht gelesen werden, gelangen nur ihr Name und ihre Details hinein."
+            "value": "nur Dateien der gewählten Typen gelangen in dein Journal. ist eine davon zu groß oder kann sie nicht gelesen werden, gelangen nur ihr Name und ihre Details hinein."
           }
         },
         "en-US": {
@@ -97177,7 +97177,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "nel tuo diario arrivano solo i tipi che scegli. se un file è troppo grande o illeggibile, arrivano solo il nome e i dettagli."
+            "value": "nel tuo diario arrivano solo i tipi che scegli. se uno di questi file è troppo grande o illeggibile, arrivano solo il suo nome e i suoi dettagli."
           }
         },
         "my": {
@@ -97211,7 +97211,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "bei Dateien anderer oder unbekannter Typen gelangen nur Namen und Details in dein Journal. Das gilt auch für Dateien der gewählten Typen, die zu groß sind oder nicht gelesen werden können."
+            "value": "bei Dateien anderer oder unbekannter Typen gelangen nur Namen und Details in dein Journal. das gilt auch für Dateien der gewählten Typen, die zu groß sind oder nicht gelesen werden können."
           }
         },
         "en-US": {
@@ -97275,7 +97275,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dateien, die sich an beiden Orten befinden, können doppelt in dein Journal gelangen. Du kannst einen anderen Ordner wählen oder diesen trotzdem verwenden."
+            "value": "Dateien, die sich an beiden Orten befinden, können doppelt in dein Journal gelangen. du kannst einen anderen Ordner wählen oder diesen trotzdem verwenden."
           }
         },
         "en-US": {
@@ -97433,7 +97433,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "si sovrappone a ⁨%1$@⁩."
+            "value": "si sovrappone con ⁨%1$@⁩."
           }
         },
         "my": {
@@ -97561,7 +97561,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questa cartella si sovrappone a ⁨%1$@⁩."
+            "value": "questa cartella si sovrappone con ⁨%1$@⁩."
           }
         },
         "my": {
@@ -102513,7 +102513,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "impossibile leggere questa cartella per contare gli elementi."
+            "value": "non è stato possibile leggere questa cartella per contare gli elementi."
           }
         },
         "my": {
@@ -102994,19 +102994,19 @@
                   "many": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%4$@⁩ di elementi · da ⁨%2$@⁩ a ⁨%3$@⁩"
+                      "value": "⁨%4$@⁩ di elementi · ⁨%2$@⁩ – ⁨%3$@⁩"
                     }
                   },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 elemento · da ⁨%2$@⁩ a ⁨%3$@⁩"
+                      "value": "1 elemento · ⁨%2$@⁩ – ⁨%3$@⁩"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%4$@⁩ elementi · da ⁨%2$@⁩ a ⁨%3$@⁩"
+                      "value": "⁨%4$@⁩ elementi · ⁨%2$@⁩ – ⁨%3$@⁩"
                     }
                   }
                 }
@@ -103179,7 +103179,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die solstone-App kann diesen Ordner nicht öffnen. Wähle einen anderen Ordner."
+            "value": "die solstone-App kann diesen Ordner nicht öffnen. wähle einen anderen Ordner."
           }
         },
         "en-US": {
@@ -103243,7 +103243,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "diese Speicher-App erlaubt der solstone-App nicht, den Ordner zu öffnen. Wähle einen Ordner auf diesem Mac."
+            "value": "diese Speicher-App erlaubt der solstone-App nicht, den Ordner zu öffnen. wähle einen Ordner auf diesem Mac."
           }
         },
         "en-US": {
@@ -103371,7 +103371,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "aus diesem Ordner gelangt nichts mehr in dein Journal. Was schon in deinem Journal ist, bleibt dort, und in ⁨%1$@⁩ ändert sich nichts."
+            "value": "aus diesem Ordner gelangt nichts mehr in dein Journal. was schon in deinem Journal ist, bleibt dort, und in ⁨%1$@⁩ ändert sich nichts."
           }
         },
         "en-US": {
@@ -103563,7 +103563,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unterordner sind inbegriffen. Downloads werden erst nach Abschluss berücksichtigt. Versteckte Dateien werden übersprungen."
+            "value": "Unterordner sind inbegriffen. Downloads werden erst nach Abschluss berücksichtigt. versteckte Dateien werden übersprungen."
           }
         },
         "en-US": {
@@ -105567,7 +105567,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "fertig"
+            "value": "beenden"
           }
         },
         "en-US": {
@@ -105643,7 +105643,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⌘G en app · barra de menús"
+            "value": "⌘G en la app · barra de menús"
           }
         },
         "fr": {
@@ -107615,7 +107615,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mikrofon getrennt · zu Tippen gewechselt"
+            "value": "Mikrofon getrennt · zum Tippen gewechselt"
           }
         },
         "en-US": {
@@ -110041,7 +110041,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "connetti prima il tuo diario, così dovrai scegliere una sola volta fino a quanto indietro andare."
+            "value": "connetti prima il tuo diario, così dovrai scegliere una sola volta fino a quando risalire."
           }
         },
         "my": {
@@ -110989,7 +110989,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "vérification de la clé de journal enregistrée en cours"
+            "value": "vérification en cours de la clé de journal enregistrée"
           }
         },
         "hi": {
@@ -112571,7 +112571,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "der Zugriff auf das lokale Netzwerk ist für die solstone-App ausgeschaltet. Deshalb konnte sie dein Journal nicht erreichen. Schalte solstone unter Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk ein und versuch es erneut."
+            "value": "der Zugriff auf das lokale Netzwerk ist für die solstone-App ausgeschaltet. deshalb konnte sie dein Journal nicht erreichen. schalte solstone unter Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk ein und versuch es erneut."
           }
         },
         "en-US": {
@@ -112589,7 +112589,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "l’accès au réseau local est désactivé pour l’app solstone. elle n’a donc pas pu accéder à ton journal. active solstone dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessaie."
+            "value": "l’accès au réseau local est désactivé pour l’app solstone. elle n’a donc pas pu joindre ton journal. active solstone dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessaie."
           }
         },
         "hi": {
@@ -112717,7 +112717,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "impossible d’accéder à ton journal pour l’associer. vérifie ta connexion et réessaie."
+            "value": "impossible de joindre ton journal pour l’associer. vérifie ta connexion et réessaie."
           }
         },
         "hi": {
@@ -116601,7 +116601,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "disattiva foto"
+            "value": "disattiva le foto"
           }
         },
         "my": {
@@ -117495,7 +117495,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prüfung abgeschlossen. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit zurück."
+            "value": "Prüfung abgeschlossen. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit es zurückgehen soll."
           }
         },
         "en-US": {
@@ -117507,7 +117507,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "revisión completa. no entra ninguna foto hasta que elijas en tu diario hasta qué fecha incluir."
+            "value": "revisión completa. no entra ninguna foto hasta que elijas en tu diario desde qué fecha incluirlas."
           }
         },
         "fr": {
@@ -118373,7 +118373,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ta photothèque se trouve sur un disque qui n’est pas connecté. les photos arriveront de nouveau depuis ce mac dès son retour."
+            "value": "ta photothèque se trouve sur un disque qui n’est pas connecté. les photos arriveront de nouveau depuis ce mac dès que le disque sera reconnecté."
           }
         },
         "hi": {
@@ -119867,13 +119867,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "esto detiene fotos para tu diario y quita los detalles de la fototeca examinada. las fotos que ya están en tu diario se quedan y no cambia nada en tu fototeca."
+            "value": "esto detiene las fotos para tu diario y quita los detalles de la fototeca examinada. las fotos que ya están en tu diario se quedan y no cambia nada en tu fototeca."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "cela arrête les photos pour ton journal et retire les détails de la bibliothèque analysée. les photos déjà dans ton journal y restent, et rien ne change dans ta photothèque."
+            "value": "cela arrête les photos pour ton journal et retire les détails de la photothèque analysée. les photos déjà dans ton journal y restent, et rien ne change dans ta photothèque."
           }
         },
         "hi": {
@@ -119949,7 +119949,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "disattivare foto?"
+            "value": "disattivare le foto?"
           }
         },
         "my": {
@@ -126203,7 +126203,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bildschirmaktivität bei Pause an lassen"
+            "value": "Bildschirmaktivität bei Pause anlassen"
           }
         },
         "en-US": {
@@ -126663,7 +126663,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "dirección local, nombre:puerto, o https://..."
+            "value": "dirección local, nombre:puerto o https://..."
           }
         },
         "fr": {
@@ -126715,7 +126715,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "sucht nach deinem Journal auf diesem Mac"
+            "value": "auf diesem Mac wird nach deinem Journal gesucht"
           }
         },
         "en-US": {
@@ -130457,7 +130457,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "passa"
+            "value": "cambia"
           }
         },
         "my": {
@@ -130957,7 +130957,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "voici solstone pour macos.\nl’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.\ninstallation : ⁨%1$@⁩\nfichiers : ~/Library/Application Support/Solstone/captures/\nlogs : /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nadresse de ton journal : ⁨%3$@⁩\n\nsi la réception ne tourne pas, vérifie accueil.\nsi la synchronisation ne se fait pas, vérifie ton journal.\nsource : https://github.com/solpbc/solstone-macos"
+            "value": "voici solstone pour macos.\nl’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.\ninstallation : ⁨%1$@⁩\nfichiers : ~/Library/Application Support/Solstone/captures/\nlogs : /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nadresse de ton journal : ⁨%3$@⁩\n\nsi la réception ne tourne pas, vérifie l’accueil.\nsi la synchronisation ne se fait pas, vérifie ton journal.\nsource : https://github.com/solpbc/solstone-macos"
           }
         },
         "hi": {
@@ -130969,7 +130969,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questo è solstone per macos.\nl'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario.\ninstallato in: ⁨%1$@⁩\nfile: ~/Library/Application Support/Solstone/captures/\nregistri: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nindirizzo del tuo diario: ⁨%3$@⁩\n\nse la ricezione non è in esecuzione, controlla inizio.\nse non si sincronizza, controlla il tuo diario.\nfonte: https://github.com/solpbc/solstone-macos"
+            "value": "questo è solstone per macos.\nl'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario.\ninstallato in: ⁨%1$@⁩\nfile: ~/Library/Application Support/Solstone/captures/\nregistri: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nindirizzo del tuo diario: ⁨%3$@⁩\n\nse la ricezione non è in esecuzione, controlla la schermata di inizio.\nse non si sincronizza, controlla il tuo diario.\nfonte: https://github.com/solpbc/solstone-macos"
           }
         },
         "my": {
@@ -131451,7 +131451,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "entsperre diesen Mac, um ihn zu öffnen."
+            "value": "entsperre diesen Mac, um den Verlauf zu öffnen."
           }
         },
         "en-US": {
@@ -131469,7 +131469,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "déverrouille ce mac pour l’ouvrir."
+            "value": "déverrouille ce mac pour ouvrir l’historique."
           }
         },
         "hi": {
@@ -132283,7 +132283,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "du kannst sie jederzeit prüfen oder widerrufen in"
+            "value": "du kannst sie jederzeit prüfen oder widerrufen unter"
           }
         },
         "en-US": {
@@ -132603,7 +132603,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "fügt deinem Journal App-Namen, Fenstertitel und aktive Zeit oder Zeit im Leerlauf hinzu, und Browseradressen, wenn du ⁨%1$@⁩ erlaubst. es startet und pausiert mit Bildschirm und Computerton."
+            "value": "fügt deinem Journal App-Namen, Fenstertitel und aktive Zeit oder Zeit im Leerlauf hinzu, und Browseradressen, wenn du ⁨%1$@⁩ erlaubst. die Bildschirmaktivität startet und pausiert mit Bildschirm und Computerton."
           }
         },
         "en-US": {
@@ -132807,7 +132807,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "un nombre escrito solo funciona cuando coincide exactamente con el nombre de la app, tal como aparece bajo las apps abiertas actualmente."
+            "value": "un nombre escrito solo funciona cuando coincide exactamente con el nombre de la app, tal como aparece bajo \"apps abiertas ahora\"."
           }
         },
         "fr": {
@@ -132825,7 +132825,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "un nome digitato funziona solo quando corrisponde esattamente al nome dell'app, come appare sotto le app attualmente aperte."
+            "value": "un nome digitato funziona solo quando corrisponde esattamente al nome dell'app, come appare sotto \"app aperte ora\"."
           }
         },
         "my": {
@@ -133017,7 +133017,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "disabilita il microfono"
+            "value": "disattiva il microfono"
           }
         },
         "my": {
@@ -133261,7 +133261,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "coupe les passages du son de l’ordinateur où de la musique est détectée sans parole."
+            "value": "cette option coupe les passages du son de l’ordinateur où de la musique est détectée sans que personne ne parle."
           }
         },
         "hi": {
@@ -136053,7 +136053,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "il tuo diario è ancora in fase di configurazione iniziale o ripristino. l'invito resta salvato su questo dispositivo, così non dovrai fartelo inviare di nuovo. termina nel tuo diario, poi riprova."
+            "value": "il tuo diario è ancora in fase di configurazione iniziale o ripristino. l'invito resta salvato su questo dispositivo, così non dovrai fartelo inviare di nuovo. completa l'operazione nel tuo diario, poi riprova."
           }
         },
         "my": {
@@ -140537,7 +140537,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "impossible de déplacer solstone for tmux pour l’instant. réessaie."
+            "value": "impossible de déplacer solstone pour tmux pour l’instant. réessaie."
           }
         },
         "hi": {
@@ -140549,7 +140549,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "non è stato possibile spostare solstone for tmux in questo momento. riprova."
+            "value": "non è stato possibile spostare solstone per tmux in questo momento. riprova."
           }
         },
         "my": {
@@ -140613,7 +140613,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "sposta solstone for tmux qui"
+            "value": "sposta solstone per tmux qui"
           }
         },
         "my": {
@@ -141351,7 +141351,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "selbe Kopplung"
+            "value": "dieselbe Kopplung"
           }
         },
         "en-US": {
@@ -141555,13 +141555,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "no se pudo leer el registro del traslado de solstone para tmux. por favor contacta a soporte y no lo elimines."
+            "value": "no se pudo leer el registro del traslado de solstone para tmux. por favor, contacta a soporte y no lo elimines."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "impossible de lire l’enregistrement du déplacement de solstone for tmux. contacte l’assistance et ne le supprime pas."
+            "value": "impossible de lire l’enregistrement du déplacement de solstone pour tmux. contacte l’assistance et ne le supprime pas."
           }
         },
         "hi": {
@@ -141573,7 +141573,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "non è stato possibile leggere il registro dello spostamento di solstone for tmux. per favore contatta il supporto e non eliminarlo."
+            "value": "non è stato possibile leggere il registro dello spostamento di solstone per tmux. per favore contatta il supporto e non eliminarlo."
           }
         },
         "my": {
@@ -143555,7 +143555,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mac hat ⁨%1$@⁩ für solstone aus."
+            "value": "macOS hat ⁨%1$@⁩ für solstone aus."
           }
         },
         "en-US": {
@@ -143713,7 +143713,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "sposta solstone per tmux qui?"
+            "value": "spostare solstone per tmux qui?"
           }
         },
         "my": {
@@ -143747,7 +143747,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "holt solstone für tmux herein"
+            "value": "solstone für tmux wird in diese App verschoben"
           }
         },
         "en-US": {
@@ -149317,7 +149317,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "copie le lien complet de ta conversation et rouvre-le."
+            "value": "copie le lien complet depuis ta discussion et rouvre-le."
           }
         },
         "hi": {
@@ -149555,7 +149555,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mikrofonberechtigung nicht gewährt. Bildschirm und Computeraudio können eigenständig laufen."
+            "value": "Mikrofonberechtigung nicht gewährt. Bildschirm und Computerton können eigenständig laufen."
           }
         },
         "en-US": {
@@ -149619,7 +149619,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mikrofon, Bildschirm und Computeraudio"
+            "value": "Mikrofon, Bildschirm und Computerton"
           }
         },
         "en-US": {
@@ -149683,7 +149683,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mikrofon nicht verfügbar. Bildschirm und Computeraudio laufen."
+            "value": "Mikrofon nicht verfügbar. Bildschirm und Computerton laufen."
           }
         },
         "en-US": {
@@ -150067,7 +150067,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bildschirm und Computeraudio nicht verfügbar. das Mikrofon läuft."
+            "value": "Bildschirm und Computerton nicht verfügbar. das Mikrofon läuft."
           }
         },
         "en-US": {
@@ -151003,7 +151003,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "elige las actualizaciones en la barra lateral de la app del diario."
+            "value": "elige \"actualizaciones\" en la barra lateral de la app del diario."
           }
         },
         "fr": {
@@ -151021,7 +151021,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scegli gli aggiornamenti nella barra laterale dell'app del diario."
+            "value": "scegli \"aggiornamenti\" nella barra laterale dell'app del diario."
           }
         },
         "my": {
@@ -152685,7 +152685,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questo riquadro si è chiuso. riaprilo da inizio se è ancora lì."
+            "value": "questo riquadro si è chiuso. riaprilo dalla schermata di inizio se è ancora lì."
           }
         },
         "my": {

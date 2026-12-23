@@ -1579,11 +1579,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>many</key>
-			<string>impossibile leggere ⁨%2$@⁩ di file.</string>
+			<string>non è stato possibile leggere ⁨%2$@⁩ di file.</string>
 			<key>one</key>
-			<string>impossibile leggere 1 file.</string>
+			<string>non è stato possibile leggere 1 file.</string>
 			<key>other</key>
-			<string>impossibile leggere ⁨%2$@⁩ file.</string>
+			<string>non è stato possibile leggere ⁨%2$@⁩ file.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e69636c6f7564</key>
@@ -1669,11 +1669,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>many</key>
-			<string>⁨%2$@⁩ di file da scaricare. in pausa finché sei non in linea.</string>
+			<string>⁨%2$@⁩ di file da scaricare. in pausa mentre non sei in linea.</string>
 			<key>one</key>
-			<string>1 file da scaricare. in pausa finché sei non in linea.</string>
+			<string>1 file da scaricare. in pausa mentre non sei in linea.</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ file da scaricare. in pausa finché sei non in linea.</string>
+			<string>⁨%2$@⁩ file da scaricare. in pausa mentre non sei in linea.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e736c656570696e67</key>
@@ -1867,11 +1867,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>many</key>
-			<string>impossibile aggiungere il contenuto di ⁨%2$@⁩ di file. sono arrivati solo i loro dettagli.</string>
+			<string>non è stato possibile aggiungere il contenuto di ⁨%2$@⁩ di file. sono arrivati solo i loro dettagli.</string>
 			<key>one</key>
-			<string>impossibile aggiungere il contenuto di 1 file. sono arrivati solo i suoi dettagli.</string>
+			<string>non è stato possibile aggiungere il contenuto di 1 file. sono arrivati solo i suoi dettagli.</string>
 			<key>other</key>
-			<string>impossibile aggiungere il contenuto di ⁨%2$@⁩ file. sono arrivati solo i loro dettagli.</string>
+			<string>non è stato possibile aggiungere il contenuto di ⁨%2$@⁩ file. sono arrivati solo i loro dettagli.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e6d616e79</key>
@@ -2137,11 +2137,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>many</key>
-			<string>⁨%4$@⁩ di elementi · da ⁨%2$@⁩ a ⁨%3$@⁩</string>
+			<string>⁨%4$@⁩ di elementi · ⁨%2$@⁩ – ⁨%3$@⁩</string>
 			<key>one</key>
-			<string>1 elemento · da ⁨%2$@⁩ a ⁨%3$@⁩</string>
+			<string>1 elemento · ⁨%2$@⁩ – ⁨%3$@⁩</string>
 			<key>other</key>
-			<string>⁨%4$@⁩ elementi · da ⁨%2$@⁩ a ⁨%3$@⁩</string>
+			<string>⁨%4$@⁩ elementi · ⁨%2$@⁩ – ⁨%3$@⁩</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e74696c6570726f6772657373636f756e74</key>

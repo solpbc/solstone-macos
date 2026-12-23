@@ -88,7 +88,7 @@
 	<key>m6d61636f732e757064617465732e646f776e6c6f6164636f6d706c657465</key>
 	<string>descarga completa, ⁨%1$@⁩.</string>
 	<key>m6d61636f732e757064617465732e646f776e6c6f61646564</key>
-	<string>⁨%1$@⁩ descargado.</string>
+	<string>descargado: ⁨%1$@⁩.</string>
 	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67</key>
 	<string>descargando ⁨%1$@⁩</string>
 	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67616e757064617465696e7468656261636b67726f756e64</key>
@@ -108,7 +108,7 @@
 	<key>m6d61636f732e757064617465732e696e7374616c6c696e67</key>
 	<string>instalando ⁨%1$@⁩</string>
 	<key>m6d61636f732e757064617465732e697368616e64696e676f6666746f746865696e7374616c6c6572</key>
-	<string>⁨%1$@⁩ está traspasando al instalador.</string>
+	<string>⁨%1$@⁩ está haciendo el traspaso al instalador.</string>
 	<key>m6d61636f732e757064617465732e69737265616479746f646f776e6c6f6164</key>
 	<string>⁨%1$@⁩ ⁨%2$@⁩ está listo para descargar.</string>
 	<key>m6d61636f732e757064617465732e697372656164797768656e796f75617265</key>
@@ -130,7 +130,7 @@
 	<key>m6d61636f732e757064617465732e6e6f75736167656461746169736576657273656e74757064617465</key>
 	<string>las comprobaciones de actualización obtienen archivos de actualización firmados de updates.solstone.app y dejan registros ordinarios del servidor, como al visitar cualquier sitio web. no se envían datos de uso.</string>
 	<key>m6d61636f732e757064617465732e6f66646f776e6c6f61646564</key>
-	<string>⁨%1$@⁩ de ⁨%2$@⁩ descargado.</string>
+	<string>descargado: ⁨%1$@⁩ de ⁨%2$@⁩.</string>
 	<key>m6d61636f732e757064617465732e707265706172696e67746865646f776e6c6f61646564757064617465</key>
 	<string>preparando la actualización descargada</string>
 	<key>m6d61636f732e757064617465732e7265616479746f696e7374616c6c</key>

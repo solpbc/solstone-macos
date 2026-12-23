@@ -197,11 +197,11 @@
 	<key>m6d61636f732e6170702e7365747570636f6e6e656374696e67746f796f75726a6f75726e616c</key>
 	<string>connessione al tuo diario in corso…</string>
 	<key>m6d61636f732e6170702e736574757076616c7565</key>
-	<string>⁨%1$@⁩ pronto</string>
+	<string>⁨%1$@⁩ pronti</string>
 	<key>m6d61636f732e6170702e736f6c73746f6e656973706175736564</key>
 	<string>solstone è in pausa</string>
 	<key>m6d61636f732e6170702e736f6c73746f6e656a6f75726e616c6c696e6b6e65656473617474656e74696f6e</key>
-	<string>solstone · il link del diario richiede attenzione</string>
+	<string>solstone · il collegamento al diario richiede attenzione</string>
 	<key>m6d61636f732e6170702e73796e63636865636b636f6d706c657465</key>
 	<string>controllo della sincronizzazione completato</string>
 	<key>m6d61636f732e6170702e73796e636861736e74636865636b6564796574</key>
@@ -267,9 +267,9 @@
 	<key>m6d61636f732e636170747572652e726573756d6570726f746563746564766964656f636c6561726564</key>
 	<string>la fine del blocco per video protetto</string>
 	<key>m6d61636f732e636170747572652e726573756d657265636f76657279</key>
-	<string>ripristino</string>
+	<string>il ripristino</string>
 	<key>m6d61636f732e636170747572652e726573756d65756e6c6f636b</key>
-	<string>sblocco</string>
+	<string>lo sblocco</string>
 	<key>m6d61636f732e636170747572652e726573756d6575736572</key>
 	<string>un tentativo manuale</string>
 	<key>m6d61636f732e636170747572652e726573756d6577616b65</key>
@@ -449,7 +449,7 @@
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b6f746865726a6f75726e616c</key>
 	<string>questo mac è già abbinato con un diario su un altro dispositivo.</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b72656675736564</key>
-	<string>il diario su questo mac ha rifiutato la richiesta di collegamento. riprova o incolla sotto un link di abbinamento dalla vista rete.</string>
+	<string>il diario su questo mac non ha accettato la richiesta di collegamento. riprova o incolla sotto un link di abbinamento dalla vista rete.</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e6578706563746564</key>
 	<string>l'app di solstone non ha potuto usare la risposta del diario su questo mac. riprova o incolla qui sotto un link di abbinamento dalla sua vista rete.</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e66696e6973686564</key>
@@ -483,7 +483,7 @@
 	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f7374696373696e74726f</key>
 	<string>un breve riepilogo per la risoluzione dei problemi.</string>
 	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f73746963736a6f75726e616c6c696e6b</key>
-	<string>link del diario</string>
+	<string>collegamento al diario</string>
 	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f73746963736c6173746a6f75726e616c636f6e6e656374696f6e</key>
 	<string>ultima connessione del diario</string>
 	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f73746963736e6f636f6e6e656374696f6e</key>
@@ -575,7 +575,7 @@
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e72656f70656e</key>
 	<string>l'hai già attivato? riapri solstone</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e77616974696e67</key>
-	<string>in attesa che attivi solstone in Impostazioni di Sistema…</string>
+	<string>in attesa che tu attivi solstone in Impostazioni di Sistema…</string>
 	<key>m6d61636f732e636f70792e73657474696e67737072657265717065726d697373696f6e73</key>
 	<string>dovrai anche concedere i permessi →</string>
 	<key>m6d61636f732e636f70792e73657474696e6773736574757067726f75707469746c65</key>
@@ -777,21 +777,21 @@
 	<key>m6d61636f732e636f70792e7472696564616e64</key>
 	<string>provato ⁨%1$@⁩ e ⁨%2$@⁩</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e62726f77736572</key>
-	<string>pagine del browser bloccate solo se imposti anche un PIN del diario.</string>
+	<string>le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e64697361626c65</key>
-	<string>disattiva il blocco del pannello su questo mac</string>
+	<string>disattivare il blocco del pannello su questo mac</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e656e61626c65</key>
-	<string>attiva il blocco del pannello su questo mac</string>
+	<string>attivare il blocco del pannello su questo mac</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e68656164696e67</key>
 	<string>blocco del pannello</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e6c6f636b6564</key>
-	<string>il pannello è bloccato</string>
+	<string>il pannello del tuo diario è bloccato</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e6e6f7465</key>
-	<string>attivo per finestra del diario nell'app di solstone su questo mac. Touch ID, apple watch o password del mac. pagine del browser bloccate solo se imposti anche un PIN del diario.</string>
+	<string>attivo per la finestra del diario nell'app di solstone su questo mac. usa Touch ID, apple watch o la password del mac. le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e6e6f74652e6e6f746f7563686964</key>
 	<string>attivo per la finestra del diario nell'app di solstone su questo mac. usa la password del mac. le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e70617373776f7264</key>
-	<string>con la password del mac</string>
+	<string>sblocca con la password del mac</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e706175736564</key>
 	<string>il blocco del pannello è attivo, ma questo mac non ha ora una password di login, quindi questa app non può bloccare il pannello. il PIN del diario sì, se impostato. imposta una password in Impostazioni di Sistema o disattiva il blocco qui.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7265747279</key>
@@ -803,13 +803,13 @@
 	<key>m6d61636f732e64617368626f6172646c6f636b2e746f67676c656661696c6564</key>
 	<string>non è stato possibile modificare il blocco del pannello. riprova.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e746f756368</key>
-	<string>Touch ID o la password del mac</string>
+	<string>sblocca con Touch ID o la password del mac</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7475726e6f6666</key>
 	<string>disattiva il blocco del pannello</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e756e617661696c61626c65</key>
 	<string>lo sblocco del dispositivo non è disponibile. riprova o apri Impostazioni di Sistema.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e756e6c6f636b</key>
-	<string>sblocca il pannello</string>
+	<string>sbloccare il pannello del tuo diario</string>
 	<key>m6d61636f732e6465636b2e646973636f766572792e65796562726f77</key>
 	<string>trovato su questo mac</string>
 	<key>m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6f6e65</key>
@@ -835,7 +835,7 @@
 	<key>m6d61636f732e6465636b2e74696c652e6d656e752e6c61746572</key>
 	<string>sposta dopo</string>
 	<key>m6d61636f732e6465636b2e74696c652e6d656e752e756e70696e</key>
-	<string>rimuovi da inizio</string>
+	<string>rimuovi dalla schermata di inizio</string>
 	<key>m6d61636f732e6465636b2e74696c652e6f66666c696e65</key>
 	<string>si apre quando sei connesso</string>
 	<key>m6d61636f732e6465636b2e74696c652e6f726967696e2e6167656e74</key>
@@ -879,7 +879,7 @@
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e63686f6f7365646576696365</key>
 	<string>scegli un dispositivo</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6465636964696e677469746c65</key>
-	<string>salvataggio della tua scelta</string>
+	<string>salvataggio della tua scelta in corso</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6465636973696f6e72656675736564626f6479</key>
 	<string>il tuo diario non ha potuto applicare questa scelta. la tua connessione attuale funziona ancora.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6465636973696f6e726566757365647469746c65</key>
@@ -887,7 +887,7 @@
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6465636973696f6e756e6b6e6f776e626f6479</key>
 	<string>il tuo diario non ha ancora confermato il risultato.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6465636973696f6e756e6b6e6f776e7469746c65</key>
-	<string>controllo della tua scelta</string>
+	<string>controllo della tua scelta in corso</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e646566657263686f696365</key>
 	<string>non ora</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6a6f75726e616c6d61726b636f6e6669726d627574746f6e</key>
@@ -1127,7 +1127,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e63616e63656c6c6564</key>
 	<string>controllo annullato.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636865636b6564686561646572</key>
-	<string>controllata ⁨%1$@⁩ · ⁨%2$@⁩</string>
+	<string>cartella ⁨%1$@⁩ controllata · ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636865636b696e6764657461696c</key>
 	<string>lettura dei nomi dei file e degli elenchi nei file ZIP locali.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636865636b696e67666f6c646572</key>
@@ -1149,19 +1149,19 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6865616c7468756e73697a6564</key>
 	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo tiene per un'ora così puoi vedere l'anteprima e confermare prima di aggiungere qualcosa, e rimuove automaticamente la copia caricata quando il processo termina.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c666f6c646572</key>
-	<string>questo Mac impacchetta le voci, le foto e l'audio di questa cartella in un'unica esportazione per il tuo diario per l'elaborazione dell'importazione, convertendo le foto se serve. il tuo diario la controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<string>questo mac impacchetta le annotazioni, le foto e l'audio di questa cartella in un'unica esportazione da inviare al tuo diario per l'importazione, convertendo le foto se serve. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a697073697a6564</key>
-	<string>questo mac impacchetta gli elementi, le foto e l'audio di questo file da ⁨%1$@⁩ in un'unica esportazione per il tuo diario per l'elaborazione dell'importazione, convertendo le foto se serve. se non è un'esportazione di Apple Journal o non può essere impacchettato, non va nulla nel tuo diario. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<string>questo mac impacchetta le annotazioni, le foto e l'audio di questo file da ⁨%1$@⁩ in un'unica esportazione da inviare al tuo diario per l'importazione, convertendo le foto se serve. se il file non è un'esportazione di Apple Journal o non può essere impacchettato, non va nulla nel tuo diario. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a6970756e73697a6564</key>
-	<string>questo mac impacchetta gli elementi, le foto e l'audio di questo file in un'unica esportazione per il tuo diario per l'elaborazione dell'importazione, convertendo le foto se serve. se non è un'esportazione di Apple Journal o non può essere impacchettato, non va nulla nel tuo diario. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<string>questo mac impacchetta le annotazioni, le foto e l'audio di questo file in un'unica esportazione da inviare al tuo diario per l'importazione, convertendo le foto se serve. se il file non è un'esportazione di Apple Journal o non può essere impacchettato, non va nulla nel tuo diario. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f6767657273697a6564</key>
 	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo Blogger. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f67676572756e73697a6564</key>
 	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo Blogger. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d6978656467656d696e6973697a6564</key>
-	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per Gemini nel tuo diario.</string>
+	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che "conserva gli originali" sia attivo per Gemini nel tuo diario.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d6978656467656d696e69756e73697a6564</key>
-	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per Gemini nel tuo diario.</string>
+	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che "conserva gli originali" sia attivo per Gemini nel tuo diario.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570626c6f6767657273697a6564</key>
 	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo Google Keep e Blogger. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570626c6f67676572756e73697a6564</key>
@@ -1175,9 +1175,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726175746f72656d6f7665756e73697a6564</key>
 	<string>questo file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726b65657061626c6573697a6564</key>
-	<string>questo file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per questo formato nel tuo diario.</string>
+	<string>questo file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che "conserva gli originali" sia attivo per questo formato nel tuo diario.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726b65657061626c65756e73697a6564</key>
-	<string>questo file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per questo formato nel tuo diario.</string>
+	<string>questo file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che "conserva gli originali" sia attivo per questo formato nel tuo diario.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f73626c6f6767657273697a6564</key>
 	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f73626c6f67676572756e73697a6564</key>
@@ -1199,9 +1199,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6465666572756e737570706f72746564</key>
 	<string>aggiorna il tuo diario per trovare esportazioni supportate qui. puoi comunque scegliere i file manualmente.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736231</key>
-	<string>guarda solo i file ed eventuali cartelle estratte di Apple Journal (AppleJournalEntries) direttamente nella cartella scelta, oltre agli elenchi di file nei file ZIP locali presenti.</string>
+	<string>guarda solo i file ed eventuali cartelle di esportazione Apple Journal estratte (AppleJournalEntries) direttamente nella cartella scelta, oltre agli elenchi di file nei file ZIP locali presenti.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736232</key>
-	<string>non legge mai il contenuto delle voci, non estrae archivi e non invia nomi di file, percorsi o corrispondenze fuori da questo computer.</string>
+	<string>non legge mai il contenuto degli elementi, non estrae archivi e non invia nomi di file, percorsi o corrispondenze fuori da questo computer.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736233</key>
 	<string>salta i segnaposto solo cloud, i download attivi, i file nascosti, i collegamenti e gli archivi crittografati o illeggibili.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736234</key>
@@ -1213,7 +1213,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e656d707479636c65616e</key>
 	<string>nessuna esportazione supportata trovata in ⁨%1$@⁩.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e656d7074797061727469616c</key>
-	<string>nessuna esportazione supportata trovata in ⁨%1$@⁩, ma alcuni elementi non sono stati controllati.</string>
+	<string>nessuna esportazione supportata trovata in ⁨%1$@⁩, ma non è stato possibile controllare alcuni elementi.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e68656164696e67</key>
 	<string>trova esportazioni</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565616363657373</key>
@@ -1233,7 +1233,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e64656e6578</key>
 	<string>possibile esportazione Evernote</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e6467656d696e69</key>
-	<string>possibile esportazione attività Gemini</string>
+	<string>possibile esportazione di attività Gemini</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646865616c7468</key>
 	<string>possibile esportazione Apple Health</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646a6f75726e616c</key>
@@ -1249,7 +1249,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d657461756e73697a6564</key>
 	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617467656d696e69</key>
-	<string>ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine, salvo che conserva gli originali sia attivo per Gemini.</string>
+	<string>ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine, salvo che "conserva gli originali" sia attivo per Gemini.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c626c6f67676572</key>
 	<string>la scansione delle foto avviene dove si trova il file, senza copiarlo per intero, e arrivano solo le foto memorabili. per importare Blogger, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso, e arriva solo Blogger.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c6b656570</key>
@@ -1301,7 +1301,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e656e6578</key>
 	<string>file .enex.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e67656d696e69</key>
-	<string>l'elenco ZIP corrisponde a un'esportazione attività Gemini.</string>
+	<string>l'elenco ZIP corrisponde a un'esportazione di attività Gemini.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6865616c7468</key>
 	<string>l'elenco ZIP corrisponde a un'esportazione Apple Health.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6a6f75726e616c666f6c646572</key>
@@ -1343,19 +1343,19 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6e6f746e6f77</key>
 	<string>non ora</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f706564656661756c74</key>
-	<string>controlla ⁨%1$@⁩ per cercare esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal presenti, inclusi ZIP non correlati; il contenuto delle voci resta chiuso e nulla va nel tuo diario finché non scegli un elemento.</string>
+	<string>controlla ⁨%1$@⁩ per cercare esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi dei file contenuti negli ZIP locali presenti nella cartella, compresi gli ZIP non pertinenti, e nelle eventuali cartelle di esportazione Apple Journal già decompresse. il contenuto degli elementi resta chiuso e nulla va nel tuo diario finché non scegli un elemento.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f70656d616e75616c</key>
-	<string>scegli una cartella locale da controllare per esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal presenti, inclusi ZIP non correlati; il contenuto delle voci resta chiuso e nulla va nel tuo diario finché non scegli un elemento.</string>
+	<string>scegli una cartella locale in cui cercare esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi dei file contenuti negli ZIP locali presenti nella cartella, compresi gli ZIP non pertinenti, e nelle eventuali cartelle di esportazione Apple Journal già decompresse. il contenuto degli elementi resta chiuso e nulla va nel tuo diario finché non scegli un elemento.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564626f6479</key>
 	<string>l'app di solstone salta i segnaposto cloud così nulla si scarica da solo, insieme a download attivi, collegamenti, elementi nascosti, file ZIP crittografati o illeggibili, archivi oltre il limite di elenco e gli elementi restanti se una cartella molto grande raggiunge il limite di controllo.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b69707065646c696d6974</key>
-	<string>alcuni elementi in ⁨%1$@⁩ non sono stati controllati.</string>
+	<string>non è stato possibile controllare alcuni elementi in ⁨%1$@⁩.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564746f67676c65</key>
 	<string>perché alcuni elementi sono stati saltati</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c697467756964616e6365</key>
 	<string>per importare in modo pulito, richiedi un'esportazione Google Takeout più piccola con il solo prodotto che vuoi.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73746f70706564</key>
-	<string>controllo di ⁨%1$@⁩ interrotto e suggerimenti ed elementi ignorati salvati cancellati. le importazioni già scelte non cambiano.</string>
+	<string>controllo di ⁨%1$@⁩ interrotto; cancellati i suggerimenti salvati e l'elenco degli elementi ignorati. le importazioni già scelte non cambiano.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73746f707065646d61636e6f7465</key>
 	<string>questo dimentica la cartella nell'app di solstone senza cambiare File e cartelle in Impostazioni di Sistema.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e737769746368626f6479</key>
@@ -1879,7 +1879,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73657474696e677570</key>
 	<string>configurazione in corso</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73696e6365</key>
-	<string>⁨%1$@⁩, da ⁨%2$@⁩</string>
+	<string>⁨%1$@⁩, dal giorno ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63626c6f636b6564</key>
 	<string>il tuo diario non sta ricevendo nuovi elementi in questo momento</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
@@ -1937,7 +1937,7 @@
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e616c6c6361756768747570</key>
 	<string>tutto in pari</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e63616e74636865636b77616974696e67</key>
-	<string>non è stato possibile controllare cosa è in attesa su questo dispositivo ora</string>
+	<string>al momento non è possibile controllare cosa è in attesa su questo dispositivo</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e636f6e6669726d7468656d61726b</key>
 	<string>conferma la marca</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e636f6e6e656374616a6f75726e616c</key>
@@ -1979,7 +1979,7 @@
 	<key>m6d61636f732e666f6c646572732e616c72656164796164646564</key>
 	<string>⁨%1$@⁩ è già tra le cartelle aggiunte.</string>
 	<key>m6d61636f732e666f6c646572732e6261636b66696c6c737461747573</key>
-	<string>i giorni meno recenti vengono elaborati dopo quelli recenti. segui l'avanzamento nello stato del tuo diario.</string>
+	<string>i giorni meno recenti vengono elaborati dopo quelli recenti. segui l'avanzamento nella pagina "stato" del tuo diario.</string>
 	<key>m6d61636f732e666f6c646572732e6272696e67696e6f6c646572</key>
 	<string>importa i file meno recenti</string>
 	<key>m6d61636f732e666f6c646572732e636865636b696e67666f6c646572</key>
@@ -2019,7 +2019,7 @@
 	<key>m6d61636f732e666f6c646572732e65737468656164696e67</key>
 	<string>stima del lavoro nel tuo diario</string>
 	<key>m6d61636f732e666f6c646572732e6573746f66666c696e65</key>
-	<string>la stima non è disponibile mentre il tuo diario è non in linea. puoi comunque confermare e i file resteranno in attesa su questo mac.</string>
+	<string>la stima non è disponibile mentre il tuo diario non è in linea. puoi comunque confermare e i file resteranno in attesa su questo mac.</string>
 	<key>m6d61636f732e666f6c646572732e657374756e706169726564</key>
 	<string>connetti un diario per vedere una stima. puoi comunque confermare e i file resteranno in attesa su questo mac.</string>
 	<key>m6d61636f732e666f6c646572732e65737476616c756573</key>
@@ -2037,7 +2037,7 @@
 	<key>m6d61636f732e666f6c646572732e66616365746e6f6e65</key>
 	<string>nessuna</string>
 	<key>m6d61636f732e666f6c646572732e66616365746f66666c696e65</key>
-	<string>faccette non disponibili mentre il tuo diario è non in linea.</string>
+	<string>faccette non disponibili mentre il tuo diario non è in linea.</string>
 	<key>m6d61636f732e666f6c646572732e6661636574756e706169726564</key>
 	<string>connetti un diario per scegliere una faccetta.</string>
 	<key>m6d61636f732e666f6c646572732e66696e6973687365747570</key>
@@ -2089,7 +2089,7 @@
 	<key>m6d61636f732e666f6c646572732e6f70656e666f6c646572</key>
 	<string>apri ⁨%1$@⁩</string>
 	<key>m6d61636f732e666f6c646572732e6f746865726f6666</key>
-	<string>nel tuo diario arrivano solo i tipi che scegli. se un file è troppo grande o illeggibile, arrivano solo il nome e i dettagli.</string>
+	<string>nel tuo diario arrivano solo i tipi che scegli. se uno di questi file è troppo grande o illeggibile, arrivano solo il suo nome e i suoi dettagli.</string>
 	<key>m6d61636f732e666f6c646572732e6f746865726f6e</key>
 	<string>per i file dei tipi che non scegli, anche quelli non riconosciuti, nel tuo diario arrivano solo il nome e i dettagli. lo stesso vale per i file dei tipi scelti troppo grandi o illeggibili.</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c6170626f6479</key>
@@ -2097,11 +2097,11 @@
 	<key>m6d61636f732e666f6c646572732e6f7665726c617063686f6f7365</key>
 	<string>scegli un'altra cartella</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617066616374</key>
-	<string>si sovrappone a ⁨%1$@⁩.</string>
+	<string>si sovrappone con ⁨%1$@⁩.</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c6170666f6c646572</key>
 	<string>la tua cartella ⁨%1$@⁩</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e67</key>
-	<string>questa cartella si sovrappone a ⁨%1$@⁩.</string>
+	<string>questa cartella si sovrappone con ⁨%1$@⁩.</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c61706f6273696469616e</key>
 	<string>il tuo vault di Obsidian (⁨%1$@⁩)</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c61706f76657272696465</key>
@@ -2167,7 +2167,7 @@
 	<key>m6d61636f732e666f6c646572732e70726576696577626f7468</key>
 	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
 	<key>m6d61636f732e666f6c646572732e707265766965776661696c6564</key>
-	<string>impossibile leggere questa cartella per contare gli elementi.</string>
+	<string>non è stato possibile leggere questa cartella per contare gli elementi.</string>
 	<key>m6d61636f732e666f6c646572732e707265766965777a65726f</key>
 	<string>0 elementi esistenti selezionati</string>
 	<key>m6d61636f732e666f6c646572732e72656675736564</key>
@@ -2349,7 +2349,7 @@
 	<key>m6d61636f732e6c6f63616c2e6d6f7265</key>
 	<string>su un telefono, inizia da "altro".</string>
 	<key>m6d61636f732e6c6f63616c2e72616e6765</key>
-	<string>connetti prima il tuo diario, così dovrai scegliere una sola volta fino a quanto indietro andare.</string>
+	<string>connetti prima il tuo diario, così dovrai scegliere una sola volta fino a quando risalire.</string>
 	<key>m6d61636f732e6c6f63616c2e7265706c6179</key>
 	<string>riproduci di nuovo l'animazione</string>
 	<key>m6d61636f732e6c6f63616c2e73617665</key>
@@ -2483,7 +2483,7 @@
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7363616e</key>
 	<string>scansiona la tua libreria</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6666</key>
-	<string>disattiva foto</string>
+	<string>disattiva le foto</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e</key>
 	<string>attiva le foto</string>
 	<key>m6d61636f732e70686f746f732e666163742e6b656570737768617473696e</key>
@@ -2561,7 +2561,7 @@
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e626f6479</key>
 	<string>questo interrompe le foto per il tuo diario e rimuove i dettagli della libreria scansionata. le foto già nel tuo diario restano e non cambia nulla nella tua libreria di foto.</string>
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e7469746c65</key>
-	<string>disattivare foto?</string>
+	<string>disattivare le foto?</string>
 	<key>m6d61636f732e73637265656e73686f742e616363657373746f796f7572666f6c646572</key>
 	<string>l'accesso alla tua cartella ⁨%1$@⁩ è disattivo per l'app di solstone.</string>
 	<key>m6d61636f732e73637265656e73686f742e616c6c6f666974</key>
@@ -2845,7 +2845,7 @@
 	<key>m6d61636f732e73657474696e67732e737570706f7274736f6c73746f6e65617070</key>
 	<string>support@solstone.app</string>
 	<key>m6d61636f732e73657474696e67732e737769746368</key>
-	<string>passa</string>
+	<string>cambia</string>
 	<key>m6d61636f732e73657474696e67732e7377697463686564</key>
 	<string>cambio fatto ✓</string>
 	<key>m6d61636f732e73657474696e67732e73796e63</key>
@@ -2868,7 +2868,7 @@ file: ~/Library/Application Support/Solstone/captures/
 registri: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h
 indirizzo del tuo diario: ⁨%3$@⁩
 
-se la ricezione non è in esecuzione, controlla inizio.
+se la ricezione non è in esecuzione, controlla la schermata di inizio.
 se non si sincronizza, controlla il tuo diario.
 fonte: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e746869736a6f75726e616c646f65736e7468617665686973746f7279796574</key>
@@ -2928,13 +2928,13 @@ fonte: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e6773766965772e6170706e616d65</key>
 	<string>nome dell'app</string>
 	<key>m6d61636f732e73657474696e6773766965772e6174797065646e616d65776f726b736f6e6c797768656e69746d617463686573746865617070736e616d656578</key>
-	<string>un nome digitato funziona solo quando corrisponde esattamente al nome dell'app, come appare sotto le app attualmente aperte.</string>
+	<string>un nome digitato funziona solo quando corrisponde esattamente al nome dell'app, come appare sotto "app aperte ora".</string>
 	<key>m6d61636f732e73657474696e6773766965772e63616c63756c6174696e67</key>
 	<string>calcolo in corso</string>
 	<key>m6d61636f732e73657474696e6773766965772e636865636b65646f6e73616661726932376368726f6d6531353465646765313534616e64627261766531393673</key>
 	<string>controllato su Safari 27, Chrome 154, Edge 154 e Brave 1.96 impostati in inglese. un aggiornamento del browser o un cambio di lingua può cambiare il titolo di una finestra. in quel caso, una finestra privata può finire nel tuo diario. una nuova finestra di questi browser rimane fuori dal tuo diario per un momento, durante il controllo. se disattivi questa opzione, l'app smette di leggere i titoli. per revocare anche l'accesso, disattiva solstone in Impostazioni di Sistema → Privacy e Sicurezza → ⁨%1$@⁩.</string>
 	<key>m6d61636f732e73657474696e6773766965772e64697361626c656d6963726f70686f6e65</key>
-	<string>disabilita il microfono</string>
+	<string>disattiva il microfono</string>
 	<key>m6d61636f732e73657474696e6773766965772e706175736573637265656e616e64617564696f7768696c6570726f746563746564766964656f69736f6e736372</key>
 	<string>metti in pausa lo schermo e l'audio mentre un video protetto è sullo schermo</string>
 	<key>m6d61636f732e73657474696e6773766965772e70617573657373637265656e616e64617564696f7768696c65737570706f7274656473747265616d696e677669</key>
@@ -3020,7 +3020,7 @@ fonte: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e736f6369616c2e6a6f696e2e6e656564737570646174652e7469746c65</key>
 	<string>il tuo diario non può ancora aprire questo invito</string>
 	<key>m6d61636f732e736f6369616c2e6a6f696e2e6e6f7472656164792e626f6479</key>
-	<string>il tuo diario è ancora in fase di configurazione iniziale o ripristino. l'invito resta salvato su questo dispositivo, così non dovrai fartelo inviare di nuovo. termina nel tuo diario, poi riprova.</string>
+	<string>il tuo diario è ancora in fase di configurazione iniziale o ripristino. l'invito resta salvato su questo dispositivo, così non dovrai fartelo inviare di nuovo. completa l'operazione nel tuo diario, poi riprova.</string>
 	<key>m6d61636f732e736f6369616c2e6a6f696e2e6e6f7472656164792e7469746c65</key>
 	<string>il tuo diario non è ancora pronto</string>
 	<key>m6d61636f732e736f6c73746f6e65636170747572656170702e73657474696e6773</key>
@@ -3054,9 +3054,9 @@ fonte: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e7465726d696e616c2e68656c7065726661696c6564</key>
 	<string>la ricezione dal terminale si è interrotta e non ha potuto riavviarsi da sola.</string>
 	<key>m6d61636f732e7465726d696e616c2e6d6f76656661696c6564</key>
-	<string>non è stato possibile spostare solstone for tmux in questo momento. riprova.</string>
+	<string>non è stato possibile spostare solstone per tmux in questo momento. riprova.</string>
 	<key>m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070</key>
-	<string>sposta solstone for tmux qui</string>
+	<string>sposta solstone per tmux qui</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e646966666572656e746a6f75726e616c</key>
 	<string>diario diverso</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e666f7262696464656e</key>
@@ -3086,7 +3086,7 @@ fonte: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e756e6b6e6f776e</key>
 	<string>motivo non disponibile</string>
 	<key>m6d61636f732e7465726d696e616c2e756e7265616461626c65</key>
-	<string>non è stato possibile leggere il registro dello spostamento di solstone for tmux. per favore contatta il supporto e non eliminarlo.</string>
+	<string>non è stato possibile leggere il registro dello spostamento di solstone per tmux. per favore contatta il supporto e non eliminarlo.</string>
 	<key>m6d61636f732e7465726d696e616c636f6e74696e75697479706c616e2e737461747573</key>
 	<string>stato ⁨%1$@⁩</string>
 	<key>m6d61636f732e7465726d696e616c74616b656f7665722e6a6f75726e616c756e726561636861626c65</key>
@@ -3144,7 +3144,7 @@ fonte: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e75692e6d6f76656974</key>
 	<string>spostalo</string>
 	<key>m6d61636f732e75692e6d6f7665736f6c73746f6e65666f72746d7578</key>
-	<string>sposta solstone per tmux qui?</string>
+	<string>spostare solstone per tmux qui?</string>
 	<key>m6d61636f732e75692e6d6f76696e67736f6c73746f6e65666f72746d7578</key>
 	<string>spostamento di solstone per tmux in corso</string>
 	<key>m6d61636f732e75692e6e65777465726d696e616c686973746f727966726f6d</key>
@@ -3330,7 +3330,7 @@ per i comandi del diario, scegli "apri il terminale di amministrazione" nel menu
 	<key>m6d61636f732e756e6b6e6f776e6a6f75726e616c6e6f746963652e72656c696e6b</key>
 	<string>abbina di nuovo</string>
 	<key>m6d61636f732e757064617465732e63686f6f736575706461746573696e7468656a6f75726e616c61707073</key>
-	<string>scegli gli aggiornamenti nella barra laterale dell'app del diario.</string>
+	<string>scegli "aggiornamenti" nella barra laterale dell'app del diario.</string>
 	<key>m6d61636f732e757064617465732e6a6f75726e616c75706461746568656c70</key>
 	<string>aiuto per l'aggiornamento del diario</string>
 	<key>m6d61636f732e757064617465732e6c617374636865636b6564</key>
@@ -3382,7 +3382,7 @@ per i comandi del diario, scegli "apri il terminale di amministrazione" nel menu
 	<key>m6d61636f732e77656274696c652e63616e746f70656e</key>
 	<string>non è possibile aprire questo riquadro in questo momento. riprova tra un momento.</string>
 	<key>m6d61636f732e77656274696c652e636c6f736564</key>
-	<string>questo riquadro si è chiuso. riaprilo da inizio se è ancora lì.</string>
+	<string>questo riquadro si è chiuso. riaprilo dalla schermata di inizio se è ancora lì.</string>
 	<key>m6d61636f732e77656274696c652e6d656e752e6d616e616765</key>
 	<string>gestisci in riquadri</string>
 	<key>m6d61636f732e77656274696c652e6d656e752e72656c6f6164</key>

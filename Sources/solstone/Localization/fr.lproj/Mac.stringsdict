@@ -1219,11 +1219,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>many</key>
-			<string>⁨%2$@⁩ exports possibles</string>
+			<string>⁨%2$@⁩ d’exportations possibles</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ export possible</string>
+			<string>⁨%2$@⁩ exportation possible</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ exports possibles</string>
+			<string>⁨%2$@⁩ exportations possibles</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c65646973636f76657279613131792e706c7572616c</key>
@@ -1237,11 +1237,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>many</key>
-			<string>importation, ⁨%2$@⁩ exports possibles</string>
+			<string>importation, ⁨%2$@⁩ d’exportations possibles</string>
 			<key>one</key>
-			<string>importation, ⁨%2$@⁩ export possible</string>
+			<string>importation, ⁨%2$@⁩ exportation possible</string>
 			<key>other</key>
-			<string>importation, ⁨%2$@⁩ exports possibles</string>
+			<string>importation, ⁨%2$@⁩ exportations possibles</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6566696c65732e706c7572616c</key>

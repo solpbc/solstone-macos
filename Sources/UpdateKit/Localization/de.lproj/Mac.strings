@@ -90,17 +90,17 @@
 	<key>m6d61636f732e757064617465732e646f776e6c6f61646564</key>
 	<string>⁨%1$@⁩ heruntergeladen.</string>
 	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67</key>
-	<string>lädt ⁨%1$@⁩ herunter</string>
+	<string>⁨%1$@⁩ wird heruntergeladen</string>
 	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67616e757064617465696e7468656261636b67726f756e64</key>
-	<string>lädt eine Aktualisierung im Hintergrund herunter…</string>
+	<string>eine Aktualisierung wird im Hintergrund heruntergeladen…</string>
 	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67696e7468656261636b67726f756e64</key>
-	<string>lädt ⁨%1$@⁩ im Hintergrund herunter…</string>
+	<string>⁨%1$@⁩ wird im Hintergrund heruntergeladen…</string>
 	<key>m6d61636f732e757064617465732e656e61626c656175746f6d61746963636865636b73</key>
 	<string>automatische Prüfungen aktivieren</string>
 	<key>m6d61636f732e757064617465732e66696e616c697a696e67</key>
-	<string>wird fertig</string>
+	<string>wird abgeschlossen</string>
 	<key>m6d61636f732e757064617465732e66696e697368696e677570696e7468656261636b67726f756e64</key>
-	<string>macht ⁨%1$@⁩ im Hintergrund fertig…</string>
+	<string>⁨%1$@⁩ wird im Hintergrund fertiggestellt…</string>
 	<key>m6d61636f732e757064617465732e66696e697368696e677570696e7468656261636b67726f756e6432</key>
 	<string>wird im Hintergrund fertig…</string>
 	<key>m6d61636f732e757064617465732e696e7374616c6c616e6472657374617274</key>
@@ -126,7 +126,7 @@
 	<key>m6d61636f732e757064617465732e6c617374636865636b656476657273696f6e7265616479746f696e7374616c6c</key>
 	<string>zuletzt geprüft ⁨%1$@⁩ · Version ⁨%2$@⁩ bereit zum Installieren</string>
 	<key>m6d61636f732e757064617465732e6c6f6f6b696e67666f727468656c617465737476657273696f6e6e6f77</key>
-	<string>sucht gerade nach der neuesten Version.</string>
+	<string>gerade wird nach der neuesten Version gesucht.</string>
 	<key>m6d61636f732e757064617465732e6e6f75736167656461746169736576657273656e74757064617465</key>
 	<string>Aktualisierungsprüfungen holen signierte Aktualisierungsdateien von updates.solstone.app und hinterlassen gewöhnliche Serverprotokolle, wie beim Besuch jeder Website. es werden keine Nutzungsdaten gesendet.</string>
 	<key>m6d61636f732e757064617465732e6f66646f776e6c6f61646564</key>

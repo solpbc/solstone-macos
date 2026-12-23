@@ -110,11 +110,11 @@ macos.app.settingslastdeliverynotlinked = il tuo diario non è collegato
 
 macos.app.setupconnectingtoyourjournal = connessione al tuo diario in corso…
 
-macos.app.setupvalue = { $brandnames } pronto
+macos.app.setupvalue = { $brandnames } pronti
 
 macos.app.solstoneispaused = solstone è in pausa
 
-macos.app.solstonejournallinkneedsattention = solstone · il link del diario richiede attenzione
+macos.app.solstonejournallinkneedsattention = solstone · il collegamento al diario richiede attenzione
 
 macos.app.synccheckcomplete = controllo della sincronizzazione completato
 
@@ -204,9 +204,9 @@ macos.capture.resumepausedeadline = la fine della pausa
 
 macos.capture.resumeprotectedvideocleared = la fine del blocco per video protetto
 
-macos.capture.resumerecovery = ripristino
+macos.capture.resumerecovery = il ripristino
 
-macos.capture.resumeunlock = sblocco
+macos.capture.resumeunlock = lo sblocco
 
 macos.capture.resumeuser = un tentativo manuale
 
@@ -388,7 +388,7 @@ macos.copy.samemachinelinkcredentialsunavailable = questo mac non ha potuto legg
 
 macos.copy.samemachinelinkotherjournal = questo mac è già abbinato con un diario su un altro dispositivo.
 
-macos.copy.samemachinelinkrefused = il diario su questo mac ha rifiutato la richiesta di collegamento. riprova o incolla sotto un link di abbinamento dalla vista rete.
+macos.copy.samemachinelinkrefused = il diario su questo mac non ha accettato la richiesta di collegamento. riprova o incolla sotto un link di abbinamento dalla vista rete.
 
 macos.copy.samemachinelinkunexpected = l'app di solstone non ha potuto usare la risposta del diario su questo mac. riprova o incolla qui sotto un link di abbinamento dalla sua vista rete.
 
@@ -422,7 +422,7 @@ macos.copy.settingsdiagnosticsingestroute = indirizzo di ricezione nel diario
 
 macos.copy.settingsdiagnosticsintro = un breve riepilogo per la risoluzione dei problemi.
 
-macos.copy.settingsdiagnosticsjournallink = link del diario
+macos.copy.settingsdiagnosticsjournallink = collegamento al diario
 
 macos.copy.settingsdiagnosticslastjournalconnection = ultima connessione del diario
 
@@ -514,7 +514,7 @@ macos.copy.settingspermissionsscreenrecordingresethint = se solstone è già in 
 
 macos.copy.settingspermissionsscreenreopen = l'hai già attivato? riapri solstone
 
-macos.copy.settingspermissionsscreenwaiting = in attesa che attivi solstone in Impostazioni di Sistema…
+macos.copy.settingspermissionsscreenwaiting = in attesa che tu attivi solstone in Impostazioni di Sistema…
 
 macos.copy.settingsprereqpermissions = dovrai anche concedere i permessi →
 
@@ -746,7 +746,7 @@ macos.desktop.shared.copy.checkagain = controlla di nuovo
 
 macos.desktop.shared.copy.choosedevice = scegli un dispositivo
 
-macos.desktop.shared.copy.decidingtitle = salvataggio della tua scelta
+macos.desktop.shared.copy.decidingtitle = salvataggio della tua scelta in corso
 
 macos.desktop.shared.copy.decisionrefusedbody = il tuo diario non ha potuto applicare questa scelta. la tua connessione attuale funziona ancora.
 
@@ -754,7 +754,7 @@ macos.desktop.shared.copy.decisionrefusedtitle = la scelta richiede attenzione
 
 macos.desktop.shared.copy.decisionunknownbody = il tuo diario non ha ancora confermato il risultato.
 
-macos.desktop.shared.copy.decisionunknowntitle = controllo della tua scelta
+macos.desktop.shared.copy.decisionunknowntitle = controllo della tua scelta in corso
 
 macos.desktop.shared.copy.deferchoice = non ora
 
@@ -1172,7 +1172,7 @@ macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = la registrazione
 
 macos.desktopshellmodel.settingup = configurazione in corso
 
-macos.desktopshellmodel.since = { $value0 }, da{ $slot0 }{ $value1 }
+macos.desktopshellmodel.since = { $value0 }, dal giorno{ $slot0 }{ $value1 }
 
 macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = l'app di solstone ha bisogno dell'accesso al microfono.
 
@@ -1684,7 +1684,7 @@ macos.settings.strongerboostcanpickupmorebackground = un'amplificazione più for
 
 macos.settings.supportsolstoneapp = support@solstone.app
 
-macos.settings.switch = passa
+macos.settings.switch = cambia
 
 macos.settings.switched = cambio fatto ✓
 
@@ -1698,7 +1698,7 @@ macos.settings.testconnection = prova la connessione
 
 macos.settings.theirprivatewindowsreachyourjournal = le loro finestre private arrivano nel tuo diario.
 
-macos.settings.thisissolstoneformacosthesolstone = questo è solstone per macos.{ $ws }l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario.{ $ws }installato in: { $value }{ $ws }file: { $path }{ $ws }registri: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }indirizzo del tuo diario: { $value3 }{ $ws2 }se la ricezione non è in esecuzione, controlla inizio.{ $ws }se non si sincronizza, controlla il tuo diario.{ $ws }fonte: { $url }
+macos.settings.thisissolstoneformacosthesolstone = questo è solstone per macos.{ $ws }l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario.{ $ws }installato in: { $value }{ $ws }file: { $path }{ $ws }registri: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }indirizzo del tuo diario: { $value3 }{ $ws2 }se la ricezione non è in esecuzione, controlla la schermata di inizio.{ $ws }se non si sincronizza, controlla il tuo diario.{ $ws }fonte: { $url }
 
 macos.settings.thislinkisforadifferentjournal = questo link rimanda a un altro diario. vuoi passare a quello?
 
@@ -1744,13 +1744,13 @@ macos.settingsview.allowforactivity = consenti{ $slot0 }{ $value0 }{ $slot1 }per
 
 macos.settingsview.appname = nome dell'app
 
-macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = un nome digitato funziona solo quando corrisponde esattamente al nome dell'app, come appare sotto le app attualmente aperte.
+macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = un nome digitato funziona solo quando corrisponde esattamente al nome dell'app, come appare sotto "app aperte ora".
 
 macos.settingsview.calculating = calcolo in corso
 
 macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = controllato su Safari 27, Chrome 154, Edge 154 e Brave 1.96 impostati in inglese. un aggiornamento del browser o un cambio di lingua può cambiare il titolo di una finestra. in quel caso, una finestra privata può finire nel tuo diario. una nuova finestra di questi browser rimane fuori dal tuo diario per un momento, durante il controllo. se disattivi questa opzione, l'app smette di leggere i titoli. per revocare anche l'accesso, disattiva solstone in Impostazioni di Sistema → Privacy e Sicurezza →{ $slot0 }{ $value0 }.
 
-macos.settingsview.disablemicrophone = disabilita il microfono
+macos.settingsview.disablemicrophone = disattiva il microfono
 
 macos.settingsview.pausescreenandaudiowhileprotectedvideoisonscr = metti in pausa lo schermo e l'audio mentre un video protetto è sullo schermo
 
@@ -1980,7 +1980,7 @@ macos.ui.macoshasofffor = macOS ha { $value } disattivato per solstone.
 
 macos.ui.moveit = spostalo
 
-macos.ui.movesolstonefortmux = sposta solstone per tmux qui?
+macos.ui.movesolstonefortmux = spostare solstone per tmux qui?
 
 macos.ui.movingsolstonefortmux = spostamento di solstone per tmux in corso
 
@@ -2182,7 +2182,7 @@ macos.updates.automaticchecksareoffyoucanstill = le ricerche automatiche sono di
 
 macos.updates.checkingforupdates = ricerca di aggiornamenti in corso
 
-macos.updates.chooseupdatesinthejournalapps = scegli gli aggiornamenti nella barra laterale dell'app del diario.
+macos.updates.chooseupdatesinthejournalapps = scegli "aggiornamenti" nella barra laterale dell'app del diario.
 
 macos.updates.debugreleasenotes130 = ### Aggiunte{ $ws }- ora puoi eseguire l'analisi dello schermo interamente sul tuo Mac Apple Silicon. scegli l'opzione sul dispositivo nelle impostazioni, e quel lavoro avviene in locale, senza che nulla di quei fotogrammi vada a un fornitore cloud. è facoltativo, per ora solo visione, e serve un Mac con almeno 16 GB di memoria. un download del modello, una volta sola, avviene la prima volta che l'attivi.{ $ws }- la barra dei menu ora ti dice quando il tuo diario ha bisogno di attenzione e apre le impostazioni per il riavvio o la configurazione iniziale.{ $ws }- ora puoi far funzionare solstone con il tuo account Anthropic o OpenAI senza installare niente separatamente. attiva il fornitore nelle impostazioni e incolla la tua chiave, e solstone installa da solo ciò che gli serve.{ $ws2 }### Modifiche{ $ws }- la vista della cronologia è stata rifatta. si adatta a qualsiasi larghezza di finestra, mostra da dove viene ogni elemento con un link a quel giorno, e si aggiorna sul posto man mano che arrivano nuovi giorni.{ $ws }- le liste lunghe di compiti si caricano più in fretta. solstone ora mostra una prima schermata mirata con un controllo "mostra altro", invece di disegnare subito l'intera lista.{ $ws }- l'abbinamento di un telefono è più affidabile, e lo stato in pausa nel menu ora dice "in pausa - 8 min rimasti", così il tempo di pausa che resta è evidente quando solstone riprende.{ $ws2 }### Correzioni{ $ws }- i video e l'audio nel tuo diario che non si riproducevano ora si riproducono correttamente, con un messaggio più chiaro per il raro file che ancora non si riproduce.{ $ws }- quando la trascrizione incontrava un tratto denso di parlato poteva fallire del tutto; ora si riprende da sola, e i segmenti che sono falliti vengono mostrati invece di sparire in silenzio.{ $ws }- a volte delle pagine restavano bloccate a caricare in un avvio a freddo, e le icone di pausa e di errore nella barra dei menu avevano perso il loro sole nella 1.2.1. entrambe le cose sono risolte, insieme a miglioramenti interni di stabilità.
 
@@ -2196,23 +2196,23 @@ macos.updates.downloadcomplete = scaricamento completato, { $finalizingsuffix }.
 
 macos.updates.downloaded = { $received } scaricati.
 
-macos.updates.downloading = scaricamento { $version }
+macos.updates.downloading = scaricamento di { $version } in corso
 
-macos.updates.downloadinganupdateinthebackground = scaricamento di un aggiornamento in secondo piano…
+macos.updates.downloadinganupdateinthebackground = scaricamento in corso di un aggiornamento in secondo piano…
 
-macos.updates.downloadinginthebackground = scaricamento di { $version } in secondo piano…
+macos.updates.downloadinginthebackground = scaricamento in corso di { $version } in secondo piano…
 
 macos.updates.enableautomaticchecks = attiva la ricerca automatica
 
-macos.updates.finalizing = finalizzazione
+macos.updates.finalizing = finalizzazione in corso
 
-macos.updates.finishingupinthebackground = completamento di { $version } in secondo piano…
+macos.updates.finishingupinthebackground = completamento in corso di { $version } in secondo piano…
 
-macos.updates.finishingupinthebackground2 = completamento in secondo piano…
+macos.updates.finishingupinthebackground2 = completamento in corso in secondo piano…
 
 macos.updates.installandrestart = installa e riavvia { $value }
 
-macos.updates.installing = installazione { $version }
+macos.updates.installing = installazione di { $version } in corso
 
 macos.updates.ishandingofftotheinstaller = { $value } sta passando al programma di installazione.
 
@@ -2282,7 +2282,7 @@ macos.updates.wecouldntcheckrightnowversion = non è stato possibile cercare in 
 
 macos.updates.willletyouknowwhentheupdate = { $value } ti avviserà quando l'aggiornamento è pronto da installare.
 
-macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = un aggiornamento è pronto da qualche giorno. riavvia l'app di{ $slot0 }{ $value0 }{ $slot1 }ora per installarlo, oppure scegli più tardi.{ $slot2 }{ $value1 }
+macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = un aggiornamento è pronto da qualche giorno. riavvia l'app di{ $slot0 }{ $value0 }{ $slot1 }ora per installarlo, oppure scegli "più tardi".{ $slot2 }{ $value1 }
 
 macos.updatescopy.deferredupdate = aggiornamento rinviato
 
@@ -2396,7 +2396,7 @@ macos.folders.stays = quello che è già nel tuo diario resta se elimini un file
 
 macos.folders.otheron = per i file dei tipi che non scegli, anche quelli non riconosciuti, nel tuo diario arrivano solo il nome e i dettagli. lo stesso vale per i file dei tipi scelti troppo grandi o illeggibili.
 
-macos.folders.otheroff = nel tuo diario arrivano solo i tipi che scegli. se un file è troppo grande o illeggibile, arrivano solo il nome e i dettagli.
+macos.folders.otheroff = nel tuo diario arrivano solo i tipi che scegli. se uno di questi file è troppo grande o illeggibile, arrivano solo il suo nome e i suoi dettagli.
 
 macos.folders.needattentionmany = { $count ->
     [one] 1 cartella richiede attenzione
@@ -2414,7 +2414,7 @@ macos.folders.removeheading = vuoi rimuovere { $folder } dall'app di solstone?
 
 macos.folders.removebody = da questa cartella non arriverà più niente nel tuo diario. quello che c'è già nel tuo diario resta e in { $folder } non cambia niente.
 
-macos.folders.overlapheading = questa cartella si sovrappone a { $other }.
+macos.folders.overlapheading = questa cartella si sovrappone con { $other }.
 
 macos.folders.overlapbody = i file presenti in entrambe le cartelle potrebbero arrivare due volte nel tuo diario. scegli un'altra cartella o usa comunque questa.
 
@@ -2422,7 +2422,7 @@ macos.folders.overlapchoose = scegli un'altra cartella
 
 macos.folders.overlapoverride = usa comunque questa cartella
 
-macos.folders.overlapfact = si sovrappone a { $other }.
+macos.folders.overlapfact = si sovrappone con { $other }.
 
 macos.folders.overlapobsidian = il tuo vault di Obsidian ({ $name })
 
@@ -2474,16 +2474,16 @@ macos.folders.facetunpaired = connetti un diario per scegliere una faccetta.
 
 macos.folders.facetjournalupdate = aggiorna il tuo diario per scegliere una faccetta.
 
-macos.folders.facetoffline = faccette non disponibili mentre il tuo diario è non in linea.
+macos.folders.facetoffline = faccette non disponibili mentre il tuo diario non è in linea.
 
 macos.folders.preview = anteprima
 
 macos.folders.checkingfolder = controllo della cartella…
 
 macos.folders.previewspan = { $count ->
-    [one] 1 elemento · da { $start } a { $end }
-    [many] { $count } di elementi · da { $start } a { $end }
-   *[other] { $count } elementi · da { $start } a { $end }
+    [one] 1 elemento · { $start } – { $end }
+    [many] { $count } di elementi · { $start } – { $end }
+   *[other] { $count } elementi · { $start } – { $end }
     }
 
 macos.folders.previewcount = { $count ->
@@ -2534,7 +2534,7 @@ macos.folders.estgloss = i file modificati entro 5 minuti condividono un segment
 
 macos.folders.estunpaired = connetti un diario per vedere una stima. puoi comunque confermare e i file resteranno in attesa su questo mac.
 
-macos.folders.estoffline = la stima non è disponibile mentre il tuo diario è non in linea. puoi comunque confermare e i file resteranno in attesa su questo mac.
+macos.folders.estoffline = la stima non è disponibile mentre il tuo diario non è in linea. puoi comunque confermare e i file resteranno in attesa su questo mac.
 
 macos.folders.scopenote = include le sottocartelle. i download in corso aspettano di finire e i file nascosti vengono ignorati.
 
@@ -2548,11 +2548,11 @@ macos.folders.bringin = { $count ->
    *[other] importa { $count } elementi
     }
 
-macos.folders.previewfailed = impossibile leggere questa cartella per contare gli elementi.
+macos.folders.previewfailed = non è stato possibile leggere questa cartella per contare gli elementi.
 
 macos.folders.bringinolder = importa i file meno recenti
 
-macos.folders.backfillstatus = i giorni meno recenti vengono elaborati dopo quelli recenti. segui l'avanzamento nello stato del tuo diario.
+macos.folders.backfillstatus = i giorni meno recenti vengono elaborati dopo quelli recenti. segui l'avanzamento nella pagina "stato" del tuo diario.
 
 macos.folders.missing = { $folder } non è più su questo mac.
 
@@ -2631,9 +2631,9 @@ macos.folders.cloud.hold.metered = { $count ->
     }
 
 macos.folders.cloud.hold.offline = { $count ->
-    [one] 1 file da scaricare. in pausa finché sei non in linea.
-    [many] { $count } di file da scaricare. in pausa finché sei non in linea.
-   *[other] { $count } file da scaricare. in pausa finché sei non in linea.
+    [one] 1 file da scaricare. in pausa mentre non sei in linea.
+    [many] { $count } di file da scaricare. in pausa mentre non sei in linea.
+   *[other] { $count } file da scaricare. in pausa mentre non sei in linea.
     }
 
 macos.folders.cloud.hold.sleeping = { $count ->
@@ -2661,15 +2661,15 @@ macos.folders.cloud.confirmbody.storage = se attivi questa opzione, vengono scar
 macos.folders.cloud.confirmsize = circa { $size } da scaricare.
 
 macos.folders.cantread = { $count ->
-    [one] impossibile leggere 1 file.
-    [many] impossibile leggere { $count } di file.
-   *[other] impossibile leggere { $count } file.
+    [one] non è stato possibile leggere 1 file.
+    [many] non è stato possibile leggere { $count } di file.
+   *[other] non è stato possibile leggere { $count } file.
     }
 
 macos.folders.fallback = { $count ->
-    [one] impossibile aggiungere il contenuto di 1 file. sono arrivati solo i suoi dettagli.
-    [many] impossibile aggiungere il contenuto di { $count } di file. sono arrivati solo i loro dettagli.
-   *[other] impossibile aggiungere il contenuto di { $count } file. sono arrivati solo i loro dettagli.
+    [one] non è stato possibile aggiungere il contenuto di 1 file. sono arrivati solo i suoi dettagli.
+    [many] non è stato possibile aggiungere il contenuto di { $count } di file. sono arrivati solo i loro dettagli.
+   *[other] non è stato possibile aggiungere il contenuto di { $count } file. sono arrivati solo i loro dettagli.
     }
 
 macos.folders.refused = l'app di solstone non può aprire questa cartella. scegline un'altra.
@@ -2736,19 +2736,19 @@ macos.addmore.section.thismac = su questo mac
 
 macos.addmore.setup = configura
 
-macos.dashboardlock.browser = pagine del browser bloccate solo se imposti anche un PIN del diario.
+macos.dashboardlock.browser = le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario.
 
-macos.dashboardlock.disable = disattiva il blocco del pannello su questo mac
+macos.dashboardlock.disable = disattivare il blocco del pannello su questo mac
 
-macos.dashboardlock.enable = attiva il blocco del pannello su questo mac
+macos.dashboardlock.enable = attivare il blocco del pannello su questo mac
 
 macos.dashboardlock.heading = blocco del pannello
 
-macos.dashboardlock.locked = il pannello è bloccato
+macos.dashboardlock.locked = il pannello del tuo diario è bloccato
 
-macos.dashboardlock.note = attivo per finestra del diario nell'app di solstone su questo mac. Touch ID, apple watch o password del mac. pagine del browser bloccate solo se imposti anche un PIN del diario.
+macos.dashboardlock.note = attivo per la finestra del diario nell'app di solstone su questo mac. usa Touch ID, apple watch o la password del mac. le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario.
 
-macos.dashboardlock.password = con la password del mac
+macos.dashboardlock.password = sblocca con la password del mac
 
 macos.dashboardlock.paused = il blocco del pannello è attivo, ma questo mac non ha ora una password di login, quindi questa app non può bloccare il pannello. il PIN del diario sì, se impostato. imposta una password in Impostazioni di Sistema o disattiva il blocco qui.
 
@@ -2758,13 +2758,13 @@ macos.dashboardlock.settings = apri le impostazioni del dispositivo
 
 macos.dashboardlock.setup = imposta una password del mac in Impostazioni di Sistema per usare lo sblocco del dispositivo qui. puoi anche impostare un PIN del diario nelle impostazioni del tuo diario.
 
-macos.dashboardlock.touch = Touch ID o la password del mac
+macos.dashboardlock.touch = sblocca con Touch ID o la password del mac
 
 macos.dashboardlock.turnoff = disattiva il blocco del pannello
 
 macos.dashboardlock.unavailable = lo sblocco del dispositivo non è disponibile. riprova o apri Impostazioni di Sistema.
 
-macos.dashboardlock.unlock = sblocca il pannello
+macos.dashboardlock.unlock = sbloccare il pannello del tuo diario
 
 macos.deck.discovery.eyebrow = trovato su questo mac
 
@@ -2875,7 +2875,7 @@ macos.social.join.needsupdate.body = questo invito richiede una versione più re
 
 macos.social.join.needsupdate.title = il tuo diario non può ancora aprire questo invito
 
-macos.social.join.notready.body = il tuo diario è ancora in fase di configurazione iniziale o ripristino. l'invito resta salvato su questo dispositivo, così non dovrai fartelo inviare di nuovo. termina nel tuo diario, poi riprova.
+macos.social.join.notready.body = il tuo diario è ancora in fase di configurazione iniziale o ripristino. l'invito resta salvato su questo dispositivo, così non dovrai fartelo inviare di nuovo. completa l'operazione nel tuo diario, poi riprova.
 
 macos.social.join.notready.title = il tuo diario non è ancora pronto
 
@@ -2889,7 +2889,7 @@ macos.deck.tile.menu.earlier = sposta prima
 
 macos.deck.tile.menu.later = sposta dopo
 
-macos.deck.tile.menu.unpin = rimuovi da inizio
+macos.deck.tile.menu.unpin = rimuovi dalla schermata di inizio
 
 macos.deck.tile.offline = si apre quando sei connesso
 
@@ -3133,7 +3133,7 @@ macos.desktopimportpage.discovery.alldismissed = tutti i suggerimenti di questo 
 
 macos.desktopimportpage.discovery.cancelled = controllo annullato.
 
-macos.desktopimportpage.discovery.checkedheader = controllata { $folder } · { $when }
+macos.desktopimportpage.discovery.checkedheader = cartella { $folder } controllata · { $when }
 
 macos.desktopimportpage.discovery.checkingdetail = lettura dei nomi dei file e degli elenchi nei file ZIP locali.
 
@@ -3153,19 +3153,19 @@ macos.desktopimportpage.discovery.confirmhealthsized = l'intero file di { $size 
 
 macos.desktopimportpage.discovery.confirmhealthunsized = l'intero file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo tiene per un'ora così puoi vedere l'anteprima e confermare prima di aggiungere qualcosa, e rimuove automaticamente la copia caricata quando il processo termina.
 
-macos.desktopimportpage.discovery.confirmmacjournalfolder = questo Mac impacchetta le voci, le foto e l'audio di questa cartella in un'unica esportazione per il tuo diario per l'elaborazione dell'importazione, convertendo le foto se serve. il tuo diario la controlla e rimuove automaticamente la copia caricata al termine dell'importazione.
+macos.desktopimportpage.discovery.confirmmacjournalfolder = questo mac impacchetta le annotazioni, le foto e l'audio di questa cartella in un'unica esportazione da inviare al tuo diario per l'importazione, convertendo le foto se serve. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = questo mac impacchetta gli elementi, le foto e l'audio di questo file da { $size } in un'unica esportazione per il tuo diario per l'elaborazione dell'importazione, convertendo le foto se serve. se non è un'esportazione di Apple Journal o non può essere impacchettato, non va nulla nel tuo diario. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione.
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = questo mac impacchetta le annotazioni, le foto e l'audio di questo file da { $size } in un'unica esportazione da inviare al tuo diario per l'importazione, convertendo le foto se serve. se il file non è un'esportazione di Apple Journal o non può essere impacchettato, non va nulla nel tuo diario. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = questo mac impacchetta gli elementi, le foto e l'audio di questo file in un'unica esportazione per il tuo diario per l'elaborazione dell'importazione, convertendo le foto se serve. se non è un'esportazione di Apple Journal o non può essere impacchettato, non va nulla nel tuo diario. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione.
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = questo mac impacchetta le annotazioni, le foto e l'audio di questo file in un'unica esportazione da inviare al tuo diario per l'importazione, convertendo le foto se serve. se il file non è un'esportazione di Apple Journal o non può essere impacchettato, non va nulla nel tuo diario. il tuo diario controlla l'esportazione e rimuove automaticamente la copia caricata al termine dell'importazione.
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = l'intero file di { $size } va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo Blogger. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.
 
 macos.desktopimportpage.discovery.confirmmixedbloggerunsized = l'intero file va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo Blogger. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.
 
-macos.desktopimportpage.discovery.confirmmixedgeminisized = l'intero file di { $size } va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per Gemini nel tuo diario.
+macos.desktopimportpage.discovery.confirmmixedgeminisized = l'intero file di { $size } va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che "conserva gli originali" sia attivo per Gemini nel tuo diario.
 
-macos.desktopimportpage.discovery.confirmmixedgeminiunsized = l'intero file va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per Gemini nel tuo diario.
+macos.desktopimportpage.discovery.confirmmixedgeminiunsized = l'intero file va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che "conserva gli originali" sia attivo per Gemini nel tuo diario.
 
 macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = l'intero file di { $size } va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo Google Keep e Blogger. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.
 
@@ -3179,9 +3179,9 @@ macos.desktopimportpage.discovery.confirmregularautoremovesized = questo file di
 
 macos.desktopimportpage.discovery.confirmregularautoremoveunsized = questo file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.
 
-macos.desktopimportpage.discovery.confirmregularkeepablesized = questo file di { $size } va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per questo formato nel tuo diario.
+macos.desktopimportpage.discovery.confirmregularkeepablesized = questo file di { $size } va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che "conserva gli originali" sia attivo per questo formato nel tuo diario.
 
-macos.desktopimportpage.discovery.confirmregularkeepableunsized = questo file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per questo formato nel tuo diario.
+macos.desktopimportpage.discovery.confirmregularkeepableunsized = questo file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che "conserva gli originali" sia attivo per questo formato nel tuo diario.
 
 macos.desktopimportpage.discovery.defermark = conferma la marca del tuo diario prima di cercare esportazioni. puoi comunque scegliere i file manualmente.
 
@@ -3191,9 +3191,9 @@ macos.desktopimportpage.discovery.deferunpaired = connetti un diario per trovare
 
 macos.desktopimportpage.discovery.deferunsupported = aggiorna il tuo diario per trovare esportazioni supportate qui. puoi comunque scegliere i file manualmente.
 
-macos.desktopimportpage.discovery.detailsb1 = guarda solo i file ed eventuali cartelle estratte di Apple Journal (AppleJournalEntries) direttamente nella cartella scelta, oltre agli elenchi di file nei file ZIP locali presenti.
+macos.desktopimportpage.discovery.detailsb1 = guarda solo i file ed eventuali cartelle di esportazione Apple Journal estratte (AppleJournalEntries) direttamente nella cartella scelta, oltre agli elenchi di file nei file ZIP locali presenti.
 
-macos.desktopimportpage.discovery.detailsb2 = non legge mai il contenuto delle voci, non estrae archivi e non invia nomi di file, percorsi o corrispondenze fuori da questo computer.
+macos.desktopimportpage.discovery.detailsb2 = non legge mai il contenuto degli elementi, non estrae archivi e non invia nomi di file, percorsi o corrispondenze fuori da questo computer.
 
 macos.desktopimportpage.discovery.detailsb3 = salta i segnaposto solo cloud, i download attivi, i file nascosti, i collegamenti e gli archivi crittografati o illeggibili.
 
@@ -3205,7 +3205,7 @@ macos.desktopimportpage.discovery.dismissedtoggle = ignorati ({ $count })
 
 macos.desktopimportpage.discovery.emptyclean = nessuna esportazione supportata trovata in { $folder }.
 
-macos.desktopimportpage.discovery.emptypartial = nessuna esportazione supportata trovata in { $folder }, ma alcuni elementi non sono stati controllati.
+macos.desktopimportpage.discovery.emptypartial = nessuna esportazione supportata trovata in { $folder }, ma non è stato possibile controllare alcuni elementi.
 
 macos.desktopimportpage.discovery.heading = trova esportazioni
 
@@ -3225,7 +3225,7 @@ macos.desktopimportpage.discovery.kindchat = possibile esportazione chat
 
 macos.desktopimportpage.discovery.kindenex = possibile esportazione Evernote
 
-macos.desktopimportpage.discovery.kindgemini = possibile esportazione attività Gemini
+macos.desktopimportpage.discovery.kindgemini = possibile esportazione di attività Gemini
 
 macos.desktopimportpage.discovery.kindhealth = possibile esportazione Apple Health
 
@@ -3241,7 +3241,7 @@ macos.desktopimportpage.discovery.metasized = { $folder } · { $size } · { $dat
 
 macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 
-macos.desktopimportpage.discovery.mixedcaveatgemini = ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine, salvo che conserva gli originali sia attivo per Gemini.
+macos.desktopimportpage.discovery.mixedcaveatgemini = ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine, salvo che "conserva gli originali" sia attivo per Gemini.
 
 macos.desktopimportpage.discovery.mixedcaveattakeout = ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine.
 macos.desktopimportpage.discovery.actionimportkeep = importa Google Keep…
@@ -3301,7 +3301,7 @@ macos.desktopimportpage.discovery.reasonchat = l'elenco ZIP include conversation
 
 macos.desktopimportpage.discovery.reasonenex = file .enex.
 
-macos.desktopimportpage.discovery.reasongemini = l'elenco ZIP corrisponde a un'esportazione attività Gemini.
+macos.desktopimportpage.discovery.reasongemini = l'elenco ZIP corrisponde a un'esportazione di attività Gemini.
 
 macos.desktopimportpage.discovery.reasonhealth = l'elenco ZIP corrisponde a un'esportazione Apple Health.
 
@@ -3337,9 +3337,9 @@ macos.desktopimportpage.discovery.repeatoptinmatches = l'app di solstone può ri
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = non ora
 
-macos.desktopimportpage.discovery.scopedefault = controlla { $folder } per cercare esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal presenti, inclusi ZIP non correlati; il contenuto delle voci resta chiuso e nulla va nel tuo diario finché non scegli un elemento.
+macos.desktopimportpage.discovery.scopedefault = controlla { $folder } per cercare esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi dei file contenuti negli ZIP locali presenti nella cartella, compresi gli ZIP non pertinenti, e nelle eventuali cartelle di esportazione Apple Journal già decompresse. il contenuto degli elementi resta chiuso e nulla va nel tuo diario finché non scegli un elemento.
 
-macos.desktopimportpage.discovery.scopemanual = scegli una cartella locale da controllare per esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal presenti, inclusi ZIP non correlati; il contenuto delle voci resta chiuso e nulla va nel tuo diario finché non scegli un elemento.
+macos.desktopimportpage.discovery.scopemanual = scegli una cartella locale in cui cercare esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi dei file contenuti negli ZIP locali presenti nella cartella, compresi gli ZIP non pertinenti, e nelle eventuali cartelle di esportazione Apple Journal già decompresse. il contenuto degli elementi resta chiuso e nulla va nel tuo diario finché non scegli un elemento.
 
 macos.desktopimportpage.discovery.skippedbody = l'app di solstone salta i segnaposto cloud così nulla si scarica da solo, insieme a download attivi, collegamenti, elementi nascosti, file ZIP crittografati o illeggibili, archivi oltre il limite di elenco e gli elementi restanti se una cartella molto grande raggiunge il limite di controllo.
 
@@ -3349,7 +3349,7 @@ macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
    *[other] saltati { $count } elementi in { $folder } che non è stato possibile controllare.
 }
 
-macos.desktopimportpage.discovery.skippedlimit = alcuni elementi in { $folder } non sono stati controllati.
+macos.desktopimportpage.discovery.skippedlimit = non è stato possibile controllare alcuni elementi in { $folder }.
 
 macos.desktopimportpage.discovery.skippedtoggle = perché alcuni elementi sono stati saltati
 
@@ -3373,7 +3373,7 @@ macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
    *[other] sono presenti solo le parti { $parts } qui e il numero totale di parti non è noto. l'app di solstone non unisce le parti automaticamente.
 }
 
-macos.desktopimportpage.discovery.stopped = controllo di { $folder } interrotto e suggerimenti ed elementi ignorati salvati cancellati. le importazioni già scelte non cambiano.
+macos.desktopimportpage.discovery.stopped = controllo di { $folder } interrotto; cancellati i suggerimenti salvati e l'elenco degli elementi ignorati. le importazioni già scelte non cambiano.
 
 macos.desktopimportpage.discovery.stoppedmacnote = questo dimentica la cartella nell'app di solstone senza cambiare File e cartelle in Impostazioni di Sistema.
 
@@ -3399,11 +3399,11 @@ macos.desktopimportpage.tilediscoverya11y.plural = { $count ->
    *[other] importazione, { $count } possibili esportazioni
 }
 
-macos.info.nsdesktopfolderusagedescription = l'app di solstone riceve le schermate dalla Scrivania quando attivi le schermate, oppure note e file dalle cartelle che scegli, oppure controlla la Scrivania in cerca di esportazioni quando glielo chiedi, e solo ciò che scegli va nel tuo diario.
+macos.info.nsdesktopfolderusagedescription = l'app di solstone prende gli screenshot dalla Scrivania quando attivi gli screenshot, oppure note e file dalle cartelle che scegli, oppure controlla la Scrivania in cerca di esportazioni quando glielo chiedi, e solo ciò che scegli va nel tuo diario.
 
-macos.info.nsdocumentsfolderusagedescription = l'app di solstone cerca in Documenti le esportazioni che le chiedi di controllare, oppure riceve note, schermate o file dalle cartelle che scegli, e solo ciò che scegli va nel tuo diario.
+macos.info.nsdocumentsfolderusagedescription = l'app di solstone cerca in Documenti le esportazioni che le chiedi di controllare, oppure prende note, screenshot o file dalle cartelle che scegli, e solo ciò che scegli va nel tuo diario.
 
-macos.info.nsdownloadsfolderusagedescription = l'app di solstone cerca in Download le esportazioni che le chiedi di controllare, oppure riceve note, schermate o file dalle cartelle che scegli, e solo ciò che scegli va nel tuo diario.
+macos.info.nsdownloadsfolderusagedescription = l'app di solstone cerca in Download le esportazioni che le chiedi di controllare, oppure prende note, screenshot o file dalle cartelle che scegli, e solo ciò che scegli va nel tuo diario.
 
 macos.desktopimportpage.takeoutphotos.action.addmissingparts = aggiungi le parti mancanti…
 macos.desktopimportpage.takeoutphotos.action.addmoreparts = aggiungi altre parti…
@@ -3883,7 +3883,7 @@ macos.local.existing = ho già un diario
 macos.local.find = apri il pannello del tuo diario sul computer su cui è in esecuzione o su qualsiasi dispositivo già abbinato.
 macos.local.injournal = nel tuo diario
 macos.local.more = su un telefono, inizia da "altro".
-macos.local.range = connetti prima il tuo diario, così dovrai scegliere una sola volta fino a quanto indietro andare.
+macos.local.range = connetti prima il tuo diario, così dovrai scegliere una sola volta fino a quando risalire.
 macos.local.replay = riproduci di nuovo l'animazione
 macos.local.save = questo dispositivo non ha potuto salvare la tua scelta. riprova.
 macos.local.start = iniziamo a ricordare
@@ -3892,9 +3892,9 @@ macos.local.tile = connetti il tuo diario per aprire questo riquadro.
 macos.local.unknown = questo mac non ha potuto contare tutto ciò che è in attesa.
 macos.local.waiting = i tuoi ricordi restano in attesa su questo dispositivo finché non connetti il tuo diario.
 macos.local.welcome = puoi iniziare subito. i tuoi ricordi restano in attesa su questo dispositivo finché non connetti il tuo diario.
-macos.photos.action.turnoff = disattiva foto
+macos.photos.action.turnoff = disattiva le foto
 macos.photos.turnoff.body = questo interrompe le foto per il tuo diario e rimuove i dettagli della libreria scansionata. le foto già nel tuo diario restano e non cambia nulla nella tua libreria di foto.
-macos.photos.turnoff.title = disattivare foto?
+macos.photos.turnoff.title = disattivare le foto?
 macos.screenshot.folderunreadable = non è possibile leggere la cartella { $name } in questo momento.
 macos.settings.alertsareoffhistorystayshere = gli avvisi sono disattivi. la cronologia resta qui.
 macos.settings.alertsfornewnotes = avvisi per le nuove note
@@ -3922,12 +3922,12 @@ macos.settings.unlockthismactoopenit = sblocca questo mac per aprirla.
 macos.settings.updateyourjournaltoreadnotificationhistory = aggiorna il tuo diario per leggere la cronologia delle notifiche.
 macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = non è possibile connettersi al tuo diario in questo momento. la tua preferenza locale per gli avvisi qui sotto resta salvata.
 macos.terminal.helperfailed = la ricezione dal terminale si è interrotta e non ha potuto riavviarsi da sola.
-macos.terminal.moveoldapp = sposta solstone for tmux qui
+macos.terminal.moveoldapp = sposta solstone per tmux qui
 macos.webtile.bar.more = altre opzioni
 macos.webtile.bar.reload = ricarica
 macos.webtile.busy = troppi riquadri sono aperti nel tuo diario. chiudine uno che non usi oppure riprova più tardi.
 macos.webtile.cantopen = non è possibile aprire questo riquadro in questo momento. riprova tra un momento.
-macos.webtile.closed = questo riquadro si è chiuso. riaprilo da inizio se è ancora lì.
+macos.webtile.closed = questo riquadro si è chiuso. riaprilo dalla schermata di inizio se è ancora lì.
 macos.webtile.menu.manage = gestisci in riquadri
 macos.webtile.menu.reload = ricarica riquadro
 macos.webtile.offline = non è possibile connettersi al tuo diario in questo momento. riconnettiti per aprire questo riquadro.
@@ -3940,7 +3940,7 @@ macos.dashboardlock.togglefailed = non è stato possibile modificare il blocco d
 macos.deck.unpinfailed = non è stato possibile rimuovere questo riquadro. riprova.
 macos.desktopimportpage.discovery.neverchecked = non ancora controllato
 macos.desktopshellmodel.syncblocked = il tuo diario non sta ricevendo nuovi elementi in questo momento
-macos.desktopstatuspane.cantcheckwaiting = non è stato possibile controllare cosa è in attesa su questo dispositivo ora
+macos.desktopstatuspane.cantcheckwaiting = al momento non è possibile controllare cosa è in attesa su questo dispositivo
 macos.desktopstatuspane.status = stato
 macos.desktopstatuspane.unwrittenremovefailed = non è stato possibile rimuovere questa copia da questo dispositivo. riprova.
 macos.desktopstatuspane.waitingonthisdevice = in attesa su questo dispositivo
@@ -3949,7 +3949,7 @@ macos.local.doorcreate = configura un diario
 macos.local.doorhaveone = ne ho già uno
 macos.local.doorhaveonesub = incolla un link di abbinamento dal tuo diario
 macos.logs.exportfailed = non è stato possibile leggere i registri recenti su questo mac. riprova.
-macos.terminal.movefailed = non è stato possibile spostare solstone for tmux in questo momento. riprova.
+macos.terminal.movefailed = non è stato possibile spostare solstone per tmux in questo momento. riprova.
 macos.terminal.reason.differentjournal = diario diverso
 macos.terminal.reason.forbidden = il diario non lo ha consentito
 macos.terminal.reason.httpstatus = il diario ha restituito un errore
@@ -3964,7 +3964,7 @@ macos.terminal.reason.requestinvalid = richiesta non accettata
 macos.terminal.reason.selfreplacement = stesso abbinamento
 macos.terminal.reason.targetconflict = già sostituito
 macos.terminal.reason.unknown = motivo non disponibile
-macos.terminal.unreadable = non è stato possibile leggere il registro dello spostamento di solstone for tmux. per favore contatta il supporto e non eliminarlo.
+macos.terminal.unreadable = non è stato possibile leggere il registro dello spostamento di solstone per tmux. per favore contatta il supporto e non eliminarlo.
 macos.ui.ok = ok
 
 macos.journalauth.callback.received = puoi chiudere questa scheda e tornare al tuo diario per vedere il risultato.

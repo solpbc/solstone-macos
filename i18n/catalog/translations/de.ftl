@@ -48,7 +48,7 @@ macos.addmore.journal.fallback = verwalte E-Mail und andere Abgleiche direkt in 
 
 macos.addmore.journal.loading = Journal-Quellen werden geladen…
 
-macos.addmore.journal.notready = schließ die Verbindung dieses Macs unter deinem Journal ab, um Journal-Abgleiche hinzuzufügen.
+macos.addmore.journal.notready = schließ die Verbindung dieses Macs unter "dein Journal" ab, um Journal-Abgleiche hinzuzufügen.
 
 macos.addmore.journal.opensources = Quellen in deinem Journal öffnen
 
@@ -150,13 +150,13 @@ macos.app.pairingwasrevokedpairagaintoreconnect = die Kopplung wurde widerrufen.
 
 macos.app.ready = { $value }: bereit
 
-macos.app.relinkinjournalsettingstoresume = verknüpfe in den Journal-Einstellungen neu, um den Abgleich fortzusetzen.
+macos.app.relinkinjournalsettingstoresume = stelle die Verknüpfung in den Journal-Einstellungen neu her, um den Abgleich fortzusetzen.
 
 macos.app.repairedatlaunch = { $value }: beim Start repariert
 
 macos.app.segmentkeptonthismac.native.plural = { $count ->
-    [one] { $count } Segment auf diesem Mac behalten
-   *[other] { $count } Segmente auf diesem Mac behalten
+    [one] { $count } auf diesem Mac behaltenes Segment
+   *[other] { $count } auf diesem Mac behaltene Segmente
 }
 
 macos.app.segmentsonthismac = Segmente auf diesem Mac
@@ -533,7 +533,7 @@ macos.copy.settingsobservationnotreaching = an · dein Journal unerreichbar
 
 macos.copy.settingsobservationobserving = an · dein Journal erreichbar
 
-macos.copy.settingsobservationprotectedvideo = pausiert für geschütztes Video
+macos.copy.settingsobservationprotectedvideo = pausiert bei geschütztem Video
 
 macos.copy.settingsobservationsavedlocally = an · auf diesem Mac gespeichert, dein Journal gerade nicht erreichbar
 
@@ -663,9 +663,9 @@ macos.copy.setupturnonscreen = Bildschirm und Computerton einschalten
 
 macos.copy.setupwelcomeheadline = willkommen bei solstone.
 
-macos.copy.shortcuterrorcmdorctrl = nutze Befehl oder Control mit einer weiteren Taste.
+macos.copy.shortcuterrorcmdorctrl = nutze die Befehls- oder Control-Taste mit einer weiteren Taste.
 
-macos.copy.shortcuterrorconflict = dieses Tastaturkürzel verwendet der Mac. wähle ein anderes.
+macos.copy.shortcuterrorconflict = dieses Tastaturkürzel wird von macOS verwendet. wähle ein anderes.
 
 macos.copy.shortcuterrorunavailable = dieses Tastaturkürzel ist nicht verfügbar. wähle ein anderes.
 
@@ -683,9 +683,9 @@ macos.copy.shortcutset = Kürzel festlegen
 
 macos.copy.sourcesbrowsercannotstart = Browserseiten: Start gerade nicht möglich.
 
-macos.copy.sourcesbrowserdeliveryfailed = auf diesem Mac behalten, dein Journal gerade nicht erreichbar
+macos.copy.sourcesbrowserdeliveryfailed = auf diesem Mac behalten, es kommt gerade nicht in deinem Journal an
 
-macos.copy.sourcesbrowserdiscardfailed = das Verwerfen ist nicht gelungen. der Rest ist noch auf diesem Mac.
+macos.copy.sourcesbrowserdiscardfailed = das Verwerfen konnte nicht abgeschlossen werden. der Rest ist noch auf diesem Mac.
 
 macos.copy.sourcesbrowserdraining = Browserseiten sind aus. aus deinen Browsern wird nichts Neues entgegengenommen. was schon auf diesem Mac gespeichert ist, kann weiter gesendet werden.
 
@@ -705,7 +705,7 @@ macos.copy.sourcesbrowserneedsextupdate = braucht eine Aktualisierung der Erweit
 
 macos.copy.sourcesbrowsernewerextension = die solstone-Erweiterung in einem Browser braucht eine neuere solstone-App. schau unter Aktualisierungen.
 
-macos.copy.sourcesbrowserpaused = pausiert mit dem Rest der solstone-App, außer wenn die solstone-Erweiterung so eingestellt ist, dass sie weiterläuft. pausieren hält nicht zurück, was schon entgegengenommen wurde.
+macos.copy.sourcesbrowserpaused = pausiert mit dem Rest der solstone-App, außer wenn die solstone-Erweiterung so eingestellt ist, dass sie weiterläuft. das Pausieren hält nicht zurück, was schon entgegengenommen wurde.
 
 macos.copy.sourcesbrowserregistrationbroken = deine Browser finden die solstone-App auf diesem Mac nicht.
 
@@ -747,7 +747,7 @@ macos.copy.sourcesrestartready = gewährt. solstone muss neu starten, bevor das,
 
 macos.copy.sourcesscreendenied = Bildschirmberechtigung nicht gewährt. das Mikrofon kann allein laufen.
 
-macos.copy.sourcessegmentsexplainer = Bildschirmdaten und Ton, die du hier einschaltest, gehen in Fünf-Minuten-Segmenten in dein Journal. bis dein Journal den Empfang bestätigt bleiben sie auf diesem Mac. die bestätigte lokale Kopie wird standardmäßig entfernt.
+macos.copy.sourcessegmentsexplainer = Bildschirmdaten und Ton, die du hier einschaltest, gehen in Fünf-Minuten-Segmenten in dein Journal. bis dein Journal den Empfang bestätigt, bleiben sie auf diesem Mac. die bestätigte lokale Kopie wird standardmäßig entfernt.
 
 macos.copy.sourcesunavailable = die Quelle, die du eingeschaltet hast, ist nicht gestartet
 
@@ -755,7 +755,7 @@ macos.copy.sourcesunavailablereason = das Gerät ist vielleicht von einer andere
 
 macos.copy.stepof = Schritt { $n } von { $m }
 
-macos.copy.theappisntavailable = App ist nicht verfügbar
+macos.copy.theappisntavailable = die App ist nicht verfügbar
 
 macos.copy.theappsconnectioncouldntbe = die Verbindung der App konnte nicht geprüft werden
 
@@ -765,7 +765,7 @@ macos.copy.thebrowsersetupcouldntbechanged = die Browser-Einrichtung konnte nich
 
 macos.copy.thesetupcouldntbechecked = die Ersteinrichtung konnte nicht geprüft werden
 
-macos.copy.thismacissetupfora = dieser Mac ist für ein Journal unter { $address } eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus dessen Ansicht Netzwerk. füge ihn unten ein.
+macos.copy.thismacissetupfora = dieser Mac ist für ein Journal unter { $address } eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus dessen Netzwerkansicht. füge ihn unten ein.
 
 macos.copy.tried = versucht { $last }
 
@@ -789,7 +789,7 @@ macos.dashboardlock.paused = Dashboard-Sperre ist an, aber dieser Mac hat gerade
 
 macos.dashboardlock.retry = Entsperrung nicht abgeschlossen. versuch es noch einmal.
 
-macos.dashboardlock.settings = Geräteeinstellungen
+macos.dashboardlock.settings = Geräteeinstellungen öffnen
 
 macos.dashboardlock.setup = richte in den Systemeinstellungen ein Mac-Passwort ein, um hier die Geräteentsperrung zu nutzen. du kannst auch eine Journal-PIN in den Einstellungen deines Journals festlegen.
 
@@ -1100,9 +1100,9 @@ macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = Importe war
 
 macos.desktopimportpage.importswaituntilyourjournalisupdated = Importe warten, bis dein Journal aktualisiert ist.
 
-macos.desktopimportpage.insufficientspace = am Speicherort deines Journals reicht der Platz für diese Datei mit { $total } nicht aus. Gib dort Speicherplatz frei oder brich unvollständige Importe ab. Versuchs dann erneut.
+macos.desktopimportpage.insufficientspace = am Speicherort deines Journals reicht der Platz für diese Datei mit { $total } nicht aus. gib dort Speicherplatz frei oder brich unvollständige Importe ab. versuch es dann noch einmal.
 
-macos.desktopimportpage.integritymismatch = die Datei ist nicht unversehrt angekommen. Versuche, sie erneut zu senden.
+macos.desktopimportpage.integritymismatch = die Datei ist nicht unversehrt angekommen. versuch, sie erneut zu senden.
 
 macos.desktopimportpage.inyourjournal = hat dein Journal erreicht.
 
@@ -1150,7 +1150,7 @@ macos.desktopimportpage.openscreenshots = Bildschirmfotos öffnen
 
 macos.desktopimportpage.paused = pausiert
 
-macos.desktopimportpage.pauseddetail = bei { $sent } von { $total } pausiert. Sobald es möglich ist, geht es hier weiter.
+macos.desktopimportpage.pauseddetail = bei { $sent } von { $total } pausiert. sobald es möglich ist, geht es hier weiter.
 
 macos.desktopimportpage.pausedsubline = bei { $sent } von { $total } pausiert
 
@@ -1171,7 +1171,7 @@ macos.desktopimportpage.recentrowplaina11y = { $name }, hat dein Journal erreich
 
 macos.desktopimportpage.remove = entfernen
 
-macos.desktopimportpage.remove2 = entfernen{ $slot0 }{ $value0 }?
+macos.desktopimportpage.remove2 = { $value0 }{ $slot0 }entfernen?
 
 macos.desktopimportpage.resumingfrom = weiter ab { $sent } von { $total }
 
@@ -1185,9 +1185,9 @@ macos.desktopimportpage.reviewinyourjournal = in deinem Journal prüfen
 
 macos.desktopimportpage.reviewiteminyourjournal = { $name } in deinem Journal prüfen
 
-macos.desktopimportpage.savedonthisdevice = gespeichert auf diesem Gerät:{ $slot0 }{ $value0 }
+macos.desktopimportpage.savedonthisdevice = auf diesem Gerät gespeichert:{ $slot0 }{ $value0 }
 
-macos.desktopimportpage.savingonthisdeviceof = wird gespeichert auf diesem Gerät:{ $slot0 }{ $value0 }{ $slot1 }von{ $slot2 }{ $value1 }
+macos.desktopimportpage.savingonthisdeviceof = wird auf diesem Gerät gespeichert:{ $slot0 }{ $value0 }{ $slot1 }von{ $slot2 }{ $value1 }
 
 macos.desktopimportpage.screenshotscomeinontheirown = Bildschirmfotos, die du machst
 
@@ -1258,7 +1258,7 @@ macos.desktopimportpage.trynow = jetzt versuchen
 
 macos.desktopimportpage.trynowitem = jetzt versuchen, { $name }
 
-macos.desktopimportpage.uploadexpired = dieser unvollständige Import wartet nicht mehr in deinem Journal. Versuchs erneut, um von vorn zu beginnen.
+macos.desktopimportpage.uploadexpired = dieser unvollständige Import wartet nicht mehr in deinem Journal. versuch es erneut, um von vorn zu beginnen.
 
 macos.desktopimportpage.waiting = wartet
 
@@ -1425,7 +1425,7 @@ macos.desktopstatuspane.nothingwaitingtosync = nichts wartet auf den Abgleich
 
 macos.desktopstatuspane.onthisdevice = auf diesem Gerät
 
-macos.desktopstatuspane.remove = entfernen{ $slot0 }{ $value0 }?
+macos.desktopstatuspane.remove = { $value0 }{ $slot0 }entfernen?
 
 macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = das entfernt die Kopie auf diesem Gerät. was dein Journal noch nicht entgegengenommen hat, kommt dort nicht mehr an.
 
@@ -1443,7 +1443,7 @@ macos.folders.addfolder = Ordner hinzufügen
 
 macos.folders.alreadyadded = { $folder } wurde bereits hinzugefügt.
 
-macos.folders.backfillstatus = ältere Tage werden nach den neueren verarbeitet. Den Fortschritt siehst du unter Status in deinem Journal.
+macos.folders.backfillstatus = ältere Tage werden nach den neueren verarbeitet. den Fortschritt siehst du unter Status in deinem Journal.
 
 macos.folders.bringin =
     { $count ->
@@ -1459,15 +1459,15 @@ macos.folders.cantread =
        *[other] { $count } Dateien konnten nicht gelesen werden.
     }
 
-macos.folders.checkingfolder = dieser Ordner wird geprüft …
+macos.folders.checkingfolder = dieser Ordner wird geprüft…
 
 macos.folders.chooseatleastone = wähle mindestens einen Typ zur Übernahme aus.
 
 macos.folders.choosefolder = Ordner wählen
 
-macos.folders.cloud.confirmbody.icloud = wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Danach wird jede heruntergeladene Kopie von diesem Mac entfernt. Deine Dateien bleiben unverändert in iCloud. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus.
+macos.folders.cloud.confirmbody.icloud = wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. was passt, gelangt in dein Journal. danach wird jede heruntergeladene Kopie von diesem Mac entfernt. deine Dateien bleiben unverändert in iCloud. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus.
 
-macos.folders.cloud.confirmbody.storage = wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt. Deine Dateien bleiben unverändert im Cloudspeicher. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus.
+macos.folders.cloud.confirmbody.storage = wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. was passt, gelangt in dein Journal. die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt. deine Dateien bleiben unverändert im Cloudspeicher. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus.
 
 macos.folders.cloud.confirmsize = Download von etwa { $size }.
 
@@ -1493,35 +1493,35 @@ macos.folders.cloud.heading.storage = Cloudspeicher
 
 macos.folders.cloud.hold.lowpower =
     { $count ->
-        [one] 1 Datei wartet auf den Download. Pausiert, solange der Stromsparmodus eingeschaltet ist.
-       *[other] { $count } Dateien warten auf den Download. Pausiert, solange der Stromsparmodus eingeschaltet ist.
+        [one] 1 Datei wartet auf den Download. pausiert, solange der Stromsparmodus eingeschaltet ist.
+       *[other] { $count } Dateien warten auf den Download. pausiert, solange der Stromsparmodus eingeschaltet ist.
     }
 
 macos.folders.cloud.hold.metered =
     { $count ->
-        [one] 1 Datei wartet auf den Download. Pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus.
-       *[other] { $count } Dateien warten auf den Download. Pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus.
+        [one] 1 Datei wartet auf den Download. pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus.
+       *[other] { $count } Dateien warten auf den Download. pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus.
     }
 
 macos.folders.cloud.hold.offline =
     { $count ->
-        [one] 1 Datei wartet auf den Download. Pausiert, solange dieser Mac offline ist.
-       *[other] { $count } Dateien warten auf den Download. Pausiert, solange dieser Mac offline ist.
+        [one] 1 Datei wartet auf den Download. pausiert, solange dieser Mac offline ist.
+       *[other] { $count } Dateien warten auf den Download. pausiert, solange dieser Mac offline ist.
     }
 
 macos.folders.cloud.hold.sleeping =
     { $count ->
-        [one] 1 Datei wartet auf den Download. Pausiert, solange dieser Mac im Ruhezustand ist.
-       *[other] { $count } Dateien warten auf den Download. Pausiert, solange dieser Mac im Ruhezustand ist.
+        [one] 1 Datei wartet auf den Download. pausiert, solange dieser Mac im Ruhezustand ist.
+       *[other] { $count } Dateien warten auf den Download. pausiert, solange dieser Mac im Ruhezustand ist.
     }
 
 macos.folders.cloud.offnote.icloud = die Inhalte von Dateien, die nur in iCloud gespeichert sind, werden erst übernommen, wenn du diese Option einschaltest oder sie auf diesem Mac öffnest.
 
 macos.folders.cloud.offnote.storage = die Inhalte von Dateien, die nur im Cloudspeicher gespeichert sind, werden erst übernommen, wenn du diese Option einschaltest oder sie auf diesem Mac öffnest.
 
-macos.folders.cloud.onnote.icloud = es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Danach wird jede heruntergeladene Kopie von diesem Mac entfernt.
+macos.folders.cloud.onnote.icloud = es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. was passt, gelangt in dein Journal. danach wird jede heruntergeladene Kopie von diesem Mac entfernt.
 
-macos.folders.cloud.onnote.storage = es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt.
+macos.folders.cloud.onnote.storage = es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. was passt, gelangt in dein Journal. die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt.
 
 macos.folders.cloud.previewoff.icloud =
     { $count ->
@@ -1573,7 +1573,7 @@ macos.folders.estgloss = Dateien, die innerhalb von 5 Minuten bearbeitet wurden,
 
 macos.folders.estheading = geschätzter Aufwand in deinem Journal
 
-macos.folders.estoffline = Schätzung nicht verfügbar, solange dein Journal offline ist. Du kannst trotzdem bestätigen. Die Dateien warten dann auf diesem Mac.
+macos.folders.estoffline = Schätzung nicht verfügbar, solange dein Journal offline ist. du kannst trotzdem bestätigen. die Dateien warten dann auf diesem Mac.
 
 macos.folders.estsegments =
     { $count ->
@@ -1587,7 +1587,7 @@ macos.folders.estthoughts =
        *[other] ~{ $count } Gedanken
     }
 
-macos.folders.estunpaired = verbinde ein Journal, um eine Schätzung zu sehen. Du kannst trotzdem bestätigen. Die Dateien warten dann auf diesem Mac.
+macos.folders.estunpaired = verbinde ein Journal, um eine Schätzung zu sehen. du kannst trotzdem bestätigen. die Dateien warten dann auf diesem Mac.
 
 macos.folders.estvalues = { $segments } · { $days } · { $thoughts }
 
@@ -1609,8 +1609,8 @@ macos.folders.facetunpaired = verbinde ein Journal, um eine Facette zu wählen.
 
 macos.folders.fallback =
     { $count ->
-        [one] der Inhalt von 1 Datei konnte nicht hinzugefügt werden. Deshalb wurden nur ihre Details übernommen.
-       *[other] die Inhalte von { $count } Dateien konnten nicht hinzugefügt werden. Deshalb wurden nur ihre Details übernommen.
+        [one] der Inhalt von 1 Datei konnte nicht hinzugefügt werden. deshalb wurden nur ihre Details übernommen.
+       *[other] die Inhalte von { $count } Dateien konnten nicht hinzugefügt werden. deshalb wurden nur ihre Details übernommen.
     }
 
 macos.folders.finishsetup = schließe die Einrichtung von { $folder } ab.
@@ -1631,7 +1631,7 @@ macos.folders.kind.notes.desc = Markdown- und Textnotizen. Änderungen werden ü
 
 macos.folders.kind.other = andere Dateien (nur Namen und Details)
 
-macos.folders.kind.other.desc = Installationsprogramme, Audio- und Videodateien und andere Dateien. Übernommen werden nur Namen, Größen und Dateidetails. Die Dateiinhalte bleiben außen vor.
+macos.folders.kind.other.desc = Installationsprogramme, Audio- und Videodateien und andere Dateien. übernommen werden nur Namen, Größen und Dateidetails, niemals die Dateiinhalte.
 
 macos.folders.kind.photos = Fotos
 
@@ -1645,7 +1645,7 @@ macos.folders.kind.transcripts = Transkripte
 
 macos.folders.kind.transcripts.desc = Untertitel und gespeicherte Transkripte.
 
-macos.folders.kindsgoingforward = Änderungen an dieser Auswahl gelten ab jetzt. Was schon in deinem Journal ist, bleibt dort.
+macos.folders.kindsgoingforward = Änderungen an dieser Auswahl gelten ab jetzt. was schon in deinem Journal ist, bleibt dort.
 
 macos.folders.label = Ordner
 
@@ -1667,17 +1667,17 @@ macos.folders.norepeat = Elemente, die schon in deinem Journal sind, werden nich
 
 macos.folders.nothinguntilconfirm = aus diesem Ordner wird erst etwas übernommen, wenn du bestätigst.
 
-macos.folders.off = dieser Ordner ist ausgeschaltet. Was schon in deinem Journal ist, bleibt dort.
+macos.folders.off = dieser Ordner ist ausgeschaltet. was schon in deinem Journal ist, bleibt dort.
 
 macos.folders.oneintro = wenn die Quelle eingeschaltet ist, nimmt die solstone-App Änderungen aus { $folder } entgegen und fügt sie deinem Journal in Fünf-Minuten-Segmenten hinzu.
 
 macos.folders.openfolder = { $folder } öffnen
 
-macos.folders.otheroff = nur Dateien der gewählten Typen gelangen in dein Journal. Ist eine davon zu groß oder kann sie nicht gelesen werden, gelangen nur ihr Name und ihre Details hinein.
+macos.folders.otheroff = nur Dateien der gewählten Typen gelangen in dein Journal. ist eine davon zu groß oder kann sie nicht gelesen werden, gelangen nur ihr Name und ihre Details hinein.
 
-macos.folders.otheron = bei Dateien anderer oder unbekannter Typen gelangen nur Namen und Details in dein Journal. Das gilt auch für Dateien der gewählten Typen, die zu groß sind oder nicht gelesen werden können.
+macos.folders.otheron = bei Dateien anderer oder unbekannter Typen gelangen nur Namen und Details in dein Journal. das gilt auch für Dateien der gewählten Typen, die zu groß sind oder nicht gelesen werden können.
 
-macos.folders.overlapbody = Dateien, die sich an beiden Orten befinden, können doppelt in dein Journal gelangen. Du kannst einen anderen Ordner wählen oder diesen trotzdem verwenden.
+macos.folders.overlapbody = Dateien, die sich an beiden Orten befinden, können doppelt in dein Journal gelangen. du kannst einen anderen Ordner wählen oder diesen trotzdem verwenden.
 
 macos.folders.overlapchoose = anderen Ordner wählen
 
@@ -1729,17 +1729,17 @@ macos.folders.previewspan =
 
 macos.folders.previewzero = 0 vorhandene Elemente ausgewählt
 
-macos.folders.refused = die solstone-App kann diesen Ordner nicht öffnen. Wähle einen anderen Ordner.
+macos.folders.refused = die solstone-App kann diesen Ordner nicht öffnen. wähle einen anderen Ordner.
 
-macos.folders.refusedstorage = diese Speicher-App erlaubt der solstone-App nicht, den Ordner zu öffnen. Wähle einen Ordner auf diesem Mac.
+macos.folders.refusedstorage = diese Speicher-App erlaubt der solstone-App nicht, den Ordner zu öffnen. wähle einen Ordner auf diesem Mac.
 
 macos.folders.remove = Ordner entfernen
 
-macos.folders.removebody = aus diesem Ordner gelangt nichts mehr in dein Journal. Was schon in deinem Journal ist, bleibt dort, und in { $folder } ändert sich nichts.
+macos.folders.removebody = aus diesem Ordner gelangt nichts mehr in dein Journal. was schon in deinem Journal ist, bleibt dort, und in { $folder } ändert sich nichts.
 
 macos.folders.removeheading = { $folder } aus der solstone-App entfernen?
 
-macos.folders.scopenote = Unterordner sind inbegriffen. Downloads werden erst nach Abschluss berücksichtigt. Versteckte Dateien werden übersprungen.
+macos.folders.scopenote = Unterordner sind inbegriffen. Downloads werden erst nach Abschluss berücksichtigt. versteckte Dateien werden übersprungen.
 
 macos.folders.stays = was schon in deinem Journal ist, bleibt dort, wenn du eine Datei aus dem Ordner löschst, pausierst oder die Quelle ausschaltest.
 
@@ -1857,7 +1857,7 @@ macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = dein Jo
 
 macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = dein Journal war nicht erreichbar. stelle sicher, dass es läuft, dann versuch es noch einmal.
 
-macos.pairingcoordinator.localnetworkaccessisoff = der Zugriff auf das lokale Netzwerk ist für die solstone-App ausgeschaltet. Deshalb konnte sie dein Journal nicht erreichen. Schalte solstone unter Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk ein und versuch es erneut.
+macos.pairingcoordinator.localnetworkaccessisoff = der Zugriff auf das lokale Netzwerk ist für die solstone-App ausgeschaltet. deshalb konnte sie dein Journal nicht erreichen. schalte solstone unter Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk ein und versuch es erneut.
 
 macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = dein Journal hat vor dem Verbindungsabbruch nicht geantwortet. versuch es noch einmal.
 
@@ -2072,7 +2072,7 @@ macos.settings.ifitconnectsagainitcomesback = wenn sich das Mikrofon wieder verb
 
 macos.settings.ifsolstoneisoninsystemsettings = wenn solstone in den Systemeinstellungen eingeschaltet ist und erneutes Öffnen nicht hilft, entferne solstone über die Minusschaltfläche aus der Liste. schalte diese Option dann aus und wieder ein.
 
-macos.settings.keepactivityonwhilepaused = Bildschirmaktivität bei Pause an lassen
+macos.settings.keepactivityonwhilepaused = Bildschirmaktivität bei Pause anlassen
 
 macos.settings.keepconfirmedsegmentsfordebugging = bestätigte Segmente zur Fehlersuche behalten
 
@@ -2088,7 +2088,7 @@ macos.settings.leaveout = auslassen
 
 macos.settings.localaddressnameportorhttps = lokale Adresse, name:port oder https://...
 
-macos.settings.lookingforyourjournalonthismac = sucht nach deinem Journal auf diesem Mac
+macos.settings.lookingforyourjournalonthismac = auf diesem Mac wird nach deinem Journal gesucht
 
 macos.settings.macosisblockingtheseyoucanturn = macOS blockiert die Benachrichtigungen. du kannst sie jederzeit wieder einschalten.
 
@@ -2228,7 +2228,7 @@ macos.settings.workingwithacodingagenthandit = arbeitest du mit einem Coding-Age
 
 macos.settings.x = { $value }-fach
 
-macos.settings.youcanrevieworrevoketheseanytime = du kannst sie jederzeit prüfen oder widerrufen in
+macos.settings.youcanrevieworrevoketheseanytime = du kannst sie jederzeit prüfen oder widerrufen unter
 
 macos.settings.yourjournalisgettingitsownapp = dein Journal bekommt seine eigene App
 
@@ -2236,7 +2236,7 @@ macos.settings.yourmemoriesaresentonlytoyour = deine Erinnerungen werden nur an 
 
 macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = die Bildschirmaktivität läuft weiter, wenn du pausierst und wenn Bildschirm und Computerton aus sind.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = fügt deinem Journal App-Namen, Fenstertitel und aktive Zeit oder Zeit im Leerlauf hinzu, und Browseradressen, wenn du{ $slot0 }{ $value0 } erlaubst. es startet und pausiert mit Bildschirm und Computerton.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = fügt deinem Journal App-Namen, Fenstertitel und aktive Zeit oder Zeit im Leerlauf hinzu, und Browseradressen, wenn du{ $slot0 }{ $value0 } erlaubst. die Bildschirmaktivität startet und pausiert mit Bildschirm und Computerton.
 
 macos.settingsview.allowforactivity = erlauben{ $slot0 }{ $value0 }{ $slot1 }für die Bildschirmaktivität
 
@@ -2479,13 +2479,13 @@ macos.ui.lastupdated = , zuletzt aktualisiert { $value }
 
 macos.ui.linked = verknüpft
 
-macos.ui.macoshasofffor = Mac hat { $value } für solstone aus.
+macos.ui.macoshasofffor = macOS hat { $value } für solstone aus.
 
 macos.ui.moveit = es verschieben
 
 macos.ui.movesolstonefortmux = solstone für tmux hereinholen?
 
-macos.ui.movingsolstonefortmux = holt solstone für tmux herein
+macos.ui.movingsolstonefortmux = solstone für tmux wird in diese App verschoben
 
 macos.ui.newterminalhistoryfrom = neuer Terminalverlauf ab hier, und was schon in deinem Journal ist, bleibt ({ $reason })
 
@@ -2629,11 +2629,11 @@ macos.uicopy.firefox = Firefox
 
 macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }vom Bildschirm ausgelassen →
 
-macos.uicopy.microphonepermissionnotgrantedscreenandcomput = Mikrofonberechtigung nicht gewährt. Bildschirm und Computeraudio können eigenständig laufen.
+macos.uicopy.microphonepermissionnotgrantedscreenandcomput = Mikrofonberechtigung nicht gewährt. Bildschirm und Computerton können eigenständig laufen.
 
-macos.uicopy.microphonescreenandcomputersound = Mikrofon, Bildschirm und Computeraudio
+macos.uicopy.microphonescreenandcomputersound = Mikrofon, Bildschirm und Computerton
 
-macos.uicopy.microphoneunavailablescreenandcomputersoundar = Mikrofon nicht verfügbar. Bildschirm und Computeraudio laufen.
+macos.uicopy.microphoneunavailablescreenandcomputersoundar = Mikrofon nicht verfügbar. Bildschirm und Computerton laufen.
 
 macos.uicopy.notconnectedyet = noch nicht verbunden
 
@@ -2645,7 +2645,7 @@ macos.uicopy.screenandaudiocouldntstartcheckpermissionsins = Bildschirm und Audi
 
 macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = Bildschirm und Audio sind gestoppt und konnten nicht von selbst wieder starten.
 
-macos.uicopy.screenandcomputersoundunavailablemicrophoneis = Bildschirm und Computeraudio nicht verfügbar. das Mikrofon läuft.
+macos.uicopy.screenandcomputersoundunavailablemicrophoneis = Bildschirm und Computerton nicht verfügbar. das Mikrofon läuft.
 
 macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = solstone kann Seitenadressen in{ $slot0 }{ $value0 }{ $slot1 }gerade nicht lesen, deshalb wird{ $slot2 }{ $value1 }{ $slot3 }bei der Annahme von Bildschirmdaten ausgelassen, bis es sie wieder lesen kann.
 
@@ -2700,17 +2700,17 @@ macos.updates.downloadcomplete = Download fertig, { $finalizingsuffix }.
 
 macos.updates.downloaded = { $received } heruntergeladen.
 
-macos.updates.downloading = lädt { $version } herunter
+macos.updates.downloading = { $version } wird heruntergeladen
 
-macos.updates.downloadinganupdateinthebackground = lädt eine Aktualisierung im Hintergrund herunter…
+macos.updates.downloadinganupdateinthebackground = eine Aktualisierung wird im Hintergrund heruntergeladen…
 
-macos.updates.downloadinginthebackground = lädt { $version } im Hintergrund herunter…
+macos.updates.downloadinginthebackground = { $version } wird im Hintergrund heruntergeladen…
 
 macos.updates.enableautomaticchecks = automatische Prüfungen aktivieren
 
-macos.updates.finalizing = wird fertig
+macos.updates.finalizing = wird abgeschlossen
 
-macos.updates.finishingupinthebackground = macht { $version } im Hintergrund fertig…
+macos.updates.finishingupinthebackground = { $version } wird im Hintergrund fertiggestellt…
 
 macos.updates.finishingupinthebackground2 = wird im Hintergrund fertig…
 
@@ -2742,7 +2742,7 @@ macos.updates.launcherror = die Journal-App für dieses Journal ließ sich nicht
 
 macos.updates.launcherror2 = die Journal-App ließ sich nicht öffnen. folge der Hilfe zur Journal-Aktualisierung.
 
-macos.updates.lookingforthelatestversionnow = sucht gerade nach der neuesten Version.
+macos.updates.lookingforthelatestversionnow = gerade wird nach der neuesten Version gesucht.
 
 macos.updates.nousagedataiseversentupdate = Aktualisierungsprüfungen holen signierte Aktualisierungsdateien von updates.solstone.app und hinterlassen gewöhnliche Serverprotokolle, wie beim Besuch jeder Website. es werden keine Nutzungsdaten gesendet.
 
@@ -2832,7 +2832,7 @@ macos.version.unknown = unbekannt
 
 macos.deck.tile.a11y.hint = öffnet diese Kachel
 macos.deck.tile.a11y.kind = Kachel
-macos.deck.tile.a11y.moved = auf { $position } von { $count } verschoben
+macos.deck.tile.a11y.moved = auf Position { $position } von { $count } verschoben
 macos.deck.tile.menu.earlier = nach vorn verschieben
 macos.deck.tile.menu.later = nach hinten verschieben
 macos.deck.tile.menu.unpin = von Start entfernen
@@ -2960,7 +2960,7 @@ macos.photos.hint.scan = prüft die Details deiner Fotomediathek, damit du dein 
 
 macos.photos.page.scanning.starting = deine Fotomediathek wird geprüft… nur Details, noch keine Fotos übernommen.
 
-macos.photos.page.scandone = Prüfung abgeschlossen. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit zurück.
+macos.photos.page.scandone = Prüfung abgeschlossen. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit es zurückgehen soll.
 
 macos.photos.action.choose = wählen, was hereinkommt
 
@@ -3047,7 +3047,7 @@ macos.desktopimportpage.discovery.actionclose = Ergebnisse schließen
 
 macos.desktopimportpage.discovery.actiondismiss = verwerfen
 
-macos.desktopimportpage.discovery.actionerror = dieser Schritt konnte nicht abgeschlossen werden. versuche es erneut.
+macos.desktopimportpage.discovery.actionerror = dieser Schritt konnte nicht abgeschlossen werden. versuch es noch einmal.
 
 macos.desktopimportpage.discovery.actionimport = importieren…
 
@@ -3097,9 +3097,9 @@ macos.desktopimportpage.discovery.confirmmixedbloggersized = die gesamte Datei (
 
 macos.desktopimportpage.discovery.confirmmixedbloggerunsized = die gesamte Datei geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Blogger übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.
 
-macos.desktopimportpage.discovery.confirmmixedgeminisized = die gesamte Datei ({ $size }) geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Gemini-Aktivitäten übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für Gemini in deinem Journal eingeschaltet.
+macos.desktopimportpage.discovery.confirmmixedgeminisized = die gesamte Datei ({ $size }) geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Gemini-Aktivitäten übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer "Originale behalten" ist für Gemini in deinem Journal eingeschaltet.
 
-macos.desktopimportpage.discovery.confirmmixedgeminiunsized = die gesamte Datei geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Gemini-Aktivitäten übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für Gemini in deinem Journal eingeschaltet.
+macos.desktopimportpage.discovery.confirmmixedgeminiunsized = die gesamte Datei geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Gemini-Aktivitäten übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer "Originale behalten" ist für Gemini in deinem Journal eingeschaltet.
 
 macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = die gesamte Datei ({ $size }) geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Google Keep und Blogger übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.
 
@@ -3113,13 +3113,13 @@ macos.desktopimportpage.discovery.confirmregularautoremovesized = diese Datei ({
 
 macos.desktopimportpage.discovery.confirmregularautoremoveunsized = diese Datei geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.
 
-macos.desktopimportpage.discovery.confirmregularkeepablesized = diese Datei ({ $size }) geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet.
+macos.desktopimportpage.discovery.confirmregularkeepablesized = diese Datei ({ $size }) geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer "Originale behalten" ist für dieses Format in deinem Journal eingeschaltet.
 
-macos.desktopimportpage.discovery.confirmregularkeepableunsized = diese Datei geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet.
+macos.desktopimportpage.discovery.confirmregularkeepableunsized = diese Datei geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer "Originale behalten" ist für dieses Format in deinem Journal eingeschaltet.
 
 macos.desktopimportpage.discovery.defermark = bestätige die mark deines Journals, bevor du nach Exporten suchst. du kannst Dateien weiterhin manuell wählen.
 
-macos.desktopimportpage.discovery.deferoffline = dein Journal ist gerade nicht erreichbar, daher kann diese App nicht prüfen, welche Exportformate es unterstützt. wähle Dateien manuell oder versuche es erneut, sobald eine Verbindung besteht.
+macos.desktopimportpage.discovery.deferoffline = dein Journal ist gerade nicht erreichbar, daher kann diese App nicht prüfen, welche Exportformate es unterstützt. wähle Dateien manuell oder versuch es noch einmal, sobald eine Verbindung besteht.
 
 macos.desktopimportpage.discovery.deferunpaired = verbinde ein Journal, um hier Exporte zu finden. dein Journal teilt dieser App mit, welche Formate es unterstützt. du kannst Dateien weiterhin manuell wählen.
 
@@ -3131,7 +3131,7 @@ macos.desktopimportpage.discovery.detailsb2 = liest niemals Inhalte von Einträg
 
 macos.desktopimportpage.discovery.detailsb3 = überspringt reine Cloud-Platzhalter, laufende Downloads, versteckte Dateien, Links sowie verschlüsselte oder unlesbare Archive.
 
-macos.desktopimportpage.discovery.detailsb4 = bleibt getrennt von deinen synchronisierten Ordnern; das Ausschalten der Prüfung lässt sie unverändert.
+macos.desktopimportpage.discovery.detailsb4 = bleibt getrennt von deinen abgeglichenen Ordnern; das Ausschalten der Prüfung lässt sie unverändert.
 
 macos.desktopimportpage.discovery.detailstoggle = was die Prüfung ansieht
 
@@ -3151,7 +3151,7 @@ macos.desktopimportpage.discovery.issuefailed = dieses Element konnte nicht für
 
 macos.desktopimportpage.discovery.issuegone = dieses Element ist nicht mehr in { $folder }. prüfe erneut, um die Liste zu aktualisieren.
 
-macos.desktopimportpage.discovery.issueunavailable = dein Journal konnte für diesen Import nicht bestätigt werden. prüfe die Verbindung zu deinem Journal und versuche es erneut.
+macos.desktopimportpage.discovery.issueunavailable = dein Journal konnte für diesen Import nicht bestätigt werden. prüfe die Verbindung zu deinem Journal und versuch es noch einmal.
 
 macos.desktopimportpage.discovery.kindblogger = möglicher Blogger-Export
 
@@ -3175,7 +3175,7 @@ macos.desktopimportpage.discovery.metasized = { $folder } · { $size } · { $dat
 
 macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 
-macos.desktopimportpage.discovery.mixedcaveatgemini = gemischte ZIP-Datei · wenn du diese wählst, wird die gesamte Datei zur Importverarbeitung an dein Journal übertragen; dein Journal entfernt die hochgeladene Kopie danach wieder, außer Originale behalten ist für Gemini eingeschaltet.
+macos.desktopimportpage.discovery.mixedcaveatgemini = gemischte ZIP-Datei · wenn du diese wählst, wird die gesamte Datei zur Importverarbeitung an dein Journal übertragen; dein Journal entfernt die hochgeladene Kopie danach wieder, außer "Originale behalten" ist für Gemini eingeschaltet.
 
 macos.desktopimportpage.discovery.mixedcaveattakeout = gemischte ZIP-Datei · wenn du diese wählst, wird die gesamte Datei zur Importverarbeitung an dein Journal übertragen; dein Journal entfernt die hochgeladene Kopie danach wieder.
 macos.desktopimportpage.discovery.actionimportkeep = Google Keep importieren…
@@ -3184,21 +3184,21 @@ macos.desktopimportpage.discovery.actionimportkeepblogger = Google Keep und Blog
 macos.desktopimportpage.discovery.a11yimportkeep = Google Keep aus { $name } importieren
 macos.desktopimportpage.discovery.a11yimportblogger = Blogger aus { $name } importieren
 macos.desktopimportpage.discovery.a11yimportkeepblogger = Google Keep und Blogger aus { $name } importieren
-macos.desktopimportpage.discovery.reasonphotoskeep = ZIP-Liste passt zu Google Photos und Google Keep.
-macos.desktopimportpage.discovery.reasonphotosblogger = ZIP-Liste passt zu Google Photos und Blogger.
-macos.desktopimportpage.discovery.reasonphotoskeepblogger = ZIP-Liste passt zu Google Photos, Google Keep und Blogger.
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Google Keep zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Google Keep wird übernommen.
-macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Blogger zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Blogger wird übernommen.
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Google Keep und Blogger zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Google Keep und Blogger werden übernommen.
-macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder.
-macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder.
-macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder.
-macos.desktopimportpage.discovery.confirmwithphotoskeepsized = die gesamte Datei ({ $size }) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.
-macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.
-macos.desktopimportpage.discovery.confirmwithphotosbloggersized = die gesamte Datei ({ $size }) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.
-macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = die gesamte Datei ({ $size }) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.
+macos.desktopimportpage.discovery.reasonphotoskeep = ZIP-Liste passt zu Google Fotos und Google Keep.
+macos.desktopimportpage.discovery.reasonphotosblogger = ZIP-Liste passt zu Google Fotos und Blogger.
+macos.desktopimportpage.discovery.reasonphotoskeepblogger = ZIP-Liste passt zu Google Fotos, Google Keep und Blogger.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = das Scannen von Fotos läuft direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. wenn du Google Keep importierst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos, und nur Google Keep wird übernommen.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = das Scannen von Fotos läuft direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. wenn du Blogger importierst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos, und nur Blogger wird übernommen.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = das Scannen von Fotos läuft direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. wenn du Google Keep und Blogger importierst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos, und nur Google Keep und Blogger werden übernommen.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep, niemals Google Fotos, und dein Journal entfernt die hochgeladene Kopie danach wieder.
+macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Blogger, niemals Google Fotos, und dein Journal entfernt die hochgeladene Kopie danach wieder.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Fotos, und dein Journal entfernt die hochgeladene Kopie danach wieder.
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = die gesamte Datei ({ $size }) geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch.
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch.
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = die gesamte Datei ({ $size }) geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Blogger, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch.
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Blogger, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = die gesamte Datei ({ $size }) geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Fotos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Fotos. dein Journal prüft die Datei und entfernt die hochgeladene Kopie nach dem Import automatisch.
 macos.desktopimportpage.discovery.confirmbtnsendentire = gesamte Datei senden
 
 macos.desktopimportpage.discovery.onetimeaccess = die solstone-App hat keinen Zugriff auf { $folder }. erlaube den Zugriff unter Systemeinstellungen › Datenschutz & Sicherheit › Dateien & Ordner oder wähle einen anderen Ordner.
@@ -3211,9 +3211,9 @@ macos.desktopimportpage.discovery.otherheader = einmalige Prüfung · { $folder 
 
 macos.desktopimportpage.discovery.othersubnote = wiederholte Prüfungen bleiben auf { $repeatfolder }.
 
-macos.desktopimportpage.discovery.overlaponetime = { $folder } wird auch unter Ordner synchronisiert. die Exportprüfung hier ist davon getrennt und lässt die Synchronisierung unter Ordner unverändert.
+macos.desktopimportpage.discovery.overlaponetime = { $folder } wird auch unter Ordner abgeglichen. die Exportprüfung hier ist davon getrennt und lässt den Abgleich unter Ordner unverändert.
 
-macos.desktopimportpage.discovery.overlaprepeat = { $folder } wird auch unter Ordner synchronisiert. die Exportprüfung hier ist davon getrennt; das Ausschalten hier lässt die Synchronisierung unter Ordner weiterlaufen.
+macos.desktopimportpage.discovery.overlaprepeat = { $folder } wird auch unter Ordner abgeglichen. die Exportprüfung hier ist davon getrennt; das Ausschalten hier lässt den Abgleich unter Ordner weiterlaufen.
 
 macos.desktopimportpage.discovery.oversizechip = zu groß
 
@@ -3271,9 +3271,9 @@ macos.desktopimportpage.discovery.repeatoptinmatches = die solstone-App kann { $
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = jetzt nicht
 
-macos.desktopimportpage.discovery.scopedefault = prüfe { $folder } auf Exporte, die dein Journal importieren kann. die Prüfung liest Dateinamen sowie Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern dort, auch in nicht zugehörigen ZIP-Dateien; Inhalte bleiben geschlossen, und nichts gelangt in dein Journal, bis du ein Element wählst.
+macos.desktopimportpage.discovery.scopedefault = prüfe { $folder } auf Exporte, die dein Journal importieren kann. die Prüfung liest Dateinamen sowie Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern dort, auch in nicht zugehörigen ZIP-Dateien; die Inhalte der Einträge bleiben geschlossen, und nichts gelangt in dein Journal, bis du ein Element wählst.
 
-macos.desktopimportpage.discovery.scopemanual = wähle einen lokalen Ordner, um ihn auf Exporte zu prüfen, die dein Journal importieren kann. die Prüfung liest Dateinamen sowie Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern dort, auch in nicht zugehörigen ZIP-Dateien; Inhalte bleiben geschlossen, und nichts gelangt in dein Journal, bis du ein Element wählst.
+macos.desktopimportpage.discovery.scopemanual = wähle einen lokalen Ordner, um ihn auf Exporte zu prüfen, die dein Journal importieren kann. die Prüfung liest Dateinamen sowie Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern dort, auch in nicht zugehörigen ZIP-Dateien; die Inhalte der Einträge bleiben geschlossen, und nichts gelangt in dein Journal, bis du ein Element wählst.
 
 macos.desktopimportpage.discovery.skippedbody = die solstone-App überspringt Cloud-Platzhalter, damit nichts von selbst heruntergeladen wird, ebenso laufende Downloads, Links, versteckte Elemente, verschlüsselte oder unlesbare ZIP-Dateien, Archive über dem Listenlimit und verbleibende Elemente, wenn ein sehr großer Ordner das Prüflimit erreicht.
 
@@ -3303,11 +3303,11 @@ macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
    *[other] nur die Teile { $parts } sind hier, und die Gesamtzahl der Teile ist nicht bekannt. die solstone-App setzt Teile nicht automatisch zusammen.
 }
 
-macos.desktopimportpage.discovery.stopped = Prüfung von { $folder } beendet und gespeicherte Vorschläge sowie Verwerfungen gelöscht. bereits gewählte Importe bleiben unberührt.
+macos.desktopimportpage.discovery.stopped = Prüfung von { $folder } beendet und gespeicherte Vorschläge sowie die Liste verworfener Vorschläge gelöscht. bereits gewählte Importe bleiben unberührt.
 
-macos.desktopimportpage.discovery.stoppedmacnote = dadurch vergisst die solstone-App den Ordner, ohne Dateien und Ordner in den Systemeinstellungen zu ändern.
+macos.desktopimportpage.discovery.stoppedmacnote = dadurch vergisst die solstone-App den Ordner, ohne "Dateien & Ordner" in den Systemeinstellungen zu ändern.
 
-macos.desktopimportpage.discovery.switchbody = die Prüfung von { $oldfolder } wird beendet und gespeicherte Verwerfungen werden gelöscht. bereits gewählte Importe bleiben unberührt.
+macos.desktopimportpage.discovery.switchbody = die Prüfung von { $oldfolder } wird beendet und die gespeicherte Liste verworfener Vorschläge wird gelöscht. bereits gewählte Importe bleiben unberührt.
 
 macos.desktopimportpage.discovery.switchconfirm = Ordner wechseln
 
@@ -3327,11 +3327,11 @@ macos.desktopimportpage.tilediscoverya11y.plural = { $count ->
    *[other] Import, { $count } mögliche Exporte
 }
 
-macos.info.nsdesktopfolderusagedescription = die solstone-App übernimmt Bildschirmfotos vom Schreibtisch, wenn du Bildschirmfotos einschaltest, oder Notizen und Dateien aus Ordnern, die du wählst, oder prüft den Schreibtisch auf Anfrage nach Exporten, und nur das, was du wählst, gelangt in dein Journal.
+macos.info.nsdesktopfolderusagedescription = die solstone-App nimmt Bildschirmfotos vom Schreibtisch entgegen, wenn du Bildschirmfotos einschaltest, oder sie nimmt Notizen und Dateien aus Ordnern entgegen, die du wählst, oder sie prüft den Schreibtisch auf Anfrage nach Exporten, und nur das, was du wählst, gelangt in dein Journal.
 
-macos.info.nsdocumentsfolderusagedescription = die solstone-App sucht auf deine Anforderung hin in Dokumente nach Exporten oder übernimmt Notizen, Bildschirmfotos oder Dateien aus Ordnern, die du wählst, und nur das, was du wählst, gelangt in dein Journal.
+macos.info.nsdocumentsfolderusagedescription = die solstone-App sucht auf deine Anforderung hin im Ordner Dokumente nach Exporten oder nimmt Notizen, Bildschirmfotos oder Dateien aus Ordnern entgegen, die du wählst, und nur das, was du wählst, gelangt in dein Journal.
 
-macos.info.nsdownloadsfolderusagedescription = die solstone-App sucht auf deine Anforderung hin in Downloads nach Exporten oder übernimmt Notizen, Bildschirmfotos oder Dateien aus Ordnern, die du wählst, und nur das, was du wählst, gelangt in dein Journal.
+macos.info.nsdownloadsfolderusagedescription = die solstone-App sucht auf deine Anforderung hin im Ordner Downloads nach Exporten oder nimmt Notizen, Bildschirmfotos oder Dateien aus Ordnern entgegen, die du wählst, und nur das, was du wählst, gelangt in dein Journal.
 
 macos.desktopimportpage.takeoutphotos.action.addmissingparts = fehlende Teile hinzufügen…
 macos.desktopimportpage.takeoutphotos.action.addmoreparts = weitere Teile hinzufügen…
@@ -3650,16 +3650,16 @@ macos.desktopimportpage.takeoutphotos.transfer.unsupportedskipped = { $count ->
 }
 macos.desktopimportpage.takeoutphotos.unsupported.body = dein Journal braucht eine Aktualisierung, um Fotos aus einem Google Takeout-Scan direkt am Speicherort auszuwählen. dein Export bleibt, wo er ist, und wird nicht kopiert.
 macos.desktopimportpage.takeoutphotos.unsupported.heading = aktualisiere dein Journal, um Google Takeout-Fotos zu importieren
-macos.desktopimportpage.takeoutphotos.discovery.kindphotos = möglicher Google Photos-Export
-macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedzip = möglicher Google Photos-Export · gemischte ZIP-Datei
-macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedexport = möglicher Google Photos-Export · gemischter Export
-macos.desktopimportpage.takeoutphotos.discovery.reasonphotos = ZIP-Liste passt zu Google Photos.
+macos.desktopimportpage.takeoutphotos.discovery.kindphotos = möglicher Export aus Google Fotos
+macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedzip = möglicher Export aus Google Fotos · gemischte ZIP-Datei
+macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedexport = möglicher Export aus Google Fotos · gemischter Export
+macos.desktopimportpage.takeoutphotos.discovery.reasonphotos = ZIP-Liste passt zu Google Fotos.
 macos.desktopimportpage.takeoutphotos.discovery.reasonphotosgroup = { $count ->
-    [one] ZIP-Liste passt in 1 Teil zu Google Photos.
-   *[other] ZIP-Listen passen in { $display } Teilen zu Google Photos.
+    [one] ZIP-Liste passt in 1 Teil zu Google Fotos.
+   *[other] ZIP-Listen passen in { $display } Teilen zu Google Fotos.
 }
 macos.desktopimportpage.takeoutphotos.discovery.guarantee = gescannt wird direkt am Speicherort. es wird nicht das gesamte Archiv kopiert, nur erinnerungswürdige Fotos werden importiert, und dein Export bleibt die Hauptkopie.
-macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = andere Google Takeout-Produkte in diesem Export werden hier nicht importiert. fordere einen separaten Export ohne Google Photos an, um ein anderes unterstütztes Google Takeout-Produkt zu importieren.
+macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = andere Google-Takeout-Produkte in diesem Export werden hier nicht importiert. fordere einen separaten Export ohne Google Fotos an, um ein anderes unterstütztes Google-Takeout-Produkt zu importieren.
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = Fotos scannen…
 macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = Fotos aus { $name } prüfen und scannen
 macos.desktopimportpage.recentcomplete = Import abgeschlossen · { $relative }
@@ -3707,7 +3707,7 @@ macos.glow.guide.mic.on.a11y = Mikrofon an
 macos.glow.guide.motion.pause.a11y = Animationen pausieren
 macos.glow.guide.motion.play.a11y = Animationen abspielen
 macos.glow.guide.tile.finish.caption.mac = esc, ⌘W oder oben rechts auf × zeigen
-macos.glow.guide.tile.finish.title = fertig
+macos.glow.guide.tile.finish.title = beenden
 macos.glow.guide.tile.open.caption.mac = ⌘G in der App · Menüleiste
 macos.glow.guide.tile.open.title = Glow öffnen
 macos.glow.guide.tile.type.caption.desktop = in die Mitte klicken oder lostippen
@@ -3739,7 +3739,7 @@ macos.glow.settings.shortcut.heading = Tastenkürzel
 macos.glow.settings.shortcut.help = öffne einen Glow von überall auf diesem Computer.
 macos.glow.settings.title = Glow
 macos.glow.state.micdenied.desktop = Mikrofon ist aus · nur Tippen
-macos.glow.state.miclost = Mikrofon getrennt · zu Tippen gewechselt
+macos.glow.state.miclost = Mikrofon getrennt · zum Tippen gewechselt
 macos.glow.state.micmissing = kein Mikrofon gefunden · nur Tippen
 macos.glow.state.micselectedmissing = gewähltes Mikrofon nicht verbunden · nur Tippen
 macos.glow.state.micunavailable = Mikrofon nicht verfügbar · nur Tippen
@@ -3799,7 +3799,7 @@ macos.settings.testrequestedforthismac = Test für diesen Mac angefordert.
 macos.settings.thisjournaldoesnthavehistoryyet = dieses Journal hat noch keinen Verlauf.
 macos.settings.tryagain = erneut versuchen
 macos.settings.turnonbannersandsound = Banner und Ton einschalten
-macos.settings.unlockthismactoopenit = entsperre diesen Mac, um ihn zu öffnen.
+macos.settings.unlockthismactoopenit = entsperre diesen Mac, um den Verlauf zu öffnen.
 macos.settings.updateyourjournaltoreadnotificationhistory = aktualisiere dein Journal, um den Benachrichtigungsverlauf zu lesen.
 macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = dein Journal ist gerade nicht erreichbar. deine lokale Hinweiseinstellung unten bleibt gespeichert.
 macos.terminal.helperfailed = die Terminal-Annahme wurde gestoppt und konnte nicht von selbst neu starten.
@@ -3816,7 +3816,7 @@ macos.webtile.offline = dein Journal ist gerade nicht erreichbar. verbinde dich 
 macos.addmore.needsjournal = braucht ein Journal
 macos.agents.syncpausedsubline = Abgleich pausiert
 macos.app.pairingmismatch = das stimmt nicht mit dem Journal überein, mit dem du gekoppelt bist
-macos.dashboardlock.note.notouchid = an für das Journal-Fenster in der solstone-App auf diesem Mac. nutzt dein Mac-Passwort. Seiten, die in deinem Browser geöffnet werden, werden nur gesperrt, wenn du auch eine Journal-PIN festlegst.
+macos.dashboardlock.note.notouchid = für das Journal-Fenster in der solstone-App auf diesem Mac an. nutzt dein Mac-Passwort. Seiten, die in deinem Browser geöffnet werden, werden nur gesperrt, wenn du auch eine Journal-PIN festlegst.
 macos.dashboardlock.togglefailed = die Dashboard-Sperre konnte nicht geändert werden. versuch es noch einmal.
 macos.deck.unpinfailed = diese Kachel konnte nicht entfernt werden. versuch es noch einmal.
 macos.desktopimportpage.discovery.neverchecked = noch nicht geprüft
@@ -3842,7 +3842,7 @@ macos.terminal.reason.paireddevicenotfound = die alte Kopplung wurde nicht gefun
 macos.terminal.reason.protocolunsupported = Journal braucht eine Aktualisierung
 macos.terminal.reason.replayforbidden = bereits verwendet
 macos.terminal.reason.requestinvalid = Anfrage wurde nicht angenommen
-macos.terminal.reason.selfreplacement = selbe Kopplung
+macos.terminal.reason.selfreplacement = dieselbe Kopplung
 macos.terminal.reason.targetconflict = bereits ersetzt
 macos.terminal.reason.unknown = Grund nicht verfügbar
 macos.terminal.unreadable = der Datensatz zum Verschieben von solstone für tmux konnte nicht gelesen werden. bitte wende dich an den Support und lösche ihn nicht.

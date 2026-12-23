@@ -209,7 +209,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>已跳过 ⁨%2$@⁩ 中 ⁨%3$@⁩ 个未能检查的项目。</string>
+			<string>已跳过 ⁨%2$@⁩ 中未能检查的 ⁨%3$@⁩ 项。</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c69746761702e706c7572616c</key>
