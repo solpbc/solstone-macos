@@ -1,0 +1,35 @@
+{
+  "description": "Photos tile: how many of the chosen photos have been checked. The count is the total, printed as total; the word for checked agrees with 'photos'.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    },
+    {
+      "name": "done",
+      "type": "string"
+    },
+    {
+      "name": "total",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "cf4978beba85087c8df119fc3b44be4662654abf9aa8d06139f5fe249ff08b0e",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

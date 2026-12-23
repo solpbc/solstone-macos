@@ -180,13 +180,13 @@ public enum UICopy {
 
         static func lastChecked(_ time: String) -> String { MacStrings.macos_updates_lastchecked("\(time)") }
 
-        static func waiting(_ count: Int) -> String { MacStrings.macos_ui_waitingtosync_native(MacStrings.number(count)) }
+        static func waiting(_ count: Int) -> String { MacStrings.macos_ui_waitingtosynccount(count) }
 
-        static func progress(sent: Int, found: Int) -> String { MacStrings.macos_ui_ofnotesinyour(MacStrings.number(sent), MacStrings.number(found)) }
+        static func progress(sent: Int, found: Int) -> String { MacStrings.macos_ui_notesprogresscount(found, MacStrings.number(sent)) }
 
-        static func notOnThisMac(_ count: Int) -> String { MacStrings.macos_ui_notonthismac_native(MacStrings.number(count)) }
+        static func notOnThisMac(_ count: Int) -> String { MacStrings.macos_ui_notonthismaccount(count) }
 
-        static func tooLarge(_ count: Int) -> String { MacStrings.macos_ui_over4mbnot_native(MacStrings.number(count)) }
+        static func tooLarge(_ count: Int) -> String { MacStrings.macos_ui_toolargecount(count) }
 
         static func alreadySynced(vault: String, device: String?, date: String?) -> String {
             let from = device.map { MacStrings.macos_screenshot_from("\($0)") } ?? MacStrings.macos_ui_fromanotherdevice()
@@ -624,14 +624,14 @@ public enum UICopy {
     public static let SETTINGS_DIAGNOSTICS_JOURNAL_LINK = MacStrings.macos_copy_settingsdiagnosticsjournallink()
     public static let SETTINGS_DIAGNOSTICS_NO_LINK_REFUSALS = MacStrings.macos_copy_settingsdiagnosticsnolinkrefusals()
     public static func diagnosticsStreamLimitRefused(count: Int, last: String) -> String {
-        MacStrings.macos_copy_yourjournalturnedawayrequestsatits_native(MacStrings.number(count), "\(last)")
+        MacStrings.macos_copy_requeststurnedawaycount(count, "\(last)")
     }
     // ⛔ Never "lost the connection": this line exists only because the journal
     // sent a reset, which it can only do over a live link. Saying the
     // connection dropped would print the misleading symptom back as the
     // diagnosis, which is the failure this row was added to end.
     public static func diagnosticsStreamDropped(count: Int, last: String) -> String {
-        MacStrings.macos_copy_yourjournalendedrequestsearlylast_native(MacStrings.number(count), "\(last)")
+        MacStrings.macos_copy_requestsendedearlycount(count, "\(last)")
     }
     public static let SETTINGS_DIAGNOSTICS_RECENT_STATE_CODES = MacStrings.macos_copy_settingsdiagnosticsrecentstatecodes()
     public static let SETTINGS_DIAGNOSTICS_GRANTED = MacStrings.macos_ui_granted()

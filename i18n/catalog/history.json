@@ -1146,12 +1146,44 @@
       "selector": null
     },
     {
-      "id": "macos.app.catchingupofsegments",
-      "resource": "m6d61636f732e6170702e6361746368696e6775706f667365676d656e7473",
+      "id": "macos.app.catchingupcount",
+      "resource": "m6d61636f732e6170702e6361746368696e677570636f756e74",
       "namespace": "macos.app",
       "owner": "macos",
       "tombstone": false,
       "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "checked",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.app.catchingupofsegments",
+      "resource": "m6d61636f732e6170702e6361746368696e6775706f667365676d656e7473",
+      "namespace": "macos.app",
+      "owner": "macos",
+      "tombstone": true,
+      "replacement": "macos.app.catchingupcount",
       "format_intent": "text",
       "arguments": [
         {
@@ -4457,6 +4489,70 @@
       "selector": null
     },
     {
+      "id": "macos.copy.requestsendedearlycount",
+      "resource": "m6d61636f732e636f70792e7265717565737473656e6465646561726c79636f756e74",
+      "namespace": "macos.copy",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "last",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.copy.requeststurnedawaycount",
+      "resource": "m6d61636f732e636f70792e72657175657374737475726e656461776179636f756e74",
+      "namespace": "macos.copy",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "last",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
       "id": "macos.copy.samemachinelinkalreadylinked",
       "resource": "m6d61636f732e636f70792e73616d656d616368696e656c696e6b616c72656164796c696e6b6564",
       "namespace": "macos.copy",
@@ -6670,8 +6766,8 @@
       "resource": "m6d61636f732e636f70792e796f75726a6f75726e616c656e64656472657175657374736561726c796c6173742e6e6174697665",
       "namespace": "macos.copy.yourjournalendedrequestsearlylast",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.copy.requestsendedearlycount",
       "format_intent": "text",
       "arguments": [
         {
@@ -6740,8 +6836,8 @@
       "resource": "m6d61636f732e636f70792e796f75726a6f75726e616c7475726e656461776179726571756573747361746974732e6e6174697665",
       "namespace": "macos.copy.yourjournalturnedawayrequestsatits",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.copy.requeststurnedawaycount",
       "format_intent": "text",
       "arguments": [
         {
@@ -16522,12 +16618,37 @@
       "selector": null
     },
     {
-      "id": "macos.desktopshellmodel.confirmthemarkwaiting",
-      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6669726d7468656d61726b77616974696e67",
+      "id": "macos.desktopshellmodel.confirmmarkcount",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6669726d6d61726b636f756e74",
       "namespace": "macos.desktopshellmodel",
       "owner": "macos",
       "tombstone": false,
       "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopshellmodel.confirmthemarkwaiting",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6669726d7468656d61726b77616974696e67",
+      "namespace": "macos.desktopshellmodel",
+      "owner": "macos",
+      "tombstone": true,
+      "replacement": "macos.desktopshellmodel.confirmmarkcount",
       "format_intent": "text",
       "arguments": [
         {
@@ -16763,8 +16884,8 @@
       "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6d696e61676f",
       "namespace": "macos.desktopshellmodel",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.app.minago.native",
       "format_intent": "text",
       "arguments": [
         {
@@ -16999,12 +17120,37 @@
       "selector": null
     },
     {
-      "id": "macos.desktopshellmodel.offlinewaiting",
-      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6f66666c696e6577616974696e67",
+      "id": "macos.desktopshellmodel.offlinecount",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6f66666c696e65636f756e74",
       "namespace": "macos.desktopshellmodel",
       "owner": "macos",
       "tombstone": false,
       "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopshellmodel.offlinewaiting",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6f66666c696e6577616974696e67",
+      "namespace": "macos.desktopshellmodel",
+      "owner": "macos",
+      "tombstone": true,
+      "replacement": "macos.desktopshellmodel.offlinecount",
       "format_intent": "text",
       "arguments": [
         {
@@ -17124,12 +17270,37 @@
       "selector": null
     },
     {
-      "id": "macos.desktopshellmodel.pairagainwaiting",
-      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616972616761696e77616974696e67",
+      "id": "macos.desktopshellmodel.pairagaincount",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616972616761696e636f756e74",
       "namespace": "macos.desktopshellmodel",
       "owner": "macos",
       "tombstone": false,
       "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopshellmodel.pairagainwaiting",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616972616761696e77616974696e67",
+      "namespace": "macos.desktopshellmodel",
+      "owner": "macos",
+      "tombstone": true,
+      "replacement": "macos.desktopshellmodel.pairagaincount",
       "format_intent": "text",
       "arguments": [
         {
@@ -17171,8 +17342,8 @@
       "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7061757365646d696e6c656674",
       "namespace": "macos.desktopshellmodel",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.pause.minutesleft",
       "format_intent": "text",
       "arguments": [
         {
@@ -17388,8 +17559,8 @@
       "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67",
       "namespace": "macos.desktopshellmodel",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.desktopshellmodel.syncingcount",
       "format_intent": "text",
       "arguments": [
         {
@@ -17410,6 +17581,31 @@
       "selector": null
     },
     {
+      "id": "macos.desktopshellmodel.syncingcount",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67636f756e74",
+      "namespace": "macos.desktopshellmodel",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
       "id": "macos.desktopshellmodel.syncinglinger",
       "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572",
       "namespace": "macos.desktopshellmodel",
@@ -17422,12 +17618,37 @@
       "selector": null
     },
     {
-      "id": "macos.desktopshellmodel.syncpausedwaiting",
-      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67",
+      "id": "macos.desktopshellmodel.syncpausedcount",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63706175736564636f756e74",
       "namespace": "macos.desktopshellmodel",
       "owner": "macos",
       "tombstone": false,
       "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopshellmodel.syncpausedwaiting",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67",
+      "namespace": "macos.desktopshellmodel",
+      "owner": "macos",
+      "tombstone": true,
+      "replacement": "macos.desktopshellmodel.syncpausedcount",
       "format_intent": "text",
       "arguments": [
         {
@@ -17529,8 +17750,8 @@
       "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77616974696e67",
       "namespace": "macos.desktopshellmodel",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.desktopshellmodel.waitingcount",
       "format_intent": "text",
       "arguments": [
         {
@@ -17549,6 +17770,31 @@
         }
       ],
       "selector": null
+    },
+    {
+      "id": "macos.desktopshellmodel.waitingcount",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77616974696e67636f756e74",
+      "namespace": "macos.desktopshellmodel",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo",
@@ -19695,6 +19941,31 @@
       "selector": null
     },
     {
+      "id": "macos.folders.oncount",
+      "resource": "m6d61636f732e666f6c646572732e6f6e636f756e74",
+      "namespace": "macos.folders",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
       "id": "macos.folders.oneintro",
       "resource": "m6d61636f732e666f6c646572732e6f6e65696e74726f",
       "namespace": "macos.folders",
@@ -19899,8 +20170,8 @@
       "resource": "m6d61636f732e666f6c646572732e7061676570726f6772657373",
       "namespace": "macos.folders",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.folders.pageprogresscount",
       "format_intent": "text",
       "arguments": [
         {
@@ -19920,6 +20191,63 @@
       ],
       "protected_slots": [],
       "selector": null
+    },
+    {
+      "id": "macos.folders.pageprogresscount",
+      "resource": "m6d61636f732e666f6c646572732e7061676570726f6772657373636f756e74",
+      "namespace": "macos.folders",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "done",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.pausedcount",
+      "resource": "m6d61636f732e666f6c646572732e706175736564636f756e74",
+      "namespace": "macos.folders",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.folders.pausedfolder",
@@ -20733,8 +21061,8 @@
       "resource": "m6d61636f732e666f6c646572732e73706c6974",
       "namespace": "macos.folders",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.folders.oncount",
       "format_intent": "text",
       "arguments": [
         {
@@ -20772,8 +21100,8 @@
       "resource": "m6d61636f732e666f6c646572732e74696c6570726f6772657373",
       "namespace": "macos.folders",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.folders.tileprogresscount",
       "format_intent": "text",
       "arguments": [
         {
@@ -20800,6 +21128,45 @@
       ],
       "protected_slots": [],
       "selector": null
+    },
+    {
+      "id": "macos.folders.tileprogresscount",
+      "resource": "m6d61636f732e666f6c646572732e74696c6570726f6772657373636f756e74",
+      "namespace": "macos.folders",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "folder",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "total",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.folders.two",
@@ -20865,8 +21232,8 @@
       "resource": "m6d61636f732e666f6c646572732e77616974696e67",
       "namespace": "macos.folders",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.folders.waitingcount",
       "format_intent": "text",
       "arguments": [
         {
@@ -20881,12 +21248,37 @@
       "selector": null
     },
     {
-      "id": "macos.folders.waitingfolder",
-      "resource": "m6d61636f732e666f6c646572732e77616974696e67666f6c646572",
+      "id": "macos.folders.waitingcount",
+      "resource": "m6d61636f732e666f6c646572732e77616974696e67636f756e74",
       "namespace": "macos.folders",
       "owner": "macos",
       "tombstone": false,
       "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.waitingfolder",
+      "resource": "m6d61636f732e666f6c646572732e77616974696e67666f6c646572",
+      "namespace": "macos.folders",
+      "owner": "macos",
+      "tombstone": true,
+      "replacement": "macos.folders.waitingfoldercount",
       "format_intent": "text",
       "arguments": [
         {
@@ -20906,6 +21298,38 @@
       ],
       "protected_slots": [],
       "selector": null
+    },
+    {
+      "id": "macos.folders.waitingfoldercount",
+      "resource": "m6d61636f732e666f6c646572732e77616974696e67666f6c646572636f756e74",
+      "namespace": "macos.folders",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "folder",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.folders.whatcomesin",
@@ -23006,6 +23430,31 @@
       "selector": null
     },
     {
+      "id": "macos.pairingcoordinator.pairinglinkbytecount",
+      "resource": "m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b62797465636f756e74",
+      "namespace": "macos.pairingcoordinator",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
       "id": "macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter",
       "resource": "m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b636f6e7461696e73616e696e76616c6964636861726163746572",
       "namespace": "macos.pairingcoordinator",
@@ -23048,8 +23497,8 @@
       "resource": "m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b646174616c656e6774686973696e76616c69646279746573",
       "namespace": "macos.pairingcoordinator",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.pairingcoordinator.pairinglinkbytecount",
       "format_intent": "text",
       "arguments": [
         {
@@ -23346,12 +23795,69 @@
       }
     },
     {
-      "id": "macos.pause.menuhours",
-      "resource": "m6d61636f732e70617573652e6d656e75686f757273",
+      "id": "macos.pause.hoursleft",
+      "resource": "m6d61636f732e70617573652e686f7572736c656674",
       "namespace": "macos.pause",
       "owner": "macos",
       "tombstone": false,
       "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.pause.hoursminutesleft",
+      "resource": "m6d61636f732e70617573652e686f7572736d696e757465736c656674",
+      "namespace": "macos.pause",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "minutes",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.pause.menuhours",
+      "resource": "m6d61636f732e70617573652e6d656e75686f757273",
+      "namespace": "macos.pause",
+      "owner": "macos",
+      "tombstone": true,
+      "replacement": "macos.pause.hoursleft",
       "format_intent": "text",
       "arguments": [
         {
@@ -23370,8 +23876,8 @@
       "resource": "m6d61636f732e70617573652e6d656e75686f7572736d696e75746573",
       "namespace": "macos.pause",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.pause.hoursminutesleft",
       "format_intent": "text",
       "arguments": [
         {
@@ -23397,8 +23903,8 @@
       "resource": "m6d61636f732e70617573652e6d656e756d696e75746573",
       "namespace": "macos.pause",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.pause.minutesleft",
       "format_intent": "text",
       "arguments": [
         {
@@ -23417,8 +23923,8 @@
       "resource": "m6d61636f732e70617573652e6d656e757365636f6e6473",
       "namespace": "macos.pause",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.pause.secondsleft",
       "format_intent": "text",
       "arguments": [
         {
@@ -23431,6 +23937,56 @@
       ],
       "protected_slots": [],
       "selector": null
+    },
+    {
+      "id": "macos.pause.minutesleft",
+      "resource": "m6d61636f732e70617573652e6d696e757465736c656674",
+      "namespace": "macos.pause",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.pause.secondsleft",
+      "resource": "m6d61636f732e70617573652e7365636f6e64736c656674",
+      "namespace": "macos.pause",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.pausemanager.hrs",
@@ -23775,8 +24331,8 @@
       "resource": "m6d61636f732e70686f746f732e706167652e70726f6772657373",
       "namespace": "macos.photos.page",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.photos.page.progresscount",
       "format_intent": "text",
       "arguments": [
         {
@@ -23798,6 +24354,45 @@
       "selector": null
     },
     {
+      "id": "macos.photos.page.progresscount",
+      "resource": "m6d61636f732e70686f746f732e706167652e70726f6772657373636f756e74",
+      "namespace": "macos.photos.page",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "done",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "total",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
       "id": "macos.photos.page.scandone",
       "resource": "m6d61636f732e70686f746f732e706167652e7363616e646f6e65",
       "namespace": "macos.photos.page",
@@ -23814,8 +24409,8 @@
       "resource": "m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373",
       "namespace": "macos.photos.page.scanning",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.photos.page.scanning.progresscount",
       "format_intent": "text",
       "arguments": [
         {
@@ -23835,6 +24430,45 @@
       ],
       "protected_slots": [],
       "selector": null
+    },
+    {
+      "id": "macos.photos.page.scanning.progresscount",
+      "resource": "m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373636f756e74",
+      "namespace": "macos.photos.page.scanning",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "checked",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "total",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.photos.page.scanning.starting",
@@ -24105,8 +24739,8 @@
       "resource": "m6d61636f732e70686f746f732e74696c652e70726f6772657373",
       "namespace": "macos.photos.tile",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.photos.tile.progresscount",
       "format_intent": "text",
       "arguments": [
         {
@@ -24126,6 +24760,45 @@
       ],
       "protected_slots": [],
       "selector": null
+    },
+    {
+      "id": "macos.photos.tile.progresscount",
+      "resource": "m6d61636f732e70686f746f732e74696c652e70726f6772657373636f756e74",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "done",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "total",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.photos.tile.restricted",
@@ -24597,8 +25270,8 @@
       "resource": "m6d61636f732e73637265656e73686f742e6f6673637265656e73686f7473696e796f7572",
       "namespace": "macos.screenshot",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.screenshot.pageprogresscount",
       "format_intent": "text",
       "arguments": [
         {
@@ -24682,6 +25355,38 @@
       ],
       "protected_slots": [],
       "selector": null
+    },
+    {
+      "id": "macos.screenshot.pageprogresscount",
+      "resource": "m6d61636f732e73637265656e73686f742e7061676570726f6772657373636f756e74",
+      "namespace": "macos.screenshot",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "done",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.screenshot.screenshots",
@@ -28233,8 +28938,8 @@
       "resource": "m6d61636f732e7374617475732e64656c69766572656477616974696e67",
       "namespace": "macos.status",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.status.deliveredwaitingcount",
       "format_intent": "text",
       "arguments": [
         {
@@ -28254,6 +28959,38 @@
       ],
       "protected_slots": [],
       "selector": null
+    },
+    {
+      "id": "macos.status.deliveredwaitingcount",
+      "resource": "m6d61636f732e7374617475732e64656c69766572656477616974696e67636f756e74",
+      "namespace": "macos.status",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "relative",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.status.footerattention",
@@ -28322,8 +29059,8 @@
       "resource": "m6d61636f732e7374617475732e6e6576657277616974696e67",
       "namespace": "macos.status",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.status.neverwaitingcount",
       "format_intent": "text",
       "arguments": [
         {
@@ -28336,6 +29073,31 @@
       ],
       "protected_slots": [],
       "selector": null
+    },
+    {
+      "id": "macos.status.neverwaitingcount",
+      "resource": "m6d61636f732e7374617475732e6e6576657277616974696e67636f756e74",
+      "namespace": "macos.status",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.status.relinkwaiting",
@@ -28418,8 +29180,8 @@
       "resource": "m6d61636f732e7374617475736865616c746873756d6d6172792e6d6f726577616974696e67",
       "namespace": "macos.statushealthsummary",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.statushealthsummary.morewaitingcount",
       "format_intent": "text",
       "arguments": [
         {
@@ -28438,6 +29200,31 @@
         }
       ],
       "selector": null
+    },
+    {
+      "id": "macos.statushealthsummary.morewaitingcount",
+      "resource": "m6d61636f732e7374617475736865616c746873756d6d6172792e6d6f726577616974696e67636f756e74",
+      "namespace": "macos.statushealthsummary",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.statushealthsummary.n1microphone",
@@ -29788,6 +30575,38 @@
       "selector": null
     },
     {
+      "id": "macos.ui.notesprogresscount",
+      "resource": "m6d61636f732e75692e6e6f74657370726f6772657373636f756e74",
+      "namespace": "macos.ui",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "done",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
       "id": "macos.ui.nothingthismachas",
       "resource": "m6d61636f732e75692e6e6f7468696e67746869736d6163686173",
       "namespace": "macos.ui",
@@ -29824,8 +30643,8 @@
       "resource": "m6d61636f732e75692e6e6f746f6e746869736d61632e6e6174697665",
       "namespace": "macos.ui.notonthismac",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.ui.notonthismaccount",
       "format_intent": "text",
       "arguments": [
         {
@@ -29844,6 +30663,31 @@
         }
       ],
       "selector": null
+    },
+    {
+      "id": "macos.ui.notonthismaccount",
+      "resource": "m6d61636f732e75692e6e6f746f6e746869736d6163636f756e74",
+      "namespace": "macos.ui",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.ui.obsidian",
@@ -29918,8 +30762,8 @@
       "resource": "m6d61636f732e75692e6f666e6f746573696e796f7572",
       "namespace": "macos.ui",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.ui.notesprogresscount",
       "format_intent": "text",
       "arguments": [
         {
@@ -30004,8 +30848,8 @@
       "resource": "m6d61636f732e75692e6f766572346d626e6f742e6e6174697665",
       "namespace": "macos.ui.over4mbnot",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.ui.toolargecount",
       "format_intent": "text",
       "arguments": [
         {
@@ -30619,6 +31463,31 @@
       "selector": null
     },
     {
+      "id": "macos.ui.toolargecount",
+      "resource": "m6d61636f732e75692e746f6f6c61726765636f756e74",
+      "namespace": "macos.ui",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
       "id": "macos.ui.turningthisoffremoves",
       "resource": "m6d61636f732e75692e7475726e696e67746869736f666672656d6f766573",
       "namespace": "macos.ui",
@@ -30755,8 +31624,8 @@
       "resource": "m6d61636f732e75692e77616974696e67746f73796e632e6e6174697665",
       "namespace": "macos.ui.waitingtosync",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.ui.waitingtosynccount",
       "format_intent": "text",
       "arguments": [
         {
@@ -30775,6 +31644,31 @@
         }
       ],
       "selector": null
+    },
+    {
+      "id": "macos.ui.waitingtosynccount",
+      "resource": "m6d61636f732e75692e77616974696e67746f73796e63636f756e74",
+      "namespace": "macos.ui",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.ui.whatanswered",

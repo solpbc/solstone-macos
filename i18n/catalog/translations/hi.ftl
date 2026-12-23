@@ -18,8 +18,6 @@ macos.app.cantreachyourjournalrightnow = अभी आपके जर्नल 
 
 macos.app.cantsyncovertheinternetyet = इंटरनेट से सिंक अभी नहीं हो सकता
 
-macos.app.catchingupofsegments = बाकी भेजे जा रहे हैं · { $total } में से { $checked } खंड
-
 macos.app.catchingupretryinganupload = बाकी भेजे जा रहे हैं · फिर अपलोड की कोशिश
 
 macos.app.catchingupsendingthelatest = बाकी भेजे जा रहे हैं · सबसे नया डेटा भेज रहे हैं
@@ -626,10 +624,6 @@ macos.copy.tried = { $last } आज़माया
 
 macos.copy.triedand = { $value } और { $last } आज़माए
 
-macos.copy.yourjournalendedrequestsearlylast.native = आपके जर्नल ने{ $slot0 }{ $value0 }{ $slot1 }अनुरोध समय से पहले बंद किए · आखिरी{ $slot2 }{ $value1 }
-
-macos.copy.yourjournalturnedawayrequestsatits.native = आपके जर्नल ने सीमा पर{ $slot0 }{ $value0 }{ $slot1 }अनुरोध ठुकराए · आखिरी{ $slot2 }{ $value1 }
-
 macos.desktop.shared.about.opensourcelocalfirst = ओपन सोर्स, मुख्य रूप से डिवाइस पर काम करने वाला।
 
 macos.desktop.shared.about.pendingsettingstab = जर्नल
@@ -942,8 +936,6 @@ macos.desktopshellmodel.checkforupdates = अपडेट की जाँच �
 
 macos.desktopshellmodel.chooseavaulttostart = शुरू करने के लिए वॉल्ट चुनें।
 
-macos.desktopshellmodel.confirmthemarkwaiting = निशान की पुष्टि करें ·{ $slot0 }{ $value0 }{ $slot1 }प्रतीक्षा में
-
 macos.desktopshellmodel.connected = कनेक्शन है
 
 macos.desktopshellmodel.goodafternoon = शुभ दोपहर
@@ -956,15 +948,11 @@ macos.desktopshellmodel.lessthanaminute = एक मिनट से कम
 
 macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = solstone ऐप के लिए माइक्रोफ़ोन की अनुमति बंद है।
 
-macos.desktopshellmodel.minago = { $value0 }{ $slot0 }मिनट पहले
-
 macos.desktopshellmodel.needsattention = { $value0 }{ $slot0 }पर ध्यान देने की ज़रूरत है
 
 macos.desktopshellmodel.nothingyet = अभी कुछ नहीं
 
 macos.desktopshellmodel.notreachingyourjournalrightnow = अभी आपके जर्नल तक नहीं पहुँच रहा
-
-macos.desktopshellmodel.offlinewaiting = ऑफ़लाइन ·{ $slot0 }{ $value0 }{ $slot1 }प्रतीक्षा में
 
 macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = जिन साइटों की आप अनुमति देते हैं, उनके पेज का टेक्स्ट और ढाँचे की मोटी रूपरेखा solstone एक्सटेंशन लेता है, और वह सब आपके जर्नल में जाता है।
 
@@ -972,11 +960,7 @@ macos.desktopshellmodel.opensettings = सेटिंग्स खोलें
 
 macos.desktopshellmodel.pairagain = फिर जोड़ी बनाएँ
 
-macos.desktopshellmodel.pairagainwaiting = फिर जोड़ी बनाएँ ·{ $slot0 }{ $value0 }{ $slot1 }प्रतीक्षा में
-
 macos.desktopshellmodel.pausedlessthanaminuteleft = रुका है, एक मिनट से कम बाकी
-
-macos.desktopshellmodel.pausedminleft = रुका है,{ $slot0 }{ $value0 }{ $slot1 }मिनट बाकी
 
 macos.desktopshellmodel.pauseduntilyouresume = आपके फिर शुरू करने तक रुका है
 
@@ -987,10 +971,6 @@ macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = solstone ऐप 
 macos.desktopshellmodel.settingup = सेटअप जारी है
 
 macos.desktopshellmodel.since = { $value0 },{ $slot0 }{ $value1 } से
-
-macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }सिंक हो रहे हैं
-
-macos.desktopshellmodel.syncpausedwaiting = सिंक रुका है ·{ $slot0 }{ $value0 }{ $slot1 }प्रतीक्षा में
 
 macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = solstone ऐप को माइक्रोफ़ोन की अनुमति चाहिए।
 
@@ -1003,8 +983,6 @@ macos.desktopshellmodel.tmuxisntinstalled = tmux इंस्टॉल नही
 macos.desktopshellmodel.turnitonanytime = इसे किसी भी समय चालू कर सकते हैं।
 
 macos.desktopshellmodel.updateready = अपडेट तैयार है · ऐप बंद करके फिर खोलने पर इंस्टॉल होगा
-
-macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }प्रतीक्षा में
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = इसके चालू रहने पर solstone ऐप आपके माइक्रोफ़ोन की आवाज़ लेता है और वह सब आपके जर्नल में जाती है।
 
@@ -1172,8 +1150,6 @@ macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = जोड़ी
 
 macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = जोड़ी बनाने के लिंक में अमान्य एन्कोड किया हुआ डेटा है
 
-macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = जोड़ी बनाने के लिंक में डेटा की लंबाई अमान्य है:{ $slot0 }{ $value0 }{ $slot1 }बाइट
-
 macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = जोड़ी बनाने के लिंक में फ़िंगरप्रिंट का प्रकार समर्थित नहीं है:{ $slot0 }{ $value0 }
 
 macos.pairingcoordinator.pairinglinkismissingitscode = जोड़ी बनाने के लिंक में कोड नहीं है
@@ -1237,8 +1213,6 @@ macos.screenshot.moreaboutthis = इसके बारे में और ज�
 macos.screenshot.nothingfrombeforetoday = आज से पहले का कुछ नहीं
 
 macos.screenshot.ofinyourjournal = { $total } में से { $done } आपके जर्नल में
-
-macos.screenshot.ofscreenshotsinyour = { $total } में से { $done } स्क्रीनशॉट आपके जर्नल में
 
 macos.screenshot.onlywhatthesolstone = सिर्फ़ वे फ़ाइलें आती हैं जिन्हें solstone ऐप स्क्रीनशॉट के तौर पर पहचान पाता है।
 
@@ -1580,8 +1554,6 @@ macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = उन्हें �
 
 macos.solstonelogsubsystem.theprivatenetwork = निजी नेटवर्क
 
-macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }और प्रतीक्षा में
-
 macos.statushealthsummary.nothingislostsyncresumeswhenitsback = कुछ भी खोया नहीं है · इसके लौटने पर सिंक फिर शुरू होगा
 
 macos.statushealthsummary.nothingisreachingyourjournalyet = अभी आपके जर्नल तक कुछ भी नहीं पहुँच रहा
@@ -1666,8 +1638,6 @@ macos.ui.notchanged = कोई बदलाव नहीं हुआ
 
 macos.ui.nothingthismachas = इस Mac ने जो कुछ सहेजा है, उसमें से कुछ भी इस लिंक से उस जर्नल में नहीं गया। हो सकता है आपने गलत लिंक पेस्ट किया हो या कुछ ठीक न हो। फिर कोशिश करें या हमसे संपर्क करें, हम मदद करेंगे।
 
-macos.ui.notonthismac.native = { $value0 }{ $slot0 }अभी इस Mac पर नहीं
-
 macos.ui.obsidian = Obsidian
 
 macos.ui.obsidianison = Obsidian चालू है · { $vaultname }
@@ -1677,10 +1647,6 @@ macos.ui.obsidianison2 = Obsidian चालू है
 macos.ui.obsidianispausedyour = Obsidian रुका है। आपके नोट इस Mac पर प्रतीक्षा में हैं।
 
 macos.ui.obsidianneedsattention = Obsidian पर ध्यान देने की ज़रूरत है
-
-macos.ui.ofnotesinyour = { $found } में से { $sent } नोट आपके जर्नल में
-
-macos.ui.over4mbnot.native = { $value0 }{ $slot0 }4 MB से बड़े, भेजे नहीं गए
 
 macos.ui.pairthisappwith = इस ऐप की अपने जर्नल से जोड़ी बनाएँ
 
@@ -1775,8 +1741,6 @@ macos.ui.viewdetails = विवरण देखें
 macos.ui.waiting = प्रतीक्षा में: { $answer }
 
 macos.ui.waitingforajournal = जर्नल के अपडेट की प्रतीक्षा है। आपके नोट इस Mac पर रहते हैं।
-
-macos.ui.waitingtosync.native = { $value0 }{ $slot0 }सिंक की प्रतीक्षा में
 
 macos.ui.whatanswered = किससे जवाब मिला
 
@@ -2089,14 +2053,6 @@ macos.source.hours = { $count ->
     *[other] { $display } घंटे
     }
 
-macos.pause.menuhours = रुका है, { $hours } घंटे बाकी
-
-macos.pause.menuhoursminutes = रुका है, { $hours } घंटे { $minutes } मिनट बाकी
-
-macos.pause.menuminutes = रुका है, { $minutes } मिनट बाकी
-
-macos.pause.menuseconds = रुका है, { $seconds } सेकंड बाकी
-
 macos.pause.deckhours = { $count ->
     [one] रुका है, { $count } घंटा बाकी
     *[other] रुका है, { $count } घंटे बाकी
@@ -2119,11 +2075,7 @@ macos.status.footerattention = { $count ->
 
 macos.status.deliveredempty = आपके जर्नल में आखिरी बार { $relative } जोड़ा गया · कुछ भी प्रतीक्षा में नहीं
 
-macos.status.deliveredwaiting = आपके जर्नल में आखिरी बार { $relative } जोड़ा गया · { $waiting } प्रतीक्षा में
-
 macos.status.neverempty = अभी तक कुछ नहीं जोड़ा गया · कुछ भी प्रतीक्षा में नहीं
-
-macos.status.neverwaiting = अभी तक कुछ नहीं जोड़ा गया · { $waiting } प्रतीक्षा में
 
 macos.about.displayappname = macOS के लिए solstone ऐप
 
@@ -2391,16 +2343,6 @@ macos.folders.many = { $count ->
     [one] { $count } फ़ोल्डर
     *[other] { $count } फ़ोल्डर
     }
-
-macos.folders.split = { $on } चालू · { $paused } रुके
-
-macos.folders.tileprogress = { $folder } · { $total } में से { $done } आपके जर्नल में
-
-macos.folders.pageprogress = { $total } में से { $done } आइटम आपके जर्नल में
-
-macos.folders.waiting = { $count } सिंक की प्रतीक्षा में
-
-macos.folders.waitingfolder = { $folder } · { $count } सिंक की प्रतीक्षा में
 
 macos.folders.unpaired = किसी जर्नल से कनेक्ट करने तक बदलाव इस Mac पर रहते हैं।
 
@@ -2979,8 +2921,6 @@ macos.photos.tile.scanning = आपकी लाइब्रेरी स्क�
 
 macos.photos.tile.choose = स्कैन हो गया। क्या आए यह चुनने के लिए अपना जर्नल खोलें।
 
-macos.photos.tile.progress = { $total } में से { $done } की जाँच पूरी
-
 macos.photos.tile.paused = रुका है। कोई फ़ोटो नहीं आ रही।
 
 macos.photos.tile.albumcheck = फ़ोटो सिंक रुक गया। solstone के अपडेट की जाँच करें।
@@ -3003,13 +2943,9 @@ macos.photos.hint.scan = आपकी फ़ोटो लाइब्रेर�
 
 macos.photos.page.scanning.starting = आपकी लाइब्रेरी स्कैन हो रही है… सिर्फ़ विवरण, अभी तक कोई फ़ोटो नहीं लाई गई है।
 
-macos.photos.page.scanning.progress = { $total } में से { $checked } आइटम स्कैन हो रहे हैं… सिर्फ़ विवरण, अभी तक कोई फ़ोटो नहीं लाई गई है।
-
 macos.photos.page.scandone = स्कैन पूरा हुआ। जब तक आप अपने जर्नल में यह न चुनें कि कितनी पुरानी फ़ोटो लानी हैं, कोई फ़ोटो नहीं आती।
 
 macos.photos.action.choose = चुनें कि क्या आए
-
-macos.photos.page.progress = { $total } में से { $done } फ़ोटो की जाँच पूरी
 
 macos.photos.page.steady.widen = सिंक पूरा है। अपने जर्नल में अवधि बढ़ाएँ, शामिल न किए गए आइटम की संख्या देखें, इसे रोकें या बंद करें।
 

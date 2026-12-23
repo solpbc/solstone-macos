@@ -1,0 +1,31 @@
+{
+  "description": "One folder's name, then how many of its files are waiting to sync. The verb agrees with that number of files, not with the folder.",
+  "context": "the solstone app on macOS, folders source UI.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    },
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "d2bd90204862125833e22c1b85479f267f405fab524f759fa364c124a2f3ed09",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

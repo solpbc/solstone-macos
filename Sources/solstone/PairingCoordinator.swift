@@ -1624,7 +1624,7 @@ final class PairingCoordinator {
         case .invalidRelayOrigin:
             return MacStrings.macos_pairingcoordinator_pairinglinkrelayoriginisinvalid()
         case .truncated(_, let count), .lengthMismatch(_, let count):
-            return MacStrings.macos_pairingcoordinator_pairinglinkdatalengthisinvalidbytes(MacStrings.number(count))
+            return MacStrings.macos_pairingcoordinator_pairinglinkbytecount(count)
         case .invalidCandidateCount:
             return MacStrings.macos_pairingcoordinator_pairinglinkcontainsinvalidencodeddata()
         case .disallowedDirectAddress, .malformedOuterURL:

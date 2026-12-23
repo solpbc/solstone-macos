@@ -78,17 +78,17 @@ enum FolderSourceCopy {
     static func two(_ first: String, _ second: String) -> String { MacStrings.macos_folders_two(first, second) }
     static func many(_ count: Int) -> String { MacStrings.macos_folders_many(count) }
     static func split(on: Int, paused: Int) -> String {
-        MacStrings.macos_folders_split(MacStrings.number(on), MacStrings.number(paused))
+        "\(MacStrings.macos_folders_oncount(on)) · \(MacStrings.macos_folders_pausedcount(paused))"
     }
     static func tileProgress(folder: String, done: Int, total: Int) -> String {
-        MacStrings.macos_folders_tileprogress(folder, MacStrings.number(done), MacStrings.number(total))
+        MacStrings.macos_folders_tileprogresscount(done, folder, MacStrings.number(total))
     }
     static func pageProgress(done: Int, total: Int) -> String {
-        MacStrings.macos_folders_pageprogress(MacStrings.number(done), MacStrings.number(total))
+        MacStrings.macos_folders_pageprogresscount(total, MacStrings.number(done))
     }
-    static func waiting(_ count: Int) -> String { MacStrings.macos_folders_waiting(MacStrings.number(count)) }
+    static func waiting(_ count: Int) -> String { MacStrings.macos_folders_waitingcount(count) }
     static func waitingFolder(_ folder: String, count: Int) -> String {
-        MacStrings.macos_folders_waitingfolder(folder, MacStrings.number(count))
+        MacStrings.macos_folders_waitingfoldercount(count, folder)
     }
     static func finishSetup(_ folder: String) -> String { MacStrings.macos_folders_finishsetup(folder) }
     static func needAttentionMany(_ count: Int) -> String { MacStrings.macos_folders_needattentionmany(count) }

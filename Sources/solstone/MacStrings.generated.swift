@@ -364,8 +364,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_app_catchingupofsegments(_ checked: String, _ total: String) -> String {
-        render("m6d61636f732e6170702e6361746368696e6775706f667365676d656e7473", [checked, total])
+    static func macos_app_catchingupcount(_ count: Int, _ checked: String) -> String {
+        render("m6d61636f732e6170702e6361746368696e677570636f756e74", [Int64(count), checked, String(count)])
     }
 
     @usableFromInline
@@ -1176,6 +1176,16 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_copy_profiles_native(_ value0: String, _ value1: String) -> String {
         render("m6d61636f732e636f70792e70726f66696c65732e6e6174697665", [value0, value1])
+    }
+
+    @usableFromInline
+    static func macos_copy_requestsendedearlycount(_ count: Int, _ last: String) -> String {
+        render("m6d61636f732e636f70792e7265717565737473656e6465646561726c79636f756e74", [Int64(count), last, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_copy_requeststurnedawaycount(_ count: Int, _ last: String) -> String {
+        render("m6d61636f732e636f70792e72657175657374737475726e656461776179636f756e74", [Int64(count), last, String(count)])
     }
 
     @usableFromInline
@@ -2011,16 +2021,6 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_copy_triedand(_ value: String, _ last: String) -> String {
         render("m6d61636f732e636f70792e7472696564616e64", [value, last])
-    }
-
-    @usableFromInline
-    static func macos_copy_yourjournalendedrequestsearlylast_native(_ value0: String, _ value1: String) -> String {
-        render("m6d61636f732e636f70792e796f75726a6f75726e616c656e64656472657175657374736561726c796c6173742e6e6174697665", [value0, value1])
-    }
-
-    @usableFromInline
-    static func macos_copy_yourjournalturnedawayrequestsatits_native(_ value0: String, _ value1: String) -> String {
-        render("m6d61636f732e636f70792e796f75726a6f75726e616c7475726e656461776179726571756573747361746974732e6e6174697665", [value0, value1])
     }
 
     @usableFromInline
@@ -5019,8 +5019,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_desktopshellmodel_confirmthemarkwaiting(_ value0: String) -> String {
-        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6669726d7468656d61726b77616974696e67", [value0])
+    static func macos_desktopshellmodel_confirmmarkcount(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6669726d6d61726b636f756e74", [Int64(count), String(count)])
     }
 
     @usableFromInline
@@ -5064,11 +5064,6 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_desktopshellmodel_minago(_ value0: String) -> String {
-        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6d696e61676f", [value0])
-    }
-
-    @usableFromInline
     static func macos_desktopshellmodel_minutes_plural(_ count: Int, _ display: String) -> String {
         render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6d696e757465732e706c7572616c", [Int64(count), display, String(count)])
     }
@@ -5094,8 +5089,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_desktopshellmodel_offlinewaiting(_ value0: String) -> String {
-        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6f66666c696e6577616974696e67", [value0])
+    static func macos_desktopshellmodel_offlinecount(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6f66666c696e65636f756e74", [Int64(count), String(count)])
     }
 
     @usableFromInline
@@ -5119,18 +5114,13 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_desktopshellmodel_pairagainwaiting(_ value0: String) -> String {
-        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616972616761696e77616974696e67", [value0])
+    static func macos_desktopshellmodel_pairagaincount(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616972616761696e636f756e74", [Int64(count), String(count)])
     }
 
     @usableFromInline
     static func macos_desktopshellmodel_pausedlessthanaminuteleft() -> String {
         render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7061757365646c6573737468616e616d696e7574656c656674", [])
-    }
-
-    @usableFromInline
-    static func macos_desktopshellmodel_pausedminleft(_ value0: String) -> String {
-        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7061757365646d696e6c656674", [value0])
     }
 
     @usableFromInline
@@ -5169,8 +5159,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_desktopshellmodel_syncing(_ value0: String) -> String {
-        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67", [value0])
+    static func macos_desktopshellmodel_syncingcount(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67636f756e74", [Int64(count), String(count)])
     }
 
     @usableFromInline
@@ -5179,8 +5169,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_desktopshellmodel_syncpausedwaiting(_ value0: String) -> String {
-        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67", [value0])
+    static func macos_desktopshellmodel_syncpausedcount(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63706175736564636f756e74", [Int64(count), String(count)])
     }
 
     @usableFromInline
@@ -5214,8 +5204,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_desktopshellmodel_waiting(_ value0: String) -> String {
-        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77616974696e67", [value0])
+    static func macos_desktopshellmodel_waitingcount(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77616974696e67636f756e74", [Int64(count), String(count)])
     }
 
     @usableFromInline
@@ -5789,6 +5779,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_folders_oncount(_ count: Int) -> String {
+        render("m6d61636f732e666f6c646572732e6f6e636f756e74", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
     static func macos_folders_oneintro(_ folder: String) -> String {
         render("m6d61636f732e666f6c646572732e6f6e65696e74726f", [folder])
     }
@@ -5849,8 +5844,13 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_folders_pageprogress(_ done: String, _ total: String) -> String {
-        render("m6d61636f732e666f6c646572732e7061676570726f6772657373", [done, total])
+    static func macos_folders_pageprogresscount(_ count: Int, _ done: String) -> String {
+        render("m6d61636f732e666f6c646572732e7061676570726f6772657373636f756e74", [Int64(count), done, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_pausedcount(_ count: Int) -> String {
+        render("m6d61636f732e666f6c646572732e706175736564636f756e74", [Int64(count), String(count)])
     }
 
     @usableFromInline
@@ -6094,18 +6094,13 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_folders_split(_ on: String, _ paused: String) -> String {
-        render("m6d61636f732e666f6c646572732e73706c6974", [on, paused])
-    }
-
-    @usableFromInline
     static func macos_folders_stays() -> String {
         render("m6d61636f732e666f6c646572732e7374617973", [])
     }
 
     @usableFromInline
-    static func macos_folders_tileprogress(_ folder: String, _ done: String, _ total: String) -> String {
-        render("m6d61636f732e666f6c646572732e74696c6570726f6772657373", [folder, done, total])
+    static func macos_folders_tileprogresscount(_ count: Int, _ folder: String, _ total: String) -> String {
+        render("m6d61636f732e666f6c646572732e74696c6570726f6772657373636f756e74", [Int64(count), folder, total, String(count)])
     }
 
     @usableFromInline
@@ -6124,13 +6119,13 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_folders_waiting(_ count: String) -> String {
-        render("m6d61636f732e666f6c646572732e77616974696e67", [count])
+    static func macos_folders_waitingcount(_ count: Int) -> String {
+        render("m6d61636f732e666f6c646572732e77616974696e67636f756e74", [Int64(count), String(count)])
     }
 
     @usableFromInline
-    static func macos_folders_waitingfolder(_ folder: String, _ count: String) -> String {
-        render("m6d61636f732e666f6c646572732e77616974696e67666f6c646572", [folder, count])
+    static func macos_folders_waitingfoldercount(_ count: Int, _ folder: String) -> String {
+        render("m6d61636f732e666f6c646572732e77616974696e67666f6c646572636f756e74", [Int64(count), folder, String(count)])
     }
 
     @usableFromInline
@@ -6754,6 +6749,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_pairingcoordinator_pairinglinkbytecount(_ count: Int) -> String {
+        render("m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b62797465636f756e74", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
     static func macos_pairingcoordinator_pairinglinkcontainsaninvalidcharacter(_ value0: String) -> String {
         render("m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b636f6e7461696e73616e696e76616c6964636861726163746572", [value0])
     }
@@ -6761,11 +6761,6 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_pairingcoordinator_pairinglinkcontainsinvalidencodeddata() -> String {
         render("m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b636f6e7461696e73696e76616c6964656e636f64656464617461", [])
-    }
-
-    @usableFromInline
-    static func macos_pairingcoordinator_pairinglinkdatalengthisinvalidbytes(_ value0: String) -> String {
-        render("m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b646174616c656e6774686973696e76616c69646279746573", [value0])
     }
 
     @usableFromInline
@@ -6839,23 +6834,23 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_pause_menuhours(_ hours: String) -> String {
-        render("m6d61636f732e70617573652e6d656e75686f757273", [hours])
+    static func macos_pause_hoursleft(_ count: Int) -> String {
+        render("m6d61636f732e70617573652e686f7572736c656674", [Int64(count), String(count)])
     }
 
     @usableFromInline
-    static func macos_pause_menuhoursminutes(_ hours: String, _ minutes: String) -> String {
-        render("m6d61636f732e70617573652e6d656e75686f7572736d696e75746573", [hours, minutes])
+    static func macos_pause_hoursminutesleft(_ count: Int, _ minutes: String) -> String {
+        render("m6d61636f732e70617573652e686f7572736d696e757465736c656674", [Int64(count), minutes, String(count)])
     }
 
     @usableFromInline
-    static func macos_pause_menuminutes(_ minutes: String) -> String {
-        render("m6d61636f732e70617573652e6d656e756d696e75746573", [minutes])
+    static func macos_pause_minutesleft(_ count: Int) -> String {
+        render("m6d61636f732e70617573652e6d696e757465736c656674", [Int64(count), String(count)])
     }
 
     @usableFromInline
-    static func macos_pause_menuseconds(_ seconds: String) -> String {
-        render("m6d61636f732e70617573652e6d656e757365636f6e6473", [seconds])
+    static func macos_pause_secondsleft(_ count: Int) -> String {
+        render("m6d61636f732e70617573652e7365636f6e64736c656674", [Int64(count), String(count)])
     }
 
     @usableFromInline
@@ -6954,8 +6949,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_photos_page_progress(_ done: String, _ total: String) -> String {
-        render("m6d61636f732e70686f746f732e706167652e70726f6772657373", [done, total])
+    static func macos_photos_page_progresscount(_ count: Int, _ done: String, _ total: String) -> String {
+        render("m6d61636f732e70686f746f732e706167652e70726f6772657373636f756e74", [Int64(count), done, total, String(count)])
     }
 
     @usableFromInline
@@ -6964,8 +6959,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_photos_page_scanning_progress(_ checked: String, _ total: String) -> String {
-        render("m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373", [checked, total])
+    static func macos_photos_page_scanning_progresscount(_ count: Int, _ checked: String, _ total: String) -> String {
+        render("m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373636f756e74", [Int64(count), checked, total, String(count)])
     }
 
     @usableFromInline
@@ -7079,8 +7074,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_photos_tile_progress(_ done: String, _ total: String) -> String {
-        render("m6d61636f732e70686f746f732e74696c652e70726f6772657373", [done, total])
+    static func macos_photos_tile_progresscount(_ count: Int, _ done: String, _ total: String) -> String {
+        render("m6d61636f732e70686f746f732e74696c652e70726f6772657373636f756e74", [Int64(count), done, total, String(count)])
     }
 
     @usableFromInline
@@ -7204,11 +7199,6 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_screenshot_ofscreenshotsinyour(_ done: String, _ total: String) -> String {
-        render("m6d61636f732e73637265656e73686f742e6f6673637265656e73686f7473696e796f7572", [done, total])
-    }
-
-    @usableFromInline
     static func macos_screenshot_onlywhatthesolstone() -> String {
         render("m6d61636f732e73637265656e73686f742e6f6e6c7977686174746865736f6c73746f6e65", [])
     }
@@ -7226,6 +7216,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_screenshot_otherfilesonyour(_ name: String) -> String {
         render("m6d61636f732e73637265656e73686f742e6f7468657266696c65736f6e796f7572", [name])
+    }
+
+    @usableFromInline
+    static func macos_screenshot_pageprogresscount(_ count: Int, _ done: String) -> String {
+        render("m6d61636f732e73637265656e73686f742e7061676570726f6772657373636f756e74", [Int64(count), done, String(count)])
     }
 
     @usableFromInline
@@ -8304,8 +8299,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_status_deliveredwaiting(_ relative: String, _ waiting: String) -> String {
-        render("m6d61636f732e7374617475732e64656c69766572656477616974696e67", [relative, waiting])
+    static func macos_status_deliveredwaitingcount(_ count: Int, _ relative: String) -> String {
+        render("m6d61636f732e7374617475732e64656c69766572656477616974696e67636f756e74", [Int64(count), relative, String(count)])
     }
 
     @usableFromInline
@@ -8324,8 +8319,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_status_neverwaiting(_ waiting: String) -> String {
-        render("m6d61636f732e7374617475732e6e6576657277616974696e67", [waiting])
+    static func macos_status_neverwaitingcount(_ count: Int) -> String {
+        render("m6d61636f732e7374617475732e6e6576657277616974696e67636f756e74", [Int64(count), String(count)])
     }
 
     @usableFromInline
@@ -8334,8 +8329,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_statushealthsummary_morewaiting(_ value0: String) -> String {
-        render("m6d61636f732e7374617475736865616c746873756d6d6172792e6d6f726577616974696e67", [value0])
+    static func macos_statushealthsummary_morewaitingcount(_ count: Int) -> String {
+        render("m6d61636f732e7374617475736865616c746873756d6d6172792e6d6f726577616974696e67636f756e74", [Int64(count), String(count)])
     }
 
     @usableFromInline
@@ -8669,13 +8664,18 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_ui_notesprogresscount(_ count: Int, _ done: String) -> String {
+        render("m6d61636f732e75692e6e6f74657370726f6772657373636f756e74", [Int64(count), done, String(count)])
+    }
+
+    @usableFromInline
     static func macos_ui_nothingthismachas() -> String {
         render("m6d61636f732e75692e6e6f7468696e67746869736d6163686173", [])
     }
 
     @usableFromInline
-    static func macos_ui_notonthismac_native(_ value0: String) -> String {
-        render("m6d61636f732e75692e6e6f746f6e746869736d61632e6e6174697665", [value0])
+    static func macos_ui_notonthismaccount(_ count: Int) -> String {
+        render("m6d61636f732e75692e6e6f746f6e746869736d6163636f756e74", [Int64(count), String(count)])
     }
 
     @usableFromInline
@@ -8704,18 +8704,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_ui_ofnotesinyour(_ sent: String, _ found: String) -> String {
-        render("m6d61636f732e75692e6f666e6f746573696e796f7572", [sent, found])
-    }
-
-    @usableFromInline
     static func macos_ui_ok() -> String {
         render("m6d61636f732e75692e6f6b", [])
-    }
-
-    @usableFromInline
-    static func macos_ui_over4mbnot_native(_ value0: String) -> String {
-        render("m6d61636f732e75692e6f766572346d626e6f742e6e6174697665", [value0])
     }
 
     @usableFromInline
@@ -8914,6 +8904,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_ui_toolargecount(_ count: Int) -> String {
+        render("m6d61636f732e75692e746f6f6c61726765636f756e74", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
     static func macos_ui_turningthisoffremoves() -> String {
         render("m6d61636f732e75692e7475726e696e67746869736f666672656d6f766573", [])
     }
@@ -8954,8 +8949,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_ui_waitingtosync_native(_ value0: String) -> String {
-        render("m6d61636f732e75692e77616974696e67746f73796e632e6e6174697665", [value0])
+    static func macos_ui_waitingtosynccount(_ count: Int) -> String {
+        render("m6d61636f732e75692e77616974696e67746f73796e63636f756e74", [Int64(count), String(count)])
     }
 
     @usableFromInline

@@ -127,7 +127,7 @@ struct PseudoLocaleTests {
             )
             state.snapshotJournalFacts = [
                 [solstone.MacStrings.macos_desktopstatuspane_connection(), statusConnectionValue(deriveJournalPill(pill), connectionLine: solstone.MacStrings.macos_connection_samemac())],
-                [UICopy.SETTINGS_LAST_DELIVERY_LABEL, offline ? solstone.MacStrings.macos_desktopshellmodel_minago("40") : solstone.MacStrings.macos_desktop_shared_app_justnow()],
+                [UICopy.SETTINGS_LAST_DELIVERY_LABEL, offline ? solstone.MacStrings.macos_app_minago_native("40") : solstone.MacStrings.macos_desktop_shared_app_justnow()],
             ]
         }
         return state

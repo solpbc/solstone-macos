@@ -383,10 +383,10 @@ func pausedHeaderText(timeRemaining: TimeInterval?) -> String {
     let hours = totalSeconds / 3600
     let minutes = (totalSeconds % 3600) / 60
     if hours > 0 {
-        if minutes > 30 { return MacStrings.macos_pause_menuhours(String(hours + 1)) }
-        if minutes > 0 { return MacStrings.macos_pause_menuhoursminutes(String(hours), String(minutes)) }
-        return MacStrings.macos_pause_menuhours(String(hours))
+        if minutes > 30 { return MacStrings.macos_pause_hoursleft(hours + 1) }
+        if minutes > 0 { return MacStrings.macos_pause_hoursminutesleft(hours, String(minutes)) }
+        return MacStrings.macos_pause_hoursleft(hours)
     }
-    if minutes > 0 { return MacStrings.macos_pause_menuminutes(String(minutes)) }
-    return MacStrings.macos_pause_menuseconds(String(totalSeconds))
+    if minutes > 0 { return MacStrings.macos_pause_minutesleft(minutes) }
+    return MacStrings.macos_pause_secondsleft(totalSeconds)
 }

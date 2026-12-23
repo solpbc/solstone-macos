@@ -1,0 +1,27 @@
+{
+  "description": "How many of the owner's folders are paused. The word agrees with 'folders'. Shown on the folder tile, next to how many are on.",
+  "context": "the solstone app, to the owner, on the folder tile.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "caa2ec28a497de07aad3b2fa635bd7e2a0e60c7b769c2a3d932278894d33fd2d",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

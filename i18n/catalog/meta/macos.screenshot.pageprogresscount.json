@@ -1,0 +1,31 @@
+{
+  "description": "How many of the owner's screenshots are in the journal so far. The count is the total, and the word for screenshots agrees with it.",
+  "context": "the solstone app on macOS, Screenshots source page. iPhone counterpart: ios.screenshots.pageprogresscount. Keep translations consistent.",
+  "surfaces": [
+    "screenshots"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    },
+    {
+      "name": "done",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "f376bf490566818795fdbef633d7da069f7d704b0453063cc490761aaad5432f",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

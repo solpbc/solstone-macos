@@ -1,0 +1,31 @@
+{
+  "description": "How many segments have been checked while the app catches up with the journal. The count is the total, and the word for segments agrees with it.",
+  "context": "the solstone app on macOS, shown to the owner.",
+  "surfaces": [
+    "status"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    },
+    {
+      "name": "checked",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "82402fd48976cf97a35cfe0d0c5510e991d5b48abe1e336d7c5722eef7e76e06",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

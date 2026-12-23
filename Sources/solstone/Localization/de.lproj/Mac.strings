@@ -128,8 +128,6 @@
 	<string>dein Journal ist gerade nicht erreichbar</string>
 	<key>m6d61636f732e6170702e63616e7473796e636f766572746865696e7465726e6574796574</key>
 	<string>der Abgleich über das Internet geht noch nicht</string>
-	<key>m6d61636f732e6170702e6361746368696e6775706f667365676d656e7473</key>
-	<string>holt auf · ⁨%1$@⁩ von ⁨%2$@⁩ Segmenten</string>
 	<key>m6d61636f732e6170702e6361746368696e6775707265747279696e67616e75706c6f6164</key>
 	<string>holt auf · Hochladen wird erneut versucht</string>
 	<key>m6d61636f732e6170702e6361746368696e67757073656e64696e677468656c6174657374</key>
@@ -778,10 +776,6 @@
 	<string>versucht ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f70792e7472696564616e64</key>
 	<string>versucht ⁨%1$@⁩ und ⁨%2$@⁩</string>
-	<key>m6d61636f732e636f70792e796f75726a6f75726e616c656e64656472657175657374736561726c796c6173742e6e6174697665</key>
-	<string>dein Journal hat ⁨%1$@⁩ Anfragen vorzeitig beendet · zuletzt ⁨%2$@⁩</string>
-	<key>m6d61636f732e636f70792e796f75726a6f75726e616c7475726e656461776179726571756573747361746974732e6e6174697665</key>
-	<string>dein Journal hat ⁨%1$@⁩ Anfragen abgewiesen, weil sein Limit erreicht war · zuletzt ⁨%2$@⁩</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e62726f77736572</key>
 	<string>im Browser geöffnete Seiten sind nur gesperrt, wenn du auch eine Journal-PIN festlegst.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e64697361626c65</key>
@@ -1850,8 +1844,6 @@
 	<string>nach Aktualisierungen suchen…</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e63686f6f7365617661756c74746f7374617274</key>
 	<string>wähle einen Vault, um zu starten.</string>
-	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6669726d7468656d61726b77616974696e67</key>
-	<string>mark bestätigen · ⁨%1$@⁩ ausstehend</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6e6563746564</key>
 	<string>verbunden</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f6461667465726e6f6f6e</key>
@@ -1864,28 +1856,20 @@
 	<string>weniger als eine Minute</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6d6963726f70686f6e6561636365737369736f6666666f72746865736f6c73746f6e65617070</key>
 	<string>Mikrofonzugriff ist für die solstone-App aus.</string>
-	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6d696e61676f</key>
-	<string>vor ⁨%1$@⁩ min</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6e65656473617474656e74696f6e</key>
 	<string>⁨%1$@⁩ braucht Aufmerksamkeit</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6e6f7468696e67796574</key>
 	<string>noch nichts</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6e6f747265616368696e67796f75726a6f75726e616c72696768746e6f77</key>
 	<string>dein Journal gerade nicht erreichbar</string>
-	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6f66666c696e6577616974696e67</key>
-	<string>offline · ⁨%1$@⁩ ausstehend</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6f6e7468657369746573796f75616c6c6f77746865736f6c73746f6e65657874656e73696f6e74616b6573696e</key>
 	<string>auf den Websites, die du erlaubst, nimmt die solstone-Erweiterung den Text und das grobe Layout der Seite entgegen, und alles davon geht in dein Journal.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6f70656e73657474696e6773</key>
 	<string>Einstellungen öffnen</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616972616761696e</key>
 	<string>erneut koppeln</string>
-	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616972616761696e77616974696e67</key>
-	<string>erneut koppeln · ⁨%1$@⁩ ausstehend</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7061757365646c6573737468616e616d696e7574656c656674</key>
 	<string>pausiert, weniger als eine Minute übrig</string>
-	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7061757365646d696e6c656674</key>
-	<string>pausiert, ⁨%1$@⁩ min übrig</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e706175736564756e74696c796f75726573756d65</key>
 	<string>pausiert, bis du fortsetzt</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7265616479746f7365747570</key>
@@ -1898,12 +1882,8 @@
 	<string>⁨%1$@⁩, seit ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63626c6f636b6564</key>
 	<string>dein Journal nimmt gerade keine neuen Elemente entgegen</string>
-	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67</key>
-	<string>⁨%1$@⁩ im Abgleich</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
 	<string>wird abgeglichen</string>
-	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67</key>
-	<string>Abgleich pausiert · ⁨%1$@⁩ ausstehend</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
 	<string>die solstone-App braucht Mikrofonzugriff.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e6565647373637265656e7265636f7264696e67616363657373</key>
@@ -1916,8 +1896,6 @@
 	<string>schalte es jederzeit ein.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7570646174657265616479</key>
 	<string>Aktualisierung bereit · wird beim Beenden und erneuten Öffnen der App installiert</string>
-	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77616974696e67</key>
-	<string>⁨%1$@⁩ ausstehend</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e736f756e6466726f6d796f</key>
 	<string>solange das an ist, nimmt die solstone-App Ton von deinen Mikrofonen entgegen, und all das geht in dein Journal.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e77686174736f6e796f7572</key>
@@ -2130,8 +2108,6 @@
 	<string>diesen Ordner trotzdem verwenden</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617073637265656e73686f7473</key>
 	<string>deinem Ordner für Bildschirmfotos (⁨%1$@⁩)</string>
-	<key>m6d61636f732e666f6c646572732e7061676570726f6772657373</key>
-	<string>⁨%1$@⁩ von ⁨%2$@⁩ Elementen in deinem Journal</string>
 	<key>m6d61636f732e666f6c646572732e706175736564666f6c646572</key>
 	<string>du hast den Abgleich für diesen Ordner pausiert. Änderungen warten auf diesem Mac, bis du den Abgleich fortsetzt.</string>
 	<key>m6d61636f732e666f6c646572732e7061757365646d6163</key>
@@ -2208,22 +2184,14 @@
 	<string>zu diesem Ordner konnte nicht gewechselt werden. versuch es noch einmal.</string>
 	<key>m6d61636f732e666f6c646572732e73636f70656e6f7465</key>
 	<string>Unterordner sind inbegriffen. Downloads werden erst nach Abschluss berücksichtigt. Versteckte Dateien werden übersprungen.</string>
-	<key>m6d61636f732e666f6c646572732e73706c6974</key>
-	<string>⁨%1$@⁩ an · ⁨%2$@⁩ pausiert</string>
 	<key>m6d61636f732e666f6c646572732e7374617973</key>
 	<string>was schon in deinem Journal ist, bleibt dort, wenn du eine Datei aus dem Ordner löschst, pausierst oder die Quelle ausschaltest.</string>
-	<key>m6d61636f732e666f6c646572732e74696c6570726f6772657373</key>
-	<string>⁨%1$@⁩ · ⁨%2$@⁩ von ⁨%3$@⁩ in deinem Journal</string>
 	<key>m6d61636f732e666f6c646572732e74776f</key>
 	<string>⁨%1$@⁩, ⁨%2$@⁩</string>
 	<key>m6d61636f732e666f6c646572732e756e706169726564</key>
 	<string>Änderungen warten auf diesem Mac, bis du ein Journal verbindest.</string>
 	<key>m6d61636f732e666f6c646572732e756e7265616461626c65</key>
 	<string>⁨%1$@⁩ kann nicht gelesen werden.</string>
-	<key>m6d61636f732e666f6c646572732e77616974696e67</key>
-	<string>⁨%1$@⁩ auf den Abgleich wartend</string>
-	<key>m6d61636f732e666f6c646572732e77616974696e67666f6c646572</key>
-	<string>⁨%1$@⁩ · ⁨%2$@⁩ auf den Abgleich wartend</string>
 	<key>m6d61636f732e666f6c646572732e77686174636f6d6573696e</key>
 	<string>was übernommen wird</string>
 	<key>m6d61636f732e676c6f772e636c6f73652e61313179</key>
@@ -2474,8 +2442,6 @@
 	<string>der Kopplungslink enthält ein ungültiges Zeichen: ⁨%1$@⁩</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b636f6e7461696e73696e76616c6964656e636f64656464617461</key>
 	<string>der Kopplungslink enthält ungültige kodierte Daten</string>
-	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b646174616c656e6774686973696e76616c69646279746573</key>
-	<string>ungültige Datenlänge des Kopplungslinks: ⁨%1$@⁩ Byte</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b66696e6765727072696e74747970656973756e737570706f72746564</key>
 	<string>der Fingerabdrucktyp des Kopplungslinks wird nicht unterstützt: ⁨%1$@⁩</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b69736d697373696e67697473636f6465</key>
@@ -2500,14 +2466,6 @@
 	<string>dieses Kopplungsfenster wurde geschlossen oder ist abgelaufen. hol dir einen neuen Link aus der Ansicht Netzwerk deines Journals und versuch es noch einmal.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e796f75726a6f75726e616c6469646e746163636570747468697370616972696e676c696e6b6765746166726573</key>
 	<string>dein Journal hat diesen Kopplungslink nicht angenommen. hol dir einen neuen Link aus seiner Ansicht Netzwerk und versuch es noch einmal.</string>
-	<key>m6d61636f732e70617573652e6d656e75686f757273</key>
-	<string>pausiert, noch ⁨%1$@⁩ h</string>
-	<key>m6d61636f732e70617573652e6d656e75686f7572736d696e75746573</key>
-	<string>pausiert, noch ⁨%1$@⁩ h ⁨%2$@⁩ min</string>
-	<key>m6d61636f732e70617573652e6d656e756d696e75746573</key>
-	<string>pausiert, noch ⁨%1$@⁩ min</string>
-	<key>m6d61636f732e70617573652e6d656e757365636f6e6473</key>
-	<string>pausiert, noch ⁨%1$@⁩ s</string>
 	<key>m6d61636f732e70617573656d616e616765722e687273</key>
 	<string>⁨%1$@⁩ h</string>
 	<key>m6d61636f732e70617573656d616e616765722e6872736d696e73</key>
@@ -2544,12 +2502,8 @@
 	<string>die solstone-App konnte nicht auf neue Fotos prüfen. sie versucht es bei der nächsten Prüfung erneut.</string>
 	<key>m6d61636f732e70686f746f732e706167652e6f6666</key>
 	<string>Fotos sind aus. was schon in deinem Journal ist, bleibt.</string>
-	<key>m6d61636f732e70686f746f732e706167652e70726f6772657373</key>
-	<string>⁨%1$@⁩ von ⁨%2$@⁩ Fotos geprüft</string>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e646f6e65</key>
 	<string>Prüfung abgeschlossen. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit zurück.</string>
-	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373</key>
-	<string>Prüfung läuft: ⁨%1$@⁩ von ⁨%2$@⁩ Elementen… nur Details, noch keine Fotos übernommen.</string>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e7374617274696e67</key>
 	<string>deine Fotomediathek wird geprüft… nur Details, noch keine Fotos übernommen.</string>
 	<key>m6d61636f732e70686f746f732e706167652e7374656164792e616c6c</key>
@@ -2594,8 +2548,6 @@
 	<string>wartet auf das Laufwerk mit deiner Fotomediathek.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e706175736564</key>
 	<string>pausiert. es kommen keine Fotos herein.</string>
-	<key>m6d61636f732e70686f746f732e74696c652e70726f6772657373</key>
-	<string>⁨%1$@⁩ von ⁨%2$@⁩ geprüft</string>
 	<key>m6d61636f732e70686f746f732e74696c652e72657374726963746564</key>
 	<string>Fotozugriff ist eingeschränkt.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e7363616e6661696c6564</key>
@@ -2644,8 +2596,6 @@
 	<string>nichts von vor heute</string>
 	<key>m6d61636f732e73637265656e73686f742e6f66696e796f75726a6f75726e616c</key>
 	<string>⁨%1$@⁩ von ⁨%2$@⁩ in deinem Journal</string>
-	<key>m6d61636f732e73637265656e73686f742e6f6673637265656e73686f7473696e796f7572</key>
-	<string>⁨%1$@⁩ von ⁨%2$@⁩ Bildschirmfotos in deinem Journal</string>
 	<key>m6d61636f732e73637265656e73686f742e6f6e6c7977686174746865736f6c73746f6e65</key>
 	<string>es kommt nur herein, was die solstone-App als Bildschirmfoto erkennt.</string>
 	<key>m6d61636f732e73637265656e73686f742e6f70656e73797374656d73657474696e6773</key>
@@ -3081,14 +3031,8 @@ Quelle: https://github.com/solpbc/solstone-macos</string>
 	<string>pausiert · ⁨%1$@⁩</string>
 	<key>m6d61636f732e7374617475732e64656c697665726564656d707479</key>
 	<string>zuletzt deinem Journal hinzugefügt ⁨%1$@⁩ · nichts wartet</string>
-	<key>m6d61636f732e7374617475732e64656c69766572656477616974696e67</key>
-	<string>zuletzt deinem Journal hinzugefügt ⁨%1$@⁩ · ⁨%2$@⁩ warten</string>
 	<key>m6d61636f732e7374617475732e6e65766572656d707479</key>
 	<string>noch nichts hinzugefügt · nichts wartet</string>
-	<key>m6d61636f732e7374617475732e6e6576657277616974696e67</key>
-	<string>noch nichts hinzugefügt · ⁨%1$@⁩ wartet</string>
-	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e6d6f726577616974696e67</key>
-	<string>⁨%1$@⁩ weitere warten</string>
 	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e6e6f7468696e6769736c6f737473796e63726573756d65737768656e6974736261636b</key>
 	<string>nichts geht verloren · der Abgleich wird fortgesetzt, sobald es wieder da ist</string>
 	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e6e6f7468696e6769737265616368696e67796f75726a6f75726e616c796574</key>
@@ -3211,8 +3155,6 @@ Quelle: https://github.com/solpbc/solstone-macos</string>
 	<string>unverändert</string>
 	<key>m6d61636f732e75692e6e6f7468696e67746869736d6163686173</key>
 	<string>nichts, was dieser Mac gespeichert hat, wurde über diesen Link an das andere Journal gesendet. vielleicht hast du den falschen Link eingefügt oder etwas stimmt nicht. versuch es noch einmal oder melde dich bei uns. wir helfen dir.</string>
-	<key>m6d61636f732e75692e6e6f746f6e746869736d61632e6e6174697665</key>
-	<string>⁨%1$@⁩ noch nicht auf diesem Mac</string>
 	<key>m6d61636f732e75692e6f6273696469616e</key>
 	<string>Obsidian</string>
 	<key>m6d61636f732e75692e6f6273696469616e69736f6e</key>
@@ -3223,12 +3165,8 @@ Quelle: https://github.com/solpbc/solstone-macos</string>
 	<string>Obsidian ist pausiert. deine Notizen warten auf diesem Mac.</string>
 	<key>m6d61636f732e75692e6f6273696469616e6e65656473617474656e74696f6e</key>
 	<string>Obsidian braucht Aufmerksamkeit</string>
-	<key>m6d61636f732e75692e6f666e6f746573696e796f7572</key>
-	<string>⁨%1$@⁩ von ⁨%2$@⁩ Notizen in deinem Journal</string>
 	<key>m6d61636f732e75692e6f6b</key>
 	<string>ok</string>
-	<key>m6d61636f732e75692e6f766572346d626e6f742e6e6174697665</key>
-	<string>⁨%1$@⁩ über 4 MB, nicht gesendet</string>
 	<key>m6d61636f732e75692e706169727468697361707077697468</key>
 	<string>kopple diese App mit deinem Journal</string>
 	<key>m6d61636f732e75692e706172746f66746869737661756c74</key>
@@ -3325,8 +3263,6 @@ für Befehle des Journals wähle "Admin-Terminal öffnen" im Menü der Journal-A
 	<string>wartet: ⁨%1$@⁩</string>
 	<key>m6d61636f732e75692e77616974696e67666f72616a6f75726e616c</key>
 	<string>wartet auf eine Aktualisierung des Journals. deine Notizen warten auf diesem Mac.</string>
-	<key>m6d61636f732e75692e77616974696e67746f73796e632e6e6174697665</key>
-	<string>⁨%1$@⁩ wartet auf den Abgleich</string>
 	<key>m6d61636f732e75692e77686174616e737765726564</key>
 	<string>was geantwortet hat</string>
 	<key>m6d61636f732e75692e796f757263757272656e7470616972696e677374617973</key>

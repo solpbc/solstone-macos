@@ -18,8 +18,6 @@ macos.app.cantreachyourjournalrightnow = ఇప్పుడు మీ జర్�
 
 macos.app.cantsyncovertheinternetyet = ఇంటర్నెట్ సింక్ ఇంకా సాధ్యం కాదు
 
-macos.app.catchingupofsegments = సింక్ అవుతోంది · { $total } సెగ్మెంట్‌లలో { $checked }
-
 macos.app.catchingupretryinganupload = సింక్ అవుతోంది · ఓ అప్‌లోడ్‌ను మళ్ళీ ప్రయత్నిస్తోంది
 
 macos.app.catchingupsendingthelatest = సింక్ అవుతోంది · తాజావి పంపుతోంది
@@ -626,10 +624,6 @@ macos.copy.tried = { $last } ప్రయత్నించింది
 
 macos.copy.triedand = { $value } మరియు { $last } ప్రయత్నించింది
 
-macos.copy.yourjournalendedrequestsearlylast.native = మీ జర్నల్{ $slot0 }{ $value0 }{ $slot1 }అభ్యర్థనలను ముందే ముగించింది · చివరిసారి:{ $slot2 }{ $value1 }
-
-macos.copy.yourjournalturnedawayrequestsatits.native = మీ జర్నల్ తన పరిమితికి చేరి{ $slot0 }{ $value0 }{ $slot1 }అభ్యర్థనలను తిరస్కరించింది · చివరిసారి:{ $slot2 }{ $value1 }
-
 macos.desktop.shared.about.opensourcelocalfirst = ఓపెన్ సోర్స్, లోకల్ ఫస్ట్.
 
 macos.desktop.shared.about.pendingsettingstab = జర్నల్
@@ -942,8 +936,6 @@ macos.desktopshellmodel.checkforupdates = అప్‌డేట్‌ల కో�
 
 macos.desktopshellmodel.chooseavaulttostart = ప్రారంభించడానికి ఒక వాల్ట్‌ను ఎంచుకోండి.
 
-macos.desktopshellmodel.confirmthemarkwaiting = మార్క్‌ను నిర్ధారించండి ·{ $slot0 }{ $value0 }{ $slot1 }వేచి ఉన్నవి
-
 macos.desktopshellmodel.connected = కనెక్ట్ అయి ఉంది
 
 macos.desktopshellmodel.goodafternoon = శుభ మధ్యాహ్నం
@@ -956,15 +948,11 @@ macos.desktopshellmodel.lessthanaminute = ఒక నిమిషం కంటే
 
 macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = solstone యాప్‌కు మైక్రోఫోన్ యాక్సెస్ ఆఫ్‌లో ఉంది.
 
-macos.desktopshellmodel.minago = { $value0 }{ $slot0 }నిమిషాల క్రితం
-
 macos.desktopshellmodel.needsattention = { $value0 }{ $slot0 }శ్రద్ధ కావాలి
 
 macos.desktopshellmodel.nothingyet = ఇంకా ఏమీ లేదు
 
 macos.desktopshellmodel.notreachingyourjournalrightnow = ప్రస్తుతం మీ జర్నల్‌కు కనెక్ట్ కావడం లేదు
-
-macos.desktopshellmodel.offlinewaiting = ఆఫ్‌లైన్ ·{ $slot0 }{ $value0 }{ $slot1 }వేచి ఉన్నవి
 
 macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = మీరు అనుమతించిన సైట్‌లలో solstone ఎక్స్‌టెన్షన్ పేజీ వచనాన్ని, సుమారు లేఅవుట్‌ను స్వీకరిస్తుంది, అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
@@ -972,11 +960,7 @@ macos.desktopshellmodel.opensettings = సెట్టింగ్‌లు త�
 
 macos.desktopshellmodel.pairagain = మళ్ళీ పెయిరింగ్ చేయండి
 
-macos.desktopshellmodel.pairagainwaiting = మళ్లీ పెయిరింగ్ చేయండి ·{ $slot0 }{ $value0 }{ $slot1 }వేచి ఉన్నవి
-
 macos.desktopshellmodel.pausedlessthanaminuteleft = పాజ్ అయి ఉంది, ఒక నిమిషం కంటే తక్కువ మిగిలి ఉంది
-
-macos.desktopshellmodel.pausedminleft = పాజ్ అయి ఉంది,{ $slot0 }{ $value0 }{ $slot1 }నిమిషాలు మిగిలాయి
 
 macos.desktopshellmodel.pauseduntilyouresume = మీరు కొనసాగించే వరకు పాజ్ అయి ఉంది
 
@@ -987,10 +971,6 @@ macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = solstone యా�
 macos.desktopshellmodel.settingup = సెటప్ చేస్తోంది
 
 macos.desktopshellmodel.since = { $value0 },{ $slot0 }{ $value1 } నుండి
-
-macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }సింక్ అవుతున్నవి
-
-macos.desktopshellmodel.syncpausedwaiting = సింక్ పాజ్ అయి ఉంది ·{ $slot0 }{ $value0 }{ $slot1 }వేచి ఉన్నవి
 
 macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = solstone యాప్‌కు మైక్రోఫోన్ యాక్సెస్ కావాలి.
 
@@ -1003,8 +983,6 @@ macos.desktopshellmodel.tmuxisntinstalled = tmux ఇన్‌స్టాల్ 
 macos.desktopshellmodel.turnitonanytime = ఎప్పుడైనా ఆన్ చేయండి.
 
 macos.desktopshellmodel.updateready = అప్‌డేట్ సిద్ధం · యాప్‌ను మూసి మళ్ళీ తెరిచినప్పుడు ఇన్‌స్టాల్ అవుతుంది
-
-macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }వేచి ఉన్నవి
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = ఇది ఆన్‌లో ఉన్నప్పుడు, solstone యాప్ మీ మైక్రోఫోన్‌ల నుండి ధ్వనిని స్వీకరిస్తుంది, మరియు అంతా మీ జర్నల్‌లోకి వెళుతుంది.
 
@@ -1172,8 +1150,6 @@ macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = పెయిర
 
 macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = పెయిరింగ్ లింక్‌లో చెల్లని ఎన్‌కోడ్ డేటా ఉంది
 
-macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = పెయిరింగ్ లింక్ డేటా పొడవు చెల్లదు:{ $slot0 }{ $value0 }{ $slot1 }బైట్‌లు
-
 macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = పెయిరింగ్ లింక్ ఫింగర్‌ప్రింట్ రకానికి మద్దతు లేదు:{ $slot0 }{ $value0 }
 
 macos.pairingcoordinator.pairinglinkismissingitscode = పెయిరింగ్ లింక్‌లో కోడ్ లేదు
@@ -1237,8 +1213,6 @@ macos.screenshot.moreaboutthis = దీని గురించి మరిం
 macos.screenshot.nothingfrombeforetoday = ఈ రోజుకు ముందువి ఏమీ లేవు
 
 macos.screenshot.ofinyourjournal = మీ జర్నల్‌లో { $done } / { $total }
-
-macos.screenshot.ofscreenshotsinyour = మీ జర్నల్‌లో { $done } / { $total } స్క్రీన్‌షాట్‌లు
 
 macos.screenshot.onlywhatthesolstone = స్క్రీన్‌షాట్‌లుగా గుర్తించిన వాటినే solstone యాప్ స్వీకరిస్తుంది.
 
@@ -1580,8 +1554,6 @@ macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = వాటిని �
 
 macos.solstonelogsubsystem.theprivatenetwork = ప్రైవేట్ నెట్‌వర్క్
 
-macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }మరిన్ని వేచి ఉన్నాయి
-
 macos.statushealthsummary.nothingislostsyncresumeswhenitsback = ఏదీ పోదు · మీ జర్నల్ మళ్ళీ అందుబాటులోకి రాగానే సింక్ కొనసాగుతుంది
 
 macos.statushealthsummary.nothingisreachingyourjournalyet = మీ జర్నల్‌కు ఇంకా ఏమీ చేరడం లేదు
@@ -1666,8 +1638,6 @@ macos.ui.notchanged = మారలేదు
 
 macos.ui.nothingthismachas = ఈ లింక్ ద్వారా ఈ mac ఉంచినది ఏదీ ఆ జర్నల్‌కు వెళ్ళలేదు. మీరు తప్పు లింక్ పేస్ట్ చేసి ఉండవచ్చు, లేదా ఏదో సరిగా లేదు. మళ్ళీ ప్రయత్నించండి, లేదా మమ్మల్ని సంప్రదించండి, మేము సహాయం చేస్తాం.
 
-macos.ui.notonthismac.native = { $value0 }{ $slot0 }ఈ mac లో ఇంకా లేదు
-
 macos.ui.obsidian = Obsidian
 
 macos.ui.obsidianison = Obsidian ఆన్‌లో ఉంది · { $vaultname }
@@ -1677,10 +1647,6 @@ macos.ui.obsidianison2 = Obsidian ఆన్‌లో ఉంది
 macos.ui.obsidianispausedyour = Obsidian పాజ్ అయి ఉంది. మీ నోట్‌లు ఈ mac లో వేచి ఉన్నాయి.
 
 macos.ui.obsidianneedsattention = Obsidian కు శ్రద్ధ కావాలి
-
-macos.ui.ofnotesinyour = { $sent } / { $found } నోట్‌లు మీ జర్నల్‌లో
-
-macos.ui.over4mbnot.native = { $value0 }{ $slot0 }4 MB కంటే ఎక్కువ, పంపలేదు
 
 macos.ui.pairthisappwith = ఈ యాప్‌ను మీ జర్నల్‌తో పెయిరింగ్ చేయండి
 
@@ -1775,8 +1741,6 @@ macos.ui.viewdetails = వివరాలు చూడండి
 macos.ui.waiting = వేచి ఉంది: { $answer }
 
 macos.ui.waitingforajournal = జర్నల్ అప్‌డేట్ కోసం వేచి ఉంది. మీ నోట్‌లు ఈ mac లో వేచి ఉన్నాయి.
-
-macos.ui.waitingtosync.native = { $value0 }{ $slot0 }సింక్ కోసం వేచి ఉంది
 
 macos.ui.whatanswered = ఏది సమాధానం ఇచ్చింది
 
@@ -2089,14 +2053,6 @@ macos.source.hours = { $count ->
    *[other] { $display } గం
 }
 
-macos.pause.menuhours = పాజ్ అయి ఉంది, { $hours } గం మిగిలి ఉంది
-
-macos.pause.menuhoursminutes = పాజ్ అయి ఉంది, { $hours } గం { $minutes } ని మిగిలి ఉంది
-
-macos.pause.menuminutes = పాజ్ అయి ఉంది, { $minutes } ని మిగిలి ఉంది
-
-macos.pause.menuseconds = పాజ్ అయి ఉంది, { $seconds } సె మిగిలి ఉంది
-
 macos.pause.deckhours = { $count ->
     [one] పాజ్ అయి ఉంది, 1 గం మిగిలి ఉంది
    *[other] పాజ్ అయి ఉంది, { $count } గం మిగిలి ఉంది
@@ -2119,11 +2075,7 @@ macos.status.footerattention = { $count ->
 
 macos.status.deliveredempty = మీ జర్నల్‌కు చివరిసారి చేర్చినది { $relative } · వేచి ఉన్నది ఏమీ లేదు
 
-macos.status.deliveredwaiting = మీ జర్నల్‌కు చివరిసారి చేర్చినది { $relative } · { $waiting } వేచి ఉంది
-
 macos.status.neverempty = ఇంకా ఏమీ చేర్చలేదు · ఏమీ వేచి లేదు
-
-macos.status.neverwaiting = ఇంకా ఏమీ చేర్చలేదు · { $waiting } వేచి ఉంది
 
 macos.about.displayappname = solstone macos యాప్
 
@@ -2392,16 +2344,6 @@ macos.folders.many =
         [one] 1 ఫోల్డర్
        *[other] { $count } ఫోల్డర్‌లు
     }
-
-macos.folders.split = { $on } ఆన్‌లో · { $paused } పాజ్‌లో
-
-macos.folders.tileprogress = { $folder } · మొత్తం { $total }లో { $done } మీ జర్నల్‌లో ఉన్నాయి
-
-macos.folders.pageprogress = మొత్తం { $total }లో { $done } అంశాలు మీ జర్నల్‌లో ఉన్నాయి
-
-macos.folders.waiting = { $count } సింక్ కోసం వేచి ఉన్నాయి
-
-macos.folders.waitingfolder = { $folder } · { $count } సింక్ కోసం వేచి ఉన్నాయి
 
 macos.folders.unpaired = మీరు జర్నల్‌ను కనెక్ట్ చేసే వరకు మార్పులు ఈ macలోనే వేచి ఉంటాయి.
 
@@ -3014,8 +2956,6 @@ macos.photos.tile.scanning = మీ లైబ్రరీని స్కాన�
 
 macos.photos.tile.choose = స్కాన్ అయింది. ఏవి రావాలో ఎంచుకోవడానికి మీ జర్నల్ తెరవండి.
 
-macos.photos.tile.progress = తనిఖీ అయినవి: { $done } / { $total }
-
 macos.photos.tile.paused = పాజ్ అయి ఉంది. ఫోటోలేవీ రావడం లేదు.
 
 macos.photos.tile.albumcheck = ఫోటో సింక్ ఆగింది. solstone అప్‌డేట్ ఉందో సరిచూడండి.
@@ -3038,13 +2978,9 @@ macos.photos.hint.scan = మీరు మీ జర్నల్ తెరిచ�
 
 macos.photos.page.scanning.starting = మీ లైబ్రరీని స్కాన్ చేస్తోంది… వివరాలు మాత్రమే, ఇంకా ఫోటోలేవీ తీసుకురాలేదు.
 
-macos.photos.page.scanning.progress = మొత్తం { $total } అంశాలలో { $checked } స్కాన్ చేస్తోంది… వివరాలు మాత్రమే, ఇంకా ఫోటోలేవీ తీసుకురాలేదు.
-
 macos.photos.page.scandone = స్కాన్ పూర్తయింది. మీరు మీ జర్నల్‌లో ఎంత వెనుకకు వెళ్ళాలో ఎంచుకునే వరకు ఫోటోలేవీ రావు.
 
 macos.photos.action.choose = ఏవి రావాలో ఎంచుకోండి
-
-macos.photos.page.progress = మొత్తం { $total }లో { $done } ఫోటోలను తనిఖీ చేసింది
 
 macos.photos.page.steady.widen = తాజాగా ఉంది. మీ జర్నల్‌లో కాలపరిధిని పెంచవచ్చు, మినహాయించిన వాటి సంఖ్యలు చూడవచ్చు, పాజ్ చేయవచ్చు లేదా ఆఫ్ చేయవచ్చు.
 

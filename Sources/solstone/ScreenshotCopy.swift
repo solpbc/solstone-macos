@@ -44,7 +44,7 @@ enum ScreenshotCopy {
     }
 
     static func pageProgress(done: Int, total: Int) -> String {
-        MacStrings.macos_screenshot_ofscreenshotsinyour("\(done)", MacStrings.number(total)) // S6
+        MacStrings.macos_screenshot_pageprogresscount(total, "\(done)") // S6
     }
 
     static func confirmTitle(spanFromToday: Bool, count: Int) -> String {

@@ -18,8 +18,6 @@ macos.app.cantreachyourjournalrightnow = 现在连不上你的 journal
 
 macos.app.cantsyncovertheinternetyet = 还不能通过互联网同步
 
-macos.app.catchingupofsegments = 正在跟上 · { $checked }/{ $total } 段
-
 macos.app.catchingupretryinganupload = 正在跟上 · 正在重试上传
 
 macos.app.catchingupsendingthelatest = 正在跟上 · 正在发送最新内容
@@ -626,10 +624,6 @@ macos.copy.tried = 试过 { $last }
 
 macos.copy.triedand = 试过 { $value } 和 { $last }
 
-macos.copy.yourjournalendedrequestsearlylast.native = 你的 journal 提前结束了{ $slot0 }{ $value0 }{ $slot1 }个请求 · 最近{ $slot2 }{ $value1 }
-
-macos.copy.yourjournalturnedawayrequestsatits.native = 你的 journal 因达到上限而拒绝了{ $slot0 }{ $value0 }{ $slot1 }个请求 · 最近{ $slot2 }{ $value1 }
-
 macos.desktop.shared.about.opensourcelocalfirst = 开源，本地优先。
 
 macos.desktop.shared.about.pendingsettingstab = journal
@@ -942,8 +936,6 @@ macos.desktopshellmodel.checkforupdates = 检查更新…
 
 macos.desktopshellmodel.chooseavaulttostart = 选择仓库以开始。
 
-macos.desktopshellmodel.confirmthemarkwaiting = 确认标记 ·{ $slot0 }{ $value0 }{ $slot1 }项等待
-
 macos.desktopshellmodel.connected = 已连接
 
 macos.desktopshellmodel.goodafternoon = 下午好
@@ -956,15 +948,11 @@ macos.desktopshellmodel.lessthanaminute = 不到 1 分钟
 
 macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = solstone 应用的麦克风访问权限已关闭。
 
-macos.desktopshellmodel.minago = { $value0 }{ $slot0 }分钟前
-
 macos.desktopshellmodel.needsattention = { $value0 }{ $slot0 }需要处理
 
 macos.desktopshellmodel.nothingyet = 还没有
 
 macos.desktopshellmodel.notreachingyourjournalrightnow = 现在连不上你的 journal
-
-macos.desktopshellmodel.offlinewaiting = 离线 ·{ $slot0 }{ $value0 }{ $slot1 }项等待
 
 macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = 在你允许的网站上，solstone 扩展收下页面的文本和大致布局，全部进入你的 journal。
 
@@ -972,11 +960,7 @@ macos.desktopshellmodel.opensettings = 打开设置
 
 macos.desktopshellmodel.pairagain = 重新配对
 
-macos.desktopshellmodel.pairagainwaiting = 重新配对 ·{ $slot0 }{ $value0 }{ $slot1 }项等待
-
 macos.desktopshellmodel.pausedlessthanaminuteleft = 已暂停，剩余不到 1 分钟
-
-macos.desktopshellmodel.pausedminleft = 已暂停，剩余{ $slot0 }{ $value0 }{ $slot1 }分钟
 
 macos.desktopshellmodel.pauseduntilyouresume = 已暂停，直到你继续
 
@@ -987,10 +971,6 @@ macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = solstone 应用�
 macos.desktopshellmodel.settingup = 正在设置
 
 macos.desktopshellmodel.since = { $value0 }，自{ $slot0 }{ $value1 }起
-
-macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }项正在同步
-
-macos.desktopshellmodel.syncpausedwaiting = 同步已暂停 ·{ $slot0 }{ $value0 }{ $slot1 }项等待
 
 macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = solstone 应用需要麦克风访问权限。
 
@@ -1003,8 +983,6 @@ macos.desktopshellmodel.tmuxisntinstalled = tmux 未安装。
 macos.desktopshellmodel.turnitonanytime = 你可以随时打开。
 
 macos.desktopshellmodel.updateready = 更新已就绪 · 退出并重新打开时会安装
-
-macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }项等待中
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = 此项开启时，solstone 应用从你的麦克风收下声音，全部进入你的 journal。
 
@@ -1172,8 +1150,6 @@ macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = 配对链接包
 
 macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = 配对链接包含无效的编码数据
 
-macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = 配对链接的数据长度无效：{ $slot0 }{ $value0 }{ $slot1 }字节
-
 macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = 配对链接的指纹类型不受支持：{ $slot0 }{ $value0 }
 
 macos.pairingcoordinator.pairinglinkismissingitscode = 配对链接缺少配对码
@@ -1237,8 +1213,6 @@ macos.screenshot.moreaboutthis = 更多说明
 macos.screenshot.nothingfrombeforetoday = 没有今天之前的内容
 
 macos.screenshot.ofinyourjournal = 你的 journal 里已有 { $done } / { $total }
-
-macos.screenshot.ofscreenshotsinyour = 你的 journal 里已有 { $done } / { $total } 张截图
 
 macos.screenshot.onlywhatthesolstone = 只有 solstone 应用能判断为截图的才会进来。
 
@@ -1580,8 +1554,6 @@ macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = 让它们保持运行
 
 macos.solstonelogsubsystem.theprivatenetwork = 专用网络
 
-macos.statushealthsummary.morewaiting = 还有{ $slot0 }{ $value0 } 项在等待
-
 macos.statushealthsummary.nothingislostsyncresumeswhenitsback = 内容没有丢失 · journal 恢复连接后会继续同步
 
 macos.statushealthsummary.nothingisreachingyourjournalyet = 还没有内容送到你的 journal
@@ -1666,8 +1638,6 @@ macos.ui.notchanged = 未更改
 
 macos.ui.nothingthismachas = 这台 mac 留着的内容没有通过这个链接送到那个 journal。你可能粘贴了错误的链接，或者有地方不对。重试，或联系我们，我们会帮忙。
 
-macos.ui.notonthismac.native = { $value0 }{ $slot0 }项还没在这台 mac 上
-
 macos.ui.obsidian = Obsidian
 
 macos.ui.obsidianison = Obsidian 开 · { $vaultname }
@@ -1677,10 +1647,6 @@ macos.ui.obsidianison2 = Obsidian 已开启
 macos.ui.obsidianispausedyour = Obsidian 已暂停。你的笔记在这台 mac 上等待。
 
 macos.ui.obsidianneedsattention = Obsidian 需要处理
-
-macos.ui.ofnotesinyour = 你的 journal 里已有 { $sent } / { $found } 条笔记
-
-macos.ui.over4mbnot.native = { $value0 }{ $slot0 }项超过 4 MB，未发送
 
 macos.ui.pairthisappwith = 将此应用与你的 journal 配对
 
@@ -1775,8 +1741,6 @@ macos.ui.viewdetails = 查看详细信息
 macos.ui.waiting = 等待：{ $answer }
 
 macos.ui.waitingforajournal = 正在等待 journal 更新。你的笔记在这台 mac 上等待。
-
-macos.ui.waitingtosync.native = { $value0 }{ $slot0 }项等待同步
 
 macos.ui.whatanswered = 应答方
 
@@ -2070,14 +2034,6 @@ macos.source.hours = { $count ->
    *[other] { $display } 小时
 }
 
-macos.pause.menuhours = 已暂停，还剩 { $hours } 小时
-
-macos.pause.menuhoursminutes = 已暂停，还剩 { $hours } 小时 { $minutes } 分钟
-
-macos.pause.menuminutes = 已暂停，还剩 { $minutes } 分钟
-
-macos.pause.menuseconds = 已暂停，还剩 { $seconds } 秒
-
 macos.pause.deckhours = { $count ->
    *[other] 已暂停，还剩 { $count } 小时
 }
@@ -2096,11 +2052,7 @@ macos.status.footerattention = { $count ->
 
 macos.status.deliveredempty = 最近添加到你的 journal { $relative } · 没有等待项
 
-macos.status.deliveredwaiting = 最近添加到你的 journal { $relative } · { $waiting } 项等待中
-
 macos.status.neverempty = 还没有添加 · 没有等待项
-
-macos.status.neverwaiting = 还没有添加 · { $waiting } 项等待中
 
 macos.about.displayappname = solstone macos 应用
 
@@ -2353,16 +2305,6 @@ macos.folders.two = { $first }、{ $second }
 macos.folders.many = { $count ->
    *[other] { $count } 个文件夹
 }
-
-macos.folders.split = { $on } 个已开启 · { $paused } 个已暂停
-
-macos.folders.tileprogress = { $folder } · 你的 journal 里已有 { $done } / { $total }
-
-macos.folders.pageprogress = 你的 journal 里已有 { $done } / { $total } 项
-
-macos.folders.waiting = { $count } 项等待同步
-
-macos.folders.waitingfolder = { $folder } · { $count } 项等待同步
 
 macos.folders.unpaired = 更改会在这台 mac 上等待，直到你连接 journal。
 
@@ -2905,8 +2847,6 @@ macos.photos.tile.scanning = 正在扫描你的图库…
 
 macos.photos.tile.choose = 已扫描。打开你的 journal 选择要导入的内容。
 
-macos.photos.tile.progress = 已检查 { $done } / { $total }
-
 macos.photos.tile.paused = 已暂停。不会有照片进来。
 
 macos.photos.tile.albumcheck = 照片同步已停止。检查是否有 solstone 更新。
@@ -2929,13 +2869,9 @@ macos.photos.hint.scan = 扫描你的照片图库详细信息，方便你打开 
 
 macos.photos.page.scanning.starting = 正在扫描你的图库…仅扫描详细信息，尚未导入任何照片。
 
-macos.photos.page.scanning.progress = 正在扫描 { $checked } / { $total } 项…仅扫描详细信息，尚未导入任何照片。
-
 macos.photos.page.scandone = 扫描完成。在你到 journal 里选择追溯范围之前，不会有照片进来。
 
 macos.photos.action.choose = 选择要导入的内容
-
-macos.photos.page.progress = 已检查 { $done } / { $total } 张照片
 
 macos.photos.page.steady.widen = 已是最新。可在你的 journal 里扩大范围、查看排除数量、暂停或关闭。
 

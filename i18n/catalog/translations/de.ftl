@@ -98,8 +98,6 @@ macos.app.cantreachyourjournalrightnow = dein Journal ist gerade nicht erreichba
 
 macos.app.cantsyncovertheinternetyet = der Abgleich über das Internet geht noch nicht
 
-macos.app.catchingupofsegments = holt auf · { $checked } von { $total } Segmenten
-
 macos.app.catchingupretryinganupload = holt auf · Hochladen wird erneut versucht
 
 macos.app.catchingupsendingthelatest = holt auf · das Neueste wird gesendet
@@ -773,10 +771,6 @@ macos.copy.tried = versucht { $last }
 
 macos.copy.triedand = versucht { $value } und { $last }
 
-macos.copy.yourjournalendedrequestsearlylast.native = dein Journal hat{ $slot0 }{ $value0 }{ $slot1 }Anfragen vorzeitig beendet · zuletzt{ $slot2 }{ $value1 }
-
-macos.copy.yourjournalturnedawayrequestsatits.native = dein Journal hat{ $slot0 }{ $value0 }{ $slot1 }Anfragen abgewiesen, weil sein Limit erreicht war · zuletzt{ $slot2 }{ $value1 }
-
 macos.dashboardlock.browser = im Browser geöffnete Seiten sind nur gesperrt, wenn du auch eine Journal-PIN festlegst.
 
 macos.dashboardlock.disable = Dashboard-Sperre hier ausschalten
@@ -1304,8 +1298,6 @@ macos.desktopshellmodel.checkforupdates = nach Aktualisierungen suchen…
 
 macos.desktopshellmodel.chooseavaulttostart = wähle einen Vault, um zu starten.
 
-macos.desktopshellmodel.confirmthemarkwaiting = mark bestätigen ·{ $slot0 }{ $value0 }{ $slot1 }ausstehend
-
 macos.desktopshellmodel.connected = verbunden
 
 macos.desktopshellmodel.goodafternoon = guten Tag
@@ -1328,8 +1320,6 @@ macos.desktopshellmodel.lessthanaminute = weniger als eine Minute
 
 macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = Mikrofonzugriff ist für die solstone-App aus.
 
-macos.desktopshellmodel.minago = vor { $value0 }{ $slot0 }min
-
 macos.desktopshellmodel.minutes.plural = { $count ->
     [one] 1 Minute
    *[other] { $display } Minuten
@@ -1346,8 +1336,6 @@ macos.desktopshellmodel.nothingyet = noch nichts
 
 macos.desktopshellmodel.notreachingyourjournalrightnow = dein Journal gerade nicht erreichbar
 
-macos.desktopshellmodel.offlinewaiting = offline ·{ $slot0 }{ $value0 }{ $slot1 }ausstehend
-
 macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = auf den Websites, die du erlaubst, nimmt die solstone-Erweiterung den Text und das grobe Layout der Seite entgegen, und alles davon geht in dein Journal.
 
 macos.desktopshellmodel.opensettings = Einstellungen öffnen
@@ -1359,11 +1347,7 @@ macos.desktopshellmodel.pages.plural = { $count ->
 
 macos.desktopshellmodel.pairagain = erneut koppeln
 
-macos.desktopshellmodel.pairagainwaiting = erneut koppeln ·{ $slot0 }{ $value0 }{ $slot1 }ausstehend
-
 macos.desktopshellmodel.pausedlessthanaminuteleft = pausiert, weniger als eine Minute übrig
-
-macos.desktopshellmodel.pausedminleft = pausiert,{ $slot0 }{ $value0 }{ $slot1 }min übrig
 
 macos.desktopshellmodel.pauseduntilyouresume = pausiert, bis du fortsetzt
 
@@ -1374,10 +1358,6 @@ macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = Bildschirmaufnah
 macos.desktopshellmodel.settingup = wird eingerichtet
 
 macos.desktopshellmodel.since = { $value0 }, seit{ $slot0 }{ $value1 }
-
-macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }im Abgleich
-
-macos.desktopshellmodel.syncpausedwaiting = Abgleich pausiert ·{ $slot0 }{ $value0 }{ $slot1 }ausstehend
 
 macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = die solstone-App braucht Mikrofonzugriff.
 
@@ -1390,8 +1370,6 @@ macos.desktopshellmodel.tmuxisntinstalled = tmux ist nicht installiert.
 macos.desktopshellmodel.turnitonanytime = schalte es jederzeit ein.
 
 macos.desktopshellmodel.updateready = Aktualisierung bereit · wird beim Beenden und erneuten Öffnen der App installiert
-
-macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }ausstehend
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = solange das an ist, nimmt die solstone-App Ton von deinen Mikrofonen entgegen, und all das geht in dein Journal.
 
@@ -1715,8 +1693,6 @@ macos.folders.overlapoverride = diesen Ordner trotzdem verwenden
 
 macos.folders.overlapscreenshots = deinem Ordner für Bildschirmfotos ({ $name })
 
-macos.folders.pageprogress = { $done } von { $total } Elementen in deinem Journal
-
 macos.folders.pausedfolder = du hast den Abgleich für diesen Ordner pausiert. Änderungen warten auf diesem Mac, bis du den Abgleich fortsetzt.
 
 macos.folders.pausedmac = Änderungen warten auf diesem Mac.
@@ -1765,21 +1741,13 @@ macos.folders.removeheading = { $folder } aus der solstone-App entfernen?
 
 macos.folders.scopenote = Unterordner sind inbegriffen. Downloads werden erst nach Abschluss berücksichtigt. Versteckte Dateien werden übersprungen.
 
-macos.folders.split = { $on } an · { $paused } pausiert
-
 macos.folders.stays = was schon in deinem Journal ist, bleibt dort, wenn du eine Datei aus dem Ordner löschst, pausierst oder die Quelle ausschaltest.
-
-macos.folders.tileprogress = { $folder } · { $done } von { $total } in deinem Journal
 
 macos.folders.two = { $first }, { $second }
 
 macos.folders.unpaired = Änderungen warten auf diesem Mac, bis du ein Journal verbindest.
 
 macos.folders.unreadable = { $folder } kann nicht gelesen werden.
-
-macos.folders.waiting = { $count } auf den Abgleich wartend
-
-macos.folders.waitingfolder = { $folder } · { $count } auf den Abgleich wartend
 
 macos.folders.whatcomesin = was übernommen wird
 
@@ -1903,8 +1871,6 @@ macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = der Kopplungsli
 
 macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = der Kopplungslink enthält ungültige kodierte Daten
 
-macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = ungültige Datenlänge des Kopplungslinks:{ $slot0 }{ $value0 }{ $slot1 }Byte
-
 macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = der Fingerabdrucktyp des Kopplungslinks wird nicht unterstützt:{ $slot0 }{ $value0 }
 
 macos.pairingcoordinator.pairinglinkismissingitscode = dem Kopplungslink fehlt der Code
@@ -1938,14 +1904,6 @@ macos.pause.deckhoursminutes = { $count ->
     [one] pausiert, noch 1 Stunde { $minutes } min
    *[other] pausiert, noch { $count } Stunden { $minutes } min
 }
-
-macos.pause.menuhours = pausiert, noch { $hours } h
-
-macos.pause.menuhoursminutes = pausiert, noch { $hours } h { $minutes } min
-
-macos.pause.menuminutes = pausiert, noch { $minutes } min
-
-macos.pause.menuseconds = pausiert, noch { $seconds } s
 
 macos.pausemanager.hrs = { $value0 }{ $slot0 }h
 
@@ -1991,8 +1949,6 @@ macos.screenshot.moreaboutthis = mehr dazu
 macos.screenshot.nothingfrombeforetoday = nichts von vor heute
 
 macos.screenshot.ofinyourjournal = { $done } von { $total } in deinem Journal
-
-macos.screenshot.ofscreenshotsinyour = { $done } von { $total } Bildschirmfotos in deinem Journal
 
 macos.screenshot.onlywhatthesolstone = es kommt nur herein, was die solstone-App als Bildschirmfoto erkennt.
 
@@ -2406,8 +2362,6 @@ macos.sources.statuspaused = pausiert · { $sources }
 
 macos.status.deliveredempty = zuletzt deinem Journal hinzugefügt { $relative } · nichts wartet
 
-macos.status.deliveredwaiting = zuletzt deinem Journal hinzugefügt { $relative } · { $waiting } warten
-
 macos.status.footerattention = { $count ->
     [one] alles bleibt auf diesem Mac · Berechtigungen brauchen Aufmerksamkeit · 1 Mikrofon
    *[other] alles bleibt auf diesem Mac · Berechtigungen brauchen Aufmerksamkeit · { $count } Mikrofone
@@ -2420,14 +2374,10 @@ macos.status.footergranted = { $count ->
 
 macos.status.neverempty = noch nichts hinzugefügt · nichts wartet
 
-macos.status.neverwaiting = noch nichts hinzugefügt · { $waiting } wartet
-
 macos.status.relinkwaiting = { $count ->
     [one] { $count } Segment wartet auf diesem Mac. verknüpfe erneut in den Einstellungen des Journals, um den Abgleich fortzusetzen.
    *[other] { $count } Segmente warten auf diesem Mac. verknüpfe erneut in den Einstellungen des Journals, um den Abgleich fortzusetzen.
 }
-
-macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }weitere warten
 
 macos.statushealthsummary.nothingislostsyncresumeswhenitsback = nichts geht verloren · der Abgleich wird fortgesetzt, sobald es wieder da ist
 
@@ -2545,8 +2495,6 @@ macos.ui.notchanged = unverändert
 
 macos.ui.nothingthismachas = nichts, was dieser Mac gespeichert hat, wurde über diesen Link an das andere Journal gesendet. vielleicht hast du den falschen Link eingefügt oder etwas stimmt nicht. versuch es noch einmal oder melde dich bei uns. wir helfen dir.
 
-macos.ui.notonthismac.native = { $value0 }{ $slot0 }noch nicht auf diesem Mac
-
 macos.ui.obsidian = Obsidian
 
 macos.ui.obsidianison = Obsidian ist an · { $vaultname }
@@ -2556,10 +2504,6 @@ macos.ui.obsidianison2 = Obsidian ist an
 macos.ui.obsidianispausedyour = Obsidian ist pausiert. deine Notizen warten auf diesem Mac.
 
 macos.ui.obsidianneedsattention = Obsidian braucht Aufmerksamkeit
-
-macos.ui.ofnotesinyour = { $sent } von { $found } Notizen in deinem Journal
-
-macos.ui.over4mbnot.native = { $value0 }{ $slot0 }über 4 MB, nicht gesendet
 
 macos.ui.pairthisappwith = kopple diese App mit deinem Journal
 
@@ -2654,8 +2598,6 @@ macos.ui.viewdetails = Details anzeigen
 macos.ui.waiting = wartet: { $answer }
 
 macos.ui.waitingforajournal = wartet auf eine Aktualisierung des Journals. deine Notizen warten auf diesem Mac.
-
-macos.ui.waitingtosync.native = { $value0 }{ $slot0 }wartet auf den Abgleich
 
 macos.ui.whatanswered = was geantwortet hat
 
@@ -2996,8 +2938,6 @@ macos.photos.tile.scanning = deine Fotomediathek wird geprüft…
 
 macos.photos.tile.choose = geprüft. öffne dein Journal, um zu wählen, was hereinkommt.
 
-macos.photos.tile.progress = { $done } von { $total } geprüft
-
 macos.photos.tile.paused = pausiert. es kommen keine Fotos herein.
 
 macos.photos.tile.albumcheck = Fotoabgleich beendet. suche nach einer Aktualisierung für solstone.
@@ -3020,13 +2960,9 @@ macos.photos.hint.scan = prüft die Details deiner Fotomediathek, damit du dein 
 
 macos.photos.page.scanning.starting = deine Fotomediathek wird geprüft… nur Details, noch keine Fotos übernommen.
 
-macos.photos.page.scanning.progress = Prüfung läuft: { $checked } von { $total } Elementen… nur Details, noch keine Fotos übernommen.
-
 macos.photos.page.scandone = Prüfung abgeschlossen. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit zurück.
 
 macos.photos.action.choose = wählen, was hereinkommt
-
-macos.photos.page.progress = { $done } von { $total } Fotos geprüft
 
 macos.photos.page.steady.widen = auf dem neuesten Stand. in deinem Journal kannst du den Zeitraum erweitern, die Anzahl ausgelassener Fotos ansehen, pausieren oder ausschalten.
 

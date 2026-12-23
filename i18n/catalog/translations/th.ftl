@@ -98,8 +98,6 @@ macos.app.cantreachyourjournalrightnow = ตอนนี้เชื่อมต
 
 macos.app.cantsyncovertheinternetyet = ยังซิงก์ผ่านอินเทอร์เน็ตไม่ได้
 
-macos.app.catchingupofsegments = กำลังตามให้ทัน · { $checked } จาก { $total } ช่วง
-
 macos.app.catchingupretryinganupload = กำลังตามให้ทัน · กำลังลองอัปโหลดอีกครั้ง
 
 macos.app.catchingupsendingthelatest = กำลังตามให้ทัน · กำลังส่งข้อมูลล่าสุด
@@ -768,10 +766,6 @@ macos.copy.tried = ลอง { $last } แล้ว
 
 macos.copy.triedand = ลอง { $value } และ { $last } แล้ว
 
-macos.copy.yourjournalendedrequestsearlylast.native = journal ของคุณจบคำขอก่อนเวลา{ $slot0 }{ $value0 }{ $slot1 }รายการ · ล่าสุด{ $slot2 }{ $value1 }
-
-macos.copy.yourjournalturnedawayrequestsatits.native = journal ของคุณปฏิเสธคำขอเมื่อถึงขีดจำกัด{ $slot0 }{ $value0 }{ $slot1 }รายการ · ล่าสุด{ $slot2 }{ $value1 }
-
 macos.dashboardlock.browser = หน้าที่เปิดในเบราว์เซอร์จะล็อกก็ต่อเมื่อคุณตั้ง PIN ของ journal ไว้ด้วย
 
 macos.dashboardlock.disable = ปิดการล็อกแดชบอร์ดบน mac เครื่องนี้
@@ -1291,8 +1285,6 @@ macos.desktopshellmodel.checkforupdates = ตรวจสอบการอั�
 
 macos.desktopshellmodel.chooseavaulttostart = เลือก vault เพื่อเริ่ม
 
-macos.desktopshellmodel.confirmthemarkwaiting = ยืนยันเครื่องหมาย ·{ $slot0 }{ $value0 }{ $slot1 }รายการรออยู่
-
 macos.desktopshellmodel.connected = เชื่อมต่อแล้ว
 
 macos.desktopshellmodel.goodafternoon = สวัสดีตอนบ่าย
@@ -1313,8 +1305,6 @@ macos.desktopshellmodel.lessthanaminute = ไม่ถึง 1 นาที
 
 macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = สิทธิ์ไมโครโฟนของแอป solstone ปิดอยู่
 
-macos.desktopshellmodel.minago = { $value0 }{ $slot0 }นาทีที่แล้ว
-
 macos.desktopshellmodel.minutes.plural = { $count ->
    *[other] { $display } นาที
 }
@@ -1329,8 +1319,6 @@ macos.desktopshellmodel.nothingyet = ยังไม่มี
 
 macos.desktopshellmodel.notreachingyourjournalrightnow = ตอนนี้ยังส่งไม่ถึง journal ของคุณ
 
-macos.desktopshellmodel.offlinewaiting = ออฟไลน์ ·{ $slot0 }{ $value0 }{ $slot1 }รายการรออยู่
-
 macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = บนเว็บไซต์ที่คุณอนุญาต ส่วนขยาย solstone จะรับข้อความและเค้าโครงคร่าว ๆ ของหน้าเว็บ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
 
 macos.desktopshellmodel.opensettings = เปิดการตั้งค่า
@@ -1341,11 +1329,7 @@ macos.desktopshellmodel.pages.plural = { $count ->
 
 macos.desktopshellmodel.pairagain = จับคู่อีกครั้ง
 
-macos.desktopshellmodel.pairagainwaiting = จับคู่อีกครั้ง ·{ $slot0 }{ $value0 }{ $slot1 }รายการรออยู่
-
 macos.desktopshellmodel.pausedlessthanaminuteleft = พักอยู่ เหลือไม่ถึง 1 นาที
-
-macos.desktopshellmodel.pausedminleft = พักไว้ เหลือ{ $slot0 }{ $value0 }{ $slot1 }นาที
 
 macos.desktopshellmodel.pauseduntilyouresume = พักอยู่จนกว่าคุณจะทำต่อ
 
@@ -1356,10 +1340,6 @@ macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = สิทธิ�
 macos.desktopshellmodel.settingup = กำลังตั้งค่า
 
 macos.desktopshellmodel.since = { $value0 } ตั้งแต่{ $slot0 }{ $value1 }
-
-macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }รายการกำลังซิงก์
-
-macos.desktopshellmodel.syncpausedwaiting = พักการซิงก์ไว้ ·{ $slot0 }{ $value0 }{ $slot1 }รายการรออยู่
 
 macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = แอป solstone ต้องใช้สิทธิ์ไมโครโฟน
 
@@ -1372,8 +1352,6 @@ macos.desktopshellmodel.tmuxisntinstalled = ยังไม่ได้ติด
 macos.desktopshellmodel.turnitonanytime = คุณเปิดใช้ได้ทุกเมื่อ
 
 macos.desktopshellmodel.updateready = การอัปเดตพร้อมแล้ว · จะติดตั้งเมื่อปิดแล้วเปิดแอปอีกครั้ง
-
-macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }รายการรออยู่
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = เมื่อเปิดไว้ แอป solstone จะรับเสียงจากไมโครโฟนของคุณ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
 
@@ -1657,8 +1635,6 @@ macos.folders.overlapoverride = ใช้โฟลเดอร์นี้ต่
 
 macos.folders.overlapscreenshots = โฟลเดอร์ภาพหน้าจอของคุณ ({ $name })
 
-macos.folders.pageprogress = { $done } จาก { $total } รายการอยู่ใน journal ของคุณ
-
 macos.folders.pausedfolder = คุณพักการซิงก์ของโฟลเดอร์นี้ไว้ การเปลี่ยนแปลงจะรอบน mac เครื่องนี้จนกว่าคุณจะให้ซิงก์ต่อ
 
 macos.folders.pausedmac = การเปลี่ยนแปลงจะรอบน mac เครื่องนี้
@@ -1699,21 +1675,13 @@ macos.folders.removeheading = นำ { $folder } ออกจากแอป sol
 
 macos.folders.scopenote = รวมโฟลเดอร์ย่อย ไฟล์ที่ยังดาวน์โหลดไม่เสร็จจะรอจนกว่าจะดาวน์โหลดเสร็จ ระบบจะข้ามไฟล์ที่ซ่อนอยู่
 
-macos.folders.split = เปิด { $on } · พักอยู่ { $paused }
-
 macos.folders.stays = สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่แม้คุณจะลบไฟล์จากโฟลเดอร์ พัก หรือปิดการตั้งค่านี้
-
-macos.folders.tileprogress = { $folder } · { $done } จาก { $total } รายการอยู่ใน journal ของคุณ
 
 macos.folders.two = { $first }, { $second }
 
 macos.folders.unpaired = การเปลี่ยนแปลงจะรอบน mac เครื่องนี้จนกว่าจะเชื่อมต่อ journal
 
 macos.folders.unreadable = อ่าน { $folder } ไม่ได้
-
-macos.folders.waiting = รอซิงก์ { $count } รายการ
-
-macos.folders.waitingfolder = { $folder } · รอซิงก์ { $count } รายการ
 
 macos.folders.whatcomesin = ข้อมูลที่จะรับ
 
@@ -1837,8 +1805,6 @@ macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = ลิงก์
 
 macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = ลิงก์จับคู่มีข้อมูลที่เข้ารหัสไม่ถูกต้อง
 
-macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = ความยาวข้อมูลในลิงก์จับคู่ไม่ถูกต้อง:{ $slot0 }{ $value0 }{ $slot1 }ไบต์
-
 macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = ไม่รองรับประเภทลายนิ้วมือของคีย์ในลิงก์จับคู่:{ $slot0 }{ $value0 }
 
 macos.pairingcoordinator.pairinglinkismissingitscode = ลิงก์จับคู่ไม่มีรหัส
@@ -1870,14 +1836,6 @@ macos.pause.deckhours = { $count ->
 macos.pause.deckhoursminutes = { $count ->
    *[other] พักไว้ เหลือ { $count } ชม. { $minutes } นาที
 }
-
-macos.pause.menuhours = พักไว้ เหลือ { $hours } ชม.
-
-macos.pause.menuhoursminutes = พักไว้ เหลือ { $hours } ชม. { $minutes } นาที
-
-macos.pause.menuminutes = พักอยู่ เหลือ { $minutes } นาที
-
-macos.pause.menuseconds = พักไว้ เหลือ { $seconds } วินาที
 
 macos.pausemanager.hrs = { $value0 }{ $slot0 }ชม.
 
@@ -1922,8 +1880,6 @@ macos.screenshot.moreaboutthis = ข้อมูลเพิ่มเติม
 macos.screenshot.nothingfrombeforetoday = ไม่รวมข้อมูลก่อนวันนี้
 
 macos.screenshot.ofinyourjournal = { $done } จาก { $total } รายการอยู่ใน journal ของคุณ
-
-macos.screenshot.ofscreenshotsinyour = ภาพหน้าจอ { $done } จาก { $total } รูปอยู่ใน journal ของคุณ
 
 macos.screenshot.onlywhatthesolstone = แอป solstone จะรับเฉพาะไฟล์ที่ระบุได้ว่าเป็นภาพหน้าจอ
 
@@ -2331,8 +2287,6 @@ macos.sources.statuspaused = พักไว้ · { $sources }
 
 macos.status.deliveredempty = เพิ่มใน journal ของคุณล่าสุด { $relative } · ไม่มีรายการรอ
 
-macos.status.deliveredwaiting = เพิ่มใน journal ของคุณล่าสุด { $relative } · มี { $waiting } รายการรออยู่
-
 macos.status.footerattention = { $count ->
    *[other] ทุกอย่างอยู่บน mac เครื่องนี้ · ต้องตรวจสอบสิทธิ์ · ไมโครโฟน { $count } ตัว
 }
@@ -2343,13 +2297,9 @@ macos.status.footergranted = { $count ->
 
 macos.status.neverempty = ยังไม่ได้เพิ่มอะไร · ไม่มีรายการรอ
 
-macos.status.neverwaiting = ยังไม่ได้เพิ่มอะไร · มี { $waiting } รายการรออยู่
-
 macos.status.relinkwaiting = { $count ->
    *[other] มี { $count } ช่วงรออยู่บน mac เครื่องนี้ จับคู่ใหม่ในการตั้งค่า journal เพื่อซิงก์ต่อ
 }
-
-macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }รายการรอเพิ่ม
 
 macos.statushealthsummary.nothingislostsyncresumeswhenitsback = ไม่มีข้อมูลสูญหาย · จะซิงก์ต่อเมื่อกลับมา
 
@@ -2461,8 +2411,6 @@ macos.ui.notchanged = ไม่ได้เปลี่ยน
 
 macos.ui.nothingthismachas = สิ่งที่ mac เครื่องนี้เก็บไว้ไม่ได้ถูกส่งไปยัง journal นั้นผ่านลิงก์นี้ คุณอาจวางลิงก์ผิดหรือมีบางอย่างผิดปกติ ลองอีกครั้งหรือติดต่อเราเพื่อขอความช่วยเหลือ
 
-macos.ui.notonthismac.native = { $value0 }{ $slot0 }รายการยังไม่อยู่บน mac เครื่องนี้
-
 macos.ui.obsidian = Obsidian
 
 macos.ui.obsidianison = เปิด Obsidian อยู่ · { $vaultname }
@@ -2472,10 +2420,6 @@ macos.ui.obsidianison2 = เปิด Obsidian อยู่
 macos.ui.obsidianispausedyour = พัก Obsidian ไว้ โน้ตของคุณจะรอบน mac เครื่องนี้
 
 macos.ui.obsidianneedsattention = ต้องตรวจสอบ Obsidian
-
-macos.ui.ofnotesinyour = โน้ต { $sent } จาก { $found } รายการอยู่ใน journal ของคุณ
-
-macos.ui.over4mbnot.native = { $value0 }{ $slot0 }รายการใหญ่กว่า 4 MB ยังไม่ได้ส่ง
 
 macos.ui.pairthisappwith = จับคู่แอปนี้กับ journal ของคุณ
 
@@ -2570,8 +2514,6 @@ macos.ui.viewdetails = ดูรายละเอียด
 macos.ui.waiting = กำลังรอ: { $answer }
 
 macos.ui.waitingforajournal = กำลังรอการอัปเดต journal โน้ตของคุณจะรอบน mac เครื่องนี้
-
-macos.ui.waitingtosync.native = { $value0 }{ $slot0 }รายการรอซิงก์
 
 macos.ui.whatanswered = สิ่งที่ตอบกลับ
 
@@ -2905,8 +2847,6 @@ macos.photos.tile.scanning = กำลังสแกนคลังรูปภ
 
 macos.photos.tile.choose = สแกนแล้ว เปิด journal ของคุณเพื่อเลือกสิ่งที่จะนำเข้า
 
-macos.photos.tile.progress = ตรวจสอบแล้ว { $done } จาก { $total } รายการ
-
 macos.photos.tile.paused = พักอยู่ ไม่มีรูปภาพเข้ามา
 
 macos.photos.tile.albumcheck = หยุดซิงก์รูปภาพแล้ว ตรวจสอบการอัปเดต solstone
@@ -2929,13 +2869,9 @@ macos.photos.hint.scan = สแกนรายละเอียดคลัง�
 
 macos.photos.page.scanning.starting = กำลังสแกนคลังรูปภาพของคุณ… เฉพาะรายละเอียด ยังไม่ได้นำเข้ารูปภาพ
 
-macos.photos.page.scanning.progress = กำลังสแกน { $checked } จาก { $total } รายการ… เฉพาะรายละเอียด ยังไม่ได้นำเข้ารูปภาพ
-
 macos.photos.page.scandone = สแกนเสร็จแล้ว จะไม่มีรูปภาพเข้ามาจนกว่าคุณจะเลือกช่วงย้อนหลังใน journal ของคุณ
 
 macos.photos.action.choose = เลือกสิ่งที่จะนำเข้า
-
-macos.photos.page.progress = ตรวจสอบแล้ว { $done } จาก { $total } รูป
 
 macos.photos.page.steady.widen = เป็นปัจจุบันแล้ว ขยายช่วง ดูจำนวนที่เว้นไว้ พัก หรือปิดได้ใน journal ของคุณ
 

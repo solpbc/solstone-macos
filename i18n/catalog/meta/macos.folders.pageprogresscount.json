@@ -1,0 +1,31 @@
+{
+  "description": "How far one folder's files have got, on the folder's page. The count is the total, and the word for items agrees with it.",
+  "context": "the solstone app on macOS, folders source UI.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    },
+    {
+      "name": "done",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "904011cc883ca320194f8eb14b03eb1948e6ec815d82094a8cfb8af35608a37d",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

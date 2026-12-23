@@ -66,8 +66,6 @@ macos.app.cantreachyourjournalrightnow = não é possível conectar ao seu diár
 
 macos.app.cantsyncovertheinternetyet = ainda não é possível sincronizar pela internet
 
-macos.app.catchingupofsegments = pondo em dia · { $checked } de { $total } segmentos
-
 macos.app.catchingupretryinganupload = pondo em dia · tentando o envio de novo
 
 macos.app.catchingupsendingthelatest = pondo em dia · enviando o mais recente
@@ -1862,14 +1860,6 @@ macos.pause.deckhoursminutes = { $count ->
    *[other] em pausa, { $count } horas { $minutes } min restantes
 }
 
-macos.pause.menuhours = em pausa, tempo restante: { $hours } h
-
-macos.pause.menuhoursminutes = em pausa, tempo restante: { $hours } h { $minutes } min
-
-macos.pause.menuminutes = em pausa, tempo restante: { $minutes } min
-
-macos.pause.menuseconds = em pausa, tempo restante: { $seconds } s
-
 macos.pausemanager.hrs = { $value0 }{ $slot0 }h
 
 macos.pausemanager.hrsmins = { $value0 }{ $slot0 }h{ $slot1 }{ $value1 }{ $slot2 }min
@@ -1917,8 +1907,6 @@ macos.screenshot.moreaboutthis = mais sobre isto
 macos.screenshot.nothingfrombeforetoday = nada de antes de hoje
 
 macos.screenshot.ofinyourjournal = { $done } de { $total } no seu diário
-
-macos.screenshot.ofscreenshotsinyour = { $done } de { $total } capturas de tela no seu diário
 
 macos.screenshot.onlywhatthesolstone = só entra o que o app solstone consegue reconhecer como captura de tela.
 
@@ -2028,8 +2016,6 @@ macos.source.hours = { $count ->
 
 macos.status.deliveredempty = última adição ao seu diário { $relative } · nada em espera
 
-macos.status.deliveredwaiting = última adição ao seu diário { $relative } · { $waiting } em espera
-
 macos.status.footerattention = { $count ->
     [one] tudo fica neste mac · permissões precisam de atenção · { $count } microfone
     [many] tudo fica neste mac · permissões precisam de atenção · { $count } de microfones
@@ -2043,8 +2029,6 @@ macos.status.footergranted = { $count ->
 }
 
 macos.status.neverempty = nada adicionado ainda · nada em espera
-
-macos.status.neverwaiting = nada adicionado ainda · { $waiting } em espera
 
 macos.status.relinkwaiting = { $count ->
     [one] { $count } segmento aguardando neste mac. vincule de novo nas configurações do diário para retomar a sincronização.

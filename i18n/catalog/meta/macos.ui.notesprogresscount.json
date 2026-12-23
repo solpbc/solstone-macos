@@ -1,0 +1,31 @@
+{
+  "description": "How many of the vault's notes are in the journal so far. The count is the total, and the word for notes agrees with it.",
+  "context": "the solstone app on macOS, Obsidian source page. iPhone counterpart: ios.obsidian.notesprogresscount. Keep translations consistent.",
+  "surfaces": [
+    "copy"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    },
+    {
+      "name": "done",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "1ff609546f2fbdd5b6890186c3c02416b36cc9cbef79523c536d0dd404dfa319",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

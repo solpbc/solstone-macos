@@ -71,7 +71,8 @@ enum MacPhotosCopy {
 
     static func scanningProgress(checked: Int, total: Int, locale: Locale = .current) -> String {
         guard total > 0 else { return scanningStarting }
-        return MacStrings.macos_photos_page_scanning_progress(
+        return MacStrings.macos_photos_page_scanning_progresscount(
+            total,
             grouped(checked, locale: locale),
             grouped(total, locale: locale)
         )
@@ -81,8 +82,8 @@ enum MacPhotosCopy {
         let d = grouped(done, locale: locale)
         let n = grouped(total, locale: locale)
         return onPage
-            ? MacStrings.macos_photos_page_progress(d, n)
-            : MacStrings.macos_photos_tile_progress(d, n)
+            ? MacStrings.macos_photos_page_progresscount(total, d, n)
+            : MacStrings.macos_photos_tile_progresscount(total, d, n)
     }
 
     static func steadyLine(canWiden: Bool) -> String {

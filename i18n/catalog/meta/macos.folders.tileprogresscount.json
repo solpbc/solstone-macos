@@ -1,0 +1,35 @@
+{
+  "description": "How far one folder's files have got, on the folder tile. The count is how many files are in the journal so far; any verb or adjective agrees with it.",
+  "context": "the solstone app on macOS, folders source UI.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    },
+    {
+      "name": "folder",
+      "type": "string"
+    },
+    {
+      "name": "total",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "f30d5b7ce1eb5ba9be3427ae4ef32791b3f23cdb5b2827f24fbc98188b627903",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "description": "Sync is paused, then how many memories are waiting to sync. The verb agrees with that number of memories.",
+  "context": "the solstone app on macOS, journal status pill.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "597370a03b3d403335382d72afa77619c3b570a27ff9611a1d59042a8bbd85a1",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

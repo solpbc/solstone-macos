@@ -1,0 +1,27 @@
+{
+  "description": "How many seconds of the pause are left. The word for left agrees with 'seconds'.",
+  "context": "the solstone app on macOS, first line of the menu bar menu while paused.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "d6485506b11b648fdfe30f6e64b8ab76fabb1409769b040faae704f997b3d199",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

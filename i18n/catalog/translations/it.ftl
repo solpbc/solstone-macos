@@ -38,8 +38,6 @@ macos.app.cantreachyourjournalrightnow = non è possibile connettersi al tuo dia
 
 macos.app.cantsyncovertheinternetyet = non è ancora possibile sincronizzare via internet
 
-macos.app.catchingupofsegments = si sta aggiornando · { $checked } di { $total } segmenti
-
 macos.app.catchingupretryinganupload = si sta aggiornando · si ritenta un caricamento
 
 macos.app.catchingupsendingthelatest = si sta aggiornando · invio dei più recenti
@@ -718,10 +716,6 @@ macos.copy.tried = provato { $last }
 
 macos.copy.triedand = provato { $value } e { $last }
 
-macos.copy.yourjournalendedrequestsearlylast.native = il tuo diario ha chiuso{ $slot0 }{ $value0 }{ $slot1 }richieste prima del previsto · ultima volta:{ $slot2 }{ $value1 }
-
-macos.copy.yourjournalturnedawayrequestsatits.native = il tuo diario ha respinto{ $slot0 }{ $value0 }{ $slot1 }richieste perché aveva raggiunto il limite · ultima volta:{ $slot2 }{ $value1 }
-
 macos.desktop.shared.about.opensourcelocalfirst = open source, local-first.
 
 macos.desktop.shared.about.pendingsettingstab = diario
@@ -1114,8 +1108,6 @@ macos.desktopshellmodel.checkforupdates = cerca aggiornamenti…
 
 macos.desktopshellmodel.chooseavaulttostart = scegli un vault per iniziare.
 
-macos.desktopshellmodel.confirmthemarkwaiting = conferma la marca ·{ $slot0 }{ $value0 }{ $slot1 }in attesa
-
 macos.desktopshellmodel.connected = connesso
 
 macos.desktopshellmodel.goodafternoon = buon pomeriggio
@@ -1140,8 +1132,6 @@ macos.desktopshellmodel.lessthanaminute = meno di un minuto
 
 macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = l'accesso al microfono è disattivo per l'app di solstone.
 
-macos.desktopshellmodel.minago = { $value0 }{ $slot0 }min fa
-
 macos.desktopshellmodel.minutes.plural = { $count ->
     [one] 1 minuto
     [many] { $display } di minuti
@@ -1160,8 +1150,6 @@ macos.desktopshellmodel.nothingyet = ancora niente
 
 macos.desktopshellmodel.notreachingyourjournalrightnow = non si connette al tuo diario in questo momento
 
-macos.desktopshellmodel.offlinewaiting = non in linea ·{ $slot0 }{ $value0 }{ $slot1 }in attesa
-
 macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = sui siti che consenti, l'estensione di solstone prende il testo della pagina e la disposizione approssimativa, e tutto va nel tuo diario.
 
 macos.desktopshellmodel.opensettings = apri le impostazioni
@@ -1174,11 +1162,7 @@ macos.desktopshellmodel.pages.plural = { $count ->
 
 macos.desktopshellmodel.pairagain = abbina di nuovo
 
-macos.desktopshellmodel.pairagainwaiting = abbina di nuovo ·{ $slot0 }{ $value0 }{ $slot1 }in attesa
-
 macos.desktopshellmodel.pausedlessthanaminuteleft = in pausa, meno di un minuto rimasto
-
-macos.desktopshellmodel.pausedminleft = in pausa,{ $slot0 }{ $value0 }{ $slot1 }min rimasti
 
 macos.desktopshellmodel.pauseduntilyouresume = in pausa finché non riprendi
 
@@ -1189,10 +1173,6 @@ macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = la registrazione
 macos.desktopshellmodel.settingup = configurazione in corso
 
 macos.desktopshellmodel.since = { $value0 }, da{ $slot0 }{ $value1 }
-
-macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }in sincronizzazione
-
-macos.desktopshellmodel.syncpausedwaiting = sincronizzazione in pausa ·{ $slot0 }{ $value0 }{ $slot1 }in attesa
 
 macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = l'app di solstone ha bisogno dell'accesso al microfono.
 
@@ -1205,8 +1185,6 @@ macos.desktopshellmodel.tmuxisntinstalled = tmux non è installato.
 macos.desktopshellmodel.turnitonanytime = attivalo quando vuoi.
 
 macos.desktopshellmodel.updateready = aggiornamento pronto · si installa quando esci e riapri
-
-macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }in attesa
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = mentre questo è attivo, l'app di solstone prende il suono dai tuoi microfoni, e tutto va nel tuo diario.
 
@@ -1388,8 +1366,6 @@ macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = il link di abbi
 
 macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = il link di abbinamento contiene dati codificati non validi
 
-macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = la lunghezza dei dati del link di abbinamento non è valida:{ $slot0 }{ $value0 }{ $slot1 }byte
-
 macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = il tipo di impronta del link di abbinamento non è supportato:{ $slot0 }{ $value0 }
 
 macos.pairingcoordinator.pairinglinkismissingitscode = al link di abbinamento manca il codice
@@ -1425,14 +1401,6 @@ macos.pause.deckhoursminutes = { $count ->
     [many] in pausa, { $count } di ore { $minutes } min rimanenti
    *[other] in pausa, { $count } ore { $minutes } min rimanenti
 }
-
-macos.pause.menuhours = in pausa, { $hours } h rimaste
-
-macos.pause.menuhoursminutes = in pausa, { $hours } h { $minutes } min rimanenti
-
-macos.pause.menuminutes = in pausa, { $minutes } min rimasti
-
-macos.pause.menuseconds = in pausa, { $seconds } s rimasti
 
 macos.pausemanager.hrs = { $value0 }{ $slot0 }h
 
@@ -1479,8 +1447,6 @@ macos.screenshot.moreaboutthis = di più su questo
 macos.screenshot.nothingfrombeforetoday = nessuno screenshot precedente a oggi
 
 macos.screenshot.ofinyourjournal = { $done } di { $total } nel tuo diario
-
-macos.screenshot.ofscreenshotsinyour = { $done } di { $total } screenshot nel tuo diario
 
 macos.screenshot.onlywhatthesolstone = arriva solo ciò che l'app di solstone riconosce come screenshot.
 
@@ -1884,8 +1850,6 @@ macos.sources.statuspaused = in pausa · { $sources }
 
 macos.status.deliveredempty = ultima aggiunta al tuo diario { $relative } · niente in attesa
 
-macos.status.deliveredwaiting = ultima aggiunta al tuo diario { $relative } · { $waiting } in attesa
-
 macos.status.footerattention = { $count ->
     [one] tutto resta su questo mac · i permessi richiedono attenzione · 1 microfono
     [many] tutto resta su questo mac · i permessi richiedono attenzione · { $count } di microfoni
@@ -1900,15 +1864,11 @@ macos.status.footergranted = { $count ->
 
 macos.status.neverempty = ancora nessuna aggiunta · niente in attesa
 
-macos.status.neverwaiting = ancora nessuna aggiunta · { $waiting } in attesa
-
 macos.status.relinkwaiting = { $count ->
     [one] { $count } segmento in attesa su questo mac. ricollega nelle impostazioni del diario per riprendere la sincronizzazione.
     [many] { $count } di segmenti in attesa su questo mac. ricollega nelle impostazioni del diario per riprendere la sincronizzazione.
    *[other] { $count } segmenti in attesa su questo mac. ricollega nelle impostazioni del diario per riprendere la sincronizzazione.
 }
-
-macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }altri in attesa
 
 macos.statushealthsummary.nothingislostsyncresumeswhenitsback = non si perde niente · la sincronizzazione riprende quando il tuo diario torna disponibile
 
@@ -2032,8 +1992,6 @@ macos.ui.notchanged = invariato
 
 macos.ui.nothingthismachas = nulla di ciò che questo mac ha conservato è stato inviato a quel diario tramite questo link. potresti aver incollato il link sbagliato o potrebbe esserci un problema. riprova o contattaci per ricevere aiuto.
 
-macos.ui.notonthismac.native = { $value0 }{ $slot0 }non ancora su questo mac
-
 macos.ui.obsidian = Obsidian
 
 macos.ui.obsidianison = Obsidian è attivo · { $vaultname }
@@ -2043,10 +2001,6 @@ macos.ui.obsidianison2 = Obsidian è attivo
 macos.ui.obsidianispausedyour = Obsidian è in pausa. le tue note restano su questo mac in attesa dell'invio.
 
 macos.ui.obsidianneedsattention = Obsidian richiede attenzione
-
-macos.ui.ofnotesinyour = { $sent } di { $found } note nel tuo diario
-
-macos.ui.over4mbnot.native = { $value0 }{ $slot0 }oltre 4 MB, non inviate
 
 macos.ui.pairthisappwith = abbina questa app con il tuo diario
 
@@ -2141,8 +2095,6 @@ macos.ui.viewdetails = vedi i dettagli
 macos.ui.waiting = in attesa: { $answer }
 
 macos.ui.waitingforajournal = in attesa di un aggiornamento del diario. le tue note restano in attesa su questo mac.
-
-macos.ui.waitingtosync.native = { $value0 }{ $slot0 }in attesa di sincronizzazione
 
 macos.ui.whatanswered = che cosa ha risposto
 
@@ -2427,16 +2379,6 @@ macos.folders.many = { $count ->
     [many] { $count } di cartelle
    *[other] { $count } cartelle
     }
-
-macos.folders.split = { $on } attive · { $paused } in pausa
-
-macos.folders.tileprogress = { $folder } · { $done } su { $total } nel tuo diario
-
-macos.folders.pageprogress = { $done } elementi su { $total } nel tuo diario
-
-macos.folders.waiting = { $count } in attesa di sincronizzazione
-
-macos.folders.waitingfolder = { $folder } · { $count } in attesa di sincronizzazione
 
 macos.folders.unpaired = le modifiche restano in attesa su questo mac finché non connetti un diario.
 
@@ -3061,8 +3003,6 @@ macos.photos.tile.scanning = scansione della tua libreria in corso…
 
 macos.photos.tile.choose = scansione terminata. apri il tuo diario per scegliere cosa importare.
 
-macos.photos.tile.progress = { $done } su { $total } controllate
-
 macos.photos.tile.paused = in pausa. non stanno arrivando foto.
 
 macos.photos.tile.albumcheck = sincronizzazione delle foto interrotta. cerca un aggiornamento di solstone.
@@ -3085,13 +3025,9 @@ macos.photos.hint.scan = scansiona i dettagli della tua libreria foto così puoi
 
 macos.photos.page.scanning.starting = scansione della tua libreria in corso… solo dettagli, nessuna foto ancora importata.
 
-macos.photos.page.scanning.progress = scansione di { $checked } elementi su { $total } in corso… solo dettagli, nessuna foto ancora importata.
-
 macos.photos.page.scandone = scansione terminata. non arriva nessuna foto finché non scegli nel tuo diario fino a quando risalire.
 
 macos.photos.action.choose = scegli cosa importare
-
-macos.photos.page.progress = { $done } foto controllate su { $total }
 
 macos.photos.page.steady.widen = tutto aggiornato. amplia l'intervallo, vedi i conteggi delle esclusioni, metti in pausa o disattiva nel tuo diario.
 

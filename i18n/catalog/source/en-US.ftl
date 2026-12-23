@@ -18,7 +18,10 @@ macos.app.cantreachyourjournalrightnow = can't reach your journal right now
 
 macos.app.cantsyncovertheinternetyet = can't sync over the internet yet
 
-macos.app.catchingupofsegments = catching up · { $checked } of { $total } segments
+macos.app.catchingupcount = { $count ->
+    [one] catching up · { $checked } of { $count } segment
+   *[other] catching up · { $checked } of { $count } segments
+}
 
 macos.app.catchingupretryinganupload = catching up · retrying an upload
 
@@ -626,9 +629,15 @@ macos.copy.tried = tried { $last }
 
 macos.copy.triedand = tried { $value } and { $last }
 
-macos.copy.yourjournalendedrequestsearlylast.native = your journal ended{ $slot0 }{ $value0 }{ $slot1 }requests early · last{ $slot2 }{ $value1 }
+macos.copy.requestsendedearlycount = { $count ->
+    [one] your journal ended { $count } request early · last { $last }
+   *[other] your journal ended { $count } requests early · last { $last }
+}
 
-macos.copy.yourjournalturnedawayrequestsatits.native = your journal turned away{ $slot0 }{ $value0 }{ $slot1 }requests at its limit · last{ $slot2 }{ $value1 }
+macos.copy.requeststurnedawaycount = { $count ->
+    [one] your journal turned away { $count } request at its limit · last { $last }
+   *[other] your journal turned away { $count } requests at its limit · last { $last }
+}
 
 macos.desktop.shared.about.opensourcelocalfirst = open source, local-first.
 
@@ -941,7 +950,10 @@ macos.desktopshellmodel.checkforupdates = check for updates…
 
 macos.desktopshellmodel.chooseavaulttostart = choose a vault to start.
 
-macos.desktopshellmodel.confirmthemarkwaiting = confirm the mark ·{ $slot0 }{ $value0 }{ $slot1 }waiting
+macos.desktopshellmodel.confirmmarkcount = { $count ->
+    [one] confirm the mark · { $count } waiting
+   *[other] confirm the mark · { $count } waiting
+}
 
 macos.desktopshellmodel.connected = connected
 
@@ -955,15 +967,16 @@ macos.desktopshellmodel.lessthanaminute = less than a minute
 
 macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = microphone access is off for the solstone app.
 
-macos.desktopshellmodel.minago = { $value0 }{ $slot0 }min ago
-
 macos.desktopshellmodel.needsattention = { $value0 }{ $slot0 }needs attention
 
 macos.desktopshellmodel.nothingyet = nothing yet
 
 macos.desktopshellmodel.notreachingyourjournalrightnow = not reaching your journal right now
 
-macos.desktopshellmodel.offlinewaiting = offline ·{ $slot0 }{ $value0 }{ $slot1 }waiting
+macos.desktopshellmodel.offlinecount = { $count ->
+    [one] offline · { $count } waiting
+   *[other] offline · { $count } waiting
+}
 
 macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = on the sites you allow, the solstone extension takes in the page's text and rough layout, and all of it goes into your journal.
 
@@ -971,11 +984,12 @@ macos.desktopshellmodel.opensettings = open settings
 
 macos.desktopshellmodel.pairagain = pair again
 
-macos.desktopshellmodel.pairagainwaiting = pair again ·{ $slot0 }{ $value0 }{ $slot1 }waiting
+macos.desktopshellmodel.pairagaincount = { $count ->
+    [one] pair again · { $count } waiting
+   *[other] pair again · { $count } waiting
+}
 
 macos.desktopshellmodel.pausedlessthanaminuteleft = paused, less than a minute left
-
-macos.desktopshellmodel.pausedminleft = paused,{ $slot0 }{ $value0 }{ $slot1 }min left
 
 macos.desktopshellmodel.pauseduntilyouresume = paused until you resume
 
@@ -987,9 +1001,15 @@ macos.desktopshellmodel.settingup = setting up
 
 macos.desktopshellmodel.since = { $value0 }, since{ $slot0 }{ $value1 }
 
-macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }syncing
+macos.desktopshellmodel.syncingcount = { $count ->
+    [one] { $count } syncing
+   *[other] { $count } syncing
+}
 
-macos.desktopshellmodel.syncpausedwaiting = sync paused ·{ $slot0 }{ $value0 }{ $slot1 }waiting
+macos.desktopshellmodel.syncpausedcount = { $count ->
+    [one] sync paused · { $count } waiting
+   *[other] sync paused · { $count } waiting
+}
 
 macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = the solstone app needs microphone access.
 
@@ -1003,7 +1023,10 @@ macos.desktopshellmodel.turnitonanytime = turn it on any time.
 
 macos.desktopshellmodel.updateready = update ready · installs when you quit and reopen
 
-macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }waiting
+macos.desktopshellmodel.waitingcount = { $count ->
+    [one] { $count } waiting
+   *[other] { $count } waiting
+}
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = while this is on, the solstone app takes in sound from your microphones, and all of it goes into your journal.
 
@@ -1171,7 +1194,10 @@ macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = pairing link co
 
 macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = pairing link contains invalid encoded data
 
-macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = pairing link data length is invalid:{ $slot0 }{ $value0 }{ $slot1 }bytes
+macos.pairingcoordinator.pairinglinkbytecount = { $count ->
+    [one] pairing link data length is invalid: { $count } byte
+   *[other] pairing link data length is invalid: { $count } bytes
+}
 
 macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = pairing link fingerprint type is unsupported:{ $slot0 }{ $value0 }
 
@@ -1237,7 +1263,10 @@ macos.screenshot.nothingfrombeforetoday = nothing from before today
 
 macos.screenshot.ofinyourjournal = { $done } of { $total } in your journal
 
-macos.screenshot.ofscreenshotsinyour = { $done } of { $total } screenshots in your journal
+macos.screenshot.pageprogresscount = { $count ->
+    [one] { $done } of { $count } screenshot in your journal
+   *[other] { $done } of { $count } screenshots in your journal
+}
 
 macos.screenshot.onlywhatthesolstone = only what the solstone app can tell is a screenshot comes in.
 
@@ -1615,7 +1644,10 @@ macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = the helper that keeps
 
 macos.solstonelogsubsystem.theprivatenetwork = the private network
 
-macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }more waiting
+macos.statushealthsummary.morewaitingcount = { $count ->
+    [one] { $count } more waiting
+   *[other] { $count } more waiting
+}
 
 macos.statushealthsummary.nothingislostsyncresumeswhenitsback = nothing is lost · sync resumes when it's back
 
@@ -1701,7 +1733,10 @@ macos.ui.notchanged = not changed
 
 macos.ui.nothingthismachas = nothing this mac has kept went to that journal through this link. you may have pasted the wrong link, or something isn't right. try again, or reach us and we'll help.
 
-macos.ui.notonthismac.native = { $value0 }{ $slot0 }not on this mac yet
+macos.ui.notonthismaccount = { $count ->
+    [one] { $count } not on this mac yet
+   *[other] { $count } not on this mac yet
+}
 
 macos.ui.obsidian = Obsidian
 
@@ -1713,9 +1748,15 @@ macos.ui.obsidianispausedyour = Obsidian is paused. your notes wait on this mac.
 
 macos.ui.obsidianneedsattention = Obsidian needs attention
 
-macos.ui.ofnotesinyour = { $sent } of { $found } notes in your journal
+macos.ui.notesprogresscount = { $count ->
+    [one] { $done } of { $count } note in your journal
+   *[other] { $done } of { $count } notes in your journal
+}
 
-macos.ui.over4mbnot.native = { $value0 }{ $slot0 }over 4 MB, not sent
+macos.ui.toolargecount = { $count ->
+    [one] { $count } over 4 MB, not sent
+   *[other] { $count } over 4 MB, not sent
+}
 
 macos.ui.pairthisappwith = pair this app with your journal
 
@@ -1811,7 +1852,10 @@ macos.ui.waiting = waiting: { $answer }
 
 macos.ui.waitingforajournal = waiting for a journal update. your notes wait on this mac.
 
-macos.ui.waitingtosync.native = { $value0 }{ $slot0 }waiting to sync
+macos.ui.waitingtosynccount = { $count ->
+    [one] { $count } waiting to sync
+   *[other] { $count } waiting to sync
+}
 
 macos.ui.whatanswered = what answered
 
@@ -2128,13 +2172,25 @@ macos.source.hours = { $count ->
    *[other] { $display } hours
 }
 
-macos.pause.menuhours = paused, { $hours } hr left
+macos.pause.hoursleft = { $count ->
+    [one] paused, { $count } hr left
+   *[other] paused, { $count } hr left
+}
 
-macos.pause.menuhoursminutes = paused, { $hours } hr { $minutes } min left
+macos.pause.hoursminutesleft = { $count ->
+    [one] paused, { $count } hr { $minutes } min left
+   *[other] paused, { $count } hr { $minutes } min left
+}
 
-macos.pause.menuminutes = paused, { $minutes } min left
+macos.pause.minutesleft = { $count ->
+    [one] paused, { $count } min left
+   *[other] paused, { $count } min left
+}
 
-macos.pause.menuseconds = paused, { $seconds } sec left
+macos.pause.secondsleft = { $count ->
+    [one] paused, { $count } sec left
+   *[other] paused, { $count } sec left
+}
 
 macos.pause.deckhours = { $count ->
     [one] paused, 1 hour left
@@ -2158,11 +2214,17 @@ macos.status.footerattention = { $count ->
 
 macos.status.deliveredempty = last added to your journal { $relative } · nothing waiting
 
-macos.status.deliveredwaiting = last added to your journal { $relative } · { $waiting } waiting
+macos.status.deliveredwaitingcount = { $count ->
+    [one] last added to your journal { $relative } · { $count } waiting
+   *[other] last added to your journal { $relative } · { $count } waiting
+}
 
 macos.status.neverempty = nothing added yet · nothing waiting
 
-macos.status.neverwaiting = nothing added yet · { $waiting } waiting
+macos.status.neverwaitingcount = { $count ->
+    [one] nothing added yet · { $count } waiting
+   *[other] nothing added yet · { $count } waiting
+}
 
 macos.about.displayappname = solstone macos app
 
@@ -2441,15 +2503,35 @@ macos.folders.many = { $count ->
    *[other] { $count } folders
 }
 
-macos.folders.split = { $on } on · { $paused } paused
+macos.folders.oncount = { $count ->
+    [one] { $count } on
+   *[other] { $count } on
+}
 
-macos.folders.tileprogress = { $folder } · { $done } of { $total } in your journal
+macos.folders.pausedcount = { $count ->
+    [one] { $count } paused
+   *[other] { $count } paused
+}
 
-macos.folders.pageprogress = { $done } of { $total } items in your journal
+macos.folders.tileprogresscount = { $count ->
+    [one] { $folder } · { $count } of { $total } in your journal
+   *[other] { $folder } · { $count } of { $total } in your journal
+}
 
-macos.folders.waiting = { $count } waiting to sync
+macos.folders.pageprogresscount = { $count ->
+    [one] { $done } of { $count } item in your journal
+   *[other] { $done } of { $count } items in your journal
+}
 
-macos.folders.waitingfolder = { $folder } · { $count } waiting to sync
+macos.folders.waitingcount = { $count ->
+    [one] { $count } waiting to sync
+   *[other] { $count } waiting to sync
+}
+
+macos.folders.waitingfoldercount = { $count ->
+    [one] { $folder } · { $count } waiting to sync
+   *[other] { $folder } · { $count } waiting to sync
+}
 
 macos.folders.unpaired = changes wait on this mac until you connect a journal.
 
@@ -3029,7 +3111,10 @@ macos.photos.tile.scanning = scanning your library…
 
 macos.photos.tile.choose = scanned. open your journal to choose what comes in.
 
-macos.photos.tile.progress = { $done } of { $total } checked
+macos.photos.tile.progresscount = { $count ->
+    [one] { $done } of { $total } checked
+   *[other] { $done } of { $total } checked
+}
 
 macos.photos.tile.paused = paused. no photos are coming in.
 
@@ -3053,13 +3138,19 @@ macos.photos.hint.scan = scans your photo library details so you can open your j
 
 macos.photos.page.scanning.starting = scanning your library… details only, no photos brought in yet.
 
-macos.photos.page.scanning.progress = scanning { $checked } of { $total } items… details only, no photos brought in yet.
+macos.photos.page.scanning.progresscount = { $count ->
+    [one] scanning { $checked } of { $total } item… details only, no photos brought in yet.
+   *[other] scanning { $checked } of { $total } items… details only, no photos brought in yet.
+}
 
 macos.photos.page.scandone = scan finished. no photos come in until you choose how far back in your journal.
 
 macos.photos.action.choose = choose what comes in
 
-macos.photos.page.progress = { $done } of { $total } photos checked
+macos.photos.page.progresscount = { $count ->
+    [one] { $done } of { $total } photo checked
+   *[other] { $done } of { $total } photos checked
+}
 
 macos.photos.page.steady.widen = up to date. widen range, see left-out counts, pause, or turn off in your journal.
 

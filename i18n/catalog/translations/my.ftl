@@ -18,8 +18,6 @@ macos.app.cantreachyourjournalrightnow = ဂျာနယ်ကို ယခု �
 
 macos.app.cantsyncovertheinternetyet = အင်တာနက်မှ ထပ်တူညှိမရသေးပါ
 
-macos.app.catchingupofsegments = နောက်ကျသမျှ ဖြည့်နေ · အပိုင်း { $total } ခုအနက် { $checked } ခု
-
 macos.app.catchingupretryinganupload = နောက်ကျသမျှ ဖြည့်နေ · အပ်လုဒ် ပြန်စမ်းနေသည်
 
 macos.app.catchingupsendingthelatest = နောက်ကျသမျှ ဖြည့်နေ · နောက်ဆုံးရသမျှ ပို့နေသည်
@@ -626,10 +624,6 @@ macos.copy.tried = { $last } စမ်းခဲ့သည်
 
 macos.copy.triedand = { $value } နှင့် { $last } ကို စမ်းခဲ့သည်
 
-macos.copy.yourjournalendedrequestsearlylast.native = ဂျာနယ်က တောင်းဆိုချက်{ $slot0 }{ $value0 }{ $slot1 }ခုကို စောစီးစွာ ရပ်ခဲ့သည် · နောက်ဆုံး{ $slot2 }{ $value1 }
-
-macos.copy.yourjournalturnedawayrequestsatits.native = ဂျာနယ်က ကန့်သတ်ချက် ပြည့်ချိန်တွင် တောင်းဆိုချက်{ $slot0 }{ $value0 }{ $slot1 }ခုကို ငြင်းပယ်ခဲ့သည် · နောက်ဆုံး{ $slot2 }{ $value1 }
-
 macos.desktop.shared.about.opensourcelocalfirst = အရင်းကုဒ်ဖွင့်ထားပြီး စက်တွင်းလုပ်ဆောင်မှုကို ဦးစားပေးသည်။
 
 macos.desktop.shared.about.pendingsettingstab = ဂျာနယ်
@@ -942,8 +936,6 @@ macos.desktopshellmodel.checkforupdates = အပ်ဒိတ် ရှိမရ�
 
 macos.desktopshellmodel.chooseavaulttostart = စတင်ရန် vault တစ်ခု ရွေးပါ။
 
-macos.desktopshellmodel.confirmthemarkwaiting = အမှတ်အသား အတည်ပြု ·{ $slot0 }{ $value0 }{ $slot1 }ခု စောင့်နေသည်
-
 macos.desktopshellmodel.connected = ချိတ်ဆက်ထားသည်
 
 macos.desktopshellmodel.goodafternoon = နေ့လယ်ခင်း မင်္ဂလာပါ
@@ -956,15 +948,11 @@ macos.desktopshellmodel.lessthanaminute = တစ်မိနစ်အောက�
 
 macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = solstone အက်ပ်အတွက် မိုက်ခရိုဖုန်း အသုံးပြုခွင့် ပိတ်ထားသည်။
 
-macos.desktopshellmodel.minago = { $value0 }{ $slot0 }မိနစ်က
-
 macos.desktopshellmodel.needsattention = { $value0 }{ $slot0 }ကို စစ်ဆေးရန်လိုသည်
 
 macos.desktopshellmodel.nothingyet = မည်သည့်အရာမျှ မရှိသေးပါ
 
 macos.desktopshellmodel.notreachingyourjournalrightnow = ယခု ဂျာနယ်ထဲ မရောက်ပါ
-
-macos.desktopshellmodel.offlinewaiting = အော့ဖ်လိုင်း ·{ $slot0 }{ $value0 }{ $slot1 }ခု စောင့်နေသည်
 
 macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = ခွင့်ပြုထားသည့် ဝဘ်ဆိုက်များတွင် solstone အက်ပ်တိုးချဲ့ချက်က စာမျက်နှာပေါ်ရှိ စာသားနှင့် အကြမ်းဖျင်း အပြင်အဆင်ကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
 
@@ -972,11 +960,7 @@ macos.desktopshellmodel.opensettings = ဆက်တင်များ ဖွင�
 
 macos.desktopshellmodel.pairagain = ပြန်တွဲချိတ်
 
-macos.desktopshellmodel.pairagainwaiting = ထပ်တွဲချိတ် ·{ $slot0 }{ $value0 }{ $slot1 }ခု စောင့်နေသည်
-
 macos.desktopshellmodel.pausedlessthanaminuteleft = ခဏရပ်ထားသည်၊ တစ်မိနစ်အောက် ကျန်သည်
-
-macos.desktopshellmodel.pausedminleft = ခဏရပ်ထားသည်၊{ $slot0 }{ $value0 }{ $slot1 }မိနစ် ကျန်သည်
 
 macos.desktopshellmodel.pauseduntilyouresume = ပြန်မဆက်မချင်း ခဏရပ်ထားသည်
 
@@ -987,10 +971,6 @@ macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = solstone အက�
 macos.desktopshellmodel.settingup = စီစဉ်သတ်မှတ်နေသည်
 
 macos.desktopshellmodel.since = { $value1 } မှစ၍{ $slot0 }{ $value0 }
-
-macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }ခု ထပ်တူညှိနေသည်
-
-macos.desktopshellmodel.syncpausedwaiting = ထပ်တူညှိမှု ခဏရပ်ထား ·{ $slot0 }{ $value0 }{ $slot1 }ခု စောင့်နေသည်
 
 macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = solstone အက်ပ်အတွက် မိုက်ခရိုဖုန်း အသုံးပြုခွင့် လိုသည်။
 
@@ -1003,8 +983,6 @@ macos.desktopshellmodel.tmuxisntinstalled = tmux မထည့်သွင်း�
 macos.desktopshellmodel.turnitonanytime = အချိန်မရွေး ဖွင့်နိုင်သည်။
 
 macos.desktopshellmodel.updateready = အပ်ဒိတ် အဆင်သင့် · ပိတ်ပြီး ပြန်ဖွင့်ချိန်တွင် ထည့်သွင်းမည်
-
-macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }ခု စောင့်နေသည်
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = ယင်းကို ဖွင့်ထားစဉ် solstone အက်ပ်က မိုက်ခရိုဖုန်းများမှ အသံကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
 
@@ -1172,8 +1150,6 @@ macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = တွဲချ
 
 macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = တွဲချိတ်လင့်ခ်တွင် မမှန်ကန်သည့် ကုဒ်ပြောင်း အချက်အလက် ပါသည်
 
-macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = တွဲချိတ်လင့်ခ် အချက်အလက် အလျား မမှန်ပါ:{ $slot0 }{ $value0 }{ $slot1 }ဘိုက်
-
 macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = တွဲချိတ်လင့်ခ်၏ ဒစ်ဂျစ်တယ် လက်ဗွေ အမျိုးအစားကို မပံ့ပိုးပါ:{ $slot0 }{ $value0 }
 
 macos.pairingcoordinator.pairinglinkismissingitscode = တွဲချိတ်လင့်ခ်တွင် ကုဒ် မပါပါ
@@ -1237,8 +1213,6 @@ macos.screenshot.moreaboutthis = ဤအကြောင်း ပိုသိရ�
 macos.screenshot.nothingfrombeforetoday = ယနေ့ မတိုင်မီက မည်သည့်အရာမျှ မရှိပါ
 
 macos.screenshot.ofinyourjournal = { $total } အနက် { $done } ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်
-
-macos.screenshot.ofscreenshotsinyour = မျက်နှာပြင်ပုံ { $total } ပုံအနက် { $done } ပုံ သင့်ဂျာနယ်ထဲတွင် ရှိသည်
 
 macos.screenshot.onlywhatthesolstone = solstone အက်ပ်က မျက်နှာပြင်ပုံဟု ခွဲခြားနိုင်သည့် အရာကိုသာ လက်ခံသည်။
 
@@ -1580,8 +1554,6 @@ macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = ၎င်းတို
 
 macos.solstonelogsubsystem.theprivatenetwork = သီးသန့်ကွန်ရက်
 
-macos.statushealthsummary.morewaiting = နောက်ထပ်{ $slot0 }{ $value0 } ခု စောင့်နေသည်
-
 macos.statushealthsummary.nothingislostsyncresumeswhenitsback = ဘာမှ မပျောက်ပါ · ပြန်ရလာလျှင် ထပ်တူညှိခြင်း ဆက်လုပ်မည်
 
 macos.statushealthsummary.nothingisreachingyourjournalyet = ဂျာနယ်ထဲ ဘာမှ မရောက်သေးပါ
@@ -1666,8 +1638,6 @@ macos.ui.notchanged = မပြောင်းလဲခဲ့ပါ
 
 macos.ui.nothingthismachas = ဤ mac တွင် သိမ်းထားသည့် အရာတစ်ခုမျှ ဤလင့်ခ်မှတစ်ဆင့် ထိုဂျာနယ်ထဲ မရောက်ခဲ့ပါ။ လင့်ခ်မှား ကူးထည့်ထားနိုင်သည်၊ သို့မဟုတ် တစ်ခုခု အဆင်မပြေပါ။ ထပ်စမ်းပါ၊ သို့မဟုတ် အကူအညီရရန် ဆက်သွယ်ပါ။
 
-macos.ui.notonthismac.native = { $value0 }{ $slot0 }ခု ဤ mac ပေါ်တွင် မရှိသေးပါ
-
 macos.ui.obsidian = Obsidian
 
 macos.ui.obsidianison = Obsidian ဖွင့်ထားသည် · { $vaultname }
@@ -1677,10 +1647,6 @@ macos.ui.obsidianison2 = Obsidian ဖွင့်ထားသည်
 macos.ui.obsidianispausedyour = Obsidian ခဏရပ်ထားသည်။ မှတ်စုများ ဤ mac ပေါ်တွင် စောင့်နေသည်။
 
 macos.ui.obsidianneedsattention = Obsidian ကို စစ်ဆေးရန်လိုသည်
-
-macos.ui.ofnotesinyour = မှတ်စု { $found } ခုအနက် { $sent } ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်
-
-macos.ui.over4mbnot.native = { $value0 }{ $slot0 }ခု 4 MB ထက်ကြီး၍ မပို့ပါ
 
 macos.ui.pairthisappwith = ဤအက်ပ်ကို ဂျာနယ်နှင့် တွဲချိတ်
 
@@ -1775,8 +1741,6 @@ macos.ui.viewdetails = အသေးစိတ် ကြည့်
 macos.ui.waiting = စောင့်နေသည်: { $answer }
 
 macos.ui.waitingforajournal = ဂျာနယ် အပ်ဒိတ်ကို စောင့်နေသည်။ မှတ်စုများ ဤ mac ပေါ်တွင် စောင့်နေသည်။
-
-macos.ui.waitingtosync.native = { $value0 }{ $slot0 }ခု ထပ်တူညှိရန် စောင့်နေသည်
 
 macos.ui.whatanswered = တုံ့ပြန်ခဲ့သည့်အရာ
 
@@ -2089,14 +2053,6 @@ macos.source.hours =
        *[other] { $display } နာရီ
     }
 
-macos.pause.menuhours = ခဏရပ်ထားသည်၊ { $hours } နာရီ ကျန်သည်
-
-macos.pause.menuhoursminutes = ခဏရပ်ထားသည်၊ { $hours } နာရီ { $minutes } မိနစ် ကျန်သည်
-
-macos.pause.menuminutes = ခဏရပ်ထားသည်၊ { $minutes } မိနစ် ကျန်သည်
-
-macos.pause.menuseconds = ခဏရပ်ထားသည်၊ { $seconds } စက္ကန့် ကျန်သည်
-
 macos.pause.deckhours =
     { $count ->
        *[other] ခဏရပ်ထားသည်၊ { $count } နာရီ ကျန်သည်
@@ -2119,11 +2075,7 @@ macos.status.footerattention =
 
 macos.status.deliveredempty = ဂျာနယ်ထဲ နောက်ဆုံး ထည့်သွင်းမှု { $relative } · စောင့်နေသည့်အရာ မရှိပါ
 
-macos.status.deliveredwaiting = ဂျာနယ်ထဲ နောက်ဆုံး ထည့်သွင်းမှု { $relative } · { $waiting } ခု စောင့်နေသည်
-
 macos.status.neverempty = ဘာမှ မထည့်ရသေးပါ · စောင့်နေသည့်အရာ မရှိပါ
-
-macos.status.neverwaiting = ဘာမှ မထည့်ရသေးပါ · { $waiting } ခု စောင့်နေသည်
 
 macos.about.displayappname = macos အတွက် solstone အက်ပ်
 
@@ -2390,16 +2342,6 @@ macos.folders.many =
     { $count ->
        *[other] ဖိုင်တွဲ { $count } တွဲ
     }
-
-macos.folders.split = { $on } ခု ဖွင့်ထား · { $paused } ခု ခဏရပ်ထား
-
-macos.folders.tileprogress = { $folder } · { $total } ခုအနက် { $done } ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်
-
-macos.folders.pageprogress = { $total } ခုအနက် { $done } ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်
-
-macos.folders.waiting = { $count } ခု ထပ်တူညှိရန် စောင့်နေသည်
-
-macos.folders.waitingfolder = { $folder } · { $count } ခု ထပ်တူညှိရန် စောင့်နေသည်
 
 macos.folders.unpaired = ဂျာနယ်တစ်ခု မချိတ်မချင်း ပြောင်းလဲမှုများ ဤ mac ပေါ်တွင် စောင့်နေသည်။
 
@@ -2975,8 +2917,6 @@ macos.photos.tile.scanning = သင့်ဓာတ်ပုံစု စကင�
 
 macos.photos.tile.choose = စကင်ဖတ်ပြီး။ ဝင်လာမည့်အရာ ရွေးရန် သင့်ဂျာနယ်ကို ဖွင့်ပါ။
 
-macos.photos.tile.progress = { $total } ခုအနက် { $done } ခု စစ်ပြီး
-
 macos.photos.tile.paused = ခဏရပ်ထားသည်။ ဓာတ်ပုံ မဝင်ပါ။
 
 macos.photos.tile.albumcheck = ဓာတ်ပုံ ထပ်တူညှိမှု ရပ်သွားသည်။ solstone အပ်ဒိတ် ရှိမရှိ စစ်ဆေးပါ။
@@ -2999,13 +2939,9 @@ macos.photos.hint.scan = သင့်ဂျာနယ်ကို ဖွင့်
 
 macos.photos.page.scanning.starting = သင့်ဓာတ်ပုံစု စကင်ဖတ်နေသည်… အသေးစိတ်အချက်အလက်သာ ဖြစ်ပြီး ဓာတ်ပုံ မထည့်သွင်းရသေးပါ။
 
-macos.photos.page.scanning.progress = အရာ { $total } ခုအနက် { $checked } ခု စကင်ဖတ်နေသည်… အသေးစိတ်အချက်အလက်သာ ဖြစ်ပြီး ဓာတ်ပုံ မထည့်သွင်းရသေးပါ။
-
 macos.photos.page.scandone = စကင်ဖတ်ပြီး။ သင့်ဂျာနယ်တွင် မည်မျှနောက်ပြန်ယူမည်ကို မရွေးမချင်း ဓာတ်ပုံ မဝင်ပါ။
 
 macos.photos.action.choose = ဝင်လာမည့်အရာ ရွေးပါ
-
-macos.photos.page.progress = ဓာတ်ပုံ { $total } ပုံအနက် { $done } ပုံ စစ်ပြီး
 
 macos.photos.page.steady.widen = နောက်ဆုံးအခြေအနေအထိ ပြီးပြီ။ သင့်ဂျာနယ်တွင် ရက်အပိုင်းအခြား ချဲ့ပါ၊ ချန်ထားသည့် အရေအတွက် ကြည့်ပါ၊ ခဏရပ်ပါ သို့မဟုတ် ပိတ်ပါ။
 

@@ -345,7 +345,7 @@ extension StatusHealthSummary {
                 }
                 return .init(
                     severity: .warn,
-                    title: MacStrings.macos_app_catchingupofsegments(MacStrings.number(checked), MacStrings.number(total)),
+                    title: MacStrings.macos_app_catchingupcount(total, MacStrings.number(checked)),
                     subtitle: MacStrings.macos_app_syncingtoyourjournal(),
                     axValue: "external_syncing"
                 )
@@ -360,7 +360,7 @@ extension StatusHealthSummary {
                 ) {
                     return summary
                 }
-                let subtitle = pendingCount > 0 ? MacStrings.macos_statushealthsummary_morewaiting(MacStrings.number(pendingCount)) : MacStrings.macos_app_syncingtoyourjournal()
+                let subtitle = pendingCount > 0 ? MacStrings.macos_statushealthsummary_morewaitingcount(pendingCount) : MacStrings.macos_app_syncingtoyourjournal()
                 return .init(
                     severity: .warn,
                     title: MacStrings.macos_app_catchingupsendingthelatest(),
@@ -401,14 +401,14 @@ extension StatusHealthSummary {
                     return .init(
                         severity: .good,
                         title: MacStrings.macos_app_allgoodonsyncedto("\(journalSlot)"),
-                        subtitle: pendingCount == 0 ? MacStrings.macos_status_deliveredempty(coarseRelativeTime(date, now: now)) : MacStrings.macos_status_deliveredwaiting(coarseRelativeTime(date, now: now), String(pendingCount)),
+                        subtitle: pendingCount == 0 ? MacStrings.macos_status_deliveredempty(coarseRelativeTime(date, now: now)) : MacStrings.macos_status_deliveredwaitingcount(pendingCount, coarseRelativeTime(date, now: now)),
                         axValue: "external_synced"
                     )
                 case .noDeliveryYet:
                     return .init(
                         severity: .calm,
                         title: UICopy.SETTINGS_OBSERVATION_OBSERVING,
-                        subtitle: pendingCount == 0 ? MacStrings.macos_status_neverempty() : MacStrings.macos_status_neverwaiting(String(pendingCount)),
+                        subtitle: pendingCount == 0 ? MacStrings.macos_status_neverempty() : MacStrings.macos_status_neverwaitingcount(pendingCount),
                         axValue: "external_no_delivery_yet"
                     )
                 case .notLinked:

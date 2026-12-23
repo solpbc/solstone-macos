@@ -1118,14 +1118,14 @@ enum JournalPill: Equatable, Sendable {
         case .notPaired: return MacStrings.macos_desktopstatuspane_onthisdevice()
         case .localWaiting(let n): return n.map(MacStrings.macos_local_count) ?? MacStrings.macos_local_unknown()
         case .cantCheckWaiting: return MacStrings.macos_desktopstatuspane_cantcheckwaiting()
-        case .confirmMark(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_confirmthemarkwaiting("\(n)") : MacStrings.macos_desktopstatuspane_confirmthemark()
-        case .syncPaused(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_syncpausedwaiting("\(n)") : MacStrings.macos_app_syncpaused()
-        case .pairAgain(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_pairagainwaiting("\(n)") : MacStrings.macos_desktopshellmodel_pairagain()
-        case .offline(let n): return MacStrings.macos_desktopshellmodel_offlinewaiting("\(n)")
+        case .confirmMark(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_confirmmarkcount(n) : MacStrings.macos_desktopstatuspane_confirmthemark()
+        case .syncPaused(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_syncpausedcount(n) : MacStrings.macos_app_syncpaused()
+        case .pairAgain(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_pairagaincount(n) : MacStrings.macos_desktopshellmodel_pairagain()
+        case .offline(let n): return MacStrings.macos_desktopshellmodel_offlinecount(n)
         case .blocked: return MacStrings.macos_desktopshellmodel_syncblocked()
         case .connecting: return MacStrings.macos_desktopstatuspane_connecting()
-        case .syncing(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_syncing("\(n)") : MacStrings.macos_desktopshellmodel_syncinglinger()
-        case .waiting(let n): return MacStrings.macos_desktopshellmodel_waiting("\(n)")
+        case .syncing(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_syncingcount(n) : MacStrings.macos_desktopshellmodel_syncinglinger()
+        case .waiting(let n): return MacStrings.macos_desktopshellmodel_waitingcount(n)
         case .readyToReview(let n): return MacStrings.macos_desktopimportpage_pillready_plural(n)
         case .connected, .connectedHeld: return MacStrings.macos_desktopshellmodel_connected()
         }
@@ -1285,7 +1285,7 @@ func pausedTimeLeftLine(isPaused: Bool, remaining: TimeInterval?) -> String? {
     guard let remaining else { return MacStrings.macos_desktopshellmodel_pauseduntilyouresume() }
     if remaining < 60 { return MacStrings.macos_desktopshellmodel_pausedlessthanaminuteleft() }
     let minutes = Int((remaining / 60).rounded(.up))
-    if minutes < 60 { return MacStrings.macos_desktopshellmodel_pausedminleft(MacStrings.number(minutes)) }
+    if minutes < 60 { return MacStrings.macos_pause_minutesleft(minutes) }
     let hours = minutes / 60
     let rest = minutes % 60
     return rest == 0 ? MacStrings.macos_pause_deckhours(hours) : MacStrings.macos_pause_deckhoursminutes(hours, String(rest))
@@ -1467,7 +1467,7 @@ internal func monthDayWords(_ date: Date, now: Date, calendar: Calendar, languag
 func relativeWords(_ date: Date, now: Date, calendar: Calendar = .current) -> String {
     let seconds = max(0, now.timeIntervalSince(date))
     if seconds < 60 { return MacStrings.macos_desktop_shared_app_justnow() }
-    if seconds < 3600 { return MacStrings.macos_desktopshellmodel_minago(MacStrings.number(Int(seconds / 60))) }
+    if seconds < 3600 { return MacStrings.macos_app_minago_native(MacStrings.number(Int(seconds / 60))) }
     if calendar.isDate(date, inSameDayAs: now) {
         let hours = Int(seconds / 3600)
         return MacStrings.macos_desktopshellmodel_hoursago_plural(hours)
