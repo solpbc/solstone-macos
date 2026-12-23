@@ -153,7 +153,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>တိတ်တဆိတ် လည်ပတ်နေသည် (⁨%2$@⁩)</string>
+			<string>ပုံမှန် လည်ပတ်နေသည် (⁨%2$@⁩)</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465636b2e71756965742e68656164696e672e6261636b67726f756e64</key>

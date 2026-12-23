@@ -2692,12 +2692,12 @@ macos.dashboardlock.browser = ဘရောက်ဇာတွင် ဖွင့�
 
 macos.deck.quiet.heading =
     { $count ->
-       *[other] တိတ်တဆိတ် လည်ပတ်နေသည် ({ $count })
+       *[other] ပုံမှန် လည်ပတ်နေသည် ({ $count })
     }
 
-macos.deck.quiet.a11y.expand = တိတ်တဆိတ် လည်ပတ်နေသည့် ရင်းမြစ်များ ပြ
+macos.deck.quiet.a11y.expand = ပုံမှန် လည်ပတ်နေသည့် ရင်းမြစ်များ ပြ
 
-macos.deck.quiet.a11y.collapse = တိတ်တဆိတ် လည်ပတ်နေသည့် ရင်းမြစ်များ ဝှက်
+macos.deck.quiet.a11y.collapse = ပုံမှန် လည်ပတ်နေသည့် ရင်းမြစ်များ ဝှက်
 
 macos.deck.discovery.eyebrow = ဤ mac တွင် တွေ့ရှိသည်
 
