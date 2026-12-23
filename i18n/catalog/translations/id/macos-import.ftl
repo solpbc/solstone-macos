@@ -8,7 +8,7 @@ macos.about.displayaged = { $line } · terakhir terlihat { $age }
 
 macos.about.displayappname = aplikasi solstone untuk macOS
 
-macos.about.displayjournalname = jurnal
+macos.about.displayjournalname = journal
 
 macos.about.displayunknown = versi { $name } tidak diketahui
 
@@ -50,7 +50,7 @@ macos.agents.syncpausedsubline = sinkronisasi dijeda
 
 macos.agents.trouble = ada masalah dengan sesi { $agent } Anda. pastikan log sesi { $agent } dapat dibaca dan jurnal Anda dapat dijangkau serta terkini, lalu coba lagi.
 
-macos.agents.troublesub = tidak dapat menyelesaikan
+macos.agents.troublesub = tidak dapat selesai
 
 macos.agents.turnoff = nonaktifkan
 
@@ -260,7 +260,7 @@ macos.desktop.shared.about.opensourcelocalfirst = sumber terbuka, mengutamakan l
 
 macos.desktop.shared.about.pendingsettingstab = jurnal
 
-macos.desktop.shared.about.setupwelcomebody1 = aplikasi solstone menerima apa yang Anda bagikan, dan semuanya masuk ke jurnal Anda.
+macos.desktop.shared.about.setupwelcomebody1 = aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.
 
 macos.desktop.shared.about.textcontent = salin
 
@@ -782,7 +782,7 @@ macos.desktopimportpage.discovery.repeatoptinenable = periksa terus { $folder }
 
 macos.desktopimportpage.discovery.repeatoptinheading = periksa terus { $folder }?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = aplikasi solstone dapat memeriksa { $folder } lagi saat dimulai, saat Mac ini bangun, saat Anda membuka impor, dan sekitar setiap 15 menit selama aplikasi berjalan. pemeriksaan berulang juga memeriksa daftar file di dalam file ZIP lokal dan folder ekspor Jurnal (Apple) yang sudah diekstrak di sini. hasil pemeriksaan ini tetap seperti adanya; hanya ekspor baru yang masuk nanti yang menampilkan jumlah pada impor.
+macos.desktopimportpage.discovery.repeatoptinmatches = aplikasi solstone dapat memeriksa { $folder } lagi saat dimulai, saat Mac ini bangun, saat Anda membuka impor, dan sekitar setiap 15 menit selama aplikasi berjalan. pemeriksaan berulang juga memeriksa daftar file di dalam file ZIP lokal dan folder ekspor Jurnal (Apple) yang sudah diekstrak di sini. hasil pemeriksaan ini tetap seperti adanya; jumlah pada impor hanya muncul untuk ekspor baru yang masuk nanti.
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = jangan sekarang
 
@@ -952,7 +952,7 @@ macos.desktopimportpage.senditemagaintoreview = kirim ulang { $name } untuk diti
 
 macos.desktopimportpage.setupscreenshots = siapkan tangkapan layar
 
-macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = sesuatu yang Anda tambahkan belum selesai disimpan. tambahkan lagi.
+macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = sesuatu yang Anda tambahkan tidak selesai disimpan. tambahkan lagi.
 
 macos.desktopimportpage.stateannouncement = { $name }, { $state }
 
@@ -1022,7 +1022,7 @@ macos.desktopimportpage.takeoutphotos.availability.serviceunavailable = pemindai
 
 macos.desktopimportpage.takeoutphotos.availability.unpaired = hubungkan jurnal untuk mengimpor foto Google Takeout. jurnal Anda memilih foto berkesan mana yang akan dimasukkan.
 
-macos.desktopimportpage.takeoutphotos.cancelconfirm.heading = hentikan memasukkan foto?
+macos.desktopimportpage.takeoutphotos.cancelconfirm.heading = berhenti memasukkan foto?
 
 macos.desktopimportpage.takeoutphotos.cancelconfirm.keepgoing = lanjutkan
 
@@ -1038,7 +1038,7 @@ macos.desktopimportpage.takeoutphotos.cancelconfirm.remaining = { $count ->
     *[other] { $display } foto tersisa tidak akan dimasukkan.
 }
 
-macos.desktopimportpage.takeoutphotos.cancelconfirm.stop = hentikan memasukkan foto
+macos.desktopimportpage.takeoutphotos.cancelconfirm.stop = berhenti memasukkan foto
 
 macos.desktopimportpage.takeoutphotos.cancelconfirm.untouched = ekspor Anda tetap tidak berubah.
 
@@ -1167,7 +1167,7 @@ macos.desktopimportpage.takeoutphotos.empty.noeligible.body = aplikasi solstone 
 macos.desktopimportpage.takeoutphotos.empty.noeligible.heading = tidak ada foto yang memenuhi syarat untuk diperiksa
 
 macos.desktopimportpage.takeoutphotos.empty.nomemorable.body = { $count ->
-    *[other] tidak ada foto berkesan yang dihasilkan dari { $display } foto yang diperiksa. ekspor Anda tetap tidak berubah.
+    *[other] tidak ada foto berkesan yang ditemukan di antara { $display } foto yang diperiksa. ekspor Anda tetap tidak berubah.
 }
 
 macos.desktopimportpage.takeoutphotos.empty.nomemorable.heading = tidak ada foto berkesan untuk dimasukkan
@@ -1202,15 +1202,15 @@ macos.desktopimportpage.takeoutphotos.failed.generic.bodypartialmsg = { $errorMe
 
 macos.desktopimportpage.takeoutphotos.failed.generic.heading = tidak dapat menyelesaikan impor foto Google Takeout
 
-macos.desktopimportpage.takeoutphotos.failed.limit.body = ekspor ini memiliki lebih banyak file atau data dari yang dapat ditangani satu impor di tempatnya. minta ekspor lengkap yang lebih terbatas dari Google Takeout, jangan melewatkan bagian bernomor. tidak ada yang disalin.
+macos.desktopimportpage.takeoutphotos.failed.limit.body = ekspor ini memiliki lebih banyak file atau data dari yang dapat ditangani satu impor di tempatnya. minta ekspor lengkap dari Google Takeout yang cakupannya lebih sempit, jangan melewatkan bagian bernomor. tidak ada yang disalin.
 
-macos.desktopimportpage.takeoutphotos.failed.limit.bodypartial = ekspor ini melampaui batas untuk satu impor di tempatnya. minta ekspor lengkap yang lebih terbatas dari Google Takeout, jangan melewatkan bagian bernomor. ekspor Anda tetap di tempatnya.
+macos.desktopimportpage.takeoutphotos.failed.limit.bodypartial = ekspor ini melampaui batas untuk satu impor di tempatnya. minta ekspor lengkap dari Google Takeout yang cakupannya lebih sempit, jangan melewatkan bagian bernomor. ekspor Anda tetap di tempatnya.
 
 macos.desktopimportpage.takeoutphotos.failed.limit.heading = ekspor terlalu besar untuk diimpor sekaligus
 
-macos.desktopimportpage.takeoutphotos.failed.limittgz.body = ekspor TGZ ini melampaui batas untuk impor TGZ. ekstrak dulu lalu pilih foldernya, atau minta ZIP atau ekspor lengkap yang lebih terbatas dari Google Takeout. tidak ada yang disalin.
+macos.desktopimportpage.takeoutphotos.failed.limittgz.body = ekspor TGZ ini melampaui batas untuk impor TGZ. ekstrak dulu lalu pilih foldernya, atau minta ekspor ZIP atau ekspor lengkap dari Google Takeout yang cakupannya lebih sempit. tidak ada yang disalin.
 
-macos.desktopimportpage.takeoutphotos.failed.limittgz.bodypartial = ekspor TGZ ini melampaui batas untuk impor TGZ. ekstrak dulu lalu pilih foldernya, atau minta ZIP atau ekspor lengkap yang lebih terbatas dari Google Takeout untuk memasukkan foto yang tersisa. ekspor Anda tetap di tempatnya.
+macos.desktopimportpage.takeoutphotos.failed.limittgz.bodypartial = ekspor TGZ ini melampaui batas untuk impor TGZ. ekstrak dulu lalu pilih foldernya, atau minta ekspor ZIP atau ekspor lengkap dari Google Takeout yang cakupannya lebih sempit untuk memasukkan foto yang tersisa. ekspor Anda tetap di tempatnya.
 
 macos.desktopimportpage.takeoutphotos.failed.limittgz.heading = ekspor terlalu besar untuk impor TGZ
 
@@ -1226,15 +1226,15 @@ macos.desktopimportpage.takeoutphotos.how.b1 = aplikasi solstone membaca secara 
 
 macos.desktopimportpage.takeoutphotos.how.b2 = jurnal Anda memilih foto berkesan yang sesuai dengan hari-hari Anda hanya dari detail tersebut; jalur file, nama file, nama album, dan daftar orang tetap di Mac ini.
 
-macos.desktopimportpage.takeoutphotos.how.b3 = tidak ada gambar foto yang masuk ke jurnal Anda sebelum Anda mengonfirmasi, lalu hanya salinan kecil dari foto yang dipilih yang masuk.
+macos.desktopimportpage.takeoutphotos.how.b3 = tidak ada gambar foto yang masuk ke jurnal Anda sebelum Anda mengonfirmasi, lalu yang masuk hanya salinan kecil dari foto yang dipilih.
 
 macos.desktopimportpage.takeoutphotos.how.b4 = foto yang dibagikan tidak disertakan kecuali Anda menandainya sebagai favorit.
 
 macos.desktopimportpage.takeoutphotos.how.b5 = versi ini membaca foto JPEG dan PNG; video dilewati, dan format foto lain seperti HEIC dilewati serta dihitung.
 
-macos.desktopimportpage.takeoutphotos.how.b6 = arsip TGZ memerlukan putaran baca lokal kedua untuk foto yang dipilih setelah Anda mengonfirmasi.
+macos.desktopimportpage.takeoutphotos.how.b6 = arsip TGZ memerlukan pembacaan lokal kedua untuk foto yang dipilih setelah Anda mengonfirmasi.
 
-macos.desktopimportpage.takeoutphotos.how.b7 = placeholder cloud tidak diunduh, dan proses ini tidak pernah masuk ke Google atau terus memeriksa ekspor Anda sendiri.
+macos.desktopimportpage.takeoutphotos.how.b7 = placeholder cloud tidak diunduh, dan proses ini tidak pernah masuk ke Google atau terus memeriksa ekspor Anda dengan sendirinya.
 
 macos.desktopimportpage.takeoutphotos.how.trigger = cara kerja pemindaian
 
@@ -1248,15 +1248,15 @@ macos.desktopimportpage.takeoutphotos.interrupted.errorbodyinplace = sesuatu mem
 
 macos.desktopimportpage.takeoutphotos.interrupted.errorbodyinplacemsg = { $errorMessage } pindai ulang ekspor yang tidak berubah dan konfirmasi lagi untuk memasukkan foto yang tersisa.
 
-macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoose = sesuatu memutus impor ini sebelum selesai. pilih lagi ekspor yang tidak berubah untuk memindai ulang dan mengonfirmasi memasukkan foto yang tersisa.
+macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoose = sesuatu memutus impor ini sebelum selesai. pilih lagi ekspor yang tidak berubah untuk memindai ulang dan mengonfirmasi untuk memasukkan foto yang tersisa.
 
-macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoosemsg = { $errorMessage } pilih lagi ekspor yang tidak berubah untuk memindai ulang dan mengonfirmasi memasukkan foto yang tersisa.
+macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoosemsg = { $errorMessage } pilih lagi ekspor yang tidak berubah untuk memindai ulang dan mengonfirmasi untuk memasukkan foto yang tersisa.
 
-macos.desktopimportpage.takeoutphotos.interrupted.missingbody = hubungkan kembali drive atau temukan ekspor yang tidak berubah untuk memindai ulang dan menyelesaikan memasukkan sisanya.
+macos.desktopimportpage.takeoutphotos.interrupted.missingbody = hubungkan kembali drive atau temukan ekspor yang tidak berubah untuk memindai ulang dan menyelesaikan pemasukan sisanya.
 
 macos.desktopimportpage.takeoutphotos.interrupted.missingheading = tidak dapat melanjutkan · ekspor tidak ditemukan
 
-macos.desktopimportpage.takeoutphotos.interrupted.offlineautobody = dilanjutkan otomatis jika jurnal Anda terhubung kembali sebelum proses ini kedaluwarsa; jika tidak, Anda dapat memindai ulang ekspor yang tidak berubah untuk menyelesaikan.
+macos.desktopimportpage.takeoutphotos.interrupted.offlineautobody = dilanjutkan otomatis jika jurnal Anda terhubung kembali sebelum proses ini kedaluwarsa; jika tidak, Anda dapat memindai ulang ekspor yang tidak berubah untuk menyelesaikannya.
 
 macos.desktopimportpage.takeoutphotos.interrupted.offlineautoheading = dijeda · menunggu jurnal Anda
 
@@ -1264,17 +1264,17 @@ macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualheading = dijeda 
 
 macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualinplacebody = jurnal Anda tidak dapat dijangkau. setelah terhubung kembali, pindai ulang ekspor yang tidak berubah dan konfirmasi lagi untuk memasukkan foto yang tersisa.
 
-macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualrechoosebody = jurnal Anda tidak dapat dijangkau. setelah terhubung kembali, pilih lagi ekspor yang tidak berubah untuk memindai ulang dan mengonfirmasi memasukkan foto yang tersisa.
+macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualrechoosebody = jurnal Anda tidak dapat dijangkau. setelah terhubung kembali, pilih lagi ekspor yang tidak berubah untuk memindai ulang dan mengonfirmasi untuk memasukkan foto yang tersisa.
 
 macos.desktopimportpage.takeoutphotos.interrupted.restartbodyinplace = { $count ->
     *[other] { $display } foto tersisa untuk dimasukkan. pindai ulang ekspor yang tidak berubah dan konfirmasi lagi untuk memasukkan sisanya.
 }
 
 macos.desktopimportpage.takeoutphotos.interrupted.restartbodyrechoose = { $count ->
-    *[other] { $display } foto tersisa untuk dimasukkan. pilih lagi ekspor yang tidak berubah untuk memindai ulang dan mengonfirmasi memasukkan sisanya.
+    *[other] { $display } foto tersisa untuk dimasukkan. pilih lagi ekspor yang tidak berubah untuk memindai ulang dan mengonfirmasi untuk memasukkan sisanya.
 }
 
-macos.desktopimportpage.takeoutphotos.interrupted.restartbodyunknown = impor Anda sebelumnya belum selesai. pilih lagi ekspor yang tidak berubah untuk memindai ulang dan mengonfirmasi memasukkan foto yang tersisa.
+macos.desktopimportpage.takeoutphotos.interrupted.restartbodyunknown = impor Anda sebelumnya tidak selesai. pilih lagi ekspor yang tidak berubah untuk memindai ulang dan mengonfirmasi untuk memasukkan foto yang tersisa.
 
 macos.desktopimportpage.takeoutphotos.interrupted.restartheadingcounts = { $count ->
     *[other] impor dijeda pada { $doneDisplay } dari { $totalDisplay } foto yang dipilih
@@ -1304,7 +1304,7 @@ macos.desktopimportpage.takeoutphotos.issue.location.body = pilih file atau fold
 
 macos.desktopimportpage.takeoutphotos.issue.location.heading = lokasi ekspor tidak didukung
 
-macos.desktopimportpage.takeoutphotos.issue.mixed.body = pilih bagian ZIP atau TGZ bernomor yang berbeda dari satu ekspor Google Takeout.
+macos.desktopimportpage.takeoutphotos.issue.mixed.body = dari satu ekspor Google Takeout, pilih bagian ZIP atau TGZ bernomor yang berbeda-beda.
 
 macos.desktopimportpage.takeoutphotos.issue.mixed.heading = bagian ini tidak dapat dipindai bersama
 
@@ -1330,7 +1330,7 @@ macos.desktopimportpage.takeoutphotos.preparing.archives = { $count ->
 
 macos.desktopimportpage.takeoutphotos.preparing.folder = folder ekspor yang sudah diekstrak: { $folder }
 
-macos.desktopimportpage.takeoutphotos.preparing.tgznote = bagian TGZ dibaca lurus dari awal hingga akhir, jadi pemindaian dan memasukkan foto yang dipilih masing-masing membaca arsip sekali secara lokal.
+macos.desktopimportpage.takeoutphotos.preparing.tgznote = bagian TGZ dibaca berurutan dari awal hingga akhir, jadi pemindaian dan pemasukan foto yang dipilih masing-masing membaca arsip sekali secara lokal.
 
 macos.desktopimportpage.takeoutphotos.preparing.unknowntotal = { $count ->
     *[other] bagian { $parts } dipilih. Google Takeout tidak menyebutkan jumlah total bagian dalam ekspor, jadi tambahkan bagian yang tersisa sebelum memindai.
@@ -1502,7 +1502,7 @@ macos.desktopimportpage.waitingtogotoyourjournal = menunggu dikirim ke jurnal An
 
 macos.desktopimportpage.yourjournalcanttakethiskindoffile = jurnal Anda tidak dapat menerima jenis file ini
 
-macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = jurnal Anda berhenti menerima perangkat ini. impor menunggu di sini sampai Anda memasangkan lagi.
+macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = jurnal Anda berhenti menerima perangkat ini. impor menunggu di sini sampai Anda memasangkannya lagi.
 
 macos.desktopshellchrome.closed = tertutup
 
@@ -1640,7 +1640,7 @@ macos.info.cfbundlename = solstone
 
 macos.info.nsappleeventsusagedescription = aplikasi solstone membaca catatan Anda dari Catatan (Apple) di Mac ini saat Anda mengimpornya, dan semuanya masuk ke jurnal Anda.
 
-macos.info.nsdesktopfolderusagedescription = aplikasi solstone menerima tangkapan layar di Desktop saat Anda mengaktifkan tangkapan layar, atau catatan dan file dari folder yang Anda pilih, atau memeriksa Desktop untuk mencari ekspor saat Anda meminta, dan hanya yang Anda pilih yang masuk ke jurnal Anda.
+macos.info.nsdesktopfolderusagedescription = aplikasi solstone menerima tangkapan layar di Desktop saat Anda mengaktifkan tangkapan layar, atau catatan dan file dari folder yang Anda pilih, atau memeriksa Desktop untuk mencari ekspor saat Anda memintanya, dan hanya yang Anda pilih yang masuk ke jurnal Anda.
 
 macos.info.nsdocumentsfolderusagedescription = aplikasi solstone mencari ekspor yang Anda minta untuk diperiksa di Dokumen, atau menerima catatan, tangkapan layar, atau file dari folder yang Anda pilih, dan hanya yang Anda pilih yang masuk ke jurnal Anda.
 
@@ -1648,15 +1648,15 @@ macos.info.nsdownloadsfolderusagedescription = aplikasi solstone mencari ekspor 
 
 macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. hak cipta dilindungi.
 
-macos.info.nslocalnetworkusagedescription = aplikasi solstone menerima apa yang Anda bagikan, dan semuanya masuk ke jurnal Anda.
+macos.info.nslocalnetworkusagedescription = aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.
 
-macos.info.nsmicrophoneusagedescription = aplikasi solstone menerima apa yang Anda bagikan, dan semuanya masuk ke jurnal Anda.
+macos.info.nsmicrophoneusagedescription = aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.
 
 macos.info.nsphotolibraryusagedescription = aplikasi solstone membaca detail foto di perpustakaan Anda dan menerima salinan kecil hanya dari foto yang dipilih jurnal Anda, lalu menambahkannya ke jurnal Anda. tidak ada apa pun di perpustakaan Anda yang diubah, dan foto tersembunyi tidak pernah dibaca.
 
-macos.info.nsscreencaptureusagedescription = aplikasi solstone menerima apa yang Anda bagikan, dan semuanya masuk ke jurnal Anda.
+macos.info.nsscreencaptureusagedescription = aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.
 
-macos.info.nssystemaudiorecordingusagedescription = aplikasi solstone menerima apa yang Anda bagikan, dan semuanya masuk ke jurnal Anda.
+macos.info.nssystemaudiorecordingusagedescription = aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.
 
 macos.journalauth.callback.received = Anda dapat menutup tab ini dan kembali ke jurnal Anda untuk melihat hasilnya.
 
@@ -1668,7 +1668,7 @@ macos.journallocalhttpclient.status = status{ $slot0 }{ $value0 }:{ $slot1 }{ $v
 
 macos.journallocalhttpclient.theanswerheldno = jawaban tidak berisi tautan yang dapat digunakan
 
-macos.journalupdatedestinationview.openingjournal = membuka jurnal…
+macos.journalupdatedestinationview.openingjournal = membuka journal…
 
 macos.journalupdatedestinationview.openjournalapp = buka aplikasi jurnal
 
@@ -1684,7 +1684,7 @@ macos.migration.checkingthesavedjournalkey = memeriksa kunci jurnal tersimpan
 
 macos.migration.couldntfindapplicationssolstonedidnot = tidak dapat menemukan /Applications. solstone tidak mengubah tautan jurnal Anda.
 
-macos.migration.gettingjournalready = menyiapkan jurnal
+macos.migration.gettingjournalready = menyiapkan journal
 
 macos.migration.gettingthejournalapp = mengunduh aplikasi jurnal
 
@@ -1700,7 +1700,7 @@ macos.migration.journalisstillopenquitjournaland = journal masih terbuka. tutup 
 
 macos.migration.linkingsolstonetothejournalapp = menautkan solstone ke aplikasi jurnal
 
-macos.migration.openingjournal = membuka jurnal
+macos.migration.openingjournal = membuka journal
 
 macos.migration.preparingyourjournal = menyiapkan jurnal Anda
 
@@ -1714,7 +1714,7 @@ macos.migration.thejournalappisntavailableyet = aplikasi jurnal belum tersedia. 
 
 macos.migration.thisjournaldidntacceptsolstones = jurnal ini tidak menerima kunci tersimpan milik solstone. solstone tidak mengubah tautan Anda.
 
-macos.migration.waitingforjournaltofinishsetup = menunggu jurnal selesai disiapkan
+macos.migration.waitingforjournaltofinishsetup = menunggu journal selesai disiapkan
 
 macos.migration.yourjournalappisready = aplikasi jurnal Anda siap
 
@@ -1768,7 +1768,7 @@ macos.screenshot.checking = memeriksa…
 
 macos.screenshot.chooseafolder = pilih folder…
 
-macos.screenshot.choosehowfarback = pilih seberapa jauh ke belakang untuk mulai, lalu masukkan.
+macos.screenshot.choosehowfarback = pilih seberapa jauh ke belakang untuk mulai, lalu masukkan tangkapan layarnya.
 
 macos.screenshot.couldntcountyour = tidak dapat menghitung tangkapan layar Anda.
 
@@ -1854,7 +1854,7 @@ macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = aplikasi menj
 
 macos.settingsview.silencemusicincomputersound = bisukan musik dalam suara komputer
 
-macos.settingsview.silencesportionsofcomputersoundwheremusicisde = aplikasi membisukan bagian suara komputer yang terdeteksi musik tanpa ucapan.
+macos.settingsview.silencesportionsofcomputersoundwheremusicisde = aplikasi membisukan bagian suara komputer yang terdeteksi berisi musik tanpa ucapan.
 
 macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = ini memerlukan{ $slot0 }{ $value0 }. solstone menggunakannya untuk membaca judul jendela yang diberikan browser ini kepada alat aksesibilitas, dan untuk memeriksa bahwa akses tersebut berfungsi. mengizinkannya juga memungkinkan aktivitas layar menambahkan alamat browser ke jurnal Anda, kecuali Anda menonaktifkannya di bawah aktivitas layar. mengaktifkan ini akan meminta izin tersebut.
 
@@ -1882,11 +1882,11 @@ macos.social.join.feedback.notready = baru saja diperiksa. jurnal Anda masih dis
 
 macos.social.join.feedback.unreachable = tidak dapat memeriksa jurnal Anda saat ini. undangan tetap tersimpan di perangkat ini. coba lagi sebentar lagi.
 
-macos.social.join.needsupdate.body = undangan ini memerlukan versi jurnal Anda yang lebih baru yang mendukung berbagi. undangan tetap tersimpan di perangkat ini, jadi Anda tidak perlu memintanya dikirim ulang. setelah jurnal Anda diperbarui, coba lagi.
+macos.social.join.needsupdate.body = undangan ini memerlukan versi jurnal Anda yang lebih baru dengan dukungan berbagi. undangan tetap tersimpan di perangkat ini, jadi Anda tidak perlu memintanya dikirim ulang. setelah jurnal Anda diperbarui, coba lagi.
 
 macos.social.join.needsupdate.title = jurnal Anda belum dapat membuka undangan ini
 
-macos.social.join.notready.body = jurnal Anda masih disiapkan atau dipulihkan. undangan tetap tersimpan di perangkat ini, jadi Anda tidak perlu memintanya dikirim ulang. selesaikan di jurnal Anda, lalu coba lagi.
+macos.social.join.notready.body = jurnal Anda masih disiapkan atau dipulihkan. undangan tetap tersimpan di perangkat ini, jadi Anda tidak perlu memintanya dikirim ulang. selesaikan prosesnya di jurnal Anda, lalu coba lagi.
 
 macos.social.join.notready.title = jurnal Anda belum siap
 
@@ -1928,7 +1928,7 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = tidak dapat menemukan aplikasi solstone
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = diperiksa di Safari, Chrome, Edge, dan Brave, serta di Firefox dan Firefox Beta mulai versi 162. versi Firefox yang lebih lama, Firefox Developer Edition dan Nightly, browser berbasis Firefox seperti Zen atau LibreWolf, browser lain, versi beta dan pratinjau Chrome, Edge, dan Brave, serta aplikasi web yang ditambahkan ke Dock dari Safari tidak diperiksa; untuk mengecualikannya, tambahkan ke aplikasi yang dikecualikan. saat Anda beralih tab atau halaman, aplikasi solstone berhenti menerima layar Anda sebentar selama pemeriksaan, dan selama beberapa detik jika halaman tersebut termasuk yang Anda kecualikan. selama jendela Chrome, Edge, Brave, atau Firefox menampilkan dua halaman berdampingan, solstone tidak dapat mengenali situs web yang ditampilkan, jadi setelah sesaat browser itu tidak disertakan dalam apa yang diterima aplikasi solstone dari layar Anda sampai jendela menampilkan satu halaman lagi. Firefox juga tidak disertakan dalam apa yang diterima aplikasi solstone dari layar Anda selama menu utamanya, panel Firefox, pratinjau tab, Pustaka, atau bilah samping chatbot AI terbuka. situs web yang ditampilkan di dalam halaman situs web lain tidak dikenali. begitu pula situs web yang terbuka di panel samping atau bilah samping Chrome, Edge, atau Brave, atau di bilah samping ekstensi di Firefox. judul tab situs web yang dikecualikan masih dapat terlihat di bilah tab browser. gambar jendela browser yang diminimalkan di Dock masih dapat terlihat. halaman yang berubah tanpa mengubah judul jendelanya, atau halaman yang terbuka kurang dari setengah detik, dapat terlewat, dan di Chrome, Edge, atau Brave gambarnya dapat tetap di layar, lalu masuk ke jurnal Anda, selama beberapa detik setelah Anda meninggalkannya. ekstensi solstone juga menggunakan daftar ini: di Safari, yang menyertai aplikasi ini, dan mulai versi 0.5.0 di browser lain. situs web yang Anda kecualikan di ekstensi muncul di sini, dan yang Anda hentikan pengecualiannya di sana dihapus dari daftar ini, sehingga jendela Safari, Chrome, Edge, Brave, dan Firefox yang menampilkannya masuk ke jurnal Anda lagi, pada layar dan dalam aktivitas layar. dengan ekstensi yang lebih lama, kecualikan situs tersebut di ekstensi juga. selama ada situs web yang dikecualikan, Gambar dalam Gambar dari Safari, dan dari aplikasi lain yang menggunakan pemutar bawaan macOS, tidak disertakan dalam apa yang diterima aplikasi solstone dari layar Anda. Gambar dalam Gambar dari Chrome, Edge, atau Brave dihitung sebagai jendela browser itu: selama menampilkan sesuatu dari situs web yang Anda kecualikan, browser itu tidak disertakan dalam apa yang diterima aplikasi solstone dari layar Anda. selama Gambar dalam Gambar dari Firefox terbuka, Firefox tidak disertakan dalam apa yang diterima aplikasi solstone dari layar Anda, apa pun yang ditampilkannya.
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = diperiksa di Safari, Chrome, Edge, dan Brave, serta di Firefox dan Firefox Beta mulai versi 162. versi Firefox yang lebih lama, Firefox Developer Edition dan Nightly, browser berbasis Firefox seperti Zen atau LibreWolf, browser lain, versi beta dan pratinjau Chrome, Edge, dan Brave, serta aplikasi web yang ditambahkan ke Dock dari Safari tidak diperiksa; untuk mengecualikannya, tambahkannya ke aplikasi yang dikecualikan. saat Anda beralih tab atau halaman, aplikasi solstone berhenti menerima layar Anda sebentar selama pemeriksaan, dan selama beberapa detik jika halaman tersebut termasuk yang Anda kecualikan. selama jendela Chrome, Edge, Brave, atau Firefox menampilkan dua halaman berdampingan, solstone tidak dapat mengenali situs web yang ditampilkan, jadi setelah sesaat browser itu tidak disertakan dalam apa yang diterima aplikasi solstone dari layar Anda sampai jendela menampilkan satu halaman lagi. Firefox juga tidak disertakan dalam apa yang diterima aplikasi solstone dari layar Anda selama menu utamanya, panel Firefox, pratinjau tab, Pustaka, atau bilah samping chatbot AI terbuka. situs web yang ditampilkan di dalam halaman situs web lain tidak dikenali. begitu pula situs web yang terbuka di panel samping atau bilah samping Chrome, Edge, atau Brave, atau di bilah samping ekstensi di Firefox. judul tab situs web yang dikecualikan masih dapat terlihat di bilah tab browser. gambar jendela browser yang diminimalkan di Dock masih dapat terlihat. halaman yang berubah tanpa mengubah judul jendelanya, atau halaman yang terbuka kurang dari setengah detik, dapat terlewat, dan di Chrome, Edge, atau Brave gambarnya dapat tetap di layar, lalu masuk ke jurnal Anda, selama beberapa detik setelah Anda meninggalkannya. ekstensi solstone juga menggunakan daftar ini: di Safari, tempat ekstensi itu disertakan bersama aplikasi ini, dan mulai versi 0.5.0 di browser lain. situs web yang Anda kecualikan di ekstensi muncul di sini, dan yang Anda hentikan pengecualiannya di sana dihapus dari daftar ini, sehingga jendela Safari, Chrome, Edge, Brave, dan Firefox yang menampilkannya masuk ke jurnal Anda lagi, pada layar dan dalam aktivitas layar. dengan ekstensi yang lebih lama, kecualikan situs tersebut di ekstensi juga. selama ada situs web yang dikecualikan, Gambar dalam Gambar dari Safari, dan dari aplikasi lain yang menggunakan pemutar bawaan macOS, tidak disertakan dalam apa yang diterima aplikasi solstone dari layar Anda. Gambar dalam Gambar dari Chrome, Edge, atau Brave dihitung sebagai jendela browser itu: selama menampilkan sesuatu dari situs web yang Anda kecualikan, browser itu tidak disertakan dalam apa yang diterima aplikasi solstone dari layar Anda. selama Gambar dalam Gambar dari Firefox terbuka, Firefox tidak disertakan dalam apa yang diterima aplikasi solstone dari layar Anda, apa pun yang ditampilkannya.
 
 macos.uicopy.checkingfor = memeriksa{ $slot0 }{ $value0 }…
 
@@ -1942,7 +1942,7 @@ macos.uicopy.edge = Edge
 
 macos.uicopy.firefox = Firefox
 
-macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }tidak disertakan dari layar →
+macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }tidak disertakan dalam layar →
 
 macos.uicopy.microphonepermissionnotgrantedscreenandcomput = izin mikrofon tidak diberikan. layar dan suara komputer tetap dapat berjalan sendiri.
 
@@ -1952,9 +1952,9 @@ macos.uicopy.microphoneunavailablescreenandcomputersoundar = mikrofon tidak ters
 
 macos.uicopy.notconnectedyet = belum terhubung
 
-macos.uicopy.safariisleftoutofwhatthesolstoneapptakesinfro = Safari tidak disertakan dari apa yang diterima aplikasi solstone dari layar Anda
+macos.uicopy.safariisleftoutofwhatthesolstoneapptakesinfro = Safari tidak disertakan dalam apa yang diterima aplikasi solstone dari layar Anda
 
-macos.uicopy.safarileftoutofscreen = Safari tidak disertakan dari layar →
+macos.uicopy.safarileftoutofscreen = Safari tidak disertakan dalam layar →
 
 macos.uicopy.screenandaudiocouldntstartcheckpermissionsins = layar dan audio tidak dapat dimulai. periksa izin di pengaturan, lalu coba lagi.
 
@@ -1962,7 +1962,7 @@ macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = layar dan audio ber
 
 macos.uicopy.screenandcomputersoundunavailablemicrophoneis = layar dan suara komputer tidak tersedia. mikrofon sedang berjalan.
 
-macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = solstone tidak dapat membaca alamat halaman di{ $slot0 }{ $value0 }{ $slot1 }saat ini, jadi{ $slot2 }{ $value1 }{ $slot3 }tidak disertakan dalam apa yang diterima dari layar Anda sampai dapat membacanya.
+macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = solstone tidak dapat membaca alamat halaman di{ $slot0 }{ $value0 }{ $slot1 }saat ini, jadi{ $slot2 }{ $value1 }{ $slot3 }tidak disertakan dalam apa yang diterima dari layar Anda sampai solstone dapat membacanya.
 
 macos.uicopy.thingsneedattention.plural = { $count ->
     *[other] { $count } hal perlu perhatian
@@ -1972,11 +1972,11 @@ macos.uicopy.thisjournallinkisntvalid = tautan jurnal ini tidak valid.
 
 macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = untuk memeriksa, solstone membaca alamat halaman yang ditampilkan setiap jendela Safari, Chrome, Edge, Brave, dan Firefox, dengan{ $slot0 }{ $value0 }, dan membandingkannya dengan daftar ini di Mac ini. alamat tersebut masuk ke aktivitas layar kecuali Anda menonaktifkan alamat browser. membaca alamat tersebut di Firefox mengaktifkan dukungan aksesibilitas bawaan Firefox, yang menggunakan sedikit lebih banyak memori dan tetap aktif hingga Anda menutup Firefox.
 
-macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = untuk mengecualikan situs web, solstone memerlukan{ $slot0 }{ $value0 }, agar dapat membaca situs web yang ditampilkan setiap jendela Safari, Chrome, Edge, Brave, dan Firefox. setelah diizinkan, aktivitas layar juga menambahkan alamat browser ke jurnal Anda, kecuali untuk situs web yang Anda kecualikan. Anda dapat menonaktifkan alamat di bawah aktivitas layar.
+macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = untuk mengecualikan situs web, solstone memerlukan{ $slot0 }{ $value0 }, agar dapat membaca situs web yang ditampilkan setiap jendela Safari, Chrome, Edge, Brave, dan Firefox. setelah izin itu diberikan, aktivitas layar juga menambahkan alamat browser ke jurnal Anda, kecuali untuk situs web yang Anda kecualikan. Anda dapat menonaktifkan alamat di bawah aktivitas layar.
 
 macos.uicopy.turnedoffinsafari = dinonaktifkan di Safari
 
-macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = sebelum diizinkan, situs web ini tidak dikecualikan dari jurnal Anda.
+macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = sebelum izin itu diberikan, situs web ini tidak dikecualikan dari jurnal Anda.
 
 macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = selama situs web yang Anda kecualikan ditampilkan di jendela Safari, Chrome, Edge, Brave, atau Firefox mana pun di layar Anda (Firefox mulai versi 162), bahkan di belakang jendela lain, browser itu tidak disertakan dalam apa yang diterima aplikasi solstone dari layar Anda, serta judul dan alamat situs web tersebut tidak disertakan dalam aktivitas layar. bagian lain layar Anda tetap masuk ke jurnal Anda. mengecualikan bank.com juga mengecualikan login.bank.com.
 
@@ -2002,7 +2002,7 @@ macos.updates.checkingforupdates = memeriksa pembaruan
 
 macos.updates.chooseupdatesinthejournalapps = pilih pembaruan di bilah samping aplikasi jurnal.
 
-macos.updates.debugreleasenotes130 = ### Ditambahkan{ $ws }- kini Anda dapat menjalankan analisis layar sepenuhnya di Mac Apple Silicon Anda sendiri. pilih opsi di perangkat pada pengaturan, dan pekerjaan tersebut berjalan secara lokal tanpa apa pun dari gambar tersebut dikirim ke penyedia cloud. fitur ini opsional, saat ini khusus visi, dan memerlukan Mac dengan memori minimal 16 GB. unduhan model satu kali dilakukan saat pertama kali Anda mengaktifkannya.{ $ws }- bilah menu kini memberi tahu saat jurnal Anda perlu perhatian dan membuka pengaturan untuk mulai ulang atau penyiapan.{ $ws }- kini Anda dapat menjalankan solstone dengan akun Anthropic atau OpenAI tanpa menginstal apa pun secara terpisah. aktifkan penyedia di pengaturan dan tempel kunci Anda, lalu solstone akan menginstal kebutuhannya sendiri.{ $ws2 }### Diubah{ $ws }- tampilan linimasa dibangun ulang. tampilannya menyesuaikan lebar jendela apa pun, menunjukkan asal setiap entri dengan tautan ke hari tersebut, dan diperbarui di tempatnya saat hari baru direkap.{ $ws }- daftar tugas panjang memuat lebih cepat. solstone kini menampilkan layar pertama yang terfokus dengan kontrol "tampilkan lebih banyak", bukan merender seluruh daftar di awal.{ $ws }- pemasangan ponsel lebih andal, dan status dijeda di menu kini berbunyi "dijeda - tersisa 8 mnt" agar sisa waktu jeda jelas saat solstone dilanjutkan.{ $ws2 }### Diperbaiki{ $ws }- video dan audio di jurnal Anda yang sebelumnya tidak dapat diputar kini diputar dengan benar, dengan pesan lebih jelas pada file langka yang masih tidak dapat diputar.{ $ws }- saat transkripsi menemui bagian ucapan yang padat, prosesnya dapat gagal sepenuhnya; kini pulih sendiri, dan segmen yang gagal ditampilkan alih-alih hilang diam-diam.{ $ws }- halaman sesekali macet memuat saat mulai dingin, dan ikon bilah menu dijeda serta kesalahan sempat kehilangan gambar mataharinya di 1.2.1. keduanya sudah diselesaikan, bersamaan dengan peningkatan stabilitas internal.
+macos.updates.debugreleasenotes130 = ### Ditambahkan{ $ws }- kini Anda dapat menjalankan analisis layar sepenuhnya di Mac Apple Silicon Anda sendiri. pilih opsi di perangkat pada pengaturan, dan pekerjaan tersebut berjalan secara lokal tanpa apa pun dari gambar tersebut dikirim ke penyedia cloud. fitur ini opsional, saat ini hanya untuk analisis visual, dan memerlukan Mac dengan memori minimal 16 GB. unduhan model satu kali dilakukan saat pertama kali Anda mengaktifkannya.{ $ws }- bilah menu kini memberi tahu Anda saat jurnal Anda perlu perhatian dan membuka pengaturan untuk mulai ulang atau penyiapan.{ $ws }- kini Anda dapat menjalankan solstone dengan akun Anthropic atau OpenAI tanpa menginstal apa pun secara terpisah. aktifkan penyedia di pengaturan dan tempel kunci Anda, lalu solstone akan menginstal sendiri apa yang dibutuhkannya.{ $ws2 }### Diubah{ $ws }- tampilan linimasa dibangun ulang. tampilannya menyesuaikan lebar jendela apa pun, menunjukkan asal setiap entri dengan tautan ke hari tersebut, dan diperbarui di tempatnya saat hari baru direkap.{ $ws }- daftar tugas panjang dimuat lebih cepat. solstone kini menampilkan layar pertama yang terfokus dengan kontrol "tampilkan lebih banyak", bukan merender seluruh daftar di awal.{ $ws }- pemasangan ponsel lebih andal, dan status dijeda di menu kini berbunyi "dijeda - tersisa 8 mnt" agar sisa waktu jeda jelas saat solstone dilanjutkan.{ $ws2 }### Diperbaiki{ $ws }- video dan audio di jurnal Anda yang sebelumnya tidak dapat diputar kini diputar dengan benar, dengan pesan lebih jelas pada file langka yang masih tidak dapat diputar.{ $ws }- saat transkripsi menemui bagian ucapan yang padat, prosesnya dapat gagal sepenuhnya; kini pulih sendiri, dan segmen yang gagal ditampilkan alih-alih hilang diam-diam.{ $ws }- halaman sesekali macet memuat saat aplikasi baru dijalankan, dan ikon bilah menu untuk status dijeda dan kesalahan sempat kehilangan gambar mataharinya di 1.2.1. keduanya sudah diselesaikan, bersamaan dengan peningkatan stabilitas internal.
 
 macos.updates.debugstate = status debug
 
@@ -2026,19 +2026,19 @@ macos.updates.finalizing = memfinalisasi
 
 macos.updates.finishingupinthebackground = menyelesaikan { $version } di latar belakang…
 
-macos.updates.finishingupinthebackground2 = menyelesaikan di latar belakang…
+macos.updates.finishingupinthebackground2 = menyelesaikannya di latar belakang…
 
 macos.updates.installandrestart = instal dan mulai ulang { $value }
 
 macos.updates.installing = menginstal { $version }
 
-macos.updates.ishandingofftotheinstaller = { $value } sedang mentransfer ke penginstal.
+macos.updates.ishandingofftotheinstaller = { $value } sedang mentransfer proses ke penginstal.
 
 macos.updates.isreadytodownload = { $value } { $version } siap diunduh.
 
 macos.updates.isreadywhenyouare = { $value } { $version } siap kapan pun Anda siap
 
-macos.updates.itllbeappliedthenexttime = akan diterapkan saat Anda menutup dan membuka ulang { $value } berikutnya.
+macos.updates.itllbeappliedthenexttime = akan diterapkan saat Anda berikutnya menutup dan membuka ulang { $value }.
 
 macos.updates.journalupdatehelp = bantuan pembaruan jurnal
 
@@ -2070,7 +2070,7 @@ macos.updates.readytoinstall = siap menginstal { $version }
 
 macos.updates.readytoinstallv = siap menginstal v{ $version }
 
-macos.updates.restarttoinstall = mulai ulang { $value } untuk menginstal
+macos.updates.restarttoinstall = mulai ulang { $value } untuk menginstalnya
 
 macos.updates.retrying = mencoba lagi…
 
@@ -2080,7 +2080,7 @@ macos.updates.theupdateisdownloadedandreadywhen = pembaruan sudah diunduh dan si
 
 macos.updates.theupdateisdownloadedandwillinstall = pembaruan sudah diunduh dan akan diinstal saat { $value } dibuka ulang. { $restartexplanation }
 
-macos.updates.thisbuildcantcheckforupdates = build ini tidak dapat memeriksa pembaruan sendiri. unduh versi terbaru dari { $host }.
+macos.updates.thisbuildcantcheckforupdates = build ini tidak dapat memeriksa sendiri pembaruan. unduh versi terbaru dari { $host }.
 
 macos.updates.updatechecksarentrunningrightnow = pemeriksaan pembaruan sedang tidak berjalan saat ini
 
