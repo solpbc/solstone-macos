@@ -770,7 +770,7 @@ macos.desktopshellmodel.thesolstoneapptakesinyourtmuxsessionsandallof = o app so
 
 macos.desktopshellmodel.tmuxisntinstalled = o tmux não está instalado.
 
-macos.desktopshellmodel.turnitonanytime = ative a qualquer momento.
+macos.desktopshellmodel.turnitonanytime = você pode ativar quando quiser.
 
 macos.desktopshellmodel.updateready = atualização pronta · instala quando você sair e reabrir
 
@@ -1080,11 +1080,11 @@ macos.folders.overlapbody = arquivos nos dois lugares podem entrar no seu diári
 
 macos.folders.overlapchoose = escolher outra pasta
 
-macos.folders.overlapfact = sobrepõe-se a { $other }.
+macos.folders.overlapfact = sobrepõe { $other }.
 
 macos.folders.overlapfolder = sua pasta { $name }
 
-macos.folders.overlapheading = esta pasta se sobrepõe a { $other }.
+macos.folders.overlapheading = esta pasta sobrepõe { $other }.
 
 macos.folders.overlapobsidian = seu cofre do Obsidian ({ $name })
 
@@ -1861,9 +1861,9 @@ macos.statushealthsummary.segmentwaitinghere.plural = { $count ->
 }
 
 macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural = { $count ->
-    [one] { $count } segmento aguardando aqui · guardado neste mac até o seu diário poder ler esse dia
-    [many] { $count } de segmentos aguardando aqui · guardados neste mac até o seu diário poder ler esse dia
-   *[other] { $count } segmentos aguardando aqui · guardados neste mac até o seu diário poder ler esse dia
+    [one] { $count } segmento aguardando aqui · guardado neste mac até o seu diário poder ler aquele dia
+    [many] { $count } de segmentos aguardando aqui · guardados neste mac até o seu diário poder ler aquele dia
+   *[other] { $count } segmentos aguardando aqui · guardados neste mac até o seu diário poder ler aquele dia
 }
 
 macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural = { $count ->
@@ -1874,7 +1874,7 @@ macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural =
 
 macos.statushealthsummary.syncedto = sincronizado com{ $slot0 }{ $value0 }
 
-macos.statushealthsummary.syncresumesonceyourjournalcanreadthatday = a sincronização volta quando o seu diário puder ler esse dia
+macos.statushealthsummary.syncresumesonceyourjournalcanreadthatday = a sincronização volta quando o seu diário puder ler aquele dia
 
 macos.statushealthsummary.syncresumeswhenthejournalconnectionisready = a sincronização volta quando a conexão com o diário estiver pronta
 
@@ -2146,7 +2146,7 @@ macos.webtile.bar.reload = recarregar
 
 macos.webtile.busy = há tiles demais abertos no seu diário. feche um que você não esteja usando, ou tente novamente mais tarde.
 
-macos.webtile.cantopen = este tile não pode abrir agora. tente novamente em instantes.
+macos.webtile.cantopen = este tile não pode abrir agora. tente novamente daqui a um momento.
 
 macos.webtile.closed = este tile fechou. abra de novo a partir do início, se ele ainda estiver lá.
 
