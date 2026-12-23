@@ -3791,7 +3791,7 @@ macos.photos.page.progresscount = { $count ->
     }
 
 macos.photos.page.scanning.progresscount = { $count ->
-   *[other] 正在扫描 { $checked }/{ $total } 项…仅读取详细信息，尚未迁入照片。
+   *[other] 正在扫描 { $checked }/{ $total } 项…仅读取详细信息，还没有照片进来。
     }
 
 macos.photos.tile.progresscount = { $count ->

@@ -26,10 +26,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>catching up · ⁨%2$@⁩ of ⁨%3$@⁩ segment</string>
 			<key>other</key>
-			<string>catching up · ⁨%2$@⁩ of ⁨%3$@⁩ segments</string>
+			<string>နောက်ဆုံးအခြေအနေသို့ လိုက်မီနေသည် · အပိုင်း ⁨%3$@⁩ ပိုင်းအနက် ⁨%2$@⁩ ပိုင်း</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6170702e7365676d656e746b6570746f6e746869736d61632e6e61746976652e706c7572616c</key>
@@ -112,10 +110,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>your journal ended ⁨%3$@⁩ request early · last ⁨%2$@⁩</string>
 			<key>other</key>
-			<string>your journal ended ⁨%3$@⁩ requests early · last ⁨%2$@⁩</string>
+			<string>သင့်ဂျာနယ်က တောင်းဆိုချက် ⁨%3$@⁩ ခုကို စောစီးစွာ ရပ်ခဲ့သည် · နောက်ဆုံးအကြိမ် ⁨%2$@⁩</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e636f70792e72657175657374737475726e656461776179636f756e74</key>
@@ -128,10 +124,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>your journal turned away ⁨%3$@⁩ request at its limit · last ⁨%2$@⁩</string>
 			<key>other</key>
-			<string>your journal turned away ⁨%3$@⁩ requests at its limit · last ⁨%2$@⁩</string>
+			<string>ကန့်သတ်ချက် ပြည့်နေသဖြင့် သင့်ဂျာနယ်က တောင်းဆိုချက် ⁨%3$@⁩ ခုကို ငြင်းပယ်ခဲ့သည် · နောက်ဆုံးအကြိမ် ⁨%2$@⁩</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6d616e792e706c7572616c</key>
@@ -1054,10 +1048,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>confirm the mark · ⁨%2$@⁩ waiting</string>
 			<key>other</key>
-			<string>confirm the mark · ⁨%2$@⁩ waiting</string>
+			<string>အမှတ်အသား အတည်ပြု · ⁨%2$@⁩ ခု စောင့်နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e686f75727361676f2e706c7572616c</key>
@@ -1126,10 +1118,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>offline · ⁨%2$@⁩ waiting</string>
 			<key>other</key>
-			<string>offline · ⁨%2$@⁩ waiting</string>
+			<string>အော့ဖ်လိုင်း · ⁨%2$@⁩ ခု စောင့်နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616765732e706c7572616c</key>
@@ -1156,10 +1146,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>pair again · ⁨%2$@⁩ waiting</string>
 			<key>other</key>
-			<string>pair again · ⁨%2$@⁩ waiting</string>
+			<string>ပြန်တွဲချိတ် · ⁨%2$@⁩ ခု စောင့်နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70686f746f732e706c7572616c</key>
@@ -1186,10 +1174,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ syncing</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ syncing</string>
+			<string>⁨%2$@⁩ ခု ဂျာနယ်ထဲ ပို့နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63706175736564636f756e74</key>
@@ -1202,10 +1188,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>sync paused · ⁨%2$@⁩ waiting</string>
 			<key>other</key>
-			<string>sync paused · ⁨%2$@⁩ waiting</string>
+			<string>ထပ်တူညှိမှု ခဏရပ်ထားသည် · ⁨%2$@⁩ ခု စောင့်နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77616974696e67636f756e74</key>
@@ -1218,10 +1202,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ waiting</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ waiting</string>
+			<string>⁨%2$@⁩ ခု စောင့်နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e6272696e67696e</key>
@@ -1514,10 +1496,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ on</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ on</string>
+			<string>⁨%2$@⁩ ခု ဖွင့်ထားသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e7061676570726f6772657373636f756e74</key>
@@ -1530,10 +1510,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ item in your journal</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ items in your journal</string>
+			<string>⁨%3$@⁩ ခုအနက် ⁨%2$@⁩ ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e706175736564636f756e74</key>
@@ -1546,10 +1524,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ paused</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ paused</string>
+			<string>⁨%2$@⁩ ခု ခဏရပ်ထားသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573636f756e7473</key>
@@ -1702,10 +1678,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ · ⁨%4$@⁩ of ⁨%3$@⁩ in your journal</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ · ⁨%4$@⁩ of ⁨%3$@⁩ in your journal</string>
+			<string>⁨%2$@⁩ · ⁨%3$@⁩ ခုအနက် ⁨%4$@⁩ ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e77616974696e67636f756e74</key>
@@ -1718,10 +1692,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ ခု ထပ်တူညှိရန် စောင့်နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e77616974696e67666f6c646572636f756e74</key>
@@ -1734,10 +1706,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ · ⁨%3$@⁩ waiting to sync</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ · ⁨%3$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ · ⁨%3$@⁩ ခု ထပ်တူညှိရန် စောင့်နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6c6f63616c2e636f756e74</key>
@@ -1764,10 +1734,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>pairing link data length is invalid: ⁨%2$@⁩ byte</string>
 			<key>other</key>
-			<string>pairing link data length is invalid: ⁨%2$@⁩ bytes</string>
+			<string>တွဲချိတ်လင့်ခ် ဒေတာအရှည် မမှန်ပါ: ⁨%2$@⁩ ဘိုက်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e6465636b686f757273</key>
@@ -1808,10 +1776,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>paused, ⁨%2$@⁩ hr left</string>
 			<key>other</key>
-			<string>paused, ⁨%2$@⁩ hr left</string>
+			<string>ခဏရပ်ထားသည်၊ ⁨%2$@⁩ နာရီ ကျန်သည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e686f7572736d696e757465736c656674</key>
@@ -1824,10 +1790,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>paused, ⁨%3$@⁩ hr ⁨%2$@⁩ min left</string>
 			<key>other</key>
-			<string>paused, ⁨%3$@⁩ hr ⁨%2$@⁩ min left</string>
+			<string>ခဏရပ်ထားသည်၊ ⁨%3$@⁩ နာရီ ⁨%2$@⁩ မိနစ် ကျန်သည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e6d696e757465736c656674</key>
@@ -1840,10 +1804,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>paused, ⁨%2$@⁩ min left</string>
 			<key>other</key>
-			<string>paused, ⁨%2$@⁩ min left</string>
+			<string>ခဏရပ်ထားသည်၊ ⁨%2$@⁩ မိနစ် ကျန်သည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e7365636f6e64736c656674</key>
@@ -1856,10 +1818,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>paused, ⁨%2$@⁩ sec left</string>
 			<key>other</key>
-			<string>paused, ⁨%2$@⁩ sec left</string>
+			<string>ခဏရပ်ထားသည်၊ ⁨%2$@⁩ စက္ကန့် ကျန်သည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573656d616e616765722e6d696e732e706c7572616c</key>
@@ -1886,10 +1846,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ photo checked</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ photos checked</string>
+			<string>ဓာတ်ပုံ ⁨%3$@⁩ ပုံအနက် ⁨%2$@⁩ ပုံ စစ်ဆေးပြီး</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373636f756e74</key>
@@ -1902,10 +1860,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>scanning ⁨%2$@⁩ of ⁨%3$@⁩ item… details only, no photos brought in yet.</string>
 			<key>other</key>
-			<string>scanning ⁨%2$@⁩ of ⁨%3$@⁩ items… details only, no photos brought in yet.</string>
+			<string>⁨%3$@⁩ ခုအနက် ⁨%2$@⁩ ခု စကင်ဖတ်နေသည်… အသေးစိတ်သာ ဖတ်နေပြီး ဓာတ်ပုံများ မထည့်သွင်းရသေးပါ။</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70686f746f732e74696c652e70726f6772657373636f756e74</key>
@@ -1918,10 +1874,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ checked</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ checked</string>
+			<string>ဓာတ်ပုံ ⁨%3$@⁩ ပုံအနက် ⁨%2$@⁩ ပုံ စစ်ဆေးပြီး</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e73637265656e73686f742e7061676570726f6772657373636f756e74</key>
@@ -1934,10 +1888,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ screenshot in your journal</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ screenshots in your journal</string>
+			<string>မျက်နှာပြင်ပုံ ⁨%3$@⁩ ပုံအနက် ⁨%2$@⁩ ပုံ သင့်ဂျာနယ်ထဲတွင် ရှိသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e73637265656e73686f74636f70792e73637265656e73686f74732e706c7572616c</key>
@@ -2034,10 +1986,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>last added to your journal ⁨%2$@⁩ · ⁨%3$@⁩ waiting</string>
 			<key>other</key>
-			<string>last added to your journal ⁨%2$@⁩ · ⁨%3$@⁩ waiting</string>
+			<string>သင့်ဂျာနယ်ထဲ နောက်ဆုံး ထည့်ခဲ့ချိန် ⁨%2$@⁩ · ⁨%3$@⁩ ခု စောင့်နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7374617475732e666f6f746572617474656e74696f6e</key>
@@ -2078,10 +2028,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>nothing added yet · ⁨%2$@⁩ waiting</string>
 			<key>other</key>
-			<string>nothing added yet · ⁨%2$@⁩ waiting</string>
+			<string>မထည့်ရသေးပါ · ⁨%2$@⁩ ခု စောင့်နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7374617475732e72656c696e6b77616974696e67</key>
@@ -2108,10 +2056,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ more waiting</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ more waiting</string>
+			<string>နောက်ထပ် ⁨%2$@⁩ ခု စောင့်နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e672e706c7572616c</key>
@@ -2208,10 +2154,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ note in your journal</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ notes in your journal</string>
+			<string>မှတ်စု ⁨%3$@⁩ ခုအနက် ⁨%2$@⁩ ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e75692e6e6f746f6e746869736d6163636f756e74</key>
@@ -2224,10 +2168,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ not on this mac yet</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ not on this mac yet</string>
+			<string>⁨%2$@⁩ ခု ဤ mac တွင် မရှိသေးပါ</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e75692e746f6f6c61726765636f756e74</key>
@@ -2240,10 +2182,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ over 4 MB, not sent</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ over 4 MB, not sent</string>
+			<string>⁨%2$@⁩ ခု 4 MB ကျော်နေသဖြင့် မပို့ခဲ့ပါ</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e75692e77616974696e67746f73796e63636f756e74</key>
@@ -2256,10 +2196,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ ခု ထပ်တူညှိရန် စောင့်နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7569636f70792e7468696e67736e656564617474656e74696f6e2e706c7572616c</key>

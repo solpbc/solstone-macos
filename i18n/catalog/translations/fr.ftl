@@ -3975,15 +3975,15 @@ macos.app.catchingupcount = { $count ->
     }
 
 macos.copy.requestsendedearlycount = { $count ->
-    [one] ton journal a interrompu { $count } requête avant la fin · dernière { $last }
-    [many] ton journal a interrompu { $count } de requêtes avant la fin · dernière { $last }
-   *[other] ton journal a interrompu { $count } requêtes avant la fin · dernière { $last }
+    [one] ton journal a interrompu { $count } requête avant la fin · dernière : { $last }
+    [many] ton journal a interrompu { $count } de requêtes avant la fin · dernière : { $last }
+   *[other] ton journal a interrompu { $count } requêtes avant la fin · dernière : { $last }
     }
 
 macos.copy.requeststurnedawaycount = { $count ->
-    [one] ton journal a refusé { $count } requête à sa limite · dernière { $last }
-    [many] ton journal a refusé { $count } de requêtes à sa limite · dernière { $last }
-   *[other] ton journal a refusé { $count } requêtes à sa limite · dernière { $last }
+    [one] ton journal a refusé { $count } requête à sa limite · dernière : { $last }
+    [many] ton journal a refusé { $count } de requêtes à sa limite · dernière : { $last }
+   *[other] ton journal a refusé { $count } requêtes à sa limite · dernière : { $last }
     }
 
 macos.desktopshellmodel.confirmmarkcount = { $count ->

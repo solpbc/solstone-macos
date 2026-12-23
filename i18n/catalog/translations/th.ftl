@@ -3811,7 +3811,7 @@ macos.status.neverwaitingcount = { $count ->
     }
 
 macos.statushealthsummary.morewaitingcount = { $count ->
-   *[other] รอเพิ่มอีก { $count } รายการ
+   *[other] รออีก { $count } รายการ
     }
 
 macos.ui.notesprogresscount = { $count ->

@@ -3971,9 +3971,9 @@ macos.journalauth.callback.received = puoi chiudere questa scheda e tornare al t
 macos.journalauth.callback.rejected = questa pagina non ha potuto completare un accesso. torna al tuo diario per vedere a che punto è, oppure ricomincia da lì.
 
 macos.app.catchingupcount = { $count ->
-    [one] aggiornamento in corso · { $checked } su { $count } segmento
-    [many] aggiornamento in corso · { $checked } su { $count } di segmenti
-   *[other] aggiornamento in corso · { $checked } su { $count } segmenti
+    [one] si sta aggiornando · { $checked } su { $count } segmento
+    [many] si sta aggiornando · { $checked } su { $count } di segmenti
+   *[other] si sta aggiornando · { $checked } su { $count } segmenti
     }
 
 macos.copy.requestsendedearlycount = { $count ->

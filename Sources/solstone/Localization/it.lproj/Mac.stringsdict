@@ -30,10 +30,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>si sta aggiornando · ⁨%2$@⁩ su ⁨%3$@⁩ di segmenti</string>
 			<key>one</key>
-			<string>catching up · ⁨%2$@⁩ of ⁨%3$@⁩ segment</string>
+			<string>si sta aggiornando · ⁨%2$@⁩ su ⁨%3$@⁩ segmento</string>
 			<key>other</key>
-			<string>catching up · ⁨%2$@⁩ of ⁨%3$@⁩ segments</string>
+			<string>si sta aggiornando · ⁨%2$@⁩ su ⁨%3$@⁩ segmenti</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6170702e7365676d656e746b6570746f6e746869736d61632e6e61746976652e706c7572616c</key>
@@ -136,10 +138,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>il tuo diario ha interrotto ⁨%3$@⁩ di richieste in anticipo · ultima ⁨%2$@⁩</string>
 			<key>one</key>
-			<string>your journal ended ⁨%3$@⁩ request early · last ⁨%2$@⁩</string>
+			<string>il tuo diario ha interrotto ⁨%3$@⁩ richiesta in anticipo · ultima ⁨%2$@⁩</string>
 			<key>other</key>
-			<string>your journal ended ⁨%3$@⁩ requests early · last ⁨%2$@⁩</string>
+			<string>il tuo diario ha interrotto ⁨%3$@⁩ richieste in anticipo · ultima ⁨%2$@⁩</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e636f70792e72657175657374737475726e656461776179636f756e74</key>
@@ -152,10 +156,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>il tuo diario ha respinto ⁨%3$@⁩ di richieste al limite · ultima ⁨%2$@⁩</string>
 			<key>one</key>
-			<string>your journal turned away ⁨%3$@⁩ request at its limit · last ⁨%2$@⁩</string>
+			<string>il tuo diario ha respinto ⁨%3$@⁩ richiesta al limite · ultima ⁨%2$@⁩</string>
 			<key>other</key>
-			<string>your journal turned away ⁨%3$@⁩ requests at its limit · last ⁨%2$@⁩</string>
+			<string>il tuo diario ha respinto ⁨%3$@⁩ richieste al limite · ultima ⁨%2$@⁩</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6d616e792e706c7572616c</key>
@@ -1338,10 +1344,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>conferma la marca · ⁨%2$@⁩ in attesa</string>
 			<key>one</key>
-			<string>confirm the mark · ⁨%2$@⁩ waiting</string>
+			<string>conferma la marca · ⁨%2$@⁩ in attesa</string>
 			<key>other</key>
-			<string>confirm the mark · ⁨%2$@⁩ waiting</string>
+			<string>conferma la marca · ⁨%2$@⁩ in attesa</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e686f75727361676f2e706c7572616c</key>
@@ -1426,10 +1434,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>non in linea · ⁨%2$@⁩ in attesa</string>
 			<key>one</key>
-			<string>offline · ⁨%2$@⁩ waiting</string>
+			<string>non in linea · ⁨%2$@⁩ in attesa</string>
 			<key>other</key>
-			<string>offline · ⁨%2$@⁩ waiting</string>
+			<string>non in linea · ⁨%2$@⁩ in attesa</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616765732e706c7572616c</key>
@@ -1460,10 +1470,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>abbina di nuovo · ⁨%2$@⁩ in attesa</string>
 			<key>one</key>
-			<string>pair again · ⁨%2$@⁩ waiting</string>
+			<string>abbina di nuovo · ⁨%2$@⁩ in attesa</string>
 			<key>other</key>
-			<string>pair again · ⁨%2$@⁩ waiting</string>
+			<string>abbina di nuovo · ⁨%2$@⁩ in attesa</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70686f746f732e706c7572616c</key>
@@ -1494,10 +1506,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ in sincronizzazione</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ syncing</string>
+			<string>⁨%2$@⁩ in sincronizzazione</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ syncing</string>
+			<string>⁨%2$@⁩ in sincronizzazione</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63706175736564636f756e74</key>
@@ -1510,10 +1524,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>sincronizzazione in pausa · ⁨%2$@⁩ in attesa</string>
 			<key>one</key>
-			<string>sync paused · ⁨%2$@⁩ waiting</string>
+			<string>sincronizzazione in pausa · ⁨%2$@⁩ in attesa</string>
 			<key>other</key>
-			<string>sync paused · ⁨%2$@⁩ waiting</string>
+			<string>sincronizzazione in pausa · ⁨%2$@⁩ in attesa</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77616974696e67636f756e74</key>
@@ -1526,10 +1542,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ in attesa</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ waiting</string>
+			<string>⁨%2$@⁩ in attesa</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ waiting</string>
+			<string>⁨%2$@⁩ in attesa</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e6272696e67696e</key>
@@ -1902,10 +1920,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ attive</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ on</string>
+			<string>⁨%2$@⁩ attiva</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ on</string>
+			<string>⁨%2$@⁩ attive</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e7061676570726f6772657373636f756e74</key>
@@ -1918,10 +1938,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ di elementi nel tuo diario</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ item in your journal</string>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ elemento nel tuo diario</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ items in your journal</string>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ elementi nel tuo diario</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e706175736564636f756e74</key>
@@ -1934,10 +1956,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ in pausa</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ paused</string>
+			<string>⁨%2$@⁩ in pausa</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ paused</string>
+			<string>⁨%2$@⁩ in pausa</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573636f756e7473</key>
@@ -2130,10 +2154,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ · ⁨%4$@⁩ su ⁨%3$@⁩ nel tuo diario</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ · ⁨%4$@⁩ of ⁨%3$@⁩ in your journal</string>
+			<string>⁨%2$@⁩ · ⁨%4$@⁩ su ⁨%3$@⁩ nel tuo diario</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ · ⁨%4$@⁩ of ⁨%3$@⁩ in your journal</string>
+			<string>⁨%2$@⁩ · ⁨%4$@⁩ su ⁨%3$@⁩ nel tuo diario</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e77616974696e67636f756e74</key>
@@ -2146,10 +2172,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ in attesa di sincronizzazione</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ in attesa di sincronizzazione</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ in attesa di sincronizzazione</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e77616974696e67666f6c646572636f756e74</key>
@@ -2162,10 +2190,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ · ⁨%3$@⁩ in attesa di sincronizzazione</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ · ⁨%3$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ · ⁨%3$@⁩ in attesa di sincronizzazione</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ · ⁨%3$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ · ⁨%3$@⁩ in attesa di sincronizzazione</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6c6f63616c2e636f756e74</key>
@@ -2196,10 +2226,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>la lunghezza dei dati del link di abbinamento non è valida: ⁨%2$@⁩ di byte</string>
 			<key>one</key>
-			<string>pairing link data length is invalid: ⁨%2$@⁩ byte</string>
+			<string>la lunghezza dei dati del link di abbinamento non è valida: ⁨%2$@⁩ byte</string>
 			<key>other</key>
-			<string>pairing link data length is invalid: ⁨%2$@⁩ bytes</string>
+			<string>la lunghezza dei dati del link di abbinamento non è valida: ⁨%2$@⁩ byte</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e6465636b686f757273</key>
@@ -2248,10 +2280,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>in pausa, ⁨%2$@⁩ h rimaste</string>
 			<key>one</key>
-			<string>paused, ⁨%2$@⁩ hr left</string>
+			<string>in pausa, ⁨%2$@⁩ h rimasta</string>
 			<key>other</key>
-			<string>paused, ⁨%2$@⁩ hr left</string>
+			<string>in pausa, ⁨%2$@⁩ h rimaste</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e686f7572736d696e757465736c656674</key>
@@ -2264,10 +2298,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>in pausa, ⁨%3$@⁩ h ⁨%2$@⁩ min rimasti</string>
 			<key>one</key>
-			<string>paused, ⁨%3$@⁩ hr ⁨%2$@⁩ min left</string>
+			<string>in pausa, ⁨%3$@⁩ h ⁨%2$@⁩ min rimasti</string>
 			<key>other</key>
-			<string>paused, ⁨%3$@⁩ hr ⁨%2$@⁩ min left</string>
+			<string>in pausa, ⁨%3$@⁩ h ⁨%2$@⁩ min rimasti</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e6d696e757465736c656674</key>
@@ -2280,10 +2316,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>in pausa, ⁨%2$@⁩ min rimasti</string>
 			<key>one</key>
-			<string>paused, ⁨%2$@⁩ min left</string>
+			<string>in pausa, ⁨%2$@⁩ min rimasto</string>
 			<key>other</key>
-			<string>paused, ⁨%2$@⁩ min left</string>
+			<string>in pausa, ⁨%2$@⁩ min rimasti</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e7365636f6e64736c656674</key>
@@ -2296,10 +2334,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>in pausa, ⁨%2$@⁩ s rimasti</string>
 			<key>one</key>
-			<string>paused, ⁨%2$@⁩ sec left</string>
+			<string>in pausa, ⁨%2$@⁩ s rimasto</string>
 			<key>other</key>
-			<string>paused, ⁨%2$@⁩ sec left</string>
+			<string>in pausa, ⁨%2$@⁩ s rimasti</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573656d616e616765722e6d696e732e706c7572616c</key>
@@ -2330,10 +2370,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ di foto controllate</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ photo checked</string>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ foto controllata</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ photos checked</string>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ foto controllate</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373636f756e74</key>
@@ -2346,10 +2388,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>scansione di ⁨%2$@⁩ su ⁨%3$@⁩ di elementi in corso… solo dettagli, nessuna foto ancora importata.</string>
 			<key>one</key>
-			<string>scanning ⁨%2$@⁩ of ⁨%3$@⁩ item… details only, no photos brought in yet.</string>
+			<string>scansione di ⁨%2$@⁩ su ⁨%3$@⁩ elemento in corso… solo dettagli, nessuna foto ancora importata.</string>
 			<key>other</key>
-			<string>scanning ⁨%2$@⁩ of ⁨%3$@⁩ items… details only, no photos brought in yet.</string>
+			<string>scansione di ⁨%2$@⁩ su ⁨%3$@⁩ elementi in corso… solo dettagli, nessuna foto ancora importata.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70686f746f732e74696c652e70726f6772657373636f756e74</key>
@@ -2362,10 +2406,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ controllate</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ checked</string>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ controllata</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ checked</string>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ controllate</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e73637265656e73686f742e7061676570726f6772657373636f756e74</key>
@@ -2378,10 +2424,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ di screenshot nel tuo diario</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ screenshot in your journal</string>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ screenshot nel tuo diario</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ screenshots in your journal</string>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ screenshot nel tuo diario</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e73637265656e73686f74636f70792e73637265656e73686f74732e706c7572616c</key>
@@ -2502,10 +2550,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>ultimo aggiunto al tuo diario ⁨%2$@⁩ · ⁨%3$@⁩ in attesa</string>
 			<key>one</key>
-			<string>last added to your journal ⁨%2$@⁩ · ⁨%3$@⁩ waiting</string>
+			<string>ultimo aggiunto al tuo diario ⁨%2$@⁩ · ⁨%3$@⁩ in attesa</string>
 			<key>other</key>
-			<string>last added to your journal ⁨%2$@⁩ · ⁨%3$@⁩ waiting</string>
+			<string>ultimo aggiunto al tuo diario ⁨%2$@⁩ · ⁨%3$@⁩ in attesa</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7374617475732e666f6f746572617474656e74696f6e</key>
@@ -2554,10 +2604,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>niente aggiunto ancora · ⁨%2$@⁩ in attesa</string>
 			<key>one</key>
-			<string>nothing added yet · ⁨%2$@⁩ waiting</string>
+			<string>niente aggiunto ancora · ⁨%2$@⁩ in attesa</string>
 			<key>other</key>
-			<string>nothing added yet · ⁨%2$@⁩ waiting</string>
+			<string>niente aggiunto ancora · ⁨%2$@⁩ in attesa</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7374617475732e72656c696e6b77616974696e67</key>
@@ -2588,10 +2640,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>altri ⁨%2$@⁩ in attesa</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ more waiting</string>
+			<string>⁨%2$@⁩ altro in attesa</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ more waiting</string>
+			<string>altri ⁨%2$@⁩ in attesa</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e672e706c7572616c</key>
@@ -2712,10 +2766,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ di note nel tuo diario</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ note in your journal</string>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ nota nel tuo diario</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ notes in your journal</string>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ note nel tuo diario</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e75692e6e6f746f6e746869736d6163636f756e74</key>
@@ -2728,10 +2784,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ non ancora su questo mac</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ not on this mac yet</string>
+			<string>⁨%2$@⁩ non ancora su questo mac</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ not on this mac yet</string>
+			<string>⁨%2$@⁩ non ancora su questo mac</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e75692e746f6f6c61726765636f756e74</key>
@@ -2744,10 +2802,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ oltre 4 MB, non inviate</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ over 4 MB, not sent</string>
+			<string>⁨%2$@⁩ oltre 4 MB, non inviata</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ over 4 MB, not sent</string>
+			<string>⁨%2$@⁩ oltre 4 MB, non inviate</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e75692e77616974696e67746f73796e63636f756e74</key>
@@ -2760,10 +2820,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ in attesa di sincronizzazione</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ in attesa di sincronizzazione</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ in attesa di sincronizzazione</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7569636f70792e7468696e67736e656564617474656e74696f6e2e706c7572616c</key>

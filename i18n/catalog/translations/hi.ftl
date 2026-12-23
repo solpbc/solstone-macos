@@ -3940,8 +3940,8 @@ macos.photos.page.progresscount = { $count ->
     }
 
 macos.photos.page.scanning.progresscount = { $count ->
-    [one] { $total } में से { $checked } आइटम स्कैन हो रहा है… सिर्फ़ विवरण, अभी कोई फ़ोटो नहीं लाई जा रही।
-   *[other] { $total } में से { $checked } आइटम स्कैन हो रहे हैं… सिर्फ़ विवरण, अभी कोई फ़ोटो नहीं लाई जा रही।
+    [one] { $total } में से { $checked } आइटम स्कैन हो रहा है… सिर्फ़ विवरण, अभी कोई फ़ोटो नहीं लाई गई।
+   *[other] { $total } में से { $checked } आइटम स्कैन हो रहे हैं… सिर्फ़ विवरण, अभी कोई फ़ोटो नहीं लाई गई।
     }
 
 macos.photos.tile.progresscount = { $count ->

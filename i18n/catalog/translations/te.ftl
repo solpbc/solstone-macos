@@ -3970,8 +3970,8 @@ macos.pause.secondsleft = { $count ->
     }
 
 macos.photos.page.progresscount = { $count ->
-    [one] { $total } ఫోటోలో { $done } తనిఖీ అయింది
-   *[other] { $total } ఫోటోలలో { $done } తనిఖీ అయ్యాయి
+    [one] { $total } ఫోటోలో { $done } తనిఖీ
+   *[other] { $total } ఫోటోలలో { $done } తనిఖీ
     }
 
 macos.photos.page.scanning.progresscount = { $count ->
@@ -3980,8 +3980,8 @@ macos.photos.page.scanning.progresscount = { $count ->
     }
 
 macos.photos.tile.progresscount = { $count ->
-    [one] { $total } లో { $done } తనిఖీ అయింది
-   *[other] { $total } లో { $done } తనిఖీ అయ్యాయి
+    [one] { $total } లో { $done } తనిఖీ
+   *[other] { $total } లో { $done } తనిఖీ
     }
 
 macos.screenshot.pageprogresscount = { $count ->

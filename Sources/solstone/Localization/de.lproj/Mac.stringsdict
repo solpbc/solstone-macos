@@ -29,9 +29,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>catching up · ⁨%2$@⁩ of ⁨%3$@⁩ segment</string>
+			<string>holt auf · ⁨%2$@⁩ von ⁨%3$@⁩ Segment</string>
 			<key>other</key>
-			<string>catching up · ⁨%2$@⁩ of ⁨%3$@⁩ segments</string>
+			<string>holt auf · ⁨%2$@⁩ von ⁨%3$@⁩ Segmenten</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6170702e7365676d656e746b6570746f6e746869736d61632e6e61746976652e706c7572616c</key>
@@ -125,9 +125,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>your journal ended ⁨%3$@⁩ request early · last ⁨%2$@⁩</string>
+			<string>dein Journal hat ⁨%3$@⁩ Anfrage vorzeitig beendet · zuletzt ⁨%2$@⁩</string>
 			<key>other</key>
-			<string>your journal ended ⁨%3$@⁩ requests early · last ⁨%2$@⁩</string>
+			<string>dein Journal hat ⁨%3$@⁩ Anfragen vorzeitig beendet · zuletzt ⁨%2$@⁩</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e636f70792e72657175657374737475726e656461776179636f756e74</key>
@@ -141,9 +141,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>your journal turned away ⁨%3$@⁩ request at its limit · last ⁨%2$@⁩</string>
+			<string>dein Journal hat ⁨%3$@⁩ Anfrage an seiner Grenze abgewiesen · zuletzt ⁨%2$@⁩</string>
 			<key>other</key>
-			<string>your journal turned away ⁨%3$@⁩ requests at its limit · last ⁨%2$@⁩</string>
+			<string>dein Journal hat ⁨%3$@⁩ Anfragen an seiner Grenze abgewiesen · zuletzt ⁨%2$@⁩</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6d616e792e706c7572616c</key>
@@ -1197,9 +1197,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>confirm the mark · ⁨%2$@⁩ waiting</string>
+			<string>mark bestätigen · ⁨%2$@⁩ wartet</string>
 			<key>other</key>
-			<string>confirm the mark · ⁨%2$@⁩ waiting</string>
+			<string>mark bestätigen · ⁨%2$@⁩ warten</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e686f75727361676f2e706c7572616c</key>
@@ -1277,9 +1277,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>offline · ⁨%2$@⁩ waiting</string>
+			<string>offline · ⁨%2$@⁩ wartet</string>
 			<key>other</key>
-			<string>offline · ⁨%2$@⁩ waiting</string>
+			<string>offline · ⁨%2$@⁩ warten</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616765732e706c7572616c</key>
@@ -1309,9 +1309,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>pair again · ⁨%2$@⁩ waiting</string>
+			<string>erneut koppeln · ⁨%2$@⁩ wartet</string>
 			<key>other</key>
-			<string>pair again · ⁨%2$@⁩ waiting</string>
+			<string>erneut koppeln · ⁨%2$@⁩ warten</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70686f746f732e706c7572616c</key>
@@ -1341,9 +1341,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ syncing</string>
+			<string>⁨%2$@⁩ wird abgeglichen</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ syncing</string>
+			<string>⁨%2$@⁩ werden abgeglichen</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63706175736564636f756e74</key>
@@ -1357,9 +1357,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>sync paused · ⁨%2$@⁩ waiting</string>
+			<string>Abgleich pausiert · ⁨%2$@⁩ wartet</string>
 			<key>other</key>
-			<string>sync paused · ⁨%2$@⁩ waiting</string>
+			<string>Abgleich pausiert · ⁨%2$@⁩ warten</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77616974696e67636f756e74</key>
@@ -1373,9 +1373,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ waiting</string>
+			<string>⁨%2$@⁩ wartet</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ waiting</string>
+			<string>⁨%2$@⁩ warten</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e6272696e67696e</key>
@@ -1709,9 +1709,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ on</string>
+			<string>⁨%2$@⁩ an</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ on</string>
+			<string>⁨%2$@⁩ an</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e7061676570726f6772657373636f756e74</key>
@@ -1725,9 +1725,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ item in your journal</string>
+			<string>⁨%2$@⁩ von ⁨%3$@⁩ Element in deinem Journal</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ items in your journal</string>
+			<string>⁨%2$@⁩ von ⁨%3$@⁩ Elementen in deinem Journal</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e706175736564636f756e74</key>
@@ -1741,9 +1741,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ paused</string>
+			<string>⁨%2$@⁩ pausiert</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ paused</string>
+			<string>⁨%2$@⁩ pausiert</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573636f756e7473</key>
@@ -1917,9 +1917,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ · ⁨%4$@⁩ of ⁨%3$@⁩ in your journal</string>
+			<string>⁨%2$@⁩ · ⁨%4$@⁩ von ⁨%3$@⁩ in deinem Journal</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ · ⁨%4$@⁩ of ⁨%3$@⁩ in your journal</string>
+			<string>⁨%2$@⁩ · ⁨%4$@⁩ von ⁨%3$@⁩ in deinem Journal</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e77616974696e67636f756e74</key>
@@ -1933,9 +1933,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ wartet auf den Abgleich</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ warten auf den Abgleich</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e77616974696e67666f6c646572636f756e74</key>
@@ -1949,9 +1949,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ · ⁨%3$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ · ⁨%3$@⁩ wartet auf den Abgleich</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ · ⁨%3$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ · ⁨%3$@⁩ warten auf den Abgleich</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6c6f63616c2e636f756e74</key>
@@ -1981,9 +1981,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>pairing link data length is invalid: ⁨%2$@⁩ byte</string>
+			<string>Datenlänge des Kopplungslinks ist ungültig: ⁨%2$@⁩ Byte</string>
 			<key>other</key>
-			<string>pairing link data length is invalid: ⁨%2$@⁩ bytes</string>
+			<string>Datenlänge des Kopplungslinks ist ungültig: ⁨%2$@⁩ Bytes</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e6465636b686f757273</key>
@@ -2029,9 +2029,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>paused, ⁨%2$@⁩ hr left</string>
+			<string>pausiert, noch ⁨%2$@⁩ h</string>
 			<key>other</key>
-			<string>paused, ⁨%2$@⁩ hr left</string>
+			<string>pausiert, noch ⁨%2$@⁩ h</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e686f7572736d696e757465736c656674</key>
@@ -2045,9 +2045,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>paused, ⁨%3$@⁩ hr ⁨%2$@⁩ min left</string>
+			<string>pausiert, noch ⁨%3$@⁩ h ⁨%2$@⁩ min</string>
 			<key>other</key>
-			<string>paused, ⁨%3$@⁩ hr ⁨%2$@⁩ min left</string>
+			<string>pausiert, noch ⁨%3$@⁩ h ⁨%2$@⁩ min</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e6d696e757465736c656674</key>
@@ -2061,9 +2061,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>paused, ⁨%2$@⁩ min left</string>
+			<string>pausiert, noch ⁨%2$@⁩ min</string>
 			<key>other</key>
-			<string>paused, ⁨%2$@⁩ min left</string>
+			<string>pausiert, noch ⁨%2$@⁩ min</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e7365636f6e64736c656674</key>
@@ -2077,9 +2077,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>paused, ⁨%2$@⁩ sec left</string>
+			<string>pausiert, noch ⁨%2$@⁩ s</string>
 			<key>other</key>
-			<string>paused, ⁨%2$@⁩ sec left</string>
+			<string>pausiert, noch ⁨%2$@⁩ s</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573656d616e616765722e6d696e732e706c7572616c</key>
@@ -2109,9 +2109,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ photo checked</string>
+			<string>⁨%2$@⁩ von ⁨%3$@⁩ Foto geprüft</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ photos checked</string>
+			<string>⁨%2$@⁩ von ⁨%3$@⁩ Fotos geprüft</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373636f756e74</key>
@@ -2125,9 +2125,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>scanning ⁨%2$@⁩ of ⁨%3$@⁩ item… details only, no photos brought in yet.</string>
+			<string>⁨%2$@⁩ von ⁨%3$@⁩ Element in Prüfung… bisher nur Angaben, noch keine Fotos übernommen.</string>
 			<key>other</key>
-			<string>scanning ⁨%2$@⁩ of ⁨%3$@⁩ items… details only, no photos brought in yet.</string>
+			<string>⁨%2$@⁩ von ⁨%3$@⁩ Elementen in Prüfung… bisher nur Angaben, noch keine Fotos übernommen.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70686f746f732e74696c652e70726f6772657373636f756e74</key>
@@ -2141,9 +2141,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ checked</string>
+			<string>⁨%2$@⁩ von ⁨%3$@⁩ geprüft</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ checked</string>
+			<string>⁨%2$@⁩ von ⁨%3$@⁩ geprüft</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e73637265656e73686f742e7061676570726f6772657373636f756e74</key>
@@ -2157,9 +2157,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ screenshot in your journal</string>
+			<string>⁨%2$@⁩ von ⁨%3$@⁩ Bildschirmfoto in deinem Journal</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ screenshots in your journal</string>
+			<string>⁨%2$@⁩ von ⁨%3$@⁩ Bildschirmfotos in deinem Journal</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e73637265656e73686f74636f70792e73637265656e73686f74732e706c7572616c</key>
@@ -2269,9 +2269,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>last added to your journal ⁨%2$@⁩ · ⁨%3$@⁩ waiting</string>
+			<string>zuletzt deinem Journal hinzugefügt ⁨%2$@⁩ · ⁨%3$@⁩ wartet</string>
 			<key>other</key>
-			<string>last added to your journal ⁨%2$@⁩ · ⁨%3$@⁩ waiting</string>
+			<string>zuletzt deinem Journal hinzugefügt ⁨%2$@⁩ · ⁨%3$@⁩ warten</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7374617475732e666f6f746572617474656e74696f6e</key>
@@ -2317,9 +2317,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>nothing added yet · ⁨%2$@⁩ waiting</string>
+			<string>noch nichts hinzugefügt · ⁨%2$@⁩ wartet</string>
 			<key>other</key>
-			<string>nothing added yet · ⁨%2$@⁩ waiting</string>
+			<string>noch nichts hinzugefügt · ⁨%2$@⁩ warten</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7374617475732e72656c696e6b77616974696e67</key>
@@ -2349,9 +2349,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ more waiting</string>
+			<string>⁨%2$@⁩ weiteres wartet</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ more waiting</string>
+			<string>⁨%2$@⁩ weitere warten</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e672e706c7572616c</key>
@@ -2461,9 +2461,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ note in your journal</string>
+			<string>⁨%2$@⁩ von ⁨%3$@⁩ Notiz in deinem Journal</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ notes in your journal</string>
+			<string>⁨%2$@⁩ von ⁨%3$@⁩ Notizen in deinem Journal</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e75692e6e6f746f6e746869736d6163636f756e74</key>
@@ -2477,9 +2477,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ not on this mac yet</string>
+			<string>⁨%2$@⁩ noch nicht auf diesem Mac</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ not on this mac yet</string>
+			<string>⁨%2$@⁩ noch nicht auf diesem Mac</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e75692e746f6f6c61726765636f756e74</key>
@@ -2493,9 +2493,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ over 4 MB, not sent</string>
+			<string>⁨%2$@⁩ über 4 MB, nicht gesendet</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ over 4 MB, not sent</string>
+			<string>⁨%2$@⁩ über 4 MB, nicht gesendet</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e75692e77616974696e67746f73796e63636f756e74</key>
@@ -2509,9 +2509,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ wartet auf den Abgleich</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ warten auf den Abgleich</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7569636f70792e7468696e67736e656564617474656e74696f6e2e706c7572616c</key>
