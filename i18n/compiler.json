@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/solpbc/solstone-journal.git",
-  "commit": "72ea644ac98a535d92208380aedb4263028b6583",
-  "registry_sha256": "9103db8aea3e0ad850bf42bd4ff6389282fe5646a2fe263e10065f3e1a96b4f2",
+  "commit": "6c8073e1012cab93e524b4d5efa1932787040a58",
+  "registry_sha256": "81cc3abd74ea17ee2aaf1feb7ed538c398a6ece9367666f75f51971561f463bc",
   "target": "apple",
   "channel": "production"
 }
