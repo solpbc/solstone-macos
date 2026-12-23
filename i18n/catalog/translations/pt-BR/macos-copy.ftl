@@ -2107,3 +2107,141 @@ macos.webtile.menu.manage = gerenciar nos tiles
 macos.webtile.menu.reload = recarregar o tile
 
 macos.webtile.offline = seu diário não está acessível agora. reconecte para abrir este tile.
+
+macos.copy.requestsendedearlycount = { $count ->
+    [one] seu diário encerrou { $count } solicitação antes da hora · última { $last }
+    [many] seu diário encerrou { $count } de solicitações antes da hora · última { $last }
+   *[other] seu diário encerrou { $count } solicitações antes da hora · última { $last }
+    }
+
+macos.copy.requeststurnedawaycount = { $count ->
+    [one] seu diário recusou { $count } solicitação no limite · última { $last }
+    [many] seu diário recusou { $count } de solicitações no limite · última { $last }
+   *[other] seu diário recusou { $count } solicitações no limite · última { $last }
+    }
+
+macos.desktopshellmodel.confirmmarkcount = { $count ->
+    [one] confirmar a marca · { $count } aguardando
+    [many] confirmar a marca · { $count } aguardando
+   *[other] confirmar a marca · { $count } aguardando
+    }
+
+macos.desktopshellmodel.offlinecount = { $count ->
+    [one] offline · { $count } aguardando
+    [many] offline · { $count } aguardando
+   *[other] offline · { $count } aguardando
+    }
+
+macos.desktopshellmodel.pairagaincount = { $count ->
+    [one] parear de novo · { $count } aguardando
+    [many] parear de novo · { $count } aguardando
+   *[other] parear de novo · { $count } aguardando
+    }
+
+macos.desktopshellmodel.syncingcount = { $count ->
+    [one] { $count } sincronizando
+    [many] { $count } sincronizando
+   *[other] { $count } sincronizando
+    }
+
+macos.desktopshellmodel.syncpausedcount = { $count ->
+    [one] sincronização em pausa · { $count } aguardando
+    [many] sincronização em pausa · { $count } aguardando
+   *[other] sincronização em pausa · { $count } aguardando
+    }
+
+macos.desktopshellmodel.waitingcount = { $count ->
+    [one] { $count } aguardando
+    [many] { $count } aguardando
+   *[other] { $count } aguardando
+    }
+
+macos.folders.oncount = { $count ->
+    [one] { $count } ativada
+    [many] { $count } ativadas
+   *[other] { $count } ativadas
+    }
+
+macos.folders.pageprogresscount = { $count ->
+    [one] { $done } de { $count } item no seu diário
+    [many] { $done } de { $count } de itens no seu diário
+   *[other] { $done } de { $count } itens no seu diário
+    }
+
+macos.folders.pausedcount = { $count ->
+    [one] { $count } em pausa
+    [many] { $count } em pausa
+   *[other] { $count } em pausa
+    }
+
+macos.folders.tileprogresscount = { $count ->
+    [one] { $folder } · { $count } de { $total } no seu diário
+    [many] { $folder } · { $count } de { $total } no seu diário
+   *[other] { $folder } · { $count } de { $total } no seu diário
+    }
+
+macos.folders.waitingcount = { $count ->
+    [one] { $count } aguardando sincronizar
+    [many] { $count } aguardando sincronizar
+   *[other] { $count } aguardando sincronizar
+    }
+
+macos.folders.waitingfoldercount = { $count ->
+    [one] { $folder } · { $count } aguardando sincronizar
+    [many] { $folder } · { $count } aguardando sincronizar
+   *[other] { $folder } · { $count } aguardando sincronizar
+    }
+
+macos.pairingcoordinator.pairinglinkbytecount = { $count ->
+    [one] o tamanho dos dados do link de pareamento é inválido: { $count } byte
+    [many] o tamanho dos dados do link de pareamento é inválido: { $count } de bytes
+   *[other] o tamanho dos dados do link de pareamento é inválido: { $count } bytes
+    }
+
+macos.photos.page.progresscount = { $count ->
+    [one] { $done } de { $total } foto verificada
+    [many] { $done } de { $total } de fotos verificadas
+   *[other] { $done } de { $total } fotos verificadas
+    }
+
+macos.photos.page.scanning.progresscount = { $count ->
+    [one] analisando { $checked } de { $total } item… só detalhes, nenhuma foto foi importada ainda.
+    [many] analisando { $checked } de { $total } de itens… só detalhes, nenhuma foto foi importada ainda.
+   *[other] analisando { $checked } de { $total } itens… só detalhes, nenhuma foto foi importada ainda.
+    }
+
+macos.photos.tile.progresscount = { $count ->
+    [one] { $done } de { $total } verificada
+    [many] { $done } de { $total } verificadas
+   *[other] { $done } de { $total } verificadas
+    }
+
+macos.statushealthsummary.morewaitingcount = { $count ->
+    [one] mais { $count } aguardando
+    [many] mais { $count } aguardando
+   *[other] mais { $count } aguardando
+    }
+
+macos.ui.notesprogresscount = { $count ->
+    [one] { $done } de { $count } nota no seu diário
+    [many] { $done } de { $count } de notas no seu diário
+   *[other] { $done } de { $count } notas no seu diário
+    }
+
+macos.ui.notonthismaccount = { $count ->
+    [one] { $count } ainda não está neste mac
+    [many] { $count } ainda não estão neste mac
+   *[other] { $count } ainda não estão neste mac
+    }
+
+macos.ui.toolargecount = { $count ->
+    [one] { $count } acima de 4 MB, não enviada
+    [many] { $count } acima de 4 MB, não enviadas
+   *[other] { $count } acima de 4 MB, não enviadas
+    }
+
+macos.ui.waitingtosynccount = { $count ->
+    [one] { $count } aguardando sincronizar
+    [many] { $count } aguardando sincronizar
+   *[other] { $count } aguardando sincronizar
+    }

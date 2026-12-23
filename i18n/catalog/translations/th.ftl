@@ -3705,3 +3705,127 @@ macos.ui.ok = ตกลง
 
 macos.journalauth.callback.received = คุณปิดแท็บนี้แล้วกลับไปที่ journal เพื่อดูผลลัพธ์ได้
 macos.journalauth.callback.rejected = หน้านี้ดำเนินการลงชื่อเข้าใช้ไม่สำเร็จ กลับไปที่ journal ของคุณเพื่อดูสถานะ หรือเริ่มใหม่ที่นั่น
+
+macos.app.catchingupcount = { $count ->
+   *[other] กำลังตามให้ทัน · { $checked } จาก { $count } ช่วง
+    }
+
+macos.copy.requestsendedearlycount = { $count ->
+   *[other] journal ของคุณจบคำขอ { $count } รายการก่อนกำหนด · ล่าสุด { $last }
+    }
+
+macos.copy.requeststurnedawaycount = { $count ->
+   *[other] journal ของคุณปฏิเสธคำขอ { $count } รายการเพราะถึงขีดจำกัด · ล่าสุด { $last }
+    }
+
+macos.desktopshellmodel.confirmmarkcount = { $count ->
+   *[other] ยืนยันเครื่องหมาย · รออยู่ { $count } รายการ
+    }
+
+macos.desktopshellmodel.offlinecount = { $count ->
+   *[other] ออฟไลน์ · รออยู่ { $count } รายการ
+    }
+
+macos.desktopshellmodel.pairagaincount = { $count ->
+   *[other] จับคู่อีกครั้ง · รออยู่ { $count } รายการ
+    }
+
+macos.desktopshellmodel.syncingcount = { $count ->
+   *[other] กำลังซิงก์ { $count } รายการ
+    }
+
+macos.desktopshellmodel.syncpausedcount = { $count ->
+   *[other] พักการซิงก์ · รออยู่ { $count } รายการ
+    }
+
+macos.desktopshellmodel.waitingcount = { $count ->
+   *[other] รออยู่ { $count } รายการ
+    }
+
+macos.folders.oncount = { $count ->
+   *[other] เปิดอยู่ { $count } โฟลเดอร์
+    }
+
+macos.folders.pageprogresscount = { $count ->
+   *[other] { $done } จาก { $count } รายการอยู่ใน journal ของคุณ
+    }
+
+macos.folders.pausedcount = { $count ->
+   *[other] พักอยู่ { $count } โฟลเดอร์
+    }
+
+macos.folders.tileprogresscount = { $count ->
+   *[other] { $folder } · { $count } จาก { $total } รายการอยู่ใน journal ของคุณ
+    }
+
+macos.folders.waitingcount = { $count ->
+   *[other] รอซิงก์ { $count } รายการ
+    }
+
+macos.folders.waitingfoldercount = { $count ->
+   *[other] { $folder } · รอซิงก์ { $count } รายการ
+    }
+
+macos.pairingcoordinator.pairinglinkbytecount = { $count ->
+   *[other] ความยาวข้อมูลในลิงก์จับคู่ไม่ถูกต้อง: { $count } ไบต์
+    }
+
+macos.pause.hoursleft = { $count ->
+   *[other] พักไว้ เหลือ { $count } ชม.
+    }
+
+macos.pause.hoursminutesleft = { $count ->
+   *[other] พักไว้ เหลือ { $count } ชม. { $minutes } นาที
+    }
+
+macos.pause.minutesleft = { $count ->
+   *[other] พักอยู่ เหลือ { $count } นาที
+    }
+
+macos.pause.secondsleft = { $count ->
+   *[other] พักไว้ เหลือ { $count } วินาที
+    }
+
+macos.photos.page.progresscount = { $count ->
+   *[other] ตรวจสอบรูปภาพแล้ว { $done } จาก { $total } รูป
+    }
+
+macos.photos.page.scanning.progresscount = { $count ->
+   *[other] กำลังสแกน { $checked } จาก { $total } รายการ… เฉพาะรายละเอียด ยังไม่ได้นำเข้ารูปภาพ
+    }
+
+macos.photos.tile.progresscount = { $count ->
+   *[other] ตรวจสอบแล้ว { $done } จาก { $total } รูป
+    }
+
+macos.screenshot.pageprogresscount = { $count ->
+   *[other] ภาพหน้าจอ { $done } จาก { $count } ภาพอยู่ใน journal ของคุณ
+    }
+
+macos.status.deliveredwaitingcount = { $count ->
+   *[other] เพิ่มใน journal ของคุณล่าสุด { $relative } · มี { $count } รายการรออยู่
+    }
+
+macos.status.neverwaitingcount = { $count ->
+   *[other] ยังไม่ได้เพิ่มอะไร · มี { $count } รายการรออยู่
+    }
+
+macos.statushealthsummary.morewaitingcount = { $count ->
+   *[other] รอเพิ่มอีก { $count } รายการ
+    }
+
+macos.ui.notesprogresscount = { $count ->
+   *[other] โน้ต { $done } จาก { $count } รายการอยู่ใน journal ของคุณ
+    }
+
+macos.ui.notonthismaccount = { $count ->
+   *[other] ยังไม่อยู่บน mac เครื่องนี้ { $count } รายการ
+    }
+
+macos.ui.toolargecount = { $count ->
+   *[other] ใหญ่เกิน 4 MB { $count } รายการ ไม่ได้ส่ง
+    }
+
+macos.ui.waitingtosynccount = { $count ->
+   *[other] รอซิงก์ { $count } รายการ
+    }

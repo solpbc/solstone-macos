@@ -3705,3 +3705,127 @@ macos.ui.ok = 确定
 
 macos.journalauth.callback.received = 你可以关闭此标签页，返回你的 journal 查看结果。
 macos.journalauth.callback.rejected = 此页面无法完成登录。返回你的 journal 查看当前状态，或在那里重新开始。
+
+macos.app.catchingupcount = { $count ->
+   *[other] 正在补处理 · 已检查 { $checked }/{ $count } 段
+    }
+
+macos.copy.requestsendedearlycount = { $count ->
+   *[other] 你的 journal 提前结束了 { $count } 次请求 · 最近 { $last }
+    }
+
+macos.copy.requeststurnedawaycount = { $count ->
+   *[other] 你的 journal 达到上限后拒绝了 { $count } 次请求 · 最近 { $last }
+    }
+
+macos.desktopshellmodel.confirmmarkcount = { $count ->
+   *[other] 确认标记 · { $count } 项等待
+    }
+
+macos.desktopshellmodel.offlinecount = { $count ->
+   *[other] 离线 · { $count } 项等待
+    }
+
+macos.desktopshellmodel.pairagaincount = { $count ->
+   *[other] 重新配对 · { $count } 项等待
+    }
+
+macos.desktopshellmodel.syncingcount = { $count ->
+   *[other] { $count } 项正在同步
+    }
+
+macos.desktopshellmodel.syncpausedcount = { $count ->
+   *[other] 同步已暂停 · { $count } 项等待
+    }
+
+macos.desktopshellmodel.waitingcount = { $count ->
+   *[other] { $count } 项等待
+    }
+
+macos.folders.oncount = { $count ->
+   *[other] { $count } 个已开启
+    }
+
+macos.folders.pageprogresscount = { $count ->
+   *[other] 你的 journal 中已有 { $done }/{ $count } 项
+    }
+
+macos.folders.pausedcount = { $count ->
+   *[other] { $count } 个已暂停
+    }
+
+macos.folders.tileprogresscount = { $count ->
+   *[other] { $folder } · 你的 journal 中已有 { $count }/{ $total }
+    }
+
+macos.folders.waitingcount = { $count ->
+   *[other] { $count } 项等待同步
+    }
+
+macos.folders.waitingfoldercount = { $count ->
+   *[other] { $folder } · { $count } 项等待同步
+    }
+
+macos.pairingcoordinator.pairinglinkbytecount = { $count ->
+   *[other] 配对链接数据长度无效：{ $count } 字节
+    }
+
+macos.pause.hoursleft = { $count ->
+   *[other] 已暂停，剩余 { $count } 小时
+    }
+
+macos.pause.hoursminutesleft = { $count ->
+   *[other] 已暂停，剩余 { $count } 小时 { $minutes } 分钟
+    }
+
+macos.pause.minutesleft = { $count ->
+   *[other] 已暂停，剩余 { $count } 分钟
+    }
+
+macos.pause.secondsleft = { $count ->
+   *[other] 已暂停，剩余 { $count } 秒
+    }
+
+macos.photos.page.progresscount = { $count ->
+   *[other] 已检查 { $done }/{ $total } 张照片
+    }
+
+macos.photos.page.scanning.progresscount = { $count ->
+   *[other] 正在扫描 { $checked }/{ $total } 项…仅读取详细信息，尚未迁入照片。
+    }
+
+macos.photos.tile.progresscount = { $count ->
+   *[other] 已检查 { $done }/{ $total }
+    }
+
+macos.screenshot.pageprogresscount = { $count ->
+   *[other] 你的 journal 中已有 { $done }/{ $count } 张截图
+    }
+
+macos.status.deliveredwaitingcount = { $count ->
+   *[other] 上次添加到你的 journal：{ $relative } · { $count } 项等待
+    }
+
+macos.status.neverwaitingcount = { $count ->
+   *[other] 还没有添加内容 · { $count } 项等待
+    }
+
+macos.statushealthsummary.morewaitingcount = { $count ->
+   *[other] 另有 { $count } 项等待
+    }
+
+macos.ui.notesprogresscount = { $count ->
+   *[other] 你的 journal 中已有 { $done }/{ $count } 条笔记
+    }
+
+macos.ui.notonthismaccount = { $count ->
+   *[other] { $count } 条尚未在这台 mac 上
+    }
+
+macos.ui.toolargecount = { $count ->
+   *[other] { $count } 条超过 4 MB，未发送
+    }
+
+macos.ui.waitingtosynccount = { $count ->
+   *[other] { $count } 项等待同步
+    }

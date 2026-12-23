@@ -3775,3 +3775,127 @@ macos.ui.ok = အိုကေ
 
 macos.journalauth.callback.received = ဤတဘ်ကို ပိတ်ပြီး ရလဒ်ကို ကြည့်ရန် သင့်ဂျာနယ်သို့ ပြန်သွားနိုင်သည်။
 macos.journalauth.callback.rejected = ဤစာမျက်နှာသည် လက်မှတ်ထိုးဝင်ခြင်းကို အပြီးမသတ်နိုင်ခဲ့ပါ။ အခြေအနေကို ကြည့်ရန် သင့်ဂျာနယ်သို့ ပြန်သွားပါ၊ သို့မဟုတ် ထိုနေရာမှ ပြန်စတင်ပါ။
+
+macos.app.catchingupcount = { $count ->
+   *[other] နောက်ဆုံးအခြေအနေသို့ လိုက်မီနေသည် · အပိုင်း { $count } ပိုင်းအနက် { $checked } ပိုင်း
+    }
+
+macos.copy.requestsendedearlycount = { $count ->
+   *[other] သင့်ဂျာနယ်က တောင်းဆိုချက် { $count } ခုကို စောစီးစွာ ရပ်ခဲ့သည် · နောက်ဆုံးအကြိမ် { $last }
+    }
+
+macos.copy.requeststurnedawaycount = { $count ->
+   *[other] ကန့်သတ်ချက် ပြည့်နေသဖြင့် သင့်ဂျာနယ်က တောင်းဆိုချက် { $count } ခုကို ငြင်းပယ်ခဲ့သည် · နောက်ဆုံးအကြိမ် { $last }
+    }
+
+macos.desktopshellmodel.confirmmarkcount = { $count ->
+   *[other] အမှတ်အသား အတည်ပြု · { $count } ခု စောင့်နေသည်
+    }
+
+macos.desktopshellmodel.offlinecount = { $count ->
+   *[other] အော့ဖ်လိုင်း · { $count } ခု စောင့်နေသည်
+    }
+
+macos.desktopshellmodel.pairagaincount = { $count ->
+   *[other] ပြန်တွဲချိတ် · { $count } ခု စောင့်နေသည်
+    }
+
+macos.desktopshellmodel.syncingcount = { $count ->
+   *[other] { $count } ခု ဂျာနယ်ထဲ ပို့နေသည်
+    }
+
+macos.desktopshellmodel.syncpausedcount = { $count ->
+   *[other] ထပ်တူညှိမှု ခဏရပ်ထားသည် · { $count } ခု စောင့်နေသည်
+    }
+
+macos.desktopshellmodel.waitingcount = { $count ->
+   *[other] { $count } ခု စောင့်နေသည်
+    }
+
+macos.folders.oncount = { $count ->
+   *[other] { $count } ခု ဖွင့်ထားသည်
+    }
+
+macos.folders.pageprogresscount = { $count ->
+   *[other] { $count } ခုအနက် { $done } ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်
+    }
+
+macos.folders.pausedcount = { $count ->
+   *[other] { $count } ခု ခဏရပ်ထားသည်
+    }
+
+macos.folders.tileprogresscount = { $count ->
+   *[other] { $folder } · { $total } ခုအနက် { $count } ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်
+    }
+
+macos.folders.waitingcount = { $count ->
+   *[other] { $count } ခု ထပ်တူညှိရန် စောင့်နေသည်
+    }
+
+macos.folders.waitingfoldercount = { $count ->
+   *[other] { $folder } · { $count } ခု ထပ်တူညှိရန် စောင့်နေသည်
+    }
+
+macos.pairingcoordinator.pairinglinkbytecount = { $count ->
+   *[other] တွဲချိတ်လင့်ခ် ဒေတာအရှည် မမှန်ပါ: { $count } ဘိုက်
+    }
+
+macos.pause.hoursleft = { $count ->
+   *[other] ခဏရပ်ထားသည်၊ { $count } နာရီ ကျန်သည်
+    }
+
+macos.pause.hoursminutesleft = { $count ->
+   *[other] ခဏရပ်ထားသည်၊ { $count } နာရီ { $minutes } မိနစ် ကျန်သည်
+    }
+
+macos.pause.minutesleft = { $count ->
+   *[other] ခဏရပ်ထားသည်၊ { $count } မိနစ် ကျန်သည်
+    }
+
+macos.pause.secondsleft = { $count ->
+   *[other] ခဏရပ်ထားသည်၊ { $count } စက္ကန့် ကျန်သည်
+    }
+
+macos.photos.page.progresscount = { $count ->
+   *[other] ဓာတ်ပုံ { $total } ပုံအနက် { $done } ပုံ စစ်ဆေးပြီး
+    }
+
+macos.photos.page.scanning.progresscount = { $count ->
+   *[other] { $total } ခုအနက် { $checked } ခု စကင်ဖတ်နေသည်… အသေးစိတ်သာ ဖတ်နေပြီး ဓာတ်ပုံများ မထည့်သွင်းရသေးပါ။
+    }
+
+macos.photos.tile.progresscount = { $count ->
+   *[other] ဓာတ်ပုံ { $total } ပုံအနက် { $done } ပုံ စစ်ဆေးပြီး
+    }
+
+macos.screenshot.pageprogresscount = { $count ->
+   *[other] မျက်နှာပြင်ပုံ { $count } ပုံအနက် { $done } ပုံ သင့်ဂျာနယ်ထဲတွင် ရှိသည်
+    }
+
+macos.status.deliveredwaitingcount = { $count ->
+   *[other] သင့်ဂျာနယ်ထဲ နောက်ဆုံး ထည့်ခဲ့ချိန် { $relative } · { $count } ခု စောင့်နေသည်
+    }
+
+macos.status.neverwaitingcount = { $count ->
+   *[other] မထည့်ရသေးပါ · { $count } ခု စောင့်နေသည်
+    }
+
+macos.statushealthsummary.morewaitingcount = { $count ->
+   *[other] နောက်ထပ် { $count } ခု စောင့်နေသည်
+    }
+
+macos.ui.notesprogresscount = { $count ->
+   *[other] မှတ်စု { $count } ခုအနက် { $done } ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်
+    }
+
+macos.ui.notonthismaccount = { $count ->
+   *[other] { $count } ခု ဤ mac တွင် မရှိသေးပါ
+    }
+
+macos.ui.toolargecount = { $count ->
+   *[other] { $count } ခု 4 MB ကျော်နေသဖြင့် မပို့ခဲ့ပါ
+    }
+
+macos.ui.waitingtosynccount = { $count ->
+   *[other] { $count } ခု ထပ်တူညှိရန် စောင့်နေသည်
+    }

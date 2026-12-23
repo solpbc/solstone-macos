@@ -3833,3 +3833,158 @@ macos.ui.ok = ठीक है
 
 macos.journalauth.callback.received = यह टैब बंद करके अपने जर्नल पर लौटें और वहाँ नतीजा देखें।
 macos.journalauth.callback.rejected = इस पेज पर साइन इन पूरा नहीं हो सका। स्थिति देखने के लिए अपने जर्नल पर लौटें या वहाँ से फिर शुरू करें।
+
+macos.app.catchingupcount = { $count ->
+    [one] सिंक पूरा हो रहा है · { $count } में से { $checked } खंड
+   *[other] सिंक पूरा हो रहा है · { $count } में से { $checked } खंड
+    }
+
+macos.copy.requestsendedearlycount = { $count ->
+    [one] आपके जर्नल ने { $count } अनुरोध समय से पहले खत्म कर दिया · आखिरी { $last }
+   *[other] आपके जर्नल ने { $count } अनुरोध समय से पहले खत्म कर दिए · आखिरी { $last }
+    }
+
+macos.copy.requeststurnedawaycount = { $count ->
+    [one] सीमा पर होने के कारण आपके जर्नल ने { $count } अनुरोध वापस लौटा दिया · आखिरी { $last }
+   *[other] सीमा पर होने के कारण आपके जर्नल ने { $count } अनुरोध वापस लौटा दिए · आखिरी { $last }
+    }
+
+macos.desktopshellmodel.confirmmarkcount = { $count ->
+    [one] निशान की पुष्टि करें · { $count } प्रतीक्षा में
+   *[other] निशान की पुष्टि करें · { $count } प्रतीक्षा में
+    }
+
+macos.desktopshellmodel.offlinecount = { $count ->
+    [one] ऑफ़लाइन · { $count } प्रतीक्षा में
+   *[other] ऑफ़लाइन · { $count } प्रतीक्षा में
+    }
+
+macos.desktopshellmodel.pairagaincount = { $count ->
+    [one] फिर जोड़ी बनाएँ · { $count } प्रतीक्षा में
+   *[other] फिर जोड़ी बनाएँ · { $count } प्रतीक्षा में
+    }
+
+macos.desktopshellmodel.syncingcount = { $count ->
+    [one] { $count } सिंक हो रही है
+   *[other] { $count } सिंक हो रही हैं
+    }
+
+macos.desktopshellmodel.syncpausedcount = { $count ->
+    [one] सिंक रुका है · { $count } प्रतीक्षा में
+   *[other] सिंक रुका है · { $count } प्रतीक्षा में
+    }
+
+macos.desktopshellmodel.waitingcount = { $count ->
+    [one] { $count } प्रतीक्षा में
+   *[other] { $count } प्रतीक्षा में
+    }
+
+macos.folders.oncount = { $count ->
+    [one] { $count } चालू
+   *[other] { $count } चालू
+    }
+
+macos.folders.pageprogresscount = { $count ->
+    [one] { $count } में से { $done } आइटम आपके जर्नल में
+   *[other] { $count } में से { $done } आइटम आपके जर्नल में
+    }
+
+macos.folders.pausedcount = { $count ->
+    [one] { $count } रुका है
+   *[other] { $count } रुके हैं
+    }
+
+macos.folders.tileprogresscount = { $count ->
+    [one] { $folder } · { $total } में से { $count } आपके जर्नल में
+   *[other] { $folder } · { $total } में से { $count } आपके जर्नल में
+    }
+
+macos.folders.waitingcount = { $count ->
+    [one] { $count } सिंक होने की प्रतीक्षा में
+   *[other] { $count } सिंक होने की प्रतीक्षा में
+    }
+
+macos.folders.waitingfoldercount = { $count ->
+    [one] { $folder } · { $count } सिंक होने की प्रतीक्षा में
+   *[other] { $folder } · { $count } सिंक होने की प्रतीक्षा में
+    }
+
+macos.pairingcoordinator.pairinglinkbytecount = { $count ->
+    [one] जोड़ी बनाने के लिंक के डेटा की लंबाई अमान्य है: { $count } बाइट
+   *[other] जोड़ी बनाने के लिंक के डेटा की लंबाई अमान्य है: { $count } बाइट
+    }
+
+macos.pause.hoursleft = { $count ->
+    [one] रुका है, { $count } घंटा बाकी
+   *[other] रुका है, { $count } घंटे बाकी
+    }
+
+macos.pause.hoursminutesleft = { $count ->
+    [one] रुका है, { $count } घंटा { $minutes } मिनट बाकी
+   *[other] रुका है, { $count } घंटे { $minutes } मिनट बाकी
+    }
+
+macos.pause.minutesleft = { $count ->
+    [one] रुका है, { $count } मिनट बाकी
+   *[other] रुका है, { $count } मिनट बाकी
+    }
+
+macos.pause.secondsleft = { $count ->
+    [one] रुका है, { $count } सेकंड बाकी
+   *[other] रुका है, { $count } सेकंड बाकी
+    }
+
+macos.photos.page.progresscount = { $count ->
+    [one] { $total } में से { $done } फ़ोटो की जाँच हुई
+   *[other] { $total } में से { $done } फ़ोटो की जाँच हुई
+    }
+
+macos.photos.page.scanning.progresscount = { $count ->
+    [one] { $total } में से { $checked } आइटम स्कैन हो रहा है… सिर्फ़ विवरण, अभी कोई फ़ोटो नहीं लाई जा रही।
+   *[other] { $total } में से { $checked } आइटम स्कैन हो रहे हैं… सिर्फ़ विवरण, अभी कोई फ़ोटो नहीं लाई जा रही।
+    }
+
+macos.photos.tile.progresscount = { $count ->
+    [one] { $total } में से { $done } की जाँच हुई
+   *[other] { $total } में से { $done } की जाँच हुई
+    }
+
+macos.screenshot.pageprogresscount = { $count ->
+    [one] { $count } में से { $done } स्क्रीनशॉट आपके जर्नल में
+   *[other] { $count } में से { $done } स्क्रीनशॉट आपके जर्नल में
+    }
+
+macos.status.deliveredwaitingcount = { $count ->
+    [one] आपके जर्नल में आखिरी बार { $relative } जोड़ा गया · { $count } प्रतीक्षा में
+   *[other] आपके जर्नल में आखिरी बार { $relative } जोड़ा गया · { $count } प्रतीक्षा में
+    }
+
+macos.status.neverwaitingcount = { $count ->
+    [one] अभी तक कुछ नहीं जोड़ा गया · { $count } प्रतीक्षा में
+   *[other] अभी तक कुछ नहीं जोड़ा गया · { $count } प्रतीक्षा में
+    }
+
+macos.statushealthsummary.morewaitingcount = { $count ->
+    [one] { $count } और प्रतीक्षा में
+   *[other] { $count } और प्रतीक्षा में
+    }
+
+macos.ui.notesprogresscount = { $count ->
+    [one] { $count } में से { $done } नोट आपके जर्नल में
+   *[other] { $count } में से { $done } नोट आपके जर्नल में
+    }
+
+macos.ui.notonthismaccount = { $count ->
+    [one] { $count } अभी इस Mac पर नहीं
+   *[other] { $count } अभी इस Mac पर नहीं
+    }
+
+macos.ui.toolargecount = { $count ->
+    [one] { $count } नोट 4 MB से बड़ा है, नहीं भेजा गया
+   *[other] { $count } नोट 4 MB से बड़े हैं, नहीं भेजे गए
+    }
+
+macos.ui.waitingtosynccount = { $count ->
+    [one] { $count } सिंक होने की प्रतीक्षा में
+   *[other] { $count } सिंक होने की प्रतीक्षा में
+    }

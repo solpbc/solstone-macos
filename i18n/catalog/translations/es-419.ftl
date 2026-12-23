@@ -3959,3 +3959,189 @@ macos.ui.ok = aceptar
 
 macos.journalauth.callback.received = puedes cerrar esta pestaña y volver a tu diario para ver el resultado.
 macos.journalauth.callback.rejected = esta página no pudo completar un inicio de sesión. vuelve a tu diario para ver cómo va o empieza de nuevo allí.
+
+macos.app.catchingupcount = { $count ->
+    [one] poniéndose al día · { $checked } de { $count } segmento
+    [many] poniéndose al día · { $checked } de { $count } de segmentos
+   *[other] poniéndose al día · { $checked } de { $count } segmentos
+    }
+
+macos.copy.requestsendedearlycount = { $count ->
+    [one] tu diario terminó { $count } solicitud antes de tiempo · última: { $last }
+    [many] tu diario terminó { $count } de solicitudes antes de tiempo · última: { $last }
+   *[other] tu diario terminó { $count } solicitudes antes de tiempo · última: { $last }
+    }
+
+macos.copy.requeststurnedawaycount = { $count ->
+    [one] tu diario rechazó { $count } solicitud al llegar a su límite · última: { $last }
+    [many] tu diario rechazó { $count } de solicitudes al llegar a su límite · última: { $last }
+   *[other] tu diario rechazó { $count } solicitudes al llegar a su límite · última: { $last }
+    }
+
+macos.desktopshellmodel.confirmmarkcount = { $count ->
+    [one] confirma la marca · { $count } en espera
+    [many] confirma la marca · { $count } en espera
+   *[other] confirma la marca · { $count } en espera
+    }
+
+macos.desktopshellmodel.offlinecount = { $count ->
+    [one] sin conexión · { $count } en espera
+    [many] sin conexión · { $count } en espera
+   *[other] sin conexión · { $count } en espera
+    }
+
+macos.desktopshellmodel.pairagaincount = { $count ->
+    [one] vuelve a vincular · { $count } en espera
+    [many] vuelve a vincular · { $count } en espera
+   *[other] vuelve a vincular · { $count } en espera
+    }
+
+macos.desktopshellmodel.syncingcount = { $count ->
+    [one] { $count } sincronizándose
+    [many] { $count } sincronizándose
+   *[other] { $count } sincronizándose
+    }
+
+macos.desktopshellmodel.syncpausedcount = { $count ->
+    [one] sincronización en pausa · { $count } en espera
+    [many] sincronización en pausa · { $count } en espera
+   *[other] sincronización en pausa · { $count } en espera
+    }
+
+macos.desktopshellmodel.waitingcount = { $count ->
+    [one] { $count } en espera
+    [many] { $count } en espera
+   *[other] { $count } en espera
+    }
+
+macos.folders.oncount = { $count ->
+    [one] { $count } activada
+    [many] { $count } activadas
+   *[other] { $count } activadas
+    }
+
+macos.folders.pageprogresscount = { $count ->
+    [one] { $done } de { $count } elemento en tu diario
+    [many] { $done } de { $count } de elementos en tu diario
+   *[other] { $done } de { $count } elementos en tu diario
+    }
+
+macos.folders.pausedcount = { $count ->
+    [one] { $count } en pausa
+    [many] { $count } en pausa
+   *[other] { $count } en pausa
+    }
+
+macos.folders.tileprogresscount = { $count ->
+    [one] { $folder } · { $count } de { $total } en tu diario
+    [many] { $folder } · { $count } de { $total } en tu diario
+   *[other] { $folder } · { $count } de { $total } en tu diario
+    }
+
+macos.folders.waitingcount = { $count ->
+    [one] { $count } en espera de sincronizarse
+    [many] { $count } en espera de sincronizarse
+   *[other] { $count } en espera de sincronizarse
+    }
+
+macos.folders.waitingfoldercount = { $count ->
+    [one] { $folder } · { $count } en espera de sincronizarse
+    [many] { $folder } · { $count } en espera de sincronizarse
+   *[other] { $folder } · { $count } en espera de sincronizarse
+    }
+
+macos.pairingcoordinator.pairinglinkbytecount = { $count ->
+    [one] la longitud de los datos del enlace de vinculación no es válida: { $count } byte
+    [many] la longitud de los datos del enlace de vinculación no es válida: { $count } de bytes
+   *[other] la longitud de los datos del enlace de vinculación no es válida: { $count } bytes
+    }
+
+macos.pause.hoursleft = { $count ->
+    [one] en pausa, queda { $count } h
+    [many] en pausa, quedan { $count } h
+   *[other] en pausa, quedan { $count } h
+    }
+
+macos.pause.hoursminutesleft = { $count ->
+    [one] en pausa, queda { $count } h { $minutes } min
+    [many] en pausa, quedan { $count } h { $minutes } min
+   *[other] en pausa, quedan { $count } h { $minutes } min
+    }
+
+macos.pause.minutesleft = { $count ->
+    [one] en pausa, queda { $count } min
+    [many] en pausa, quedan { $count } min
+   *[other] en pausa, quedan { $count } min
+    }
+
+macos.pause.secondsleft = { $count ->
+    [one] en pausa, queda { $count } s
+    [many] en pausa, quedan { $count } s
+   *[other] en pausa, quedan { $count } s
+    }
+
+macos.photos.page.progresscount = { $count ->
+    [one] { $done } de { $total } foto revisada
+    [many] { $done } de { $total } de fotos revisadas
+   *[other] { $done } de { $total } fotos revisadas
+    }
+
+macos.photos.page.scanning.progresscount = { $count ->
+    [one] examinando { $checked } de { $total } elemento… solo detalles, todavía no se trajeron fotos.
+    [many] examinando { $checked } de { $total } de elementos… solo detalles, todavía no se trajeron fotos.
+   *[other] examinando { $checked } de { $total } elementos… solo detalles, todavía no se trajeron fotos.
+    }
+
+macos.photos.tile.progresscount = { $count ->
+    [one] { $done } de { $total } revisada
+    [many] { $done } de { $total } revisadas
+   *[other] { $done } de { $total } revisadas
+    }
+
+macos.screenshot.pageprogresscount = { $count ->
+    [one] { $done } de { $count } captura de pantalla en tu diario
+    [many] { $done } de { $count } de capturas de pantalla en tu diario
+   *[other] { $done } de { $count } capturas de pantalla en tu diario
+    }
+
+macos.status.deliveredwaitingcount = { $count ->
+    [one] último agregado a tu diario { $relative } · { $count } en espera
+    [many] último agregado a tu diario { $relative } · { $count } en espera
+   *[other] último agregado a tu diario { $relative } · { $count } en espera
+    }
+
+macos.status.neverwaitingcount = { $count ->
+    [one] todavía no se agregó nada · { $count } en espera
+    [many] todavía no se agregó nada · { $count } en espera
+   *[other] todavía no se agregó nada · { $count } en espera
+    }
+
+macos.statushealthsummary.morewaitingcount = { $count ->
+    [one] { $count } más en espera
+    [many] { $count } más en espera
+   *[other] { $count } más en espera
+    }
+
+macos.ui.notesprogresscount = { $count ->
+    [one] { $done } de { $count } nota en tu diario
+    [many] { $done } de { $count } de notas en tu diario
+   *[other] { $done } de { $count } notas en tu diario
+    }
+
+macos.ui.notonthismaccount = { $count ->
+    [one] { $count } todavía no está en esta mac
+    [many] { $count } todavía no están en esta mac
+   *[other] { $count } todavía no están en esta mac
+    }
+
+macos.ui.toolargecount = { $count ->
+    [one] { $count } supera los 4 MB, no enviada
+    [many] { $count } superan los 4 MB, no enviadas
+   *[other] { $count } superan los 4 MB, no enviadas
+    }
+
+macos.ui.waitingtosynccount = { $count ->
+    [one] { $count } en espera de sincronizarse
+    [many] { $count } en espera de sincronizarse
+   *[other] { $count } en espera de sincronizarse
+    }

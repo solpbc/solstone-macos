@@ -2239,3 +2239,51 @@ macos.version.journalunknown = diário desconhecido
 macos.version.lastknown = { $version } (última conhecida)
 
 macos.version.unknown = desconhecida
+
+macos.app.catchingupcount = { $count ->
+    [one] pondo em dia · { $checked } de { $count } segmento
+    [many] pondo em dia · { $checked } de { $count } de segmentos
+   *[other] pondo em dia · { $checked } de { $count } segmentos
+    }
+
+macos.pause.hoursleft = { $count ->
+    [one] em pausa, { $count } h restante
+    [many] em pausa, { $count } h restantes
+   *[other] em pausa, { $count } h restantes
+    }
+
+macos.pause.hoursminutesleft = { $count ->
+    [one] em pausa, { $count } h { $minutes } min restante
+    [many] em pausa, { $count } h { $minutes } min restantes
+   *[other] em pausa, { $count } h { $minutes } min restantes
+    }
+
+macos.pause.minutesleft = { $count ->
+    [one] em pausa, { $count } min restante
+    [many] em pausa, { $count } min restantes
+   *[other] em pausa, { $count } min restantes
+    }
+
+macos.pause.secondsleft = { $count ->
+    [one] em pausa, { $count } s restante
+    [many] em pausa, { $count } s restantes
+   *[other] em pausa, { $count } s restantes
+    }
+
+macos.screenshot.pageprogresscount = { $count ->
+    [one] { $done } de { $count } captura de tela no seu diário
+    [many] { $done } de { $count } de capturas de tela no seu diário
+   *[other] { $done } de { $count } capturas de tela no seu diário
+    }
+
+macos.status.deliveredwaitingcount = { $count ->
+    [one] última adição ao seu diário { $relative } · { $count } aguardando
+    [many] última adição ao seu diário { $relative } · { $count } aguardando
+   *[other] última adição ao seu diário { $relative } · { $count } aguardando
+    }
+
+macos.status.neverwaitingcount = { $count ->
+    [one] nada adicionado ainda · { $count } aguardando
+    [many] nada adicionado ainda · { $count } aguardando
+   *[other] nada adicionado ainda · { $count } aguardando
+    }

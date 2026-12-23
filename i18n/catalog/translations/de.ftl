@@ -3850,3 +3850,158 @@ macos.ui.ok = ok
 
 macos.journalauth.callback.received = du kannst diesen Tab schließen und zu deinem Journal zurückkehren, um das Ergebnis zu sehen.
 macos.journalauth.callback.rejected = diese Seite konnte eine Anmeldung nicht abschließen. kehre zu deinem Journal zurück, um den Stand zu sehen, oder starte dort neu.
+
+macos.app.catchingupcount = { $count ->
+    [one] holt auf · { $checked } von { $count } Segment
+   *[other] holt auf · { $checked } von { $count } Segmenten
+    }
+
+macos.copy.requestsendedearlycount = { $count ->
+    [one] dein Journal hat { $count } Anfrage vorzeitig beendet · zuletzt { $last }
+   *[other] dein Journal hat { $count } Anfragen vorzeitig beendet · zuletzt { $last }
+    }
+
+macos.copy.requeststurnedawaycount = { $count ->
+    [one] dein Journal hat { $count } Anfrage an seiner Grenze abgewiesen · zuletzt { $last }
+   *[other] dein Journal hat { $count } Anfragen an seiner Grenze abgewiesen · zuletzt { $last }
+    }
+
+macos.desktopshellmodel.confirmmarkcount = { $count ->
+    [one] mark bestätigen · { $count } wartet
+   *[other] mark bestätigen · { $count } warten
+    }
+
+macos.desktopshellmodel.offlinecount = { $count ->
+    [one] offline · { $count } wartet
+   *[other] offline · { $count } warten
+    }
+
+macos.desktopshellmodel.pairagaincount = { $count ->
+    [one] erneut koppeln · { $count } wartet
+   *[other] erneut koppeln · { $count } warten
+    }
+
+macos.desktopshellmodel.syncingcount = { $count ->
+    [one] { $count } wird abgeglichen
+   *[other] { $count } werden abgeglichen
+    }
+
+macos.desktopshellmodel.syncpausedcount = { $count ->
+    [one] Abgleich pausiert · { $count } wartet
+   *[other] Abgleich pausiert · { $count } warten
+    }
+
+macos.desktopshellmodel.waitingcount = { $count ->
+    [one] { $count } wartet
+   *[other] { $count } warten
+    }
+
+macos.folders.oncount = { $count ->
+    [one] { $count } an
+   *[other] { $count } an
+    }
+
+macos.folders.pageprogresscount = { $count ->
+    [one] { $done } von { $count } Element in deinem Journal
+   *[other] { $done } von { $count } Elementen in deinem Journal
+    }
+
+macos.folders.pausedcount = { $count ->
+    [one] { $count } pausiert
+   *[other] { $count } pausiert
+    }
+
+macos.folders.tileprogresscount = { $count ->
+    [one] { $folder } · { $count } von { $total } in deinem Journal
+   *[other] { $folder } · { $count } von { $total } in deinem Journal
+    }
+
+macos.folders.waitingcount = { $count ->
+    [one] { $count } wartet auf den Abgleich
+   *[other] { $count } warten auf den Abgleich
+    }
+
+macos.folders.waitingfoldercount = { $count ->
+    [one] { $folder } · { $count } wartet auf den Abgleich
+   *[other] { $folder } · { $count } warten auf den Abgleich
+    }
+
+macos.pairingcoordinator.pairinglinkbytecount = { $count ->
+    [one] Datenlänge des Kopplungslinks ist ungültig: { $count } Byte
+   *[other] Datenlänge des Kopplungslinks ist ungültig: { $count } Bytes
+    }
+
+macos.pause.hoursleft = { $count ->
+    [one] pausiert, noch { $count } h
+   *[other] pausiert, noch { $count } h
+    }
+
+macos.pause.hoursminutesleft = { $count ->
+    [one] pausiert, noch { $count } h { $minutes } min
+   *[other] pausiert, noch { $count } h { $minutes } min
+    }
+
+macos.pause.minutesleft = { $count ->
+    [one] pausiert, noch { $count } min
+   *[other] pausiert, noch { $count } min
+    }
+
+macos.pause.secondsleft = { $count ->
+    [one] pausiert, noch { $count } s
+   *[other] pausiert, noch { $count } s
+    }
+
+macos.photos.page.progresscount = { $count ->
+    [one] { $done } von { $total } Foto geprüft
+   *[other] { $done } von { $total } Fotos geprüft
+    }
+
+macos.photos.page.scanning.progresscount = { $count ->
+    [one] { $checked } von { $total } Element in Prüfung… bisher nur Angaben, noch keine Fotos übernommen.
+   *[other] { $checked } von { $total } Elementen in Prüfung… bisher nur Angaben, noch keine Fotos übernommen.
+    }
+
+macos.photos.tile.progresscount = { $count ->
+    [one] { $done } von { $total } geprüft
+   *[other] { $done } von { $total } geprüft
+    }
+
+macos.screenshot.pageprogresscount = { $count ->
+    [one] { $done } von { $count } Bildschirmfoto in deinem Journal
+   *[other] { $done } von { $count } Bildschirmfotos in deinem Journal
+    }
+
+macos.status.deliveredwaitingcount = { $count ->
+    [one] zuletzt deinem Journal hinzugefügt { $relative } · { $count } wartet
+   *[other] zuletzt deinem Journal hinzugefügt { $relative } · { $count } warten
+    }
+
+macos.status.neverwaitingcount = { $count ->
+    [one] noch nichts hinzugefügt · { $count } wartet
+   *[other] noch nichts hinzugefügt · { $count } warten
+    }
+
+macos.statushealthsummary.morewaitingcount = { $count ->
+    [one] { $count } weiteres wartet
+   *[other] { $count } weitere warten
+    }
+
+macos.ui.notesprogresscount = { $count ->
+    [one] { $done } von { $count } Notiz in deinem Journal
+   *[other] { $done } von { $count } Notizen in deinem Journal
+    }
+
+macos.ui.notonthismaccount = { $count ->
+    [one] { $count } noch nicht auf diesem Mac
+   *[other] { $count } noch nicht auf diesem Mac
+    }
+
+macos.ui.toolargecount = { $count ->
+    [one] { $count } über 4 MB, nicht gesendet
+   *[other] { $count } über 4 MB, nicht gesendet
+    }
+
+macos.ui.waitingtosynccount = { $count ->
+    [one] { $count } wartet auf den Abgleich
+   *[other] { $count } warten auf den Abgleich
+    }

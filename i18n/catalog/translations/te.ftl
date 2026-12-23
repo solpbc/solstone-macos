@@ -3868,3 +3868,158 @@ macos.ui.ok = సరే
 
 macos.journalauth.callback.received = ఫలితం చూడటానికి మీరు ఈ ట్యాబ్‌ను మూసివేసి మీ జర్నల్‌కు తిరిగి వెళ్ళవచ్చు.
 macos.journalauth.callback.rejected = ఈ పేజీ సైన్-ఇన్‌ను పూర్తి చేయలేకపోయింది. స్థితిని చూడటానికి మీ జర్నల్‌కు తిరిగి వెళ్ళండి, లేదా అక్కడ మళ్ళీ ప్రారంభించండి.
+
+macos.app.catchingupcount = { $count ->
+    [one] పెండింగ్ పూర్తి చేస్తోంది · { $count } సెగ్మెంట్‌లో { $checked }
+   *[other] పెండింగ్ పూర్తి చేస్తోంది · { $count } సెగ్మెంట్‌లలో { $checked }
+    }
+
+macos.copy.requestsendedearlycount = { $count ->
+    [one] మీ జర్నల్ { $count } అభ్యర్థనను ముందుగానే ముగించింది · చివరిది { $last }
+   *[other] మీ జర్నల్ { $count } అభ్యర్థనలను ముందుగానే ముగించింది · చివరిది { $last }
+    }
+
+macos.copy.requeststurnedawaycount = { $count ->
+    [one] పరిమితికి చేరుకున్నందున మీ జర్నల్ { $count } అభ్యర్థనను తిప్పి పంపింది · చివరిది { $last }
+   *[other] పరిమితికి చేరుకున్నందున మీ జర్నల్ { $count } అభ్యర్థనలను తిప్పి పంపింది · చివరిది { $last }
+    }
+
+macos.desktopshellmodel.confirmmarkcount = { $count ->
+    [one] మార్క్‌ను నిర్ధారించండి · { $count } వేచి ఉంది
+   *[other] మార్క్‌ను నిర్ధారించండి · { $count } వేచి ఉన్నాయి
+    }
+
+macos.desktopshellmodel.offlinecount = { $count ->
+    [one] ఆఫ్‌లైన్ · { $count } వేచి ఉంది
+   *[other] ఆఫ్‌లైన్ · { $count } వేచి ఉన్నాయి
+    }
+
+macos.desktopshellmodel.pairagaincount = { $count ->
+    [one] మళ్ళీ పెయిరింగ్ చేయండి · { $count } వేచి ఉంది
+   *[other] మళ్ళీ పెయిరింగ్ చేయండి · { $count } వేచి ఉన్నాయి
+    }
+
+macos.desktopshellmodel.syncingcount = { $count ->
+    [one] { $count } సింక్ అవుతోంది
+   *[other] { $count } సింక్ అవుతున్నాయి
+    }
+
+macos.desktopshellmodel.syncpausedcount = { $count ->
+    [one] సింక్ పాజ్ అయి ఉంది · { $count } వేచి ఉంది
+   *[other] సింక్ పాజ్ అయి ఉంది · { $count } వేచి ఉన్నాయి
+    }
+
+macos.desktopshellmodel.waitingcount = { $count ->
+    [one] { $count } వేచి ఉంది
+   *[other] { $count } వేచి ఉన్నాయి
+    }
+
+macos.folders.oncount = { $count ->
+    [one] { $count } ఆన్‌లో
+   *[other] { $count } ఆన్‌లో
+    }
+
+macos.folders.pageprogresscount = { $count ->
+    [one] { $count } అంశంలో { $done } మీ జర్నల్‌లో
+   *[other] { $count } అంశాలలో { $done } మీ జర్నల్‌లో
+    }
+
+macos.folders.pausedcount = { $count ->
+    [one] { $count } పాజ్‌లో
+   *[other] { $count } పాజ్‌లో
+    }
+
+macos.folders.tileprogresscount = { $count ->
+    [one] { $folder } · మొత్తం { $total } లో { $count } మీ జర్నల్‌లో ఉంది
+   *[other] { $folder } · మొత్తం { $total } లో { $count } మీ జర్నల్‌లో ఉన్నాయి
+    }
+
+macos.folders.waitingcount = { $count ->
+    [one] { $count } సింక్ కోసం వేచి ఉంది
+   *[other] { $count } సింక్ కోసం వేచి ఉన్నాయి
+    }
+
+macos.folders.waitingfoldercount = { $count ->
+    [one] { $folder } · { $count } సింక్ కోసం వేచి ఉంది
+   *[other] { $folder } · { $count } సింక్ కోసం వేచి ఉన్నాయి
+    }
+
+macos.pairingcoordinator.pairinglinkbytecount = { $count ->
+    [one] పెయిరింగ్ లింక్ డేటా పొడవు చెల్లదు: { $count } బైట్
+   *[other] పెయిరింగ్ లింక్ డేటా పొడవు చెల్లదు: { $count } బైట్‌లు
+    }
+
+macos.pause.hoursleft = { $count ->
+    [one] పాజ్ అయి ఉంది, { $count } గం మిగిలి ఉంది
+   *[other] పాజ్ అయి ఉంది, { $count } గం మిగిలి ఉంది
+    }
+
+macos.pause.hoursminutesleft = { $count ->
+    [one] పాజ్ అయి ఉంది, { $count } గం { $minutes } ని మిగిలి ఉంది
+   *[other] పాజ్ అయి ఉంది, { $count } గం { $minutes } ని మిగిలి ఉంది
+    }
+
+macos.pause.minutesleft = { $count ->
+    [one] పాజ్ అయి ఉంది, { $count } ని మిగిలి ఉంది
+   *[other] పాజ్ అయి ఉంది, { $count } ని మిగిలి ఉంది
+    }
+
+macos.pause.secondsleft = { $count ->
+    [one] పాజ్ అయి ఉంది, { $count } సె మిగిలి ఉంది
+   *[other] పాజ్ అయి ఉంది, { $count } సె మిగిలి ఉంది
+    }
+
+macos.photos.page.progresscount = { $count ->
+    [one] { $total } ఫోటోలో { $done } తనిఖీ అయింది
+   *[other] { $total } ఫోటోలలో { $done } తనిఖీ అయ్యాయి
+    }
+
+macos.photos.page.scanning.progresscount = { $count ->
+    [one] { $total } అంశంలో { $checked } స్కాన్ చేస్తోంది… వివరాలు మాత్రమే, ఇంకా ఫోటోలేవీ తీసుకురాలేదు.
+   *[other] { $total } అంశాలలో { $checked } స్కాన్ చేస్తోంది… వివరాలు మాత్రమే, ఇంకా ఫోటోలేవీ తీసుకురాలేదు.
+    }
+
+macos.photos.tile.progresscount = { $count ->
+    [one] { $total } లో { $done } తనిఖీ అయింది
+   *[other] { $total } లో { $done } తనిఖీ అయ్యాయి
+    }
+
+macos.screenshot.pageprogresscount = { $count ->
+    [one] { $count } స్క్రీన్‌షాట్‌లో { $done } మీ జర్నల్‌లో
+   *[other] { $count } స్క్రీన్‌షాట్‌లలో { $done } మీ జర్నల్‌లో
+    }
+
+macos.status.deliveredwaitingcount = { $count ->
+    [one] మీ జర్నల్‌కు చివరిసారి చేర్చినది { $relative } · { $count } వేచి ఉంది
+   *[other] మీ జర్నల్‌కు చివరిసారి చేర్చినది { $relative } · { $count } వేచి ఉన్నాయి
+    }
+
+macos.status.neverwaitingcount = { $count ->
+    [one] ఇంకా ఏమీ చేర్చలేదు · { $count } వేచి ఉంది
+   *[other] ఇంకా ఏమీ చేర్చలేదు · { $count } వేచి ఉన్నాయి
+    }
+
+macos.statushealthsummary.morewaitingcount = { $count ->
+    [one] మరో { $count } వేచి ఉంది
+   *[other] మరో { $count } వేచి ఉన్నాయి
+    }
+
+macos.ui.notesprogresscount = { $count ->
+    [one] { $count } నోట్‌లో { $done } మీ జర్నల్‌లో
+   *[other] { $count } నోట్‌లలో { $done } మీ జర్నల్‌లో
+    }
+
+macos.ui.notonthismaccount = { $count ->
+    [one] { $count } ఇంకా ఈ mac లో లేదు
+   *[other] { $count } ఇంకా ఈ mac లో లేవు
+    }
+
+macos.ui.toolargecount = { $count ->
+    [one] { $count } 4 MB కంటే పెద్దది, పంపలేదు
+   *[other] { $count } 4 MB కంటే పెద్దవి, పంపలేదు
+    }
+
+macos.ui.waitingtosynccount = { $count ->
+    [one] { $count } సింక్ కోసం వేచి ఉంది
+   *[other] { $count } సింక్ కోసం వేచి ఉన్నాయి
+    }
