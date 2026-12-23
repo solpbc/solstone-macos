@@ -2248,7 +2248,7 @@ macos.shared.sa12 =
        *[other] အခြားစက် { $count } လုံးမှ
     }
 
-macos.shared.sa5 = ဖွင့်ထားသည့် အခြားစက်များ
+macos.shared.sa5 = အခြားစက်များတွင်လည်း
 
 macos.shared.sa3 = { $device } · { $state } · { $relative }
 

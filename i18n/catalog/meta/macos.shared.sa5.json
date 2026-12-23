@@ -1,6 +1,6 @@
 {
-  "description": "Label above other paired devices with this source.",
-  "context": "Label above other paired devices with this source.",
+  "description": "Label for a list of other paired devices that also have this source. A device list follows it.",
+  "context": "Shown once, beside the first row of a list on the Obsidian source page. A device list follows: each row is one other paired device that also has an Obsidian source, with its state when paused or needing attention, and a relative time. The rows below the first have no label of their own. \"On\" is the preposition, as in on a device, not the on/off state. The label does not say the source is switched on for the listed devices: a row can read paused or needs attention, or show no state at all. Translate it as a short label for a list of devices, not as a clause about the source being on.",
   "surfaces": [
     "native-app"
   ],
