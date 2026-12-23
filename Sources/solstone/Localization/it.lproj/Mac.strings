@@ -433,7 +433,7 @@
 	<key>m6d61636f732e636f70792e6f6e</key>
 	<string>attivo · ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f70792e70616972696e67646973636f6e6e656374636f6e6669726d</key>
-	<string>disconnetti questo mac dal tuo diario? il tuo diario tiene tutto. puoi abbinare di nuovo in qualsiasi momento.</string>
+	<string>vuoi disconnettere questo mac dal tuo diario? il tuo diario tiene tutto. puoi abbinarlo di nuovo in qualsiasi momento.</string>
 	<key>m6d61636f732e636f70792e70616972696e676e6f74656e7469746c65647265636f76657279</key>
 	<string>il tuo diario è abbinato, ma non è nel piano a pagamento, quindi non può sincronizzare via internet. puoi ancora connetterti direttamente, senza il piano, ogni volta che il tuo diario è raggiungibile.</string>
 	<key>m6d61636f732e636f70792e70616972696e67736176656661696c6564</key>
@@ -1451,7 +1451,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72656d6f7665</key>
 	<string>rimuovi</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72656d6f766532</key>
-	<string>rimuovi ⁨%1$@⁩?</string>
+	<string>rimuovere ⁨%1$@⁩?</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726573756d696e6766726f6d</key>
 	<string>ripresa da ⁨%1$@⁩ su ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72657669657764657461696c</key>
@@ -1953,7 +1953,7 @@
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e6f6e74686973646576696365</key>
 	<string>su questo dispositivo</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e72656d6f7665</key>
-	<string>rimuovi ⁨%1$@⁩?</string>
+	<string>rimuovere ⁨%1$@⁩?</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e737461747573</key>
 	<string>stato</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e7468697372656d6f766573746865636f70796f6e74686973646576696365736f77686174796f75726a6f75726e</key>
@@ -2593,7 +2593,7 @@
 	<key>m6d61636f732e73637265656e73686f742e6c617374636865636b6564</key>
 	<string>ultimo controllo</string>
 	<key>m6d61636f732e73637265656e73686f742e6d6f726561626f757474686973</key>
-	<string>di più su questo</string>
+	<string>altre informazioni</string>
 	<key>m6d61636f732e73637265656e73686f742e6e6f7468696e6766726f6d6265666f7265746f646179</key>
 	<string>nessuno screenshot precedente a oggi</string>
 	<key>m6d61636f732e73637265656e73686f742e6f66696e796f75726a6f75726e616c</key>
@@ -2689,7 +2689,7 @@
 	<key>m6d61636f732e73657474696e67732e646973636f6e6e6563746564</key>
 	<string>disconnesso</string>
 	<key>m6d61636f732e73657474696e67732e646973636f6e6e656374746869736d616366726f6d796f75726a6f75726e616c6b65657073</key>
-	<string>disconnetti questo mac da ⁨%1$@⁩? il tuo diario tiene tutto. puoi abbinare di nuovo in qualsiasi momento.</string>
+	<string>vuoi disconnettere questo mac da ⁨%1$@⁩? il tuo diario tiene tutto. puoi abbinarlo di nuovo in qualsiasi momento.</string>
 	<key>m6d61636f732e73657474696e67732e666f756e64796f75726a6f75726e616c6f6e746869736d6163</key>
 	<string>trovato il tuo diario su questo mac</string>
 	<key>m6d61636f732e73657474696e67732e6761696e</key>
@@ -3294,7 +3294,7 @@ per i comandi del diario, scegli "apri il terminale di amministrazione" nel menu
 	<key>m6d61636f732e7569636f70792e66697265666f78</key>
 	<string>Firefox</string>
 	<key>m6d61636f732e7569636f70792e6c6566746f75746f6673637265656e</key>
-	<string>⁨%1$@⁩ fuori dallo schermo →</string>
+	<string>⁨%1$@⁩ fuori dalla registrazione dello schermo →</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e657065726d697373696f6e6e6f746772616e74656473637265656e616e64636f6d707574</key>
 	<string>permesso del microfono non concesso. schermo e suono del computer possono funzionare da soli.</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e6573637265656e616e64636f6d7075746572736f756e64</key>
@@ -3306,7 +3306,7 @@ per i comandi del diario, scegli "apri il terminale di amministrazione" nel menu
 	<key>m6d61636f732e7569636f70792e73616661726969736c6566746f75746f6677686174746865736f6c73746f6e6561707074616b6573696e66726f</key>
 	<string>Safari è lasciato fuori da ciò che l'app di solstone prende dal tuo schermo</string>
 	<key>m6d61636f732e7569636f70792e7361666172696c6566746f75746f6673637265656e</key>
-	<string>Safari lasciato fuori dallo schermo →</string>
+	<string>Safari fuori dalla registrazione dello schermo →</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64617564696f636f756c646e747374617274636865636b7065726d697373696f6e73696e73</key>
 	<string>non è stato possibile avviare schermo e audio. controlla i permessi nelle impostazioni, poi riprova.</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64617564696f73746f70706564616e64636f756c646e747374617274616761696e6f6e7468</key>

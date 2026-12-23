@@ -17313,7 +17313,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "disconnetti questo mac dal tuo diario? il tuo diario tiene tutto. puoi abbinare di nuovo in qualsiasi momento."
+            "value": "vuoi disconnettere questo mac dal tuo diario? il tuo diario tiene tutto. puoi abbinarlo di nuovo in qualsiasi momento."
           }
         },
         "my": {
@@ -29819,7 +29819,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "versucht ⁨%1$@⁩"
+            "value": "Verbindungsversuch mit ⁨%1$@⁩"
           }
         },
         "en-US": {
@@ -29889,7 +29889,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "versucht ⁨%1$@⁩ und ⁨%2$@⁩"
+            "value": "Verbindungsversuche mit ⁨%1$@⁩ und ⁨%2$@⁩"
           }
         },
         "en-US": {
@@ -31695,7 +31695,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "masquer les sources en cours discrètement"
+            "value": "masquer les sources actives en arrière-plan"
           }
         },
         "hi": {
@@ -31835,7 +31835,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "afficher les sources en cours discrètement"
+            "value": "afficher les sources actives en arrière-plan"
           }
         },
         "hi": {
@@ -32058,19 +32058,19 @@
                   "many": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "en cours discrètement (⁨%2$@⁩)"
+                      "value": "actives en arrière-plan (⁨%2$@⁩)"
                     }
                   },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "en cours discrètement (⁨%2$@⁩)"
+                      "value": "active en arrière-plan (⁨%2$@⁩)"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "en cours discrètement (⁨%2$@⁩)"
+                      "value": "actives en arrière-plan (⁨%2$@⁩)"
                     }
                   }
                 }
@@ -48151,13 +48151,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entra Blogger."
+            "value": "las fotos se escanean donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entra Blogger."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "analyser les photos fonctionne sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Blogger, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seul Blogger est importé."
+            "value": "l’analyse des photos se fait sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Blogger, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seul Blogger est importé."
           }
         },
         "hi": {
@@ -48221,13 +48221,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entra Google Keep."
+            "value": "las fotos se escanean donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entra Google Keep."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "analyser les photos fonctionne sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Google Keep, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seul Google Keep est importé."
+            "value": "l’analyse des photos se fait sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Google Keep, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seul Google Keep est importé."
           }
         },
         "hi": {
@@ -48291,13 +48291,13 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep y Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entran Google Keep y Blogger."
+            "value": "las fotos se escanean donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep y Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entran Google Keep y Blogger."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "analyser les photos fonctionne sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Google Keep et Blogger, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seuls Google Keep et Blogger sont importés."
+            "value": "l’analyse des photos se fait sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Google Keep et Blogger, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seuls Google Keep et Blogger sont importés."
           }
         },
         "hi": {
@@ -51021,7 +51021,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "si pediste una exportación que todavía no llega, la app de solstone puede volver a revisar ⁨%1$@⁩ cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación descomprimida de la app Diario de Apple aquí y muestran un conteo en importación cuando llega una nueva exportación."
+            "value": "si pediste una exportación que todavía no llega, la app de solstone puede volver a revisar ⁨%1$@⁩ cuando se inicia, cuando se reactiva esta mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app se está ejecutando. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación descomprimida de la app Diario de Apple aquí y muestran un conteo en importación cuando llega una nueva exportación."
           }
         },
         "fr": {
@@ -51231,7 +51231,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "la app de solstone puede volver a revisar ⁨%1$@⁩ cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación descomprimida de la app Diario de Apple aquí. los resultados de esta revisión se quedan como están; solo las exportaciones nuevas que lleguen después muestran un conteo en importación."
+            "value": "la app de solstone puede volver a revisar ⁨%1$@⁩ cuando se inicia, cuando se reactiva esta mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app se está ejecutando. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación descomprimida de la app Diario de Apple aquí. los resultados de esta revisión se quedan como están; solo las exportaciones nuevas que lleguen después muestran un conteo en importación."
           }
         },
         "fr": {
@@ -57395,7 +57395,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "rimuovi ⁨%1$@⁩?"
+            "value": "rimuovere ⁨%1$@⁩?"
           }
         },
         "my": {
@@ -57645,7 +57645,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die wartende Kopie in deinem Journal ist abgelaufen. dieses Gerät hält die Datei noch."
+            "value": "die wartende Kopie in deinem Journal ist abgelaufen. die Datei ist noch auf diesem Gerät."
           }
         },
         "en-US": {
@@ -69171,7 +69171,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "revisar y examinar fotos de ⁨%1$@⁩"
+            "value": "revisar y escanear fotos de ⁨%1$@⁩"
           }
         },
         "fr": {
@@ -69241,7 +69241,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "examinar fotos…"
+            "value": "escanear fotos…"
           }
         },
         "fr": {
@@ -69311,7 +69311,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "se examina donde está. no se copia todo el archivo comprimido, solo entran fotos memorables y tu exportación sigue siendo la copia principal."
+            "value": "se escanea donde está. no se copia todo el archivo comprimido, solo entran fotos memorables y tu exportación sigue siendo la copia principal."
           }
         },
         "fr": {
@@ -75897,7 +75897,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "wähle eindeutige, nummerierte ZIP- oder TGZ-Teile aus einem einzigen Google Takeout-Export."
+            "value": "wähle verschiedene, nummerierte ZIP- oder TGZ-Teile aus einem einzigen Google Takeout-Export."
           }
         },
         "en-US": {
@@ -91463,7 +91463,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "pausiert, bis du fortsetzt"
+            "value": "pausiert bis zum Fortsetzen"
           }
         },
         "en-US": {
@@ -95635,7 +95635,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "rimuovi ⁨%1$@⁩?"
+            "value": "rimuovere ⁨%1$@⁩?"
           }
         },
         "my": {
@@ -121231,7 +121231,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "auf einem Telefon starte mit \"mehr\"."
+            "value": "starte auf einem Telefon mit \"mehr\"."
           }
         },
         "en-US": {
@@ -133299,7 +133299,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "di più su questo"
+            "value": "altre informazioni"
           }
         },
         "my": {
@@ -138249,7 +138249,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "disconnetti questo mac da ⁨%1$@⁩? il tuo diario tiene tutto. puoi abbinare di nuovo in qualsiasi momento."
+            "value": "vuoi disconnettere questo mac da ⁨%1$@⁩? il tuo diario tiene tutto. puoi abbinarlo di nuovo in qualsiasi momento."
           }
         },
         "my": {
@@ -148019,7 +148019,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "bis ich fortsetze"
+            "value": "bis zum Fortsetzen"
           }
         },
         "en-US": {
@@ -161647,7 +161647,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prüfung der mark deines Journals unvollständig. das heißt nicht, dass die marks abweichen."
+            "value": "Prüfung der mark deines Journals unvollständig. das heißt nicht, dass die marks voneinander abweichen."
           }
         },
         "en-US": {
@@ -164763,7 +164763,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ fuori dallo schermo →"
+            "value": "⁨%1$@⁩ fuori dalla registrazione dello schermo →"
           }
         },
         "my": {
@@ -165183,7 +165183,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Safari lasciato fuori dallo schermo →"
+            "value": "Safari fuori dalla registrazione dello schermo →"
           }
         },
         "my": {

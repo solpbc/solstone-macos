@@ -3231,9 +3231,9 @@ macos.desktopimportpage.discovery.a11yimportkeepblogger = importar Google Keep y
 macos.desktopimportpage.discovery.reasonphotoskeep = la lista del ZIP coincide con Google Fotos y Google Keep.
 macos.desktopimportpage.discovery.reasonphotosblogger = la lista del ZIP coincide con Google Fotos y Blogger.
 macos.desktopimportpage.discovery.reasonphotoskeepblogger = la lista del ZIP coincide con Google Fotos, Google Keep y Blogger.
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entra Google Keep.
-macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entra Blogger.
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep y Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entran Google Keep y Blogger.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = las fotos se escanean donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entra Google Keep.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = las fotos se escanean donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entra Blogger.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = las fotos se escanean donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep y Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entran Google Keep y Blogger.
 macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos. esta importación solo trae Google Keep, nunca Google Fotos, y tu diario elimina la copia subida al terminar.
 macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos. esta importación solo trae Blogger, nunca Google Fotos, y tu diario elimina la copia subida al terminar.
 macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos. esta importación solo trae Google Keep y Blogger, nunca Google Fotos, y tu diario elimina la copia subida al terminar.
@@ -3305,13 +3305,13 @@ macos.desktopimportpage.discovery.repeatmeta = última revisión { $when }
 
 macos.desktopimportpage.discovery.repeatmetapartial = última revisión { $when } · se omitieron algunos elementos
 
-macos.desktopimportpage.discovery.repeatoptinempty = si pediste una exportación que todavía no llega, la app de solstone puede volver a revisar { $folder } cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación descomprimida de la app Diario de Apple aquí y muestran un conteo en importación cuando llega una nueva exportación.
+macos.desktopimportpage.discovery.repeatoptinempty = si pediste una exportación que todavía no llega, la app de solstone puede volver a revisar { $folder } cuando se inicia, cuando se reactiva esta mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app se está ejecutando. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación descomprimida de la app Diario de Apple aquí y muestran un conteo en importación cuando llega una nueva exportación.
 
 macos.desktopimportpage.discovery.repeatoptinenable = seguir revisando { $folder }
 
 macos.desktopimportpage.discovery.repeatoptinheading = ¿seguir revisando { $folder }?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = la app de solstone puede volver a revisar { $folder } cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación descomprimida de la app Diario de Apple aquí. los resultados de esta revisión se quedan como están; solo las exportaciones nuevas que lleguen después muestran un conteo en importación.
+macos.desktopimportpage.discovery.repeatoptinmatches = la app de solstone puede volver a revisar { $folder } cuando se inicia, cuando se reactiva esta mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app se está ejecutando. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación descomprimida de la app Diario de Apple aquí. los resultados de esta revisión se quedan como están; solo las exportaciones nuevas que lleguen después muestran un conteo en importación.
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = ahora no
 
@@ -3753,10 +3753,10 @@ macos.desktopimportpage.takeoutphotos.discovery.reasonphotosgroup = { $count ->
     [many] las listas de los ZIP coinciden con Google Fotos en { $display } de partes.
    *[other] las listas de los ZIP coinciden con Google Fotos en { $display } partes.
 }
-macos.desktopimportpage.takeoutphotos.discovery.guarantee = se examina donde está. no se copia todo el archivo comprimido, solo entran fotos memorables y tu exportación sigue siendo la copia principal.
+macos.desktopimportpage.takeoutphotos.discovery.guarantee = se escanea donde está. no se copia todo el archivo comprimido, solo entran fotos memorables y tu exportación sigue siendo la copia principal.
 macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = otros productos de Google Takeout en esta exportación no se importan aquí. para importar otro producto compatible de Google Takeout, solicita una exportación por separado sin Google Fotos.
-macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = examinar fotos…
-macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = revisar y examinar fotos de { $name }
+macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = escanear fotos…
+macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = revisar y escanear fotos de { $name }
 macos.desktopimportpage.recentcomplete = importación completa · { $relative }
 macos.desktopimportpage.recentfailed = no se pudo importar · { $relative }
 macos.desktopimportpage.recentcompletea11y = { $name }, importación completa, { $relative }. abrir en tu diario.

@@ -372,7 +372,7 @@ macos.copy.microphoneslistcaption = l'audio di ogni microfono attivo va nel tuo 
 
 macos.copy.on = attivo · { $host }
 
-macos.copy.pairingdisconnectconfirm = disconnetti questo mac dal tuo diario? il tuo diario tiene tutto. puoi abbinare di nuovo in qualsiasi momento.
+macos.copy.pairingdisconnectconfirm = vuoi disconnettere questo mac dal tuo diario? il tuo diario tiene tutto. puoi abbinarlo di nuovo in qualsiasi momento.
 
 macos.copy.pairingnotentitledrecovery = il tuo diario è abbinato, ma non è nel piano a pagamento, quindi non può sincronizzare via internet. puoi ancora connetterti direttamente, senza il piano, ogni volta che il tuo diario è raggiungibile.
 
@@ -988,7 +988,7 @@ macos.desktopimportpage.recentrowplaina11y = { $name }, arrivato nel tuo diario,
 
 macos.desktopimportpage.remove = rimuovi
 
-macos.desktopimportpage.remove2 = rimuovi{ $slot0 }{ $value0 }?
+macos.desktopimportpage.remove2 = rimuovere{ $slot0 }{ $value0 }?
 
 macos.desktopimportpage.reviewdetail = salvata nel tuo diario. guarda l'anteprima e conferma per iniziare.
 
@@ -1240,7 +1240,7 @@ macos.desktopstatuspane.nothingwaitingtosync = niente in attesa di sincronizzazi
 
 macos.desktopstatuspane.onthisdevice = su questo dispositivo
 
-macos.desktopstatuspane.remove = rimuovi{ $slot0 }{ $value0 }?
+macos.desktopstatuspane.remove = rimuovere{ $slot0 }{ $value0 }?
 
 macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = questa azione rimuove la copia dal dispositivo. ciò che il tuo diario non ha preso non ci arriverà più.
 
@@ -1442,7 +1442,7 @@ macos.screenshot.frombeforetoday = precedenti a oggi
 
 macos.screenshot.lastchecked = ultimo controllo
 
-macos.screenshot.moreaboutthis = di più su questo
+macos.screenshot.moreaboutthis = altre informazioni
 
 macos.screenshot.nothingfrombeforetoday = nessuno screenshot precedente a oggi
 
@@ -1554,7 +1554,7 @@ macos.settings.disconnect = disconnetti
 
 macos.settings.disconnected = disconnesso
 
-macos.settings.disconnectthismacfromyourjournalkeeps = disconnetti questo mac da { $value }? il tuo diario tiene tutto. puoi abbinare di nuovo in qualsiasi momento.
+macos.settings.disconnectthismacfromyourjournalkeeps = vuoi disconnettere questo mac da { $value }? il tuo diario tiene tutto. puoi abbinarlo di nuovo in qualsiasi momento.
 
 macos.settings.foundyourjournalonthismac = trovato il tuo diario su questo mac
 
@@ -2122,7 +2122,7 @@ macos.uicopy.copythefulllinkfromyourchatandopenitagain = copia il link completo 
 
 macos.uicopy.edge = Edge
 
-macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }fuori dallo schermo →
+macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }fuori dalla registrazione dello schermo →
 
 macos.uicopy.microphonepermissionnotgrantedscreenandcomput = permesso del microfono non concesso. schermo e suono del computer possono funzionare da soli.
 
@@ -2134,7 +2134,7 @@ macos.uicopy.notconnectedyet = non ancora connesso
 
 macos.uicopy.safariisleftoutofwhatthesolstoneapptakesinfro = Safari è lasciato fuori da ciò che l'app di solstone prende dal tuo schermo
 
-macos.uicopy.safarileftoutofscreen = Safari lasciato fuori dallo schermo →
+macos.uicopy.safarileftoutofscreen = Safari fuori dalla registrazione dello schermo →
 
 macos.uicopy.screenandaudiocouldntstartcheckpermissionsins = non è stato possibile avviare schermo e audio. controlla i permessi nelle impostazioni, poi riprova.
 

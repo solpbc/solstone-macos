@@ -773,9 +773,9 @@
 	<key>m6d61636f732e636f70792e746869736d616369737365747570666f7261</key>
 	<string>dieser Mac ist für ein Journal unter ⁨%1$@⁩ eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus dessen Netzwerkansicht. füge ihn unten ein.</string>
 	<key>m6d61636f732e636f70792e7472696564</key>
-	<string>versucht ⁨%1$@⁩</string>
+	<string>Verbindungsversuch mit ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f70792e7472696564616e64</key>
-	<string>versucht ⁨%1$@⁩ und ⁨%2$@⁩</string>
+	<string>Verbindungsversuche mit ⁨%1$@⁩ und ⁨%2$@⁩</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e62726f77736572</key>
 	<string>im Browser geöffnete Seiten sind nur gesperrt, wenn du auch eine Journal-PIN festlegst.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e64697361626c65</key>
@@ -1459,7 +1459,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72657669657764657461696c686f7572</key>
 	<string>in deinem Journal gespeichert. prüfe innerhalb einer Stunde, bevor dein Journal die wartende Kopie entfernt.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72657669657765787069726564</key>
-	<string>die wartende Kopie in deinem Journal ist abgelaufen. dieses Gerät hält die Datei noch.</string>
+	<string>die wartende Kopie in deinem Journal ist abgelaufen. die Datei ist noch auf diesem Gerät.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726576696577696e796f75726a6f75726e616c</key>
 	<string>in deinem Journal prüfen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7265766965776974656d696e796f75726a6f75726e616c</key>
@@ -1717,7 +1717,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6c6f636174696f6e2e68656164696e67</key>
 	<string>nicht unterstützter Exportspeicherort</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6d697865642e626f6479</key>
-	<string>wähle eindeutige, nummerierte ZIP- oder TGZ-Teile aus einem einzigen Google Takeout-Export.</string>
+	<string>wähle verschiedene, nummerierte ZIP- oder TGZ-Teile aus einem einzigen Google Takeout-Export.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6d697865642e68656164696e67</key>
 	<string>diese Teile können nicht zusammen gescannt werden</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e626f6479</key>
@@ -1871,7 +1871,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7061757365646c6573737468616e616d696e7574656c656674</key>
 	<string>pausiert, weniger als eine Minute übrig</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e706175736564756e74696c796f75726573756d65</key>
-	<string>pausiert, bis du fortsetzt</string>
+	<string>pausiert bis zum Fortsetzen</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7265616479746f7365747570</key>
 	<string>bereit zum Einrichten</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73637265656e7265636f7264696e6769736f6666666f72746865736f6c73746f6e65617070</key>
@@ -2349,7 +2349,7 @@
 	<key>m6d61636f732e6c6f63616c2e696e6a6f75726e616c</key>
 	<string>in deinem Journal</string>
 	<key>m6d61636f732e6c6f63616c2e6d6f7265</key>
-	<string>auf einem Telefon starte mit "mehr".</string>
+	<string>starte auf einem Telefon mit "mehr".</string>
 	<key>m6d61636f732e6c6f63616c2e72616e6765</key>
 	<string>verbinde zuerst dein Journal, damit du nur einmal wählen musst, wie weit es zurückgehen soll.</string>
 	<key>m6d61636f732e6c6f63616c2e7265706c6179</key>
@@ -2978,7 +2978,7 @@ Quelle: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657475702e746865736f6c73746f6e656170706973616c726561647966696e697368696e67616e6f74686572</key>
 	<string>die solstone-App schließt schon eine andere Ersteinrichtung ab.</string>
 	<key>m6d61636f732e73657475702e756e74696c69726573756d65</key>
-	<string>bis ich fortsetze</string>
+	<string>bis zum Fortsetzen</string>
 	<key>m6d61636f732e7365747570646f776e6c6f6164666f6f7465722e63616e63656c6c6564</key>
 	<string>abgebrochen</string>
 	<key>m6d61636f732e7365747570646f776e6c6f6164666f6f7465722e646f776e6c6f6164696e67</key>
@@ -3224,7 +3224,7 @@ für Befehle des Journals wähle "Admin-Terminal öffnen" im Menü der Journal-A
 	<key>m6d61636f732e75692e74686174666f6c64657269736e74</key>
 	<string>dieser Ordner ist kein Obsidian-Vault, also wurde nichts gesendet.</string>
 	<key>m6d61636f732e75692e746865636865636b6f66796f7572</key>
-	<string>Prüfung der mark deines Journals unvollständig. das heißt nicht, dass die marks abweichen.</string>
+	<string>Prüfung der mark deines Journals unvollständig. das heißt nicht, dass die marks voneinander abweichen.</string>
 	<key>m6d61636f732e75692e7468656a6f75726e616c72756e6e696e676f6e</key>
 	<string>das Journal, das auf diesem Mac läuft, ist nicht deins, also verbindet sich die solstone-App nicht damit, öffnet es nicht und zeigt seine mark nicht. auf einem geteilten Mac ist es meist das Journal einer anderen Person.</string>
 	<key>m6d61636f732e75692e7468657265636f72646f666d6f76696e67</key>

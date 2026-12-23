@@ -2754,14 +2754,14 @@ macos.dashboardlock.browser = dans ton navigateur, le verrouillage exige un code
 
 macos.deck.quiet.heading =
     { $count ->
-        [one] en cours discrètement ({ $count })
-        [many] en cours discrètement ({ $count })
-       *[other] en cours discrètement ({ $count })
+        [one] active en arrière-plan ({ $count })
+        [many] actives en arrière-plan ({ $count })
+       *[other] actives en arrière-plan ({ $count })
     }
 
-macos.deck.quiet.a11y.expand = afficher les sources en cours discrètement
+macos.deck.quiet.a11y.expand = afficher les sources actives en arrière-plan
 
-macos.deck.quiet.a11y.collapse = masquer les sources en cours discrètement
+macos.deck.quiet.a11y.collapse = masquer les sources actives en arrière-plan
 
 macos.deck.discovery.eyebrow = trouvé sur ce mac
 
@@ -3239,9 +3239,9 @@ macos.desktopimportpage.discovery.a11yimportkeepblogger = importer Google Keep e
 macos.desktopimportpage.discovery.reasonphotoskeep = la liste du ZIP correspond à Google Photos et Google Keep.
 macos.desktopimportpage.discovery.reasonphotosblogger = la liste du ZIP correspond à Google Photos et Blogger.
 macos.desktopimportpage.discovery.reasonphotoskeepblogger = la liste du ZIP correspond à Google Photos, Google Keep et Blogger.
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = analyser les photos fonctionne sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Google Keep, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seul Google Keep est importé.
-macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = analyser les photos fonctionne sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Blogger, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seul Blogger est importé.
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = analyser les photos fonctionne sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Google Keep et Blogger, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seuls Google Keep et Blogger sont importés.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = l’analyse des photos se fait sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Google Keep, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seul Google Keep est importé.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = l’analyse des photos se fait sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Blogger, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seul Blogger est importé.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = l’analyse des photos se fait sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Google Keep et Blogger, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seuls Google Keep et Blogger sont importés.
 macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ZIP mixte · si tu choisis cet élément, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep, jamais Google Photos, et ton journal supprime la copie envoyée une fois terminé.
 macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP mixte · si tu choisis cet élément, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Blogger, jamais Google Photos, et ton journal supprime la copie envoyée une fois terminé.
 macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ZIP mixte · si tu choisis cet élément, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep et Blogger, jamais Google Photos, et ton journal supprime la copie envoyée une fois terminé.

@@ -767,9 +767,9 @@ macos.copy.thesetupcouldntbechecked = die Ersteinrichtung konnte nicht geprüft 
 
 macos.copy.thismacissetupfora = dieser Mac ist für ein Journal unter { $address } eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus dessen Netzwerkansicht. füge ihn unten ein.
 
-macos.copy.tried = versucht { $last }
+macos.copy.tried = Verbindungsversuch mit { $last }
 
-macos.copy.triedand = versucht { $value } und { $last }
+macos.copy.triedand = Verbindungsversuche mit { $value } und { $last }
 
 macos.dashboardlock.browser = im Browser geöffnete Seiten sind nur gesperrt, wenn du auch eine Journal-PIN festlegst.
 
@@ -1179,7 +1179,7 @@ macos.desktopimportpage.reviewdetail = in deinem Journal gespeichert. sieh dir d
 
 macos.desktopimportpage.reviewdetailhour = in deinem Journal gespeichert. prüfe innerhalb einer Stunde, bevor dein Journal die wartende Kopie entfernt.
 
-macos.desktopimportpage.reviewexpired = die wartende Kopie in deinem Journal ist abgelaufen. dieses Gerät hält die Datei noch.
+macos.desktopimportpage.reviewexpired = die wartende Kopie in deinem Journal ist abgelaufen. die Datei ist noch auf diesem Gerät.
 
 macos.desktopimportpage.reviewinyourjournal = in deinem Journal prüfen
 
@@ -1349,7 +1349,7 @@ macos.desktopshellmodel.pairagain = erneut koppeln
 
 macos.desktopshellmodel.pausedlessthanaminuteleft = pausiert, weniger als eine Minute übrig
 
-macos.desktopshellmodel.pauseduntilyouresume = pausiert, bis du fortsetzt
+macos.desktopshellmodel.pauseduntilyouresume = pausiert bis zum Fortsetzen
 
 macos.desktopshellmodel.readytosetup = bereit zum Einrichten
 
@@ -2280,7 +2280,7 @@ macos.setup.thesolstoneappisalreadyconnectedto = die solstone-App ist schon mit 
 
 macos.setup.thesolstoneappisalreadyfinishinganother = die solstone-App schließt schon eine andere Ersteinrichtung ab.
 
-macos.setup.untiliresume = bis ich fortsetze
+macos.setup.untiliresume = bis zum Fortsetzen
 
 macos.setupdownloadfooter.cancelled = abgebrochen
 
@@ -2547,7 +2547,7 @@ macos.ui.terminaltmuxisnt = Terminal: tmux ist nicht installiert
 
 macos.ui.thatfolderisnt = dieser Ordner ist kein Obsidian-Vault, also wurde nichts gesendet.
 
-macos.ui.thecheckofyour = Prüfung der mark deines Journals unvollständig. das heißt nicht, dass die marks abweichen.
+macos.ui.thecheckofyour = Prüfung der mark deines Journals unvollständig. das heißt nicht, dass die marks voneinander abweichen.
 
 macos.ui.thejournalrunningon = das Journal, das auf diesem Mac läuft, ist nicht deins, also verbindet sich die solstone-App nicht damit, öffnet es nicht und zeigt seine mark nicht. auf einem geteilten Mac ist es meist das Journal einer anderen Person.
 
@@ -3537,7 +3537,7 @@ macos.desktopimportpage.takeoutphotos.issue.gap.headingplural = Teile { $missing
 macos.desktopimportpage.takeoutphotos.issue.gap.headingsingular = Teil { $missing } fehlt
 macos.desktopimportpage.takeoutphotos.issue.location.body = wähle Dateien oder einen Ordner auf einem lokalen Laufwerk, keine Verknüpfung, keinen Alias und keinen Netzwerkordner. nichts wurde kopiert.
 macos.desktopimportpage.takeoutphotos.issue.location.heading = nicht unterstützter Exportspeicherort
-macos.desktopimportpage.takeoutphotos.issue.mixed.body = wähle eindeutige, nummerierte ZIP- oder TGZ-Teile aus einem einzigen Google Takeout-Export.
+macos.desktopimportpage.takeoutphotos.issue.mixed.body = wähle verschiedene, nummerierte ZIP- oder TGZ-Teile aus einem einzigen Google Takeout-Export.
 macos.desktopimportpage.takeoutphotos.issue.mixed.heading = diese Teile können nicht zusammen gescannt werden
 macos.desktopimportpage.takeoutphotos.issue.notphotos.body = die solstone-App hat in deiner Auswahl keinen Google Fotos-Export gefunden. deine Dateien bleiben unverändert.
 macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = das sieht eher nach { $kind } als nach Google Fotos aus. wähle es stattdessen über "Dateien wählen…".
@@ -3751,7 +3751,7 @@ macos.local.demowhere = zeig mir, wo
 macos.local.existing = ich habe schon ein Journal
 macos.local.find = öffne das Dashboard deines Journals auf dem Computer, auf dem es läuft, oder auf einem bereits damit gekoppelten Gerät.
 macos.local.injournal = in deinem Journal
-macos.local.more = auf einem Telefon starte mit "mehr".
+macos.local.more = starte auf einem Telefon mit "mehr".
 macos.local.range = verbinde zuerst dein Journal, damit du nur einmal wählen musst, wie weit es zurückgehen soll.
 macos.local.replay = Animation erneut abspielen
 macos.local.save = deine Auswahl konnte auf diesem Gerät nicht gespeichert werden. versuch es noch einmal.
