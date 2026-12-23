@@ -45883,43 +45883,43 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "falls du einen Export angefordert hast, der noch nicht da ist, prüfe ⁨%1$@⁩ erneut beim Start der solstone-App, nach dem Aufwachen dieses Macs, beim Öffnen von Import und etwa alle 15 Minuten, während die App läuft. wiederholte Prüfungen lesen auch hier Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern und zeigen unter Import eine Zahl, sobald ein neuer Export eintrifft."
+            "value": "falls du einen Export angefordert hast, der noch nicht da ist, kann die solstone-App ⁨%1$@⁩ erneut prüfen: bei ihrem Start, nach dem Aufwachen dieses Macs, beim Öffnen von Import und etwa alle 15 Minuten, während die App läuft. wiederholte Prüfungen lesen auch hier Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern und zeigen unter Import eine Zahl, sobald ein neuer Export eintrifft."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "if you requested an export that hasn't arrived yet, check %1$@ again when the solstone app starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too, and show a count on import when a new export lands."
+            "value": "if you requested an export that hasn't arrived yet, the solstone app can check %1$@ again when it starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too, and show a count on import when a new export lands."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "si pediste una exportación que todavía no llega, vuelve a revisar ⁨%1$@⁩ cuando se inicia la app de solstone, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí y muestran un conteo en importación cuando llega una nueva exportación."
+            "value": "si pediste una exportación que todavía no llega, la app de solstone puede volver a revisar ⁨%1$@⁩ cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí y muestran un conteo en importación cuando llega una nueva exportación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "si tu as demandé un export qui n’est pas encore arrivé, vérifie de nouveau ⁨%1$@⁩ au démarrage de l’app solstone, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici et affichent un nombre sur importation dès qu’un nouvel export arrive."
+            "value": "si tu as demandé un export qui n’est pas encore arrivé, l’app solstone peut vérifier de nouveau ⁨%1$@⁩ à son démarrage, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici et affichent un nombre sur importation dès qu’un nouvel export arrive."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यदि आपने कोई एक्सपोर्ट मँगवाया है जो अभी नहीं आया, तो solstone ऐप शुरू होने पर, इस Mac के जागने पर, इंपोर्ट खोलने पर और ऐप चलने के दौरान लगभग हर 15 मिनट में ⁨%1$@⁩ फिर से जाँचें। दोहराई जाने वाली जाँच यहाँ भी लोकल ZIP फ़ाइलों और किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर के भीतर की फ़ाइल सूचियाँ देखती है और नया एक्सपोर्ट आने पर इंपोर्ट पर गिनती दिखाती है।"
+            "value": "यदि आपने कोई एक्सपोर्ट मँगवाया है जो अभी नहीं आया, तो solstone ऐप अपने शुरू होने पर, इस Mac के जागने पर, आपके इंपोर्ट खोलने पर और ऐप चलने के दौरान लगभग हर 15 मिनट में ⁨%1$@⁩ को फिर से जाँच सकता है। दोहराई जाने वाली जाँच यहाँ भी लोकल ZIP फ़ाइलों और किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर के भीतर की फ़ाइल सूचियाँ देखती है और नया एक्सपोर्ट आने पर इंपोर्ट पर गिनती दिखाती है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "se hai richiesto un'esportazione che non è ancora arrivata, ricontrolla ⁨%1$@⁩ all'avvio dell'app di solstone, al risveglio di questo Mac, quando apri importazione e circa ogni 15 minuti mentre l'app è in esecuzione. i controlli ripetuti leggono anche qui gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal e mostrano un conteggio su importazione quando arriva una nuova esportazione."
+            "value": "se hai richiesto un'esportazione che non è ancora arrivata, l'app di solstone può ricontrollare ⁨%1$@⁩ al suo avvio, al risveglio di questo Mac, quando apri importazione e circa ogni 15 minuti mentre l'app è in esecuzione. i controlli ripetuti leggono anche qui gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal e mostrano un conteggio su importazione quando arriva una nuova esportazione."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "သင်တောင်းခံထားသော ထုတ်ယူဖိုင် မရောက်သေးပါက solstone အက်ပ် စတင်သည့်အခါ၊ ဤ Mac နိုးလာသည့်အခါ၊ ထည့်သွင်း ကို ဖွင့်သည့်အခါနှင့် အက်ပ်ဖွင့်ထားစဉ် ၁၅ မိနစ်ခန့်တိုင်း ⁨%1$@⁩ ကို ထပ်မံ စစ်ဆေးပါ။ ထပ်ခါတလဲလဲ စစ်ဆေးမှုများကလည်း ဤနေရာရှိ စက်တွင်း ZIP ဖိုင်များနှင့် ဖြည်ထားသော Apple Journal ထုတ်ယူဖိုင်တွဲအတွင်းရှိ ဖိုင်စာရင်းများကို စစ်ဆေးပြီး ထုတ်ယူဖိုင်အသစ် ရောက်လာသည့်အခါ ထည့်သွင်း ပေါ်တွင် အရေအတွက် ပြမည်။"
+            "value": "သင်တောင်းခံထားသော ထုတ်ယူဖိုင် မရောက်သေးပါက solstone အက်ပ် စတင်သည့်အခါ၊ ဤ Mac နိုးလာသည့်အခါ၊ ထည့်သွင်း ကို ဖွင့်သည့်အခါနှင့် အက်ပ်ဖွင့်ထားစဉ် ၁၅ မိနစ်ခန့်တိုင်း ⁨%1$@⁩ ကို အက်ပ်က ထပ်မံ စစ်ဆေးပေးနိုင်သည်။ ထပ်ခါတလဲလဲ စစ်ဆေးမှုများကလည်း ဤနေရာရှိ စက်တွင်း ZIP ဖိုင်များနှင့် ဖြည်ထားသော Apple Journal ထုတ်ယူဖိုင်တွဲအတွင်းရှိ ဖိုင်စာရင်းများကို စစ်ဆေးပြီး ထုတ်ယူဖိုင်အသစ် ရောက်လာသည့်အခါ ထည့်သွင်း ပေါ်တွင် အရေအတွက် ပြမည်။"
           }
         },
         "te": {
@@ -45931,13 +45931,13 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "หากคุณขอไฟล์ส่งออกที่ยังมาไม่ถึง ให้ตรวจสอบ ⁨%1$@⁩ อีกครั้งเมื่อแอป solstone เริ่มทำงาน เมื่อ Mac เครื่องนี้ตื่นขึ้น เมื่อคุณเปิดนำเข้า และประมาณทุก 15 นาทีขณะแอปทำงานอยู่ การตรวจสอบซ้ำจะดูรายชื่อไฟล์ในไฟล์ ZIP ในเครื่องและโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ที่นี่ด้วย และแสดงจำนวนบนนำเข้าเมื่อมีไฟล์ส่งออกใหม่เข้ามา"
+            "value": "หากคุณขอไฟล์ส่งออกที่ยังมาไม่ถึง แอป solstone สามารถตรวจสอบ ⁨%1$@⁩ อีกครั้งได้เมื่อแอปเริ่มทำงาน เมื่อ Mac เครื่องนี้ตื่นขึ้น เมื่อคุณเปิดนำเข้า และประมาณทุก 15 นาทีขณะแอปทำงานอยู่ การตรวจสอบซ้ำจะดูรายชื่อไฟล์ในไฟล์ ZIP ในเครื่องและโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ที่นี่ด้วย และแสดงจำนวนบนนำเข้าเมื่อมีไฟล์ส่งออกใหม่เข้ามา"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "如果你申请的导出尚未到达，可在 solstone 应用启动时、这台 mac 唤醒时、打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 ⁨%1$@⁩。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表，并在新导出到达时在“导入”上显示数量。"
+            "value": "如果你申请的导出尚未到达，solstone 应用可在启动时、这台 mac 唤醒时、你打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 ⁨%1$@⁩。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表，并在新导出到达时在“导入”上显示数量。"
           }
         }
       }
@@ -46075,43 +46075,43 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "prüfe ⁨%1$@⁩ erneut beim Start der solstone-App, nach dem Aufwachen dieses Macs, beim Öffnen von Import und etwa alle 15 Minuten, während die App läuft. wiederholte Prüfungen lesen auch hier Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern. die Ergebnisse dieser Prüfung bleiben unverändert; nur später neu eintreffende Exporte zeigen eine Zahl unter Import."
+            "value": "die solstone-App kann ⁨%1$@⁩ erneut prüfen: bei ihrem Start, nach dem Aufwachen dieses Macs, beim Öffnen von Import und etwa alle 15 Minuten, während die App läuft. wiederholte Prüfungen lesen auch hier Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern. die Ergebnisse dieser Prüfung bleiben unverändert; nur später neu eintreffende Exporte zeigen eine Zahl unter Import."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "check %1$@ again when the solstone app starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too. the results from this check stay as they are; only new exports arriving later show a count on import."
+            "value": "the solstone app can check %1$@ again when it starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too. the results from this check stay as they are; only new exports arriving later show a count on import."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "vuelve a revisar ⁨%1$@⁩ cuando se inicia la app de solstone, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí. los resultados de esta revisión se quedan como están; solo las exportaciones nuevas que lleguen después muestran un conteo en importación."
+            "value": "la app de solstone puede volver a revisar ⁨%1$@⁩ cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí. los resultados de esta revisión se quedan como están; solo las exportaciones nuevas que lleguen después muestran un conteo en importación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "vérifie de nouveau ⁨%1$@⁩ au démarrage de l’app solstone, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici. les résultats de cette vérification restent tels quels ; seuls les nouveaux exports qui arrivent ensuite affichent un nombre sur importation."
+            "value": "l’app solstone peut vérifier de nouveau ⁨%1$@⁩ à son démarrage, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici. les résultats de cette vérification restent tels quels ; seuls les nouveaux exports qui arrivent ensuite affichent un nombre sur importation."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone ऐप शुरू होने पर, इस Mac के जागने पर, इंपोर्ट खोलने पर और ऐप चलने के दौरान लगभग हर 15 मिनट में ⁨%1$@⁩ फिर से जाँचें। दोहराई जाने वाली जाँच यहाँ भी लोकल ZIP फ़ाइलों और किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर के भीतर की फ़ाइल सूचियाँ देखती है। इस जाँच के नतीजे वैसे ही रहेंगे; बाद में आने वाले नए एक्सपोर्ट ही इंपोर्ट पर गिनती दिखाएँगे।"
+            "value": "solstone ऐप अपने शुरू होने पर, इस Mac के जागने पर, आपके इंपोर्ट खोलने पर और ऐप चलने के दौरान लगभग हर 15 मिनट में ⁨%1$@⁩ को फिर से जाँच सकता है। दोहराई जाने वाली जाँच यहाँ भी लोकल ZIP फ़ाइलों और किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर के भीतर की फ़ाइल सूचियाँ देखती है। इस जाँच के नतीजे वैसे ही रहेंगे; बाद में आने वाले नए एक्सपोर्ट ही इंपोर्ट पर गिनती दिखाएँगे।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "ricontrolla ⁨%1$@⁩ all'avvio dell'app di solstone, al risveglio di questo Mac, quando apri importazione e circa ogni 15 minuti mentre l'app è in esecuzione. i controlli ripetuti leggono anche qui gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal. i risultati di questo controllo restano così come sono; solo le nuove esportazioni che arrivano dopo mostrano un conteggio su importazione."
+            "value": "l'app di solstone può ricontrollare ⁨%1$@⁩ al suo avvio, al risveglio di questo Mac, quando apri importazione e circa ogni 15 minuti mentre l'app è in esecuzione. i controlli ripetuti leggono anche qui gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal. i risultati di questo controllo restano così come sono; solo le nuove esportazioni che arrivano dopo mostrano un conteggio su importazione."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone အက်ပ် စတင်သည့်အခါ၊ ဤ Mac နိုးလာသည့်အခါ၊ ထည့်သွင်း ကို ဖွင့်သည့်အခါနှင့် အက်ပ်ဖွင့်ထားစဉ် ၁၅ မိနစ်ခန့်တိုင်း ⁨%1$@⁩ ကို ထပ်မံ စစ်ဆေးပါ။ ထပ်ခါတလဲလဲ စစ်ဆေးမှုများကလည်း ဤနေရာရှိ စက်တွင်း ZIP ဖိုင်များနှင့် ဖြည်ထားသော Apple Journal ထုတ်ယူဖိုင်တွဲအတွင်းရှိ ဖိုင်စာရင်းများကို စစ်ဆေးသည်။ ဤစစ်ဆေးမှုမှ ရလဒ်များက အတိုင်းပင် ကျန်နေမည်၊ နောက်မှ ရောက်လာသော ထုတ်ယူဖိုင်အသစ်များသာ ထည့်သွင်း ပေါ်တွင် အရေအတွက် ပြမည်။"
+            "value": "solstone အက်ပ် စတင်သည့်အခါ၊ ဤ Mac နိုးလာသည့်အခါ၊ ထည့်သွင်း ကို ဖွင့်သည့်အခါနှင့် အက်ပ်ဖွင့်ထားစဉ် ၁၅ မိနစ်ခန့်တိုင်း ⁨%1$@⁩ ကို အက်ပ်က ထပ်မံ စစ်ဆေးပေးနိုင်သည်။ ထပ်ခါတလဲလဲ စစ်ဆေးမှုများကလည်း ဤနေရာရှိ စက်တွင်း ZIP ဖိုင်များနှင့် ဖြည်ထားသော Apple Journal ထုတ်ယူဖိုင်တွဲအတွင်းရှိ ဖိုင်စာရင်းများကို စစ်ဆေးသည်။ ဤစစ်ဆေးမှုမှ ရလဒ်များက အတိုင်းပင် ကျန်နေမည်၊ နောက်မှ ရောက်လာသော ထုတ်ယူဖိုင်အသစ်များသာ ထည့်သွင်း ပေါ်တွင် အရေအတွက် ပြမည်။"
           }
         },
         "te": {
@@ -46123,13 +46123,13 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ตรวจสอบ ⁨%1$@⁩ อีกครั้งเมื่อแอป solstone เริ่มทำงาน เมื่อ Mac เครื่องนี้ตื่นขึ้น เมื่อคุณเปิดนำเข้า และประมาณทุก 15 นาทีขณะแอปทำงานอยู่ การตรวจสอบซ้ำจะดูรายชื่อไฟล์ในไฟล์ ZIP ในเครื่องและโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ที่นี่ด้วย ผลลัพธ์จากการตรวจสอบนี้จะยังอยู่เหมือนเดิม เฉพาะไฟล์ส่งออกใหม่ที่มาถึงภายหลังเท่านั้นที่จะแสดงจำนวนบนนำเข้า"
+            "value": "แอป solstone สามารถตรวจสอบ ⁨%1$@⁩ อีกครั้งได้เมื่อแอปเริ่มทำงาน เมื่อ Mac เครื่องนี้ตื่นขึ้น เมื่อคุณเปิดนำเข้า และประมาณทุก 15 นาทีขณะแอปทำงานอยู่ การตรวจสอบซ้ำจะดูรายชื่อไฟล์ในไฟล์ ZIP ในเครื่องและโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ที่นี่ด้วย ผลลัพธ์จากการตรวจสอบนี้จะยังอยู่เหมือนเดิม เฉพาะไฟล์ส่งออกใหม่ที่มาถึงภายหลังเท่านั้นที่จะแสดงจำนวนบนนำเข้า"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 solstone 应用启动时、这台 mac 唤醒时、打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 ⁨%1$@⁩。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在“导入”上显示数量。"
+            "value": "solstone 应用可在启动时、这台 mac 唤醒时、你打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 ⁨%1$@⁩。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在“导入”上显示数量。"
           }
         }
       }

@@ -1339,13 +1339,13 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d6574617061727469616c</key>
 	<string>dernière vérification ⁨%1$@⁩ · certains éléments ignorés</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656d707479</key>
-	<string>si tu as demandé un export qui n’est pas encore arrivé, vérifie de nouveau ⁨%1$@⁩ au démarrage de l’app solstone, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici et affichent un nombre sur importation dès qu’un nouvel export arrive.</string>
+	<string>si tu as demandé un export qui n’est pas encore arrivé, l’app solstone peut vérifier de nouveau ⁨%1$@⁩ à son démarrage, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici et affichent un nombre sur importation dès qu’un nouvel export arrive.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656e61626c65</key>
 	<string>continuer à vérifier ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e68656164696e67</key>
 	<string>continuer à vérifier ⁨%1$@⁩ ?</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6d617463686573</key>
-	<string>vérifie de nouveau ⁨%1$@⁩ au démarrage de l’app solstone, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici. les résultats de cette vérification restent tels quels ; seuls les nouveaux exports qui arrivent ensuite affichent un nombre sur importation.</string>
+	<string>l’app solstone peut vérifier de nouveau ⁨%1$@⁩ à son démarrage, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici. les résultats de cette vérification restent tels quels ; seuls les nouveaux exports qui arrivent ensuite affichent un nombre sur importation.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6e6f746e6f77</key>
 	<string>pas maintenant</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f706564656661756c74</key>

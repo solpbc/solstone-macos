@@ -1339,13 +1339,13 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d6574617061727469616c</key>
 	<string>última revisión ⁨%1$@⁩ · se omitieron algunos elementos</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656d707479</key>
-	<string>si pediste una exportación que todavía no llega, vuelve a revisar ⁨%1$@⁩ cuando se inicia la app de solstone, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí y muestran un conteo en importación cuando llega una nueva exportación.</string>
+	<string>si pediste una exportación que todavía no llega, la app de solstone puede volver a revisar ⁨%1$@⁩ cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí y muestran un conteo en importación cuando llega una nueva exportación.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656e61626c65</key>
 	<string>seguir revisando ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e68656164696e67</key>
 	<string>¿seguir revisando ⁨%1$@⁩?</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6d617463686573</key>
-	<string>vuelve a revisar ⁨%1$@⁩ cuando se inicia la app de solstone, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí. los resultados de esta revisión se quedan como están; solo las exportaciones nuevas que lleguen después muestran un conteo en importación.</string>
+	<string>la app de solstone puede volver a revisar ⁨%1$@⁩ cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí. los resultados de esta revisión se quedan como están; solo las exportaciones nuevas que lleguen después muestran un conteo en importación.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6e6f746e6f77</key>
 	<string>ahora no</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f706564656661756c74</key>

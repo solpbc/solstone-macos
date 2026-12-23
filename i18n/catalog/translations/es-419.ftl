@@ -3381,13 +3381,13 @@ macos.desktopimportpage.discovery.repeatmeta = última revisión { $when }
 
 macos.desktopimportpage.discovery.repeatmetapartial = última revisión { $when } · se omitieron algunos elementos
 
-macos.desktopimportpage.discovery.repeatoptinempty = si pediste una exportación que todavía no llega, vuelve a revisar { $folder } cuando se inicia la app de solstone, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí y muestran un conteo en importación cuando llega una nueva exportación.
+macos.desktopimportpage.discovery.repeatoptinempty = si pediste una exportación que todavía no llega, la app de solstone puede volver a revisar { $folder } cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí y muestran un conteo en importación cuando llega una nueva exportación.
 
 macos.desktopimportpage.discovery.repeatoptinenable = seguir revisando { $folder }
 
 macos.desktopimportpage.discovery.repeatoptinheading = ¿seguir revisando { $folder }?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = vuelve a revisar { $folder } cuando se inicia la app de solstone, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí. los resultados de esta revisión se quedan como están; solo las exportaciones nuevas que lleguen después muestran un conteo en importación.
+macos.desktopimportpage.discovery.repeatoptinmatches = la app de solstone puede volver a revisar { $folder } cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí. los resultados de esta revisión se quedan como están; solo las exportaciones nuevas que lleguen después muestran un conteo en importación.
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = ahora no
 

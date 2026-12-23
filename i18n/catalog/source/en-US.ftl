@@ -3364,13 +3364,13 @@ macos.desktopimportpage.discovery.repeatmeta = last checked { $when }
 
 macos.desktopimportpage.discovery.repeatmetapartial = last checked { $when } · some items skipped
 
-macos.desktopimportpage.discovery.repeatoptinempty = if you requested an export that hasn't arrived yet, check { $folder } again when the solstone app starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too, and show a count on import when a new export lands.
+macos.desktopimportpage.discovery.repeatoptinempty = if you requested an export that hasn't arrived yet, the solstone app can check { $folder } again when it starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too, and show a count on import when a new export lands.
 
 macos.desktopimportpage.discovery.repeatoptinenable = keep checking { $folder }
 
 macos.desktopimportpage.discovery.repeatoptinheading = keep checking { $folder }?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = check { $folder } again when the solstone app starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too. the results from this check stay as they are; only new exports arriving later show a count on import.
+macos.desktopimportpage.discovery.repeatoptinmatches = the solstone app can check { $folder } again when it starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too. the results from this check stay as they are; only new exports arriving later show a count on import.
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = not now
 

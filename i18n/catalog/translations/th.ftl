@@ -3233,13 +3233,13 @@ macos.desktopimportpage.discovery.repeatmeta = ตรวจสอบล่าส
 
 macos.desktopimportpage.discovery.repeatmetapartial = ตรวจสอบล่าสุด { $when } · ข้ามบางรายการ
 
-macos.desktopimportpage.discovery.repeatoptinempty = หากคุณขอไฟล์ส่งออกที่ยังมาไม่ถึง ให้ตรวจสอบ { $folder } อีกครั้งเมื่อแอป solstone เริ่มทำงาน เมื่อ Mac เครื่องนี้ตื่นขึ้น เมื่อคุณเปิดนำเข้า และประมาณทุก 15 นาทีขณะแอปทำงานอยู่ การตรวจสอบซ้ำจะดูรายชื่อไฟล์ในไฟล์ ZIP ในเครื่องและโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ที่นี่ด้วย และแสดงจำนวนบนนำเข้าเมื่อมีไฟล์ส่งออกใหม่เข้ามา
+macos.desktopimportpage.discovery.repeatoptinempty = หากคุณขอไฟล์ส่งออกที่ยังมาไม่ถึง แอป solstone สามารถตรวจสอบ { $folder } อีกครั้งได้เมื่อแอปเริ่มทำงาน เมื่อ Mac เครื่องนี้ตื่นขึ้น เมื่อคุณเปิดนำเข้า และประมาณทุก 15 นาทีขณะแอปทำงานอยู่ การตรวจสอบซ้ำจะดูรายชื่อไฟล์ในไฟล์ ZIP ในเครื่องและโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ที่นี่ด้วย และแสดงจำนวนบนนำเข้าเมื่อมีไฟล์ส่งออกใหม่เข้ามา
 
 macos.desktopimportpage.discovery.repeatoptinenable = ตรวจสอบ { $folder } ต่อเนื่อง
 
 macos.desktopimportpage.discovery.repeatoptinheading = ตรวจสอบ { $folder } ต่อเนื่องไหม?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = ตรวจสอบ { $folder } อีกครั้งเมื่อแอป solstone เริ่มทำงาน เมื่อ Mac เครื่องนี้ตื่นขึ้น เมื่อคุณเปิดนำเข้า และประมาณทุก 15 นาทีขณะแอปทำงานอยู่ การตรวจสอบซ้ำจะดูรายชื่อไฟล์ในไฟล์ ZIP ในเครื่องและโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ที่นี่ด้วย ผลลัพธ์จากการตรวจสอบนี้จะยังอยู่เหมือนเดิม เฉพาะไฟล์ส่งออกใหม่ที่มาถึงภายหลังเท่านั้นที่จะแสดงจำนวนบนนำเข้า
+macos.desktopimportpage.discovery.repeatoptinmatches = แอป solstone สามารถตรวจสอบ { $folder } อีกครั้งได้เมื่อแอปเริ่มทำงาน เมื่อ Mac เครื่องนี้ตื่นขึ้น เมื่อคุณเปิดนำเข้า และประมาณทุก 15 นาทีขณะแอปทำงานอยู่ การตรวจสอบซ้ำจะดูรายชื่อไฟล์ในไฟล์ ZIP ในเครื่องและโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ที่นี่ด้วย ผลลัพธ์จากการตรวจสอบนี้จะยังอยู่เหมือนเดิม เฉพาะไฟล์ส่งออกใหม่ที่มาถึงภายหลังเท่านั้นที่จะแสดงจำนวนบนนำเข้า
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = ยังไม่ใช่ตอนนี้
 

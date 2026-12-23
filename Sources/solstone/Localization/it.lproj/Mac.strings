@@ -1339,13 +1339,13 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d6574617061727469616c</key>
 	<string>ultimo controllo ⁨%1$@⁩ · alcuni elementi saltati</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656d707479</key>
-	<string>se hai richiesto un'esportazione che non è ancora arrivata, ricontrolla ⁨%1$@⁩ all'avvio dell'app di solstone, al risveglio di questo Mac, quando apri importazione e circa ogni 15 minuti mentre l'app è in esecuzione. i controlli ripetuti leggono anche qui gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal e mostrano un conteggio su importazione quando arriva una nuova esportazione.</string>
+	<string>se hai richiesto un'esportazione che non è ancora arrivata, l'app di solstone può ricontrollare ⁨%1$@⁩ al suo avvio, al risveglio di questo Mac, quando apri importazione e circa ogni 15 minuti mentre l'app è in esecuzione. i controlli ripetuti leggono anche qui gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal e mostrano un conteggio su importazione quando arriva una nuova esportazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656e61626c65</key>
 	<string>continua a controllare ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e68656164696e67</key>
 	<string>continuare a controllare ⁨%1$@⁩?</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6d617463686573</key>
-	<string>ricontrolla ⁨%1$@⁩ all'avvio dell'app di solstone, al risveglio di questo Mac, quando apri importazione e circa ogni 15 minuti mentre l'app è in esecuzione. i controlli ripetuti leggono anche qui gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal. i risultati di questo controllo restano così come sono; solo le nuove esportazioni che arrivano dopo mostrano un conteggio su importazione.</string>
+	<string>l'app di solstone può ricontrollare ⁨%1$@⁩ al suo avvio, al risveglio di questo Mac, quando apri importazione e circa ogni 15 minuti mentre l'app è in esecuzione. i controlli ripetuti leggono anche qui gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal. i risultati di questo controllo restano così come sono; solo le nuove esportazioni che arrivano dopo mostrano un conteggio su importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6e6f746e6f77</key>
 	<string>non ora</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f706564656661756c74</key>

@@ -1,6 +1,6 @@
 {
   "description": "Repeat opt-in body when check was clean empty (macOS).",
-  "context": "Repeat opt-in body when check was clean empty (macOS).",
+  "context": "Repeat opt-in body when check was clean empty (macOS). It asks the owner to agree: once they do, the app does the checking by itself. It is not an instruction to the owner.",
   "surfaces": [
     "native-app"
   ],
@@ -15,7 +15,7 @@
   ],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "19e4af1564e068a37b1e8da66ed6780f15eb2531466c5bcb042eb83d4cf22eeb",
+  "source_revision": "ced172b9e2b93157e77334d084347ea49fa8390c71900a8f782044153988d7d9",
   "risk": "routine",
   "auto_merge": true
 }

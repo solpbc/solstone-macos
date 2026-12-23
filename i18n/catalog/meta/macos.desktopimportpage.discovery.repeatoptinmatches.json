@@ -1,6 +1,6 @@
 {
   "description": "Repeat opt-in body when check found matches (macOS).",
-  "context": "Repeat opt-in body when check found matches (macOS).",
+  "context": "Repeat opt-in body when check found matches (macOS). It asks the owner to agree: once they do, the app does the checking by itself. It is not an instruction to the owner.",
   "surfaces": [
     "native-app"
   ],
@@ -15,7 +15,7 @@
   ],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "676e4c1a3ab283dc6c043fe11655de7a14bd90ba42349a6e23cc6a12e2b07403",
+  "source_revision": "21e8223af3a0f9d8b3a41b9164077f36bb7e3f3dffd87ffef7aa2ee51820eceb",
   "risk": "routine",
   "auto_merge": true
 }

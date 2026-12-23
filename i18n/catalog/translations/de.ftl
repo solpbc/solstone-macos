@@ -3325,13 +3325,13 @@ macos.desktopimportpage.discovery.repeatmeta = zuletzt geprüft { $when }
 
 macos.desktopimportpage.discovery.repeatmetapartial = zuletzt geprüft { $when } · einige Elemente übersprungen
 
-macos.desktopimportpage.discovery.repeatoptinempty = falls du einen Export angefordert hast, der noch nicht da ist, prüfe { $folder } erneut beim Start der solstone-App, nach dem Aufwachen dieses Macs, beim Öffnen von Import und etwa alle 15 Minuten, während die App läuft. wiederholte Prüfungen lesen auch hier Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern und zeigen unter Import eine Zahl, sobald ein neuer Export eintrifft.
+macos.desktopimportpage.discovery.repeatoptinempty = falls du einen Export angefordert hast, der noch nicht da ist, kann die solstone-App { $folder } erneut prüfen: bei ihrem Start, nach dem Aufwachen dieses Macs, beim Öffnen von Import und etwa alle 15 Minuten, während die App läuft. wiederholte Prüfungen lesen auch hier Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern und zeigen unter Import eine Zahl, sobald ein neuer Export eintrifft.
 
 macos.desktopimportpage.discovery.repeatoptinenable = { $folder } weiter prüfen
 
 macos.desktopimportpage.discovery.repeatoptinheading = { $folder } weiter prüfen?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = prüfe { $folder } erneut beim Start der solstone-App, nach dem Aufwachen dieses Macs, beim Öffnen von Import und etwa alle 15 Minuten, während die App läuft. wiederholte Prüfungen lesen auch hier Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern. die Ergebnisse dieser Prüfung bleiben unverändert; nur später neu eintreffende Exporte zeigen eine Zahl unter Import.
+macos.desktopimportpage.discovery.repeatoptinmatches = die solstone-App kann { $folder } erneut prüfen: bei ihrem Start, nach dem Aufwachen dieses Macs, beim Öffnen von Import und etwa alle 15 Minuten, während die App läuft. wiederholte Prüfungen lesen auch hier Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern. die Ergebnisse dieser Prüfung bleiben unverändert; nur später neu eintreffende Exporte zeigen eine Zahl unter Import.
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = jetzt nicht
 

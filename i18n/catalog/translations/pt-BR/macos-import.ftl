@@ -788,13 +788,13 @@ macos.desktopimportpage.discovery.repeatmeta = última verificação { $when }
 
 macos.desktopimportpage.discovery.repeatmetapartial = última verificação { $when } · alguns itens ignorados
 
-macos.desktopimportpage.discovery.repeatoptinempty = se você pediu uma exportação que ainda não chegou, verifique { $folder } de novo quando o app solstone iniciar, quando este mac despertar, quando você abrir a importação, e cerca de a cada 15 minutos enquanto o app estiver em execução. as verificações repetidas também inspecionam listas de arquivos dentro de ZIP locais e qualquer pasta de exportação do Apple Journal descompactada aqui, e mostram uma contagem na importação quando uma exportação nova chega.
+macos.desktopimportpage.discovery.repeatoptinempty = se você pediu uma exportação que ainda não chegou, o app solstone pode verificar { $folder } de novo quando iniciar, quando este mac despertar, quando você abrir a importação e aproximadamente a cada 15 minutos enquanto o app estiver em execução. as verificações repetidas também inspecionam listas de arquivos dentro de ZIP locais e qualquer pasta de exportação do Apple Journal descompactada aqui, e mostram uma contagem na importação quando uma exportação nova chega.
 
 macos.desktopimportpage.discovery.repeatoptinenable = continuar verificando { $folder }
 
 macos.desktopimportpage.discovery.repeatoptinheading = continuar verificando { $folder }?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = verifique { $folder } de novo quando o app solstone iniciar, quando este mac despertar, quando você abrir a importação, e cerca de a cada 15 minutos enquanto o app estiver em execução. as verificações repetidas também inspecionam listas de arquivos dentro de ZIP locais e qualquer pasta de exportação do Apple Journal descompactada aqui. os resultados desta verificação permanecem como estão. só exportações novas que chegarem depois mostram uma contagem na importação.
+macos.desktopimportpage.discovery.repeatoptinmatches = o app solstone pode verificar { $folder } de novo quando iniciar, quando este mac despertar, quando você abrir a importação e aproximadamente a cada 15 minutos enquanto o app estiver em execução. as verificações repetidas também inspecionam listas de arquivos dentro de ZIP locais e qualquer pasta de exportação do Apple Journal descompactada aqui. os resultados desta verificação permanecem como estão. só exportações novas que chegarem depois mostram uma contagem na importação.
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = agora não
 

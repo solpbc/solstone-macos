@@ -3233,13 +3233,13 @@ macos.desktopimportpage.discovery.repeatmeta = 上次检查 { $when }
 
 macos.desktopimportpage.discovery.repeatmetapartial = 上次检查 { $when } · 已跳过部分项目
 
-macos.desktopimportpage.discovery.repeatoptinempty = 如果你申请的导出尚未到达，可在 solstone 应用启动时、这台 mac 唤醒时、打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表，并在新导出到达时在“导入”上显示数量。
+macos.desktopimportpage.discovery.repeatoptinempty = 如果你申请的导出尚未到达，solstone 应用可在启动时、这台 mac 唤醒时、你打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表，并在新导出到达时在“导入”上显示数量。
 
 macos.desktopimportpage.discovery.repeatoptinenable = 继续检查 { $folder }
 
 macos.desktopimportpage.discovery.repeatoptinheading = 继续检查 { $folder } 吗？
 
-macos.desktopimportpage.discovery.repeatoptinmatches = 在 solstone 应用启动时、这台 mac 唤醒时、打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在“导入”上显示数量。
+macos.desktopimportpage.discovery.repeatoptinmatches = solstone 应用可在启动时、这台 mac 唤醒时、你打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在“导入”上显示数量。
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = 暂不
 

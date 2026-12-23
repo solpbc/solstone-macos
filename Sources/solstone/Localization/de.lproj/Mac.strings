@@ -1339,13 +1339,13 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d6574617061727469616c</key>
 	<string>zuletzt geprüft ⁨%1$@⁩ · einige Elemente übersprungen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656d707479</key>
-	<string>falls du einen Export angefordert hast, der noch nicht da ist, prüfe ⁨%1$@⁩ erneut beim Start der solstone-App, nach dem Aufwachen dieses Macs, beim Öffnen von Import und etwa alle 15 Minuten, während die App läuft. wiederholte Prüfungen lesen auch hier Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern und zeigen unter Import eine Zahl, sobald ein neuer Export eintrifft.</string>
+	<string>falls du einen Export angefordert hast, der noch nicht da ist, kann die solstone-App ⁨%1$@⁩ erneut prüfen: bei ihrem Start, nach dem Aufwachen dieses Macs, beim Öffnen von Import und etwa alle 15 Minuten, während die App läuft. wiederholte Prüfungen lesen auch hier Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern und zeigen unter Import eine Zahl, sobald ein neuer Export eintrifft.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656e61626c65</key>
 	<string>⁨%1$@⁩ weiter prüfen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e68656164696e67</key>
 	<string>⁨%1$@⁩ weiter prüfen?</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6d617463686573</key>
-	<string>prüfe ⁨%1$@⁩ erneut beim Start der solstone-App, nach dem Aufwachen dieses Macs, beim Öffnen von Import und etwa alle 15 Minuten, während die App läuft. wiederholte Prüfungen lesen auch hier Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern. die Ergebnisse dieser Prüfung bleiben unverändert; nur später neu eintreffende Exporte zeigen eine Zahl unter Import.</string>
+	<string>die solstone-App kann ⁨%1$@⁩ erneut prüfen: bei ihrem Start, nach dem Aufwachen dieses Macs, beim Öffnen von Import und etwa alle 15 Minuten, während die App läuft. wiederholte Prüfungen lesen auch hier Dateilisten in lokalen ZIP-Dateien und in entpackten Apple Journal-Exportordnern. die Ergebnisse dieser Prüfung bleiben unverändert; nur später neu eintreffende Exporte zeigen eine Zahl unter Import.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6e6f746e6f77</key>
 	<string>jetzt nicht</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f706564656661756c74</key>

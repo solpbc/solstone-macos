@@ -1339,13 +1339,13 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d6574617061727469616c</key>
 	<string>last checked %1$@ · some items skipped</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656d707479</key>
-	<string>if you requested an export that hasn't arrived yet, check %1$@ again when the solstone app starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too, and show a count on import when a new export lands.</string>
+	<string>if you requested an export that hasn't arrived yet, the solstone app can check %1$@ again when it starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too, and show a count on import when a new export lands.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656e61626c65</key>
 	<string>keep checking %1$@</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e68656164696e67</key>
 	<string>keep checking %1$@?</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6d617463686573</key>
-	<string>check %1$@ again when the solstone app starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too. the results from this check stay as they are; only new exports arriving later show a count on import.</string>
+	<string>the solstone app can check %1$@ again when it starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too. the results from this check stay as they are; only new exports arriving later show a count on import.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6e6f746e6f77</key>
 	<string>not now</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f706564656661756c74</key>

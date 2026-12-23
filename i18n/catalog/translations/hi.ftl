@@ -3308,13 +3308,13 @@ macos.desktopimportpage.discovery.repeatmeta = पिछली जाँच { $w
 
 macos.desktopimportpage.discovery.repeatmetapartial = पिछली जाँच { $when } · कुछ आइटम छोड़े गए
 
-macos.desktopimportpage.discovery.repeatoptinempty = यदि आपने कोई एक्सपोर्ट मँगवाया है जो अभी नहीं आया, तो solstone ऐप शुरू होने पर, इस Mac के जागने पर, इंपोर्ट खोलने पर और ऐप चलने के दौरान लगभग हर 15 मिनट में { $folder } फिर से जाँचें। दोहराई जाने वाली जाँच यहाँ भी लोकल ZIP फ़ाइलों और किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर के भीतर की फ़ाइल सूचियाँ देखती है और नया एक्सपोर्ट आने पर इंपोर्ट पर गिनती दिखाती है।
+macos.desktopimportpage.discovery.repeatoptinempty = यदि आपने कोई एक्सपोर्ट मँगवाया है जो अभी नहीं आया, तो solstone ऐप अपने शुरू होने पर, इस Mac के जागने पर, आपके इंपोर्ट खोलने पर और ऐप चलने के दौरान लगभग हर 15 मिनट में { $folder } को फिर से जाँच सकता है। दोहराई जाने वाली जाँच यहाँ भी लोकल ZIP फ़ाइलों और किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर के भीतर की फ़ाइल सूचियाँ देखती है और नया एक्सपोर्ट आने पर इंपोर्ट पर गिनती दिखाती है।
 
 macos.desktopimportpage.discovery.repeatoptinenable = { $folder } की जाँच जारी रखें
 
 macos.desktopimportpage.discovery.repeatoptinheading = { $folder } की जाँच जारी रखें?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = solstone ऐप शुरू होने पर, इस Mac के जागने पर, इंपोर्ट खोलने पर और ऐप चलने के दौरान लगभग हर 15 मिनट में { $folder } फिर से जाँचें। दोहराई जाने वाली जाँच यहाँ भी लोकल ZIP फ़ाइलों और किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर के भीतर की फ़ाइल सूचियाँ देखती है। इस जाँच के नतीजे वैसे ही रहेंगे; बाद में आने वाले नए एक्सपोर्ट ही इंपोर्ट पर गिनती दिखाएँगे।
+macos.desktopimportpage.discovery.repeatoptinmatches = solstone ऐप अपने शुरू होने पर, इस Mac के जागने पर, आपके इंपोर्ट खोलने पर और ऐप चलने के दौरान लगभग हर 15 मिनट में { $folder } को फिर से जाँच सकता है। दोहराई जाने वाली जाँच यहाँ भी लोकल ZIP फ़ाइलों और किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर के भीतर की फ़ाइल सूचियाँ देखती है। इस जाँच के नतीजे वैसे ही रहेंगे; बाद में आने वाले नए एक्सपोर्ट ही इंपोर्ट पर गिनती दिखाएँगे।
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = अभी नहीं
 
