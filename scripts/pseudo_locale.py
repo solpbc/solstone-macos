@@ -191,6 +191,10 @@ SCOPED_ALLOWED_TOKENS = {
         "arm64",
         "x86_64",
     }),
+    # The journal app's own name, which its update lines show untranslated.
+    "journal_app_name": frozenset({
+        "journal",
+    }),
 }
 
 REQUIRED_SCENARIOS = frozenset({

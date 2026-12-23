@@ -236,15 +236,16 @@ struct PseudoLocaleTests {
         for (tag, provider) in [("solstone", UpdatesCopyProvider.solstone), ("journal", UpdatesCopyProvider.journal)] {
             r.markScenario("branch.updates.\(tag)")
             let copy = UpdatesCopy(provider: provider)
+            let scope = tag == "journal" ? "journal_app_name" : "ui"
             r.record("update.\(tag).checking", copy.checkingTitle)
             r.record("update.\(tag).error", copy.errorMessage())
             r.record("update.\(tag).errorAvail", copy.errorWithAvailableMessage(version: "2.0.99"))
             r.record("update.\(tag).unavailable", copy.unavailableSubtitle)
-            r.record("update.\(tag).available", copy.updateAvailableSubtitle(version: "2.0.99"))
-            r.record("update.\(tag).ready", copy.readyToInstallSubtitle)
-            r.record("update.\(tag).staged", copy.stagedReadySubtitle)
-            r.record("update.\(tag).restart", copy.restartPromptBody)
-            r.record("update.\(tag).installAction", copy.actionInstall)
+            r.record("update.\(tag).available", copy.updateAvailableSubtitle(version: "2.0.99"), scope: scope)
+            r.record("update.\(tag).ready", copy.readyToInstallSubtitle, scope: scope)
+            r.record("update.\(tag).staged", copy.stagedReadySubtitle, scope: scope)
+            r.record("update.\(tag).restart", copy.restartPromptBody, scope: scope)
+            r.record("update.\(tag).installAction", copy.actionInstall, scope: scope)
             r.record("update.\(tag).byteProgress", copy.byteProgress(receivedBytes: 1_000_000, totalBytes: 2_000_000))
             r.record("update.\(tag).reasonUnavail", copy.actionReasonUpdatesUnavailable)
         }
