@@ -78,15 +78,15 @@ macos.addmore.setup = siapkan
 
 macos.appplacementrepair.installandreopen = instal dan buka ulang
 
-macos.appplacementrepair.installsolstoneinapplications = instal solstone di Applications
+macos.appplacementrepair.installsolstoneinapplications = instal solstone di folder Aplikasi
 
-macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = pindahkan solstone.app ke Applications di Finder, lalu buka dari sana.
+macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = pindahkan solstone.app ke folder Aplikasi di Finder, lalu buka dari sana.
 
-macos.appplacementrepair.openapplications = buka Applications
+macos.appplacementrepair.openapplications = buka folder Aplikasi
 
 macos.appplacementrepair.solstonecouldntmoveitself = solstone tidak dapat memindahkan dirinya sendiri
 
-macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone berjalan dari lokasi yang mungkin tidak dapat ditemukan lagi saat dibuka berikutnya, jadi macOS mungkin tidak mengingat izin perekaman layar untuk solstone. instal solstone di Applications, lokasi yang andal, lalu aplikasi akan dibuka ulang.
+macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone berjalan dari lokasi yang mungkin tidak dapat ditemukan lagi saat dibuka berikutnya, jadi macOS mungkin tidak mengingat izin perekaman layar untuk solstone. instal solstone di folder Aplikasi, lokasi yang andal, lalu aplikasi akan dibuka ulang.
 
 macos.audio.recovered = { $count ->
    *[other] { $names } sempat terputus dan kini kembali. sebagian segmen ini mungkin tidak ada.
@@ -444,7 +444,7 @@ macos.copy.settingspermissionsscreenexplainer = berikan izin agar apa yang Anda 
 
 macos.copy.settingspermissionsscreenrecordingbreadcrumb = Pengaturan Sistem › Privasi & Keamanan › Rekaman Layar & Audio Sistem
 
-macos.copy.settingspermissionsscreenrecordingresethint = jika solstone sudah ada di Applications tetapi tidak muncul di Rekaman Layar & Audio Sistem, keluarkan entri solstone lama lalu coba aktifkan kembali perekaman layar.
+macos.copy.settingspermissionsscreenrecordingresethint = jika solstone sudah ada di folder Aplikasi tetapi tidak muncul di Rekaman Layar & Audio Sistem, keluarkan entri solstone lama lalu coba aktifkan kembali perekaman layar.
 
 macos.copy.settingspermissionsscreenreopen = sudah menyalakannya? buka ulang solstone
 
@@ -474,13 +474,13 @@ macos.copy.settingssetupsharednotgranted = belum diizinkan
 
 macos.copy.settingssetupsharednotrequired = tidak diperlukan di Mac ini
 
-macos.copy.settingssetupsolappaction = buka Applications →
+macos.copy.settingssetupsolappaction = buka folder Aplikasi →
 
 macos.copy.settingssetupsolapplabel = aplikasi solstone
 
 macos.copy.settingssetupsolappneedsattention = perlu dipindahkan
 
-macos.copy.settingssetupsolappready = di Applications
+macos.copy.settingssetupsolappready = di folder Aplikasi
 
 macos.copy.settingssetupverdictready = penyiapan Anda siap
 
@@ -498,7 +498,7 @@ macos.copy.setupconnecttoyourjournal = hubungkan ke jurnal Anda
 
 macos.copy.setupcouldntfinish = tidak dapat menyelesaikan penyiapan. coba lagi.
 
-macos.copy.setupcouldntinstalljournalapp = tidak dapat menginstal aplikasi jurnal di Applications. unduh aplikasi itu, seret ke Applications, lalu masukkan nama dan kata sandi administrator saat Mac Anda memintanya. setelah itu, coba lagi.
+macos.copy.setupcouldntinstalljournalapp = tidak dapat menginstal aplikasi jurnal di folder Aplikasi. unduh aplikasi itu, seret ke folder Aplikasi, lalu masukkan nama dan kata sandi administrator saat Mac Anda memintanya. setelah itu, coba lagi.
 
 macos.copy.setupcouldntreachyourjournal = tidak dapat terhubung ke jurnal Anda. coba lagi.
 
@@ -1328,7 +1328,7 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = versi tautan pemasang
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = tautan ini untuk jurnal yang berbeda. dapatkan tautan baru dari jurnal yang Anda inginkan.
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = waktu pemasangan ini sudah habis atau kedaluwarsa. dapatkan tautan baru dari tampilan jaringan jurnal Anda dan coba lagi.
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = sesi pemasangan ini sudah ditutup atau kedaluwarsa. dapatkan tautan baru dari tampilan jaringan jurnal Anda dan coba lagi.
 
 macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = jurnal Anda tidak menerima tautan pemasangan ini. dapatkan tautan baru dari tampilan jaringannya dan coba lagi.
 
@@ -1350,7 +1350,7 @@ macos.photos.fact.staysifdeleted = foto yang sudah ada di jurnal Anda tetap ada 
 
 macos.photos.hint.scan = memindai detail perpustakaan foto Anda agar Anda dapat membuka jurnal Anda dan memilih apa yang masuk.
 
-macos.photos.hint.turnon = meminta akses foto Anda dari macOS.
+macos.photos.hint.turnon = meminta akses ke foto Anda dari macOS.
 
 macos.photos.label = foto
 
@@ -1364,7 +1364,7 @@ macos.photos.page.progresscount = { $count ->
    *[other] { $done } dari { $total } foto diperiksa
 }
 
-macos.photos.page.scandone = pemindaian selesai. tidak ada foto yang masuk sampai Anda memilih seberapa jauh ke belakang di jurnal Anda.
+macos.photos.page.scandone = pemindaian selesai. tidak ada foto yang masuk sampai Anda memilih di jurnal Anda seberapa jauh ke belakang.
 
 macos.photos.page.scanning.progresscount = { $count ->
    *[other] memindai { $checked } dari { $total } item… hanya detail, belum ada foto yang dimasukkan.
@@ -1372,9 +1372,9 @@ macos.photos.page.scanning.progresscount = { $count ->
 
 macos.photos.page.scanning.starting = memindai perpustakaan Anda… hanya detail, belum ada foto yang dimasukkan.
 
-macos.photos.page.steady.all = terkini. lihat jumlah yang tidak disertakan, jeda, atau nonaktifkan di jurnal Anda.
+macos.photos.page.steady.all = sudah terkini. lihat jumlah yang tidak disertakan, serta jeda atau nonaktifkan foto di jurnal Anda.
 
-macos.photos.page.steady.widen = terkini. perluas rentang, lihat jumlah yang tidak disertakan, jeda, atau nonaktifkan di jurnal Anda.
+macos.photos.page.steady.widen = sudah terkini. perluas rentang, lihat jumlah yang tidak disertakan, serta jeda atau nonaktifkan foto di jurnal Anda.
 
 macos.photos.page.systemlibrary = jika Anda memiliki lebih dari satu perpustakaan foto, hanya Perpustakaan Foto Sistem Anda yang masuk.
 
@@ -1476,7 +1476,7 @@ macos.settings.browseraddresses = alamat browser
 
 macos.settings.browseraddressesareunavailable = alamat browser tidak tersedia
 
-macos.settings.checkedonfirefox157settoenglish = diperiksa pada Firefox 157 yang diatur ke bahasa Inggris; pembaruan browser atau bahasa lain dapat mengubah judul, sehingga jendela pribadi di sana mungkin masuk ke jurnal Anda. halaman web dapat mengakhiri judulnya sendiri seperti cara Firefox menandai jendela pribadi, sehingga jendela Firefox biasa yang menampilkannya ikut dikecualikan. Safari, Chrome, Edge, dan Brave tidak menampilkan mode pribadi di judul itu; opsi di bawah memeriksanya dengan cara lain. browser lain tidak dicocokkan, jadi jendela pribadinya masuk ke jurnal Anda. untuk mengecualikan semua jendela browser dari jurnal Anda, tambahkan browser itu ke aplikasi yang dikecualikan di atas.
+macos.settings.checkedonfirefox157settoenglish = diperiksa pada Firefox 157 yang diatur ke bahasa Inggris; pembaruan browser atau bahasa lain dapat mengubah judul, sehingga jendela pribadi di sana mungkin masuk ke jurnal Anda. halaman web dapat mengakhiri judulnya sendiri seperti cara Firefox menandai jendela pribadi, sehingga jendela Firefox biasa yang menampilkannya ikut dikecualikan. Safari, Chrome, Edge, dan Brave tidak menampilkan mode pribadi di judul itu; opsi di bawah memeriksanya dengan cara lain. browser lain tidak dicocokkan, jadi jendela pribadinya masuk ke jurnal Anda. untuk mengecualikan semua jendela sebuah browser dari jurnal Anda, tambahkan browser itu ke aplikasi yang dikecualikan di atas.
 
 macos.settings.chooseanopenapp = pilih aplikasi yang terbuka…
 
@@ -1500,7 +1500,7 @@ macos.settings.disconnected = terputus
 
 macos.settings.disconnectthismacfromyourjournalkeeps = putuskan koneksi Mac ini dari { $value }? jurnal Anda menyimpan semuanya. Anda dapat memasangkannya lagi kapan saja.
 
-macos.settings.foundyourjournalonthismac = ditemukan jurnal Anda di Mac ini
+macos.settings.foundyourjournalonthismac = jurnal Anda ditemukan di Mac ini
 
 macos.settings.gain = penguatan
 
@@ -1522,7 +1522,7 @@ macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = jik
 
 macos.settings.ifitconnectsagainitcomesback = jika terhubung lagi, perangkat kembali ke pengaturan defaultnya. untuk membiarkannya nonaktif, nonaktifkan saja.
 
-macos.settings.ifsolstoneisoninsystemsettings = jika solstone nyala di Pengaturan Sistem dan membuka ulang tidak membantu, keluarkan solstone dari daftar itu dengan tombol minus, lalu nonaktifkan dan aktifkan lagi opsi ini.
+macos.settings.ifsolstoneisoninsystemsettings = jika solstone sudah dinyalakan di Pengaturan Sistem dan membuka ulang tidak membantu, keluarkan solstone dari daftar itu dengan tombol minus, lalu nonaktifkan dan aktifkan lagi opsi ini.
 
 macos.settings.keepactivityonwhilepaused = biarkan aktivitas layar tetap aktif saat dijeda
 
@@ -1622,7 +1622,7 @@ macos.settings.privatebrowsing = penjelajahan pribadi
 
 macos.settings.protectedvideo = video terlindungi
 
-macos.settings.readsthewindowtitleandmatchesprivate = membaca judul jendela dan mencocokkan jendela pribadi di Firefox yang diatur ke bahasa Inggris. Safari, Chrome, Edge, dan Brave tidak menampilkan mode pribadi di judul itu; opsi di bawah memeriksanya dengan cara lain. browser lain tidak dicocokkan, jadi jendela pribadinya masuk ke jurnal Anda. untuk mengecualikan semua jendela browser dari jurnal Anda, tambahkan browser itu ke aplikasi yang dikecualikan.
+macos.settings.readsthewindowtitleandmatchesprivate = membaca judul jendela dan mencocokkan jendela pribadi di Firefox yang diatur ke bahasa Inggris. Safari, Chrome, Edge, dan Brave tidak menampilkan mode pribadi di judul itu; opsi di bawah memeriksanya dengan cara lain. browser lain tidak dicocokkan, jadi jendela pribadinya masuk ke jurnal Anda. untuk mengecualikan semua jendela sebuah browser dari jurnal Anda, tambahkan browser itu ke aplikasi yang dikecualikan.
 
 macos.settings.recheckalldaysincludingpreviouslysynced = periksa ulang semua hari, termasuk yang sebelumnya sudah disinkronkan
 
@@ -1630,7 +1630,7 @@ macos.settings.redditfacebooketc = reddit, facebook, dll.
 
 macos.settings.removeapp = keluarkan aplikasi
 
-macos.settings.removepattern = keluarkan pola
+macos.settings.removepattern = hapus pola
 
 macos.settings.resyncall = sinkronkan ulang semua
 
@@ -1672,13 +1672,13 @@ macos.settings.testrequestedforthismac = pengujian diminta untuk Mac ini.
 
 macos.settings.theirprivatewindowsreachyourjournal = jendela pribadi browser tersebut masuk ke jurnal Anda.
 
-macos.settings.thisissolstoneformacosthesolstone = ini solstone untuk macOS.{ $ws }aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.{ $ws }diinstal di: { $value }{ $ws }file: { $path }{ $ws }log: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }alamat jurnal Anda: { $value3 }{ $ws2 }jika penerimaan tidak berjalan, periksa beranda.{ $ws }jika tidak menyinkronkan, periksa jurnal Anda.{ $ws }kode sumber: { $url }
+macos.settings.thisissolstoneformacosthesolstone = ini solstone untuk macOS.{ $ws }aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.{ $ws }diinstal di: { $value }{ $ws }file: { $path }{ $ws }log: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }alamat jurnal Anda: { $value3 }{ $ws2 }jika penerimaan tidak berjalan, periksa beranda.{ $ws }jika sinkronisasi tidak berjalan, periksa jurnal Anda.{ $ws }kode sumber: { $url }
 
 macos.settings.thisjournaldoesnthavehistoryyet = jurnal ini belum memiliki riwayat.
 
 macos.settings.thislinkisforadifferentjournal = tautan ini untuk jurnal yang berbeda. beralih ke jurnal itu?
 
-macos.settings.thisreadsthewindowtitleandkeeps = ini membaca judul jendela dan mengecualikan jendela pribadi Firefox dari jurnal Anda. jendela Firefox baru dikecualikan dari jurnal Anda sejenak saat sedang diperiksa.
+macos.settings.thisreadsthewindowtitleandkeeps = opsi ini membaca judul jendela dan mengecualikan jendela pribadi Firefox dari jurnal Anda. jendela Firefox baru dikecualikan dari jurnal Anda sejenak saat sedang diperiksa.
 
 macos.settings.titlepatterns = pola judul
 
@@ -1785,10 +1785,10 @@ macos.sources.statuson = aktif · { $sources }
 macos.sources.statuspaused = dijeda · { $sources }
 
 macos.statushealthsummary.morewaitingcount = { $count ->
-   *[other] { $count } lagi menunggu
+   *[other] { $count } lainnya menunggu
 }
 
-macos.statushealthsummary.nothingislostsyncresumeswhenitsback = tidak ada yang hilang · sinkronisasi dilanjutkan saat kembali tersedia
+macos.statushealthsummary.nothingislostsyncresumeswhenitsback = tidak ada yang hilang · sinkronisasi dilanjutkan saat jurnal tersedia kembali
 
 macos.statushealthsummary.nothingisreachingyourjournalyet = belum ada yang sampai ke jurnal Anda
 
@@ -1809,7 +1809,7 @@ macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural =
 }
 
 macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural = { $count ->
-   *[other] { $count } segmen menunggu di sini · tidak ada yang hilang, sinkronisasi dilanjutkan saat kembali tersedia
+   *[other] { $count } segmen menunggu di sini · tidak ada yang hilang, sinkronisasi dilanjutkan saat jurnal tersedia kembali
 }
 
 macos.statushealthsummary.syncedto = tersinkron ke{ $slot0 }{ $value0 }
@@ -1834,7 +1834,7 @@ macos.terminal.moveoldapp = pindahkan solstone for tmux ke sini
 
 macos.terminal.reason.differentjournal = jurnal berbeda
 
-macos.terminal.reason.forbidden = tidak diizinkan jurnal
+macos.terminal.reason.forbidden = jurnal tidak mengizinkannya
 
 macos.terminal.reason.httpstatus = jurnal mengembalikan kesalahan
 
@@ -1922,7 +1922,7 @@ macos.ui.moveit = pindahkan
 
 macos.ui.movesolstonefortmux = pindahkan solstone for tmux ke sini?
 
-macos.ui.movingsolstonefortmux = memindahkan solstone for tmux
+macos.ui.movingsolstonefortmux = memindahkan solstone for tmux ke sini
 
 macos.ui.newterminalhistoryfrom = riwayat terminal baru dimulai dari sini, dan yang sudah ada di jurnal Anda tetap ada ({ $reason })
 
@@ -1934,7 +1934,7 @@ macos.ui.notesprogresscount = { $count ->
    *[other] { $done } dari { $count } catatan di jurnal Anda
 }
 
-macos.ui.nothingthismachas = tidak ada yang disimpan Mac ini yang dikirim ke jurnal itu melalui tautan ini. Anda mungkin menempelkan tautan yang salah, atau ada yang tidak beres. coba lagi, atau hubungi kami dan kami akan membantu.
+macos.ui.nothingthismachas = tidak satu pun data yang disimpan Mac ini terkirim ke jurnal itu melalui tautan ini. Anda mungkin menempelkan tautan yang salah, atau ada yang tidak beres. coba lagi, atau hubungi kami dan kami akan membantu.
 
 macos.ui.notonthismaccount = { $count ->
    *[other] { $count } belum ada di Mac ini
@@ -1950,7 +1950,7 @@ macos.ui.obsidianispausedyour = Obsidian dijeda. catatan Anda menunggu di Mac in
 
 macos.ui.obsidianneedsattention = Obsidian perlu perhatian
 
-macos.ui.ok = OK
+macos.ui.ok = ok
 
 macos.ui.pairthisappwith = pasangkan aplikasi ini dengan jurnal Anda
 
@@ -1974,13 +1974,13 @@ macos.ui.solstonefortmuxis = solstone for tmux masih terinstal di Mac ini, jadi 
 
 macos.ui.solstonefortmuxis2 = solstone for tmux masih berjalan.
 
-macos.ui.solstoneisalreadyrunning = solstone sudah berjalan. cari di bilah menu Anda.
+macos.ui.solstoneisalreadyrunning = solstone sudah berjalan. cari solstone di bilah menu Anda.
 
-macos.ui.solstoneistheapp = solstone adalah aplikasi di bilah menu Anda, dan tidak memiliki perintah untuk dijalankan di sini.{ $ws }untuk membukanya: open -a solstone{ $ws }untuk perintah jurnal, pilih "open admin terminal" di menu aplikasi jurnal.
+macos.ui.solstoneistheapp = solstone adalah aplikasi di bilah menu Anda, dan tidak memiliki perintah untuk dijalankan di sini.{ $ws }untuk membukanya: open -a solstone{ $ws }untuk perintah jurnal, pilih "buka terminal admin" di menu aplikasi jurnal.
 
 macos.ui.somenotescouldnt = beberapa catatan tidak dapat masuk ke jurnal Anda. aplikasi solstone akan mencobanya lagi saat dimulai ulang berikutnya.
 
-macos.ui.somethingansweredinsteadof = sesuatu menjawab alih-alih jurnal Anda
+macos.ui.somethingansweredinsteadof = sesuatu selain jurnal Anda yang menjawab
 
 macos.ui.somethingansweredthismac = sesuatu menjawab Mac ini melalui relai, dan itu bukan jurnal yang dipasangkan dengan Mac ini. ini kurang pasti dibandingkan koneksi langsung.
 
@@ -1990,7 +1990,7 @@ macos.ui.somethingsolstonefortmux = sesuatu yang ditinggalkan solstone for tmux 
 
 macos.ui.starting = memulai…
 
-macos.ui.takesinyourtmux = menerima sesi tmux Anda, dan semuanya masuk ke jurnal Anda. perlu tmux di Mac ini, dan berfungsi di sesi terminal mana pun, termasuk saat Anda SSH ke Mac ini.
+macos.ui.takesinyourtmux = menerima sesi tmux Anda, dan semuanya masuk ke jurnal Anda. perlu tmux di Mac ini, dan berfungsi di sesi terminal mana pun, termasuk saat Anda terhubung ke Mac ini lewat SSH.
 
 macos.ui.terminal = terminal
 
@@ -2000,7 +2000,7 @@ macos.ui.terminalrunning = terminal: berjalan
 
 macos.ui.terminalstoppedbyan = terminal: berhenti karena kesalahan, memulai ulang
 
-macos.ui.terminaltmuxisnt = terminal: tmux tidak diinstal
+macos.ui.terminaltmuxisnt = terminal: tmux belum diinstal
 
 macos.ui.thatfolderisnt = folder itu bukan vault Obsidian, jadi tidak ada yang dikirim.
 
@@ -2010,7 +2010,7 @@ macos.ui.thejournalrunningon = jurnal yang berjalan di Mac ini bukan milik Anda,
 
 macos.ui.therecordofmoving = catatan pemindahan solstone for tmux tidak dapat dibaca: { $path }. mohon hubungi dukungan, dan jangan hapus catatan itu.
 
-macos.ui.thesolstoneappcan = aplikasi solstone tidak dapat membaca vault ini. periksa apakah folder masih ada, dan aksesnya di Pengaturan Sistem, di bagian Privasi & Keamanan.
+macos.ui.thesolstoneappcan = aplikasi solstone tidak dapat membaca vault ini. periksa apakah folder masih ada, lalu periksa aksesnya di Pengaturan Sistem, di bagian Privasi & Keamanan.
 
 macos.ui.thesolstoneappcouldn = aplikasi solstone tidak dapat membaca folder itu. periksa aksesnya di Pengaturan Sistem, di bagian Privasi & Keamanan.
 
@@ -2056,7 +2056,7 @@ macos.ui.waitingtosynccount = { $count ->
 
 macos.ui.whatanswered = yang menjawab
 
-macos.ui.yourcurrentpairingstays = pemasangan Anda saat ini tetap digunakan. tidak ada yang disimpan Mac ini yang dikirim ke jurnal itu melalui tautan ini.
+macos.ui.yourcurrentpairingstays = pemasangan Anda saat ini tetap digunakan. tidak satu pun data yang disimpan Mac ini terkirim ke jurnal itu melalui tautan ini.
 
 macos.ui.yourjournalalreadyhas = jurnal Anda sudah memiliki vault bernama { $vault } { $from }{ $when }. jika Anda melanjutkan, perubahan dari kedua perangkat masuk ke jurnal Anda.
 
