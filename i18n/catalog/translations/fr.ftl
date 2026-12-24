@@ -4152,11 +4152,11 @@ macos.ui.waitingtosynccount = { $count ->
    *[other] { $count } en attente de synchronisation
     }
 
-macos.folders.overlapfact.folder = chevauche ton dossier { $name }.
+macos.folders.overlapfact.folder = ce dossier chevauche ton dossier { $name }.
 
-macos.folders.overlapfact.obsidian = chevauche ton coffre Obsidian ({ $name }).
+macos.folders.overlapfact.obsidian = ce dossier chevauche ton coffre Obsidian ({ $name }).
 
-macos.folders.overlapfact.screenshots = chevauche ton dossier de captures d’écran ({ $name }).
+macos.folders.overlapfact.screenshots = ce dossier chevauche ton dossier de captures d’écran ({ $name }).
 
 macos.folders.overlapheading.folder = ce dossier chevauche ton dossier { $name }.
 

@@ -2097,11 +2097,11 @@
 	<key>m6d61636f732e666f6c646572732e6f7665726c617063686f6f7365</key>
 	<string>choisir un autre dossier</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e666f6c646572</key>
-	<string>chevauche ton dossier ⁨%1$@⁩.</string>
+	<string>ce dossier chevauche ton dossier ⁨%1$@⁩.</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e6f6273696469616e</key>
-	<string>chevauche ton coffre Obsidian (⁨%1$@⁩).</string>
+	<string>ce dossier chevauche ton coffre Obsidian (⁨%1$@⁩).</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e73637265656e73686f7473</key>
-	<string>chevauche ton dossier de captures d’écran (⁨%1$@⁩).</string>
+	<string>ce dossier chevauche ton dossier de captures d’écran (⁨%1$@⁩).</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e666f6c646572</key>
 	<string>ce dossier chevauche ton dossier ⁨%1$@⁩.</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e6f6273696469616e</key>
