@@ -22494,6 +22494,18 @@
       "resource": "m6d61636f732e6a6f75726e616c6d61726b67656e657269632e796f7572",
       "namespace": "macos.journalmarkgeneric",
       "owner": "macos",
+      "tombstone": true,
+      "replacement": "macos.journalmarkgeneric.yourjournal",
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.journalmarkgeneric.yourjournal",
+      "resource": "m6d61636f732e6a6f75726e616c6d61726b67656e657269632e796f75726a6f75726e616c",
+      "namespace": "macos.journalmarkgeneric",
+      "owner": "macos",
       "tombstone": false,
       "replacement": null,
       "format_intent": "text",

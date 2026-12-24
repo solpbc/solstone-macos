@@ -72,76 +72,6 @@
         }
       }
     },
-    "m6d61636f732e6465736b746f702e7368617265642e61626f75742e70656e64696e6773657474696e6773746162": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Journal"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "journal"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "diario"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "journal"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "जर्नल"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "diario"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ဂျာနယ်"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "journal"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "జర్నల్"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "journal"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "journal"
-          }
-        }
-      }
-    },
     "m6d61636f732e6a6f75726e616c6d61726b67656e657269632e6d61726b": {
       "localizations": {
         "de": {
@@ -422,72 +352,72 @@
         }
       }
     },
-    "m6d61636f732e6a6f75726e616c6d61726b67656e657269632e796f7572": {
+    "m6d61636f732e6a6f75726e616c6d61726b67656e657269632e796f75726a6f75726e616c": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dein"
+            "value": "dein · Journal"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "your"
+            "value": "your · journal"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "tu"
+            "value": "tu · diario"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ton"
+            "value": "ton · journal"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपका"
+            "value": "आपका · जर्नल"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "tuo"
+            "value": "tuo · diario"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "သင့်"
+            "value": "သင့် · ဂျာနယ်"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "seu"
+            "value": "seu · diário"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ"
+            "value": "మీ · జర్నల్"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ของคุณ"
+            "value": "journal · ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的"
+            "value": "你的 · journal"
           }
         }
       }

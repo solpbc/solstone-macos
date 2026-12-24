@@ -8,9 +8,14 @@ import SwiftUI
 /// `JournalIconTileGeometry` (shared with the app-icon compositor) — never re-declared here,
 /// so a palette fix in one place can't drift from the other.
 nonisolated enum JournalMarkGeneric {
-    static let words = [MacStrings.macos_journalmarkgeneric_your(), MacStrings.macos_desktop_shared_about_pendingsettingstab()]
+    static let words = pair(from: MacStrings.macos_journalmarkgeneric_yourjournal())
     static let spokenValue = MacStrings.macos_journalmarkgeneric_yourjournalnotsetupyet()
     static let readPendingSpokenValue = MacStrings.macos_journalmarkgeneric_yourjournalmarknotreadyet()
+
+    /// The two words of one translated phrase, so each language puts them in its own order.
+    static func pair(from phrase: String) -> [String] {
+        phrase.split(separator: "\u{00B7}").map { $0.trimmingCharacters(in: .whitespaces) }
+    }
 }
 
 public enum JournalMarkSlot {

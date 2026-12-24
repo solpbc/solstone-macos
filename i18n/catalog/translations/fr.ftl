@@ -1074,7 +1074,7 @@ macos.journalmarkgeneric.presented = présentée
 
 macos.journalmarkgeneric.unavailable = indisponible
 
-macos.journalmarkgeneric.your = ton
+macos.journalmarkgeneric.yourjournal = ton · journal
 
 macos.journalmarkgeneric.yourjournalmarknotreadyet = ton journal, marque pas encore lue
 

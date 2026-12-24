@@ -8,12 +8,11 @@
     ],
     "JournalMarkKit": [
       "macos.copy.journalmarkconfirmedline",
-      "macos.desktop.shared.about.pendingsettingstab",
       "macos.journalmarkgeneric.mark",
       "macos.journalmarkgeneric.not",
       "macos.journalmarkgeneric.presented",
       "macos.journalmarkgeneric.unavailable",
-      "macos.journalmarkgeneric.your",
+      "macos.journalmarkgeneric.yourjournal",
       "macos.journalmarkgeneric.yourjournalmarknotreadyet",
       "macos.journalmarkgeneric.yourjournalnotsetupyet",
       "macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow",

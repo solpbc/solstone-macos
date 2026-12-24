@@ -1074,7 +1074,7 @@ macos.journalmarkgeneric.presented = दिखाया गया
 
 macos.journalmarkgeneric.unavailable = उपलब्ध नहीं
 
-macos.journalmarkgeneric.your = आपका
+macos.journalmarkgeneric.yourjournal = आपका · जर्नल
 
 macos.journalmarkgeneric.yourjournalmarknotreadyet = आपका जर्नल, निशान अभी पढ़ा नहीं गया
 

@@ -1074,7 +1074,7 @@ macos.journalmarkgeneric.presented = 出示
 
 macos.journalmarkgeneric.unavailable = 不可用
 
-macos.journalmarkgeneric.your = 你的
+macos.journalmarkgeneric.yourjournal = 你的 · journal
 
 macos.journalmarkgeneric.yourjournalmarknotreadyet = 你的 journal，标记尚未读取
 

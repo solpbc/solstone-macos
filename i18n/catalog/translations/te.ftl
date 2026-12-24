@@ -1074,7 +1074,7 @@ macos.journalmarkgeneric.presented = చూపించబడింది
 
 macos.journalmarkgeneric.unavailable = అందుబాటులో లేదు
 
-macos.journalmarkgeneric.your = మీ
+macos.journalmarkgeneric.yourjournal = మీ · జర్నల్
 
 macos.journalmarkgeneric.yourjournalmarknotreadyet = మీ జర్నల్, మార్క్ ఇంకా చదవలేదు
 

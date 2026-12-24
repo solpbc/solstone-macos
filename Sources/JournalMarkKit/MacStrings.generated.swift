@@ -49,11 +49,6 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_desktop_shared_about_pendingsettingstab() -> String {
-        render("m6d61636f732e6465736b746f702e7368617265642e61626f75742e70656e64696e6773657474696e6773746162", [])
-    }
-
-    @usableFromInline
     static func macos_journalmarkgeneric_mark() -> String {
         render("m6d61636f732e6a6f75726e616c6d61726b67656e657269632e6d61726b", [])
     }
@@ -74,8 +69,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_journalmarkgeneric_your() -> String {
-        render("m6d61636f732e6a6f75726e616c6d61726b67656e657269632e796f7572", [])
+    static func macos_journalmarkgeneric_yourjournal() -> String {
+        render("m6d61636f732e6a6f75726e616c6d61726b67656e657269632e796f75726a6f75726e616c", [])
     }
 
     @usableFromInline

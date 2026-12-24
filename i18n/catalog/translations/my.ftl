@@ -1074,7 +1074,7 @@ macos.journalmarkgeneric.presented = မပြထားပါ
 
 macos.journalmarkgeneric.unavailable = မရနိုင်ပါ
 
-macos.journalmarkgeneric.your = သင့်
+macos.journalmarkgeneric.yourjournal = သင့် · ဂျာနယ်
 
 macos.journalmarkgeneric.yourjournalmarknotreadyet = သင့်ဂျာနယ်၊ အမှတ်အသား မဖတ်ရသေးပါ
 

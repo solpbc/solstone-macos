@@ -32,6 +32,25 @@ struct JournalMarkAccessibilityTests {
         #expect(!JournalMarkAccessibility.spokenValue(mark: nil).contains("gem"))
     }
 
+    @Test func everyLanguagePutsTheTwoWordsInItsOwnOrder() throws {
+        let localizations = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/JournalMarkKit/Localization")
+        let key = "m" + "macos.journalmarkgeneric.yourjournal".utf8.map { String(format: "%02x", $0) }.joined()
+        var words: [String: [String]] = [:]
+        for folder in try FileManager.default.contentsOfDirectory(at: localizations, includingPropertiesForKeys: nil)
+        where folder.pathExtension == "lproj" {
+            let table = try #require(NSDictionary(contentsOf: folder.appendingPathComponent("Mac.strings")) as? [String: String])
+            let language = folder.deletingPathExtension().lastPathComponent
+            words[language] = JournalMarkGeneric.pair(from: try #require(table[key], "\(language)"))
+        }
+        for (language, pair) in words {
+            #expect(pair.count == 2 && pair.allSatisfy { !$0.isEmpty }, "\(language)")
+        }
+        #expect(words["en-US"] == ["your", "journal"])
+        #expect(words["th"]?.first == "journal")
+    }
+
     @Test func aPendingReadIsNotSpokenAsNotSetUp() {
         let pending = JournalMarkAccessibility.spokenValue(mark: nil, isReadPending: true)
         #expect(pending == JournalMarkGeneric.readPendingSpokenValue)

@@ -1777,7 +1777,7 @@ macos.journalmarkgeneric.presented = vorgelegt
 
 macos.journalmarkgeneric.unavailable = nicht verfügbar
 
-macos.journalmarkgeneric.your = dein
+macos.journalmarkgeneric.yourjournal = dein · Journal
 
 macos.journalmarkgeneric.yourjournalmarknotreadyet = dein Journal, mark noch nicht gelesen
 

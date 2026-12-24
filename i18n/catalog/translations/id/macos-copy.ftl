@@ -1208,7 +1208,7 @@ macos.journalmarkgeneric.presented = diberikan
 
 macos.journalmarkgeneric.unavailable = tidak tersedia
 
-macos.journalmarkgeneric.your = Anda
+macos.journalmarkgeneric.yourjournal = jurnal · Anda
 
 macos.journalmarkgeneric.yourjournalmarknotreadyet = jurnal Anda, tanda belum dibaca
 

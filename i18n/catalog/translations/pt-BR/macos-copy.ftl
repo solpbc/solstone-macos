@@ -1220,7 +1220,7 @@ macos.journalmarkgeneric.presented = apresentada
 
 macos.journalmarkgeneric.unavailable = indisponível
 
-macos.journalmarkgeneric.your = seu
+macos.journalmarkgeneric.yourjournal = seu · diário
 
 macos.journalmarkgeneric.yourjournalmarknotreadyet = seu diário, marca ainda não lida
 

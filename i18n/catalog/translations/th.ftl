@@ -1711,7 +1711,7 @@ macos.journalmarkgeneric.presented = แสดง
 
 macos.journalmarkgeneric.unavailable = ใช้งานไม่ได้
 
-macos.journalmarkgeneric.your = ของคุณ
+macos.journalmarkgeneric.yourjournal = journal · ของคุณ
 
 macos.journalmarkgeneric.yourjournalmarknotreadyet = journal ของคุณ ยังไม่ได้อ่านเครื่องหมาย
 
