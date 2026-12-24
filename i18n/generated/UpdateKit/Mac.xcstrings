@@ -5467,7 +5467,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+            "value": "dein Journal wird nicht verfügbar sein, während die App ⁨%1$@⁩ neu startet."
           }
         },
         "en-US": {
@@ -5479,55 +5479,55 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+            "value": "tu diario no estará disponible mientras se reinicia la app ⁨%1$@⁩."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+            "value": "ton journal sera indisponible pendant le redémarrage de l’app ⁨%1$@⁩."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+            "value": "⁨%1$@⁩ ऐप रीस्टार्ट होते समय आपका जर्नल उपलब्ध नहीं रहेगा।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+            "value": "il tuo diario non sarà disponibile mentre l'app ⁨%1$@⁩ si riavvia."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+            "value": "⁨%1$@⁩ အက်ပ် ပြန်စတင်နေစဉ် သင့်ဂျာနယ်ကို သုံးမရနိုင်ပါ။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+            "value": "seu diário ficará indisponível enquanto o app ⁨%1$@⁩ reinicia."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+            "value": "⁨%1$@⁩ యాప్ రీస్టార్ట్ అవుతున్నప్పుడు మీ జర్నల్ అందుబాటులో ఉండదు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+            "value": "journal ของคุณจะใช้งานไม่ได้ขณะที่แอป ⁨%1$@⁩ เริ่มใหม่"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+            "value": "⁨%1$@⁩ 应用重启期间，你的 journal 将不可用。"
           }
         }
       }

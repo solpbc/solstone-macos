@@ -107323,7 +107323,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your ⁨%1$@⁩ folder."
+            "value": "überschneidet sich mit deinem Ordner \"⁨%1$@⁩\"."
           }
         },
         "en-US": {
@@ -107335,55 +107335,55 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your ⁨%1$@⁩ folder."
+            "value": "se superpone con tu carpeta ⁨%1$@⁩."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your ⁨%1$@⁩ folder."
+            "value": "chevauche ton dossier ⁨%1$@⁩."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your ⁨%1$@⁩ folder."
+            "value": "आपके फ़ोल्डर \"⁨%1$@⁩\" के साथ फ़ाइलें साझा करता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your ⁨%1$@⁩ folder."
+            "value": "si sovrappone alla cartella ⁨%1$@⁩."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your ⁨%1$@⁩ folder."
+            "value": "သင့် ⁨%1$@⁩ ဖိုင်တွဲနှင့် ထပ်နေသည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your ⁨%1$@⁩ folder."
+            "value": "se sobrepõe à sua pasta ⁨%1$@⁩."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your ⁨%1$@⁩ folder."
+            "value": "మీ ⁨%1$@⁩ ఫోల్డర్‌తో ఓవర్‌ల్యాప్ అవుతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your ⁨%1$@⁩ folder."
+            "value": "ทับซ้อนกับโฟลเดอร์ ⁨%1$@⁩ ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your ⁨%1$@⁩ folder."
+            "value": "与你的 ⁨%1$@⁩ 文件夹重叠。"
           }
         }
       }
@@ -107393,7 +107393,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "überschneidet sich mit deinem Obsidian-Vault (⁨%1$@⁩)."
           }
         },
         "en-US": {
@@ -107405,55 +107405,55 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "se superpone con tu bóveda de Obsidian (⁨%1$@⁩)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "chevauche ton coffre Obsidian (⁨%1$@⁩)."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "आपके Obsidian वॉल्ट (⁨%1$@⁩) के साथ फ़ाइलें साझा करता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "si sovrappone al tuo vault di Obsidian (⁨%1$@⁩)."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "သင့် Obsidian vault (⁨%1$@⁩) နှင့် ထပ်နေသည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "se sobrepõe ao seu cofre do Obsidian (⁨%1$@⁩)."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "మీ Obsidian వాల్ట్‌తో (⁨%1$@⁩) ఓవర్‌ల్యాప్ అవుతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "ทับซ้อนกับ Obsidian vault (⁨%1$@⁩) ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "与你的 Obsidian 仓库（⁨%1$@⁩）重叠。"
           }
         }
       }
@@ -107463,7 +107463,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "überschneidet sich mit deinem Ordner für Bildschirmfotos (⁨%1$@⁩)."
           }
         },
         "en-US": {
@@ -107475,55 +107475,55 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "se superpone con tu carpeta de capturas de pantalla (⁨%1$@⁩)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "chevauche ton dossier de captures d’écran (⁨%1$@⁩)."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "आपके स्क्रीनशॉट फ़ोल्डर (⁨%1$@⁩) के साथ फ़ाइलें साझा करता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "si sovrappone alla cartella degli screenshot (⁨%1$@⁩)."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "သင့် မျက်နှာပြင်ပုံများ ဖိုင်တွဲ (⁨%1$@⁩) နှင့် ထပ်နေသည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "se sobrepõe à sua pasta de capturas de tela (⁨%1$@⁩)."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "మీ స్క్రీన్‌షాట్‌ల ఫోల్డర్‌తో (⁨%1$@⁩) ఓవర్‌ల్యాప్ అవుతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "ทับซ้อนกับโฟลเดอร์ภาพหน้าจอ (⁨%1$@⁩) ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "与你的截图文件夹（⁨%1$@⁩）重叠。"
           }
         }
       }
@@ -107533,7 +107533,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
+            "value": "dieser Ordner überschneidet sich mit deinem Ordner \"⁨%1$@⁩\"."
           }
         },
         "en-US": {
@@ -107545,55 +107545,55 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
+            "value": "esta carpeta se superpone con tu carpeta ⁨%1$@⁩."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
+            "value": "ce dossier chevauche ton dossier ⁨%1$@⁩."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
+            "value": "यह फ़ोल्डर आपके फ़ोल्डर \"⁨%1$@⁩\" के साथ फ़ाइलें साझा करता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
+            "value": "questa cartella si sovrappone alla cartella ⁨%1$@⁩."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
+            "value": "ဤဖိုင်တွဲသည် သင့် ⁨%1$@⁩ ဖိုင်တွဲနှင့် ထပ်နေသည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
+            "value": "esta pasta se sobrepõe à sua pasta ⁨%1$@⁩."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
+            "value": "ఈ ఫోల్డర్ మీ ⁨%1$@⁩ ఫోల్డర్‌తో ఓవర్‌ల్యాప్ అవుతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
+            "value": "โฟลเดอร์นี้ทับซ้อนกับโฟลเดอร์ ⁨%1$@⁩ ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
+            "value": "此文件夹与你的 ⁨%1$@⁩ 文件夹重叠。"
           }
         }
       }
@@ -107603,7 +107603,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "dieser Ordner überschneidet sich mit deinem Obsidian-Vault (⁨%1$@⁩)."
           }
         },
         "en-US": {
@@ -107615,55 +107615,55 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "esta carpeta se superpone con tu bóveda de Obsidian (⁨%1$@⁩)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "ce dossier chevauche ton coffre Obsidian (⁨%1$@⁩)."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "यह फ़ोल्डर आपके Obsidian वॉल्ट (⁨%1$@⁩) के साथ फ़ाइलें साझा करता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "questa cartella si sovrappone al tuo vault di Obsidian (⁨%1$@⁩)."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "ဤဖိုင်တွဲသည် သင့် Obsidian vault (⁨%1$@⁩) နှင့် ထပ်နေသည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "esta pasta se sobrepõe ao seu cofre do Obsidian (⁨%1$@⁩)."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "ఈ ఫోల్డర్ మీ Obsidian వాల్ట్‌తో (⁨%1$@⁩) ఓవర్‌ల్యాప్ అవుతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "โฟลเดอร์นี้ทับซ้อนกับ Obsidian vault (⁨%1$@⁩) ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+            "value": "此文件夹与你的 Obsidian 仓库（⁨%1$@⁩）重叠。"
           }
         }
       }
@@ -107673,7 +107673,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "dieser Ordner überschneidet sich mit deinem Ordner für Bildschirmfotos (⁨%1$@⁩)."
           }
         },
         "en-US": {
@@ -107685,55 +107685,55 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "esta carpeta se superpone con tu carpeta de capturas de pantalla (⁨%1$@⁩)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "ce dossier chevauche ton dossier de captures d’écran (⁨%1$@⁩)."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "यह फ़ोल्डर आपके स्क्रीनशॉट फ़ोल्डर (⁨%1$@⁩) के साथ फ़ाइलें साझा करता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "questa cartella si sovrappone alla cartella degli screenshot (⁨%1$@⁩)."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "ဤဖိုင်တွဲသည် သင့် မျက်နှာပြင်ပုံများ ဖိုင်တွဲ (⁨%1$@⁩) နှင့် ထပ်နေသည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "esta pasta se sobrepõe à sua pasta de capturas de tela (⁨%1$@⁩)."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "ఈ ఫోల్డర్ మీ స్క్రీన్‌షాట్‌ల ఫోల్డర్‌తో (⁨%1$@⁩) ఓవర్‌ల్యాప్ అవుతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "โฟลเดอร์นี้ทับซ้อนกับโฟลเดอร์ภาพหน้าจอ (⁨%1$@⁩) ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+            "value": "此文件夹与你的截图文件夹（⁨%1$@⁩）重叠。"
           }
         }
       }
@@ -144345,7 +144345,7 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဤသည်မှာ macos အတွက် solstone ဖြစ်သည်။\nsolstone အက်ပ်သည် သင်မျှဝေသည့်အရာများကို လက်ခံပြီး အားလုံးသည် သင့်ဂျာနယ်ထဲသို့ ရောက်သွားသည်။\nထည့်သွင်းထားရာ : ⁨%1$@⁩\nဖိုင်များ: ~/Library/Application Support/Solstone/captures/\nလုပ်ဆောင်မှုမှတ်တမ်းများ: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nသင့်ဂျာနယ်လိပ်စာ : ⁨%3$@⁩\n\nလက်ခံရရှိမှု မလည်ပတ်နေပါက ပင်မတွင် စစ်ဆေးပါ။\nထပ်တူမညှိနေပါက သင့်ဂျာနယ်တွင် စစ်ဆေးပါ။\nကုဒ်ရင်းမြစ် : https://github.com/solpbc/solstone-macos"
+            "value": "ဤသည်မှာ macos အတွက် solstone ဖြစ်သည်။\nsolstone အက်ပ်သည် သင်မျှဝေသည့်အရာများကို လက်ခံပြီး အားလုံးသည် သင့်ဂျာနယ်ထဲသို့ ရောက်သွားသည်။\nထည့်သွင်းထားရာ : ⁨%1$@⁩\nဖိုင်များ: ~/Library/Application Support/Solstone/captures/\nလုပ်ဆောင်မှုမှတ်တမ်းများ: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nသင့်ဂျာနယ်လိပ်စာ : ⁨%3$@⁩\n\nလက်ခံရရှိမှု မလည်ပတ်နေပါက ပင်မတွင် စစ်ဆေးပါ။\nဂျာနယ်ထဲ မပို့နေပါက သင့်ဂျာနယ်တွင် စစ်ဆေးပါ။\nကုဒ်ရင်းမြစ် : https://github.com/solpbc/solstone-macos"
           }
         },
         "pt-BR": {

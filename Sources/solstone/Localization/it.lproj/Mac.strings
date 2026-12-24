@@ -2097,17 +2097,17 @@
 	<key>m6d61636f732e666f6c646572732e6f7665726c617063686f6f7365</key>
 	<string>scegli un'altra cartella</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e666f6c646572</key>
-	<string>overlaps with your ⁨%1$@⁩ folder.</string>
+	<string>si sovrappone alla cartella ⁨%1$@⁩.</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e6f6273696469616e</key>
-	<string>overlaps with your Obsidian vault (⁨%1$@⁩).</string>
+	<string>si sovrappone al tuo vault di Obsidian (⁨%1$@⁩).</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e73637265656e73686f7473</key>
-	<string>overlaps with your screenshots folder (⁨%1$@⁩).</string>
+	<string>si sovrappone alla cartella degli screenshot (⁨%1$@⁩).</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e666f6c646572</key>
-	<string>this folder overlaps with your ⁨%1$@⁩ folder.</string>
+	<string>questa cartella si sovrappone alla cartella ⁨%1$@⁩.</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e6f6273696469616e</key>
-	<string>this folder overlaps with your Obsidian vault (⁨%1$@⁩).</string>
+	<string>questa cartella si sovrappone al tuo vault di Obsidian (⁨%1$@⁩).</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e73637265656e73686f7473</key>
-	<string>this folder overlaps with your screenshots folder (⁨%1$@⁩).</string>
+	<string>questa cartella si sovrappone alla cartella degli screenshot (⁨%1$@⁩).</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c61706f76657272696465</key>
 	<string>usa comunque questa cartella</string>
 	<key>m6d61636f732e666f6c646572732e706175736564666f6c646572</key>

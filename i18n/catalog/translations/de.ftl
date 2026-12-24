@@ -4016,4 +4016,4 @@ macos.folders.overlapheading.obsidian = dieser Ordner überschneidet sich mit de
 
 macos.folders.overlapheading.screenshots = dieser Ordner überschneidet sich mit deinem Ordner für Bildschirmfotos ({ $name }).
 
-macos.updatescopy.journalunavailablewhileapprestarts = dein Journal ist nicht verfügbar, während die App { $name } neu startet.
+macos.updatescopy.journalunavailablewhileapprestarts = dein Journal wird nicht verfügbar sein, während die App { $name } neu startet.

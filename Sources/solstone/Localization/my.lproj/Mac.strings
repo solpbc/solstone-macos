@@ -2097,17 +2097,17 @@
 	<key>m6d61636f732e666f6c646572732e6f7665726c617063686f6f7365</key>
 	<string>အခြားဖိုင်တွဲ ရွေး</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e666f6c646572</key>
-	<string>overlaps with your ⁨%1$@⁩ folder.</string>
+	<string>သင့် ⁨%1$@⁩ ဖိုင်တွဲနှင့် ထပ်နေသည်။</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e6f6273696469616e</key>
-	<string>overlaps with your Obsidian vault (⁨%1$@⁩).</string>
+	<string>သင့် Obsidian vault (⁨%1$@⁩) နှင့် ထပ်နေသည်။</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e73637265656e73686f7473</key>
-	<string>overlaps with your screenshots folder (⁨%1$@⁩).</string>
+	<string>သင့် မျက်နှာပြင်ပုံများ ဖိုင်တွဲ (⁨%1$@⁩) နှင့် ထပ်နေသည်။</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e666f6c646572</key>
-	<string>this folder overlaps with your ⁨%1$@⁩ folder.</string>
+	<string>ဤဖိုင်တွဲသည် သင့် ⁨%1$@⁩ ဖိုင်တွဲနှင့် ထပ်နေသည်။</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e6f6273696469616e</key>
-	<string>this folder overlaps with your Obsidian vault (⁨%1$@⁩).</string>
+	<string>ဤဖိုင်တွဲသည် သင့် Obsidian vault (⁨%1$@⁩) နှင့် ထပ်နေသည်။</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e73637265656e73686f7473</key>
-	<string>this folder overlaps with your screenshots folder (⁨%1$@⁩).</string>
+	<string>ဤဖိုင်တွဲသည် သင့် မျက်နှာပြင်ပုံများ ဖိုင်တွဲ (⁨%1$@⁩) နှင့် ထပ်နေသည်။</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c61706f76657272696465</key>
 	<string>ဤဖိုင်တွဲကိုသာ ဆက်သုံး</string>
 	<key>m6d61636f732e666f6c646572732e706175736564666f6c646572</key>
@@ -2871,7 +2871,7 @@ solstone အက်ပ်သည် သင်မျှဝေသည့်အရာ�
 သင့်ဂျာနယ်လိပ်စာ : ⁨%3$@⁩
 
 လက်ခံရရှိမှု မလည်ပတ်နေပါက ပင်မတွင် စစ်ဆေးပါ။
-ထပ်တူမညှိနေပါက သင့်ဂျာနယ်တွင် စစ်ဆေးပါ။
+ဂျာနယ်ထဲ မပို့နေပါက သင့်ဂျာနယ်တွင် စစ်ဆေးပါ။
 ကုဒ်ရင်းမြစ် : https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e746869736a6f75726e616c646f65736e7468617665686973746f7279796574</key>
 	<string>ဤဂျာနယ်တွင် ယခင်မှတ်တမ်း မရှိသေးပါ။</string>
