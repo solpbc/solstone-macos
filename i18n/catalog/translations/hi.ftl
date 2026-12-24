@@ -1806,6 +1806,8 @@ macos.uicopy.allowmorebrowsershelp = सिस्टम सेटिंग्ज
 
 macos.uicopy.privatewindowsunchecked = solstone { $value0 } की निजी विंडो की जाँच नहीं कर सकता, इसलिए वे आपके जर्नल तक पहुँचती हैं।
 
+macos.uicopy.websitesunchecked = solstone { $value0 } में उन वेबसाइटों की जाँच नहीं कर सकता जिन्हें आप शामिल नहीं करते, इसलिए वहाँ खोली गई ऐसी वेबसाइटें आपके जर्नल तक पहुँचती हैं।
+
 macos.uicopy.turnedoffinsafari = Safari में बंद किया गया
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = अनुमति मिलने तक ये वेबसाइटें आपके जर्नल से बाहर नहीं रखी जातीं।

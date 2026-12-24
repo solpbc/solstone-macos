@@ -1980,6 +1980,8 @@ macos.uicopy.allowmorebrowsershelp = di Pengaturan Sistem, klik ⓘ di samping s
 
 macos.uicopy.privatewindowsunchecked = solstone tidak dapat memeriksa jendela pribadi di { $value0 }, jadi jendela itu masuk ke jurnal Anda.
 
+macos.uicopy.websitesunchecked = solstone tidak dapat memeriksa situs web mana yang Anda buka di { $value0 }, jadi situs web yang Anda kecualikan tetap masuk ke jurnal Anda jika dibuka di sana.
+
 macos.uicopy.turnedoffinsafari = dinonaktifkan di Safari
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = sebelum izin itu diberikan, situs web ini tidak dikecualikan dari jurnal Anda.

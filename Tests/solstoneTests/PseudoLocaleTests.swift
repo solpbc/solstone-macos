@@ -310,6 +310,7 @@ struct PseudoLocaleTests {
         r.record("branch.websites.macos273.help", UICopy.Websites.allowBrowsersHelp(macOS: macOS273, browsers: [.safari, .edge], alreadyListed: false) ?? "")
         r.record("branch.websites.macos273.helpMore", UICopy.Websites.allowBrowsersHelp(macOS: macOS273, browsers: [.edge], alreadyListed: true) ?? "")
         r.record("branch.websites.macos273.unchecked", solstone.MacStrings.macos_uicopy_privatewindowsunchecked(UICopy.formattedBrowserList([.edge])))
+        r.record("branch.websites.macos273.sitesUnchecked", solstone.MacStrings.macos_uicopy_websitesunchecked(UICopy.formattedBrowserList([.edge])))
         r.markScenario("branch.websites.macos273")
 
         // 7. DesktopShellModel pills, menu lines, pause countdowns, waiting

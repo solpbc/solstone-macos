@@ -222,6 +222,13 @@ struct BrowserSiteListTests {
         #expect(snapshot.sitesValue(for: .safari) == "unreadable")
         snapshot.brandsWithCaution = []
 
+        // Some browsers allowed, and not these
+        snapshot.unallowedBundleIDs = ["com.google.Chrome", "com.apple.Safari"]
+        #expect(snapshot.sitesValue(for: .safari) == "needs_access")
+        #expect(snapshot.sitesValue(for: .chrome, bundleID: "com.google.Chrome") == "needs_access")
+        #expect(snapshot.sitesValue(for: .chrome, bundleID: "com.brave.Browser") == "on")
+        snapshot.unallowedBundleIDs = []
+
         // Accessibility disabled
         snapshot.accessibilityWorks = false
         #expect(snapshot.sitesValue(for: .safari) == "needs_access")

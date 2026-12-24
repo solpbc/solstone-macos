@@ -9134,6 +9134,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_uicopy_websitesunchecked(_ value0: String) -> String {
+        render("m6d61636f732e7569636f70792e7765627369746573756e636865636b6564", [value0])
+    }
+
+    @usableFromInline
     static func macos_uicopy_whileawebsiteyouleaveoutshowsinanysafarichrom() -> String {
         render("m6d61636f732e7569636f70792e7768696c656177656273697465796f756c656176656f757473686f7773696e616e797361666172696368726f6d", [])
     }

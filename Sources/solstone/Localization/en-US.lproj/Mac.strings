@@ -3333,6 +3333,8 @@ for journal commands, choose "open admin terminal" in the journal app's menu.</s
 	<string>turned off in Safari</string>
 	<key>m6d61636f732e7569636f70792e756e74696c697473616c6c6f776564746865736577656273697465736172656e746b6570746f75746f66796f75</key>
 	<string>until it's allowed, these websites aren't kept out of your journal.</string>
+	<key>m6d61636f732e7569636f70792e7765627369746573756e636865636b6564</key>
+	<string>solstone can't check %1$@ for websites you leave out, so any you open there reach your journal.</string>
 	<key>m6d61636f732e7569636f70792e7768696c656177656273697465796f756c656176656f757473686f7773696e616e797361666172696368726f6d</key>
 	<string>while a website you leave out shows in any Safari, Chrome, Edge, Brave or Firefox window on your screen (Firefox from version 162), even one behind other windows, that browser stays out of what the solstone app takes in from your screen, and the website's title and address stay out of activity. the rest of your screen keeps going into your journal. leaving out bank.com leaves out login.bank.com too.</string>
 	<key>m6d61636f732e7569636f70792e77697468616374697669747963616e61646462726f77736572616464726573736573746f796f75726a6f75726e</key>

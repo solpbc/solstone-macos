@@ -419,6 +419,58 @@ struct SiteLeftOutWithoutAccessibilityTests {
         #expect(walked.withLock { $0 } == [1])
     }
 
+    // From macOS 27.3 an owner can allow some browsers and not others.
+    @Test func aBrowserThatIsntAllowedLeavesThePollsOnceTwoProbesAgree() async throws {
+        var hooks = SiteSamplerHooks()
+        hooks.safariPIDs = { [-500] }
+        hooks.pipPIDs = { [-600] }
+        hooks.chromePIDs = { [-800] }
+        hooks.edgePIDs = { [] }
+        hooks.bravePIDs = { [] }
+        hooks.firefoxPIDs = { [] }
+        hooks.copyOnScreen = {
+            [
+                SiteVisibleWindow(windowID: 1, pid: -500, layer: 0, title: "Page"),
+                SiteVisibleWindow(windowID: 2, pid: -600, layer: 19, title: "Picture in Picture"),
+                SiteVisibleWindow(windowID: 3, pid: -800, layer: 0, title: "Page"),
+            ]
+        }
+        hooks.observe = { _, _, title in (title, WebAreaWalkResult(urls: [], completeness: .complete), title, false) }
+        let access = OSAllocatedUnfairLock<BrowserAccess>(initialState: .every)
+        let probes = OSAllocatedUnfairLock(initialState: 0)
+        let polled = OSAllocatedUnfairLock<Set<CGWindowID>>(initialState: [])
+        let heard = OSAllocatedUnfairLock<[Set<PrivateBrowser>]>(initialState: [])
+        let sampler = SiteSampler(
+            probe: AccessibilityProbe(access: { access.withLock { $0 } }, prompt: {}),
+            hooks: hooks,
+            onPoll: { poll in polled.withLock { $0 = Set(poll.windows.map(\.windowID)) } },
+            onDecisionUpdate: { _, _, _ in probes.withLock { $0 += 1 } },
+            onUnallowedBrowsers: { browsers in heard.withLock { $0.append(browsers) } }
+        )
+        // The sampler probes once by itself as it is made.
+        let deadline = ContinuousClock.now + .seconds(5)
+        while probes.withLock({ $0 }) == 0, ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(5)) }
+        #expect(probes.withLock { $0 } == 1)
+        await sampler.setSitesForTesting(["bank.com"])
+        func windowsAfterAProbe(_ now: BrowserAccess) async -> Set<CGWindowID> {
+            access.withLock { $0 = now }
+            await sampler.performProbeForTesting()
+            await sampler.performPollForTesting()
+            return polled.withLock { $0 }
+        }
+
+        #expect(await windowsAfterAProbe(.every) == [1, 2, 3])
+        #expect(await windowsAfterAProbe(.some(missing: [.chrome])) == [1, 2, 3])
+        #expect(await windowsAfterAProbe(.some(missing: [.chrome])) == [1, 2])
+        // No access at all turns the whole rule off elsewhere, and changes nothing here.
+        #expect(await windowsAfterAProbe(.none(listed: true)) == [1, 2])
+        // One answer that a browser is allowed brings it back at once.
+        #expect(await windowsAfterAProbe(.some(missing: [.safari])) == [1, 2, 3])
+        #expect(await windowsAfterAProbe(.some(missing: [.safari])) == [2, 3])
+        #expect(await windowsAfterAProbe(.every) == [1, 2, 3])
+        #expect(heard.withLock { $0 } == [[.chrome], [], [.safari], []])
+    }
+
     // MARK: the segment
 
     @Test func oneFailingCapturerLetsTheOthersUpdateThenThrows() async {
@@ -560,6 +612,29 @@ struct SiteLeftOutWithoutAccessibilityTests {
         #expect(!capture.siteRuleSuspended)
         #expect(capture.siteRuleActive)
         #expect(!capture.safariKeptOut)
+    }
+
+    @Test func aBrowserThatIsntAllowedIsntKeptOutInAWebsitesPlace() {
+        let state = AppState.forSnapshot(config: AppConfig())
+        let capture = state.captureManager
+        capture.updateSiteRule(["bank.com"])
+        capture.receiveSiteDecision(SiteDecision(), axAvailable: false, generation: capture.siteListGeneration)
+        #expect(capture.safariKeptOut)
+
+        capture.receiveUnallowedBrowsers([.safari])
+        #expect(!capture.safariKeptOut)
+        #expect(!capture.exclusionNamesForTesting.contains("com.apple.safari"))
+        #expect(capture.chromiumActivitySnapshot.unallowedBrowsers == [.safari])
+        // The rule still runs for the other browsers, and Picture in Picture can't be told apart by page.
+        #expect(capture.siteRuleActive)
+        #expect(capture.exclusionNamesForTesting.contains("com.apple.pipagent"))
+
+        // Allowed: the rule covers it again.
+        capture.receiveUnallowedBrowsers([])
+        #expect(capture.chromiumActivitySnapshot.unallowedBrowsers.isEmpty)
+        capture.receiveSiteDecision(SiteDecision(), axAvailable: true, generation: capture.siteListGeneration)
+        capture.receiveSiteDecision(SiteDecision(), axAvailable: false, generation: capture.siteListGeneration)
+        #expect(capture.safariKeptOut)
     }
 
     @Test func aSuspendedRuleClearsWithTheList() {

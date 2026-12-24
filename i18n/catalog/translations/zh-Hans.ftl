@@ -1806,6 +1806,8 @@ macos.uicopy.allowmorebrowsershelp = 在“系统设置”中点按 solstone 旁
 
 macos.uicopy.privatewindowsunchecked = solstone 无法检查 { $value0 } 中的隐私窗口，因此它们会进入你的 journal。
 
+macos.uicopy.websitesunchecked = solstone 无法在 { $value0 } 中检查你排除的网站，因此你在其中打开的这些网站会进入你的 journal。
+
 macos.uicopy.turnedoffinsafari = 已在 Safari 中关闭
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = 在获得允许之前，这些网站不会被排除在你的 journal 之外。

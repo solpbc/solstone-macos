@@ -3333,6 +3333,8 @@ pour les commandes du journal, choisis "ouvrir le terminal d’administration" d
 	<string>désactivée dans Safari</string>
 	<key>m6d61636f732e7569636f70792e756e74696c697473616c6c6f776564746865736577656273697465736172656e746b6570746f75746f66796f75</key>
 	<string>tant que l’autorisation n’est pas accordée, ces sites web ne sont pas exclus de ton journal.</string>
+	<key>m6d61636f732e7569636f70792e7765627369746573756e636865636b6564</key>
+	<string>solstone ne peut pas vérifier dans ⁨%1$@⁩ les sites web que tu exclus, ceux que tu y ouvres parviennent donc à ton journal.</string>
 	<key>m6d61636f732e7569636f70792e7768696c656177656273697465796f756c656176656f757473686f7773696e616e797361666172696368726f6d</key>
 	<string>tant qu’un site que tu exclus s’affiche dans une fenêtre de Safari, Chrome, Edge, Brave ou Firefox sur ton écran (Firefox à partir de la version 162), même derrière d’autres fenêtres, l’app solstone ne reçoit aucune image de ce navigateur, et le titre et l’adresse du site n’entrent pas dans l’activité. le reste de ton écran continue d’aller dans ton journal. exclure bank.com exclut aussi login.bank.com.</string>
 	<key>m6d61636f732e7569636f70792e77697468616374697669747963616e61646462726f77736572616464726573736573746f796f75726a6f75726e</key>

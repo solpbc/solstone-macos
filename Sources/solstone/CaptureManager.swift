@@ -257,6 +257,9 @@ public final class CaptureManager {
     public var onSiteScreenHeld: (@MainActor (Bool) -> Void)?
     public private(set) var siteKeptOutBrowsers: Set<PrivateBrowser> = []
     public var safariKeptOut: Bool { siteKeptOutBrowsers.contains(.safari) }
+    /// Browsers macOS doesn't let solstone read while it lets it read others. The website list does
+    /// nothing in them, so none is kept out for it.
+    private var siteUnallowedBrowsers: Set<PrivateBrowser> = []
     /// The browsers the menu names as left out: those kept out, less any out only for a panel.
     public private(set) var siteNamedKeptOutBrowsers: Set<PrivateBrowser> = []
     public private(set) var siteChromeCaution = false
@@ -935,7 +938,14 @@ public final class CaptureManager {
     /// What the exclusion plan keeps out whole for the website rule and every other setting.
     internal var exclusionNamesForTesting: Set<String> { windowExclusionManager.excludedAppNames }
 
-    private func publishKeptOutBrowsers(_ keptOut: Set<PrivateBrowser>) {
+    func receiveUnallowedBrowsers(_ browsers: Set<PrivateBrowser>) {
+        siteUnallowedBrowsers = browsers
+        chromiumActivitySnapshot.unallowedBrowsers = browsers
+        publishKeptOutBrowsers(siteKeptOutBrowsers)
+    }
+
+    private func publishKeptOutBrowsers(_ requested: Set<PrivateBrowser>) {
+        let keptOut = requested.subtracting(siteUnallowedBrowsers)
         windowExclusionManager.setSiteRule(active: siteRuleActive, keptOutBrowsers: keptOut)
         // A browser out only for a panel on screen is kept out of capture all the same, but the
         // menu row that names browsers left out for a website doesn't name it.
@@ -1179,6 +1189,9 @@ public final class CaptureManager {
                 },
                 onChromiumMiss: { [weak self] browser, windowID, cgTitle, startSec, generation in
                     self?.receiveChromiumMiss(browser: browser, windowID: windowID, cgTitle: cgTitle, startSec: startSec, generation: generation)
+                },
+                onUnallowedBrowsers: { [weak self] browsers in
+                    self?.receiveUnallowedBrowsers(browsers)
                 }
             )
             siteSampler = sampler

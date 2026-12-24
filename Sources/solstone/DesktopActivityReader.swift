@@ -236,6 +236,7 @@ struct DesktopActivityReader: Sendable {
         let window = seams.frontWindow(app.pid)
         let cgTitle = screenGranted ? window?.title : nil
         let browser = PrivateBrowser.forBundleIdentifier(app.bundleID)
+        var settings = settings
         let needsAX = (settings.accessibility && (settings.titles || settings.urls)) ||
             (settings.excludePrivate && settings.privateAccessibility && browser != nil) ||
             (!settings.excludedSites.isEmpty && browser != nil)
@@ -248,6 +249,9 @@ struct DesktopActivityReader: Sendable {
             AXUIElementSetMessagingTimeout(application, 0.05)
             let focusedRead = seams.focusedRead(application)
             axDenied = focusedRead.error == .apiDisabled
+            // The website list does nothing in a browser macOS doesn't let solstone read, as on
+            // screen. This read has to be refused too, because access may just have been given.
+            if axDenied, let browser, snapshot.unallowedBrowsers.contains(browser) { settings.excludedSites = [] }
             if let focused = focusedRead.element,
                seams.role(focused) == kAXWindowRole {
                 // A focused AX window is authoritative for the title and document URL.

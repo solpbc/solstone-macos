@@ -3333,6 +3333,8 @@ per i comandi del diario, scegli "apri il terminale di amministrazione" nel menu
 	<string>disattivata in Safari</string>
 	<key>m6d61636f732e7569636f70792e756e74696c697473616c6c6f776564746865736577656273697465736172656e746b6570746f75746f66796f75</key>
 	<string>finché non concedi il permesso, questi siti continuano a finire nel tuo diario.</string>
+	<key>m6d61636f732e7569636f70792e7765627369746573756e636865636b6564</key>
+	<string>solstone non può controllare in ⁨%1$@⁩ i siti che lasci fuori, quindi quelli che apri lì arrivano nel tuo diario.</string>
 	<key>m6d61636f732e7569636f70792e7768696c656177656273697465796f756c656176656f757473686f7773696e616e797361666172696368726f6d</key>
 	<string>finché un sito che lasci fuori è visibile in una finestra di Safari, Chrome, Edge, Brave o Firefox (dalla versione 162 di Firefox), quel browser resta fuori da ciò che l'app di solstone prende dal tuo schermo, anche se la finestra è dietro altre finestre. il titolo e l'indirizzo del sito restano fuori dall'attività. il resto del tuo schermo continua ad andare nel tuo diario. se lasci fuori bank.com, lasci fuori anche login.bank.com.</string>
 	<key>m6d61636f732e7569636f70792e77697468616374697669747963616e61646462726f77736572616464726573736573746f796f75726a6f75726e</key>

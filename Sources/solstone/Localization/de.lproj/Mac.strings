@@ -3333,6 +3333,8 @@ für Befehle des Journals wähle "Admin-Terminal öffnen" im Menü der Journal-A
 	<string>ausgeschaltet in Safari</string>
 	<key>m6d61636f732e7569636f70792e756e74696c697473616c6c6f776564746865736577656273697465736172656e746b6570746f75746f66796f75</key>
 	<string>bis es erlaubt ist, werden diese Websites nicht aus deinem Journal herausgehalten.</string>
+	<key>m6d61636f732e7569636f70792e7765627369746573756e636865636b6564</key>
+	<string>solstone kann ⁨%1$@⁩ nicht auf ausgelassene Websites prüfen, deshalb erreicht jede, die du dort öffnest, dein Journal.</string>
 	<key>m6d61636f732e7569636f70792e7768696c656177656273697465796f756c656176656f757473686f7773696e616e797361666172696368726f6d</key>
 	<string>solange eine Website, die du auslässt, in einem Fenster von Safari, Chrome, Edge, Brave oder Firefox (ab Version 162) auf deinem Bildschirm zu sehen ist, lässt die solstone-App den ganzen Browser bei der Annahme von Bildschirmdaten aus. das gilt auch für ein Fenster hinter anderen Fenstern. Titel und Adresse der Website bleiben aus der Bildschirmaktivität ausgeschlossen. der Rest deines Bildschirms geht weiter in dein Journal. wenn du bank.com auslässt, lässt du auch login.bank.com aus.</string>
 	<key>m6d61636f732e7569636f70792e77697468616374697669747963616e61646462726f77736572616464726573736573746f796f75726a6f75726e</key>

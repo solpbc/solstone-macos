@@ -156,8 +156,8 @@ struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
 enum BrowserAccess: Equatable, Sendable {
     /// `listed`: solstone is already in the list with an app chosen, but none it can read yet.
     case none(listed: Bool)
-    /// Some of them. Enough to leave websites out: a browser that can't be read stays out of the
-    /// screen while a website is left out.
+    /// Some of them. Enough to leave websites out in those: the list does nothing in the others,
+    /// and settings names them.
     case some(missing: [PrivateBrowser])
     case every
 

@@ -859,6 +859,7 @@ public final class AppState {
             accessibilityWorks: !websitesNeedAccessibility,
             brandsWithCaution: siteSafariCaution ? [.safari] : [],
             cautionedBundleIDs: cautionBundleIDs,
+            unallowedBundleIDs: Set((privateWindowAccessibilityMonitor.lastAccess?.missing ?? []).map(\.bundleIdentifier)),
             eligibleFirefoxPIDs: eligibleFirefox
         )
         if listener.siteListSource.update(snapshot) {
@@ -3151,9 +3152,7 @@ public final class AppState {
         self.audioDeviceMonitor = audioDeviceMonitor
         self.isSnapshot = false
         self.automaticObservationPipelineEnabled = automaticObservationPipelineEnabled
-        let probe = AccessibilityProbe(
-            readWorks: { AccessibilityTitleReader().browserAccess().readsAny }
-        )
+        let probe = AccessibilityProbe()
         self.accessibilityProbe = probe
         // Before capture is built below, so the first frame already leaves these apps out.
         var config = config

@@ -2573,6 +2573,8 @@ macos.uicopy.allowmorebrowsershelp = ในการตั้งค่าระ�
 
 macos.uicopy.privatewindowsunchecked = solstone ตรวจสอบหน้าต่างส่วนตัวใน { $value0 } ไม่ได้ หน้าต่างเหล่านั้นจึงเข้าสู่ journal ของคุณ
 
+macos.uicopy.websitesunchecked = solstone ตรวจสอบไม่ได้ว่าคุณกำลังดูเว็บไซต์ใดใน { $value0 } เว็บไซต์ที่คุณเว้นไว้จึงยังเข้าสู่ journal ของคุณเมื่อเปิดในเบราว์เซอร์ดังกล่าว
+
 macos.uicopy.turnedoffinsafari = ปิดไว้ใน Safari
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = เว็บไซต์เหล่านี้จะยังไม่ถูกเว้นจาก journal ของคุณจนกว่าจะอนุญาต

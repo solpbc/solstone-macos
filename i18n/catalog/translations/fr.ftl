@@ -1806,6 +1806,8 @@ macos.uicopy.allowmorebrowsershelp = dans Réglages Système, clique sur ⓘ à 
 
 macos.uicopy.privatewindowsunchecked = solstone ne peut pas vérifier les fenêtres privées dans { $value0 }, elles parviennent donc à ton journal.
 
+macos.uicopy.websitesunchecked = solstone ne peut pas vérifier dans { $value0 } les sites web que tu exclus, ceux que tu y ouvres parviennent donc à ton journal.
+
 macos.uicopy.turnedoffinsafari = désactivée dans Safari
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = tant que l’autorisation n’est pas accordée, ces sites web ne sont pas exclus de ton journal.

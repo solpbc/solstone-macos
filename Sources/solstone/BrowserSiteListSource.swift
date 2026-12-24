@@ -27,6 +27,8 @@ public struct BrowserSiteListSnapshot: Sendable, Equatable {
     public var brandsWithCaution: Set<BrowserBrand>
     /// Bundle IDs under caution (Chrome, Edge, Brave, Firefox).
     public var cautionedBundleIDs: Set<String>
+    /// Bundle IDs of the browsers macOS doesn't let solstone read while it lets it read others.
+    public var unallowedBundleIDs: Set<String>
     /// Running Firefox processes the website rule reads: version 162 or later, by the version gate.
     public var eligibleFirefoxPIDs: Set<pid_t>
 
@@ -34,6 +36,7 @@ public struct BrowserSiteListSnapshot: Sendable, Equatable {
                 checkedBrands: Set<BrowserBrand> = [.safari], accessibilityWorks: Bool = false,
                 brandsWithCaution: Set<BrowserBrand> = [],
                 cautionedBundleIDs: Set<String> = [],
+                unallowedBundleIDs: Set<String> = [],
                 eligibleFirefoxPIDs: Set<pid_t> = []) {
         self.sites = sites
         self.epoch = epoch
@@ -44,12 +47,13 @@ public struct BrowserSiteListSnapshot: Sendable, Equatable {
         self.accessibilityWorks = accessibilityWorks
         self.brandsWithCaution = brandsWithCaution
         self.cautionedBundleIDs = cautionedBundleIDs
+        self.unallowedBundleIDs = unallowedBundleIDs
         self.eligibleFirefoxPIDs = eligibleFirefoxPIDs
     }
 
     /// What the website list does for this browser.
-    /// - `needs_access`: Accessibility isn't working, so the list does nothing on screen or in
-    ///   activity and a leave-out is refused, for every browser.
+    /// - `needs_access`: solstone isn't allowed to read this browser, or any, so the list does
+    ///   nothing in it on screen or in activity. With none allowed, a leave-out is refused too.
     /// - `not_checked`: the app doesn't read this browser's windows.
     /// - `unreadable`: it reads them, but can't read their addresses right now.
     /// - `on`: a left-out site is kept off the screen and out of activity.
@@ -59,6 +63,7 @@ public struct BrowserSiteListSnapshot: Sendable, Equatable {
         guard accessibilityWorks else { return "needs_access" }
         if bundleID == FirefoxEligibility.bundleIdentifier {
             guard let parentPID, eligibleFirefoxPIDs.contains(parentPID) else { return "not_checked" }
+            guard !unallowedBundleIDs.contains(FirefoxEligibility.bundleIdentifier) else { return "needs_access" }
             return cautionedBundleIDs.contains(FirefoxEligibility.bundleIdentifier) ? "unreadable" : "on"
         }
         if let bundleID, !bundleID.isEmpty {
@@ -68,11 +73,13 @@ public struct BrowserSiteListSnapshot: Sendable, Equatable {
                 PrivateBrowser.edge.bundleIdentifier
             ]
             if chromiumBundleIDs.contains(bundleID) {
+                guard !unallowedBundleIDs.contains(bundleID) else { return "needs_access" }
                 return cautionedBundleIDs.contains(bundleID) ? "unreadable" : "on"
             }
         }
         if brand == .safari && (bundleID == nil || bundleID?.isEmpty == true) {
             guard checkedBrands.contains(.safari) else { return "not_checked" }
+            guard !unallowedBundleIDs.contains(PrivateBrowser.safari.bundleIdentifier) else { return "needs_access" }
             return brandsWithCaution.contains(.safari) ? "unreadable" : "on"
         }
         return "not_checked"

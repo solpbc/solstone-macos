@@ -1,0 +1,21 @@
+{
+  "description": "solstone can't check {browsers} for websites you leave out, so any you open there reach your journal.",
+  "context": "In the group of websites to leave out, when macOS lets solstone read some browsers and not these. value0 is one or more browser names. any is the websites the owner has listed to leave out. Shown by Sources/solstone/SettingsView.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "value0",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 600,
+  "source_revision": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+  "risk": "routine",
+  "auto_merge": true
+}

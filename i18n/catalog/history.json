@@ -32507,6 +32507,26 @@
       "selector": null
     },
     {
+      "id": "macos.uicopy.websitesunchecked",
+      "resource": "m6d61636f732e7569636f70792e7765627369746573756e636865636b6564",
+      "namespace": "macos.uicopy",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "value0",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom",
       "resource": "m6d61636f732e7569636f70792e7768696c656177656273697465796f756c656176656f757473686f7773696e616e797361666172696368726f6d",
       "namespace": "macos.uicopy",

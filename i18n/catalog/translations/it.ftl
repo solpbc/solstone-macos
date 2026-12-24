@@ -2164,6 +2164,8 @@ macos.uicopy.allowmorebrowsershelp = in Impostazioni di Sistema, fai clic su ⓘ
 
 macos.uicopy.privatewindowsunchecked = solstone non può controllare le finestre private di { $value0 }, quindi arrivano nel tuo diario.
 
+macos.uicopy.websitesunchecked = solstone non può controllare in { $value0 } i siti che lasci fuori, quindi quelli che apri lì arrivano nel tuo diario.
+
 macos.uicopy.turnedoffinsafari = disattivata in Safari
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = finché non concedi il permesso, questi siti continuano a finire nel tuo diario.

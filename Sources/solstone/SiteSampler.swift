@@ -282,20 +282,25 @@ struct FirefoxEngineState: Sendable, Equatable {
 }
 
 struct AccessibilityProbe: Sendable {
-    let readWorks: @Sendable () -> Bool
+    let access: @Sendable () -> BrowserAccess
     let prompt: @MainActor @Sendable () -> Void
 
     init(
-        readWorks: @escaping @Sendable () -> Bool = {
-            AccessibilityTitleReader().browserAccess().readsAny
+        access: @escaping @Sendable () -> BrowserAccess = {
+            AccessibilityTitleReader().browserAccess()
         },
         prompt: @escaping @MainActor @Sendable () -> Void = {
             // macOS lists an app in that pane only after it has asked.
             AccessibilityTitleReader.askInSystemSettings()
         }
     ) {
-        self.readWorks = readWorks
+        self.access = access
         self.prompt = prompt
+    }
+
+    /// All or nothing, as access is before macOS 27.3.
+    init(readWorks: @escaping @Sendable () -> Bool, prompt: @escaping @MainActor @Sendable () -> Void = {}) {
+        self.init(access: { readWorks() ? .every : .none(listed: false) }, prompt: prompt)
     }
 }
 
@@ -321,6 +326,11 @@ actor SiteSampler {
     private var pidsByWindowID: [CGWindowID: pid_t] = [:]
     private var isWalking = false
     private var isAXWorking: Bool = false
+    /// Browsers macOS doesn't let solstone read while it lets it read others. The website list does
+    /// nothing in them, so they're left out of every poll. Two probes in a row have to agree, as for
+    /// turning the rule off, and one that says otherwise brings a browser back under it.
+    private var unallowed: Set<PrivateBrowser> = []
+    private var lastMissing: Set<PrivateBrowser> = []
     private var appliedGeneration: UInt64 = 0
     /// Whether anything needs readings now. With websites listed, the loops run only while this
     /// holds. On its own a sampler runs whenever websites are listed; the capture manager says
@@ -348,6 +358,7 @@ actor SiteSampler {
     private let onChromiumReadComplete: (@MainActor @Sendable (PrivateBrowser, [CGWindowID: (read: ChromiumPollRead, cgTitle: String, axTitle: String?)], TimeInterval, UInt64) -> Void)?
     private let onChromiumCautionUpdate: (@MainActor @Sendable (PrivateBrowser, Bool) -> Void)?
     private let onChromiumMiss: (@MainActor @Sendable (PrivateBrowser, CGWindowID, String, TimeInterval, UInt64) -> Void)?
+    private let onUnallowedBrowsers: (@MainActor @Sendable (Set<PrivateBrowser>) -> Void)?
 
     init(
         probe: AccessibilityProbe = AccessibilityProbe(),
@@ -357,7 +368,8 @@ actor SiteSampler {
         onDecisionUpdate: @escaping @MainActor @Sendable (SiteDecision, Bool, UInt64) -> Void,
         onChromiumReadComplete: (@MainActor @Sendable (PrivateBrowser, [CGWindowID: (read: ChromiumPollRead, cgTitle: String, axTitle: String?)], TimeInterval, UInt64) -> Void)? = nil,
         onChromiumCautionUpdate: (@MainActor @Sendable (PrivateBrowser, Bool) -> Void)? = nil,
-        onChromiumMiss: (@MainActor @Sendable (PrivateBrowser, CGWindowID, String, TimeInterval, UInt64) -> Void)? = nil
+        onChromiumMiss: (@MainActor @Sendable (PrivateBrowser, CGWindowID, String, TimeInterval, UInt64) -> Void)? = nil,
+        onUnallowedBrowsers: (@MainActor @Sendable (Set<PrivateBrowser>) -> Void)? = nil
     ) {
         self.probe = probe
         self.isSnapshot = isSnapshot
@@ -367,6 +379,7 @@ actor SiteSampler {
         self.onChromiumReadComplete = onChromiumReadComplete
         self.onChromiumCautionUpdate = onChromiumCautionUpdate
         self.onChromiumMiss = onChromiumMiss
+        self.onUnallowedBrowsers = onUnallowedBrowsers
         self.isAXWorking = false
         Task { [weak self] in
             await self?.checkProbe()
@@ -381,6 +394,10 @@ actor SiteSampler {
 
     func performPollForTesting() async {
         await performPoll()
+    }
+
+    func performProbeForTesting() async {
+        await checkProbe()
     }
 
     func performWalkPassForTesting() async {
@@ -480,7 +497,7 @@ actor SiteSampler {
 
         if isSnapshot {
             let currentProbe = probe
-            let works = await Task.detached { currentProbe.readWorks() }.value
+            let works = await Task.detached { currentProbe.access().readsAny }.value
             self.isAXWorking = works
             let currentDecisions = self.decisions
             let gen = appliedGeneration
@@ -489,6 +506,10 @@ actor SiteSampler {
             }
             return
         }
+
+        // A run starts with every browser under the rule, whatever the last run found.
+        lastMissing = []
+        await setUnallowed([])
 
         // Initial probe check
         Task { [weak self] in
@@ -561,11 +582,28 @@ actor SiteSampler {
 
     private func checkProbe() async {
         let currentProbe = probe
-        let working = await Task.detached { currentProbe.readWorks() }.value
+        let access = await Task.detached { currentProbe.access() }.value
+        let working = access.readsAny
         isAXWorking = working
+        // With no access at all the whole rule turns off, so what was known about each browser waits.
+        if working {
+            let missing = Set(access.missing)
+            let confirmed = missing.intersection(lastMissing)
+            lastMissing = missing
+            await setUnallowed(confirmed)
+        }
         let currentDecisions = decisions
         let gen = appliedGeneration
         await onDecisionUpdate(currentDecisions, working, gen)
+    }
+
+    private func setUnallowed(_ browsers: Set<PrivateBrowser>) async {
+        guard browsers != unallowed else { return }
+        let added = browsers.subtracting(unallowed)
+        unallowed = browsers
+        for browser in added { failureCounts[browser] = 0 }
+        await onUnallowedBrowsers?(browsers)
+        for browser in added { await onChromiumCautionUpdate?(browser, false) }
     }
 
     private func queue(for browser: PrivateBrowser) -> DispatchQueue {
@@ -580,14 +618,14 @@ actor SiteSampler {
 
     private func performPoll() async {
         let browserPIDs = hooks.resolveBrowserPIDs()
-        let safariPids = browserPIDs.safari
+        let safariPids = unallowed.contains(.safari) ? [] : browserPIDs.safari
         let pipPids = browserPIDs.pip
-        let chromePids = browserPIDs.chrome
-        let edgePids = browserPIDs.edge
-        let bravePids = browserPIDs.brave
+        let chromePids = unallowed.contains(.chrome) ? [] : browserPIDs.chrome
+        let edgePids = unallowed.contains(.edge) ? [] : browserPIDs.edge
+        let bravePids = unallowed.contains(.brave) ? [] : browserPIDs.brave
         // A Firefox below 162, or one whose version can't be shown, is never read: its windows
         // aren't in any round, it never sits out, and no attribute of it is read.
-        let firefoxPids = Set(browserPIDs.firefox.filter { hooks.firefoxEligible($0) })
+        let firefoxPids = unallowed.contains(.firefox) ? [] : Set(browserPIDs.firefox.filter { hooks.firefoxEligible($0) })
         eligibleFirefoxPIDs = firefoxPids
         firefoxEngines = firefoxEngines.filter { firefoxPids.contains($0.key) }
 

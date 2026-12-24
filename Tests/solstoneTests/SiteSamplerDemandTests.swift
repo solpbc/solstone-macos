@@ -239,6 +239,33 @@ struct SiteSamplerDemandTests {
         #expect(manager.siteRuleActive)
     }
 
+    /// Access can change while nothing is reading, so what the last run found doesn't carry over.
+    @Test func aNewRunStartsWithEveryBrowserUnderTheRule() async throws {
+        let root = try makeTempDirectory("site-demand-unallowed")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let holdProbes = Flag()
+        let released = Flag()
+        defer { released.set() }
+        let box = ManagerBox()
+        let manager = makeManager(root: root, box: box)
+        manager.accessibilityProbe = AccessibilityProbe(access: {
+            while holdProbes.isSet, !released.isSet { usleep(1_000) }
+            return .some(missing: [.chrome])
+        }, prompt: {})
+        manager.updateSiteRule(["bank.com"])
+        try await manager.waitForSiteListDrain()
+        let sampler = try #require(manager.siteSampler)
+        manager.setActivityNeedsSiteReads(true)
+        try await until("two probes to agree") { manager.chromiumActivitySnapshot.unallowedBrowsers == [.chrome] }
+
+        holdProbes.set()
+        manager.setActivityNeedsSiteReads(false)
+        try await until("the sampler to stop") { !(await sampler.isPollingForTesting) }
+        manager.setActivityNeedsSiteReads(true)
+        try await until("the sampler to start again") { await sampler.isPollingForTesting }
+        #expect(manager.chromiumActivitySnapshot.unallowedBrowsers.isEmpty)
+    }
+
     @Test func activityTakesItsBrowserSnapshotOnlyAfterTheReading() async throws {
         let root = try makeTempDirectory("site-demand-activity-source")
         defer { try? FileManager.default.removeItem(at: root) }

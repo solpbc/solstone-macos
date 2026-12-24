@@ -3333,6 +3333,8 @@ para comandos do diário, escolha "abrir o terminal de administrador" no menu do
 	<string>desativada no Safari</string>
 	<key>m6d61636f732e7569636f70792e756e74696c697473616c6c6f776564746865736577656273697465736172656e746b6570746f75746f66796f75</key>
 	<string>até ser permitido, estes sites não ficam de fora do seu diário.</string>
+	<key>m6d61636f732e7569636f70792e7765627369746573756e636865636b6564</key>
+	<string>⁨%1$@⁩: o solstone não consegue verificar os sites que você deixa de fora, então os que você abrir ali chegam ao seu diário.</string>
 	<key>m6d61636f732e7569636f70792e7768696c656177656273697465796f756c656176656f757473686f7773696e616e797361666172696368726f6d</key>
 	<string>enquanto um site que você deixa de fora aparece em qualquer janela do Safari, do Chrome, do Edge, do Brave ou do Firefox na sua tela (Firefox a partir da versão 162), mesmo uma atrás de outras janelas, esse navegador fica de fora do que o app solstone recebe da sua tela, e o título e o endereço do site ficam de fora da atividade na tela. o resto da sua tela continua indo para o seu diário. deixar bank.com de fora também deixa login.bank.com de fora.</string>
 	<key>m6d61636f732e7569636f70792e77697468616374697669747963616e61646462726f77736572616464726573736573746f796f75726a6f75726e</key>

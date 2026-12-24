@@ -1806,6 +1806,8 @@ macos.uicopy.allowmorebrowsershelp = System Settings တွင် solstone ဘ�
 
 macos.uicopy.privatewindowsunchecked = solstone က { $value0 } ရှိ သီးသန့်ဝင်းဒိုးများကို မစစ်ဆေးနိုင်သဖြင့် ၎င်းတို့ ဂျာနယ်ထဲ ရောက်သည်။
 
+macos.uicopy.websitesunchecked = solstone က { $value0 } တွင် သင်ချန်ထားသည့် ဝဘ်ဆိုက်များကို မစစ်ဆေးနိုင်သဖြင့် ထိုနေရာတွင် ဖွင့်သော ယင်းဝဘ်ဆိုက်များ ဂျာနယ်ထဲ ရောက်သည်။
+
 macos.uicopy.turnedoffinsafari = Safari တွင် ပိတ်ထားသည်
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = ခွင့်မပြုမချင်း ဤဝဘ်ဆိုက်များကို ဂျာနယ်ထဲမှ မချန်ထားပါ။

@@ -1921,6 +1921,8 @@ macos.uicopy.allowmorebrowsershelp = in System Settings, click ⓘ beside solsto
 
 macos.uicopy.privatewindowsunchecked = solstone can't check private windows in { $value0 }, so they reach your journal.
 
+macos.uicopy.websitesunchecked = solstone can't check { $value0 } for websites you leave out, so any you open there reach your journal.
+
 macos.uicopy.turnedoffinsafari = turned off in Safari
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = until it's allowed, these websites aren't kept out of your journal.

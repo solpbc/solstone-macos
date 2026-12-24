@@ -414,6 +414,7 @@ struct DesktopActivitySiteRuleTests {
         doc: String? = "https://example.com",
         docFailed: Bool = false,
         focusedWindow: AXUIElement? = AXUIElementCreateApplication(100),
+        focusedError: AXError = .success,
         axWindowID: CGWindowID? = 10,
         nowSeconds: TimeInterval = 100.0,
         customAXTitle: (@Sendable (AXUIElement) -> String?)? = nil
@@ -426,7 +427,7 @@ struct DesktopActivitySiteRuleTests {
                 DesktopActivityFrontWindow(windowID: 10, title: cgTitle)
             },
             focusedRead: { _ in
-                (element: wrapped.element, error: .success)
+                (element: wrapped.element, error: focusedError)
             },
             role: { _ in kAXWindowRole },
             axWindowID: { _ in axWindowID },
@@ -495,6 +496,30 @@ struct DesktopActivitySiteRuleTests {
         #expect(row != nil)
         #expect(row?.title == nil)
         #expect(row?.url == nil)
+    }
+
+    @Test func aBrowserThatIsntAllowedKeepsItsTitleAsWithNoList() {
+        let app = DesktopActivityApp(pid: 100, name: "Google Chrome", bundleID: "com.google.Chrome")
+        var settings = makeSettings(excludedSites: ["bank.com"])
+        settings.titles = true
+        settings.urls = true
+        settings.accessibility = true
+        func rows(unallowed: Set<PrivateBrowser>, _ seams: DesktopActivityReadSeams) -> [DesktopActivityRow] {
+            var snapshot = ChromiumActivitySnapshot()
+            snapshot.unallowedBrowsers = unallowed
+            return DesktopActivityReader(permit: DesktopActivityReadPermit(), seams: seams)
+                .read(app: app, settings: settings, snapshot: snapshot).rows
+        }
+        let refused = makeChromiumSeams(focusedWindow: nil, focusedError: .apiDisabled)
+        let kept = rows(unallowed: [.chrome], refused).first { $0.kind == "foreground" }
+        #expect(kept?.title == "Page")
+        #expect(kept?.url == nil)
+        // Refused, and not yet confirmed: the title stays out.
+        let unconfirmed = rows(unallowed: [.edge], refused).first { $0.kind == "foreground" }
+        #expect(unconfirmed != nil)
+        #expect(unconfirmed?.title == nil)
+        // Just allowed, before the sampler has heard: the read works, so the list counts again.
+        #expect(rows(unallowed: [.chrome], makeChromiumSeams(doc: "https://bank.com/dashboard")).isEmpty)
     }
 
     @Test func item11TwinEmptyListNoFocusedWindowKeepsTitle() {

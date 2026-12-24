@@ -137800,6 +137800,80 @@
       ]
     },
     {
+      "id": "macos.uicopy.websitesunchecked",
+      "source": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+      "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": [
+        {
+          "locale": "de",
+          "source": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+          "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "locale": "es-419",
+          "source": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+          "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "locale": "fr",
+          "source": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+          "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "locale": "hi",
+          "source": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+          "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "locale": "id",
+          "source": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+          "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "locale": "it",
+          "source": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+          "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "locale": "my",
+          "source": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+          "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "locale": "pt-BR",
+          "source": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+          "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "locale": "te",
+          "source": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+          "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "locale": "th",
+          "source": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+          "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "locale": "zh-Hans",
+          "source": "8b72a6d2f933e8e13be4e786fc955b8362171ec5b1684a0fd19c5358e3975e2d",
+          "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        }
+      ]
+    },
+    {
       "id": "macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom",
       "source": "40dd9f83d4b53d278d090dc263e9c54d37dc7421b4d5896e67793b1daf425f83",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",

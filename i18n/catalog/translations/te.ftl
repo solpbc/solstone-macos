@@ -1806,6 +1806,8 @@ macos.uicopy.allowmorebrowsershelp = System Settings లో solstone పక్�
 
 macos.uicopy.privatewindowsunchecked = solstone { $value0 } లోని ప్రైవేట్ విండోలను తనిఖీ చేయలేకపోతోంది, కాబట్టి అవి మీ జర్నల్‌కు చేరతాయి.
 
+macos.uicopy.websitesunchecked = solstone { $value0 } లో మీరు మినహాయించే వెబ్‌సైట్‌లను తనిఖీ చేయలేకపోతోంది, కాబట్టి అక్కడ మీరు తెరిచే అలాంటి వెబ్‌సైట్‌లు మీ జర్నల్‌కు చేరతాయి.
+
 macos.uicopy.turnedoffinsafari = Safari లో ఆఫ్ చేయబడింది
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = అనుమతించే వరకు, ఈ వెబ్‌సైట్‌లు మీ జర్నల్ నుండి బయట ఉంచబడవు.

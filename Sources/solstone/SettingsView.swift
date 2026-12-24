@@ -3744,13 +3744,20 @@ struct SettingsView: View {
                     .accessibilityIdentifier(AXID.Settings.Privacy.websiteAccessibilityCaution)
                 }
 
-                ForEach(appState.cautionedBrowsers, id: \.self) { browser in
+                ForEach(appState.cautionedBrowsers.filter { !missingBrowsers.contains($0) }, id: \.self) { browser in
                     Text(UICopy.Websites.browserCaution(browser: UICopy.formattedBrowserList([browser])))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier(AXID.Settings.Privacy.websiteBrowserCaution)
-                    if missingBrowsers.contains(browser) {
-                        allowBrowsersHelp([browser])
+                }
+
+                // Some browsers are allowed, so the list works in those and does nothing in the rest.
+                if !missingBrowsers.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(MacStrings.macos_uicopy_websitesunchecked(UICopy.formattedBrowserList(missingBrowsers)))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        allowBrowsersHelp(missingBrowsers)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         Button(UICopy.Websites.OPEN_SYSTEM_SETTINGS) { AccessibilityTitleReader.openSystemSettings() }

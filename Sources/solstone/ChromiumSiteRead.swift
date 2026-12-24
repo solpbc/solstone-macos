@@ -23,6 +23,8 @@ public struct ChromiumActivitySnapshot: Sendable, Equatable {
     public var latestCGTitle: [CGWindowID: String] = [:]
     public var latestAXTitle: [CGWindowID: String] = [:]
     public var latestCompleteRead: [CGWindowID: ChromiumActivityWindowSnapshot] = [:]
+    /// Browsers macOS doesn't let solstone read, where the website list does nothing.
+    public var unallowedBrowsers: Set<PrivateBrowser> = []
 
     public init(currentGeneration: UInt64 = 0) {
         self.currentGeneration = currentGeneration

@@ -166446,6 +166446,76 @@
         }
       }
     },
+    "m6d61636f732e7569636f70792e7765627369746573756e636865636b6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone kann ⁨%1$@⁩ nicht auf ausgelassene Websites prüfen, deshalb erreicht jede, die du dort öffnest, dein Journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone can't check %1$@ for websites you leave out, so any you open there reach your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone no puede revisar en ⁨%1$@⁩ los sitios web que dejas fuera, así que los que abras ahí llegan a tu diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ne peut pas vérifier dans ⁨%1$@⁩ les sites web que tu exclus, ceux que tu y ouvres parviennent donc à ton journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ⁨%1$@⁩ में उन वेबसाइटों की जाँच नहीं कर सकता जिन्हें आप शामिल नहीं करते, इसलिए वहाँ खोली गई ऐसी वेबसाइटें आपके जर्नल तक पहुँचती हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone non può controllare in ⁨%1$@⁩ i siti che lasci fuori, quindi quelli che apri lì arrivano nel tuo diario."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone က ⁨%1$@⁩ တွင် သင်ချန်ထားသည့် ဝဘ်ဆိုက်များကို မစစ်ဆေးနိုင်သဖြင့် ထိုနေရာတွင် ဖွင့်သော ယင်းဝဘ်ဆိုက်များ ဂျာနယ်ထဲ ရောက်သည်။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩: o solstone não consegue verificar os sites que você deixa de fora, então os que você abrir ali chegam ao seu diário."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ⁨%1$@⁩ లో మీరు మినహాయించే వెబ్‌సైట్‌లను తనిఖీ చేయలేకపోతోంది, కాబట్టి అక్కడ మీరు తెరిచే అలాంటి వెబ్‌సైట్‌లు మీ జర్నల్‌కు చేరతాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ตรวจสอบไม่ได้ว่าคุณกำลังดูเว็บไซต์ใดใน ⁨%1$@⁩ เว็บไซต์ที่คุณเว้นไว้จึงยังเข้าสู่ journal ของคุณเมื่อเปิดในเบราว์เซอร์ดังกล่าว"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 无法在 ⁨%1$@⁩ 中检查你排除的网站，因此你在其中打开的这些网站会进入你的 journal。"
+          }
+        }
+      }
+    },
     "m6d61636f732e7569636f70792e7768696c656177656273697465796f756c656176656f757473686f7773696e616e797361666172696368726f6d": {
       "localizations": {
         "de": {
