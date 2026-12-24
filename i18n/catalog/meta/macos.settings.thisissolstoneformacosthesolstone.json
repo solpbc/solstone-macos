@@ -1,5 +1,5 @@
 {
-  "description": "this is solstone for macos. the solstone app takes in what you share with it, and all of it goes into your journal. installed at: {value}...",
+  "description": "this is the solstone app for mac. the solstone app takes in what you share with it, and all of it goes into your journal. installed at: {value}...",
   "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/SettingsView.swift.",
   "surfaces": [
     "settings"
@@ -23,7 +23,7 @@
   ],
   "format_intent": "text",
   "max_length": 436,
-  "source_revision": "8733b5b074abebb102811ad8bbffe064e573e05c7f360484aafba657a77502f5",
+  "source_revision": "02c61cc6139f44e12485c5234a7b9ef8b3abd10cda0c02dd208ad08761c1d3af",
   "risk": "routine",
   "auto_merge": true,
   "protected_slots": [

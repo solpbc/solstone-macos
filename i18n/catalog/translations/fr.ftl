@@ -1440,7 +1440,7 @@ macos.settings.testconnection = tester la connexion
 
 macos.settings.theirprivatewindowsreachyourjournal = leurs fenêtres privées parviennent à ton journal.
 
-macos.settings.thisissolstoneformacosthesolstone = voici solstone pour macos.{ $ws }l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.{ $ws }installation : { $value }{ $ws }fichiers : { $path }{ $ws }logs : { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }adresse de ton journal : { $value3 }{ $ws2 }si la réception ne tourne pas, vérifie l’accueil.{ $ws }si la synchronisation ne se fait pas, vérifie ton journal.{ $ws }source : { $url }
+macos.settings.thisissolstoneformacosthesolstone = voici l’app solstone pour mac.{ $ws }l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.{ $ws }installation : { $value }{ $ws }fichiers : { $path }{ $ws }logs : { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }adresse de ton journal : { $value3 }{ $ws2 }si la réception ne tourne pas, vérifie l’accueil.{ $ws }si la synchronisation ne se fait pas, vérifie ton journal.{ $ws }source : { $url }
 
 macos.settings.thislinkisforadifferentjournal = ce lien correspond à un autre journal. basculer vers ce journal ?
 

@@ -1440,7 +1440,7 @@ macos.settings.testconnection = 测试连接
 
 macos.settings.theirprivatewindowsreachyourjournal = 它们的隐私窗口会送到你的 journal。
 
-macos.settings.thisissolstoneformacosthesolstone = 这是用于 macos 的 solstone。{ $ws }solstone 应用收下你分享给它的内容，全部进入你的 journal。{ $ws }安装位置：{ $value }{ $ws }文件：{ $path }{ $ws }日志：{ $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }你的 journal 的地址：{ $value3 }{ $ws2 }如果接收没有在运行，检查主页。{ $ws }如果没有在同步，检查你的 journal。{ $ws }来源：{ $url }
+macos.settings.thisissolstoneformacosthesolstone = 这是用于 mac 的 solstone 应用。{ $ws }solstone 应用收下你分享给它的内容，全部进入你的 journal。{ $ws }安装位置：{ $value }{ $ws }文件：{ $path }{ $ws }日志：{ $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }你的 journal 的地址：{ $value3 }{ $ws2 }如果接收没有在运行，检查主页。{ $ws }如果没有在同步，检查你的 journal。{ $ws }来源：{ $url }
 
 macos.settings.thislinkisforadifferentjournal = 此链接属于另一个 journal。切换到它？
 

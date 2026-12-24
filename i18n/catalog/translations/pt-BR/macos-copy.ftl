@@ -1676,7 +1676,7 @@ macos.settings.testrequestedforthismac = teste pedido para este mac.
 
 macos.settings.theirprivatewindowsreachyourjournal = as janelas privadas deles chegam ao seu diário.
 
-macos.settings.thisissolstoneformacosthesolstone = isto é o solstone para macos.{ $ws }o app solstone recebe o que você compartilha com ele, e tudo isso entra no seu diário.{ $ws }instalado em: { $value }{ $ws }arquivos: { $path }{ $ws }registros: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }endereço do seu diário: { $value3 }{ $ws2 }se a recepção não estiver em execução, confira o início.{ $ws }se não estiver sincronizando, confira o seu diário.{ $ws }código-fonte: { $url }
+macos.settings.thisissolstoneformacosthesolstone = este é o app solstone para mac.{ $ws }o app solstone recebe o que você compartilha com ele, e tudo isso entra no seu diário.{ $ws }instalado em: { $value }{ $ws }arquivos: { $path }{ $ws }registros: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }endereço do seu diário: { $value3 }{ $ws2 }se a recepção não estiver em execução, confira o início.{ $ws }se não estiver sincronizando, confira o seu diário.{ $ws }código-fonte: { $url }
 
 macos.settings.thisjournaldoesnthavehistoryyet = este diário ainda não tem histórico.
 

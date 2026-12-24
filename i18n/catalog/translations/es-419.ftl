@@ -1440,7 +1440,7 @@ macos.settings.testconnection = probar la conexión
 
 macos.settings.theirprivatewindowsreachyourjournal = sus ventanas privadas llegan a tu diario.
 
-macos.settings.thisissolstoneformacosthesolstone = esto es solstone para macos.{ $ws }la app de solstone recibe lo que compartes con ella, y todo va a tu diario.{ $ws }instalado en: { $value }{ $ws }archivos: { $path }{ $ws }registros: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }dirección de tu diario: { $value3 }{ $ws2 }si la recepción no está en ejecución, revisa inicio.{ $ws }si no está sincronizando, revisa tu diario.{ $ws }fuente: { $url }
+macos.settings.thisissolstoneformacosthesolstone = esta es la app de solstone para mac.{ $ws }la app de solstone recibe lo que compartes con ella, y todo va a tu diario.{ $ws }instalado en: { $value }{ $ws }archivos: { $path }{ $ws }registros: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }dirección de tu diario: { $value3 }{ $ws2 }si la recepción no está en ejecución, revisa inicio.{ $ws }si no está sincronizando, revisa tu diario.{ $ws }fuente: { $url }
 
 macos.settings.thislinkisforadifferentjournal = este enlace es para otro diario. ¿quieres cambiar de diario?
 

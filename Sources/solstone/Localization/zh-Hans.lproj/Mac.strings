@@ -2863,7 +2863,7 @@
 	<key>m6d61636f732e73657474696e67732e74686569727072697661746577696e646f77737265616368796f75726a6f75726e616c</key>
 	<string>它们的隐私窗口会送到你的 journal。</string>
 	<key>m6d61636f732e73657474696e67732e746869736973736f6c73746f6e65666f726d61636f73746865736f6c73746f6e65</key>
-	<string>这是用于 macos 的 solstone。
+	<string>这是用于 mac 的 solstone 应用。
 solstone 应用收下你分享给它的内容，全部进入你的 journal。
 安装位置：⁨%1$@⁩
 文件：~/Library/Application Support/Solstone/captures/

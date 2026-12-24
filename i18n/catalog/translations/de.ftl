@@ -2186,7 +2186,7 @@ macos.settings.testconnection = Verbindung testen
 
 macos.settings.theirprivatewindowsreachyourjournal = ihre privaten Fenster erreichen dein Journal.
 
-macos.settings.thisissolstoneformacosthesolstone = das ist solstone für den Mac.{ $ws }die solstone-App nimmt entgegen, was du mit ihr teilst, und all das geht in dein Journal.{ $ws }installiert unter: { $value }{ $ws }Dateien: { $path }{ $ws }Protokolle: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }Adresse deines Journals: { $value3 }{ $ws2 }wenn die Annahme nicht läuft, prüfe Start.{ $ws }wenn nicht abgeglichen wird, prüfe dein Journal.{ $ws }Quelle: { $url }
+macos.settings.thisissolstoneformacosthesolstone = das ist die solstone-App für den Mac.{ $ws }die solstone-App nimmt entgegen, was du mit ihr teilst, und all das geht in dein Journal.{ $ws }installiert unter: { $value }{ $ws }Dateien: { $path }{ $ws }Protokolle: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }Adresse deines Journals: { $value3 }{ $ws2 }wenn die Annahme nicht läuft, prüfe Start.{ $ws }wenn nicht abgeglichen wird, prüfe dein Journal.{ $ws }Quelle: { $url }
 
 macos.settings.thislinkisforadifferentjournal = dieser Link ist für ein anderes Journal. dazu wechseln?
 

@@ -1440,7 +1440,7 @@ macos.settings.testconnection = కనెక్షన్‌ను పరీక�
 
 macos.settings.theirprivatewindowsreachyourjournal = వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి.
 
-macos.settings.thisissolstoneformacosthesolstone = ఇది macos కోసం solstone.{ $ws }solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.{ $ws }ఇన్‌స్టాల్ అయిన స్థానం: { $value }{ $ws }ఫైల్‌లు: { $path }{ $ws }లాగ్‌లు: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }మీ జర్నల్ చిరునామా: { $value3 }{ $ws2 }స్వీకరణ నడవకపోతే, హోమ్ సరిచూడండి.{ $ws }సింక్ కాకపోతే, మీ జర్నల్‌ను సరిచూడండి.{ $ws }సోర్స్: { $url }
+macos.settings.thisissolstoneformacosthesolstone = ఇది mac కోసం solstone యాప్.{ $ws }solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.{ $ws }ఇన్‌స్టాల్ అయిన స్థానం: { $value }{ $ws }ఫైల్‌లు: { $path }{ $ws }లాగ్‌లు: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }మీ జర్నల్ చిరునామా: { $value3 }{ $ws2 }స్వీకరణ నడవకపోతే, హోమ్ సరిచూడండి.{ $ws }సింక్ కాకపోతే, మీ జర్నల్‌ను సరిచూడండి.{ $ws }సోర్స్: { $url }
 
 macos.settings.thislinkisforadifferentjournal = ఈ లింక్ మరో జర్నల్ కోసం. దానికి మార్చాలా?
 

@@ -1521,7 +1521,7 @@ macos.settings.testconnection = test connection
 macos.settings.testrequestedforthismac = test requested for this mac.
 macos.settings.theirprivatewindowsreachyourjournal = their private windows reach your journal.
 
-macos.settings.thisissolstoneformacosthesolstone = this is solstone for macos.{ $ws }the solstone app takes in what you share with it, and all of it goes into your journal.{ $ws }installed at: { $value }{ $ws }files: { $path }{ $ws }logs: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }your journal's address: { $value3 }{ $ws2 }if intake isn't running, check home.{ $ws }if it's not syncing, check your journal.{ $ws }source: { $url }
+macos.settings.thisissolstoneformacosthesolstone = this is the solstone app for mac.{ $ws }the solstone app takes in what you share with it, and all of it goes into your journal.{ $ws }installed at: { $value }{ $ws }files: { $path }{ $ws }logs: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }your journal's address: { $value3 }{ $ws2 }if intake isn't running, check home.{ $ws }if it's not syncing, check your journal.{ $ws }source: { $url }
 
 macos.settings.thisjournaldoesnthavehistoryyet = this journal doesn't have history yet.
 
