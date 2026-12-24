@@ -2934,7 +2934,7 @@ fonte: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e6773766965772e63616c63756c6174696e67</key>
 	<string>calcolo in corso</string>
 	<key>m6d61636f732e73657474696e6773766965772e636865636b65646f6e73616661726932376368726f6d6531353465646765313534616e64627261766531393673</key>
-	<string>controllato su Safari 27, Chrome 154, Edge 154 e Brave 1.96 impostati in inglese. un aggiornamento del browser o un cambio di lingua può cambiare il titolo di una finestra. in quel caso, una finestra privata può finire nel tuo diario. una nuova finestra di questi browser rimane fuori dal tuo diario per un momento, durante il controllo. se disattivi questa opzione, l'app smette di leggere i titoli. per revocare anche l'accesso, disattiva solstone in Impostazioni di Sistema → Privacy e Sicurezza → ⁨%1$@⁩.</string>
+	<string>controllato su Safari 27, Chrome 154, Edge 154 e Brave 1.96 impostati in inglese. un aggiornamento del browser o un cambio di lingua può cambiare il titolo di una finestra. in quel caso, una finestra privata può finire nel tuo diario. una nuova finestra di questi browser rimane fuori dal tuo diario per un momento, durante il controllo. se disattivi questa opzione, l'app smette di leggere i titoli. per revocare anche l'accesso, rimuovi solstone dall'elenco in Impostazioni di Sistema → Privacy e Sicurezza → ⁨%1$@⁩.</string>
 	<key>m6d61636f732e73657474696e6773766965772e64697361626c656d6963726f70686f6e65</key>
 	<string>disattiva il microfono</string>
 	<key>m6d61636f732e73657474696e6773766965772e706175736573637265656e616e64617564696f7768696c6570726f746563746564766964656f69736f6e736372</key>
@@ -3209,6 +3209,8 @@ per i comandi del diario, scegli "apri il terminale di amministrazione" nel menu
 	<string>non è stato possibile leggere qualcosa lasciato da solstone per tmux.</string>
 	<key>m6d61636f732e75692e7374617274696e67</key>
 	<string>avvio in corso…</string>
+	<key>m6d61636f732e75692e73797374656d61707070726f74656374696f6e6f76657272696465</key>
+	<string>"Ignora protezioni di sistema e app"</string>
 	<key>m6d61636f732e75692e74616b6573696e796f7572746d7578</key>
 	<string>prende le tue sessioni di tmux, e tutto va nel tuo diario. serve tmux su questo mac, e funziona in qualsiasi sessione di terminale, anche quando entri in SSH su questo mac.</string>
 	<key>m6d61636f732e75692e7465726d696e616c</key>
@@ -3271,8 +3273,12 @@ per i comandi del diario, scegli "apri il terminale di amministrazione" nel menu
 	<string>il tuo abbinamento attuale resta in uso. nulla di ciò che questo mac ha conservato è stato inviato a quel diario tramite questo link.</string>
 	<key>m6d61636f732e75692e796f75726a6f75726e616c616c7265616479686173</key>
 	<string>il tuo diario ha già un vault di nome ⁨%1$@⁩ ⁨%2$@⁩⁨%3$@⁩. se continui, le modifiche da entrambi i dispositivi vanno nel tuo diario.</string>
+	<key>m6d61636f732e7569636f70792e616c6c6f7762726f777365727368656c70</key>
+	<string>in Impostazioni di Sistema, fai clic su +, scegli solstone, poi "Scegli app". aggiungi ⁨%1$@⁩ e scegli "Sempre" invece di "Chiedi prima".</string>
 	<key>m6d61636f732e7569636f70792e616c6c6f776669727374736f736f6c73746f6e6563616e74656c6c7768696368776562736974656177696e646f</key>
 	<string>consenti ⁨%1$@⁩ prima, così solstone può capire quale sito mostra una finestra.</string>
+	<key>m6d61636f732e7569636f70792e616c6c6f776d6f726562726f777365727368656c70</key>
+	<string>in Impostazioni di Sistema, fai clic su ⓘ accanto a solstone, aggiungi ⁨%1$@⁩ se necessario e scegli "Sempre" invece di "Chiedi prima".</string>
 	<key>m6d61636f732e7569636f70792e616e64</key>
 	<string>⁨%1$@⁩ e ⁨%2$@⁩</string>
 	<key>m6d61636f732e7569636f70792e6272617665</key>
@@ -3303,6 +3309,8 @@ per i comandi del diario, scegli "apri il terminale di amministrazione" nel menu
 	<string>microfono non disponibile. schermo e suono del computer sono in esecuzione.</string>
 	<key>m6d61636f732e7569636f70792e6e6f74636f6e6e6563746564796574</key>
 	<string>non ancora connesso</string>
+	<key>m6d61636f732e7569636f70792e7072697661746577696e646f7773756e636865636b6564</key>
+	<string>solstone non può controllare le finestre private di ⁨%1$@⁩, quindi arrivano nel tuo diario.</string>
 	<key>m6d61636f732e7569636f70792e73616661726969736c6566746f75746f6677686174746865736f6c73746f6e6561707074616b6573696e66726f</key>
 	<string>Safari è lasciato fuori da ciò che l'app di solstone prende dal tuo schermo</string>
 	<key>m6d61636f732e7569636f70792e7361666172696c6566746f75746f6673637265656e</key>

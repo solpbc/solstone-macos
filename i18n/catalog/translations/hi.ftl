@@ -1490,7 +1490,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = टाइप 
 
 macos.settingsview.calculating = गणना जारी है
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = अंग्रेज़ी में सेट Safari 27, Chrome 154, Edge 154 और Brave 1.96 पर जाँच की गई। ब्राउज़र अपडेट या दूसरी भाषा से शीर्षक बदल सकता है और तब निजी विंडो आपके जर्नल तक पहुँच सकती है। इन ब्राउज़र की नई विंडो जाँच के दौरान थोड़ी देर आपके जर्नल में शामिल नहीं होती। इसे बंद करने से शीर्षक पढ़ना रुकता है। अनुमति भी हटाने के लिए सिस्टम सेटिंग्ज़ में गोपनीयता और सुरक्षा के तहत{ $slot0 }{ $value0 } में solstone बंद करें।
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = अंग्रेज़ी में सेट Safari 27, Chrome 154, Edge 154 और Brave 1.96 पर जाँच की गई। ब्राउज़र अपडेट या दूसरी भाषा से शीर्षक बदल सकता है और तब निजी विंडो आपके जर्नल तक पहुँच सकती है। इन ब्राउज़र की नई विंडो जाँच के दौरान थोड़ी देर आपके जर्नल में शामिल नहीं होती। इसे बंद करने से शीर्षक पढ़ना रुकता है। अनुमति भी हटाने के लिए सिस्टम सेटिंग्ज़ में गोपनीयता और सुरक्षा के तहत{ $slot0 }{ $value0 } की सूची से solstone को हटाएँ।
 
 macos.settingsview.disablemicrophone = माइक्रोफ़ोन बंद करें
 
@@ -1600,7 +1600,9 @@ macos.ui.connecting = कनेक्शन बन रहा है
 
 macos.ui.couldntopenyour = आपका जर्नल ब्राउज़र में नहीं खुल सका। फिर कोशिश करें।
 
-macos.ui.devicecontrolanddata = डिवाइस नियंत्रण और डेटा तक पहुँच
+macos.ui.devicecontrolanddata = डिवाइस कंट्रोल और डेटा ऐक्सेस
+
+macos.ui.systemappprotectionoverride = सिस्टम और ऐप सुरक्षा ओवरराइड
 
 macos.ui.diagnostics = डायग्नोस्टिक्स
 
@@ -1797,6 +1799,12 @@ macos.uicopy.thisjournallinkisntvalid = जर्नल का यह लिं�
 macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = जाँच के लिए solstone{ $slot0 }{ $value0 } से Safari, Chrome, Edge, Brave और Firefox की हर विंडो में दिख रहे पेज का पता पढ़ता है और इस Mac पर इसी सूची से मिलाता है। ब्राउज़र के पते बंद न किए हों तो पता स्क्रीन गतिविधि में जाता है। Firefox में ये पते पढ़ने से Firefox की अपनी सुलभता सुविधा चालू होती है। वह थोड़ी ज़्यादा मेमोरी इस्तेमाल करती है और Firefox बंद करने तक चालू रहती है।
 
 macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = वेबसाइटें बाहर रखने के लिए solstone को{ $slot0 }{ $value0 } की ज़रूरत है, ताकि वह पढ़ सके कि Safari, Chrome, Edge, Brave और Firefox की हर विंडो में कौन सी वेबसाइट दिख रही है। अनुमति के बाद स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ती है, सिवाय उन वेबसाइटों के जिन्हें आपने बाहर रखा है। आप स्क्रीन गतिविधि में पते बंद कर सकते हैं।
+
+macos.uicopy.allowbrowsershelp = सिस्टम सेटिंग्ज़ में + पर क्लिक करें, solstone चुनें, फिर "ऐप्स चुनें" पर क्लिक करें। { $value0 } जोड़ें और "पहले पूछें" की जगह "हमेशा" चुनें।
+
+macos.uicopy.allowmorebrowsershelp = सिस्टम सेटिंग्ज़ में solstone के बगल में ⓘ पर क्लिक करें, ज़रूरत हो तो { $value0 } जोड़ें और "पहले पूछें" की जगह "हमेशा" चुनें।
+
+macos.uicopy.privatewindowsunchecked = solstone { $value0 } की निजी विंडो की जाँच नहीं कर सकता, इसलिए वे आपके जर्नल तक पहुँचती हैं।
 
 macos.uicopy.turnedoffinsafari = Safari में बंद किया गया
 

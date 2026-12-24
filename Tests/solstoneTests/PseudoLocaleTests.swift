@@ -299,10 +299,18 @@ struct PseudoLocaleTests {
         r.markScenario("branch.browser.safari")
         r.record("branch.browser.multi", UICopy.browserKeptOutAccessibilityLabel(browsers: [.chrome, .firefox]))
 
-        r.record("branch.websites.macos15", UICopy.Websites.accessibilityCaution(macOSMajor: 15))
+        let macOS15 = OperatingSystemVersion(majorVersion: 15, minorVersion: 0, patchVersion: 0)
+        let macOS27 = OperatingSystemVersion(majorVersion: 27, minorVersion: 0, patchVersion: 0)
+        let macOS273 = OperatingSystemVersion(majorVersion: 27, minorVersion: 3, patchVersion: 0)
+        r.record("branch.websites.macos15", UICopy.Websites.accessibilityCaution(macOS: macOS15))
         r.markScenario("branch.websites.macos15")
-        r.record("branch.websites.macos27", UICopy.Websites.accessibilityCaution(macOSMajor: 27))
+        r.record("branch.websites.macos27", UICopy.Websites.accessibilityCaution(macOS: macOS27))
         r.markScenario("branch.websites.macos27")
+        r.record("branch.websites.macos273", UICopy.Websites.accessibilityCaution(macOS: macOS273))
+        r.record("branch.websites.macos273.help", UICopy.Websites.allowBrowsersHelp(macOS: macOS273, browsers: [.safari, .edge], alreadyListed: false) ?? "")
+        r.record("branch.websites.macos273.helpMore", UICopy.Websites.allowBrowsersHelp(macOS: macOS273, browsers: [.edge], alreadyListed: true) ?? "")
+        r.record("branch.websites.macos273.unchecked", solstone.MacStrings.macos_uicopy_privatewindowsunchecked(UICopy.formattedBrowserList([.edge])))
+        r.markScenario("branch.websites.macos273")
 
         // 7. DesktopShellModel pills, menu lines, pause countdowns, waiting
         let pillStates: [(String, JournalPillInputs)] = [

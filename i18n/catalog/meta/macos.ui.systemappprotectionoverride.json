@@ -1,0 +1,16 @@
+{
+  "description": "System & App Protection Override",
+  "context": "The name macOS 27.3 and later show for this list in System Settings, under Privacy & Security. Use Apple's own name in each language. Shown by Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "d424d07804238081fd66a8e60b042d40233df6a29192b2fd08e33bb9fe53e5cb",
+  "risk": "routine",
+  "auto_merge": true
+}

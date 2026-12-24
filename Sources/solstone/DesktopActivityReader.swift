@@ -135,7 +135,11 @@ struct DesktopActivityReadSeams: Sendable {
                 )
             },
             focusedRead: { parent in
-                DesktopActivityReader.element(parent, kAXFocusedWindowAttribute, permit: permit)
+                var pid: pid_t = 0
+                if AXUIElementGetPid(parent, &pid) == .success, !AccessibilityTitleReader.mayRead(pid: pid) {
+                    return (nil, .apiDisabled)
+                }
+                return DesktopActivityReader.element(parent, kAXFocusedWindowAttribute, permit: permit)
             },
             role: { el in
                 DesktopActivityReader.string(el, kAXRoleAttribute, permit: permit)
@@ -277,7 +281,9 @@ struct DesktopActivityReader: Sendable {
         var siteUndecided = false
         if !settings.excludedSites.isEmpty && browser == .safari {
             let targetWindow = focusedWindow ?? AXUIElementCreateApplication(app.pid)
-            let walk = walkSeam(targetWindow, .everyTopLevel, permit, Self.activityElementTimeout)
+            let walk = axDenied
+                ? WebAreaWalkResult(urls: [], completeness: .axError)
+                : walkSeam(targetWindow, .everyTopLevel, permit, Self.activityElementTimeout)
             if isLeftOut(walk.urls, settings: settings) { return DesktopActivityObservation(rows: []) }
             // A read that can't vouch for this window keeps its title and address out of this
             // sample, as its frames stay off the screen.

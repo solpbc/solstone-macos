@@ -493,6 +493,7 @@ enum AXID {
             static let websiteAccessibilityCaution = "settings.privacy.websites.accessibilityCaution"
             static let websiteAllowAccessibility = "settings.privacy.websites.allowAccessibility"
             static let websiteBrowserCaution = "settings.privacy.websites.browserCaution"
+            static let websiteBrowserOpenSettings = "settings.privacy.websites.browserOpenSettings"
             static let websiteLimits = "settings.privacy.websites.limits"
 
             static func excludedApp(_ value: String) -> String {

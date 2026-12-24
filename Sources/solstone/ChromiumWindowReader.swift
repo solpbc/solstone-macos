@@ -110,6 +110,7 @@ public final class LiveChromiumWindowReader: ChromiumWindowReading, @unchecked S
     }
 
     public func copyWindows(for pid: pid_t) -> [AXUIElement]? {
+        guard AccessibilityTitleReader.mayRead(pid: pid) else { return nil }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.05)
         let (err, val) = performCopyAttribute(app, kAXWindowsAttribute as CFString, role: kAXApplicationRole)
@@ -120,6 +121,7 @@ public final class LiveChromiumWindowReader: ChromiumWindowReading, @unchecked S
     }
 
     public func focusedWindow(for pid: pid_t) -> AXUIElement? {
+        guard AccessibilityTitleReader.mayRead(pid: pid) else { return nil }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.05)
         let (err, val) = performCopyAttribute(app, kAXFocusedWindowAttribute as CFString, role: kAXApplicationRole)

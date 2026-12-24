@@ -289,6 +289,7 @@
       "settings.privacy.websites.add",
       "settings.privacy.websites.allowAccessibility",
       "settings.privacy.websites.browserCaution",
+      "settings.privacy.websites.browserOpenSettings",
       "settings.privacy.websites.field",
       "settings.privacy.websites.field.error",
       "settings.privacy.websites.limits",

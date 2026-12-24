@@ -1490,7 +1490,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = 输入的名�
 
 macos.settingsview.calculating = 正在计算
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = 已在设置为英语的 Safari 27、Chrome 154、Edge 154 和 Brave 1.96 上检查过；浏览器更新或语言变化可能改变窗口标题，隐私窗口届时可能进入你的 journal。检查这些浏览器的新窗口时，会暂时将它们排除在你的 journal 之外。关闭此项会停止读取；如需一并撤销访问权限，前往“系统设置”中的“隐私与安全”，在{ $slot0 }{ $value0 }中关闭 solstone。
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = 已在设置为英语的 Safari 27、Chrome 154、Edge 154 和 Brave 1.96 上检查过；浏览器更新或语言变化可能改变窗口标题，隐私窗口届时可能进入你的 journal。检查这些浏览器的新窗口时，会暂时将它们排除在你的 journal 之外。关闭此项会停止读取；如需一并撤销访问权限，前往“系统设置”中的“隐私与安全”，从{ $slot0 }{ $value0 }列表中移除 solstone。
 
 macos.settingsview.disablemicrophone = 停用麦克风
 
@@ -1601,6 +1601,8 @@ macos.ui.connecting = 正在连接
 macos.ui.couldntopenyour = 无法在浏览器中打开你的 journal。重试。
 
 macos.ui.devicecontrolanddata = 设备控制和数据访问
+
+macos.ui.systemappprotectionoverride = 系统与App保护覆盖
 
 macos.ui.diagnostics = 诊断
 
@@ -1797,6 +1799,12 @@ macos.uicopy.thisjournallinkisntvalid = 这个 journal 链接无效。
 macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = 为了检查，solstone 会读取每个 Safari、Chrome、Edge、Brave 和 Firefox 窗口所显示页面的地址，借助{ $slot0 }{ $value0 }，并与这台 mac 上的这份列表比对。除非你关闭浏览器地址，否则该地址会进入活动。在 Firefox 中读取这些地址会开启 Firefox 自己的辅助功能支持，这会多用一点内存，并保持开启直到你退出 Firefox。
 
 macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = 要排除网站，solstone 需要{ $slot0 }{ $value0 }权限，才能判断 Safari、Chrome、Edge、Brave 和 Firefox 的各个窗口显示的是哪个网站。授予权限后，屏幕活动也会把浏览器地址加入你的 journal，但你排除的网站除外。你可以在屏幕活动设置中关闭浏览器地址。
+
+macos.uicopy.allowbrowsershelp = 在“系统设置”中点按 +，选择 solstone，再点按“选取App”。添加 { $value0 }，然后选择“始终”，而不是“先请求许可”。
+
+macos.uicopy.allowmorebrowsershelp = 在“系统设置”中点按 solstone 旁边的 ⓘ，如未列出则添加 { $value0 }，然后选择“始终”，而不是“先请求许可”。
+
+macos.uicopy.privatewindowsunchecked = solstone 无法检查 { $value0 } 中的隐私窗口，因此它们会进入你的 journal。
 
 macos.uicopy.turnedoffinsafari = 已在 Safari 中关闭
 

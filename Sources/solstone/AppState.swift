@@ -701,7 +701,7 @@ public final class AppState {
     }
 
     internal var requestPrivateWindowAccessibility: @MainActor () -> Void = {
-        AccessibilityTitleReader.ask()
+        AccessibilityTitleReader.ask(unless: { $0.coversPrivateWindows })
     }
 
     internal func requestPrivateWindowSettingsRecovery() {
@@ -928,14 +928,14 @@ public final class AppState {
         return !currentSiteRuleSuspended && currentSiteFirefoxCaution
     }
 
-    public var cautionedBrowsers: [String] {
+    public var cautionedBrowsers: [PrivateBrowser] {
         if currentSiteRuleSuspended || config.excludedSites.isEmpty { return [] }
-        var list: [String] = []
-        if siteSafariCaution { list.append("Safari") }
-        if siteChromeCaution { list.append("Chrome") }
-        if siteEdgeCaution { list.append("Edge") }
-        if siteBraveCaution { list.append("Brave") }
-        if siteFirefoxCaution { list.append("Firefox") }
+        var list: [PrivateBrowser] = []
+        if siteSafariCaution { list.append(.safari) }
+        if siteChromeCaution { list.append(.chrome) }
+        if siteEdgeCaution { list.append(.edge) }
+        if siteBraveCaution { list.append(.brave) }
+        if siteFirefoxCaution { list.append(.firefox) }
         return list
     }
 
@@ -951,7 +951,7 @@ public final class AppState {
             return nil
         }
         guard !websitesNeedAccessibility else {
-            return UICopy.Websites.errorNeedsAccessibility(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion)
+            return UICopy.Websites.errorNeedsAccessibility(macOS: ProcessInfo.processInfo.operatingSystemVersion)
         }
         var newConfig = config
         newConfig.excludedSites.append(stored)
@@ -3152,7 +3152,7 @@ public final class AppState {
         self.isSnapshot = false
         self.automaticObservationPipelineEnabled = automaticObservationPipelineEnabled
         let probe = AccessibilityProbe(
-            readWorks: { AccessibilityTitleReader().health() == .working }
+            readWorks: { AccessibilityTitleReader().browserAccess().readsAny }
         )
         self.accessibilityProbe = probe
         // Before capture is built below, so the first frame already leaves these apps out.

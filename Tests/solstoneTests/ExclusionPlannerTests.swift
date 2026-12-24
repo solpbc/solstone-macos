@@ -203,6 +203,93 @@ struct ExclusionPlannerTests {
     }
 }
 
+/// With only some browsers allowed, the others are neither read, which would raise a macOS prompt,
+/// nor held, which would protect nothing.
+@Suite("Planner with some browsers allowed")
+struct PartialBrowserAccessPlannerTests {
+    @Test func readsAndHoldsOnlyTheAllowedBrowser() {
+        let safari = ExclusionApp(pid: 10, name: "Safari", bundleIdentifier: PrivateBrowser.safari.bundleIdentifier)
+        let edge = ExclusionApp(pid: 20, name: "Microsoft Edge", bundleIdentifier: PrivateBrowser.edge.bundleIdentifier)
+        let windows = [
+            ExclusionWindow(id: 1, pid: 10, ownerName: "Safari", title: "page", layer: 0),
+            ExclusionWindow(id: 2, pid: 20, ownerName: "Microsoft Edge", title: "page", layer: 0),
+        ]
+        var settings = ExclusionSettings(excludedAppNames: [], excludePrivateBrowsing: true, accessibilityTitlesWorking: true, titlePatterns: [])
+        var planner = ExclusionPlanner()
+        #expect(planner.windowsNeedingAccessibilityTitles(windows: windows, apps: [safari, edge], settings: settings) == [10, 20])
+        settings.unreadableBrowsers = [.edge]
+        #expect(planner.windowsNeedingAccessibilityTitles(windows: windows, apps: [safari, edge], settings: settings) == [10])
+        let plan = planner.plan(windows: windows, apps: [safari, edge], settings: settings, accessibilityTitles: [:], now: Date(timeIntervalSince1970: 0))
+        #expect(plan.hiddenPIDs == [10])
+        #expect(plan.exceptedWindowIDs.isEmpty)
+    }
+}
+
+/// From macOS 27.3 the owner can allow chosen apps, so access is no longer all or nothing.
+@Suite("BrowserAccess")
+struct BrowserAccessTests {
+    @Test func noReadableBrowserIsNone() {
+        #expect(BrowserAccess.of(installed: [.safari, .edge], listed: false, canRead: { _ in false }) == .none(listed: false))
+        #expect(BrowserAccess.of(installed: [], listed: false, canRead: { _ in true }) == .none(listed: false))
+        #expect(!BrowserAccess.none(listed: true).readsAny)
+        #expect(!BrowserAccess.none(listed: true).coversPrivateWindows)
+    }
+
+    /// Safari added and left on Ask First, which is where macOS starts it.
+    @Test func listedButNotReadableYetIsRemembered() {
+        #expect(BrowserAccess.of(installed: [.safari], listed: true, canRead: { _ in false }) == .none(listed: true))
+    }
+
+    @Test func oneOfTwoIsSome() {
+        let access = BrowserAccess.of(installed: [.safari, .edge], listed: true, canRead: { $0 == .safari })
+        #expect(access == .some(missing: [.edge]))
+        #expect(!access.coversPrivateWindows)
+    }
+
+    @Test func everyInstalledOneIsEveryWithoutTheOnesNotInstalled() {
+        #expect(BrowserAccess.of(installed: [.safari, .edge], listed: true, canRead: { $0 == .safari || $0 == .edge }) == .every)
+    }
+
+    /// Firefox's private windows are told apart without this access, but its websites are not.
+    @Test func firefoxCountsForWebsitesAndNotForPrivateWindows() {
+        let safariOnly = BrowserAccess.of(installed: [.firefox, .safari], listed: true, canRead: { $0 == .safari })
+        #expect(safariOnly == .some(missing: [.firefox]))
+        #expect(safariOnly.coversPrivateWindows)
+        #expect(!BrowserAccess.of(installed: [.firefox, .safari], listed: true, canRead: { $0 == .firefox }).coversPrivateWindows)
+    }
+}
+
+@Suite("Accessibility list name")
+struct AccessibilityListNameTests {
+    private func name(_ major: Int, _ minor: Int) -> String {
+        UICopy.Websites.accessibilityName(macOS: OperatingSystemVersion(majorVersion: major, minorVersion: minor, patchVersion: 0))
+    }
+
+    private func help(_ major: Int, _ minor: Int, _ browsers: [PrivateBrowser] = [.safari, .edge], listed: Bool = false) -> String? {
+        UICopy.Websites.allowBrowsersHelp(
+            macOS: OperatingSystemVersion(majorVersion: major, minorVersion: minor, patchVersion: 0),
+            browsers: browsers, alreadyListed: listed)
+    }
+
+    @Test func followsAppleThroughBothRenames() {
+        #expect(name(15, 6) == MacStrings.macos_ui_accessibility())
+        #expect(name(26, 5) == MacStrings.macos_ui_accessibility())
+        #expect(name(27, 0) == MacStrings.macos_ui_devicecontrolanddata())
+        #expect(name(27, 2) == MacStrings.macos_ui_devicecontrolanddata())
+        #expect(name(27, 3) == MacStrings.macos_ui_systemappprotectionoverride())
+        #expect(name(28, 0) == MacStrings.macos_ui_systemappprotectionoverride())
+    }
+
+    @Test func saysWhatToClickOnlyWhereNothingPrompts() {
+        #expect(help(26, 5) == nil)
+        #expect(help(27, 2) == nil)
+        #expect(help(27, 3, []) == nil)
+        #expect(help(27, 3) == MacStrings.macos_uicopy_allowbrowsershelp(UICopy.formattedBrowserList([.safari, .edge])))
+        #expect(help(27, 3, [.edge], listed: true) == MacStrings.macos_uicopy_allowmorebrowsershelp(UICopy.formattedBrowserList([.edge])))
+        #expect(help(28, 0) != nil)
+    }
+}
+
 /// The second level's status never reads "on" unless a real read works, and an owner who has just
 /// turned it on sees "waiting" while macOS asks, not a fault.
 @Suite("PrivateWindowAccessibilityState")

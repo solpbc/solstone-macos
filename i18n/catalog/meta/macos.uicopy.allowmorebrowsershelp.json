@@ -1,0 +1,21 @@
+{
+  "description": "in System Settings, click ⓘ beside solstone, add {browsers} if missing, and choose Always instead of Ask First.",
+  "context": "Shown on macOS 27.3 and later when solstone is already in the System & App Protection Override list but one or more browsers there are missing or set to Ask First. value0 is one or more browser names. ⓘ is the info button on solstone's row. Always and Ask First are Apple's names there; use Apple's own in each language. Shown by Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "value0",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 600,
+  "source_revision": "0f6e9a5ee6389f6d5c77ee14efad5d6b2889c8d7595b835908d64f028bb2a092",
+  "risk": "routine",
+  "auto_merge": true
+}

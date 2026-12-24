@@ -69,6 +69,7 @@ public final class LiveFirefoxWindowReader: FirefoxWindowReading, @unchecked Sen
     }
 
     public func triggerEngine(pid: pid_t) {
+        guard AccessibilityTitleReader.mayRead(pid: pid) else { return }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.05)
         recorder?.recordApplicationRead(pid: pid, attribute: kAXRoleAttribute as String)
@@ -76,6 +77,7 @@ public final class LiveFirefoxWindowReader: FirefoxWindowReading, @unchecked Sen
     }
 
     public func copyWindows(for pid: pid_t) -> [AXUIElement]? {
+        guard AccessibilityTitleReader.mayRead(pid: pid) else { return nil }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.05)
         recorder?.recordApplicationRead(pid: pid, attribute: kAXWindowsAttribute as String)

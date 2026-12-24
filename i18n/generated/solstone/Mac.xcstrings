@@ -146479,67 +146479,67 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "geprüft unter Safari 27, Chrome 154, Edge 154 und Brave 1.96 auf Englisch; ein Browser-Update oder eine andere Sprache kann einen Titel ändern, und dann kann dort ein privates Fenster dein Journal erreichen. ein neues Fenster dieser Browser wird einen Moment aus deinem Journal ferngehalten, während es geprüft wird. das Ausschalten beendet das Lesen; um auch den Zugriff zu entfernen, schalte solstone in den Systemeinstellungen unter Datenschutz & Sicherheit aus, in ⁨%1$@⁩."
+            "value": "geprüft unter Safari 27, Chrome 154, Edge 154 und Brave 1.96 auf Englisch; ein Browser-Update oder eine andere Sprache kann einen Titel ändern, und dann kann dort ein privates Fenster dein Journal erreichen. ein neues Fenster dieser Browser wird einen Moment aus deinem Journal ferngehalten, während es geprüft wird. das Ausschalten beendet das Lesen; um solstone auch den Zugriff zu entziehen, entferne die App in den Systemeinstellungen unter Datenschutz & Sicherheit aus der Liste ⁨%1$@⁩."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "checked on Safari 27, Chrome 154, Edge 154 and Brave 1.96 set to English; a browser update or another language can change a title, and then a private window there may reach your journal. a new window from these browsers is kept out of your journal for a moment while it is checked. turning this off stops the reads; to remove the access too, turn solstone off in System Settings, under Privacy & Security, in %1$@."
+            "value": "checked on Safari 27, Chrome 154, Edge 154 and Brave 1.96 set to English; a browser update or another language can change a title, and then a private window there may reach your journal. a new window from these browsers is kept out of your journal for a moment while it is checked. turning this off stops the reads; to remove the access too, remove solstone from %1$@ in System Settings, under Privacy & Security."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "se revisó en Safari 27, Chrome 154, Edge 154 y Brave 1.96 configurados en inglés. una actualización o un cambio de idioma del navegador puede cambiar el título de una ventana. en ese caso, una ventana privada puede llegar a tu diario. las ventanas nuevas de estos navegadores quedan fuera de tu diario un momento mientras se revisan. si desactivas esta opción, se dejan de leer los títulos. para revocar también el acceso, desactiva solstone en Configuración del Sistema → Privacidad y seguridad → ⁨%1$@⁩."
+            "value": "se revisó en Safari 27, Chrome 154, Edge 154 y Brave 1.96 configurados en inglés. una actualización o un cambio de idioma del navegador puede cambiar el título de una ventana. en ese caso, una ventana privada puede llegar a tu diario. las ventanas nuevas de estos navegadores quedan fuera de tu diario un momento mientras se revisan. si desactivas esta opción, se dejan de leer los títulos. para revocar también el acceso, quita solstone de la lista en Configuración del Sistema → Privacidad y seguridad → ⁨%1$@⁩."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "vérifié sur Safari 27, Chrome 154, Edge 154 et Brave 1.96 réglés en anglais. une mise à jour ou une autre langue peut modifier un titre. une fenêtre privée peut alors parvenir à ton journal. une nouvelle fenêtre de ces navigateurs est exclue de ton journal le temps de la vérification. désactiver cette option arrête la lecture des titres. pour retirer aussi l’accès, désactive solstone dans Réglages Système, sous Confidentialité et sécurité, dans ⁨%1$@⁩."
+            "value": "vérifié sur Safari 27, Chrome 154, Edge 154 et Brave 1.96 réglés en anglais. une mise à jour ou une autre langue peut modifier un titre. une fenêtre privée peut alors parvenir à ton journal. une nouvelle fenêtre de ces navigateurs est exclue de ton journal le temps de la vérification. désactiver cette option arrête la lecture des titres. pour supprimer aussi l’accès, retire solstone de la liste ⁨%1$@⁩ dans Réglages Système, sous Confidentialité et sécurité."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अंग्रेज़ी में सेट Safari 27, Chrome 154, Edge 154 और Brave 1.96 पर जाँच की गई। ब्राउज़र अपडेट या दूसरी भाषा से शीर्षक बदल सकता है और तब निजी विंडो आपके जर्नल तक पहुँच सकती है। इन ब्राउज़र की नई विंडो जाँच के दौरान थोड़ी देर आपके जर्नल में शामिल नहीं होती। इसे बंद करने से शीर्षक पढ़ना रुकता है। अनुमति भी हटाने के लिए सिस्टम सेटिंग्ज़ में गोपनीयता और सुरक्षा के तहत ⁨%1$@⁩ में solstone बंद करें।"
+            "value": "अंग्रेज़ी में सेट Safari 27, Chrome 154, Edge 154 और Brave 1.96 पर जाँच की गई। ब्राउज़र अपडेट या दूसरी भाषा से शीर्षक बदल सकता है और तब निजी विंडो आपके जर्नल तक पहुँच सकती है। इन ब्राउज़र की नई विंडो जाँच के दौरान थोड़ी देर आपके जर्नल में शामिल नहीं होती। इसे बंद करने से शीर्षक पढ़ना रुकता है। अनुमति भी हटाने के लिए सिस्टम सेटिंग्ज़ में गोपनीयता और सुरक्षा के तहत ⁨%1$@⁩ की सूची से solstone को हटाएँ।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "controllato su Safari 27, Chrome 154, Edge 154 e Brave 1.96 impostati in inglese. un aggiornamento del browser o un cambio di lingua può cambiare il titolo di una finestra. in quel caso, una finestra privata può finire nel tuo diario. una nuova finestra di questi browser rimane fuori dal tuo diario per un momento, durante il controllo. se disattivi questa opzione, l'app smette di leggere i titoli. per revocare anche l'accesso, disattiva solstone in Impostazioni di Sistema → Privacy e Sicurezza → ⁨%1$@⁩."
+            "value": "controllato su Safari 27, Chrome 154, Edge 154 e Brave 1.96 impostati in inglese. un aggiornamento del browser o un cambio di lingua può cambiare il titolo di una finestra. in quel caso, una finestra privata può finire nel tuo diario. una nuova finestra di questi browser rimane fuori dal tuo diario per un momento, durante il controllo. se disattivi questa opzione, l'app smette di leggere i titoli. per revocare anche l'accesso, rimuovi solstone dall'elenco in Impostazioni di Sistema → Privacy e Sicurezza → ⁨%1$@⁩."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "အင်္ဂလိပ်ဘာသာ သတ်မှတ်ထားသည့် Safari 27၊ Chrome 154၊ Edge 154 နှင့် Brave 1.96 တို့တွင် စစ်ဆေးထားသည်။ ဘရောက်ဇာ အပ်ဒိတ် သို့မဟုတ် ဘာသာစကား ပြောင်းလျှင် ခေါင်းစဉ် ပြောင်းနိုင်၍ ထိုဘရောက်ဇာ၏ သီးသန့်ဝင်းဒိုး ဂျာနယ်ထဲ ရောက်နိုင်သည်။ ဘရောက်ဇာများမှ ဝင်းဒိုးအသစ်ကို စစ်နေစဉ် ဂျာနယ်ထဲမှ ခဏ ချန်ထားသည်။ ယင်းကို ပိတ်လျှင် ဖတ်ခြင်း ရပ်သွားသည်။ အသုံးပြုခွင့်ကိုပါ ရုပ်သိမ်းရန် System Settings ထဲရှိ Privacy & Security ရှိ ⁨%1$@⁩ တွင် solstone ကို ပိတ်ပါ။"
+            "value": "အင်္ဂလိပ်ဘာသာ သတ်မှတ်ထားသည့် Safari 27၊ Chrome 154၊ Edge 154 နှင့် Brave 1.96 တို့တွင် စစ်ဆေးထားသည်။ ဘရောက်ဇာ အပ်ဒိတ် သို့မဟုတ် ဘာသာစကား ပြောင်းလျှင် ခေါင်းစဉ် ပြောင်းနိုင်၍ ထိုဘရောက်ဇာ၏ သီးသန့်ဝင်းဒိုး ဂျာနယ်ထဲ ရောက်နိုင်သည်။ ဘရောက်ဇာများမှ ဝင်းဒိုးအသစ်ကို စစ်နေစဉ် ဂျာနယ်ထဲမှ ခဏ ချန်ထားသည်။ ယင်းကို ပိတ်လျှင် ဖတ်ခြင်း ရပ်သွားသည်။ အသုံးပြုခွင့်ကိုပါ ရုပ်သိမ်းရန် System Settings ထဲရှိ Privacy & Security ရှိ ⁨%1$@⁩ စာရင်းမှ solstone ကို ဖယ်ရှားပါ။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "verificado no Safari 27, no Chrome 154, no Edge 154 e no Brave 1.96 em inglês; uma atualização do navegador ou outro idioma pode mudar um título, e então uma janela privada ali pode chegar ao seu diário. uma janela nova desses navegadores fica de fora do seu diário por um momento enquanto é verificada. desativar isto interrompe as leituras; para remover o acesso também, desative o solstone nos Ajustes do Sistema, em Privacidade e Segurança, em ⁨%1$@⁩."
+            "value": "verificado no Safari 27, no Chrome 154, no Edge 154 e no Brave 1.96 em inglês; uma atualização do navegador ou outro idioma pode mudar um título, e então uma janela privada ali pode chegar ao seu diário. uma janela nova desses navegadores fica de fora do seu diário por um momento enquanto é verificada. desativar isto interrompe as leituras; para remover o acesso também, remova o solstone da lista ⁨%1$@⁩ nos Ajustes do Sistema, em Privacidade e Segurança."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఇంగ్లీష్‌లో ఉన్న Safari 27, Chrome 154, Edge 154 మరియు Brave 1.96 పై తనిఖీ చేశాం; బ్రౌజర్ అప్‌డేట్ లేదా ఇంకో భాష టైటిల్‌ను మార్చవచ్చు, అప్పుడు అక్కడి ప్రైవేట్ విండో మీ జర్నల్‌కు చేరవచ్చు. ఈ బ్రౌజర్‌లలో కొత్త విండోను తనిఖీ చేసే కొద్దిసేపు దాన్ని మీ జర్నల్ నుండి మినహాయిస్తుంది. దీన్ని ఆఫ్ చేయడం చదవడాన్ని ఆపుతుంది; యాక్సెస్‌ను కూడా తీసివేయాలంటే, System Settings లో, Privacy & Security కింద ⁨%1$@⁩ లో solstone‌ను ఆఫ్ చేయండి."
+            "value": "ఇంగ్లీష్‌లో ఉన్న Safari 27, Chrome 154, Edge 154 మరియు Brave 1.96 పై తనిఖీ చేశాం; బ్రౌజర్ అప్‌డేట్ లేదా ఇంకో భాష టైటిల్‌ను మార్చవచ్చు, అప్పుడు అక్కడి ప్రైవేట్ విండో మీ జర్నల్‌కు చేరవచ్చు. ఈ బ్రౌజర్‌లలో కొత్త విండోను తనిఖీ చేసే కొద్దిసేపు దాన్ని మీ జర్నల్ నుండి మినహాయిస్తుంది. దీన్ని ఆఫ్ చేయడం చదవడాన్ని ఆపుతుంది; యాక్సెస్‌ను కూడా తీసివేయాలంటే, System Settings లో, Privacy & Security కింద ⁨%1$@⁩ జాబితా నుండి solstone‌ను తీసివేయండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ทดสอบกับ Safari 27, Chrome 154, Edge 154 และ Brave 1.96 ที่ตั้งเป็นภาษาอังกฤษ การอัปเดตเบราว์เซอร์หรือการใช้ภาษาอื่นอาจเปลี่ยนชื่อหน้าต่าง และทำให้หน้าต่างส่วนตัวเข้าสู่ journal ของคุณได้ หน้าต่างใหม่ของเบราว์เซอร์เหล่านี้จะถูกเว้นจาก journal ของคุณชั่วครู่ระหว่างตรวจสอบ การปิดตัวเลือกนี้จะหยุดการอ่าน หากต้องการถอนสิทธิ์ด้วย ให้ปิด solstone ใน \"การตั้งค่าระบบ\" ใต้ \"ความเป็นส่วนตัวและความปลอดภัย\" ใน ⁨%1$@⁩"
+            "value": "ทดสอบกับ Safari 27, Chrome 154, Edge 154 และ Brave 1.96 ที่ตั้งเป็นภาษาอังกฤษ การอัปเดตเบราว์เซอร์หรือการใช้ภาษาอื่นอาจเปลี่ยนชื่อหน้าต่าง และทำให้หน้าต่างส่วนตัวเข้าสู่ journal ของคุณได้ หน้าต่างใหม่ของเบราว์เซอร์เหล่านี้จะถูกเว้นจาก journal ของคุณชั่วครู่ระหว่างตรวจสอบ การปิดตัวเลือกนี้จะหยุดการอ่าน หากต้องการถอนสิทธิ์ด้วย ให้นำ solstone ออกจากรายการ ⁨%1$@⁩ ใน \"การตั้งค่าระบบ\" ใต้ \"ความเป็นส่วนตัวและความปลอดภัย\""
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已在设置为英语的 Safari 27、Chrome 154、Edge 154 和 Brave 1.96 上检查过；浏览器更新或语言变化可能改变窗口标题，隐私窗口届时可能进入你的 journal。检查这些浏览器的新窗口时，会暂时将它们排除在你的 journal 之外。关闭此项会停止读取；如需一并撤销访问权限，前往“系统设置”中的“隐私与安全”，在 ⁨%1$@⁩中关闭 solstone。"
+            "value": "已在设置为英语的 Safari 27、Chrome 154、Edge 154 和 Brave 1.96 上检查过；浏览器更新或语言变化可能改变窗口标题，隐私窗口届时可能进入你的 journal。检查这些浏览器的新窗口时，会暂时将它们排除在你的 journal 之外。关闭此项会停止读取；如需一并撤销访问权限，前往“系统设置”中的“隐私与安全”，从 ⁨%1$@⁩列表中移除 solstone。"
           }
         }
       }
@@ -157436,6 +157436,76 @@
         }
       }
     },
+    "m6d61636f732e75692e73797374656d61707070726f74656374696f6e6f76657272696465": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umgehen von Schutzfunktionen für System und Apps"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System & App Protection Override"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Anular protección del sistema y de las apps\""
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Ignorer les protections du système et des apps\""
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिस्टम और ऐप सुरक्षा ओवरराइड"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Ignora protezioni di sistema e app\""
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System & App Protection Override"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Ignorar Proteção do Sistema e dos Apps\""
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System & App Protection Override"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแทนที่การปกป้องของระบบและแอป"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统与App保护覆盖"
+          }
+        }
+      }
+    },
     "m6d61636f732e75692e646576696365636f6e74726f6c616e6464617461": {
       "localizations": {
         "de": {
@@ -157465,7 +157535,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "डिवाइस नियंत्रण और डेटा तक पहुँच"
+            "value": "डिवाइस कंट्रोल और डेटा ऐक्सेस"
           }
         },
         "it": {
@@ -165952,6 +166022,216 @@
           "stringUnit": {
             "state": "translated",
             "value": "为了检查，solstone 会读取每个 Safari、Chrome、Edge、Brave 和 Firefox 窗口所显示页面的地址，借助 ⁨%1$@⁩，并与这台 mac 上的这份列表比对。除非你关闭浏览器地址，否则该地址会进入活动。在 Firefox 中读取这些地址会开启 Firefox 自己的辅助功能支持，这会多用一点内存，并保持开启直到你退出 Firefox。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e7569636f70792e616c6c6f7762726f777365727368656c70": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "klicke in den Systemeinstellungen auf +, wähle solstone und dann \"Apps\". füge ⁨%1$@⁩ hinzu und wähle \"Immer\" statt \"Erst fragen\"."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in System Settings, click +, choose solstone, then Choose Apps. add %1$@, and choose Always instead of Ask First."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en Configuración del Sistema, haz clic en +, elige solstone y luego \"Elegir apps\". agrega ⁨%1$@⁩ y elige \"Siempre\" en vez de \"Preguntar primero\"."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dans Réglages Système, clique sur +, choisis solstone, puis \"Choisir des apps\". ajoute ⁨%1$@⁩ et choisis \"Toujours\" au lieu de \"Demander d’abord\"."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिस्टम सेटिंग्ज़ में + पर क्लिक करें, solstone चुनें, फिर \"ऐप्स चुनें\" पर क्लिक करें। ⁨%1$@⁩ जोड़ें और \"पहले पूछें\" की जगह \"हमेशा\" चुनें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Impostazioni di Sistema, fai clic su +, scegli solstone, poi \"Scegli app\". aggiungi ⁨%1$@⁩ e scegli \"Sempre\" invece di \"Chiedi prima\"."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Settings တွင် + ကို နှိပ်ပါ။ solstone ကို ရွေးပြီး \"Choose Apps\" ကို နှိပ်ပါ။ ⁨%1$@⁩ ကို ထည့်ပြီး \"Ask First\" အစား \"Always\" ကို ရွေးပါ။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nos Ajustes do Sistema, clique em +, escolha o solstone e depois \"Escolher Apps\". adicione ⁨%1$@⁩ e escolha \"Sempre\" em vez de \"Perguntar Primeiro\"."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Settings లో + నొక్కి, solstone‌ను ఎంచుకుని, తర్వాత \"Choose Apps\" నొక్కండి. ⁨%1$@⁩ జోడించి, \"Ask First\" బదులు \"Always\" ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ในการตั้งค่าระบบ ให้คลิก + เลือก solstone แล้วคลิก \"เลือกแอป\" เพิ่ม ⁨%1$@⁩ แล้วเลือก \"ตลอดเวลา\" แทน \"ถามก่อน\""
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“系统设置”中点按 +，选择 solstone，再点按“选取App”。添加 ⁨%1$@⁩，然后选择“始终”，而不是“先请求许可”。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e7569636f70792e616c6c6f776d6f726562726f777365727368656c70": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "klicke in den Systemeinstellungen neben solstone auf ⓘ, füge ⁨%1$@⁩ bei Bedarf hinzu und wähle \"Immer\" statt \"Erst fragen\"."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in System Settings, click ⓘ beside solstone, add %1$@ if missing, and choose Always instead of Ask First."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en Configuración del Sistema, haz clic en ⓘ junto a solstone, agrega ⁨%1$@⁩ si hace falta y elige \"Siempre\" en vez de \"Preguntar primero\"."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dans Réglages Système, clique sur ⓘ à côté de solstone, ajoute ⁨%1$@⁩ si nécessaire et choisis \"Toujours\" au lieu de \"Demander d’abord\"."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिस्टम सेटिंग्ज़ में solstone के बगल में ⓘ पर क्लिक करें, ज़रूरत हो तो ⁨%1$@⁩ जोड़ें और \"पहले पूछें\" की जगह \"हमेशा\" चुनें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Impostazioni di Sistema, fai clic su ⓘ accanto a solstone, aggiungi ⁨%1$@⁩ se necessario e scegli \"Sempre\" invece di \"Chiedi prima\"."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Settings တွင် solstone ဘေးရှိ ⓘ ကို နှိပ်ပါ။ လိုအပ်လျှင် ⁨%1$@⁩ ကို ထည့်ပါ။ \"Ask First\" အစား \"Always\" ကို ရွေးပါ။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nos Ajustes do Sistema, clique em ⓘ ao lado do solstone, adicione ⁨%1$@⁩ se necessário e escolha \"Sempre\" em vez de \"Perguntar Primeiro\"."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Settings లో solstone పక్కన ఉన్న ⓘ నొక్కి, అవసరమైతే ⁨%1$@⁩ జోడించి, \"Ask First\" బదులు \"Always\" ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ในการตั้งค่าระบบ ให้คลิก ⓘ ข้าง solstone เพิ่ม ⁨%1$@⁩ หากยังไม่มี แล้วเลือก \"ตลอดเวลา\" แทน \"ถามก่อน\""
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“系统设置”中点按 solstone 旁边的 ⓘ，如未列出则添加 ⁨%1$@⁩，然后选择“始终”，而不是“先请求许可”。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e7569636f70792e7072697661746577696e646f7773756e636865636b6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone kann private Fenster in ⁨%1$@⁩ nicht prüfen, deshalb erreichen sie dein Journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone can't check private windows in %1$@, so they reach your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone no puede revisar las ventanas privadas de ⁨%1$@⁩, así que llegan a tu diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ne peut pas vérifier les fenêtres privées dans ⁨%1$@⁩, elles parviennent donc à ton journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ⁨%1$@⁩ की निजी विंडो की जाँच नहीं कर सकता, इसलिए वे आपके जर्नल तक पहुँचती हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone non può controllare le finestre private di ⁨%1$@⁩, quindi arrivano nel tuo diario."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone က ⁨%1$@⁩ ရှိ သီးသန့်ဝင်းဒိုးများကို မစစ်ဆေးနိုင်သဖြင့် ၎င်းတို့ ဂျာနယ်ထဲ ရောက်သည်။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩: o solstone não consegue verificar as janelas privadas, então elas chegam ao seu diário."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ⁨%1$@⁩ లోని ప్రైవేట్ విండోలను తనిఖీ చేయలేకపోతోంది, కాబట్టి అవి మీ జర్నల్‌కు చేరతాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ตรวจสอบหน้าต่างส่วนตัวใน ⁨%1$@⁩ ไม่ได้ หน้าต่างเหล่านั้นจึงเข้าสู่ journal ของคุณ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 无法检查 ⁨%1$@⁩ 中的隐私窗口，因此它们会进入你的 journal。"
           }
         }
       }

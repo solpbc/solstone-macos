@@ -1896,6 +1896,8 @@ macos.ui.couldntopenyour = tidak dapat membuka jurnal Anda di browser Anda. coba
 
 macos.ui.devicecontrolanddata = Kontrol Perangkat dan Akses Data
 
+macos.ui.systemappprotectionoverride = Pengabaian Perlindungan Sistem & App
+
 macos.ui.diagnostics = diagnostik
 
 macos.ui.discarded = dibuang

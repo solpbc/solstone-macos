@@ -1490,7 +1490,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = టైప్ 
 
 macos.settingsview.calculating = లెక్కిస్తోంది
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = ఇంగ్లీష్‌లో ఉన్న Safari 27, Chrome 154, Edge 154 మరియు Brave 1.96 పై తనిఖీ చేశాం; బ్రౌజర్ అప్‌డేట్ లేదా ఇంకో భాష టైటిల్‌ను మార్చవచ్చు, అప్పుడు అక్కడి ప్రైవేట్ విండో మీ జర్నల్‌కు చేరవచ్చు. ఈ బ్రౌజర్‌లలో కొత్త విండోను తనిఖీ చేసే కొద్దిసేపు దాన్ని మీ జర్నల్ నుండి మినహాయిస్తుంది. దీన్ని ఆఫ్ చేయడం చదవడాన్ని ఆపుతుంది; యాక్సెస్‌ను కూడా తీసివేయాలంటే, System Settings లో, Privacy & Security కింద{ $slot0 }{ $value0 } లో solstone‌ను ఆఫ్ చేయండి.
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = ఇంగ్లీష్‌లో ఉన్న Safari 27, Chrome 154, Edge 154 మరియు Brave 1.96 పై తనిఖీ చేశాం; బ్రౌజర్ అప్‌డేట్ లేదా ఇంకో భాష టైటిల్‌ను మార్చవచ్చు, అప్పుడు అక్కడి ప్రైవేట్ విండో మీ జర్నల్‌కు చేరవచ్చు. ఈ బ్రౌజర్‌లలో కొత్త విండోను తనిఖీ చేసే కొద్దిసేపు దాన్ని మీ జర్నల్ నుండి మినహాయిస్తుంది. దీన్ని ఆఫ్ చేయడం చదవడాన్ని ఆపుతుంది; యాక్సెస్‌ను కూడా తీసివేయాలంటే, System Settings లో, Privacy & Security కింద{ $slot0 }{ $value0 } జాబితా నుండి solstone‌ను తీసివేయండి.
 
 macos.settingsview.disablemicrophone = మైక్రోఫోన్‌ను డిసేబుల్ చేయండి
 
@@ -1601,6 +1601,8 @@ macos.ui.connecting = కనెక్ట్ అవుతోంది
 macos.ui.couldntopenyour = మీ జర్నల్‌ను మీ బ్రౌజర్‌లో తెరవలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
 
 macos.ui.devicecontrolanddata = Device Control and Data Access
+
+macos.ui.systemappprotectionoverride = System & App Protection Override
 
 macos.ui.diagnostics = డయాగ్నస్టిక్స్
 
@@ -1797,6 +1799,12 @@ macos.uicopy.thisjournallinkisntvalid = ఈ జర్నల్ లింక్ �
 macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = తనిఖీ కోసం solstone{ $slot0 }{ $value0 } సాయంతో ప్రతి Safari, Chrome, Edge, Brave, Firefox విండో చూపించే పేజీ చిరునామాను చదువుతుంది. ఈ mac‌లోని జాబితాతో దాన్ని పోల్చుతుంది. మీరు బ్రౌజర్ చిరునామాలను ఆఫ్ చేయకపోతే ఆ చిరునామా స్క్రీన్ కార్యకలాపంలోకి చేరుతుంది. Firefoxలో ఈ చిరునామాలను చదివితే Firefox సొంత యాక్సెసిబిలిటీ సదుపాయం ఆన్ అవుతుంది. అది కొంచెం ఎక్కువ మెమరీ వాడుతుంది. మీరు Firefox నుంచి బయటకు వచ్చే వరకు ఆన్‌లో ఉంటుంది.
 
 macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = వెబ్‌సైట్‌లను మినహాయించడానికి solstoneకు ఇది కావాలి:{ $slot0 }{ $value0 }. దాని ద్వారా ప్రతి Safari, Chrome, Edge, Brave, Firefox విండో ఏ వెబ్‌సైట్ చూపిస్తోందో చదవగలదు. మీరు అనుమతి ఇచ్చాక, మినహాయించిన సైట్‌ల చిరునామాలు తప్ప మిగతా బ్రౌజర్ చిరునామాలు స్క్రీన్ కార్యకలాపం ద్వారా మీ జర్నల్‌కు చేరతాయి. స్క్రీన్ కార్యకలాపం సెట్టింగ్‌లో చిరునామాలను ఆఫ్ చేయవచ్చు.
+
+macos.uicopy.allowbrowsershelp = System Settings లో + నొక్కి, solstone‌ను ఎంచుకుని, తర్వాత "Choose Apps" నొక్కండి. { $value0 } జోడించి, "Ask First" బదులు "Always" ఎంచుకోండి.
+
+macos.uicopy.allowmorebrowsershelp = System Settings లో solstone పక్కన ఉన్న ⓘ నొక్కి, అవసరమైతే { $value0 } జోడించి, "Ask First" బదులు "Always" ఎంచుకోండి.
+
+macos.uicopy.privatewindowsunchecked = solstone { $value0 } లోని ప్రైవేట్ విండోలను తనిఖీ చేయలేకపోతోంది, కాబట్టి అవి మీ జర్నల్‌కు చేరతాయి.
 
 macos.uicopy.turnedoffinsafari = Safari లో ఆఫ్ చేయబడింది
 

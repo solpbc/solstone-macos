@@ -31335,6 +31335,18 @@
       "selector": null
     },
     {
+      "id": "macos.ui.systemappprotectionoverride",
+      "resource": "m6d61636f732e75692e73797374656d61707070726f74656374696f6e6f76657272696465",
+      "namespace": "macos.ui",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.ui.takesinyourtmux",
       "resource": "m6d61636f732e75692e74616b6573696e796f7572746d7578",
       "namespace": "macos.ui",
@@ -31873,6 +31885,26 @@
       "selector": null
     },
     {
+      "id": "macos.uicopy.allowbrowsershelp",
+      "resource": "m6d61636f732e7569636f70792e616c6c6f7762726f777365727368656c70",
+      "namespace": "macos.uicopy",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "value0",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.uicopy.allowfirstsosolstonecantellwhichwebsiteawindo",
       "resource": "m6d61636f732e7569636f70792e616c6c6f776669727374736f736f6c73746f6e6563616e74656c6c7768696368776562736974656177696e646f",
       "namespace": "macos.uicopy",
@@ -31901,6 +31933,26 @@
           "value": " "
         }
       ],
+      "selector": null
+    },
+    {
+      "id": "macos.uicopy.allowmorebrowsershelp",
+      "resource": "m6d61636f732e7569636f70792e616c6c6f776d6f726562726f777365727368656c70",
+      "namespace": "macos.uicopy",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "value0",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
       "selector": null
     },
     {
@@ -32184,6 +32236,26 @@
       "replacement": null,
       "format_intent": "text",
       "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.uicopy.privatewindowsunchecked",
+      "resource": "m6d61636f732e7569636f70792e7072697661746577696e646f7773756e636865636b6564",
+      "namespace": "macos.uicopy",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "value0",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
       "protected_slots": [],
       "selector": null
     },

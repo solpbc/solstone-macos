@@ -1910,6 +1910,8 @@ macos.ui.couldntopenyour = não foi possível abrir o seu diário no seu navegad
 
 macos.ui.devicecontrolanddata = Controle do Dispositivo e Acesso a Dados
 
+macos.ui.systemappprotectionoverride = "Ignorar Proteção do Sistema e dos Apps"
+
 macos.ui.diagnostics = diagnósticos
 
 macos.ui.discarded = descartado

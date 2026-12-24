@@ -1,0 +1,21 @@
+{
+  "description": "solstone can't check private windows in {browsers}, so they reach your journal.",
+  "context": "Private-window status when macOS lets solstone read some browsers and not these. value0 is one or more browser names. they is the private windows. Shown by Sources/solstone/SettingsView.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "value0",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 600,
+  "source_revision": "d17696c823f28690fa7d0d54b6f46646cd7870c833c1c123df2c6939431b1b86",
+  "risk": "routine",
+  "auto_merge": true
+}

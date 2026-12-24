@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import AppKit
 import CoreGraphics
 import Foundation
 
@@ -23,6 +24,11 @@ public enum PrivateBrowser: String, CaseIterable, Sendable {
     /// Browsers the website rule reads in every CG poll's own round, each on its own queue. Firefox
     /// is read only from version 162 (`FirefoxEligibility`).
     public static let perPollReadBrowsers: [PrivateBrowser] = [.chrome, .edge, .brave, .firefox]
+
+    /// The browsers on this mac, running or not.
+    static var installed: [PrivateBrowser] {
+        allCases.filter { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0.bundleIdentifier) != nil }
+    }
 
     var bundleIdentifier: String {
         switch self {
@@ -115,6 +121,9 @@ struct ExclusionSettings: Equatable, Sendable {
     var excludePrivateBrowsing: Bool
     /// The opt-in second level, and only while Accessibility reads actually work.
     var accessibilityTitlesWorking: Bool
+    /// Browsers macOS doesn't let solstone read while it reads others. Holding their windows would
+    /// protect nothing, so they are treated as if the second level were off.
+    var unreadableBrowsers: Set<PrivateBrowser> = []
     var titlePatterns: [String]  // lowercased
 
     init(excludedAppNames: [String], excludePrivateBrowsing: Bool, accessibilityTitlesWorking: Bool, titlePatterns: [String]) {
@@ -177,7 +186,9 @@ struct ExclusionPlanner {
     func windowsNeedingAccessibilityTitles(windows: [ExclusionWindow], apps: [ExclusionApp], settings: ExclusionSettings) -> Set<pid_t> {
         guard settings.excludePrivateBrowsing, settings.accessibilityTitlesWorking else { return [] }
         let browserPIDs = Set(apps.filter { app in
-            PrivateBrowser.accessibilityBrowsers.contains { $0.bundleIdentifier == app.bundleIdentifier }
+            PrivateBrowser.accessibilityBrowsers.contains {
+                $0.bundleIdentifier == app.bundleIdentifier && !settings.unreadableBrowsers.contains($0)
+            }
         }.map(\.pid))
         var pids = Set<pid_t>()
         for w in windows where w.layer == 0 && browserPIDs.contains(w.pid) {
@@ -225,7 +236,7 @@ struct ExclusionPlanner {
         if settings.excludePrivateBrowsing {
             for app in apps {
                 guard let browser = PrivateBrowser.forBundleIdentifier(app.bundleIdentifier) else { continue }
-                if browser == .firefox || settings.accessibilityTitlesWorking {
+                if browser == .firefox || (settings.accessibilityTitlesWorking && !settings.unreadableBrowsers.contains(browser)) {
                     heldBrowser[app.pid] = browser
                 }
             }

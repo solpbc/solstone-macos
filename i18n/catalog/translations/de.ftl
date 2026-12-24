@@ -2236,7 +2236,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = ein getippter
 
 macos.settingsview.calculating = wird berechnet
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = geprüft unter Safari 27, Chrome 154, Edge 154 und Brave 1.96 auf Englisch; ein Browser-Update oder eine andere Sprache kann einen Titel ändern, und dann kann dort ein privates Fenster dein Journal erreichen. ein neues Fenster dieser Browser wird einen Moment aus deinem Journal ferngehalten, während es geprüft wird. das Ausschalten beendet das Lesen; um auch den Zugriff zu entfernen, schalte solstone in den Systemeinstellungen unter Datenschutz & Sicherheit aus, in{ $slot0 }{ $value0 }.
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = geprüft unter Safari 27, Chrome 154, Edge 154 und Brave 1.96 auf Englisch; ein Browser-Update oder eine andere Sprache kann einen Titel ändern, und dann kann dort ein privates Fenster dein Journal erreichen. ein neues Fenster dieser Browser wird einen Moment aus deinem Journal ferngehalten, während es geprüft wird. das Ausschalten beendet das Lesen; um solstone auch den Zugriff zu entziehen, entferne die App in den Systemeinstellungen unter Datenschutz & Sicherheit aus der Liste{ $slot0 }{ $value0 }.
 
 macos.settingsview.disablemicrophone = Mikrofon deaktivieren
 
@@ -2449,6 +2449,8 @@ macos.ui.couldntopenyour = dein Journal ließ sich im Browser nicht öffnen. ver
 
 macos.ui.devicecontrolanddata = Gerätesteuerung und Datenzugriff
 
+macos.ui.systemappprotectionoverride = Umgehen von Schutzfunktionen für System und Apps
+
 macos.ui.diagnostics = Diagnose
 
 macos.ui.discarded = verworfen
@@ -2649,6 +2651,12 @@ macos.uicopy.thisjournallinkisntvalid = dieser Journal-Link ist nicht gültig.
 macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = zum Prüfen nutzt solstone{ $slot0 }{ $value0 }, um die Seitenadresse in jedem Fenster von Safari, Chrome, Edge, Brave und Firefox zu lesen und auf diesem Mac mit dieser Liste zu vergleichen. die Adresse geht in die Bildschirmaktivität ein, sofern du die Browseradressen nicht ausschaltest. beim Lesen dieser Adressen in Firefox werden die Bedienungshilfen von Firefox selbst eingeschaltet. sie belegen etwas mehr Arbeitsspeicher und bleiben an, bis du Firefox beendest.
 
 macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = um Websites auszulassen, benötigt solstone{ $slot0 }{ $value0 }. damit kann die App lesen, welche Website jedes Fenster von Safari, Chrome, Edge, Brave und Firefox zeigt. erteilst du die Berechtigung, fügt die Bildschirmaktivität auch Browseradressen zu deinem Journal hinzu, außer für Websites, die du auslässt. unter Bildschirmaktivität kannst du die Adressen ausschalten.
+
+macos.uicopy.allowbrowsershelp = klicke in den Systemeinstellungen auf +, wähle solstone und dann "Apps". füge { $value0 } hinzu und wähle "Immer" statt "Erst fragen".
+
+macos.uicopy.allowmorebrowsershelp = klicke in den Systemeinstellungen neben solstone auf ⓘ, füge { $value0 } bei Bedarf hinzu und wähle "Immer" statt "Erst fragen".
+
+macos.uicopy.privatewindowsunchecked = solstone kann private Fenster in { $value0 } nicht prüfen, deshalb erreichen sie dein Journal.
 
 macos.uicopy.turnedoffinsafari = ausgeschaltet in Safari
 

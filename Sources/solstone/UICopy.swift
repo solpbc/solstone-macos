@@ -491,8 +491,8 @@ public enum UICopy {
     public static let SETTINGS_TAB_UPDATES_DONE_A11Y = MacStrings.macos_desktop_shared_copy_settingstabupdatesdonea11y()
     public static let SETTINGS_ATTENTION_PERMISSIONS = MacStrings.macos_copy_settingsattentionpermissions()
     public static let SETTINGS_ATTENTION_PRIVATE_WINDOWS = MacStrings.macos_copy_settingsattentionprivatewindows()
-    public static func privateWindowsChecking(macOSMajor: Int) -> String {
-        MacStrings.macos_uicopy_checkingfor("\(Websites.accessibilityName(macOSMajor: macOSMajor))")
+    public static func privateWindowsChecking(macOS: OperatingSystemVersion) -> String {
+        MacStrings.macos_uicopy_checkingfor("\(Websites.accessibilityName(macOS: macOS))")
     }
     public static let SETTINGS_ATTENTION_JOURNAL = MacStrings.macos_copy_settingsattentionjournal()
     public static let SETTINGS_ATTENTION_UPDATE_AVAILABLE = MacStrings.macos_copy_settingsattentionupdateavailable()
@@ -744,26 +744,39 @@ public enum UICopy {
     public enum Websites {
         public static let DESCRIPTION_PARAGRAPH_1 = MacStrings.macos_uicopy_whileawebsiteyouleaveoutshowsinanysafarichrom()
         public static let HOW_THIS_WORKS = MacStrings.macos_ui_howthisworks()
-        public static func descriptionParagraph2(macOSMajor: Int) -> String {
-            MacStrings.macos_uicopy_tochecksolstonereadstheaddressofthepageeachsa("\(accessibilityName(macOSMajor: macOSMajor))")
+        public static func descriptionParagraph2(macOS: OperatingSystemVersion) -> String {
+            MacStrings.macos_uicopy_tochecksolstonereadstheaddressofthepageeachsa("\(accessibilityName(macOS: macOS))")
         }
         public static let LIMITS_DISCLOSURE = MacStrings.macos_uicopy_checkedinsafarichromeedgeandbravefirefoxother()
-        /// What System Settings calls this list on the owner's macOS.
-        public static func accessibilityName(macOSMajor: Int) -> String {
-            macOSMajor >= 27 ? MacStrings.macos_ui_devicecontrolanddata() : MacStrings.macos_ui_accessibility()
+        /// What System Settings calls the list solstone is allowed in, on the owner's macOS. Apple
+        /// renamed it in 27.0 and again in 27.3, where "Accessibility" is a different list.
+        public static func accessibilityName(macOS: OperatingSystemVersion) -> String {
+            switch (macOS.majorVersion, macOS.minorVersion) {
+            case (27, 3...), (28..., _): MacStrings.macos_ui_systemappprotectionoverride()
+            case (27, _): MacStrings.macos_ui_devicecontrolanddata()
+            default: MacStrings.macos_ui_accessibility()
+            }
         }
-        public static func accessibilityCaution(macOSMajor: Int) -> String {
-            MacStrings.macos_uicopy_toleavewebsitesoutsolstoneneedssoitcanreadwhi("\(accessibilityName(macOSMajor: macOSMajor))")
+        /// From macOS 27.3 nothing prompts and the list has no switch, so this says what to press,
+        /// in Apple's words. It asks for the browsers alone, not the whole mac. `nil` before 27.3.
+        /// - Parameter alreadyListed: solstone is in the list, and these browsers still need allowing there.
+        static func allowBrowsersHelp(macOS: OperatingSystemVersion, browsers: [PrivateBrowser], alreadyListed: Bool) -> String? {
+            guard (macOS.majorVersion, macOS.minorVersion) >= (27, 3), !browsers.isEmpty else { return nil }
+            let names = UICopy.formattedBrowserList(browsers)
+            return alreadyListed ? MacStrings.macos_uicopy_allowmorebrowsershelp(names) : MacStrings.macos_uicopy_allowbrowsershelp(names)
+        }
+        public static func accessibilityCaution(macOS: OperatingSystemVersion) -> String {
+            MacStrings.macos_uicopy_toleavewebsitesoutsolstoneneedssoitcanreadwhi("\(accessibilityName(macOS: macOS))")
         }
         public static let NOT_KEPT_OUT_YET = MacStrings.macos_uicopy_untilitsallowedthesewebsitesarentkeptoutofyou()
-        public static func errorNeedsAccessibility(macOSMajor: Int) -> String {
-            MacStrings.macos_uicopy_allowfirstsosolstonecantellwhichwebsiteawindo("\(accessibilityName(macOSMajor: macOSMajor))")
+        public static func errorNeedsAccessibility(macOS: OperatingSystemVersion) -> String {
+            MacStrings.macos_uicopy_allowfirstsosolstonecantellwhichwebsiteawindo("\(accessibilityName(macOS: macOS))")
         }
-        public static func activityAccessibilityHelp(macOSMajor: Int) -> String {
-            MacStrings.macos_uicopy_withactivitycanaddbrowseraddressestoyourjourn("\(accessibilityName(macOSMajor: macOSMajor))")
+        public static func activityAccessibilityHelp(macOS: OperatingSystemVersion) -> String {
+            MacStrings.macos_uicopy_withactivitycanaddbrowseraddressestoyourjourn("\(accessibilityName(macOS: macOS))")
         }
-        public static func activityAccessibilityOffInMacOS(macOSMajor: Int) -> String {
-            MacStrings.macos_ui_macoshasofffor("\(accessibilityName(macOSMajor: macOSMajor))")
+        public static func activityAccessibilityOffInMacOS(macOS: OperatingSystemVersion) -> String {
+            MacStrings.macos_ui_macoshasofffor("\(accessibilityName(macOS: macOS))")
         }
         public static let OPEN_SYSTEM_SETTINGS = MacStrings.macos_settings_opensystemsettings()
         public static func browserCaution(browser: String) -> String {

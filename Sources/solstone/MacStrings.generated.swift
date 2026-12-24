@@ -8579,6 +8579,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_ui_systemappprotectionoverride() -> String {
+        render("m6d61636f732e75692e73797374656d61707070726f74656374696f6e6f76657272696465", [])
+    }
+
+    @usableFromInline
     static func macos_ui_devicecontrolanddata() -> String {
         render("m6d61636f732e75692e646576696365636f6e74726f6c616e6464617461", [])
     }
@@ -9096,6 +9101,21 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_uicopy_tochecksolstonereadstheaddressofthepageeachsa(_ value0: String) -> String {
         render("m6d61636f732e7569636f70792e746f636865636b736f6c73746f6e657265616473746865616464726573736f6674686570616765656163687361", [value0])
+    }
+
+    @usableFromInline
+    static func macos_uicopy_allowbrowsershelp(_ value0: String) -> String {
+        render("m6d61636f732e7569636f70792e616c6c6f7762726f777365727368656c70", [value0])
+    }
+
+    @usableFromInline
+    static func macos_uicopy_allowmorebrowsershelp(_ value0: String) -> String {
+        render("m6d61636f732e7569636f70792e616c6c6f776d6f726562726f777365727368656c70", [value0])
+    }
+
+    @usableFromInline
+    static func macos_uicopy_privatewindowsunchecked(_ value0: String) -> String {
+        render("m6d61636f732e7569636f70792e7072697661746577696e646f7773756e636865636b6564", [value0])
     }
 
     @usableFromInline

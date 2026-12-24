@@ -2934,7 +2934,7 @@ código-fonte: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e6773766965772e63616c63756c6174696e67</key>
 	<string>calculando</string>
 	<key>m6d61636f732e73657474696e6773766965772e636865636b65646f6e73616661726932376368726f6d6531353465646765313534616e64627261766531393673</key>
-	<string>verificado no Safari 27, no Chrome 154, no Edge 154 e no Brave 1.96 em inglês; uma atualização do navegador ou outro idioma pode mudar um título, e então uma janela privada ali pode chegar ao seu diário. uma janela nova desses navegadores fica de fora do seu diário por um momento enquanto é verificada. desativar isto interrompe as leituras; para remover o acesso também, desative o solstone nos Ajustes do Sistema, em Privacidade e Segurança, em ⁨%1$@⁩.</string>
+	<string>verificado no Safari 27, no Chrome 154, no Edge 154 e no Brave 1.96 em inglês; uma atualização do navegador ou outro idioma pode mudar um título, e então uma janela privada ali pode chegar ao seu diário. uma janela nova desses navegadores fica de fora do seu diário por um momento enquanto é verificada. desativar isto interrompe as leituras; para remover o acesso também, remova o solstone da lista ⁨%1$@⁩ nos Ajustes do Sistema, em Privacidade e Segurança.</string>
 	<key>m6d61636f732e73657474696e6773766965772e64697361626c656d6963726f70686f6e65</key>
 	<string>desativar o microfone</string>
 	<key>m6d61636f732e73657474696e6773766965772e706175736573637265656e616e64617564696f7768696c6570726f746563746564766964656f69736f6e736372</key>
@@ -3209,6 +3209,8 @@ para comandos do diário, escolha "abrir o terminal de administrador" no menu do
 	<string>não foi possível ler algo que o solstone for tmux deixou.</string>
 	<key>m6d61636f732e75692e7374617274696e67</key>
 	<string>iniciando…</string>
+	<key>m6d61636f732e75692e73797374656d61707070726f74656374696f6e6f76657272696465</key>
+	<string>"Ignorar Proteção do Sistema e dos Apps"</string>
 	<key>m6d61636f732e75692e74616b6573696e796f7572746d7578</key>
 	<string>recebe as suas sessões do tmux, e tudo isso entra no seu diário. precisa do tmux neste mac e funciona em qualquer sessão de terminal, inclusive quando você acessa este mac por SSH.</string>
 	<key>m6d61636f732e75692e7465726d696e616c</key>
@@ -3271,8 +3273,12 @@ para comandos do diário, escolha "abrir o terminal de administrador" no menu do
 	<string>o seu pareamento atual continua em uso. nada do que este mac guardou foi para aquele diário por este link.</string>
 	<key>m6d61636f732e75692e796f75726a6f75726e616c616c7265616479686173</key>
 	<string>o seu diário já tem um cofre chamado ⁨%1$@⁩ ⁨%2$@⁩⁨%3$@⁩. se você continuar, as alterações dos dois dispositivos entram no seu diário.</string>
+	<key>m6d61636f732e7569636f70792e616c6c6f7762726f777365727368656c70</key>
+	<string>nos Ajustes do Sistema, clique em +, escolha o solstone e depois "Escolher Apps". adicione ⁨%1$@⁩ e escolha "Sempre" em vez de "Perguntar Primeiro".</string>
 	<key>m6d61636f732e7569636f70792e616c6c6f776669727374736f736f6c73746f6e6563616e74656c6c7768696368776562736974656177696e646f</key>
 	<string>permita ⁨%1$@⁩ primeiro, para o solstone saber qual site uma janela mostra.</string>
+	<key>m6d61636f732e7569636f70792e616c6c6f776d6f726562726f777365727368656c70</key>
+	<string>nos Ajustes do Sistema, clique em ⓘ ao lado do solstone, adicione ⁨%1$@⁩ se necessário e escolha "Sempre" em vez de "Perguntar Primeiro".</string>
 	<key>m6d61636f732e7569636f70792e616e64</key>
 	<string>⁨%1$@⁩ e ⁨%2$@⁩</string>
 	<key>m6d61636f732e7569636f70792e6272617665</key>
@@ -3303,6 +3309,8 @@ para comandos do diário, escolha "abrir o terminal de administrador" no menu do
 	<string>microfone indisponível. a tela e o som do computador estão em execução.</string>
 	<key>m6d61636f732e7569636f70792e6e6f74636f6e6e6563746564796574</key>
 	<string>ainda sem conexão</string>
+	<key>m6d61636f732e7569636f70792e7072697661746577696e646f7773756e636865636b6564</key>
+	<string>⁨%1$@⁩: o solstone não consegue verificar as janelas privadas, então elas chegam ao seu diário.</string>
 	<key>m6d61636f732e7569636f70792e73616661726969736c6566746f75746f6677686174746865736f6c73746f6e6561707074616b6573696e66726f</key>
 	<string>o Safari fica de fora do que o app solstone recebe da sua tela</string>
 	<key>m6d61636f732e7569636f70792e7361666172696c6566746f75746f6673637265656e</key>

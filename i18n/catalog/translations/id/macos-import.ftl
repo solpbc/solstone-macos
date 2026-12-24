@@ -1844,7 +1844,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = nama yang dik
 
 macos.settingsview.calculating = menghitung
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = sudah diuji pada Safari 27, Chrome 154, Edge 154, dan Brave 1.96 berbahasa Inggris; pembaruan browser atau bahasa lain dapat mengubah judul, dan jendela pribadi di sana lalu dapat masuk ke jurnal Anda. jendela baru dari browser ini ditahan di luar jurnal Anda sebentar selagi diperiksa. menonaktifkan ini menghentikan pembacaan; untuk mencabut aksesnya juga, nonaktifkan solstone di Pengaturan Sistem, bagian Privasi & Keamanan, di{ $slot0 }{ $value0 }.
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = sudah diuji pada Safari 27, Chrome 154, Edge 154, dan Brave 1.96 berbahasa Inggris; pembaruan browser atau bahasa lain dapat mengubah judul, dan jendela pribadi di sana lalu dapat masuk ke jurnal Anda. jendela baru dari browser ini ditahan di luar jurnal Anda sebentar selagi diperiksa. menonaktifkan ini menghentikan pembacaan; untuk mencabut aksesnya juga, keluarkan solstone dari daftar{ $slot0 }{ $value0 } di Pengaturan Sistem, bagian Privasi & Keamanan.
 
 macos.settingsview.disablemicrophone = nonaktifkan mikrofon
 
@@ -1973,6 +1973,12 @@ macos.uicopy.thisjournallinkisntvalid = tautan jurnal ini tidak valid.
 macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = untuk memeriksa, solstone membaca alamat halaman yang ditampilkan setiap jendela Safari, Chrome, Edge, Brave, dan Firefox, dengan{ $slot0 }{ $value0 }, dan membandingkannya dengan daftar ini di Mac ini. alamat tersebut masuk ke aktivitas layar kecuali Anda menonaktifkan alamat browser. membaca alamat tersebut di Firefox mengaktifkan dukungan aksesibilitas bawaan Firefox, yang menggunakan sedikit lebih banyak memori dan tetap aktif hingga Anda menutup Firefox.
 
 macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = untuk mengecualikan situs web, solstone memerlukan{ $slot0 }{ $value0 }, agar dapat membaca situs web yang ditampilkan setiap jendela Safari, Chrome, Edge, Brave, dan Firefox. setelah izin itu diberikan, aktivitas layar juga menambahkan alamat browser ke jurnal Anda, kecuali untuk situs web yang Anda kecualikan. Anda dapat menonaktifkan alamat di bawah aktivitas layar.
+
+macos.uicopy.allowbrowsershelp = di Pengaturan Sistem, klik +, pilih solstone, lalu "Pilih App". tambahkan { $value0 }, lalu pilih "Selalu", bukan "Tanya Dulu".
+
+macos.uicopy.allowmorebrowsershelp = di Pengaturan Sistem, klik ⓘ di samping solstone, tambahkan { $value0 } jika belum ada, lalu pilih "Selalu", bukan "Tanya Dulu".
+
+macos.uicopy.privatewindowsunchecked = solstone tidak dapat memeriksa jendela pribadi di { $value0 }, jadi jendela itu masuk ke jurnal Anda.
 
 macos.uicopy.turnedoffinsafari = dinonaktifkan di Safari
 

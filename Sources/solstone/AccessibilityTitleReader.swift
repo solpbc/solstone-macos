@@ -23,6 +23,8 @@ protocol AccessibilityTitleReading: Sendable {
 /// Whether reads work is judged by doing one. `AXIsProcessTrusted()` was measured to stay stale in a
 /// running process in both directions on macOS 27 (still `true` after access was removed, still
 /// `false` after it was given), while real reads followed the switch within a second.
+/// From macOS 27.3 macOS is also asked about each app by name before it is read. Measured there, that
+/// answer followed each change within two seconds in a running process.
 struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
     enum Health: Equatable, Sendable {
         case working
@@ -34,6 +36,7 @@ struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
 
     /// Titles of every window of `pid`, keyed by window id. Empty when the process cannot be read.
     func titles(pid: pid_t) -> [CGWindowID: String] {
+        guard Self.mayRead(pid: pid) else { return [:] }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, Self.messagingTimeout)
         var value: CFTypeRef?
@@ -66,22 +69,124 @@ struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
         return error == .success ? .working : .notPermitted
     }
 
-    /// Raises the system's Accessibility prompt. Called only when the owner turns on the second
-    /// level of the private-window setting, never at install or first run.
+    /// Which browsers macOS lets solstone read. Before macOS 27.3 access was all or nothing, and one
+    /// read answers for every app. From 27.3 the owner can allow chosen apps instead, so each browser
+    /// on this mac is asked about. That is the same answer `mayRead` gives, so what settings says and
+    /// what is read can't disagree.
+    func browserAccess() -> BrowserAccess {
+        guard #available(macOS 27.3, *) else { return health() == .working ? .every : .none(listed: false) }
+        // The plain flag is true once any app is chosen there, even one still set to Ask First.
+        return .of(installed: PrivateBrowser.installed, listed: AXIsProcessTrusted(), canRead: canRead)
+    }
+
+    /// Whether macOS lets solstone read this app without asking the owner. Every read of another app
+    /// checks this first: from macOS 27.3, reading one set to Ask First puts up a prompt, and the
+    /// reads repeat every second or two. Before 27.3 there is nothing to check per app.
+    static func mayRead(pid: pid_t) -> Bool {
+        guard #available(macOS 27.3, *),
+              let bundleIdentifier = NSRunningApplication(processIdentifier: pid)?.bundleIdentifier else { return true }
+        return isAllowed(bundleIdentifier)
+    }
+
+    /// True for an app set to Always, and for every app when solstone may control the whole mac.
+    @available(macOS 27.3, *)
+    private static func isAllowed(_ bundleIdentifier: String) -> Bool {
+        AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionTargetBundleIdentifier as String: bundleIdentifier] as CFDictionary)
+    }
+
+    /// A running browser must also not refuse a read; a busy one is still allowed.
+    @available(macOS 27.3, *)
+    private func canRead(_ browser: PrivateBrowser) -> Bool {
+        guard Self.isAllowed(browser.bundleIdentifier) else { return false }
+        guard let running = NSRunningApplication.runningApplications(withBundleIdentifier: browser.bundleIdentifier).first else { return true }
+        let app = AXUIElementCreateApplication(running.processIdentifier)
+        AXUIElementSetMessagingTimeout(app, Self.messagingTimeout)
+        var value: CFTypeRef?
+        return AXUIElementCopyAttributeValue(app, kAXWindowsAttribute as CFString, &value) != .apiDisabled
+    }
+
+    /// Asks macOS for access. Called only when the owner turns on a setting that needs it, never at
+    /// install or first run. Through macOS 27.2 this raises the system's prompt. From 27.3 it raises
+    /// nothing and only puts solstone under + in that list, so the list is opened too, unless the
+    /// owner has already allowed enough.
     @MainActor
-    static func ask() {
+    static func ask(unless isEnough: @escaping @Sendable (BrowserAccess) -> Bool) {
+        request()
+        guard #available(macOS 27.3, *) else { return }
+        Task {
+            let enough = await Task.detached { isEnough(AccessibilityTitleReader().browserAccess()) }.value
+            if !enough { openList() }
+        }
+    }
+
+    @MainActor
+    private static func request() {
         // The value of `kAXTrustedCheckOptionPrompt`, which Swift 6 will not read as a global var.
         let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
         _ = AXIsProcessTrustedWithOptions(options)
-        Logger.capture.info("Asked for Accessibility access for the private-window setting")
+        Logger.capture.info("Asked for Accessibility access")
     }
 
-    /// The Accessibility list in System Settings (named Device Control and Data Access on macOS 27).
+    /// Asks and opens the list, whatever the macOS version.
+    @MainActor
+    static func askInSystemSettings() {
+        request()
+        openList()
+    }
+
+    /// Opens the list solstone is allowed in. From macOS 27.3 it asks first, because the list offers
+    /// solstone under + only after it has asked.
     @MainActor
     static func openSystemSettings() {
+        if #available(macOS 27.3, *) { request() }
+        openList()
+    }
+
+    /// `UICopy.Websites.accessibilityName` is what this list is called. The link kept its name when
+    /// the list was renamed. The separate Accessibility list in macOS 27.3 is for assistive apps.
+    @MainActor
+    private static func openList() {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
             NSWorkspace.shared.open(url)
         }
+    }
+}
+
+/// How many of this mac's browsers macOS lets solstone read.
+enum BrowserAccess: Equatable, Sendable {
+    /// `listed`: solstone is already in the list with an app chosen, but none it can read yet.
+    case none(listed: Bool)
+    /// Some of them. Enough to leave websites out: a browser that can't be read stays out of the
+    /// screen while a website is left out.
+    case some(missing: [PrivateBrowser])
+    case every
+
+    /// Whether every browser whose private windows are told apart this way can be read. The
+    /// private-window setting needs that, because an unread window there is let in after a moment.
+    var coversPrivateWindows: Bool {
+        switch self {
+        case .none: false
+        case .some(let missing): PrivateBrowser.accessibilityBrowsers.allSatisfy { !missing.contains($0) }
+        case .every: true
+        }
+    }
+
+    /// The browsers that can't be read while others can. Empty when none can.
+    var missing: [PrivateBrowser] {
+        if case .some(let missing) = self { return missing }
+        return []
+    }
+
+    /// Whether any browser can be read, which is what leaving websites out and activity need.
+    var readsAny: Bool {
+        if case .none = self { return false }
+        return true
+    }
+
+    static func of(installed: [PrivateBrowser], listed: Bool, canRead: (PrivateBrowser) -> Bool) -> Self {
+        let missing = installed.filter { !canRead($0) }
+        guard missing.count < installed.count else { return .none(listed: listed) }
+        return missing.isEmpty ? .every : .some(missing: missing)
     }
 }
 

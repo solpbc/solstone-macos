@@ -1,0 +1,21 @@
+{
+  "description": "in System Settings, click +, choose solstone, then Choose Apps. add {browsers}, and choose Always instead of Ask First.",
+  "context": "Shown on macOS 27.3 and later beside the button that opens the System & App Protection Override list. value0 is one or more browser names. Choose Apps, Always and Ask First are Apple's button names there; use Apple's own in each language. Shown by Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "value0",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 600,
+  "source_revision": "1bda5e654c4af206f11634f0262c20c515e9b42f7fda1ad1ff5c54c7d88f162c",
+  "risk": "routine",
+  "auto_merge": true
+}

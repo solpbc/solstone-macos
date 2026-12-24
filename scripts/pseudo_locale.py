@@ -224,6 +224,7 @@ REQUIRED_SCENARIOS = frozenset({
     "branch.updates.journal",
     "branch.websites.macos15",
     "branch.websites.macos27",
+    "branch.websites.macos273",
 })
 
 BRACKET_RE = re.compile(r"⟦[^⟦⟧]*⟧")

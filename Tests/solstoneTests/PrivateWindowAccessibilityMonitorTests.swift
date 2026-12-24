@@ -8,9 +8,28 @@ import SolstoneCore
 import UpdateKit
 @testable import solstone
 
+extension PrivateWindowAccessibilityMonitor {
+    /// All or nothing, as before macOS 27.3.
+    convenience init(readWorks: @escaping @Sendable () async -> Bool, scheduler: PermissionPollScheduler) {
+        self.init(readAccess: { await readWorks() ? .every : .none(listed: false) }, scheduler: scheduler)
+    }
+}
+
 @Suite("Private-window Accessibility monitor")
 @MainActor
 struct PrivateWindowAccessibilityMonitorTests {
+    /// Leaving websites out works with some browsers allowed. Private windows don't claim to be on.
+    @Test func someBrowsersAllowedIsEnoughForWebsitesOnly() async {
+        let polling = ManualAccessibilityPolling()
+        let monitor = PrivateWindowAccessibilityMonitor(readAccess: { .some(missing: [.edge]) }, scheduler: polling.scheduler)
+        monitor.setInterests(privateWindows: true, sites: true)
+        await polling.passes[0]()
+        #expect(monitor.lastReadWorks == true)
+        #expect(monitor.state == .notWorking)
+        #expect(monitor.needsAttention)
+        monitor.stop()
+    }
+
     @Test func disabledDoesNotScheduleOrRead() async {
         let polling = ManualAccessibilityPolling()
         let reader = AccessibilitySampleReader(false)

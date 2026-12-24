@@ -857,7 +857,7 @@ struct SettingsView: View {
                     appState.updateConfig(config)
                 }
             ))
-            Text(MacStrings.macos_settingsview_addsappnameswindowtitlesandactiveoridletimeto("\(UICopy.Websites.accessibilityName(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion))"))
+            Text(MacStrings.macos_settingsview_addsappnameswindowtitlesandactiveoridletimeto("\(UICopy.Websites.accessibilityName(macOS: ProcessInfo.processInfo.operatingSystemVersion))"))
                 .font(.subheadline).foregroundStyle(.secondary)
             if appState.config.isActivityEnabled {
                 Toggle(MacStrings.macos_settings_keepactivityonwhilepaused(), isOn: Binding(
@@ -885,7 +885,7 @@ struct SettingsView: View {
                 ))
                 Text(MacStrings.macos_settings_addressesincludethesiteandpathwithout())
                     .font(.subheadline).foregroundStyle(.secondary)
-                Toggle(MacStrings.macos_settingsview_allowforactivity("\(UICopy.Websites.accessibilityName(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion))"), isOn: Binding(
+                Toggle(MacStrings.macos_settingsview_allowforactivity("\(UICopy.Websites.accessibilityName(macOS: ProcessInfo.processInfo.operatingSystemVersion))"), isOn: Binding(
                     get: { appState.config.activityAccessibilityEnabled && !appState.activityAccessibilityOffInMacOS },
                     set: { enabled in
                         if enabled && appState.activityAccessibilityOffInMacOS {
@@ -895,17 +895,19 @@ struct SettingsView: View {
                         var config = appState.config; config.activityAccessibilityEnabled = enabled
                         appState.updateConfig(config)
                         if enabled {
-                            _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
+                            AccessibilityTitleReader.ask(unless: { $0.readsAny })
                         }
                     }
                 ))
                 .accessibilityIdentifier(AXID.Settings.Sources.activityAccessibility)
-                Text(UICopy.Websites.activityAccessibilityHelp(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion))
+                Text(UICopy.Websites.activityAccessibilityHelp(macOS: ProcessInfo.processInfo.operatingSystemVersion))
                     .font(.subheadline).foregroundStyle(.secondary)
                 if appState.activityAccessibilityOffInMacOS {
-                    Text(UICopy.Websites.activityAccessibilityOffInMacOS(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion))
+                    Text(UICopy.Websites.activityAccessibilityOffInMacOS(macOS: ProcessInfo.processInfo.operatingSystemVersion))
                         .font(.subheadline)
                         .accessibilityIdentifier(AXID.Settings.Sources.activityAccessibilityOff)
+                    allowBrowsersHelp(PrivateBrowser.installed)
+                        .font(.subheadline)
                     Button(UICopy.Websites.OPEN_SYSTEM_SETTINGS) { appState.askForAccessibility() }
                         .accessibilityIdentifier(AXID.Settings.Sources.activityAccessibilityOpenSettings)
                 }
@@ -3722,7 +3724,10 @@ struct SettingsView: View {
                 // the reason and the one button that changes it.
                 if appState.websitesNeedAccessibility {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(UICopy.Websites.accessibilityCaution(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion))
+                        Text(UICopy.Websites.accessibilityCaution(macOS: ProcessInfo.processInfo.operatingSystemVersion))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        allowBrowsersHelp(PrivateBrowser.installed)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         Button(UICopy.Websites.OPEN_SYSTEM_SETTINGS) {
@@ -3740,10 +3745,17 @@ struct SettingsView: View {
                 }
 
                 ForEach(appState.cautionedBrowsers, id: \.self) { browser in
-                    Text(UICopy.Websites.browserCaution(browser: browser))
+                    Text(UICopy.Websites.browserCaution(browser: UICopy.formattedBrowserList([browser])))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier(AXID.Settings.Privacy.websiteBrowserCaution)
+                    if missingBrowsers.contains(browser) {
+                        allowBrowsersHelp([browser])
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Button(UICopy.Websites.OPEN_SYSTEM_SETTINGS) { AccessibilityTitleReader.openSystemSettings() }
+                            .accessibilityIdentifier(AXID.Settings.Privacy.websiteBrowserOpenSettings)
+                    }
                 }
 
                 if appState.config.excludedSites.isEmpty {
@@ -3795,7 +3807,7 @@ struct SettingsView: View {
 
                 DisclosureGroup(UICopy.Websites.HOW_THIS_WORKS) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(UICopy.Websites.descriptionParagraph2(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion))
+                        Text(UICopy.Websites.descriptionParagraph2(macOS: ProcessInfo.processInfo.operatingSystemVersion))
                         Text(UICopy.Websites.LIMITS_DISCLOSURE)
                     }
                     .font(.caption)
@@ -3888,13 +3900,13 @@ struct SettingsView: View {
                         .disabled(!appState.config.excludePrivateBrowsing)
                         .focused($privateWindowKeyboardFocused)
                         .accessibilityFocused($privateWindowAccessibilityFocused)
-                        .accessibilityHint(MacStrings.macos_settingsview_turningthisonasksforsolstoneusesittoreadthese("\(UICopy.Websites.accessibilityName(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion))"))
+                        .accessibilityHint(MacStrings.macos_settingsview_turningthisonasksforsolstoneusesittoreadthese("\(UICopy.Websites.accessibilityName(macOS: ProcessInfo.processInfo.operatingSystemVersion))"))
                         .accessibilityIdentifier(AXID.Settings.Privacy.privateBrowsingAccessibility)
-                    Text(Self.privateWindowAccessibilityExplanation(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion))
+                    Text(Self.privateWindowAccessibilityExplanation(macOS: ProcessInfo.processInfo.operatingSystemVersion))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     DisclosureGroup(MacStrings.macos_settings_details()) {
-                        Text(MacStrings.macos_settingsview_checkedonsafari27chrome154edge154andbrave196s("\(UICopy.Websites.accessibilityName(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion))"))
+                        Text(MacStrings.macos_settingsview_checkedonsafari27chrome154edge154andbrave196s("\(UICopy.Websites.accessibilityName(macOS: ProcessInfo.processInfo.operatingSystemVersion))"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -3933,16 +3945,53 @@ struct SettingsView: View {
     }
 
 
-    static func privateWindowAccessibilityExplanation(macOSMajor: Int) -> String {
-        MacStrings.macos_settingsview_thisneedssolstoneusesittoreadthewindowtitlest("\(UICopy.Websites.accessibilityName(macOSMajor: macOSMajor))")
+    static func privateWindowAccessibilityExplanation(macOS: OperatingSystemVersion) -> String {
+        MacStrings.macos_settingsview_thisneedssolstoneusesittoreadthewindowtitlest("\(UICopy.Websites.accessibilityName(macOS: macOS))")
+    }
+
+    static var privateWindowBrowsersToAllow: [PrivateBrowser] {
+        PrivateBrowser.installed.filter { PrivateBrowser.accessibilityBrowsers.contains($0) }
+    }
+
+    /// Shown beside a button that opens the list, on the macOS versions where the list needs it.
+    /// Names only the browsers still missing once some are allowed.
+    @ViewBuilder
+    func allowBrowsersHelp(_ browsers: [PrivateBrowser]) -> some View {
+        let missing = missingBrowsers
+        let listed = appState.privateWindowAccessibilityMonitor.lastAccess == BrowserAccess.none(listed: true)
+        if let help = UICopy.Websites.allowBrowsersHelp(
+            macOS: ProcessInfo.processInfo.operatingSystemVersion,
+            browsers: missing.isEmpty ? browsers : browsers.filter(missing.contains),
+            alreadyListed: listed || !missing.isEmpty
+        ) {
+            Text(help)
+        }
+    }
+
+    /// The browsers macOS doesn't let solstone read while it lets it read others. Otherwise empty.
+    var missingBrowsers: [PrivateBrowser] {
+        appState.privateWindowAccessibilityMonitor.lastAccess?.missing ?? []
     }
 
     @ViewBuilder
     var privateWindowAccessibilityStatus: some View {
+        let unchecked = missingBrowsers.filter { PrivateBrowser.accessibilityBrowsers.contains($0) }
         VStack(alignment: .leading, spacing: 6) {
             switch privateWindowAccessibilityState {
+            // Some browsers are allowed, so only the others' private windows reach the journal.
+            case .waiting where !unchecked.isEmpty, .notWorking where !unchecked.isEmpty:
+                Label {
+                    Text(MacStrings.macos_uicopy_privatewindowsunchecked(UICopy.formattedBrowserList(unchecked)))
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle").foregroundStyle(.orange)
+                }
+                .font(.caption)
+                allowBrowsersHelp(unchecked)
+                    .font(.caption)
+                Button(MacStrings.macos_settings_opensystemsettings()) { AccessibilityTitleReader.openSystemSettings() }
+                    .accessibilityIdentifier(AXID.Settings.Privacy.privateBrowsingAccessibilityOpenSettings)
             case .checking:
-                Label(UICopy.privateWindowsChecking(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion), systemImage: "hourglass")
+                Label(UICopy.privateWindowsChecking(macOS: ProcessInfo.processInfo.operatingSystemVersion), systemImage: "hourglass")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             case .waiting:
@@ -3951,11 +4000,13 @@ struct SettingsView: View {
                         .font(.caption)
                 }
                 Label {
-                    Text(MacStrings.macos_settingsview_waitingforallowsolstoneinsystemsettingsitasks("\(UICopy.Websites.accessibilityName(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion))"))
+                    Text(MacStrings.macos_settingsview_waitingforallowsolstoneinsystemsettingsitasks("\(UICopy.Websites.accessibilityName(macOS: ProcessInfo.processInfo.operatingSystemVersion))"))
                 } icon: {
                     Image(systemName: "hourglass").foregroundStyle(.secondary)
                 }
                 .font(.caption)
+                allowBrowsersHelp(Self.privateWindowBrowsersToAllow)
+                    .font(.caption)
                 HStack {
                     Button(MacStrings.macos_settings_opensystemsettings()) { AccessibilityTitleReader.openSystemSettings() }
                         .accessibilityIdentifier(AXID.Settings.Privacy.privateBrowsingAccessibilityOpenSettings)
@@ -3978,6 +4029,8 @@ struct SettingsView: View {
                 }
                 .font(.caption)
                 Text(MacStrings.macos_settings_theirprivatewindowsreachyourjournal())
+                    .font(.caption)
+                allowBrowsersHelp(Self.privateWindowBrowsersToAllow)
                     .font(.caption)
                 HStack {
                     Button(MacStrings.macos_settings_opensystemsettings()) { AccessibilityTitleReader.openSystemSettings() }

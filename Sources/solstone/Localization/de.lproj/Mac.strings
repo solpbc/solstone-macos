@@ -2934,7 +2934,7 @@ Quelle: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e6773766965772e63616c63756c6174696e67</key>
 	<string>wird berechnet</string>
 	<key>m6d61636f732e73657474696e6773766965772e636865636b65646f6e73616661726932376368726f6d6531353465646765313534616e64627261766531393673</key>
-	<string>geprüft unter Safari 27, Chrome 154, Edge 154 und Brave 1.96 auf Englisch; ein Browser-Update oder eine andere Sprache kann einen Titel ändern, und dann kann dort ein privates Fenster dein Journal erreichen. ein neues Fenster dieser Browser wird einen Moment aus deinem Journal ferngehalten, während es geprüft wird. das Ausschalten beendet das Lesen; um auch den Zugriff zu entfernen, schalte solstone in den Systemeinstellungen unter Datenschutz &amp; Sicherheit aus, in ⁨%1$@⁩.</string>
+	<string>geprüft unter Safari 27, Chrome 154, Edge 154 und Brave 1.96 auf Englisch; ein Browser-Update oder eine andere Sprache kann einen Titel ändern, und dann kann dort ein privates Fenster dein Journal erreichen. ein neues Fenster dieser Browser wird einen Moment aus deinem Journal ferngehalten, während es geprüft wird. das Ausschalten beendet das Lesen; um solstone auch den Zugriff zu entziehen, entferne die App in den Systemeinstellungen unter Datenschutz &amp; Sicherheit aus der Liste ⁨%1$@⁩.</string>
 	<key>m6d61636f732e73657474696e6773766965772e64697361626c656d6963726f70686f6e65</key>
 	<string>Mikrofon deaktivieren</string>
 	<key>m6d61636f732e73657474696e6773766965772e706175736573637265656e616e64617564696f7768696c6570726f746563746564766964656f69736f6e736372</key>
@@ -3209,6 +3209,8 @@ für Befehle des Journals wähle "Admin-Terminal öffnen" im Menü der Journal-A
 	<string>etwas, das solstone für tmux zurückgelassen hat, ließ sich nicht lesen.</string>
 	<key>m6d61636f732e75692e7374617274696e67</key>
 	<string>wird gestartet…</string>
+	<key>m6d61636f732e75692e73797374656d61707070726f74656374696f6e6f76657272696465</key>
+	<string>Umgehen von Schutzfunktionen für System und Apps</string>
 	<key>m6d61636f732e75692e74616b6573696e796f7572746d7578</key>
 	<string>nimmt deine tmux-Sitzungen entgegen, und all das geht in dein Journal. braucht tmux auf diesem Mac und funktioniert in jeder Terminalsitzung, auch wenn du per SSH auf diesen Mac kommst.</string>
 	<key>m6d61636f732e75692e7465726d696e616c</key>
@@ -3271,8 +3273,12 @@ für Befehle des Journals wähle "Admin-Terminal öffnen" im Menü der Journal-A
 	<string>deine aktuelle Kopplung bleibt in Benutzung. nichts, was dieser Mac behalten hat, ging durch diesen Link an jenes Journal.</string>
 	<key>m6d61636f732e75692e796f75726a6f75726e616c616c7265616479686173</key>
 	<string>dein Journal hat schon einen Vault namens ⁨%1$@⁩ ⁨%2$@⁩⁨%3$@⁩. wenn du fortfährst, gehen Änderungen von beiden Geräten in dein Journal.</string>
+	<key>m6d61636f732e7569636f70792e616c6c6f7762726f777365727368656c70</key>
+	<string>klicke in den Systemeinstellungen auf +, wähle solstone und dann "Apps". füge ⁨%1$@⁩ hinzu und wähle "Immer" statt "Erst fragen".</string>
 	<key>m6d61636f732e7569636f70792e616c6c6f776669727374736f736f6c73746f6e6563616e74656c6c7768696368776562736974656177696e646f</key>
 	<string>erlaube ⁨%1$@⁩ zuerst, damit solstone erkennen kann, welche Website ein Fenster zeigt.</string>
+	<key>m6d61636f732e7569636f70792e616c6c6f776d6f726562726f777365727368656c70</key>
+	<string>klicke in den Systemeinstellungen neben solstone auf ⓘ, füge ⁨%1$@⁩ bei Bedarf hinzu und wähle "Immer" statt "Erst fragen".</string>
 	<key>m6d61636f732e7569636f70792e616e64</key>
 	<string>⁨%1$@⁩ und ⁨%2$@⁩</string>
 	<key>m6d61636f732e7569636f70792e6272617665</key>
@@ -3303,6 +3309,8 @@ für Befehle des Journals wähle "Admin-Terminal öffnen" im Menü der Journal-A
 	<string>Mikrofon nicht verfügbar. Bildschirm und Computerton laufen.</string>
 	<key>m6d61636f732e7569636f70792e6e6f74636f6e6e6563746564796574</key>
 	<string>noch nicht verbunden</string>
+	<key>m6d61636f732e7569636f70792e7072697661746577696e646f7773756e636865636b6564</key>
+	<string>solstone kann private Fenster in ⁨%1$@⁩ nicht prüfen, deshalb erreichen sie dein Journal.</string>
 	<key>m6d61636f732e7569636f70792e73616661726969736c6566746f75746f6677686174746865736f6c73746f6e6561707074616b6573696e66726f</key>
 	<string>Safari ist ausgelassen aus dem, was die solstone-App von deinem Bildschirm entgegennimmt</string>
 	<key>m6d61636f732e7569636f70792e7361666172696c6566746f75746f6673637265656e</key>

@@ -1490,7 +1490,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = ရိုက�
 
 macos.settingsview.calculating = တွက်ချက်နေသည်
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = အင်္ဂလိပ်ဘာသာ သတ်မှတ်ထားသည့် Safari 27၊ Chrome 154၊ Edge 154 နှင့် Brave 1.96 တို့တွင် စစ်ဆေးထားသည်။ ဘရောက်ဇာ အပ်ဒိတ် သို့မဟုတ် ဘာသာစကား ပြောင်းလျှင် ခေါင်းစဉ် ပြောင်းနိုင်၍ ထိုဘရောက်ဇာ၏ သီးသန့်ဝင်းဒိုး ဂျာနယ်ထဲ ရောက်နိုင်သည်။ ဘရောက်ဇာများမှ ဝင်းဒိုးအသစ်ကို စစ်နေစဉ် ဂျာနယ်ထဲမှ ခဏ ချန်ထားသည်။ ယင်းကို ပိတ်လျှင် ဖတ်ခြင်း ရပ်သွားသည်။ အသုံးပြုခွင့်ကိုပါ ရုပ်သိမ်းရန် System Settings ထဲရှိ Privacy & Security ရှိ{ $slot0 }{ $value0 } တွင် solstone ကို ပိတ်ပါ။
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = အင်္ဂလိပ်ဘာသာ သတ်မှတ်ထားသည့် Safari 27၊ Chrome 154၊ Edge 154 နှင့် Brave 1.96 တို့တွင် စစ်ဆေးထားသည်။ ဘရောက်ဇာ အပ်ဒိတ် သို့မဟုတ် ဘာသာစကား ပြောင်းလျှင် ခေါင်းစဉ် ပြောင်းနိုင်၍ ထိုဘရောက်ဇာ၏ သီးသန့်ဝင်းဒိုး ဂျာနယ်ထဲ ရောက်နိုင်သည်။ ဘရောက်ဇာများမှ ဝင်းဒိုးအသစ်ကို စစ်နေစဉ် ဂျာနယ်ထဲမှ ခဏ ချန်ထားသည်။ ယင်းကို ပိတ်လျှင် ဖတ်ခြင်း ရပ်သွားသည်။ အသုံးပြုခွင့်ကိုပါ ရုပ်သိမ်းရန် System Settings ထဲရှိ Privacy & Security ရှိ{ $slot0 }{ $value0 } စာရင်းမှ solstone ကို ဖယ်ရှားပါ။
 
 macos.settingsview.disablemicrophone = မိုက်ခရိုဖုန်း ပိတ်ထား
 
@@ -1601,6 +1601,8 @@ macos.ui.connecting = ချိတ်ဆက်နေသည်
 macos.ui.couldntopenyour = ဂျာနယ်ကို ဘရောက်ဇာထဲတွင် ဖွင့်မရပါ။ ထပ်စမ်းပါ။
 
 macos.ui.devicecontrolanddata = Device Control and Data Access
+
+macos.ui.systemappprotectionoverride = System & App Protection Override
 
 macos.ui.diagnostics = အခြေအနေစစ်ဆေးချက်များ
 
@@ -1797,6 +1799,12 @@ macos.uicopy.thisjournallinkisntvalid = ဤဂျာနယ်လင့်ခ် 
 macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = စစ်ဆေးရန် solstone က{ $slot0 }{ $value0 } ဖြင့် Safari၊ Chrome၊ Edge၊ Brave နှင့် Firefox ဝင်းဒိုးတစ်ခုချင်းစီက ပြသည့် စာမျက်နှာလိပ်စာကို ဖတ်ပြီး ဤ mac ပေါ်ရှိ ဤစာရင်းနှင့် တိုက်စစ်သည်။ ဘရောက်ဇာလိပ်စာများကို မပိတ်လျှင် လိပ်စာသည် မျက်နှာပြင်အသုံးပြုမှုထဲ ရောက်သည်။ Firefox တွင် ထိုလိပ်စာများကို ဖတ်ခြင်းက Firefox ၏ ကိုယ်ပိုင် အသုံးပြုရလွယ်ကူရေးစနစ်ကို ဖွင့်သည်။ ထိုစနစ်က မမ်မိုရီ အနည်းငယ် ပိုသုံးပြီး Firefox မှ မထွက်မချင်း ဖွင့်ထားမည်။
 
 macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = ဝဘ်ဆိုက်များ ချန်ထားရန် solstone က{ $slot0 }{ $value0 } လိုသည်။ ထို့နောက် Safari၊ Chrome၊ Edge၊ Brave နှင့် Firefox ဝင်းဒိုးတစ်ခုချင်းစီက မည်သည့်ဝဘ်ဆိုက် ပြနေသည်ကို ဖတ်နိုင်မည်။ ခွင့်ပြုပြီးပါက ချန်ထားသည့် ဝဘ်ဆိုက်များမှလွဲ၍ မျက်နှာပြင်အသုံးပြုမှုက ဘရောက်ဇာလိပ်စာများကို ဂျာနယ်ထဲ ထည့်သည်။ မျက်နှာပြင်အသုံးပြုမှုထဲတွင် လိပ်စာများကို ပိတ်နိုင်သည်။
+
+macos.uicopy.allowbrowsershelp = System Settings တွင် + ကို နှိပ်ပါ။ solstone ကို ရွေးပြီး "Choose Apps" ကို နှိပ်ပါ။ { $value0 } ကို ထည့်ပြီး "Ask First" အစား "Always" ကို ရွေးပါ။
+
+macos.uicopy.allowmorebrowsershelp = System Settings တွင် solstone ဘေးရှိ ⓘ ကို နှိပ်ပါ။ လိုအပ်လျှင် { $value0 } ကို ထည့်ပါ။ "Ask First" အစား "Always" ကို ရွေးပါ။
+
+macos.uicopy.privatewindowsunchecked = solstone က { $value0 } ရှိ သီးသန့်ဝင်းဒိုးများကို မစစ်ဆေးနိုင်သဖြင့် ၎င်းတို့ ဂျာနယ်ထဲ ရောက်သည်။
 
 macos.uicopy.turnedoffinsafari = Safari တွင် ပိတ်ထားသည်
 

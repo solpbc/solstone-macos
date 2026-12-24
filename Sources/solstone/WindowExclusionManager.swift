@@ -365,8 +365,9 @@ final class WindowExclusionManager {
         }
         let reader = self.reader
         if readsAccessibilityTitles && settings.excludePrivateBrowsing {
-            let health = await Task.detached { reader.health() }.value
-            settings.accessibilityTitlesWorking = health == .working
+            let access = await Task.detached { reader.browserAccess() }.value
+            settings.accessibilityTitlesWorking = access.readsAny
+            settings.unreadableBrowsers = Set(access.missing)
         } else {
             settings.accessibilityTitlesWorking = false
         }

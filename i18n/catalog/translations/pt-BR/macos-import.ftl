@@ -1962,7 +1962,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = um nome digit
 
 macos.settingsview.calculating = calculando
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = verificado no Safari 27, no Chrome 154, no Edge 154 e no Brave 1.96 em inglês; uma atualização do navegador ou outro idioma pode mudar um título, e então uma janela privada ali pode chegar ao seu diário. uma janela nova desses navegadores fica de fora do seu diário por um momento enquanto é verificada. desativar isto interrompe as leituras; para remover o acesso também, desative o solstone nos Ajustes do Sistema, em Privacidade e Segurança, em{ $slot0 }{ $value0 }.
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = verificado no Safari 27, no Chrome 154, no Edge 154 e no Brave 1.96 em inglês; uma atualização do navegador ou outro idioma pode mudar um título, e então uma janela privada ali pode chegar ao seu diário. uma janela nova desses navegadores fica de fora do seu diário por um momento enquanto é verificada. desativar isto interrompe as leituras; para remover o acesso também, remova o solstone da lista{ $slot0 }{ $value0 } nos Ajustes do Sistema, em Privacidade e Segurança.
 
 macos.settingsview.disablemicrophone = desativar o microfone
 
@@ -2093,6 +2093,12 @@ macos.uicopy.thisjournallinkisntvalid = este link do diário não é válido.
 macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = para verificar, o solstone lê o endereço da página que cada janela do Safari, do Chrome, do Edge, do Brave e do Firefox mostra, com{ $slot0 }{ $value0 }, e compara com esta lista neste mac. o endereço vai para a atividade na tela, a menos que você desative os endereços de navegador. ler esses endereços no Firefox ativa o suporte de acessibilidade do próprio Firefox, que usa um pouco mais de memória e continua ativado até você encerrar o Firefox.
 
 macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = para deixar sites de fora, o solstone precisa de{ $slot0 }{ $value0 }, para ler qual site cada janela do Safari, do Chrome, do Edge, do Brave e do Firefox mostra. quando é permitido, a atividade na tela também adiciona endereços de navegador ao seu diário, exceto os dos sites que você deixa de fora. você pode desativar os endereços em atividade na tela.
+
+macos.uicopy.allowbrowsershelp = nos Ajustes do Sistema, clique em +, escolha o solstone e depois "Escolher Apps". adicione { $value0 } e escolha "Sempre" em vez de "Perguntar Primeiro".
+
+macos.uicopy.allowmorebrowsershelp = nos Ajustes do Sistema, clique em ⓘ ao lado do solstone, adicione { $value0 } se necessário e escolha "Sempre" em vez de "Perguntar Primeiro".
+
+macos.uicopy.privatewindowsunchecked = { $value0 }: o solstone não consegue verificar as janelas privadas, então elas chegam ao seu diário.
 
 macos.uicopy.turnedoffinsafari = desativada no Safari
 

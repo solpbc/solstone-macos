@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- on macOS 27.3 and later, the solstone app on your mac now calls the list it needs in System Settings by its new name (System & App Protection Override) and says what to click there. you can allow only the browsers solstone names, and leaving out websites and private windows now works with that.
 - in the solstone app on your mac, lines that count things now read right when there is only one, such as "1 of 1 note in your journal".
 - in languages other than English, lines that count things in the solstone app on your mac, such as how many folders are on or how long a pause has left, now use the right form when there is only one.
 - in languages other than English, the note that a folder overlaps with another folder, your Obsidian vault or your screenshots folder now reads right.

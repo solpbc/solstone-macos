@@ -75,7 +75,7 @@ struct SiteExclusionConfigTests {
 
         #expect(state.websitesNeedAccessibility)
         let error = await state.addExcludedSite("bank.com")
-        #expect(error == UICopy.Websites.errorNeedsAccessibility(macOSMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion))
+        #expect(error == UICopy.Websites.errorNeedsAccessibility(macOS: ProcessInfo.processInfo.operatingSystemVersion))
         #expect(state.config.excludedSites.isEmpty)
         #expect(promptCalled.withLock { $0 } == 0)
 

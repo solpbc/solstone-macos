@@ -1490,7 +1490,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = un nombre esc
 
 macos.settingsview.calculating = calculando
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = se revisó en Safari 27, Chrome 154, Edge 154 y Brave 1.96 configurados en inglés. una actualización o un cambio de idioma del navegador puede cambiar el título de una ventana. en ese caso, una ventana privada puede llegar a tu diario. las ventanas nuevas de estos navegadores quedan fuera de tu diario un momento mientras se revisan. si desactivas esta opción, se dejan de leer los títulos. para revocar también el acceso, desactiva solstone en Configuración del Sistema → Privacidad y seguridad →{ $slot0 }{ $value0 }.
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = se revisó en Safari 27, Chrome 154, Edge 154 y Brave 1.96 configurados en inglés. una actualización o un cambio de idioma del navegador puede cambiar el título de una ventana. en ese caso, una ventana privada puede llegar a tu diario. las ventanas nuevas de estos navegadores quedan fuera de tu diario un momento mientras se revisan. si desactivas esta opción, se dejan de leer los títulos. para revocar también el acceso, quita solstone de la lista en Configuración del Sistema → Privacidad y seguridad →{ $slot0 }{ $value0 }.
 
 macos.settingsview.disablemicrophone = desactivar el micrófono
 
@@ -1601,6 +1601,8 @@ macos.ui.connecting = conectando
 macos.ui.couldntopenyour = no se pudo abrir tu diario en tu navegador. vuelve a intentarlo.
 
 macos.ui.devicecontrolanddata = Control de dispositivos y acceso a los datos
+
+macos.ui.systemappprotectionoverride = "Anular protección del sistema y de las apps"
 
 macos.ui.diagnostics = diagnósticos
 
@@ -1797,6 +1799,12 @@ macos.uicopy.thisjournallinkisntvalid = este enlace del diario no es válido.
 macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = para revisar, solstone usa{ $slot0 }{ $value0 } para leer la dirección de la página que muestra cada ventana de Safari, Chrome, Edge, Brave y Firefox, y la compara con esta lista en esta mac. la dirección se incluye en la actividad a menos que desactives las direcciones del navegador. al leer esas direcciones en Firefox, se activa la función de accesibilidad de Firefox, que consume un poco más de memoria y sigue activa hasta que cierras Firefox.
 
 macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = para dejar sitios web fuera, solstone necesita{ $slot0 }{ $value0 } y así puede leer qué sitio muestra cada ventana de Safari, Chrome, Edge, Brave y Firefox. cuando concedes el permiso, la actividad también agrega a tu diario las direcciones del navegador, excepto las de los sitios que dejas fuera. puedes desactivar las direcciones en actividad.
+
+macos.uicopy.allowbrowsershelp = en Configuración del Sistema, haz clic en +, elige solstone y luego "Elegir apps". agrega { $value0 } y elige "Siempre" en vez de "Preguntar primero".
+
+macos.uicopy.allowmorebrowsershelp = en Configuración del Sistema, haz clic en ⓘ junto a solstone, agrega { $value0 } si hace falta y elige "Siempre" en vez de "Preguntar primero".
+
+macos.uicopy.privatewindowsunchecked = solstone no puede revisar las ventanas privadas de { $value0 }, así que llegan a tu diario.
 
 macos.uicopy.turnedoffinsafari = desactivado en Safari
 

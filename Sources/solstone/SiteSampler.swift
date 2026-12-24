@@ -14,6 +14,7 @@ public enum SiteWindowObservation {
     }
 
     public static func copyApplicationWindowsAX(_ pid: pid_t) -> [AXUIElement]? {
+        guard AccessibilityTitleReader.mayRead(pid: pid) else { return nil }
         let appRef = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(appRef, 0.05)
         var windowsValue: CFTypeRef?
@@ -286,12 +287,11 @@ struct AccessibilityProbe: Sendable {
 
     init(
         readWorks: @escaping @Sendable () -> Bool = {
-            AccessibilityTitleReader().health() == .working
+            AccessibilityTitleReader().browserAccess().readsAny
         },
         prompt: @escaping @MainActor @Sendable () -> Void = {
             // macOS lists an app in that pane only after it has asked.
-            AccessibilityTitleReader.ask()
-            AccessibilityTitleReader.openSystemSettings()
+            AccessibilityTitleReader.askInSystemSettings()
         }
     ) {
         self.readWorks = readWorks

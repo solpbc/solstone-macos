@@ -315,6 +315,7 @@ enum AXContract {
         AXID.Settings.Privacy.websiteFieldError,
         AXID.Settings.Privacy.websiteAccessibilityCaution,
         AXID.Settings.Privacy.websiteBrowserCaution,
+        AXID.Settings.Privacy.websiteBrowserOpenSettings,
         AXID.Settings.Privacy.websiteLimits,
         AXID.Settings.Privacy.websiteAllowAccessibility,
         AXID.Settings.Privacy.privateBrowsing,

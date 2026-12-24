@@ -2163,7 +2163,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = ชื่อ�
 
 macos.settingsview.calculating = กำลังคำนวณ
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = ทดสอบกับ Safari 27, Chrome 154, Edge 154 และ Brave 1.96 ที่ตั้งเป็นภาษาอังกฤษ การอัปเดตเบราว์เซอร์หรือการใช้ภาษาอื่นอาจเปลี่ยนชื่อหน้าต่าง และทำให้หน้าต่างส่วนตัวเข้าสู่ journal ของคุณได้ หน้าต่างใหม่ของเบราว์เซอร์เหล่านี้จะถูกเว้นจาก journal ของคุณชั่วครู่ระหว่างตรวจสอบ การปิดตัวเลือกนี้จะหยุดการอ่าน หากต้องการถอนสิทธิ์ด้วย ให้ปิด solstone ใน "การตั้งค่าระบบ" ใต้ "ความเป็นส่วนตัวและความปลอดภัย" ใน{ $slot0 }{ $value0 }
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = ทดสอบกับ Safari 27, Chrome 154, Edge 154 และ Brave 1.96 ที่ตั้งเป็นภาษาอังกฤษ การอัปเดตเบราว์เซอร์หรือการใช้ภาษาอื่นอาจเปลี่ยนชื่อหน้าต่าง และทำให้หน้าต่างส่วนตัวเข้าสู่ journal ของคุณได้ หน้าต่างใหม่ของเบราว์เซอร์เหล่านี้จะถูกเว้นจาก journal ของคุณชั่วครู่ระหว่างตรวจสอบ การปิดตัวเลือกนี้จะหยุดการอ่าน หากต้องการถอนสิทธิ์ด้วย ให้นำ solstone ออกจากรายการ{ $slot0 }{ $value0 } ใน "การตั้งค่าระบบ" ใต้ "ความเป็นส่วนตัวและความปลอดภัย"
 
 macos.settingsview.disablemicrophone = ปิดไมโครโฟน
 
@@ -2365,6 +2365,8 @@ macos.ui.couldntopenyour = เปิด journal ของคุณในเบ�
 
 macos.ui.devicecontrolanddata = การควบคุมอุปกรณ์และการเข้าถึงข้อมูล
 
+macos.ui.systemappprotectionoverride = การแทนที่การปกป้องของระบบและแอป
+
 macos.ui.diagnostics = ข้อมูลวินิจฉัย
 
 macos.ui.discarded = ละทิ้งแล้ว
@@ -2564,6 +2566,12 @@ macos.uicopy.thisjournallinkisntvalid = ลิงก์ journal นี้ไม�
 macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = ในการตรวจสอบ solstone ใช้{ $slot0 }{ $value0 }เพื่ออ่านที่อยู่หน้าเว็บที่แสดงในแต่ละหน้าต่าง Safari, Chrome, Edge, Brave และ Firefox แล้วเทียบกับรายการนี้บน mac เครื่องนี้ ที่อยู่จะรวมอยู่ในกิจกรรมบนหน้าจอจนกว่าคุณจะปิดที่อยู่เบราว์เซอร์ เมื่ออ่านที่อยู่เหล่านั้นใน Firefox ระบบจะเปิดการช่วยการเข้าถึงของ Firefox เอง ซึ่งใช้หน่วยความจำเพิ่มเล็กน้อยและจะเปิดอยู่จนกว่าคุณจะออกจาก Firefox
 
 macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = หากต้องการเว้นเว็บไซต์ solstone ต้องใช้{ $slot0 }{ $value0 }เพื่ออ่านว่าแต่ละหน้าต่าง Safari, Chrome, Edge, Brave และ Firefox แสดงเว็บไซต์ใด เมื่อให้สิทธิ์แล้ว กิจกรรมบนหน้าจอจะเพิ่มที่อยู่เบราว์เซอร์ใน journal ของคุณด้วย ยกเว้นเว็บไซต์ที่คุณเว้น คุณปิดที่อยู่ได้ใน "กิจกรรมบนหน้าจอ"
+
+macos.uicopy.allowbrowsershelp = ในการตั้งค่าระบบ ให้คลิก + เลือก solstone แล้วคลิก "เลือกแอป" เพิ่ม { $value0 } แล้วเลือก "ตลอดเวลา" แทน "ถามก่อน"
+
+macos.uicopy.allowmorebrowsershelp = ในการตั้งค่าระบบ ให้คลิก ⓘ ข้าง solstone เพิ่ม { $value0 } หากยังไม่มี แล้วเลือก "ตลอดเวลา" แทน "ถามก่อน"
+
+macos.uicopy.privatewindowsunchecked = solstone ตรวจสอบหน้าต่างส่วนตัวใน { $value0 } ไม่ได้ หน้าต่างเหล่านั้นจึงเข้าสู่ journal ของคุณ
 
 macos.uicopy.turnedoffinsafari = ปิดไว้ใน Safari
 

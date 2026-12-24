@@ -8,16 +8,17 @@ import Observation
 /// fresh reads; this sample serves Settings and the menu even when intake is stopped.
 @MainActor @Observable
 final class PrivateWindowAccessibilityMonitor {
-    typealias ReadWorks = @Sendable () async -> Bool
+    typealias ReadAccess = @Sendable () async -> BrowserAccess
 
     private(set) var isEnabled = false
     private(set) var sitesEnabled = false
     private(set) var activityEnabled = false
-    private(set) var lastReadWorks: Bool?
+    private(set) var lastAccess: BrowserAccess?
+    var lastReadWorks: Bool? { lastAccess?.readsAny }
     private(set) var askedThisSession = false
     private(set) var hasWorkedSinceAsking = false
 
-    @ObservationIgnored private let readWorks: ReadWorks
+    @ObservationIgnored private let readAccess: ReadAccess
     @ObservationIgnored private let scheduler: PermissionPollScheduler
     @ObservationIgnored private var cancelPolling: PermissionPollScheduler.Cancellation?
     @ObservationIgnored private var generation: UInt64 = 0
@@ -25,22 +26,22 @@ final class PrivateWindowAccessibilityMonitor {
     @ObservationIgnored private var isStopped = false
 
     init(
-        readWorks: @escaping ReadWorks = {
-            await Task.detached { AccessibilityTitleReader().health() == .working }.value
+        readAccess: @escaping ReadAccess = {
+            await Task.detached { AccessibilityTitleReader().browserAccess() }.value
         },
         scheduler: PermissionPollScheduler = .live(interval: 2, tolerance: 0.5)
     ) {
-        self.readWorks = readWorks
+        self.readAccess = readAccess
         self.scheduler = scheduler
     }
 
     var state: PrivateWindowAccessibilityState {
         guard isEnabled else { return .off }
-        guard let lastReadWorks else {
+        guard let lastAccess else {
             return askedThisSession && !hasWorkedSinceAsking ? .waiting : .checking
         }
         return .after(
-            readWorks: lastReadWorks,
+            readWorks: lastAccess.coversPrivateWindows,
             askedThisSession: askedThisSession,
             hasWorkedSinceAsking: hasWorkedSinceAsking
         )
@@ -54,7 +55,7 @@ final class PrivateWindowAccessibilityMonitor {
     func prepareForOwnerEnable() {
         askedThisSession = true
         hasWorkedSinceAsking = false
-        lastReadWorks = nil
+        lastAccess = nil
     }
 
     func setInterests(privateWindows: Bool, sites: Bool, activity: Bool = false) {
@@ -68,12 +69,12 @@ final class PrivateWindowAccessibilityMonitor {
 
         if wasActive && !isActive {
             generation &+= 1
-            lastReadWorks = nil
+            lastAccess = nil
             cancelPolling?()
             cancelPolling = nil
         } else if !wasActive && isActive {
             generation &+= 1
-            lastReadWorks = nil
+            lastAccess = nil
             cancelPolling?()
             cancelPolling = nil
             let armGeneration = generation
@@ -91,7 +92,7 @@ final class PrivateWindowAccessibilityMonitor {
     private func readIfNeeded(generation readGeneration: UInt64) async {
         guard !isStopped, isReadNeeded, generation == readGeneration, !isReading else { return }
         isReading = true
-        let works = await readWorks()
+        let access = await readAccess()
         isReading = false
 
         guard !isStopped, isReadNeeded else { return }
@@ -101,8 +102,8 @@ final class PrivateWindowAccessibilityMonitor {
             await readIfNeeded(generation: generation)
             return
         }
-        if works && !hasWorkedSinceAsking { hasWorkedSinceAsking = true }
-        if lastReadWorks != works { lastReadWorks = works }
+        if access.coversPrivateWindows && !hasWorkedSinceAsking { hasWorkedSinceAsking = true }
+        if lastAccess != access { lastAccess = access }
     }
 
     deinit {

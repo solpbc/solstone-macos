@@ -1580,7 +1580,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = a typed name 
 
 macos.settingsview.calculating = calculating
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = checked on Safari 27, Chrome 154, Edge 154 and Brave 1.96 set to English; a browser update or another language can change a title, and then a private window there may reach your journal. a new window from these browsers is kept out of your journal for a moment while it is checked. turning this off stops the reads; to remove the access too, turn solstone off in System Settings, under Privacy & Security, in{ $slot0 }{ $value0 }.
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = checked on Safari 27, Chrome 154, Edge 154 and Brave 1.96 set to English; a browser update or another language can change a title, and then a private window there may reach your journal. a new window from these browsers is kept out of your journal for a moment while it is checked. turning this off stops the reads; to remove the access too, remove solstone from{ $slot0 }{ $value0 } in System Settings, under Privacy & Security.
 
 macos.settingsview.disablemicrophone = disable microphone
 
@@ -1696,6 +1696,8 @@ macos.ui.connecting = connecting
 macos.ui.couldntopenyour = couldn't open your journal in your browser. try again.
 
 macos.ui.devicecontrolanddata = Device Control and Data Access
+
+macos.ui.systemappprotectionoverride = System & App Protection Override
 
 macos.ui.diagnostics = diagnostics
 
@@ -1912,6 +1914,12 @@ macos.uicopy.thisjournallinkisntvalid = this journal link isn't valid.
 macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = to check, solstone reads the address of the page each Safari, Chrome, Edge, Brave and Firefox window shows, with{ $slot0 }{ $value0 }, and compares it with this list on this mac. the address goes into activity unless you turn browser addresses off. reading those addresses in Firefox turns on Firefox's own accessibility support, which uses a little more memory and stays on until you quit Firefox.
 
 macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = to leave websites out, solstone needs{ $slot0 }{ $value0 }, so it can read which website each Safari, Chrome, Edge, Brave and Firefox window shows. once it's allowed, activity also adds browser addresses to your journal, except for websites you leave out. you can turn addresses off under activity.
+
+macos.uicopy.allowbrowsershelp = in System Settings, click +, choose solstone, then Choose Apps. add { $value0 }, and choose Always instead of Ask First.
+
+macos.uicopy.allowmorebrowsershelp = in System Settings, click ⓘ beside solstone, add { $value0 } if missing, and choose Always instead of Ask First.
+
+macos.uicopy.privatewindowsunchecked = solstone can't check private windows in { $value0 }, so they reach your journal.
 
 macos.uicopy.turnedoffinsafari = turned off in Safari
 
