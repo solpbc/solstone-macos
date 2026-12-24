@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.107] - 2026-12-24
+
 ### Added
 
-- the solstone app on your mac and its Safari extension now come in Brazilian Portuguese. the journal window inside the app stays in English.
+- the solstone app on your mac and its Safari extension now come in Brazilian Portuguese. the journal dashboard inside the app stays in English.
 
 ### Changed
 
@@ -17,9 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- on macOS 27.3 and later, the solstone app on your mac now calls the list it needs in System Settings by its new name (System & App Protection Override) and says what to click there. you can allow only some of the browsers solstone checks: leaving out websites and private windows works in those. in the others, what you leave out can still reach your journal, and settings names them.
-- in the solstone app on your mac, lines that count things now read right when there is only one, such as "1 of 1 note in your journal".
-- in languages other than English, lines that count things in the solstone app on your mac, such as how many folders are on or how long a pause has left, now use the right form when there is only one.
+- on macos 27.3 and later, the solstone app on your mac now calls the list it needs in System Settings by its new name (System & App Protection Override) and says what to click there.
+- on macos 27.3 and later, you can now choose which of the browsers solstone checks to allow. leaving out websites works in the ones you allow, and private windows too in the ones set to English. in the ones you don't allow, websites you've left out and private windows can still reach your journal, and settings names those browsers.
+- in the solstone app on your mac, lines that count things now read right when there is only one, such as "1 of 1 note in your journal". in languages other than English, that includes how many folders are on and how long a pause has left.
 - in languages other than English, the note that a folder overlaps with another folder, your Obsidian vault or your screenshots folder now reads right.
 
 ## [2.0.106] - 2026-12-22
