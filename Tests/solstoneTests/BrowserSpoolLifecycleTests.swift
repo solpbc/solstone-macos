@@ -2651,6 +2651,8 @@ struct BrowserSpoolLifecycleTests {
         // Boundary #1: finalizes P1 with exact bytes + SHA-256, opens NO replacement, delivers P1, arms 1 GC sleep.
         fixture.clock.advance(seconds: 301)
         #expect(await transport.waitForAttempts(1))
+        // The attempt counts when the upload starts, and its receipt is stored once it ends.
+        #expect(await waitForDurableAck(fixture, periodId: periodID))
         let binding = try #require(try fixture.owner.store.storedDeliveryBinding(periodId: periodID))
         transport.setDayListing(matchingListing(binding.ack))
         await fixture.updateRoute(.held)
