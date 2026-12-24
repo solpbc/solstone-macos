@@ -2237,3 +2237,15 @@ macos.ui.waitingtosynccount = { $count ->
     [many] { $count } aguardando sincronizar
    *[other] { $count } aguardando sincronizar
     }
+
+macos.folders.overlapfact.folder = se sobrepõe à sua pasta { $name }.
+
+macos.folders.overlapfact.obsidian = se sobrepõe ao seu cofre do Obsidian ({ $name }).
+
+macos.folders.overlapfact.screenshots = se sobrepõe à sua pasta de capturas de tela ({ $name }).
+
+macos.folders.overlapheading.folder = esta pasta se sobrepõe à sua pasta { $name }.
+
+macos.folders.overlapheading.obsidian = esta pasta se sobrepõe ao seu cofre do Obsidian ({ $name }).
+
+macos.folders.overlapheading.screenshots = esta pasta se sobrepõe à sua pasta de capturas de tela ({ $name }).

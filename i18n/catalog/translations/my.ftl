@@ -1440,7 +1440,7 @@ macos.settings.testconnection = ချိတ်ဆက်မှု စမ်း�
 
 macos.settings.theirprivatewindowsreachyourjournal = ၎င်းတို့၏ သီးသန့်ဝင်းဒိုးများ ဂျာနယ်ထဲ ရောက်သည်။
 
-macos.settings.thisissolstoneformacosthesolstone = ဤသည်မှာ macos အတွက် solstone ဖြစ်သည်။{ $ws }solstone အက်ပ်သည် သင်မျှဝေသည့်အရာများကို လက်ခံပြီး အားလုံးသည် သင့်ဂျာနယ်ထဲသို့ ရောက်သွားသည်။{ $ws }ထည့်သွင်းထားရာ : { $value }{ $ws }ဖိုင်များ : { $path }{ $ws }လုပ်ဆောင်မှုမှတ်တမ်းများ : { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }သင့်ဂျာနယ်လိပ်စာ : { $value3 }{ $ws2 }လက်ခံရရှိမှု မလည်ပတ်နေပါက ပင်မတွင် စစ်ဆေးပါ။{ $ws }ထပ်တူမညှိနေပါက သင့်ဂျာနယ်တွင် စစ်ဆေးပါ။{ $ws }ကုဒ်ရင်းမြစ် : { $url }
+macos.settings.thisissolstoneformacosthesolstone = ဤသည်မှာ macos အတွက် solstone ဖြစ်သည်။{ $ws }solstone အက်ပ်သည် သင်မျှဝေသည့်အရာများကို လက်ခံပြီး အားလုံးသည် သင့်ဂျာနယ်ထဲသို့ ရောက်သွားသည်။{ $ws }ထည့်သွင်းထားရာ : { $value }{ $ws }ဖိုင်များ: { $path }{ $ws }လုပ်ဆောင်မှုမှတ်တမ်းများ: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }သင့်ဂျာနယ်လိပ်စာ : { $value3 }{ $ws2 }လက်ခံရရှိမှု မလည်ပတ်နေပါက ပင်မတွင် စစ်ဆေးပါ။{ $ws }ထပ်တူမညှိနေပါက သင့်ဂျာနယ်တွင် စစ်ဆေးပါ။{ $ws }ကုဒ်ရင်းမြစ် : { $url }
 
 macos.settings.thislinkisforadifferentjournal = ဤလင့်ခ်က အခြားဂျာနယ်အတွက် ဖြစ်သည်။ ထိုဂျာနယ်ကို ပြောင်းချိတ်မည်လား။
 
@@ -3897,3 +3897,17 @@ macos.ui.toolargecount = { $count ->
 macos.ui.waitingtosynccount = { $count ->
    *[other] { $count } ခု ထပ်တူညှိရန် စောင့်နေသည်
     }
+
+macos.folders.overlapfact.folder = သင့် { $name } ဖိုင်တွဲနှင့် ထပ်နေသည်။
+
+macos.folders.overlapfact.obsidian = သင့် Obsidian vault ({ $name }) နှင့် ထပ်နေသည်။
+
+macos.folders.overlapfact.screenshots = သင့် မျက်နှာပြင်ပုံများ ဖိုင်တွဲ ({ $name }) နှင့် ထပ်နေသည်။
+
+macos.folders.overlapheading.folder = ဤဖိုင်တွဲသည် သင့် { $name } ဖိုင်တွဲနှင့် ထပ်နေသည်။
+
+macos.folders.overlapheading.obsidian = ဤဖိုင်တွဲသည် သင့် Obsidian vault ({ $name }) နှင့် ထပ်နေသည်။
+
+macos.folders.overlapheading.screenshots = ဤဖိုင်တွဲသည် သင့် မျက်နှာပြင်ပုံများ ဖိုင်တွဲ ({ $name }) နှင့် ထပ်နေသည်။
+
+macos.updatescopy.journalunavailablewhileapprestarts = { $name } အက်ပ် ပြန်စတင်နေစဉ် သင့်ဂျာနယ်ကို သုံးမရနိုင်ပါ။

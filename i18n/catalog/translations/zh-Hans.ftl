@@ -3827,3 +3827,17 @@ macos.ui.toolargecount = { $count ->
 macos.ui.waitingtosynccount = { $count ->
    *[other] { $count } 项等待同步
     }
+
+macos.folders.overlapfact.folder = 与你的 { $name } 文件夹重叠。
+
+macos.folders.overlapfact.obsidian = 与你的 Obsidian 仓库（{ $name }）重叠。
+
+macos.folders.overlapfact.screenshots = 与你的截图文件夹（{ $name }）重叠。
+
+macos.folders.overlapheading.folder = 此文件夹与你的 { $name } 文件夹重叠。
+
+macos.folders.overlapheading.obsidian = 此文件夹与你的 Obsidian 仓库（{ $name }）重叠。
+
+macos.folders.overlapheading.screenshots = 此文件夹与你的截图文件夹（{ $name }）重叠。
+
+macos.updatescopy.journalunavailablewhileapprestarts = { $name } 应用重启期间，你的 journal 将不可用。

@@ -4021,3 +4021,17 @@ macos.ui.waitingtosynccount = { $count ->
     [one] { $count } సింక్ కోసం వేచి ఉంది
    *[other] { $count } సింక్ కోసం వేచి ఉన్నాయి
     }
+
+macos.folders.overlapfact.folder = మీ { $name } ఫోల్డర్‌తో ఓవర్‌ల్యాప్ అవుతుంది.
+
+macos.folders.overlapfact.obsidian = మీ Obsidian వాల్ట్‌తో ({ $name }) ఓవర్‌ల్యాప్ అవుతుంది.
+
+macos.folders.overlapfact.screenshots = మీ స్క్రీన్‌షాట్‌ల ఫోల్డర్‌తో ({ $name }) ఓవర్‌ల్యాప్ అవుతుంది.
+
+macos.folders.overlapheading.folder = ఈ ఫోల్డర్ మీ { $name } ఫోల్డర్‌తో ఓవర్‌ల్యాప్ అవుతుంది.
+
+macos.folders.overlapheading.obsidian = ఈ ఫోల్డర్ మీ Obsidian వాల్ట్‌తో ({ $name }) ఓవర్‌ల్యాప్ అవుతుంది.
+
+macos.folders.overlapheading.screenshots = ఈ ఫోల్డర్ మీ స్క్రీన్‌షాట్‌ల ఫోల్డర్‌తో ({ $name }) ఓవర్‌ల్యాప్ అవుతుంది.
+
+macos.updatescopy.journalunavailablewhileapprestarts = { $name } యాప్ రీస్టార్ట్ అవుతున్నప్పుడు మీ జర్నల్ అందుబాటులో ఉండదు.

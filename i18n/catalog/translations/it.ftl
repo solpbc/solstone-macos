@@ -4153,3 +4153,17 @@ macos.ui.waitingtosynccount = { $count ->
     [many] { $count } in attesa di sincronizzazione
    *[other] { $count } in attesa di sincronizzazione
     }
+
+macos.folders.overlapfact.folder = si sovrappone alla cartella { $name }.
+
+macos.folders.overlapfact.obsidian = si sovrappone al tuo vault di Obsidian ({ $name }).
+
+macos.folders.overlapfact.screenshots = si sovrappone alla cartella degli screenshot ({ $name }).
+
+macos.folders.overlapheading.folder = questa cartella si sovrappone alla cartella { $name }.
+
+macos.folders.overlapheading.obsidian = questa cartella si sovrappone al tuo vault di Obsidian ({ $name }).
+
+macos.folders.overlapheading.screenshots = questa cartella si sovrappone alla cartella degli screenshot ({ $name }).
+
+macos.updatescopy.journalunavailablewhileapprestarts = il tuo diario non sarà disponibile mentre l'app { $name } si riavvia.

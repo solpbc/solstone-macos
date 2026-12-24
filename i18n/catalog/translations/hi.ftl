@@ -3986,3 +3986,17 @@ macos.ui.waitingtosynccount = { $count ->
     [one] { $count } सिंक होने की प्रतीक्षा में
    *[other] { $count } सिंक होने की प्रतीक्षा में
     }
+
+macos.folders.overlapfact.folder = आपके फ़ोल्डर "{ $name }" के साथ फ़ाइलें साझा करता है।
+
+macos.folders.overlapfact.obsidian = आपके Obsidian वॉल्ट ({ $name }) के साथ फ़ाइलें साझा करता है।
+
+macos.folders.overlapfact.screenshots = आपके स्क्रीनशॉट फ़ोल्डर ({ $name }) के साथ फ़ाइलें साझा करता है।
+
+macos.folders.overlapheading.folder = यह फ़ोल्डर आपके फ़ोल्डर "{ $name }" के साथ फ़ाइलें साझा करता है।
+
+macos.folders.overlapheading.obsidian = यह फ़ोल्डर आपके Obsidian वॉल्ट ({ $name }) के साथ फ़ाइलें साझा करता है।
+
+macos.folders.overlapheading.screenshots = यह फ़ोल्डर आपके स्क्रीनशॉट फ़ोल्डर ({ $name }) के साथ फ़ाइलें साझा करता है।
+
+macos.updatescopy.journalunavailablewhileapprestarts = { $name } ऐप रीस्टार्ट होते समय आपका जर्नल उपलब्ध नहीं रहेगा।

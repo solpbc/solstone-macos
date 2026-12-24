@@ -3621,7 +3621,7 @@ macos.local.range = เชื่อมต่อกับ journal ของคุ
 macos.local.replay = เล่นแอนิเมชันอีกครั้ง
 macos.local.save = อุปกรณ์นี้บันทึกตัวเลือกของคุณไม่ได้ ลองอีกครั้ง
 macos.local.start = มาเริ่มจดจำกัน
-macos.local.steps = ในมุมมองเครือข่าย เลื่อนไปที่อุปกรณ์ แล้วเลือก "จับคู่อุปกรณ์"
+macos.local.steps = ในหน้าเครือข่าย เลื่อนไปที่อุปกรณ์ แล้วเลือก "จับคู่อุปกรณ์"
 macos.local.tile = เชื่อมต่อกับ journal ของคุณเพื่อเปิดไทล์นี้
 macos.local.unknown = mac เครื่องนี้นับรายการที่รออยู่ทั้งหมดไม่ได้
 macos.local.waiting = ความทรงจำของคุณจะรออยู่บนอุปกรณ์นี้จนกว่าจะเชื่อมต่อกับ journal
@@ -3827,3 +3827,17 @@ macos.ui.toolargecount = { $count ->
 macos.ui.waitingtosynccount = { $count ->
    *[other] รอซิงก์ { $count } รายการ
     }
+
+macos.folders.overlapfact.folder = ทับซ้อนกับโฟลเดอร์ { $name } ของคุณ
+
+macos.folders.overlapfact.obsidian = ทับซ้อนกับ Obsidian vault ({ $name }) ของคุณ
+
+macos.folders.overlapfact.screenshots = ทับซ้อนกับโฟลเดอร์ภาพหน้าจอ ({ $name }) ของคุณ
+
+macos.folders.overlapheading.folder = โฟลเดอร์นี้ทับซ้อนกับโฟลเดอร์ { $name } ของคุณ
+
+macos.folders.overlapheading.obsidian = โฟลเดอร์นี้ทับซ้อนกับ Obsidian vault ({ $name }) ของคุณ
+
+macos.folders.overlapheading.screenshots = โฟลเดอร์นี้ทับซ้อนกับโฟลเดอร์ภาพหน้าจอ ({ $name }) ของคุณ
+
+macos.updatescopy.journalunavailablewhileapprestarts = journal ของคุณจะใช้งานไม่ได้ขณะที่แอป { $name } เริ่มใหม่

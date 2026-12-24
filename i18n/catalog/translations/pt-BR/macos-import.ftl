@@ -2293,3 +2293,5 @@ macos.status.neverwaitingcount = { $count ->
     [many] nada adicionado ainda · { $count } aguardando
    *[other] nada adicionado ainda · { $count } aguardando
     }
+
+macos.updatescopy.journalunavailablewhileapprestarts = seu diário ficará indisponível enquanto o app { $name } reinicia.

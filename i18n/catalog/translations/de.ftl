@@ -4003,3 +4003,17 @@ macos.ui.waitingtosynccount = { $count ->
     [one] { $count } wartet auf den Abgleich
    *[other] { $count } warten auf den Abgleich
     }
+
+macos.folders.overlapfact.folder = überschneidet sich mit deinem Ordner "{ $name }".
+
+macos.folders.overlapfact.obsidian = überschneidet sich mit deinem Obsidian-Vault ({ $name }).
+
+macos.folders.overlapfact.screenshots = überschneidet sich mit deinem Ordner für Bildschirmfotos ({ $name }).
+
+macos.folders.overlapheading.folder = dieser Ordner überschneidet sich mit deinem Ordner "{ $name }".
+
+macos.folders.overlapheading.obsidian = dieser Ordner überschneidet sich mit deinem Obsidian-Vault ({ $name }).
+
+macos.folders.overlapheading.screenshots = dieser Ordner überschneidet sich mit deinem Ordner für Bildschirmfotos ({ $name }).
+
+macos.updatescopy.journalunavailablewhileapprestarts = dein Journal ist nicht verfügbar, während die App { $name } neu startet.
