@@ -593,9 +593,7 @@ private struct JournalWindowView: View {
                     }
                     .accessibilityIdentifier(AXID.Journal.Browser.retry)
                 }
-                .padding(24)
-                .background(.regularMaterial)
-                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .modifier(JournalWindowCard())
             }
 
             AXStateCompanion(
@@ -679,9 +677,7 @@ private struct JournalWindowView: View {
             .padding(.top, 2)
         }
         .frame(maxWidth: 420, alignment: .leading)
-        .padding(24)
-        .background(.regularMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .modifier(JournalWindowCard())
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AXID.Journal.Browser.socialJoinHeld)
     }
@@ -784,9 +780,18 @@ private struct JournalWindowView: View {
                 EmptyView()
             }
         }
-        .padding(24)
-        .background(.regularMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .modifier(JournalWindowCard())
+    }
+}
+
+/// The ground of the window's own messages, the same as the lock's.
+private struct JournalWindowCard: ViewModifier {
+    @Environment(\.colorScheme) private var scheme
+
+    func body(content: Content) -> some View {
+        content
+            .padding(24)
+            .background(SetupChromeColor.card(for: scheme), in: RoundedRectangle(cornerRadius: 12))
     }
 }
 
