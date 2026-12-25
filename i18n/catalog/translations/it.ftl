@@ -1298,6 +1298,8 @@ macos.journalupdatedestinationview.openingjournal = apertura di journal…
 
 macos.journalupdatedestinationview.openjournalapp = apri l'app del diario
 
+macos.journalwindow.exitfullscreen = disattiva modalità a tutto schermo
+
 macos.list.andpair = { $first } e { $last }
 
 macos.localaccess.noreason = motivo non indicato

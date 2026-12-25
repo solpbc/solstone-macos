@@ -1953,7 +1953,8 @@
       "macos.webtile.closed",
       "macos.webtile.menu.manage",
       "macos.webtile.menu.reload",
-      "macos.webtile.offline"
+      "macos.webtile.offline",
+      "macos.journalwindow.exitfullscreen"
     ],
     "SetupChrome": [
       "macos.accessibility.downloadaction",

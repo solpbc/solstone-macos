@@ -1086,6 +1086,8 @@ macos.journalupdatedestinationview.openingjournal = abriendo journal…
 
 macos.journalupdatedestinationview.openjournalapp = abrir la app del diario
 
+macos.journalwindow.exitfullscreen = salir de pantalla completa
+
 macos.menu.quitsolstone = salir de solstone
 
 macos.menu.yourjournalneedsanewlink = tu diario necesita un enlace nuevo →

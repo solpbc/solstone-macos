@@ -1228,6 +1228,8 @@ macos.journalmarkgeneric.yourjournalnotsetupyet = o seu diário, ainda não conf
 
 macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = a marca do seu diário, indisponível agora
 
+macos.journalwindow.exitfullscreen = sair da tela cheia
+
 macos.list.andpair = { $first } e { $last }
 
 macos.list.orpair = { $first } ou { $last }

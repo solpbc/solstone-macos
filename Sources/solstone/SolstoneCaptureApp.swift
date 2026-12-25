@@ -248,6 +248,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         if let state = AppState.shared {
+            JournalWindowKey.watch(state)
             state.migrateLoginItemToWatchdogIfNeeded()
             Task { @MainActor in
                 await state.reconcileLoginItemRegistrationAfterUpdateIfNeeded()
@@ -382,6 +383,7 @@ struct SolstoneCaptureApp: App {
         .windowResizability(.contentMinSize)
         .defaultPosition(.center)
         .handlesExternalEvents(matching: [])
+        .keyboardShortcut("0", modifiers: .command)
         .commands {
             CommandGroup(replacing: .appSettings) {
                 Button(MacStrings.macos_solstonecaptureapp_settings()) {
@@ -390,6 +392,9 @@ struct SolstoneCaptureApp: App {
                     }
                 }
                 .keyboardShortcut(",", modifiers: .command)
+            }
+            CommandGroup(replacing: .sidebar) {
+                if let startup { JournalViewMenu(appState: startup.appState) }
             }
         }
 
@@ -420,6 +425,10 @@ struct SolstoneCaptureApp: App {
             }
         }
         .windowResizability(.contentMinSize)
+        // Before an owner has sized it.
+        .defaultSize(width: 900, height: 580)
+        // The one window here that can fill the screen.
+        .windowManagerRole(.principal)
         .defaultPosition(.center)
         .handlesExternalEvents(matching: [])
     }

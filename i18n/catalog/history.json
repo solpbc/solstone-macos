@@ -22574,6 +22574,18 @@
       "selector": null
     },
     {
+      "id": "macos.journalwindow.exitfullscreen",
+      "resource": "m6d61636f732e6a6f75726e616c77696e646f772e6578697466756c6c73637265656e",
+      "namespace": "macos.journalwindow",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.list.andpair",
       "resource": "m6d61636f732e6c6973742e616e6470616972",
       "namespace": "macos.list",

@@ -1086,6 +1086,8 @@ macos.journalupdatedestinationview.openingjournal = ouverture du journal en cour
 
 macos.journalupdatedestinationview.openjournalapp = ouvrir l’app journal
 
+macos.journalwindow.exitfullscreen = quitter le mode plein écran
+
 macos.menu.quitsolstone = quitter solstone
 
 macos.menu.yourjournalneedsanewlink = ton journal a besoin d’un nouveau lien →

@@ -13,6 +13,14 @@ import WebKit
 final class JournalPageKeeper {
     private(set) var waiting = false
     private(set) var unverified = false
+    /// Whether the document on screen knows about its window, so it runs to the top edge. Nil until
+    /// there is one.
+    private(set) var fillsWindow: Bool?
+    /// An older page's ground, for the strip above it.
+    private(set) var ground: NSColor?
+    private var menu: (revision: String?, views: [JournalMenuView]) = (nil, [])
+    @ObservationIgnored private var askedView: Int?
+    @ObservationIgnored private var groundWatch: Task<Void, Never>?
     @ObservationIgnored private var screenObservers = Set<AnyCancellable>()
     @ObservationIgnored private var pressure: DispatchSourceMemoryPressure?
     @ObservationIgnored private var away = false
@@ -82,6 +90,86 @@ final class JournalPageKeeper {
         return JournalOpenIntent(id: intent.id, destination: lost.destination)
     }
 
+    // MARK: - the window around the page
+
+    /// `fillsWindow` is what the document's response said, or nil for one WebKit had kept.
+    func committed(fillsWindow: Bool?) {
+        guard let fillsWindow else {
+            host?.documentReturned(knowsWindow: self.fillsWindow == true)
+            return
+        }
+        self.fillsWindow = fillsWindow
+        ground = nil
+        groundWatch?.cancel()
+        guard !fillsWindow else { return }
+        askedView = nil
+        menu = (nil, [])
+    }
+
+    func views(revision: String?) -> [JournalMenuView] {
+        menu.revision == revision ? menu.views : []
+    }
+
+    func took(menu views: [JournalMenuView]) {
+        menu = (revision, views)
+        openAskedView()
+    }
+
+    /// Only the last number counts. It waits for a page that can take it, and that page waits
+    /// for its own lock. An older page never can.
+    func ask(for number: Int) {
+        guard fillsWindow != false else { return }
+        askedView = number
+        openAskedView()
+    }
+
+    private func openAskedView() {
+        guard let number = askedView, !closed, !away, let host, host.pageTakesViews else { return }
+        askedView = nil
+        host.openView(number)
+    }
+
+    func publishRoom() { host?.publishRoom() }
+
+    /// An older page paints its ground just after it loads, and changes it by the hour. The strip
+    /// above it follows while that page is on screen.
+    func followGround() { readGround(soon: 5) }
+
+    private func readGround(soon: Int) {
+        guard fillsWindow == false, !closed, !away, let view else { return }
+        view.callAsyncJavaScript(
+            "return getComputedStyle(document.getElementById('sunarc') || document.body).backgroundColor",
+            arguments: [:], in: nil, in: .page
+        ) { [weak self, weak view] result in
+            guard let self, let view, self.view === view, self.fillsWindow == false else { return }
+            if case .success(let value) = result, let color = value as? String, color.hasPrefix("rgb(") {
+                let parts = color.dropFirst(4).split { !"0123456789.".contains($0) }.compactMap { Double($0) }
+                if parts.count == 3 {
+                    self.ground = NSColor(srgbRed: parts[0] / 255, green: parts[1] / 255, blue: parts[2] / 255, alpha: 1)
+                }
+            }
+            // One read waits at a time, also when two were asked for.
+            self.groundWatch?.cancel()
+            self.groundWatch = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(soon > 0 ? 1 : 60))
+                if !Task.isCancelled { self?.readGround(soon: max(0, soon - 1)) }
+            }
+        }
+    }
+
+    /// Covering took the keys away from the page. Without them Escape would skip it.
+    func takeKeysBack() {
+        guard !waiting, !closed, host?.dashboardLock?.overlayShown != true, let view, !view.isHidden,
+              let window = view.window, window.firstResponder === window else { return }
+        window.makeFirstResponder(view)
+    }
+
+    /// The owner put the window away, which also ends a number still waiting.
+    func putAway() {
+        askedView = nil
+        hide()
+    }
+
     func discardIfClosed() {
         if closed { retire() }
     }
@@ -94,6 +182,8 @@ final class JournalPageKeeper {
         deadline?.cancel()
         waiting = false
         unverified = false
+        fillsWindow = nil
+        groundWatch?.cancel()
         if let view, let coordinator {
             view.isHidden = true
             host?.continuity.show(as: .retired)
@@ -108,6 +198,7 @@ final class JournalPageKeeper {
     }
 
     func close() {
+        askedView = nil
         guard let view, let session, host?.continuity.isTakingPart == true,
               session.state == .loaded || session.state == .linkDown,
               !view.isLoading, revision != nil, valid(), session.mayUsePage else {
@@ -122,6 +213,7 @@ final class JournalPageKeeper {
     func hide() {
         guard let view, let host, host.continuity.isTakingPart else { return }
         deadline?.cancel()
+        groundWatch?.cancel()
         away = true
         rechecked = false
         waiting = true
@@ -152,6 +244,8 @@ final class JournalPageKeeper {
         host.continuity.show(as: .visible)
         host.publishDashboardState()
         armRetry()
+        followGround()
+        openAskedView()
     }
 
     // The deadline belongs to the showing. A connection change or a second
@@ -232,6 +326,7 @@ final class JournalPageKeeper {
             host.returnCovered = false
             view.alphaValue = 1
             view.setAllMediaPlaybackSuspended(false, completionHandler: nil)
+            self.takeKeysBack()
             AppState.shared?.notices.refreshWindowVisibility()
         }
     }

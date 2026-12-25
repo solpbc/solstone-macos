@@ -7,9 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- your journal can fill the screen, with a close button always in view. press ⌃⌘F to start and to go back to a window.
+- new keys: ⌘0 brings home to the front. with an up-to-date journal, ⌘1 to ⌘9 open its views in the order of its menu.
+
 ### Changed
 
-- with a recent version of your journal, you can close the dashboard window and come back to the same place, including what you were typing. the app keeps the page until your mac needs the memory or you quit the app.
+- the title bar is gone from your journal window. the background runs to the top edge, and you move the window by the empty strip beside its buttons.
+- you can make your journal window much narrower.
+- your journal window no longer goes back a page or reloads from ⌘← or the right-click menu, so you don't lose what you were typing.
+- with an up-to-date journal, you can close your journal window and come back to the same place, including what you were typing. the page stays until your mac needs the memory or you quit the app.
 
 ### Fixed
 

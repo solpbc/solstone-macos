@@ -1130,6 +1130,8 @@ macos.journalupdatedestinationview.openingjournal = opening journal…
 
 macos.journalupdatedestinationview.openjournalapp = open journal app
 
+macos.journalwindow.exitfullscreen = exit full screen
+
 macos.menu.quitsolstone = quit solstone
 
 macos.menu.yourjournalneedsanewlink = your journal needs a new link →

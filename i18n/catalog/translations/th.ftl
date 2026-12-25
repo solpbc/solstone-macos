@@ -1723,6 +1723,8 @@ macos.journalupdatedestinationview.openingjournal = กำลังเปิด 
 
 macos.journalupdatedestinationview.openjournalapp = เปิดแอป journal
 
+macos.journalwindow.exitfullscreen = ออกจากโหมดเต็มหน้าจอ
+
 macos.list.andpair = { $first } และ { $last }
 
 macos.list.orpair = { $first } หรือ { $last }

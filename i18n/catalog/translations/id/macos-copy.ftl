@@ -1216,6 +1216,8 @@ macos.journalmarkgeneric.yourjournalnotsetupyet = jurnal Anda, belum disiapkan
 
 macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = tanda jurnal Anda, tidak tersedia saat ini
 
+macos.journalwindow.exitfullscreen = keluar dari layar penuh
+
 macos.list.andpair = { $first } dan { $last }
 
 macos.list.orpair = { $first } atau { $last }

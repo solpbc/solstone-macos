@@ -1086,6 +1086,8 @@ macos.journalupdatedestinationview.openingjournal = जर्नल खुल �
 
 macos.journalupdatedestinationview.openjournalapp = जर्नल ऐप खोलें
 
+macos.journalwindow.exitfullscreen = फ़ुल स्‍क्रीन से बाहर निकलें
+
 macos.menu.quitsolstone = solstone बंद करें
 
 macos.menu.yourjournalneedsanewlink = आपके जर्नल को नए लिंक की ज़रूरत है →

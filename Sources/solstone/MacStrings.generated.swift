@@ -9302,4 +9302,9 @@ nonisolated enum MacStrings {
     static func macos_webtile_offline() -> String {
         render("m6d61636f732e77656274696c652e6f66666c696e65", [])
     }
+
+    @usableFromInline
+    static func macos_journalwindow_exitfullscreen() -> String {
+        render("m6d61636f732e6a6f75726e616c77696e646f772e6578697466756c6c73637265656e", [])
+    }
 }

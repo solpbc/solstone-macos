@@ -4,6 +4,7 @@
 import AppKit
 import JournalMarkKit
 import os
+import SetupChrome
 import SolstoneCore
 import SwiftUI
 import WebKit
@@ -46,7 +47,7 @@ private struct NoticeWindowVisibilityLifecycle: ViewModifier {
         content
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.willMiniaturizeNotification)) { event in
                 if matchesJournal(event.object) {
-                    appState.journalPage.hide()
+                    appState.journalPage.putAway()
                     appState.notices.noteView(open: true, visible: false, covered: appState.dashboardLock.covered)
                 }
             }
@@ -57,7 +58,7 @@ private struct NoticeWindowVisibilityLifecycle: ViewModifier {
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.willHideNotification)) { _ in
-                appState.journalPage.hide()
+                appState.journalPage.putAway()
                 appState.notices.noteView(open: true, visible: false, covered: appState.dashboardLock.covered)
             }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didUnhideNotification)) { _ in
@@ -352,7 +353,7 @@ struct JournalWindowSceneRoot: View {
                 .overlay {
                     if appState.journalPage.waiting {
                         ZStack {
-                            Color(nsColor: .windowBackgroundColor)
+                            Color(nsColor: .windowBackgroundColor).ignoresSafeArea()
                             if appState.journalPage.unverified {
                                 VStack {
                                     Text(UICopy.JOURNAL_WINDOW_ERROR)
@@ -392,12 +393,20 @@ struct JournalWindowSceneRoot: View {
                 Color.clear
             }
         }
-        .background(JournalWindowTitleInstaller(title: windowTitle))
+        .overlay(alignment: .top) {
+            if appState.journalChrome.isFullScreen {
+                JournalFullScreenButtons(chrome: appState.journalChrome)
+            } else {
+                JournalWindowStrip().frame(height: appState.journalChrome.titleArea).ignoresSafeArea()
+            }
+        }
+        .background(JournalWindowTitleInstaller(title: windowTitle, chrome: appState.journalChrome))
         .background(SceneWindowPresenceTracker(sceneID: .journal, appState: appState))
     }
 }
 
 private final class JournalWindowTitleView: NSView {
+    var chrome: JournalWindowChrome?
     var titleText: String = UICopy.JOURNAL_WINDOW_TITLE {
         didSet {
             updateTitle()
@@ -407,6 +416,7 @@ private final class JournalWindowTitleView: NSView {
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
         updateTitle()
+        if let window { chrome?.adopt(window) }
     }
 
     private func updateTitle() {
@@ -418,10 +428,12 @@ private final class JournalWindowTitleView: NSView {
 
 private struct JournalWindowTitleInstaller: NSViewRepresentable {
     let title: String
+    let chrome: JournalWindowChrome
 
     func makeNSView(context: Context) -> JournalWindowTitleView {
         let view = JournalWindowTitleView()
         view.titleText = title
+        view.chrome = chrome
         return view
     }
 
@@ -452,6 +464,12 @@ private struct JournalWindowView: View {
     let onTilesRouteVisit: (@MainActor () -> Void)?
     @State private var committedWebsiteDataStoreID: UUID?
     @State private var session: JournalWindowSession
+    @Environment(\.colorScheme) private var scheme
+
+    /// A page that doesn't know about its window starts below the buttons.
+    private var topSpace: CGFloat {
+        app.journalPage.fillsWindow != true && app.journalChrome.isFullScreen ? CGFloat(JournalWindowRoom.fullScreen.start) : 0
+    }
 
     init(
         app: AppState,
@@ -550,6 +568,8 @@ private struct JournalWindowView: View {
                     onTilesRouteVisit: onTilesRouteVisit
                 )
                 .id(websiteDataStoreID)
+                .padding(.top, topSpace)
+                .ignoresSafeArea(.container, edges: app.journalPage.fillsWindow == true ? .top : [])
             }
 
             if let card = session.socialJoinHeldCard,
@@ -584,7 +604,13 @@ private struct JournalWindowView: View {
             )
             .allowsHitTesting(false)
         }
-        .frame(minWidth: 820, minHeight: 580)
+        // With the title area on top, 480 in all.
+        .frame(minWidth: 360, maxWidth: .infinity, minHeight: 452, maxHeight: .infinity)
+        .background(app.journalPage.ground.map(Color.init(nsColor:)) ?? SetupChromeColor.sheet(for: scheme))
+        .onChange(of: scheme) { app.journalPage.followGround() }
+        .onChange(of: app.dashboardLock.overlayShown) { _, shown in
+            if !shown { app.journalPage.takeKeysBack() }
+        }
         .task(id: intent?.id) {
             guard let intent else { return }
             if app.journalPage.session !== session { app.journalPage.discardIfClosed() }
@@ -820,6 +846,12 @@ struct JournalWebView: NSViewRepresentable {
             return web
         }
         if let host = context.coordinator.importHost {
+            if let app {
+                host.windowRoom = { [weak app] in app?.journalChrome.room ?? .window() }
+                host.onMenu = { [weak app] in app?.journalPage.took(menu: $0) }
+                host.onEscape = { [weak app] in app?.journalChrome.leaveFullScreen() }
+                app.journalChrome.onChange = { [weak app] in app?.journalPage.publishRoom() }
+            }
             if let tilesAvailableProvider {
                 host.tilesAvailable = tilesAvailableProvider
             }
@@ -998,6 +1030,8 @@ struct JournalWebView: NSViewRepresentable {
         private var mountedDataStoreID: UUID?
         private var onDismantleDataStore: (@MainActor @Sendable (UUID) -> Void)?
         private var urlObservation: NSKeyValueObservation?
+        /// What the coming document's response said. It counts once that document is on screen.
+        private var nextFillsWindow: Bool?
         var lastTilesAvailable = false
         var needsTilesRecheck = false
         var onTilesRouteVisit: (() -> Void)?
@@ -1165,6 +1199,10 @@ struct JournalWebView: NSViewRepresentable {
                 isForMainFrame: navigationResponse.isForMainFrame
             ) {
             case .allow:
+                if navigationResponse.isForMainFrame {
+                    nextFillsWindow = JournalWindowWords.areSpoken(inContentType: (navigationResponse.response as? HTTPURLResponse)?
+                        .value(forHTTPHeaderField: "Content-Type"))
+                }
                 decisionHandler(.allow)
             case .download:
                 decisionHandler(.download)
@@ -1190,6 +1228,7 @@ struct JournalWebView: NSViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+            nextFillsWindow = nil
             importHost?.provisionalNavigationStarted()
             seam.didStartProvisionalNavigation(navigation)
         }
@@ -1199,6 +1238,8 @@ struct JournalWebView: NSViewRepresentable {
                 importHost?.ensureExportEmitterAttached()
             }
             importHost?.mainFrameCommitted()
+            keeper?.committed(fillsWindow: nextFillsWindow)
+            nextFillsWindow = nil
             importHost?.syncTilesAvailability()
             if let path = webView.url?.path {
                 noteTilesRouteVisitIfNeeded(path: path)
@@ -1214,6 +1255,7 @@ struct JournalWebView: NSViewRepresentable {
             importHost?.syncTilesAvailability()
             seam.didFinish(navigation: navigation)
             keeper?.finished()
+            keeper?.followGround()
             keeper?.session?.rememberReadingPlace(webView.url)
             let published = AppState.shared?.notices.refreshWindowVisibility() ?? false
             if !published {

@@ -217,6 +217,7 @@ public final class AppState {
     var folderSource: FolderSource?
     var importSource: ImportSource?
     let journalPage = JournalPageKeeper()
+    let journalChrome = JournalWindowChrome()
     let dashboardLock: DashboardDeviceLock
     @ObservationIgnored private var dashboardLockPairingState: DashboardLockPairingState = .untracked
     @ObservationIgnored let exportTransferManager = JournalExportTransferManager()
@@ -4996,6 +4997,25 @@ public final class AppState {
     private var usesLegacySameMacBrowserDoor: Bool {
         tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld
             && BundledJournalEndpoint.isBundledServiceURL(config.serverURL)
+    }
+
+    /// The page's side menu, for the View menu.
+    var journalMenuViews: [JournalMenuView] {
+        journalPage.views(revision: tunnelLifecycleOwner.currentSourcePairing)
+    }
+
+    /// Opens the journal at a view by its number in the side menu. A window with a page only comes
+    /// to the front, because a new open request would load that page again. One the system opened
+    /// has none until something asks for it.
+    func openJournalView(_ number: Int) {
+        guard canOpenJournal, !usesLegacySameMacBrowserDoor, journalPage.fillsWindow != false,
+              findJournalWindow(in: NSApp?.windows ?? [])?.attachedSheet == nil else { return }
+        if openSceneIds.contains(.journal), journalOpenIntent != nil {
+            NotificationCenter.default.post(name: .openJournalWindow, object: nil)
+        } else {
+            openJournalWindowDirectly()
+        }
+        journalPage.ask(for: number)
     }
 
     public func requestOpenJournal(_ destination: JournalWindowDestination) {

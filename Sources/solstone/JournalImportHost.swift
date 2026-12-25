@@ -139,6 +139,40 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
     private(set) var dashboardDocument: String?
     let continuity = JournalContinuity()
     var returnCovered = false
+    /// The room the window's own buttons take, and what the page says back about the window.
+    var windowRoom: @MainActor () -> JournalWindowRoom = { .window() }
+    var onMenu: @MainActor ([JournalMenuView]) -> Void = { _ in }
+    var onEscape: @MainActor () -> Void = {}
+    /// The top document has sent its menu, so it can take a view's number.
+    private(set) var pageTakesViews = false
+    private var commits = 0
+
+    /// Tells the page on screen, and any document loaded later, how much room the buttons take.
+    func publishRoom() {
+        guard let base = liveBaseURL() else { return }
+        if let controller = installedController { install(on: controller, for: base) }
+        tellPage(windowRoom().message)
+    }
+
+    /// WebKit put back a document it had kept. That one doesn't send its menu again, and still has
+    /// the room of the time it left.
+    func documentReturned(knowsWindow: Bool) {
+        pageTakesViews = knowsWindow
+        publishRoom()
+    }
+
+    func openView(_ number: Int) {
+        tellPage(["version": JournalWindowWords.version, "open": number])
+    }
+
+    private func tellPage(_ detail: [String: Any]) {
+        guard let webView, let base = liveBaseURL(), let origin = Self.documentOrigin(of: base) else { return }
+        webView.callAsyncJavaScript("""
+            if (location.origin !== origin || window.top !== window) return;
+            window.dispatchEvent(new CustomEvent(eventName, {detail}));
+            """, arguments: ["origin": origin, "eventName": JournalWindowWords.event, "detail": detail],
+            in: nil, in: .page) { _ in }
+    }
 
     func publishContinuity() {
         guard let base = liveBaseURL(), let origin = Self.documentOrigin(of: base) else { return }
@@ -236,8 +270,9 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         let dashboard = dashboardLock != nil ? "true" : "false"
         let tileTypesLiteral = packagedTileTypesLiteral
         let initialTilesOn = tileContract != nil && tilesAvailable() ? "true" : "false"
+        let room = Self.encode(windowRoom().message)
         // Array literals keep each value a valid JS expression; the script takes element 0.
-        let source = "(\(Self.scriptBody))(\(contract.json), \(originLiteral)[0], \(handlerLiteral)[0], \(authLiteral), \(exportLiteral), \(dashboard), \(tileTypesLiteral), \(initialTilesOn), \(tileEventLiteral)[0], \(initial));"
+        let source = "(\(Self.scriptBody))(\(contract.json), \(originLiteral)[0], \(handlerLiteral)[0], \(authLiteral), \(exportLiteral), \(dashboard), \(tileTypesLiteral), \(initialTilesOn), \(tileEventLiteral)[0], \(initial), \(room));"
         return WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page)
     }
 
@@ -308,6 +343,8 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
     func mainFrameCommitted() {
         dashboardNavigationStarted()
         pageAcceptsHandoff = false
+        pageTakesViews = false
+        commits += 1
         authHost?.tearDown()
     }
 
@@ -315,6 +352,8 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         dashboardNavigationStarted()
         drops.removeAll()
         pageAcceptsHandoff = false
+        pageTakesViews = false
+        commits += 1
         authHost?.tearDown()
         exportHost?.detachEventEmitter()
     }
@@ -409,6 +448,9 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
             else { return nil }
             return Self.encode(reply)
         }
+        if JournalWindowWords.types.contains(type) {
+            return await hear(message, type: type, base: base).map(Self.encode)
+        }
         guard continuity.visibility != .retired,
               continuity.visibility != .hidden || type == "dashboardLock.policy" || type == "dashboardLock.lock"
         else { return nil }
@@ -471,6 +513,27 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
             let id = message["id"] as? String ?? ""
             return Self.encode(["type": contract.unsupported, "id": id])
         }
+    }
+
+    /// What the page says about its window. It says what is in its menu once, so that is heard also
+    /// while the window is put away.
+    private func hear(_ message: [String: Any], type: String, base: URL) async -> [String: Any]? {
+        guard continuity.visibility != .retired, continuity.visibility != .hidden || type == JournalWindowWords.menu,
+              let webView, let document = message["document"] as? String else { return nil }
+        let commit = commits
+        let matches = try? await webView.callAsyncJavaScript(
+            "return window.solstoneDashboardDocument === doc && location.origin === origin",
+            arguments: ["doc": document, "origin": Self.documentOrigin(of: base) ?? ""], in: nil, contentWorld: .page
+        )
+        guard matches as? Bool == true, commit == commits, self.webView === webView else { return nil }
+        if type == JournalWindowWords.menu {
+            guard let views = JournalMenuView.views(in: message) else { return nil }
+            pageTakesViews = true
+            onMenu(views)
+        } else if continuity.visibility != .hidden {
+            onEscape()
+        }
+        return [:]
     }
 
     /// `{type: "tile.open", id, tileId}` → `{type: "tile.result", id, status, reason?}`.
@@ -704,7 +767,7 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
     /// ~2s polling on `attention` while `review_required === true` until `delivered` or `gone`),
     /// and a drop no card claimed sent as a quick import.
     static let scriptBody = #"""
-    (contract, origin, handler, auth, exportContract, dashboard, tileTypes, initialTilesOn, tileEventName, continuity) => {
+    (contract, origin, handler, auth, exportContract, dashboard, tileTypes, initialTilesOn, tileEventName, continuity, room) => {
       if (window !== window.top || location.origin !== origin) return;
       const native = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[handler];
       if (!native) return;
@@ -715,13 +778,29 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
            exportContract.cancel, exportContract.reveal, exportContract.deviceSpace].filter(Boolean)
         : [];
       const dashboardTypes = dashboard ? ['dashboardLock.policy', 'dashboardLock.lock', 'dashboardLock.openSettings',
-        'continuity.ready', 'continuity.settled', 'continuity.wake'] : [];
+        'continuity.ready', 'continuity.settled', 'continuity.wake',
+        '\#(JournalWindowWords.menu)', '\#(JournalWindowWords.escape)'] : [];
       const documentID = dashboard ? Array.from(crypto.getRandomValues(new Uint8Array(16)),
         b => b.toString(16).padStart(2, '0')).join('') : null;
       if (dashboard) Object.defineProperty(window, 'solstoneDashboardDocument', {value: documentID});
       const baseTypes = Object.freeze([contract.pick, ...authTypes, ...exportTypes, ...dashboardTypes]);
       const withTileTypes = Object.freeze([...baseTypes, ...tileTypes]);
       let tilesOn = initialTilesOn === true && tileTypes.length > 0;
+      // Heard here before the page hears it, so the page reads the new numbers.
+      Object.freeze(room);
+      window.addEventListener('\#(JournalWindowWords.event)', ({detail}) => {
+        if (detail?.version === room.version && Number.isInteger(detail.strip)) room = Object.freeze({...detail});
+      });
+      // WebKit goes back and forward on these when nothing is being edited.
+      window.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.metaKey === event.ctrlKey
+            || event.altKey || event.shiftKey) return;
+        const target = event.composedPath()[0];
+        const typed = ['email', 'number', 'password', 'search', 'tel', 'text', 'url'];
+        if (target.isContentEditable || !target.readOnly && (target instanceof HTMLTextAreaElement
+            || target instanceof HTMLInputElement && typed.includes(target.type))) return;
+        event.preventDefault();
+      }, true);
       const items = new Map();
       let timer;
       let paused = continuity && continuity.visibility !== 'visible';
@@ -777,6 +856,7 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         version: contract.version,
         ...(continuity ? {continuity: Object.freeze(continuity)} : {}),
         get types() { return tilesOn ? withTileTypes : baseTypes; },
+        get \#(JournalWindowWords.property)() { return room; },
         async send(message) {
           if (!message || typeof message.id !== 'string' || typeof message.type !== 'string') throw new TypeError();
           if (dashboardTypes.includes(message.type)) return await post({...message, document: documentID});
@@ -912,6 +992,15 @@ final class JournalDropWebView: WKWebView {
 
     override func hitTest(_ point: NSPoint) -> NSView? {
         isCovered ? nil : super.hitTest(point)
+    }
+
+    /// The Escape key when the page didn't stop it. macOS would leave full screen now, also when
+    /// that press closed something in the page, so the page says it with `window.escape` instead.
+    override func cancelOperation(_ sender: Any?) {}
+
+    override func willOpenMenu(_ menu: NSMenu, with event: NSEvent) {
+        super.willOpenMenu(menu, with: event)
+        JournalWindowChrome.removeNavigation(from: menu)
     }
 
     private func droppedFileURLs(_ info: any NSDraggingInfo) -> [URL] {

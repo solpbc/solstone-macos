@@ -1086,6 +1086,8 @@ macos.journalupdatedestinationview.openingjournal = 正在打开 journal…
 
 macos.journalupdatedestinationview.openjournalapp = 打开 journal 应用
 
+macos.journalwindow.exitfullscreen = 退出全屏幕
+
 macos.menu.quitsolstone = 退出 solstone
 
 macos.menu.yourjournalneedsanewlink = 你的 journal 需要新链接 →

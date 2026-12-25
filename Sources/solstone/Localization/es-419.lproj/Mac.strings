@@ -2316,6 +2316,8 @@
 	<string>abriendo journal…</string>
 	<key>m6d61636f732e6a6f75726e616c75706461746564657374696e6174696f6e766965772e6f70656e6a6f75726e616c617070</key>
 	<string>abrir la app del diario</string>
+	<key>m6d61636f732e6a6f75726e616c77696e646f772e6578697466756c6c73637265656e</key>
+	<string>salir de pantalla completa</string>
 	<key>m6d61636f732e6c6973742e616e6470616972</key>
 	<string>⁨%1$@⁩ y ⁨%2$@⁩</string>
 	<key>m6d61636f732e6c6973742e6f7270616972</key>

@@ -1086,6 +1086,8 @@ macos.journalupdatedestinationview.openingjournal = ဂျာနယ်ကို 
 
 macos.journalupdatedestinationview.openjournalapp = ဂျာနယ်အက်ပ် ဖွင့်
 
+macos.journalwindow.exitfullscreen = မျက်နှာပြင်အပြည့်မှ ထွက်ရန်
+
 macos.menu.quitsolstone = solstone မှ ထွက်
 
 macos.menu.yourjournalneedsanewlink = ဂျာနယ်အတွက် လင့်ခ်အသစ် လိုသည် →

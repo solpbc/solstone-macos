@@ -1789,6 +1789,8 @@ macos.journalupdatedestinationview.openingjournal = journal wird geöffnet…
 
 macos.journalupdatedestinationview.openjournalapp = Journal-App öffnen
 
+macos.journalwindow.exitfullscreen = Vollbildmodus aus
+
 macos.list.andpair = { $first } und { $last }
 
 macos.list.orpair = { $first } oder { $last }
