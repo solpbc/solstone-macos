@@ -704,7 +704,7 @@ macos.desktopshellmodel.notes.plural = { $count ->
 
 macos.desktopshellmodel.nothingyet = belum ada
 
-macos.desktopshellmodel.notreachingyourjournalrightnow = tidak sampai ke jurnal Anda saat ini
+macos.desktopshellmodel.notreachingyourjournalrightnow = tidak dapat terhubung ke jurnal Anda saat ini
 
 macos.desktopshellmodel.offlinecount = { $count ->
    *[other] offline · { $count } menunggu
