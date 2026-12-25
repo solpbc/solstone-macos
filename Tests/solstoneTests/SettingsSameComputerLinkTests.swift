@@ -20,7 +20,6 @@ struct SettingsSameComputerLinkTests {
         let driver = JournalMarkConfirmationDriver()
         let pairStarts: PairStartRecorder
         let landed: StoredPairing
-        let session: URLSession
 
         func run(localInstanceID: String? = nil) async -> SameMachineLinkOutcome {
             await runSettingsSameComputerLink(
@@ -100,7 +99,7 @@ struct SettingsSameComputerLinkTests {
         )
         state.journalMarkDeriver = { _ in Self.derivedMark }
         state.startTunnelLifecycleOwner()
-        return World(state: state, store: store, pairStarts: pairStarts, landed: landed, session: session)
+        return World(state: state, store: store, pairStarts: pairStarts, landed: landed)
     }
 
     private static func loopbackLink(fingerprint: String) -> String {
@@ -137,7 +136,6 @@ struct SettingsSameComputerLinkTests {
 
     @Test func aSameComputerLinkVerifiesOverTheTunnelAndNeverAsks() async throws {
         let world = try makeWorld()
-        defer { world.session.invalidateAndCancel() }
 
         let outcome = await world.run()
         world.settingsReacts()
@@ -152,7 +150,6 @@ struct SettingsSameComputerLinkTests {
 
     @Test func aLinkPastedForALoopbackAddressStillAsks() async throws {
         let world = try makeWorld()
-        defer { world.session.invalidateAndCancel() }
         let link = Self.loopbackLink(fingerprint: CertChain.sha256Fingerprint(
             of: try #require(CertChain.certificates(fromPEM: testCACertPEM).first)
         ))
@@ -168,7 +165,6 @@ struct SettingsSameComputerLinkTests {
 
     @Test func aLinkNamingAnotherComputerPairsNothing() async throws {
         let world = try makeWorld(pairLink: lanDirectPairLink)
-        defer { world.session.invalidateAndCancel() }
 
         let outcome = await world.run()
 
@@ -181,7 +177,6 @@ struct SettingsSameComputerLinkTests {
 
     @Test func aPendingLinkSaysNothingOnceThePairingIsGoneOrAnother() async throws {
         let world = try makeWorld()
-        defer { world.session.invalidateAndCancel() }
         world.state.pendingSameComputerLink = PendingSameComputerLink(
             instanceID: world.landed.instanceID,
             caFingerprint: "fingerprint"
@@ -203,7 +198,6 @@ struct SettingsSameComputerLinkTests {
 
     @Test func aPairingThatIsntTheJournalOnThisMacIsHeldAndAsks() async throws {
         let world = try makeWorld()
-        defer { world.session.invalidateAndCancel() }
 
         let outcome = await world.run(localInstanceID: "some-other-journal")
 
