@@ -277,6 +277,14 @@ enum ImportHandoffStatus: Equatable, Sendable {
     case gone
 }
 
+/// The name Finder shows for a folder kept straight in the home folder. macOS translates its own
+/// there, so Downloads and Documents read differently in most languages. Nil for any other folder.
+func finderNameOfHomeFolder(_ path: String) -> String? {
+    let full = (path as NSString).standardizingPath
+    guard (full as NSString).deletingLastPathComponent == NSHomeDirectory() else { return nil }
+    return FileManager.default.displayName(atPath: full)
+}
+
 /// A size's number, with the decimal mark of the language on screen.
 func sizeNumber(_ value: Double, places: Int) -> String {
     String(format: "%.\(places)f", locale: Locale(identifier: MacStrings.language), value)

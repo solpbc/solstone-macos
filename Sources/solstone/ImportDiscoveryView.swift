@@ -489,11 +489,7 @@ enum ImportDiscoveryLogic {
         guard !trimmed.isEmpty else { return "" }
         let stripped = trimmed.trimmingCharacters(in: CharacterSet(charactersIn: "/\\"))
         guard !stripped.isEmpty else { return trimmed }
-        // macOS translates its own folders in the home folder, so name them the way Finder does.
-        let path = (trimmed as NSString).standardizingPath
-        if (path as NSString).deletingLastPathComponent == NSHomeDirectory() {
-            return FileManager.default.displayName(atPath: path)
-        }
+        if let name = finderNameOfHomeFolder(trimmed) { return name }
         let parts = stripped.split(whereSeparator: { $0 == "/" || $0 == "\\" })
         return parts.last.map(String.init) ?? trimmed
     }

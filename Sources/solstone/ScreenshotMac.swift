@@ -47,7 +47,7 @@ enum ScreenshotMac {
         let standard = url.standardizedFileURL
         return ScreenshotFolder(
             path: standard.path,
-            name: standard.lastPathComponent,
+            name: finderNameOfHomeFolder(standard.path) ?? standard.lastPathComponent,
             isDesktop: sameFolder(standard, desktopURL())
         )
     }
