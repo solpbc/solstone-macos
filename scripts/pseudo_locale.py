@@ -18,6 +18,7 @@ import os
 from pathlib import Path
 import plistlib
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -529,7 +530,7 @@ def run_check(args: argparse.Namespace) -> int:
 
     if not args.skip_build:
         subprocess.run(
-            [str(ROOT / "scripts/with-import-reader"), "build", "--build-tests"],
+            [str(ROOT / "scripts/with-import-reader"), "build", "--build-tests", *shlex.split(args.swift_flags)],
             cwd=ROOT,
             check=True,
         )
@@ -667,6 +668,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--strict", action="store_true", help="Fail on any unallowlisted unbracketed run or protected-slot mutation.")
     parser.add_argument("--skip-build", action="store_true", help="Reuse already-built test bundle.")
+    parser.add_argument("--swift-flags", default="", help="Extra flags for the test build, so it matches the app that ships.")
     parser.add_argument("--render-dir", help="Directory to retain rendered en-XA PNG screenshots.")
     parser.add_argument("--report", help="Path to write raw pseudo-locale report JSON.")
     parser.add_argument("--json-out", help="Path to write summary JSON with violations.")
