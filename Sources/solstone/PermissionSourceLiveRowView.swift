@@ -182,19 +182,9 @@ struct ScreenRecordingPermissionRepairView: View {
                                 .foregroundStyle(.secondary)
                             Spacer()
                         }
-                        HStack {
-                            Button(UICopy.SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS) {
-                                PermissionChecker().promptScreenRecording()
-                                NSWorkspace.shared.open(
-                                    URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!
-                                )
-                            }
-                            .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingOpenSystemSettings)
-                            Button(UICopy.SETTINGS_PERMISSIONS_SCREEN_REOPEN) {
-                                onRestart()
-                            }
-                            .buttonStyle(.link)
-                            .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingReopen)
+                        ViewThatFits(in: .horizontal) {
+                            HStack { waitingButtons }
+                            VStack(alignment: .leading, spacing: 8) { waitingButtons }
                         }
                     }
                 } else {
@@ -206,5 +196,21 @@ struct ScreenRecordingPermissionRepairView: View {
                 }
             }
         }
+    }
+
+    @ViewBuilder
+    private var waitingButtons: some View {
+        Button(UICopy.SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS) {
+            PermissionChecker().promptScreenRecording()
+            NSWorkspace.shared.open(
+                URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!
+            )
+        }
+        .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingOpenSystemSettings)
+        Button(UICopy.SETTINGS_PERMISSIONS_SCREEN_REOPEN) {
+            onRestart()
+        }
+        .buttonStyle(.link)
+        .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingReopen)
     }
 }

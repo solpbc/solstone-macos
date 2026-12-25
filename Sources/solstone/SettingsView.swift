@@ -1169,14 +1169,7 @@ struct SettingsView: View {
                 )
                 if appState.screenRecordingGranted {
                     if screenRestartPending {
-                        HStack(spacing: 6) {
-                            Image(systemName: "arrow.clockwise.circle.fill")
-                                .foregroundStyle(SolstoneColors.solOrange)
-                            Text(UICopy.SOURCES_RESTART_READY)
-                            Spacer()
-                            Button(UICopy.SOURCES_RESTART) { relaunchApp() }
-                                .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingRestartNow)
-                        }
+                        screenRestartReadyRow
                         AXStateCompanion(
                             id: AXID.Settings.Permissions.screenRecordingRestartPending,
                             value: "pending"
@@ -1185,14 +1178,7 @@ struct SettingsView: View {
                         permissionSourceLiveRow(source: .screen)
                     }
                 } else if appState.capture.screenRecordingNeedsRestart {
-                    HStack(spacing: 6) {
-                        Image(systemName: "arrow.clockwise.circle.fill")
-                            .foregroundStyle(SolstoneColors.solOrange)
-                        Text(UICopy.SOURCES_RESTART_READY)
-                        Spacer()
-                        Button(UICopy.SOURCES_RESTART) { relaunchApp() }
-                            .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingRestartNow)
-                    }
+                    screenRestartReadyRow
                     AXStateCompanion(
                         id: AXID.Settings.Permissions.screenRecordingRestartPending,
                         value: "pending"
@@ -1221,18 +1207,9 @@ struct SettingsView: View {
                                         .foregroundStyle(.secondary)
                                     Spacer()
                                 }
-                                HStack {
-                                    Button(UICopy.SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS) {
-                                        // Asking again puts solstone back in the list if its entry was removed there.
-                                        PermissionChecker().promptScreenRecording()
-                                        NSWorkspace.shared.open(
-                                            URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!
-                                        )
-                                    }
-                                    .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingOpenSystemSettings)
-                                    Button(UICopy.SETTINGS_PERMISSIONS_SCREEN_REOPEN) { relaunchApp() }
-                                        .buttonStyle(.link)
-                                        .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingReopen)
+                                ViewThatFits(in: .horizontal) {
+                                    HStack { screenRecordingWaitingButtons }
+                                    VStack(alignment: .leading, spacing: 8) { screenRecordingWaitingButtons }
                                 }
                             }
                         } else {
@@ -1254,6 +1231,49 @@ struct SettingsView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 4)
         }
+    }
+
+    private var screenRestartReadyRow: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 6) {
+                screenRestartReadyLabel
+                Spacer()
+                screenRestartNowButton
+            }
+            VStack(alignment: .trailing, spacing: 8) {
+                screenRestartReadyLabel
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                screenRestartNowButton
+            }
+        }
+    }
+
+    private var screenRestartReadyLabel: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "arrow.clockwise.circle.fill")
+                .foregroundStyle(SolstoneColors.solOrange)
+            Text(UICopy.SOURCES_RESTART_READY)
+        }
+    }
+
+    private var screenRestartNowButton: some View {
+        Button(UICopy.SOURCES_RESTART) { relaunchApp() }
+            .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingRestartNow)
+    }
+
+    @ViewBuilder
+    private var screenRecordingWaitingButtons: some View {
+        Button(UICopy.SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS) {
+            // Asking again puts solstone back in the list if its entry was removed there.
+            PermissionChecker().promptScreenRecording()
+            NSWorkspace.shared.open(
+                URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!
+            )
+        }
+        .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingOpenSystemSettings)
+        Button(UICopy.SETTINGS_PERMISSIONS_SCREEN_REOPEN) { relaunchApp() }
+            .buttonStyle(.link)
+            .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingReopen)
     }
 
     var microphonePermissionCard: some View {
