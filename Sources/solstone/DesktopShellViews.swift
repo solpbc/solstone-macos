@@ -541,15 +541,9 @@ struct QuietSourcesFoldView: View {
                         .foregroundStyle(SetupChromeColor.softInk(for: scheme))
                         .frame(width: 12)
                         .accessibilityHidden(true)
-                    Text(heading)
-                        .font(.system(size: 12.5, weight: .semibold))
-                        .foregroundStyle(SetupChromeColor.ink(for: scheme))
-                    if !expanded {
-                        Text(tiles.map(\.source.label).joined(separator: " · "))
-                            .font(.system(size: 11.5))
-                            .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
-                            .lineLimit(1)
-                            .truncationMode(.tail)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) { headingAndSources(heading) }
+                        VStack(alignment: .leading, spacing: 2) { headingAndSources(heading) }
                     }
                     Spacer(minLength: 6)
                 }
@@ -586,6 +580,19 @@ struct QuietSourcesFoldView: View {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .stroke(SetupChromeColor.hairline(for: scheme), lineWidth: 1)
         )
+    }
+
+    @ViewBuilder
+    private func headingAndSources(_ heading: String) -> some View {
+        Text(heading)
+            .font(.system(size: 12.5, weight: .semibold))
+            .foregroundStyle(SetupChromeColor.ink(for: scheme))
+        if !expanded {
+            Text(tiles.map(\.source.label).joined(separator: " · "))
+                .font(.system(size: 11.5))
+                .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                .lineLimit(2)
+        }
     }
 
     private func quietRow(_ tile: DeckTile, totals: SourceTotals.View?, now: Date) -> some View {
