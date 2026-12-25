@@ -480,7 +480,7 @@ macos.desktopimportpage.applenotes.lockedskipped.plural = { $count ->
 
 macos.desktopimportpage.applenotes.onlylocked = hanya catatan terkunci yang ditemukan di Catatan (Apple).
 
-macos.desktopimportpage.applenotes.opensettings = buka pengaturan Otomasi
+macos.desktopimportpage.applenotes.opensettings = buka pengaturan Automasi
 
 macos.desktopimportpage.applenotes.packaging = menyiapkan catatan untuk jurnal Anda…
 

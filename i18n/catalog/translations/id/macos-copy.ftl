@@ -410,7 +410,7 @@ macos.copy.settingsobservationnojournal = aktif · tanpa jurnal
 
 macos.copy.settingsobservationnotreaching = aktif · tidak sampai ke jurnal Anda
 
-macos.copy.settingsobservationobserving = aktif · masuk ke jurnal Anda
+macos.copy.settingsobservationobserving = aktif · sampai ke jurnal Anda
 
 macos.copy.settingsobservationprotectedvideo = dijeda karena video terlindungi
 
