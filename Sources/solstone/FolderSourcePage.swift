@@ -1363,7 +1363,7 @@ struct FolderSourcePaneView: View {
         formatter.locale = Locale(identifier: MacStrings.language)
         let sameYear = Calendar.current.component(.year, from: date) == Calendar.current.component(.year, from: Date())
         formatter.setLocalizedDateFormatFromTemplate(sameYear ? "MMMd" : "yMMMd")
-        return formatter.string(from: date).lowercased(with: formatter.locale)
+        return lowercaseVoiceDate(formatter.string(from: date), locale: formatter.locale)
     }
 
     private func facetTitle(for slug: String?) -> String? {

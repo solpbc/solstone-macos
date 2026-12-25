@@ -1366,6 +1366,12 @@ func groupedDecimalNumber(_ value: Int, locale: Locale = .current) -> String {
     }
 }
 
+/// A formatted date in the app's lowercase voice. Only English is lowered: every other language's
+/// formatter already gives the right case, and German and Indonesian keep a capital on month names.
+func lowercaseVoiceDate(_ text: String, locale: Locale) -> String {
+    locale.language.languageCode == .english ? text.lowercased(with: locale) : text
+}
+
 private final class MonthDayFormatterCache: @unchecked Sendable {
     struct Key: Hashable {
         let localeIdentifier: String
@@ -1395,7 +1401,7 @@ private final class MonthDayFormatterCache: @unchecked Sendable {
             formatters[key] = created
             formatter = created
         }
-        return formatter.string(from: date).lowercased(with: formatter.locale)
+        return lowercaseVoiceDate(formatter.string(from: date), locale: locale)
     }
 }
 

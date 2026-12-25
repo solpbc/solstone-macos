@@ -64,7 +64,7 @@ struct SteadyStateHotspotsPerformanceTests {
                 ref.locale = Locale(identifier: lang)
                 let sameYear = cal.component(.year, from: targetDate) == cal.component(.year, from: now)
                 ref.setLocalizedDateFormatFromTemplate(sameYear ? "MMMMd" : "yMMMMd")
-                let expected = ref.string(from: targetDate).lowercased(with: ref.locale)
+                let expected = lowercaseVoiceDate(ref.string(from: targetDate), locale: ref.locale)
                 #expect(monthDayWords(targetDate, now: now, calendar: cal, language: lang) == expected)
             }
         }
