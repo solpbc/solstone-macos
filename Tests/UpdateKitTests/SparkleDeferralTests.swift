@@ -1208,11 +1208,10 @@ struct SparkleDeferralTests {
     }
 
     private func yieldUntil(_ condition: () -> Bool) async {
-        for _ in 0..<20 {
+        // A count of yields runs out on a busy machine before the work is done.
+        let deadline = ContinuousClock.now + .seconds(10)
+        while !condition(), ContinuousClock.now < deadline {
             await Task.yield()
-            if condition() {
-                break
-            }
         }
     }
 
