@@ -1327,19 +1327,25 @@ struct SettingsView: View {
     }
 
     var permissionsReviewRow: some View {
-        HStack(spacing: 4) {
-            Text(MacStrings.macos_settings_youcanrevieworrevoketheseanytime())
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Button(MacStrings.macos_settings_systemsettings()) {
-                NSWorkspace.shared.open(
-                    URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!
-                )
-            }
-            .font(.caption)
-            .buttonStyle(.link)
-            .accessibilityIdentifier(AXID.Settings.Permissions.systemSettingsOpen)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 4) { permissionsReviewParts }
+            VStack(alignment: .leading, spacing: 2) { permissionsReviewParts }
         }
+    }
+
+    @ViewBuilder
+    private var permissionsReviewParts: some View {
+        Text(MacStrings.macos_settings_youcanrevieworrevoketheseanytime())
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        Button(MacStrings.macos_settings_systemsettings()) {
+            NSWorkspace.shared.open(
+                URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!
+            )
+        }
+        .font(.caption)
+        .buttonStyle(.link)
+        .accessibilityIdentifier(AXID.Settings.Permissions.systemSettingsOpen)
     }
 
     /// Watches for a screen recording grant while the screen page shows the card.
