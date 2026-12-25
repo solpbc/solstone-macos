@@ -628,7 +628,7 @@ macos.desktop.shared.about.opensourcelocalfirst = ఓపెన్ సోర్�
 
 macos.desktop.shared.about.pendingsettingstab = జర్నల్
 
-macos.desktop.shared.about.setupwelcomebody1 = solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
+macos.desktop.shared.about.setupwelcomebody1 = solstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
 macos.desktop.shared.about.textcontent = కాపీ చేయండి
 
@@ -1052,13 +1052,13 @@ macos.info.cfbundledisplayname = solstone
 
 macos.info.cfbundlename = solstone
 
-macos.info.nslocalnetworkusagedescription = solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
+macos.info.nslocalnetworkusagedescription = solstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
-macos.info.nsmicrophoneusagedescription = solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
+macos.info.nsmicrophoneusagedescription = solstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
-macos.info.nsscreencaptureusagedescription = solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
+macos.info.nsscreencaptureusagedescription = solstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
-macos.info.nssystemaudiorecordingusagedescription = solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
+macos.info.nssystemaudiorecordingusagedescription = solstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
 macos.journallocalhttpclient.noanswer = సమాధానం లేదు:{ $slot0 }{ $value0 }
 
@@ -1440,7 +1440,7 @@ macos.settings.testconnection = కనెక్షన్‌ను పరీక�
 
 macos.settings.theirprivatewindowsreachyourjournal = వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి.
 
-macos.settings.thisissolstoneformacosthesolstone = ఇది mac కోసం solstone యాప్.{ $ws }solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.{ $ws }ఇన్‌స్టాల్ అయిన స్థానం: { $value }{ $ws }ఫైల్‌లు: { $path }{ $ws }లాగ్‌లు: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }మీ జర్నల్ చిరునామా: { $value3 }{ $ws2 }స్వీకరణ నడవకపోతే, హోమ్ సరిచూడండి.{ $ws }సింక్ కాకపోతే, మీ జర్నల్‌ను సరిచూడండి.{ $ws }సోర్స్: { $url }
+macos.settings.thisissolstoneformacosthesolstone = ఇది mac కోసం solstone యాప్.{ $ws }solstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.{ $ws }ఇన్‌స్టాల్ అయిన స్థానం: { $value }{ $ws }ఫైల్‌లు: { $path }{ $ws }లాగ్‌లు: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }మీ జర్నల్ చిరునామా: { $value3 }{ $ws2 }స్వీకరణ నడవకపోతే, హోమ్ సరిచూడండి.{ $ws }సింక్ కాకపోతే, మీ జర్నల్‌ను సరిచూడండి.{ $ws }సోర్స్: { $url }
 
 macos.settings.thislinkisforadifferentjournal = ఈ లింక్ మరో జర్నల్ కోసం. దానికి మార్చాలా?
 

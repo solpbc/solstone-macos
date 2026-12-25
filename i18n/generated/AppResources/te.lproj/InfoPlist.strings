@@ -17,14 +17,14 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 sol pbc. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.</string>
+	<string>solstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.</string>
+	<string>solstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>solstone యాప్ మీ లైబ్రరీలోని ఫోటోల వివరాలను చదివి, మీ జర్నల్ ఎంచుకున్న ఫోటోల చిన్న కాపీలను మాత్రమే స్వీకరించి మీ జర్నల్‌కు చేరుస్తుంది. మీ లైబ్రరీలో ఏదీ మారదు, దాచిన ఫోటోలను యాప్ ఎప్పుడూ చదవదు.</string>
 	<key>NSScreenCaptureUsageDescription</key>
-	<string>solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.</string>
+	<string>solstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.</string>
 	<key>NSSystemAudioRecordingUsageDescription</key>
-	<string>solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.</string>
+	<string>solstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.</string>
 </dict>
 </plist>

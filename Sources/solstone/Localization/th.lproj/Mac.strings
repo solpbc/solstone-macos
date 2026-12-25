@@ -2864,7 +2864,7 @@
 	<string>หน้าต่างส่วนตัวของเบราว์เซอร์เหล่านั้นจะเข้าสู่ journal ของคุณ</string>
 	<key>m6d61636f732e73657474696e67732e746869736973736f6c73746f6e65666f726d61636f73746865736f6c73746f6e65</key>
 	<string>นี่คือแอป solstone สำหรับ mac
-แอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+แอป solstone รับสิ่งที่คุณแชร์กับแอป แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
 ตำแหน่งที่ติดตั้ง: ⁨%1$@⁩
 ไฟล์: ~/Library/Application Support/Solstone/captures/
 บันทึกระบบ: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h

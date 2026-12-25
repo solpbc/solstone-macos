@@ -33621,7 +33621,7 @@
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది."
+            "value": "solstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది."
           }
         },
         "th": {
@@ -144345,7 +144345,7 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဤသည်မှာ mac အတွက် solstone အက်ပ် ဖြစ်သည်။\nsolstone အက်ပ်သည် သင်မျှဝေသည့်အရာများကို လက်ခံပြီး အားလုံးသည် သင့်ဂျာနယ်ထဲသို့ ရောက်သွားသည်။\nထည့်သွင်းထားရာ: ⁨%1$@⁩\nဖိုင်များ: ~/Library/Application Support/Solstone/captures/\nလုပ်ဆောင်မှုမှတ်တမ်းများ: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nသင့်ဂျာနယ်လိပ်စာ: ⁨%3$@⁩\n\nလက်ခံရရှိမှု မလည်ပတ်နေပါက ပင်မတွင် စစ်ဆေးပါ။\nဂျာနယ်ထဲ မပို့နေပါက သင့်ဂျာနယ်တွင် စစ်ဆေးပါ။\nကုဒ်ရင်းမြစ်: https://github.com/solpbc/solstone-macos"
+            "value": "ဤသည်မှာ mac အတွက် solstone အက်ပ် ဖြစ်သည်။\nsolstone အက်ပ်သည် သင်က ၎င်းနှင့် မျှဝေသည့်အရာများကို လက်ခံပြီး အားလုံးသည် သင့်ဂျာနယ်ထဲသို့ ရောက်သွားသည်။\nထည့်သွင်းထားရာ: ⁨%1$@⁩\nဖိုင်များ: ~/Library/Application Support/Solstone/captures/\nလုပ်ဆောင်မှုမှတ်တမ်းများ: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nသင့်ဂျာနယ်လိပ်စာ: ⁨%3$@⁩\n\nလက်ခံရရှိမှု မလည်ပတ်နေပါက ပင်မတွင် စစ်ဆေးပါ။\nဂျာနယ်ထဲ မပို့နေပါက သင့်ဂျာနယ်တွင် စစ်ဆေးပါ။\nကုဒ်ရင်းမြစ်: https://github.com/solpbc/solstone-macos"
           }
         },
         "pt-BR": {
@@ -144357,13 +144357,13 @@
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఇది mac కోసం solstone యాప్.\nsolstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.\nఇన్‌స్టాల్ అయిన స్థానం: ⁨%1$@⁩\nఫైల్‌లు: ~/Library/Application Support/Solstone/captures/\nలాగ్‌లు: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nమీ జర్నల్ చిరునామా: ⁨%3$@⁩\n\nస్వీకరణ నడవకపోతే, హోమ్ సరిచూడండి.\nసింక్ కాకపోతే, మీ జర్నల్‌ను సరిచూడండి.\nసోర్స్: https://github.com/solpbc/solstone-macos"
+            "value": "ఇది mac కోసం solstone యాప్.\nsolstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.\nఇన్‌స్టాల్ అయిన స్థానం: ⁨%1$@⁩\nఫైల్‌లు: ~/Library/Application Support/Solstone/captures/\nలాగ్‌లు: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nమీ జర్నల్ చిరునామా: ⁨%3$@⁩\n\nస్వీకరణ నడవకపోతే, హోమ్ సరిచూడండి.\nసింక్ కాకపోతే, మీ జర్నల్‌ను సరిచూడండి.\nసోర్స్: https://github.com/solpbc/solstone-macos"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "นี่คือแอป solstone สำหรับ mac\nแอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ\nตำแหน่งที่ติดตั้ง: ⁨%1$@⁩\nไฟล์: ~/Library/Application Support/Solstone/captures/\nบันทึกระบบ: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nที่อยู่ของ journal ของคุณ: ⁨%3$@⁩\n\nหากการรับข้อมูลไม่ทำงาน ให้ตรวจสอบหน้าหลัก\nหากไม่ซิงก์ ให้ตรวจสอบ journal ของคุณ\nที่เก็บโค้ด: https://github.com/solpbc/solstone-macos"
+            "value": "นี่คือแอป solstone สำหรับ mac\nแอป solstone รับสิ่งที่คุณแชร์กับแอป แล้วทั้งหมดจะเข้าสู่ journal ของคุณ\nตำแหน่งที่ติดตั้ง: ⁨%1$@⁩\nไฟล์: ~/Library/Application Support/Solstone/captures/\nบันทึกระบบ: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nที่อยู่ของ journal ของคุณ: ⁨%3$@⁩\n\nหากการรับข้อมูลไม่ทำงาน ให้ตรวจสอบหน้าหลัก\nหากไม่ซิงก์ ให้ตรวจสอบ journal ของคุณ\nที่เก็บโค้ด: https://github.com/solpbc/solstone-macos"
           }
         },
         "zh-Hans": {

@@ -2113,7 +2113,7 @@ macos.settings.testconnection = ทดสอบการเชื่อมต่
 
 macos.settings.theirprivatewindowsreachyourjournal = หน้าต่างส่วนตัวของเบราว์เซอร์เหล่านั้นจะเข้าสู่ journal ของคุณ
 
-macos.settings.thisissolstoneformacosthesolstone = นี่คือแอป solstone สำหรับ mac{ $ws }แอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ{ $ws }ตำแหน่งที่ติดตั้ง: { $value }{ $ws }ไฟล์: { $path }{ $ws }บันทึกระบบ: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }ที่อยู่ของ journal ของคุณ: { $value3 }{ $ws2 }หากการรับข้อมูลไม่ทำงาน ให้ตรวจสอบหน้าหลัก{ $ws }หากไม่ซิงก์ ให้ตรวจสอบ journal ของคุณ{ $ws }ที่เก็บโค้ด: { $url }
+macos.settings.thisissolstoneformacosthesolstone = นี่คือแอป solstone สำหรับ mac{ $ws }แอป solstone รับสิ่งที่คุณแชร์กับแอป แล้วทั้งหมดจะเข้าสู่ journal ของคุณ{ $ws }ตำแหน่งที่ติดตั้ง: { $value }{ $ws }ไฟล์: { $path }{ $ws }บันทึกระบบ: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }ที่อยู่ของ journal ของคุณ: { $value3 }{ $ws2 }หากการรับข้อมูลไม่ทำงาน ให้ตรวจสอบหน้าหลัก{ $ws }หากไม่ซิงก์ ให้ตรวจสอบ journal ของคุณ{ $ws }ที่เก็บโค้ด: { $url }
 
 macos.settings.thislinkisforadifferentjournal = ลิงก์นี้ใช้กับ journal อื่น สลับไปยัง journal นั้นไหม?
 
