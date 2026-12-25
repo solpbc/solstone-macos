@@ -605,7 +605,7 @@ struct DesktopAddMorePane: View {
                     Text(MacStrings.macos_addmore_import_browseall())
                         .font(DeckStyle.name(13.5))
                         .foregroundStyle(SetupChromeColor.ink(for: scheme))
-                        .lineLimit(1)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(MacStrings.macos_addmore_import_browseall_sub())
                         .font(.caption)
                         .foregroundStyle(SetupChromeColor.softInk(for: scheme))
