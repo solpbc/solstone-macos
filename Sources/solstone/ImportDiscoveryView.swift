@@ -922,7 +922,7 @@ struct DiscoveryFlowLayout: Layout {
         var rowHeight: CGFloat = 0
         var usedWidth: CGFloat = 0
         for view in subviews {
-            let sz = view.sizeThatFits(.unspecified)
+            let sz = size(of: view, within: maxWidth)
             if x > 0 && x + sz.width > maxWidth {
                 x = 0
                 y += rowHeight + lineSpacing
@@ -940,7 +940,7 @@ struct DiscoveryFlowLayout: Layout {
         var y = bounds.minY
         var rowHeight: CGFloat = 0
         for view in subviews {
-            let sz = view.sizeThatFits(.unspecified)
+            let sz = size(of: view, within: bounds.width)
             if x > bounds.minX && x + sz.width > bounds.maxX {
                 x = bounds.minX
                 y += rowHeight + lineSpacing
@@ -950,6 +950,13 @@ struct DiscoveryFlowLayout: Layout {
             rowHeight = max(rowHeight, sz.height)
             x += sz.width + spacing
         }
+    }
+
+    /// A label wider than the whole row wraps inside it instead of running past the edge.
+    private func size(of view: LayoutSubview, within width: CGFloat) -> CGSize {
+        let ideal = view.sizeThatFits(.unspecified)
+        guard ideal.width > width else { return ideal }
+        return view.sizeThatFits(ProposedViewSize(width: width, height: nil))
     }
 }
 
@@ -1638,8 +1645,18 @@ struct ImportDiscoveryCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                     DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
                         if check.canRepeat, model.switchConfirmCheckId != check.id {
-                            Button(MacStrings.macos_desktopimportpage_discovery_actionswitchrepeat(folder)) {
-                                model.beginSwitchConfirm(checkId: check.id)
+                            // A bordered button is always one line, so a long folder name gets a link that wraps.
+                            let title = MacStrings.macos_desktopimportpage_discovery_actionswitchrepeat(folder)
+                            ViewThatFits(in: .horizontal) {
+                                Button(title) { model.beginSwitchConfirm(checkId: check.id) }
+                                Button {
+                                    model.beginSwitchConfirm(checkId: check.id)
+                                } label: {
+                                    Text(title)
+                                        .multilineTextAlignment(.leading)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                .buttonStyle(.link)
                             }
                             .disabled(busy)
                         }
