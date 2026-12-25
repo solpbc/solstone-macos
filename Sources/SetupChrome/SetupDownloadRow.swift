@@ -37,7 +37,13 @@ public struct SetupDownloadRow: View {
     /// The design's row width. A wider row squeezes the footer's primary onto two lines.
     static let width: CGFloat = 220
 
+    /// A running download is a little wider, for "speech recognition" beside
+    /// "483.2 MB of 483.3 MB" and for the longer languages.
+    static let barWidth: CGFloat = 250
+
     private var showsBar: Bool { fraction != nil || indeterminate }
+
+    private var rowWidth: CGFloat { showsBar ? Self.barWidth : Self.width }
 
     public var body: some View {
         HStack(alignment: .center, spacing: 10) {
@@ -52,23 +58,24 @@ public struct SetupDownloadRow: View {
 
                     if let detail {
                         Spacer(minLength: 8)
-                        // A running download's bytes stay on one line, shortened in the middle
-                        // when the name leaves too little room; a failure's own text may take a
-                        // second line, as before.
+                        // A running download's bytes stay on one line and shrink a little when the
+                        // name leaves too little room: cut in the middle, "483.3 MB" read as
+                        // "83.3 MB". A failure's own text may take a second line.
                         Text(detail)
                             .lineLimit(showsBar ? 1 : 2)
-                            .truncationMode(showsBar ? .middle : .tail)
+                            .minimumScaleFactor(showsBar ? 0.8 : 1)
                             .font(.system(size: 12))
                             .foregroundStyle(SetupChromeColor.faintInk(for: colorScheme))
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
 
                 if showsBar {
                     barView
-                        .frame(width: Self.width, height: 4)
+                        .frame(width: rowWidth, height: 4)
                 }
             }
-            .frame(width: Self.width)
+            .frame(width: rowWidth)
             .accessibilityElement(children: .combine)
             .accessibilityLabel(Text(detail.map { MacStrings.macos_accessibility_downloadrow(name, $0) } ?? name))
 
