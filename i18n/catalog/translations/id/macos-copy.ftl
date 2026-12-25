@@ -1672,7 +1672,7 @@ macos.settings.testrequestedforthismac = pengujian diminta untuk mac ini.
 
 macos.settings.theirprivatewindowsreachyourjournal = jendela pribadi browser tersebut masuk ke jurnal Anda.
 
-macos.settings.thisissolstoneformacosthesolstone = ini solstone untuk macos.{ $ws }aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.{ $ws }diinstal di: { $value }{ $ws }file: { $path }{ $ws }log: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }alamat jurnal Anda: { $value3 }{ $ws2 }jika penerimaan tidak berjalan, periksa beranda.{ $ws }jika sinkronisasi tidak berjalan, periksa jurnal Anda.{ $ws }kode sumber: { $url }
+macos.settings.thisissolstoneformacosthesolstone = ini aplikasi solstone untuk mac.{ $ws }aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.{ $ws }diinstal di: { $value }{ $ws }file: { $path }{ $ws }log: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }alamat jurnal Anda: { $value3 }{ $ws2 }jika penerimaan tidak berjalan, periksa beranda.{ $ws }jika sinkronisasi tidak berjalan, periksa jurnal Anda.{ $ws }kode sumber: { $url }
 
 macos.settings.thisjournaldoesnthavehistoryyet = jurnal ini belum memiliki riwayat.
 
@@ -1896,8 +1896,6 @@ macos.ui.couldntopenyour = tidak dapat membuka jurnal Anda di browser Anda. coba
 
 macos.ui.devicecontrolanddata = Kontrol Perangkat dan Akses Data
 
-macos.ui.systemappprotectionoverride = Pengabaian Perlindungan Sistem & App
-
 macos.ui.diagnostics = diagnostik
 
 macos.ui.discarded = dibuang
@@ -1991,6 +1989,8 @@ macos.ui.somethingansweredthismac2 = sesuatu menjawab mac ini di { $address }, d
 macos.ui.somethingsolstonefortmux = sesuatu yang ditinggalkan solstone for tmux tidak dapat dibaca.
 
 macos.ui.starting = memulai…
+
+macos.ui.systemappprotectionoverride = Pengabaian Perlindungan Sistem & App
 
 macos.ui.takesinyourtmux = menerima sesi tmux Anda, dan semuanya masuk ke jurnal Anda. perlu tmux di mac ini, dan berfungsi di sesi terminal mana pun, termasuk saat Anda terhubung ke mac ini lewat SSH.
 
