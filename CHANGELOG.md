@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.108] - 2026-12-24
+
+### Changed
+
+- in settings, the agent instructions you can copy now call the app the solstone app for mac.
+
 ## [2.0.107] - 2026-12-24
 
 ### Added
