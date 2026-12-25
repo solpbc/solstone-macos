@@ -1,4 +1,4 @@
-macos.about.apublicbenefitcorporationyourdatais = एक public benefit corporation (Colorado का कॉरपोरेट रूप)। बाध्यकारी कानूनी शर्त के तहत आपका डेटा कभी बेचा नहीं जाता।
+macos.about.apublicbenefitcorporationyourdatais = एक public benefit corporation (Colorado का कॉरपोरेट रूप)। कानूनी रूप से बाध्यकारी वचन के तहत आपका डेटा कभी बेचा नहीं जाता।
 
 macos.about.bysolpbc.mark = { $company } की ओर से
 
@@ -1440,7 +1440,7 @@ macos.settings.testconnection = कनेक्शन जाँचें
 
 macos.settings.theirprivatewindowsreachyourjournal = उनकी निजी विंडो आपके जर्नल तक पहुँचती हैं।
 
-macos.settings.thisissolstoneformacosthesolstone = यह Mac के लिए solstone ऐप है।{ $ws }आप जो साझा करें, solstone ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।{ $ws }इंस्टॉल की जगह: { $value }{ $ws }फ़ाइलें: { $path }{ $ws }लॉग: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }आपके जर्नल का पता: { $value3 }{ $ws2 }अगर डेटा लेना चालू नहीं है, तो होम देखें।{ $ws }अगर सिंक नहीं हो रहा, तो अपना जर्नल देखें।{ $ws }सोर्स: { $url }
+macos.settings.thisissolstoneformacosthesolstone = यह Mac के लिए solstone ऐप है।{ $ws }आप solstone ऐप के साथ जो साझा करते हैं, ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।{ $ws }इंस्टॉल की जगह: { $value }{ $ws }फ़ाइलें: { $path }{ $ws }लॉग: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }आपके जर्नल का पता: { $value3 }{ $ws2 }अगर डेटा लेना चालू नहीं है, तो होम देखें।{ $ws }अगर सिंक नहीं हो रहा, तो अपना जर्नल देखें।{ $ws }सोर्स: { $url }
 
 macos.settings.thislinkisforadifferentjournal = यह लिंक किसी और जर्नल के लिए है। उस जर्नल पर जाएँ?
 

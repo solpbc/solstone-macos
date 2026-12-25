@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>m6d61636f732e61626f75742e617075626c696362656e65666974636f72706f726174696f6e796f7572646174616973</key>
-	<string>एक public benefit corporation (Colorado का कॉरपोरेट रूप)। बाध्यकारी कानूनी शर्त के तहत आपका डेटा कभी बेचा नहीं जाता।</string>
+	<string>एक public benefit corporation (Colorado का कॉरपोरेट रूप)। कानूनी रूप से बाध्यकारी वचन के तहत आपका डेटा कभी बेचा नहीं जाता।</string>
 	<key>m6d61636f732e61626f75742e6279736f6c7062632e6d61726b</key>
 	<string>sol pbc की ओर से</string>
 	<key>m6d61636f732e61626f75742e636f70696564</key>
@@ -2864,7 +2864,7 @@
 	<string>उनकी निजी विंडो आपके जर्नल तक पहुँचती हैं।</string>
 	<key>m6d61636f732e73657474696e67732e746869736973736f6c73746f6e65666f726d61636f73746865736f6c73746f6e65</key>
 	<string>यह Mac के लिए solstone ऐप है।
-आप जो साझा करें, solstone ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।
+आप solstone ऐप के साथ जो साझा करते हैं, ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।
 इंस्टॉल की जगह: ⁨%1$@⁩
 फ़ाइलें: ~/Library/Application Support/Solstone/captures/
 लॉग: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h

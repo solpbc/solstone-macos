@@ -31,7 +31,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "एक public benefit corporation (Colorado का कॉरपोरेट रूप)। बाध्यकारी कानूनी शर्त के तहत आपका डेटा कभी बेचा नहीं जाता।"
+            "value": "एक public benefit corporation (Colorado का कॉरपोरेट रूप)। कानूनी रूप से बाध्यकारी वचन के तहत आपका डेटा कभी बेचा नहीं जाता।"
           }
         },
         "it": {
@@ -144333,7 +144333,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यह Mac के लिए solstone ऐप है।\nआप जो साझा करें, solstone ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।\nइंस्टॉल की जगह: ⁨%1$@⁩\nफ़ाइलें: ~/Library/Application Support/Solstone/captures/\nलॉग: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nआपके जर्नल का पता: ⁨%3$@⁩\n\nअगर डेटा लेना चालू नहीं है, तो होम देखें।\nअगर सिंक नहीं हो रहा, तो अपना जर्नल देखें।\nसोर्स: https://github.com/solpbc/solstone-macos"
+            "value": "यह Mac के लिए solstone ऐप है।\nआप solstone ऐप के साथ जो साझा करते हैं, ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।\nइंस्टॉल की जगह: ⁨%1$@⁩\nफ़ाइलें: ~/Library/Application Support/Solstone/captures/\nलॉग: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nआपके जर्नल का पता: ⁨%3$@⁩\n\nअगर डेटा लेना चालू नहीं है, तो होम देखें।\nअगर सिंक नहीं हो रहा, तो अपना जर्नल देखें।\nसोर्स: https://github.com/solpbc/solstone-macos"
           }
         },
         "it": {
