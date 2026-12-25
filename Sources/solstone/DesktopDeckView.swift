@@ -231,7 +231,8 @@ struct JournalPillButton: View {
                 Text(pill.text)
                     .font(.system(size: 12))
                     .foregroundStyle(SetupChromeColor.ink(for: scheme))
-                    .lineLimit(1)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(2)
             }
             .padding(.horizontal, 11)
             .padding(.vertical, 6)

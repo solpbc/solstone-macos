@@ -90,17 +90,13 @@ extension SettingsView {
         let paused = appState.pauseManager.isPaused
         let journalOnlyReviews = appState.journalOnlyStagedReviews
         return VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top, spacing: 10) {
-                VStack(alignment: .leading, spacing: 2) {
-                    DeckGreeting()
-                    DeckPausedLine(appState: appState)
-                }
-                Spacer(minLength: 8)
-                if paused, appState.deckPauseControls.resume {
-                    DeckResumeButton(appState: appState)
-                }
-                JournalPillButton(pill: appState.journalPill, selected: shellLayout != .phone && pane == .status) {
-                    openPane(.status)
+            // The greeting gives way first, then the pill takes a line of its own, so its words stay whole.
+            ViewThatFits(in: .horizontal) {
+                deckHeaderRow(greetingSize: 26, paused: paused, pane: pane)
+                deckHeaderRow(greetingSize: 20, paused: paused, pane: pane)
+                VStack(alignment: .leading, spacing: 8) {
+                    deckHeaderGreeting(size: 26)
+                    HStack(spacing: 10) { deckHeaderControls(paused: paused, pane: pane) }
                 }
             }
             if appState.tilePins?.unpinFailed == true {
@@ -212,6 +208,31 @@ extension SettingsView {
         .padding(.horizontal, 20)
         .padding(.bottom, 20)
         .padding(.top, shellLayout == .full ? 20 : 30)
+    }
+
+    private func deckHeaderRow(greetingSize: CGFloat, paused: Bool, pane: ResolvedHomePane) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            deckHeaderGreeting(size: greetingSize)
+            Spacer(minLength: 8)
+            deckHeaderControls(paused: paused, pane: pane)
+        }
+    }
+
+    private func deckHeaderGreeting(size: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            DeckGreeting(size: size)
+            DeckPausedLine(appState: appState)
+        }
+    }
+
+    @ViewBuilder
+    private func deckHeaderControls(paused: Bool, pane: ResolvedHomePane) -> some View {
+        if paused, appState.deckPauseControls.resume {
+            DeckResumeButton(appState: appState)
+        }
+        JournalPillButton(pill: appState.journalPill, selected: shellLayout != .phone && pane == .status) {
+            openPane(.status)
+        }
     }
 
     /// Compact phone-width Home footer matching Welcome wording (`create your journal` +
