@@ -89,7 +89,7 @@ struct AboutView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Spacer()
+            Spacer().frame(height: 20)
 
             // Links take sol orange, the one accent, at the darker text shade so they read on the panel.
             VStack(spacing: 4) {
@@ -104,5 +104,9 @@ struct AboutView: View {
             .foregroundStyle(SetupChromeColor.orangeText(for: scheme))
         }
         .padding(30)
+        // The window takes its size from this view. Without a width here, macOS 27 opens it several
+        // screens tall and puts the links out of reach.
+        .frame(width: 440)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }

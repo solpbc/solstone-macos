@@ -1870,7 +1870,7 @@ struct SnapshotTests {
         )
     }
 
-    private let aboutSize = CGSize(width: 300, height: 390)
+    private let aboutSize = CGSize(width: 440, height: 400)
 
     @Test func about() throws {
         try render(
