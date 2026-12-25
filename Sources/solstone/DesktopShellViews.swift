@@ -716,7 +716,7 @@ struct AddMoreTile: View {
                     .font(.system(size: 11))
                     .foregroundStyle(SetupChromeColor.softInk(for: scheme))
             }
-            .frame(maxWidth: .infinity, minHeight: compact ? 66 : 104, alignment: .topLeading)
+            .frame(maxWidth: .infinity, minHeight: compact ? 66 : 104, maxHeight: .infinity, alignment: .topLeading)
             .padding(compact ? 11 : 13)
             .background(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)

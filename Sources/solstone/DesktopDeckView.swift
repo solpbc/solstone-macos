@@ -81,11 +81,11 @@ struct DeckTileView: View {
                         Text(subline)
                             .font(.system(size: 11))
                             .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
-                            .lineLimit(2)
+                            .lineLimit(3)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                .frame(maxWidth: .infinity, minHeight: compact ? 66 : 104, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: compact ? 66 : 104, maxHeight: .infinity, alignment: .topLeading)
                 .padding(compact ? 11 : 13)
                 .contentShape(RoundedRectangle(cornerRadius: 12))
             }

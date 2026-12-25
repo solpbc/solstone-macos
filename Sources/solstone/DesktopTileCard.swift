@@ -56,7 +56,7 @@ struct HomeTileCardView: View {
                         .truncationMode(.tail)
                 }
             }
-            .frame(maxWidth: .infinity, minHeight: compact ? 66 : 104, alignment: .topLeading)
+            .frame(maxWidth: .infinity, minHeight: compact ? 66 : 104, maxHeight: .infinity, alignment: .topLeading)
             .padding(compact ? 11 : 13)
             .contentShape(RoundedRectangle(cornerRadius: 12))
         }
