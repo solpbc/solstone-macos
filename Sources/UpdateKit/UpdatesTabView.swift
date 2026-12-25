@@ -106,6 +106,7 @@ public struct UpdatesTabView: View {
                 Button(copy.actionCancel, action: controller.cancel)
                     .accessibilityIdentifier(UpdatesAXID.cancel)
             }
+            .fixedSize()
         default:
             VStack(alignment: .trailing, spacing: 4) {
                 HStack(spacing: 8) {
