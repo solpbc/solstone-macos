@@ -16,16 +16,12 @@ public protocol PairingStoring: Sendable {
     func delete() throws
     func loadCarriedPairingRecord() throws -> CarriedPairingRecord
     func saveCarriedPairingRecord(_ record: CarriedPairingRecord) throws
-    #if SOLSTONE_SPL2
     var keyedSlot: KeyedPairingSlot? { get }
-    #endif
 }
 
-#if SOLSTONE_SPL2
 public extension PairingStoring {
     var keyedSlot: KeyedPairingSlot? { nil }
 }
-#endif
 
 /// Memory-backed credential storage for snapshot and preview compositions.
 /// Those never read or write a real keychain.
@@ -33,14 +29,11 @@ final class InMemoryPairingStore: PairingStoring, @unchecked Sendable {
     private let lock = NSLock()
     private var pairing: StoredPairing?
     private var record = CarriedPairingRecord.empty
-    #if SOLSTONE_SPL2
     let keyedBacking: InMemoryKeyedBacking
     let keyedSlot: KeyedPairingSlot?
-    #endif
 
     init(pairing: StoredPairing? = nil) {
         self.pairing = pairing
-        #if SOLSTONE_SPL2
         let backing = InMemoryKeyedBacking()
         let slot = KeyedPairingSlot(backing: backing)
         self.keyedBacking = backing
@@ -48,19 +41,15 @@ final class InMemoryPairingStore: PairingStoring, @unchecked Sendable {
         if let pairing, !pairing.isKeyed {
             try? slot.saveLegacy(pairing)
         }
-        #endif
     }
 
-    #if SOLSTONE_SPL2
     init(keyedBacking: InMemoryKeyedBacking, keyedSlot: KeyedPairingSlot? = nil) {
         self.pairing = nil
         self.keyedBacking = keyedBacking
         self.keyedSlot = keyedSlot ?? KeyedPairingSlot(backing: keyedBacking)
     }
-    #endif
 
     func load() throws -> StoredPairing? {
-        #if SOLSTONE_SPL2
         if let slot = keyedSlot {
             switch try slot.loadUnified() {
             case .vacant:
@@ -71,25 +60,20 @@ final class InMemoryPairingStore: PairingStoring, @unchecked Sendable {
                 return lock.withLock { pairing = nil; return projection }
             }
         }
-        #endif
         return lock.withLock { pairing }
     }
 
     func save(_ pairing: StoredPairing) throws {
-        #if SOLSTONE_SPL2
         if let slot = keyedSlot {
             try slot.saveLegacy(pairing)
         }
-        #endif
         lock.withLock { self.pairing = pairing }
     }
 
     func delete() throws {
-        #if SOLSTONE_SPL2
         if let slot = keyedSlot {
             try slot.deleteSerialized()
         }
-        #endif
         lock.withLock { pairing = nil }
     }
 
@@ -212,9 +196,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
     public var pairingGeneration: UInt64 { lock.withLock { storedPairingGeneration } }
     public var accessMutationGeneration: UInt64 { lock.withLock { storedAccessGeneration } }
 
-    #if SOLSTONE_SPL2
     var keyedSlot: KeyedPairingSlot? { store.keyedSlot }
-    #endif
 
     public func matches(pairing: UInt64, access: UInt64) -> Bool {
         lock.withLock { storedPairingGeneration == pairing && storedAccessGeneration == access }
@@ -321,7 +303,6 @@ public final class PairingCredentialStore: @unchecked Sendable {
     }
 
     private func isAdmittedLocked(pairing: StoredPairing?, record: CarriedPairingRecord) -> CarriedPairingAdmission {
-        #if SOLSTONE_SPL2
         if let keyed = pairing?.keyed {
             guard keyed.phase != .unconfirmed else { return .blocked }
             guard record.invalidation == nil else { return .blocked }
@@ -331,7 +312,6 @@ public final class PairingCredentialStore: @unchecked Sendable {
             }
             return .ready
         }
-        #endif
         guard record.invalidation == nil else { return .blocked }
         return pairing == nil ? .absent : .ready
     }
@@ -377,13 +357,11 @@ public final class PairingCredentialStore: @unchecked Sendable {
                   isAdmittedLocked(pairing: pairing, record: record) == .ready else {
                 return .hit(nil)
             }
-            #if SOLSTONE_SPL2
             if let keyed = pairing.keyed, let slot = store.keyedSlot {
                 if slot.cachedKeyedSnapshot()?.revision != keyed.revision {
                     return .miss
                 }
             }
-            #endif
             return .hit(credentialRevisionLocked(for: pairing))
         }
         switch lookup {
@@ -398,7 +376,6 @@ public final class PairingCredentialStore: @unchecked Sendable {
         cachedAdmittedRevision(matching: identity) != nil
     }
 
-    #if SOLSTONE_SPL2
     private func keyedSlotMatchesLocked(_ pairing: StoredPairing?) -> Bool {
         guard let slot = store.keyedSlot else { return true }
         let snapshot = slot.cachedKeyedSnapshot()
@@ -410,7 +387,6 @@ public final class PairingCredentialStore: @unchecked Sendable {
         }
         return true
     }
-    #endif
 
     /// Returns the cached pairing without touching Keychain in steady state (including
     /// when unpaired once loaded). Falls through to a single durable `load()` when cold,
@@ -422,9 +398,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
         }
         let lookup: Lookup = lock.withLock {
             guard hasLoadedPairingCache else { return .miss }
-            #if SOLSTONE_SPL2
             guard keyedSlotMatchesLocked(cachedPairing) else { return .miss }
-            #endif
             return .hit(cachedPairing)
         }
         switch lookup {
@@ -451,9 +425,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
         }
         let lookup: Lookup = lock.withLock {
             guard hasLoadedPairingCache else { return .miss }
-            #if SOLSTONE_SPL2
             guard keyedSlotMatchesLocked(cachedPairing) else { return .miss }
-            #endif
             switch cachedSelfClientIDState {
             case .computed(let value):
                 return .hit(value)
@@ -494,9 +466,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
             guard hasLoadedPairingCache, let current = cachedPairing, let record = migrationRecordCache else {
                 return .miss
             }
-            #if SOLSTONE_SPL2
             guard keyedSlotMatchesLocked(current) else { return .miss }
-            #endif
             let rev = credentialRevisionLocked(for: current)
             let matchesCurrent = (pairing == current) || (PairingCredentialRevision(from: pairing) == rev)
             guard matchesCurrent,
@@ -529,7 +499,6 @@ public final class PairingCredentialStore: @unchecked Sendable {
         }
     }
 
-    #if SOLSTONE_SPL2
     /// Reads the carried-pairing invalidation flag without decoding the pairing
     /// credential itself (used when a keyed item is fenced after a failed delete).
     func hasOpenDurableInvalidation() -> Bool {
@@ -551,7 +520,6 @@ public final class PairingCredentialStore: @unchecked Sendable {
             }
         }
     }
-    #endif
 
     func ordinarySyncRevision(for identity: TunnelPairingIdentity?) -> String? {
         guard let identity else { return nil }
@@ -904,16 +872,12 @@ public final class PairingCredentialStore: @unchecked Sendable {
             storedPairingGeneration &+= 1
             storedAccessGeneration &+= 1
         } else if loaded != previous {
-            #if SOLSTONE_SPL2
             let sameKeyedHandle = loaded?.keyed != nil
                 && previous?.keyed != nil
                 && loaded?.keyed?.handle == previous?.keyed?.handle
             if !sameKeyedHandle {
                 storedAccessGeneration &+= 1
             }
-            #else
-            storedAccessGeneration &+= 1
-            #endif
         }
         lastCredentialRevision = revision
         if let webOriginStore {
@@ -1206,16 +1170,12 @@ public final class PairingCredentialStore: @unchecked Sendable {
         }
         #endif
         do {
-            #if SOLSTONE_SPL2
             if let expectedHandle = cachedPairing?.keyed?.handle, let slot = store.keyedSlot {
                 try slot.removeIfPresent(expectedHandle: expectedHandle)
             } else {
                 try store.delete()
                 store.keyedSlot?.noteExternalDelete()
             }
-            #else
-            try store.delete()
-            #endif
         } catch {
             #if SOLSTONE_BROWSER_INTAKE_PREVIEW
             browserCredentialReadable = wasBrowserCredentialReadable
@@ -1265,11 +1225,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
         guard let existing = cachedPairing ?? (try? store.load()) else {
             throw PairingCredentialStoreError.noPairingFound
         }
-        #if SOLSTONE_SPL2
         if existing.isKeyed {
             throw PairingCredentialStoreError.staleGeneration
         }
-        #endif
 
         let updated = StoredPairing(
             instanceID: existing.instanceID,
@@ -1310,11 +1268,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
         guard let existing = cachedPairing ?? (try? store.load()) else {
             throw PairingCredentialStoreError.noPairingFound
         }
-        #if SOLSTONE_SPL2
         if existing.isKeyed {
             throw PairingCredentialStoreError.staleGeneration
         }
-        #endif
 
         let updated = StoredPairing(
             instanceID: existing.instanceID,
@@ -1349,11 +1305,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
         guard let existing = cachedPairing ?? (try? store.load()) else {
             throw PairingCredentialStoreError.noPairingFound
         }
-        #if SOLSTONE_SPL2
         if existing.isKeyed {
             throw PairingCredentialStoreError.staleGeneration
         }
-        #endif
 
         let updated = StoredPairing(
             instanceID: existing.instanceID,
@@ -1438,11 +1392,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
         #if DEBUG || SOLSTONE_TEST_SUPPORT
         _identityTokenCounterForTesting?.increment()
         #endif
-        #if SOLSTONE_SPL2
         if let keyed = pairing.keyed {
             return ["spl2-pairing-v1", pairing.instanceID, pairing.caChainPEM, pairing.clientCertPEM, keyed.handleHex].joined(separator: "\u{0}")
         }
-        #endif
         // SPLKeychainStore persists ISO 8601 dates without fractional seconds.
         // Use that durable precision before and after a credential reload.
         let pairedAt = pairing.pairedAt.timeIntervalSince1970.rounded(.down)

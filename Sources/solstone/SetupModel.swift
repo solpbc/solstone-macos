@@ -41,7 +41,6 @@ final class SetupModel {
     private(set) var finalOpenError: String?
     private(set) var ownerPairingError: String?
 
-    #if SOLSTONE_SPL2
     private(set) var keyedComparisonRequest: UUID?
 
     func keyedComparisonClosed() {
@@ -84,7 +83,6 @@ final class SetupModel {
         }
         keyedComparisonRequest = UUID()
     }
-    #endif
     internal(set) var journalPollingText: String?
     internal(set) var journalPollingError: String?
 
@@ -583,13 +581,11 @@ final class SetupModel {
                     }
                 }
             }
-            #if SOLSTONE_SPL2
             let existing = appState.currentDurablePairing
             if existing == nil || existing?.keyed?.phase == .unconfirmed {
                 await self.requestKeyedComparison(for: accepted)
                 return
             }
-            #endif
             let outcome = await appState.verifySupportingConnectionFromHandoff(
                 expectedHandoffID: accepted.handoffID,
                 expectedInstanceID: accepted.expectedInstanceID,
@@ -693,9 +689,7 @@ final class SetupModel {
     }
 
     func stopSupportingTasks() {
-        #if SOLSTONE_SPL2
         keyedComparisonRequest = nil
-        #endif
         if let handoffID = currentConnectingHandoffID {
             appState?.pairingCoordinator.cancelSupportingPairing(handoffID: handoffID)
         }

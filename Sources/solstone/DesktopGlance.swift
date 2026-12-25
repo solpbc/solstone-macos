@@ -70,7 +70,6 @@ struct ShellMenuContent: View {
             Button(row.title) { openSolstoneWindow(appState: appState, route: "status") }
                 .accessibilityIdentifier(AXID.Menubar.statusRowState)
         case .status:
-            #if SOLSTONE_SPL2
             if appState.canResumeKeyedComparison {
                 Button(row.title) { appState.requestConfirmJournalMark() }
                     .accessibilityIdentifier(AXID.Menubar.statusRowState)
@@ -81,10 +80,6 @@ struct ShellMenuContent: View {
                 Text(row.title)
                     .accessibilityIdentifier(AXID.Menubar.statusRowState)
             }
-            #else
-            Text(row.title)
-                .accessibilityIdentifier(AXID.Menubar.statusRowState)
-            #endif
         case .pause:
             Menu(row.title) {
                 Button(MacStrings.macos_setup_n15minutes()) { appState.pauseManager.pause(for: .minutes(15)) }

@@ -224,11 +224,9 @@ final class PairingCoordinator {
         do {
             pairURL = try parsePairURL(rawLink)
             if let existing = try credentialStore.load() {
-                #if SOLSTONE_SPL2
                 if existing.isKeyed {
                     state = .failed(.localSetup)
                 }
-                #endif
                 return
             }
             guard credentialStore.admission(for: nil) == .absent else { return }
@@ -337,12 +335,10 @@ final class PairingCoordinator {
             return
         }
 
-        #if SOLSTONE_SPL2
         if stored.isKeyed {
             state = .failed(.localSetup)
             return
         }
-        #endif
 
         if Self.linkNamesJournal(pairURL, of: stored) {
             guard let newPairing = await runCeremony(pairURL) else { return }
@@ -361,7 +357,6 @@ final class PairingCoordinator {
         }
     }
 
-    #if SOLSTONE_SPL2
     func submitKeyedPairingLink(
         _ rawLink: Data,
         sameComputer: Bool = false,
@@ -450,7 +445,6 @@ final class PairingCoordinator {
         await reactivate()
         state = .paired
     }
-    #endif
 
     func recordInvalidLink(reason: String) {
         state = .failed(.invalidLink(reason))
@@ -527,12 +521,10 @@ final class PairingCoordinator {
                 return
             }
             stored = loaded
-            #if SOLSTONE_SPL2
             if stored.isKeyed {
                 state = .failed(.localSetup)
                 return
             }
-            #endif
         } catch {
             pairingLog.error("pairing load failed during switch confirmation: \(String(describing: type(of: error)), privacy: .public)")
             state = .failed(.localSetup)
@@ -567,7 +559,6 @@ final class PairingCoordinator {
                 state = .failed(.localSetup)
                 return false
             }
-            #if SOLSTONE_SPL2
             if stored.keyed?.phase == .unconfirmed {
                 do {
                     if let slot = credentialStore.keyedSlot {
@@ -601,14 +592,12 @@ final class PairingCoordinator {
                 state = .idle
                 return true
             }
-            #endif
             guard let invalidation = await beginInvalidation(for: stored),
                   await retireInvalidatedCredential(stored, invalidation: invalidation) else { return false }
             do {
                 do {
                     try await Task.detached { try credentialStore.delete(after: invalidation) }.value
                 } catch PairingCredentialStoreError.staleGeneration {
-                    #if SOLSTONE_SPL2
                     guard stored.isKeyed, isCredentialConfirmedAbsent(credentialStore) else {
                         throw PairingCredentialStoreError.staleGeneration
                     }
@@ -616,9 +605,6 @@ final class PairingCoordinator {
                     attempted.remoteRetirementAttempted = true
                     attempted.remoteRetirementConfirmed = true
                     try credentialStore.updateInvalidation(attempted)
-                    #else
-                    throw PairingCredentialStoreError.staleGeneration
-                    #endif
                 }
                 var completed = (try? credentialStore.carriedPairingRecord())?.invalidation ?? invalidation
                 completed.credentialCleanupPending = false
@@ -723,7 +709,6 @@ final class PairingCoordinator {
         } else {
             retired = await retireOwnCredential(pairing, invalidation.operationID)
         }
-        #if SOLSTONE_SPL2
         if pairing.isKeyed,
            !credentialStore.owns(identity, operationID: invalidation.operationID),
            isCredentialConfirmedAbsent(credentialStore) {
@@ -746,7 +731,6 @@ final class PairingCoordinator {
             }
             return
         }
-        #endif
         guard credentialStore.owns(identity, operationID: invalidation.operationID) else {
             state = .failed(.localSetup)
             endSelfRetirement()
@@ -766,16 +750,12 @@ final class PairingCoordinator {
                 }
                 try await Task.detached { try credentialStore.delete(after: invalidation) }.value
             } catch PairingCredentialStoreError.staleGeneration {
-                #if SOLSTONE_SPL2
                 guard pairing.isKeyed, isCredentialConfirmedAbsent(credentialStore) else {
                     throw PairingCredentialStoreError.staleGeneration
                 }
                 completed.remoteRetirementAttempted = true
                 completed.remoteRetirementConfirmed = true
                 try credentialStore.updateInvalidation(completed)
-                #else
-                throw PairingCredentialStoreError.staleGeneration
-                #endif
             }
             completed.credentialCleanupPending = false
             try credentialStore.updateInvalidation(completed)
@@ -792,7 +772,6 @@ final class PairingCoordinator {
         }
     }
 
-    #if SOLSTONE_SPL2
     private func isCredentialConfirmedAbsent(_ credentialStore: PairingCredentialStore) -> Bool {
         do {
             return try credentialStore.load() == nil
@@ -800,7 +779,6 @@ final class PairingCoordinator {
             return false
         }
     }
-    #endif
 
     private func beginInvalidation(for pairing: StoredPairing) async -> CarriedPairingInvalidation? {
         let invalidation: CarriedPairingInvalidation
@@ -853,7 +831,6 @@ final class PairingCoordinator {
         attempted.remoteRetirementConfirmed = retired
         do { try credentialStore.updateInvalidation(attempted, whilePairing: pairing) }
         catch PairingCredentialStoreError.staleGeneration {
-            #if SOLSTONE_SPL2
             if pairing.isKeyed, isCredentialConfirmedAbsent(credentialStore) {
                 attempted.remoteRetirementConfirmed = true
                 do {
@@ -861,7 +838,6 @@ final class PairingCoordinator {
                     return true
                 } catch {}
             }
-            #endif
             endSelfRetirement()
             state = .failed(.localSetup)
             return false
@@ -891,13 +867,11 @@ final class PairingCoordinator {
         }
         pendingMigrationDecision = record.decision
         let pairing = try? credentialStore.load()
-        #if SOLSTONE_SPL2
         if pairing?.isKeyed == true {
             pendingMigrationDecision = nil
             replacementOfferVisible = false
             return Task {}
         }
-        #endif
         let currentRevision = pairing.map { PairingCredentialRevision(from: $0) }
         // Visibility is derived here; "shown" is recorded only once the offer
         // sheet is actually on screen, so a launch or a confirmation that never

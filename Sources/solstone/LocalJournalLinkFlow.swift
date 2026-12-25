@@ -392,6 +392,7 @@ private func sameComputerLinkShouldKeepTrying(_ outcome: SupportingConnectionOut
 /// same-computer pairing link, and runs the checks same-computer setup runs: one direct loopback
 /// candidate, a pin that matches, the same journal over the tunnel. No comparison is asked for, since
 /// there's nothing independent to compare. A remote journal never comes through here.
+/// This overload makes the older kind of pairing and only tests call it. Settings uses the keyed one below.
 @MainActor
 func runSettingsSameComputerLink(
     appState: AppState,
@@ -478,7 +479,6 @@ func runSettingsSameComputerLink(
     return await finish(sameComputerLinkResult(for: outcome))
 }
 
-#if SOLSTONE_SPL2
 extension AppState {
     @discardableResult
     func submitLocalKeyedInvitation(
@@ -557,27 +557,21 @@ func runSettingsSameComputerLink(
         return await finish(.failed(.pairStart(failure.kind)))
     }
 }
-#endif
 
 @MainActor
 func runOwnerSameMachineLink(
     appState: AppState, journalMarkDriver: JournalMarkConfirmationDriver
 ) async -> SameMachineLinkOutcome {
-    #if SOLSTONE_SPL2
     return await runSettingsSameComputerLink(
         appState: appState, journalMarkDriver: journalMarkDriver,
         startKeyedPairing: appState.startLocalKeyedPairing
     )
-    #else
-    return await runOwnerSameMachineLink(
-        appState: appState, journalMarkDriver: journalMarkDriver, startPairing: appState.sameMachinePairStart
-    )
-    #endif
 }
 
 /// The owner's re-link or confirm for the journal on this Mac, end to end except for what the
 /// settings pane shows. The mark question is owed again, the attempt and its ending are kept for
 /// diagnostics, and a Mac that turns out to be linked already re-asks a mark still unanswered.
+/// This overload makes the older kind of pairing and only tests call it. The app uses the keyed one above.
 @MainActor
 func runOwnerSameMachineLink(
     appState: AppState,

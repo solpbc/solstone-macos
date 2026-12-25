@@ -155,15 +155,11 @@ final class TunnelLifecycleOwner {
     private(set) var connectionVerdict: JournalConnectionVerdict = .neutral
     private let recorder: DiagnosticEvidenceRecorder
     private(set) var isTunnelManaged = false
-    #if SOLSTONE_SPL2
     private(set) var cachedKeyedPhase: KeyedPairingPhase?
     private(set) var verifiedRemovalNotice = false
-    #endif
 
     var pairingEnded: Bool {
-        #if SOLSTONE_SPL2
         if verifiedRemovalNotice { return true }
-        #endif
         return state == .error(.revoked)
     }
     private(set) var isPairedHome = false
@@ -296,14 +292,12 @@ final class TunnelLifecycleOwner {
         guard case .loaded(let pairing) = cachedPairingOutcome else {
             return nil
         }
-        #if SOLSTONE_SPL2
         if let keyed = pairing.keyed {
             guard keyed.isRelay, let url = URL(string: pairing.relayEndpoint) else {
                 return nil
             }
             return JournalAddressText.relayHost(url)
         }
-        #endif
         for candidate in configuredCandidates(for: pairing) {
             if case .relay(let endpoint, _, _) = candidate {
                 return JournalAddressText.relayHost(endpoint)
@@ -502,11 +496,7 @@ final class TunnelLifecycleOwner {
         self.loadPairing = loadPairing ?? { try store.load() }
         self.tokenRefresher = tokenRefresher ?? .live(clientInfo: clientInfo)
         self.makeTransport = makeTransport ?? {
-            #if SOLSTONE_SPL2
             SPLTunnelTransport(clientInfo: clientInfo, keyedSlot: store.keyedSlot, onPeerStreamReset: onPeerStreamReset)
-            #else
-            SPLTunnelTransport(clientInfo: clientInfo, onPeerStreamReset: onPeerStreamReset)
-            #endif
         }
         self.pathMonitor = pathMonitoringSource.map { PathMonitor(source: $0) } ?? PathMonitor()
         self.probe = probe
@@ -570,11 +560,9 @@ final class TunnelLifecycleOwner {
         }
         target.owner = self
 
-        #if SOLSTONE_SPL2
         store.keyedSlot?.observeVerifiedRevocation { [weak self] in
             Task { @MainActor in await self?.handleVerifiedKeyedRemoval() }
         }
-        #endif
         refreshTunnelManagedFromStoredPairing()
     }
 
@@ -904,11 +892,7 @@ final class TunnelLifecycleOwner {
                         burstID: burst
                     )
                 }
-                #if SOLSTONE_SPL2
                 let isKeyedPairing = pairing.isKeyed
-                #else
-                let isKeyedPairing = false
-                #endif
                 if !isKeyedPairing {
                     await self.relayAccessSequencer.enqueue(
                         target: .init(localPort: port, instanceID: pairing.instanceID,
@@ -1319,11 +1303,9 @@ final class TunnelLifecycleOwner {
         transport = candidate
         establishedLoopbackPort = connection.localPort
         installedPairing = pairing
-        #if SOLSTONE_SPL2
         if pairing.keyed?.phase == .approved {
             refreshCachedKeyedProjectionIfNeeded()
         }
-        #endif
         installedSourceGeneration = pairingGeneration
         installedRelayEligible = liveRelayEligible && !relayAwaitingHomeRenewal
         observe(candidate, generation: transportIncarnation, initialBurstID: burstID)
@@ -1356,12 +1338,10 @@ final class TunnelLifecycleOwner {
 
         let admission = credentialStore.admission(for: pairing)
         carriedPairingAdmission = admission
-        #if SOLSTONE_SPL2
         if pairing.keyed?.phase == .unconfirmed {
             becomeDormant(tunnelManaged: true)
             return
         }
-        #endif
         guard admission == .ready else {
             await failWithKeychainUnavailable()
             return
@@ -1373,12 +1353,10 @@ final class TunnelLifecycleOwner {
         }
         isTunnelManaged = true
 
-        #if SOLSTONE_SPL2
         if pairing.isKeyed {
             await connect()
             return
         }
-        #endif
 
         let (capturedPairingGen, capturedAccessGen) = credentialStore.currentGenerations()
         let refreshResult = await tokenRefresher.refreshIfNeeded(pairing, now())
@@ -1493,12 +1471,10 @@ final class TunnelLifecycleOwner {
 
         let admission = credentialStore.admission(for: pairing)
         carriedPairingAdmission = admission
-        #if SOLSTONE_SPL2
         if pairing.keyed?.phase == .unconfirmed {
             becomeDormant(tunnelManaged: true)
             return .dormant
         }
-        #endif
         guard admission == .ready else {
             await failWithKeychainUnavailable()
             return .terminal
@@ -1704,11 +1680,7 @@ final class TunnelLifecycleOwner {
                                 burstID: burst
                             )
                         }
-                        #if SOLSTONE_SPL2
                         let skipRelayAccess = pairing.isKeyed
-                        #else
-                        let skipRelayAccess = false
-                        #endif
                         if !skipRelayAccess {
                             await self.relayAccessSequencer.enqueue(
                                 target: .init(localPort: port, instanceID: pairing.instanceID,
@@ -1932,11 +1904,9 @@ final class TunnelLifecycleOwner {
     }
 
     private func beginReactiveTokenRefresh() {
-        #if SOLSTONE_SPL2
         if currentStoredPairing()?.isKeyed == true || installedPairing?.isKeyed == true {
             return
         }
-        #endif
         guard authRefreshTask == nil else {
             pendingReactiveRefresh = true
             return
@@ -2107,9 +2077,7 @@ final class TunnelLifecycleOwner {
     }
 
     private func needsRelayAccessUpgrade(for pairing: StoredPairing) -> Bool {
-        #if SOLSTONE_SPL2
         if pairing.isKeyed { return false }
-        #endif
         if relayAwaitingHomeRenewal {
             return true
         }
@@ -2617,13 +2585,10 @@ final class TunnelLifecycleOwner {
     }
 
     private func hasDialableRoute(for pairing: StoredPairing, candidates: [TransportEndpoint]) -> Bool {
-        #if SOLSTONE_SPL2
         if pairing.isKeyed { return true }
-        #endif
         return !candidates.isEmpty
     }
 
-    #if SOLSTONE_SPL2
     func refreshCachedKeyedProjectionIfNeeded() {
         guard let snap = credentialStore.keyedSlot?.cachedKeyedSnapshot(),
               let projection = KeyedPairingSlot.storedPairingProjection(from: snap) else {
@@ -2641,17 +2606,14 @@ final class TunnelLifecycleOwner {
             installedPairing = projection
         }
     }
-    #endif
 
     private func setCachedPairingOutcome(_ outcome: PairingLoadOutcome) {
         cachedPairingOutcome = outcome
-        #if SOLSTONE_SPL2
         if case .loaded(let pairing) = outcome {
             cachedKeyedPhase = pairing.keyed?.phase
         } else {
             cachedKeyedPhase = nil
         }
-        #endif
         sourcePairingGeneration = credentialStore.pairingGeneration
         if case .absent = outcome { sourcePairingAbsent = true } else { sourcePairingAbsent = false }
         if case .loaded(let pairing) = outcome {
@@ -2697,11 +2659,9 @@ final class TunnelLifecycleOwner {
 
     private func relayAccessStatus(for pairing: StoredPairing) -> PairingRelayAccessStatus {
         guard liveRelayEligible else { return .unavailable }
-        #if SOLSTONE_SPL2
         if let keyed = pairing.keyed {
             return keyed.isRelay && !pairing.relayEndpoint.isEmpty ? .available : .unavailable
         }
-        #endif
         switch pairing.relayEnrollment {
         case .enrolled:
             return .available
@@ -2720,9 +2680,7 @@ final class TunnelLifecycleOwner {
         sourcePairingAbsent = false
         sourcePairingRevision = nil
         cachedPairingOutcome = nil
-        #if SOLSTONE_SPL2
         cachedKeyedPhase = nil
-        #endif
         cachedJournalMarkIdentityValue = nil
         cachedPairingBoundToCAValue = true
         cachedPairingRevisionValue = nil
@@ -2733,13 +2691,11 @@ final class TunnelLifecycleOwner {
     }
 
     private func refreshPairingDerivedState(from outcome: PairingLoadOutcome) {
-        #if SOLSTONE_SPL2
         if case .absent = outcome {
             verifiedRemovalNotice = credentialStore.keyedSlot?.hasRevocationNotice == true
         } else {
             verifiedRemovalNotice = false
         }
-        #endif
         switch outcome {
         case .loaded(let pairing):
             hasPersistedPairing = true
@@ -2767,7 +2723,6 @@ final class TunnelLifecycleOwner {
         updateConnectionVerdict()
     }
 
-    #if SOLSTONE_SPL2
     // Admission removes the exact slot revision before the transport reports the error.
     // Another reader can already have advanced the pairing generation by that point.
     private func handleVerifiedKeyedRemoval() async {
@@ -2795,10 +2750,8 @@ final class TunnelLifecycleOwner {
             refreshPairingDerivedState(from: .absent)
         }
     }
-    #endif
 
     internal func retirePairingAndFailRevoked(expectedPairing: UInt64? = nil, expectedAccess: UInt64? = nil) async {
-        #if SOLSTONE_SPL2
         let keyedEntryGen = credentialStore.currentGenerations()
         let keyedGenUnderTest = expectedPairing ?? keyedEntryGen.pairingGeneration
         let keyedPrior: StoredPairing? = {
@@ -2948,7 +2901,6 @@ final class TunnelLifecycleOwner {
             if !deleteFailed { clearSelfRetirementIfOwned() }
             return
         }
-        #endif
         let generationUnderTest = expectedPairing ?? credentialStore.currentGenerations().pairingGeneration
         let pairing: StoredPairing
         switch loadPairingCached() {
@@ -3122,9 +3074,7 @@ final class TunnelLifecycleOwner {
     }
 
     func reduceConnectionVerdict() -> JournalConnectionVerdict {
-        #if SOLSTONE_SPL2
         if verifiedRemovalNotice { return Self.revokedVerdict }
-        #endif
         return Self.reduceConnectionVerdict(
             state: state,
             presented: presentedConnection,
@@ -3201,10 +3151,8 @@ final class TunnelLifecycleOwner {
         isPairedHome: Bool = false,
         triedAddresses: [String] = []
     ) -> JournalConnectionVerdict {
-        #if SOLSTONE_SPL2
         // A verified revocation can already have retired the stored pairing.
         if state == .error(.revoked) { return revokedVerdict }
-        #endif
         if presented == .connected {
             let msg = isPairedHome ? MacStrings.macos_connection_samemac() : MacStrings.macos_connection_throughjournal()
             return JournalConnectionVerdict(

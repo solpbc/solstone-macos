@@ -51,7 +51,6 @@ struct SameMachinePairStartFailure: Error, Equatable, Sendable {
     }
 }
 
-#if SOLSTONE_SPL2
 struct SameMachineKeyedPairStartResponse: Sendable {
     let expectedJID: String
     let fragment: WipedBytes
@@ -161,7 +160,6 @@ struct SameMachineKeyedPairClient: Sendable {
         }
     }
 }
-#endif
 
 struct SameMachinePairStartClient: Sendable {
     private struct RequestBody: Encodable, Sendable {

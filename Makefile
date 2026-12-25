@@ -89,24 +89,15 @@ brand-sync:
 	cp "$(BRAND_DIR)/app-icon/icon-composer/beams.svg" "$(BRAND_DIR)/app-icon/icon-composer/ring.svg" assets/AppIcon.icon/Assets/
 	@echo "brand: synced from $(BRAND_DIR)"
 
-SOLSTONE_SPL2 ?= 1
-SPL2_SWIFT_FLAGS :=
-ifeq ($(SOLSTONE_SPL2),1)
-SPL2_SWIFT_FLAGS := -Xswiftc -DSOLSTONE_SPL2
-endif
-
 # Build debug version
 build:
-	./scripts/with-import-reader build $(SPL2_SWIFT_FLAGS)
+	./scripts/with-import-reader build
 
 # Build release version
 release:
-	./scripts/with-import-reader build -c release $(SPL2_SWIFT_FLAGS)
+	./scripts/with-import-reader build -c release
 
 SWIFT_BUILD_FLAGS ?=
-ifeq ($(SOLSTONE_SPL2),1)
-SWIFT_BUILD_FLAGS += $(SPL2_SWIFT_FLAGS)
-endif
 # Owner releases include browser intake with production host IDs only.
 BROWSER_PREVIEW ?= 1
 BROWSER_DEVELOPMENT_HOST ?= 0
@@ -199,11 +190,11 @@ clean:
 
 # Run tests
 test:
-	./scripts/with-import-reader test $(SPL2_SWIFT_FLAGS)
+	./scripts/with-import-reader test
 
 ax-contract:
-	AX_CONTRACT_REGEN=1 ./scripts/run-ci.sh -c release -Xswiftc -DSOLSTONE_TEST_SUPPORT $(SPL2_SWIFT_FLAGS) --filter AXContractTests.contractMatchesCommittedFileOrRegenerates
-	AX_CONTRACT_REGEN=1 ./scripts/run-ci.sh $(SPL2_SWIFT_FLAGS) --filter AXContractTests.contractMatchesCommittedFileOrRegenerates
+	AX_CONTRACT_REGEN=1 ./scripts/run-ci.sh -c release -Xswiftc -DSOLSTONE_TEST_SUPPORT --filter AXContractTests.contractMatchesCommittedFileOrRegenerates
+	AX_CONTRACT_REGEN=1 ./scripts/run-ci.sh --filter AXContractTests.contractMatchesCommittedFileOrRegenerates
 
 .PHONY: check-rust-notices
 check-rust-notices:
@@ -215,10 +206,10 @@ ci: check-sparkle check-catalog check-rust-notices
 	shasum -a 256 -c vendor/solstone-import-transfer.sha256
 	shasum -a 256 -c vendor/solstone-agent-sessions.sha256
 	shasum -a 256 -c vendor/solstone-notice-presentation.sha256
-	@./scripts/run-ci.sh $(SPL2_SWIFT_FLAGS)
+	@./scripts/run-ci.sh
 
 ci-release: check-sparkle check-catalog check-rust-notices
-	@./scripts/run-ci.sh -c release -Xswiftc -DSOLSTONE_TEST_SUPPORT $(SPL2_SWIFT_FLAGS)
+	@./scripts/run-ci.sh -c release -Xswiftc -DSOLSTONE_TEST_SUPPORT
 
 .PHONY: ci-release
 
@@ -240,16 +231,16 @@ integration-native:
 		test -x "$${SOLSTONE_JOURNAL_INTEGRATION_FIXTURE:-}" || { echo "error: SOLSTONE_JOURNAL_INTEGRATION_FIXTURE=<built journal-integration-fixture> required"; exit 1; }; \
 		echo "integration-native: runtime $$("$$RUNTIME/bin/solstone" --version) tree-sha256=$$(cd "$$RUNTIME" && find bin lib share -type f | sort | xargs shasum -a 256 | shasum -a 256 | cut -d' ' -f1) at $$RUNTIME"; \
 		echo "integration-native: fixture $$(shasum -a 256 "$$SOLSTONE_JOURNAL_INTEGRATION_FIXTURE" | cut -d' ' -f1) at $$SOLSTONE_JOURNAL_INTEGRATION_FIXTURE"; \
-		SOLSTONE_NATIVE_INTEGRATION=1 SOLSTONE_NATIVE_RUNTIME_DIR="$$RUNTIME" ./scripts/with-import-reader test $(SPL2_SWIFT_FLAGS) --no-parallel --filter NativeIntegration
+		SOLSTONE_NATIVE_INTEGRATION=1 SOLSTONE_NATIVE_RUNTIME_DIR="$$RUNTIME" ./scripts/with-import-reader test --no-parallel --filter NativeIntegration
 
 # Render view snapshots
 snapshot:
-	./scripts/with-import-reader test $(SPL2_SWIFT_FLAGS) --filter Snapshot
+	./scripts/with-import-reader test --filter Snapshot
 
 # Run the dev/test-only en-XA pseudo-locale sweep against a staged clone of the test bundle.
 pseudo-locale:
 	python3 scripts/pseudo_locale.py --self-test
-	python3 scripts/pseudo_locale.py --strict --swift-flags="$(SPL2_SWIFT_FLAGS)"
+	python3 scripts/pseudo_locale.py --strict
 
 check-dev-deps:
 	@xcodebuild -version > /dev/null 2>&1 || \

@@ -424,11 +424,9 @@ actor RustTunnelSession: TunnelGeneration {
         initialRefusals: HandshakeRefusalRecord?,
         nowUnixMs: Int64?
     ) throws -> FFISessionCreateRequest {
-        #if SOLSTONE_SPL2
         guard !pairing.isKeyed else {
             throw SessionError.tlsFailed("keyed pairing requires keyed session")
         }
-        #endif
         let sorted = CandidateOrdering.sorted(candidates, preferredEndpoint: preferredEndpoint)
         var directAddrs: [FFIEndpointAddr] = []
         var seenDirect: Set<String> = []

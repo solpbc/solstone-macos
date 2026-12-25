@@ -34,9 +34,7 @@ struct SetupDownloadProgressTests {
             sameMachinePairStart: { _, _ in starts.increment(); return .failure(.init(kind: .transport)) },
             triggerTunnelConnectedSync: { _ in }, journalURLOpener: { _ in false }
         )
-        #if SOLSTONE_SPL2
         state.startLocalKeyedPairing = { starts.increment(); return .failure(.init(kind: .transport)) }
-        #endif
         state.configSaver = { _ in Issue.record("pairing changed source preferences") }
         model.ingestStep5IfNeeded()
         if failSave {

@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
-#if SOLSTONE_SPL2
-
 import Foundation
 import ImportArchiveBridge
 import os
@@ -1117,5 +1115,3 @@ public actor KeyedTunnelSession: TunnelSessioning {
         return .lanDirect(host: "127.0.0.1", port: 0)
     }
 }
-
-#endif

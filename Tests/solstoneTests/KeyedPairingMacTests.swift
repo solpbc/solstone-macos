@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
-#if SOLSTONE_SPL2
-
 import CryptoKit
 import Darwin
 import Foundation
@@ -1298,5 +1296,3 @@ struct KeyedPairingMacTests {
         #expect(destroys.withLock { $0.filter { $0 == 77 }.count == 1 })
     }
 }
-
-#endif

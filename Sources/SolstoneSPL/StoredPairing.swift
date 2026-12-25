@@ -101,7 +101,6 @@ public enum RelayEnrollment: Codable, Sendable, Equatable, CustomStringConvertib
     }
 }
 
-#if SOLSTONE_SPL2
 public enum KeyedPairingPhase: String, Sendable, Equatable, Hashable, Codable {
     case unconfirmed
     case approved
@@ -125,7 +124,6 @@ public struct KeyedPairingInfo: Sendable, Equatable, Hashable {
         handle.map { String(format: "%02x", $0) }.joined()
     }
 }
-#endif
 
 public struct StoredPairing: Codable, Sendable, Equatable, CustomStringConvertible, CustomDebugStringConvertible {
     public let instanceID: String
@@ -138,11 +136,9 @@ public struct StoredPairing: Codable, Sendable, Equatable, CustomStringConvertib
     public let relayEnrollment: RelayEnrollment
     public let localEndpoints: [LocalEndpoint]
     public let pairedAt: Date
-    #if SOLSTONE_SPL2
     public let keyed: KeyedPairingInfo?
 
     public var isKeyed: Bool { keyed != nil }
-    #endif
 
     public var description: String {
         "StoredPairing(instanceID: \(instanceID), <redacted>)"
@@ -164,7 +160,6 @@ public struct StoredPairing: Codable, Sendable, Equatable, CustomStringConvertib
         case pairedAt
     }
 
-    #if SOLSTONE_SPL2
     public init(
         instanceID: String,
         homeLabel: String,
@@ -190,31 +185,6 @@ public struct StoredPairing: Codable, Sendable, Equatable, CustomStringConvertib
         self.pairedAt = pairedAt
         self.keyed = keyed
     }
-    #else
-    public init(
-        instanceID: String,
-        homeLabel: String,
-        relayEndpoint: String,
-        fingerprint: String,
-        clientCertPEM: String,
-        clientKeyPEM: String,
-        caChainPEM: String,
-        relayEnrollment: RelayEnrollment,
-        localEndpoints: [LocalEndpoint] = [],
-        pairedAt: Date
-    ) {
-        self.instanceID = instanceID
-        self.homeLabel = homeLabel
-        self.relayEndpoint = relayEndpoint
-        self.fingerprint = fingerprint
-        self.clientCertPEM = clientCertPEM
-        self.clientKeyPEM = clientKeyPEM
-        self.caChainPEM = caChainPEM
-        self.relayEnrollment = relayEnrollment
-        self.localEndpoints = localEndpoints
-        self.pairedAt = pairedAt
-    }
-    #endif
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -234,9 +204,7 @@ public struct StoredPairing: Codable, Sendable, Equatable, CustomStringConvertib
         }
         localEndpoints = try container.decodeIfPresent([LocalEndpoint].self, forKey: .localEndpoints) ?? []
         pairedAt = try container.decode(Date.self, forKey: .pairedAt)
-        #if SOLSTONE_SPL2
         keyed = nil
-        #endif
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -309,11 +277,9 @@ public struct SPLKeychainStore: Sendable {
     }
 
     public func save(_ pairing: StoredPairing) throws {
-        #if SOLSTONE_SPL2
         guard !pairing.isKeyed else {
             throw SPLKeychainError.encodingFailed
         }
-        #endif
         var data = try Self.encode(pairing)
         defer { wipeDataInPlace(&data) }
         try saveRaw(data)

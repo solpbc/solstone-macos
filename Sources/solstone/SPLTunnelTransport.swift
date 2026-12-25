@@ -102,7 +102,6 @@ protocol TunnelReconnecting: TunnelSessioning {
 }
 
 extension TunnelSupervisor: TunnelReconnecting {}
-#if SOLSTONE_SPL2
 extension KeyedTunnelSession: TunnelReconnecting {}
 
 private actor MissingKeyedSlotSession: TunnelReconnecting {
@@ -123,7 +122,6 @@ private actor MissingKeyedSlotSession: TunnelReconnecting {
     }
     func stopLoopbackBridge() async {}
 }
-#endif
 
 @MainActor
 final class SPLTunnelTransport: TunnelTransporting {
@@ -228,7 +226,6 @@ final class SPLTunnelTransport: TunnelTransporting {
     private var sightingForwardTask: Task<Void, Never>?
     private var keepaliveResting = false
 
-    #if SOLSTONE_SPL2
     init(
         clientInfo: SPLClientInfo = SPLRuntime.clientInfo,
         policy: SessionPolicy = SPLTunnelTransport.sessionPolicy,
@@ -257,29 +254,6 @@ final class SPLTunnelTransport: TunnelTransporting {
         self.startProxy = startProxy
         self.onFallbackNotice = onFallbackNotice
     }
-    #else
-    init(
-        clientInfo: SPLClientInfo = SPLRuntime.clientInfo,
-        policy: SessionPolicy = SPLTunnelTransport.sessionPolicy,
-        onPeerStreamReset: PeerStreamResetObserver? = nil,
-        makeSession: @escaping @Sendable (StoredPairing, SPLClientInfo, SessionPolicy) -> any TunnelReconnecting = {
-            TunnelSupervisor(pairing: $0, clientInfo: $1, policy: $2, refusalStore: SPLPairingKeychain.refusalStore)
-        },
-        startProxy: @escaping ProxyStarter = { session, preferredPort, onPeerStreamReset in
-            try await session.startLoopbackBridge(preferredPort: preferredPort, onPeerStreamReset: onPeerStreamReset)
-        },
-        onFallbackNotice: @escaping @Sendable (String) -> Void = { reason in
-            Logger.journal.notice("loopback: preferred port fallback reason=\(reason, privacy: .public)")
-        }
-    ) {
-        self.clientInfo = clientInfo
-        self.policy = policy
-        self.onPeerStreamReset = onPeerStreamReset
-        self.makeSession = makeSession
-        self.startProxy = startProxy
-        self.onFallbackNotice = onFallbackNotice
-    }
-    #endif
 
     static func fallbackReason(for fallback: LoopbackBinding.Fallback) -> String {
         switch fallback {

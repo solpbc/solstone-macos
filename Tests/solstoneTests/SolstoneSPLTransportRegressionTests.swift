@@ -242,4 +242,64 @@ struct SolstoneSPLTransportRegressionTests {
 
         await supervisor.disconnect()
     }
+
+    /// A pairing saved in the older format loads from the keychain through the store the app
+    /// uses, and connects through the app's own session routing.
+    @Test func anOlderStoredPairingLoadsAndConnectsThroughTheAppTransport() async throws {
+        let bundle = try TestLocalSPLPeer.makeCertBundle()
+        let peer = TestLocalSPLPeer(bundle: bundle) { _, _, _, _ in
+            .raw(Data("HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok".utf8))
+        }
+        let peerPort = try await peer.start()
+        defer { peer.stop() }
+
+        // The older bytes, written out by hand so a change to the encoder cannot hide one here.
+        let stored = try JSONSerialization.data(withJSONObject: [
+            "instanceID": bundle.instanceID,
+            "homeLabel": "Home",
+            "relayEndpoint": "https://127.0.0.1:1",
+            "fingerprint": bundle.clientFingerprint,
+            "clientCertPEM": bundle.clientCertPEM,
+            "clientKeyPEM": bundle.clientKeyPEM,
+            "caChainPEM": bundle.caCertPEM,
+            "relayEnrollment": ["unavailable": [String: String]()],
+            "localEndpoints": [["ip": "127.0.0.1", "port": Int(peerPort), "scope": "local"]],
+            "pairedAt": "2026-01-01T00:00:00Z"
+        ] as [String: Any])
+        let keychain = SPLKeychainStore(policy: KeychainPolicy(
+            service: "app.solstone.test.spl.\(UUID().uuidString)",
+            account: "spl-pairing-bundle",
+            accessGroup: nil,
+            useDataProtectionKeychain: false,
+            accessibility: .afterFirstUnlockThisDeviceOnly
+        ))
+        defer { try? keychain.delete() }
+        try keychain.saveRaw(stored)
+        let store = SPLPairingStore(credential: keychain)
+        let loaded = try #require(try store.load())
+        #expect(!loaded.isKeyed)
+        #expect(loaded.instanceID == bundle.instanceID)
+
+        let transport = await SPLTunnelTransport(keyedSlot: store.keyedSlot)
+        let connection = try await transport.connect(
+            pairing: loaded,
+            candidates: TransportEndpoint.candidates(for: loaded)
+        )
+        #expect(connection.via == .lan)
+        #expect(peer.acceptedCarriers == 1)
+
+        let port = try #require(UInt16(exactly: connection.localPort))
+        let cookie = LoopbackCapability.process.cookieHeaderValue
+        let answer = String(decoding: try await Task.detached {
+            try TestLocalSPLPeer.rawLoopbackHTTP(
+                port: port,
+                rawRequest: "GET /older HTTP/1.1\r\nHost: 127.0.0.1:\(port)\r\nCookie: \(cookie)\r\nConnection: close\r\n\r\n"
+            )
+        }.value, as: UTF8.self)
+        #expect(answer.hasPrefix("HTTP/1.1 200"))
+        #expect(answer.hasSuffix("ok"))
+        await transport.disconnect()
+
+        #expect(try keychain.loadRaw() == stored)
+    }
 }

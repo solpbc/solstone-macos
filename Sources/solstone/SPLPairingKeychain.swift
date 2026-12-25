@@ -49,11 +49,9 @@ enum SPLPairingKeychain {
     // team-prefixed form on hardware 2026-07-02 — do not reformat or drop the team prefix.
     static let accessGroup = "7QCG8V4M6H.app.solstone.observer.spl"
 
-    #if SOLSTONE_SPL2
     static var sharedKeyedSlot: KeyedPairingSlot {
         KeyedPairingSlot(store: SPLKeychainStore(policy: productionPolicy))
     }
-    #endif
 
     /// The record item uses the same Data Protection, device-only, nonsynchronizing
     /// policy as the credential.
@@ -80,7 +78,6 @@ enum PairingKeychainError: Error, Equatable {
 /// keychain. Neither item can raise a keychain prompt.
 final class SPLPairingStore: PairingStoring, @unchecked Sendable {
     private let credential: SPLKeychainStore
-    #if SOLSTONE_SPL2
     let keyedSlot: KeyedPairingSlot?
 
     init(credential: SPLKeychainStore = SPLKeychainStore(policy: SPLPairingKeychain.productionPolicy)) {
@@ -116,15 +113,6 @@ final class SPLPairingStore: PairingStoring, @unchecked Sendable {
         guard let slot = keyedSlot else { try credential.delete(); return }
         try slot.deleteSerialized()
     }
-    #else
-    init(credential: SPLKeychainStore = SPLKeychainStore(policy: SPLPairingKeychain.productionPolicy)) {
-        self.credential = credential
-    }
-
-    func load() throws -> StoredPairing? { try credential.load() }
-    func save(_ pairing: StoredPairing) throws { try credential.save(pairing) }
-    func delete() throws { try credential.delete() }
-    #endif
 
     func loadCarriedPairingRecord() throws -> CarriedPairingRecord {
         var query = SPLPairingKeychain.recordQuery()

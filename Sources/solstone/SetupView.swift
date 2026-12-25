@@ -51,7 +51,6 @@ struct SetupView: View {
                     value: phase.rawValue
                 )
                 VStack(spacing: 0) {
-                    #if SOLSTONE_SPL2
                     if phase != .connection, showKeyedComparisonAction {
                         heldComparison
                             .padding()
@@ -64,7 +63,6 @@ struct SetupView: View {
                         SetupErrorText(MacStrings.macos_app_pairingwasrevokedpairagaintoreconnect())
                             .padding()
                     }
-                    #endif
                     switch phase {
                     case .journal:
                         journalStepView
@@ -83,7 +81,6 @@ struct SetupView: View {
                 consumePendingPairingLink()
             }
         }
-        #if SOLSTONE_SPL2
         .onChange(of: model.keyedComparisonRequest, initial: true) { _, request in
             guard let request else { return }
             let key = request.uuidString
@@ -94,7 +91,6 @@ struct SetupView: View {
         .onChange(of: journalMarkDriver.isPresented) { _, presented in
             if !presented { model.keyedComparisonClosed() }
         }
-        #endif
         .onChange(of: appState.pendingPairingLink) { _, newValue in
             if newValue != nil {
                 consumePendingPairingLink()
@@ -506,24 +502,15 @@ struct SetupView: View {
     // MARK: - Step 7 (Connection)
 
     private var showKeyedComparisonAction: Bool {
-        #if SOLSTONE_SPL2
         appState.canResumeKeyedComparison && !journalMarkDriver.isPresented
-        #else
-        false
-        #endif
     }
 
     private var pairingEnded: Bool {
-        #if SOLSTONE_SPL2
         appState.tunnelLifecycleOwner.pairingEnded
-        #else
-        false
-        #endif
     }
 
     @ViewBuilder
     private var heldComparison: some View {
-        #if SOLSTONE_SPL2
         VStack(alignment: .leading, spacing: 6) {
             Text(UICopy.JOURNAL_MARK_HELD)
             Text(UICopy.JOURNAL_MARK_HELD_CAPTION).font(.caption)
@@ -532,7 +519,6 @@ struct SetupView: View {
             }
             .buttonStyle(SetupPrimaryButtonStyle())
         }
-        #endif
     }
 
     private var isBranchVerified: Bool {
@@ -601,11 +587,9 @@ struct SetupView: View {
                             }
                             .buttonStyle(SetupPrimaryButtonStyle())
                             .accessibilityIdentifier(AXID.Settings.Setup.Connection.retry)
-                            #if SOLSTONE_SPL2
                             if !showPairingBlock && !appState.cachedHasDurablePairing {
                                 pairingLinkBlock
                             }
-                            #endif
                         case .connected(let mark):
                             JournalMarkView(mark: mark, isConfirmed: true)
                         }

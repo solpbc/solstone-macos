@@ -2320,12 +2320,8 @@ struct SetupModelTests {
             triggerTunnelConnectedSync: { _ in },
             journalURLOpener: { _ in false }
         )
-        #if SOLSTONE_SPL2
         state.startLocalKeyedPairing = { .failure(.init(kind: .transport)) }
         let failureMessage = UICopy.SAME_MACHINE_LINK_UNREACHABLE
-        #else
-        let failureMessage = UICopy.SETUP_COULDNT_VERIFY_MARK
-        #endif
         model.attach(state)
 
         let handoffID = UUID()

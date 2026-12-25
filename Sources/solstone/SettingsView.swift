@@ -271,10 +271,6 @@ struct SettingsView: View {
 
     let localIdentityFetch: @MainActor @Sendable (String) async -> JournalIdentityResolution
     let onDiskJournalDiscovery: @MainActor @Sendable () async -> OnDiskJournalDiscovery
-    let sameMachinePairStart: @MainActor @Sendable (
-        _ baseURL: String,
-        _ deviceLabel: String
-    ) async -> Result<SameMachinePairStartResponse, SameMachinePairStartFailure>
     let runningJournalController: any RunningJournalController
     let diagnosticClipboardWrite: @MainActor (String) -> Bool
     let diagnosticAnnouncement: @MainActor (String) -> Void
@@ -304,12 +300,6 @@ struct SettingsView: View {
         },
         onDiskJournalDiscovery: @escaping @MainActor @Sendable () async -> OnDiskJournalDiscovery = {
             await discoverOnDiskJournal()
-        },
-        sameMachinePairStart: @escaping @MainActor @Sendable (
-            _ baseURL: String,
-            _ deviceLabel: String
-        ) async -> Result<SameMachinePairStartResponse, SameMachinePairStartFailure> = { baseURL, deviceLabel in
-            await OwnJournalAccess.startPairing(deviceLabel: deviceLabel)
         },
         runningJournalController: any RunningJournalController = LiveRunningJournalController(),
         initialSetupProbeSnapshot: SetupProbeSnapshot = .checking,
@@ -341,7 +331,6 @@ struct SettingsView: View {
         self.updateController = updateController
         self.localIdentityFetch = localIdentityFetch
         self.onDiskJournalDiscovery = onDiskJournalDiscovery
-        self.sameMachinePairStart = sameMachinePairStart
         self.runningJournalController = runningJournalController
         self.diagnosticClipboardWrite = diagnosticClipboardWrite
         self.diagnosticAnnouncement = diagnosticAnnouncement
@@ -681,7 +670,6 @@ struct SettingsView: View {
     }
 
     var journalMarkSheet: some View {
-        #if SOLSTONE_SPL2
         JournalMarkSheetContent(
             phase: journalMarkDriver.phase,
             waiting: appState.journalPillInputs.confirmationWaiting,
@@ -692,16 +680,6 @@ struct SettingsView: View {
             allowContinueAnyway: !appState.isCurrentPairingKeyed,
             onRetry: { journalMarkDriver.resumeKeyedComparison(appState: appState) }
         )
-        #else
-        JournalMarkSheetContent(
-            phase: journalMarkDriver.phase,
-            waiting: appState.journalPillInputs.confirmationWaiting,
-            onMismatch: rejectJournalMark,
-            onConfirm: confirmJournalMark,
-            onCancelPairing: cancelUnverifiedPairing,
-            onContinueAnyway: continueUnverifiedMark
-        )
-        #endif
     }
 
     func handlePairingStateChange(_ state: PairingFlowState) {
@@ -1849,13 +1827,11 @@ struct SettingsView: View {
                     Text(UICopy.JOURNAL_MARK_HELD_CAPTION)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    #if SOLSTONE_SPL2
                     if showKeyedComparisonAction {
                         Button(UICopy.JOURNAL_MARK_CONFIRM_ACTION) {
                             journalMarkDriver.resumeKeyedComparison(appState: appState)
                         }
                     }
-                    #endif
                 }
 
                 let affordances = journalPanelAffordancesForPresentation
@@ -1895,22 +1871,18 @@ struct SettingsView: View {
 
                 if pairingCanUnpair {
                     Button(MacStrings.macos_settings_pairtoanotherjournal()) {
-                        #if SOLSTONE_SPL2
                         if appState.isCurrentPairingKeyed {
                             appState.showingDisconnectFirst = true
                             return
                         }
-                        #endif
                         showPairingFlow.toggle()
                     }
                     .accessibilityIdentifier(AXID.Settings.Service.pairJournalAnotherDevice)
                     .disabled(pairingIsBusy)
-                    #if SOLSTONE_SPL2
                     if appState.showingDisconnectFirst, appState.tunnelLifecycleOwner.hasPersistedPairing {
                         Text(MacStrings.macos_pairing_disconnectfirst())
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    #endif
                     pairingDisconnectControls
                 }
                 if showPairingFlow {
@@ -1932,11 +1904,7 @@ struct SettingsView: View {
     }
 
     private var showKeyedComparisonAction: Bool {
-        #if SOLSTONE_SPL2
         appState.canResumeKeyedComparison
-        #else
-        false
-        #endif
     }
 
     static func showsServiceHealthSummary(
@@ -3017,9 +2985,7 @@ struct SettingsView: View {
         Task { @MainActor in
             let removed = await appState.pairingCoordinator.unpair()
             if removed {
-                #if SOLSTONE_SPL2
                 appState.showingDisconnectFirst = false
-                #endif
                 appState.clearConfirmedMark()
                 pairingMismatch = false
                 journalMarkRederiveEligible = false
@@ -3298,7 +3264,6 @@ struct SettingsView: View {
         relinkNeedsPairingLink = false
 
         Task { @MainActor in
-            #if SOLSTONE_SPL2
             let outcome = await runSettingsSameComputerLink(
                 appState: appState,
                 journalMarkDriver: journalMarkDriver,
@@ -3306,14 +3271,6 @@ struct SettingsView: View {
                     await SameMachineKeyedPairClient(client: OwnJournalAccess.client).start()
                 }
             )
-            #else
-            let outcome = await runSettingsSameComputerLink(
-                appState: appState,
-                journalMarkDriver: journalMarkDriver,
-                startPairing: sameMachinePairStart,
-                localIdentity: localIdentityFetch
-            )
-            #endif
             localLinkInProgress = false
             showPairingFlow = outcome.offersPairingLink
             switch outcome.tone {
