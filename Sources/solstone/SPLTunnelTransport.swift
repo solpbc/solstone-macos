@@ -215,6 +215,7 @@ final class SPLTunnelTransport: TunnelTransporting {
     private let policy: SessionPolicy
     private let onPeerStreamReset: PeerStreamResetObserver?
     private let makeSession: @Sendable (StoredPairing, SPLClientInfo, SessionPolicy) -> any TunnelReconnecting
+    var origin: JournalOriginReservation?
     private let startProxy: ProxyStarter
     private let onFallbackNotice: @Sendable (String) -> Void
 
@@ -313,7 +314,9 @@ final class SPLTunnelTransport: TunnelTransporting {
         defer { onLocalProxyStart?(false) }
         do {
             let normalizedPreferred = preferredPort.flatMap { $0 == 0 ? nil : $0 }
-            let binding = try await startProxy(session, normalizedPreferred, onPeerStreamReset)
+            let binding = try await JournalOriginReservation.$current.withValue(origin) {
+                try await startProxy(session, normalizedPreferred, onPeerStreamReset)
+            }
             guard generation == capturedGeneration, !Task.isCancelled else {
                 await session.stopLoopbackBridge()
                 await session.disconnect()

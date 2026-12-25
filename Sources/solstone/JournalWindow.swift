@@ -46,18 +46,22 @@ private struct NoticeWindowVisibilityLifecycle: ViewModifier {
         content
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.willMiniaturizeNotification)) { event in
                 if matchesJournal(event.object) {
+                    appState.journalPage.hide()
                     appState.notices.noteView(open: true, visible: false, covered: appState.dashboardLock.covered)
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.didDeminiaturizeNotification)) { event in
                 if matchesJournal(event.object) {
+                    appState.journalPage.resume()
                     appState.notices.refreshWindowVisibility()
                 }
             }
-            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didHideNotification)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.willHideNotification)) { _ in
+                appState.journalPage.hide()
                 appState.notices.noteView(open: true, visible: false, covered: appState.dashboardLock.covered)
             }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didUnhideNotification)) { _ in
+                appState.journalPage.resume()
                 appState.notices.refreshWindowVisibility()
             }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.willResignActiveNotification)) { _ in
@@ -270,6 +274,7 @@ struct JournalWindowSceneRoot: View {
                     appState.journalWebsiteDataStore(for: storeID)
                 }
                 JournalWindowView(
+                    app: appState,
                     intent: appState.journalOpenIntent,
                     homeBaseChangeToken: appState.journalHomeBaseChangeToken,
                     routeRevoked: routeRevoked,
@@ -341,6 +346,22 @@ struct JournalWindowSceneRoot: View {
                     }
                 )
                 .environment(appState.dashboardLock)
+                .accessibilityHidden(appState.journalPage.waiting)
+                .allowsHitTesting(!appState.journalPage.waiting)
+                .disabled(appState.journalPage.waiting)
+                .overlay {
+                    if appState.journalPage.waiting {
+                        ZStack {
+                            Color(nsColor: .windowBackgroundColor)
+                            if appState.journalPage.unverified {
+                                VStack {
+                                    Text(UICopy.JOURNAL_WINDOW_ERROR)
+                                    Button(UICopy.JOURNAL_WINDOW_RETRY) { appState.journalPage.retry() }
+                                }
+                            } else { ProgressView(UICopy.JOURNAL_WINDOW_LOADING) }
+                        }
+                    }
+                }
                 .accessibilityHidden(appState.dashboardLock.overlayShown)
                 .disabled(appState.dashboardLock.overlayShown)
                 .allowsHitTesting(!appState.dashboardLock.overlayShown)
@@ -350,6 +371,7 @@ struct JournalWindowSceneRoot: View {
                                            mark: appState.isJournalMarkCompared ? appState.confirmedMark : nil)
                     }
                 }
+                .id(appState.tunnelLifecycleOwner.currentSourcePairing)
                 .modifier(DashboardLockLifecycle(lock: appState.dashboardLock))
                 .modifier(NoticeWindowVisibilityLifecycle(appState: appState))
                 .onAppear {
@@ -409,6 +431,8 @@ private struct JournalWindowTitleInstaller: NSViewRepresentable {
 }
 
 private struct JournalWindowView: View {
+    let app: AppState
+    let revision: String?
     let intent: JournalOpenIntent?
     let homeBaseChangeToken: UInt64
     let routeRevoked: Bool
@@ -430,6 +454,7 @@ private struct JournalWindowView: View {
     @State private var session: JournalWindowSession
 
     init(
+        app: AppState,
         intent: JournalOpenIntent?,
         homeBaseChangeToken: UInt64,
         routeRevoked: Bool,
@@ -462,6 +487,9 @@ private struct JournalWindowView: View {
         tilesAvailableProvider: (@MainActor () -> Bool)? = nil,
         onTilesRouteVisit: (@MainActor () -> Void)? = nil
     ) {
+        self.app = app
+        let revision = app.tunnelLifecycleOwner.currentSourcePairing
+        self.revision = revision
         self.intent = intent
         self.homeBaseChangeToken = homeBaseChangeToken
         self.routeRevoked = routeRevoked
@@ -481,7 +509,7 @@ private struct JournalWindowView: View {
         self.onTilesRouteVisit = onTilesRouteVisit
         _committedWebsiteDataStoreID = State(initialValue: websiteDataStoreID)
         _session = State(
-            initialValue: JournalWindowSession(
+            initialValue: app.journalPage.retained(for: intent, store: websiteDataStoreID, revision: revision) ?? JournalWindowSession(
                 resolveHomeBase: resolveHomeBase,
                 connectionVerdict: connectionVerdict,
                 pairingBusy: pairingBusy,
@@ -504,6 +532,7 @@ private struct JournalWindowView: View {
         ZStack {
             if session.showsWebView && !routeRevoked {
                 JournalWebView(
+                    app: app, revision: revision,
                     session: session,
                     loadCommand: websiteDataStoreID == committedWebsiteDataStoreID ? session.loadCommand : nil,
                     openExternalURL: openExternalURL,
@@ -558,7 +587,10 @@ private struct JournalWindowView: View {
         .frame(minWidth: 820, minHeight: 580)
         .task(id: intent?.id) {
             guard let intent else { return }
-            await session.open(intent: intent)
+            if app.journalPage.session !== session { app.journalPage.discardIfClosed() }
+            await session.open(intent: app.journalPage.recoveredIntent(intent, store: websiteDataStoreID, revision: revision))
+            guard !Task.isCancelled, app.journalPage.session === session else { return }
+            app.journalPage.resume()
         }
         .onChange(of: homeBaseChangeToken) { _, _ in
             Task {
@@ -566,7 +598,9 @@ private struct JournalWindowView: View {
             }
         }
         .onChange(of: isCovered) { _, covered in
-            onCoverChanged?(covered, session.state != .error)
+            if covered { app.journalPage.hide() }
+            else { app.journalPage.resume() }
+            onCoverChanged?(covered || app.journalPage.waiting, session.state != .error)
         }
         .onChange(of: routeRevoked) { _, _ in
             session.routeAuthorityDidChange()
@@ -732,6 +766,8 @@ private struct JournalWindowView: View {
 
 struct JournalWebView: NSViewRepresentable {
     @Environment(DashboardDeviceLock.self) private var dashboardLock: DashboardDeviceLock?
+    var app: AppState? = nil
+    var revision: String? = nil
     let session: JournalWindowSession
     let loadCommand: JournalWindowLoadCommand?
     let openExternalURL: JournalWindowExternalURLOpener
@@ -749,7 +785,10 @@ struct JournalWebView: NSViewRepresentable {
     var onTilesRouteVisit: (@MainActor () -> Void)? = nil
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(
+        if let keeper = app?.journalPage, keeper.session === session, let coordinator = keeper.coordinator {
+            return coordinator
+        }
+        return Coordinator(
             session: session,
             openExternalURL: openExternalURL,
             importIntake: importIntake,
@@ -776,6 +815,10 @@ struct JournalWebView: NSViewRepresentable {
     }
 
     func makeNSView(context: Context) -> WKWebView {
+        if let keeper = app?.journalPage, keeper.coordinator === context.coordinator, let web = keeper.view {
+            keeper.remount()
+            return web
+        }
         if let host = context.coordinator.importHost {
             if let tilesAvailableProvider {
                 host.tilesAvailable = tilesAvailableProvider
@@ -824,11 +867,28 @@ struct JournalWebView: NSViewRepresentable {
         #endif
         let hidden = Self.webViewHidden(isCovered: isCovered, lock: dashboardLock)
         _ = Self.applyCoverState(hidden, to: webView)
+        if let app {
+            app.journalPage.mount(webView, coordinator: context.coordinator, session: session,
+                store: websiteDataStoreID, revision: revision,
+                valid: { [weak app, weak webView, revision, websiteDataStoreID] in
+                    guard let app else { return false }
+                    if let port = app.tunnelLifecycleOwner.sourcePort, port != webView?.url?.port { return false }
+                    return app.tunnelLifecycleOwner.currentSourcePairing == revision
+                        && app.currentDurablePairingRevision?.revision == revision
+                        && !app.tunnelLifecycleOwner.ordinaryRouteRevoked
+                        && app.cachedActiveJournalWebsiteDataStoreID() == websiteDataStoreID
+                },
+                live: { [weak app, weak webView] in
+                    guard let port = app?.tunnelLifecycleOwner.sourcePort else { return false }
+                    return webView?.url?.host == "127.0.0.1" && webView?.url?.port == port
+                })
+        }
         AppState.shared?.notices.attachWebView(webView)
         return webView
     }
 
     func updateNSView(_ webView: WKWebView, context: Context) {
+        app?.journalPage.update()
         let hidden = Self.webViewHidden(isCovered: isCovered, lock: dashboardLock)
         if Self.applyCoverState(hidden, to: webView) {
             dashboardLock?.publish?()
@@ -878,12 +938,22 @@ struct JournalWebView: NSViewRepresentable {
     }
 
     static func dismantleNSView(_ webView: WKWebView, coordinator: Coordinator) {
+        guard let keeper = coordinator.keeper else {
+            destroy(webView, coordinator: coordinator)
+            return
+        }
+        if keeper.view === webView && !keeper.keeps(webView) { keeper.retire() }
+    }
+
+    static func destroy(_ webView: WKWebView, coordinator: Coordinator) {
         AppState.shared?.notices.detachWebView(webView)
         webView.stopLoading()
         webView.navigationDelegate = nil
         webView.uiDelegate = nil
         webView.configuration.userContentController.removeAllScriptMessageHandlers()
         coordinator.tearDown()
+        webView.configuration.userContentController.removeAllUserScripts()
+        webView.loadHTMLString("", baseURL: nil)
         coordinator.releaseMountedDataStore()
     }
 
@@ -918,6 +988,7 @@ struct JournalWebView: NSViewRepresentable {
 
     @MainActor
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
+        weak var keeper: JournalPageKeeper?
         let seam: JournalWindowWebViewSeam
         let panels = JournalWebPanels()
         let downloads: JournalWindowDownloads
@@ -946,6 +1017,7 @@ struct JournalWebView: NSViewRepresentable {
             urlObservation = webView.observe(\.url, options: [.new]) { [weak self, weak webView] _, _ in
                 Task { @MainActor in
                     guard let self, let webView, !self.isTornDown, let path = webView.url?.path else { return }
+                    self.keeper?.session?.rememberReadingPlace(webView.url)
                     self.noteTilesRouteVisitIfNeeded(path: path)
                 }
             }
@@ -1011,6 +1083,7 @@ struct JournalWebView: NSViewRepresentable {
         }
 
         func tearDown() {
+            guard !isTornDown else { return }
             isTornDown = true
             urlObservation?.invalidate()
             urlObservation = nil
@@ -1076,6 +1149,13 @@ struct JournalWebView: NSViewRepresentable {
             decidePolicyFor navigationResponse: WKNavigationResponse,
             decisionHandler: @escaping @MainActor @Sendable (WKNavigationResponsePolicy) -> Void
         ) {
+            if navigationResponse.isForMainFrame, let http = navigationResponse.response as? HTTPURLResponse,
+               [401, 403].contains(http.statusCode), let keeper, keeper.view === webView {
+                decisionHandler(.cancel)
+                keeper.session?.websiteDataStoreDidChange()
+                keeper.retire()
+                return
+            }
             let contentDisposition = (navigationResponse.response as? HTTPURLResponse)?
                 .value(forHTTPHeaderField: "Content-Disposition")
             switch seam.decideNavigationResponse(
@@ -1110,7 +1190,7 @@ struct JournalWebView: NSViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
-            importHost?.dashboardNavigationStarted()
+            importHost?.provisionalNavigationStarted()
             seam.didStartProvisionalNavigation(navigation)
         }
 
@@ -1133,6 +1213,8 @@ struct JournalWebView: NSViewRepresentable {
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             importHost?.syncTilesAvailability()
             seam.didFinish(navigation: navigation)
+            keeper?.finished()
+            keeper?.session?.rememberReadingPlace(webView.url)
             let published = AppState.shared?.notices.refreshWindowVisibility() ?? false
             if !published {
                 AppState.shared?.notices.publishNoticeHost()
@@ -1160,9 +1242,11 @@ struct JournalWebView: NSViewRepresentable {
         }
 
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            guard !isTornDown else { return }
             importHost?.handleProcessTerminated()
             downloads.cancelActive()
             seam.contentProcessTerminated()
+            keeper?.processEnded()
             AppState.shared?.notices.noteNavigationFailed()
         }
 
@@ -1176,7 +1260,8 @@ struct JournalWebView: NSViewRepresentable {
                 requestURL: navigationAction.request.url,
                 targetFrameIsMainFrame: navigationAction.targetFrame?.isMainFrame,
                 targetFrameIsNil: true,
-                shouldPerformDownload: navigationAction.shouldPerformDownload
+                shouldPerformDownload: navigationAction.shouldPerformDownload,
+                isUserInitiated: Self.isUserInitiatedNavigation(navigationAction.navigationType)
             )
             switch result {
             case .loadInCurrentWindow(let command):

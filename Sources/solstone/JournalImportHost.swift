@@ -136,7 +136,20 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
     private var installedUserScript: WKUserScript?
     private var installedBaseURL: URL?
     private var installedTileScriptState: (on: Bool, typesLiteral: String)?
-    private var dashboardDocument: String?
+    private(set) var dashboardDocument: String?
+    let continuity = JournalContinuity()
+    var returnCovered = false
+
+    func publishContinuity() {
+        guard let base = liveBaseURL(), let origin = Self.documentOrigin(of: base) else { return }
+        if let controller = installedController { install(on: controller, for: base) }
+        guard let document = continuity.documentID else { return }
+        webView?.callAsyncJavaScript("""
+            if (location.origin !== origin || window.top !== window || window.solstoneDashboardDocument !== doc) return;
+            window.dispatchEvent(new CustomEvent(eventName, {detail: state}));
+            """, arguments: ["origin": origin, "doc": document, "eventName": JournalContinuity.event,
+                             "state": continuity.state], in: nil, in: .page) { _ in }
+    }
     private var documentGeneration = 0
     private var policySequence = 0
     private var pinEnabled = false
@@ -219,11 +232,12 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         else { return nil }
         let authLiteral = authHost?.contract.json ?? "null"
         let exportLiteral = exportHost?.contract.json ?? "null"
+        let initial = dashboardLock == nil ? "null" : Self.encode(continuity.state)
         let dashboard = dashboardLock != nil ? "true" : "false"
         let tileTypesLiteral = packagedTileTypesLiteral
         let initialTilesOn = tileContract != nil && tilesAvailable() ? "true" : "false"
         // Array literals keep each value a valid JS expression; the script takes element 0.
-        let source = "(\(Self.scriptBody))(\(contract.json), \(originLiteral)[0], \(handlerLiteral)[0], \(authLiteral), \(exportLiteral), \(dashboard), \(tileTypesLiteral), \(initialTilesOn), \(tileEventLiteral)[0]);"
+        let source = "(\(Self.scriptBody))(\(contract.json), \(originLiteral)[0], \(handlerLiteral)[0], \(authLiteral), \(exportLiteral), \(dashboard), \(tileTypesLiteral), \(initialTilesOn), \(tileEventLiteral)[0], \(initial));"
         return WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page)
     }
 
@@ -275,9 +289,16 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         ) { _ in }
     }
 
+    // A provisional navigation may be cancelled or turn into a download.
+    // Invalidate outstanding probes but keep the mounted document's policy.
+    func provisionalNavigationStarted() {
+        documentGeneration += 1
+    }
+
     /// A new top document: whatever the last one said about drops or auth sessions no longer holds.
     /// Export transfers live in the app-scoped transfer manager and survive page navigation.
     func dashboardNavigationStarted() {
+        continuity.documentEnded()
         documentGeneration += 1
         dashboardDocument = nil
         pinEnabled = false
@@ -373,6 +394,23 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         guard let body, let data = body.data(using: .utf8),
               let message = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
               let type = message["type"] as? String
+        else { return nil }
+        if JournalContinuity.types.contains(type) {
+            guard dashboardLock != nil, let webView, let origin = Self.documentOrigin(of: base),
+                  let document = message["document"] as? String, document.utf8.count == 32 else { return nil }
+            let generation = documentGeneration
+            let matches = try? await webView.callAsyncJavaScript(
+                "return window.top === window && window.solstoneDashboardDocument === doc && location.origin === origin",
+                arguments: ["doc": document, "origin": origin], in: nil, contentWorld: .page
+            )
+            guard matches as? Bool == true, generation == documentGeneration, self.webView === webView,
+                  liveBaseURL() == base, let reply = await continuity.receive(message, from: document),
+                  generation == documentGeneration, self.webView === webView, liveBaseURL() == base
+            else { return nil }
+            return Self.encode(reply)
+        }
+        guard continuity.visibility != .retired,
+              continuity.visibility != .hidden || type == "dashboardLock.policy" || type == "dashboardLock.lock"
         else { return nil }
         switch type {
         case "dashboardLock.policy", "dashboardLock.lock", "dashboardLock.openSettings":
@@ -666,7 +704,7 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
     /// ~2s polling on `attention` while `review_required === true` until `delivered` or `gone`),
     /// and a drop no card claimed sent as a quick import.
     static let scriptBody = #"""
-    (contract, origin, handler, auth, exportContract, dashboard, tileTypes, initialTilesOn, tileEventName) => {
+    (contract, origin, handler, auth, exportContract, dashboard, tileTypes, initialTilesOn, tileEventName, continuity) => {
       if (window !== window.top || location.origin !== origin) return;
       const native = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[handler];
       if (!native) return;
@@ -676,7 +714,8 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         ? [exportContract.start, exportContract.status, exportContract.pause, exportContract.resume,
            exportContract.cancel, exportContract.reveal, exportContract.deviceSpace].filter(Boolean)
         : [];
-      const dashboardTypes = dashboard ? ['dashboardLock.policy', 'dashboardLock.lock', 'dashboardLock.openSettings'] : [];
+      const dashboardTypes = dashboard ? ['dashboardLock.policy', 'dashboardLock.lock', 'dashboardLock.openSettings',
+        'continuity.ready', 'continuity.settled', 'continuity.wake'] : [];
       const documentID = dashboard ? Array.from(crypto.getRandomValues(new Uint8Array(16)),
         b => b.toString(16).padStart(2, '0')).join('') : null;
       if (dashboard) Object.defineProperty(window, 'solstoneDashboardDocument', {value: documentID});
@@ -685,8 +724,25 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
       let tilesOn = initialTilesOn === true && tileTypes.length > 0;
       const items = new Map();
       let timer;
+      let paused = continuity && continuity.visibility !== 'visible';
+      let sequence = continuity?.sequence;
+      let updating = false;
+      if (continuity) window.addEventListener('\#(JournalContinuity.event)', ({detail}) => {
+        if (detail?.session !== continuity.session || !(detail.sequence > sequence)) return;
+        sequence = detail.sequence;
+        paused = detail.visibility !== 'visible';
+        if (detail.visibility === 'retired') items.clear();
+        if (paused) {
+          clearTimeout(timer);
+          timer = undefined;
+        } else if (!updating && items.size && !timer) {
+          timer = setTimeout(update, 0);
+        }
+      });
       async function update() {
+        updating = true;
         for (const [item, record] of items) {
+          if (paused) break;
           try {
             const status = await post({type: 'host.status', item});
             const serial = JSON.stringify(status);
@@ -709,7 +765,8 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
             }
           } catch (_) { /* Read it again while the document is open. */ }
         }
-        if (items.size) {
+        updating = false;
+        if (items.size && !paused) {
           const allReview = Array.from(items.values()).every(r => r.review === true);
           timer = setTimeout(update, allReview ? 2000 : 400);
         } else {
@@ -718,6 +775,7 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
       }
       Object.defineProperty(window, contract.capability, {value: Object.freeze({
         version: contract.version,
+        ...(continuity ? {continuity: Object.freeze(continuity)} : {}),
         get types() { return tilesOn ? withTileTypes : baseTypes; },
         async send(message) {
           if (!message || typeof message.id !== 'string' || typeof message.type !== 'string') throw new TypeError();
@@ -731,7 +789,7 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
           if (message.type !== contract.pick) return {type: contract.unsupported, id: message.id};
           const reply = await post(message);
           for (const entry of reply.items || []) items.set(entry.item, {id: message.id, name: entry.name});
-          if (items.size && !timer) timer = setTimeout(update, 0);
+          if (!paused && !updating && items.size && !timer) timer = setTimeout(update, 0);
           return reply;
         }
       })});
@@ -845,7 +903,15 @@ final class JournalDropWebView: WKWebView {
     weak var importHost: JournalImportHost?
 
     private var isCovered: Bool {
-        importHost?.dashboardLock?.overlayShown == true
+        importHost?.dashboardLock?.overlayShown == true || importHost?.returnCovered == true
+    }
+
+    override func accessibilityChildren() -> [Any]? {
+        isCovered ? [] : super.accessibilityChildren()
+    }
+
+    override func hitTest(_ point: NSPoint) -> NSView? {
+        isCovered ? nil : super.hitTest(point)
     }
 
     private func droppedFileURLs(_ info: any NSDraggingInfo) -> [URL] {

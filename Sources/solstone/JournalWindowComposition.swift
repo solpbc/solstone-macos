@@ -770,9 +770,32 @@ internal final class JournalWindowSession {
         state == .loading && (!hasDisplayedContent || activeSocialProbeSequence != nil)
     }
 
+    var mayUsePage: Bool { routeAuthority() && !isMarkHeld }
+    @ObservationIgnored private(set) var blockedReconnect: Task<Void, Never>?
+    private var waking = false
+
     func noteLinkDownInteractionAttempted() {
-        guard composition.state == .linkDown else { return }
+        guard composition.state == .linkDown, !linkDownInteractionAttempted else { return }
         linkDownInteractionAttempted = true
+        blockedReconnect = Task { [weak self] in
+            guard let self, self.linkDownInteractionAttempted else { return }
+            await self.wake()
+        }
+    }
+
+    func wake() async {
+        guard !waking, mayUsePage else { return }
+        waking = true
+        defer { waking = false }
+        await recover(.coalescedReconnect)
+    }
+
+    func rememberReadingPlace(_ url: URL?) {
+        guard state == .loaded, let url, let base = currentBaseURL,
+              let target = JournalWindowComposition.destination(for: url, relativeTo: base),
+              target.path.hasPrefix("/app/"), SocialJoinLink.spaceRef(from: target) == nil else { return }
+        composition.noteMainFrameCommit(committedURL: url)
+        composition.restoreCommittedDestination()
     }
 
     private var liveVerdict: JournalConnectionVerdict { connectionVerdict() }
@@ -1588,7 +1611,7 @@ internal final class JournalWindowWebViewSeam {
         case .download:
             return .download
         case .cancel:
-            if JournalWindowPolicy.actionBlockedByLinkDown(input) {
+            if isUserInitiated && JournalWindowPolicy.actionBlockedByLinkDown(input) {
                 session.noteLinkDownInteractionAttempted()
             }
             return .cancel
@@ -1604,7 +1627,8 @@ internal final class JournalWindowWebViewSeam {
         requestURL: URL?,
         targetFrameIsMainFrame: Bool?,
         targetFrameIsNil: Bool,
-        shouldPerformDownload: Bool
+        shouldPerformDownload: Bool,
+        isUserInitiated: Bool = true
     ) -> JournalWindowWebViewNavigationActionResult {
         let input = JournalWindowNavigationPolicyInput(
             requestURL: requestURL,
@@ -1621,7 +1645,7 @@ internal final class JournalWindowWebViewSeam {
         case .download:
             return .download
         case .cancel:
-            if JournalWindowPolicy.actionBlockedByLinkDown(input) {
+            if isUserInitiated && JournalWindowPolicy.actionBlockedByLinkDown(input) {
                 session.noteLinkDownInteractionAttempted()
             }
             return .cancel

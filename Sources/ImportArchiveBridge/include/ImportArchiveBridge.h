@@ -11,6 +11,11 @@
 #include <stdint.h>
 #include <stddef.h>
 
+// App-owned journal origin. Releasing a handle permanently invalidates it.
+uint64_t sol_origin_create(void);
+void sol_origin_release(uint64_t handle);
+SplBytes sol_origin_serve(uint64_t handle, uint64_t session_id, const uint8_t * _Nullable request, size_t size);
+
 typedef struct {
     uint32_t status, flags;
     uint64_t keep_bytes, blogger_bytes, gemini_bytes, archive_bytes;

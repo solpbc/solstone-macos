@@ -2141,6 +2141,41 @@ struct JournalWindowHonestyTests {
         #expect(rebound?.url.absoluteString == "http://127.0.0.1:42000/")
     }
 
+    @Test func automaticNavigationStaysQuietButTheFirstBlockedPressWakesTheRoute() async {
+        var resolved: ResolvedHomeBase = .url("http://127.0.0.1:41000")
+        var wakes = 0
+        let session = JournalWindowSession(
+            resolveHomeBase: { resolved },
+            connectionVerdict: { journalWindowConnectingVerdict() },
+            recover: { action in
+                if case .coalescedReconnect = action { wakes += 1 }
+            }
+        )
+        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { _ in })
+        let command = await session.open(destination: .root)!
+        completeJournalWindowLoad(command, seam: seam)
+        let address = URL(string: "http://127.0.0.1:41000/app/home#today")!
+        session.rememberReadingPlace(address)
+        session.rememberReadingPlace(URL(string: "https://outside.example/app/settings"))
+        #expect(session.destination.fragment == "today")
+        resolved = .held
+        await session.reloadRetainedDestination()
+        for user in [false, true, true] {
+            let action = seam.decideNavigationAction(
+                requestURL: address, targetFrameIsMainFrame: true, targetFrameIsNil: false,
+                shouldPerformDownload: false, isUserInitiated: user
+            )
+            #expect(action == .cancel)
+            #expect(session.showsHonestyOverlay(routeRevoked: false) == user)
+        }
+        await session.blockedReconnect?.value
+        #expect(wakes == 1)
+        resolved = .url("http://127.0.0.1:41000")
+        let repeated = await session.reloadRetainedDestination()
+        #expect(repeated == nil)
+        #expect(session.state == .loaded)
+    }
+
     @Test func linkDownPolicyCancelsMainFrameAndKeepsOffOriginExternal() async {
         var opened: [URL] = []
         var resolved: ResolvedHomeBase = .url("https://journal.example")

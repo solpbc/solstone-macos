@@ -216,6 +216,7 @@ public final class AppState {
     var photosSource: MacPhotosLibrarySource?
     var folderSource: FolderSource?
     var importSource: ImportSource?
+    let journalPage = JournalPageKeeper()
     let dashboardLock: DashboardDeviceLock
     @ObservationIgnored private var dashboardLockPairingState: DashboardLockPairingState = .untracked
     @ObservationIgnored let exportTransferManager = JournalExportTransferManager()
@@ -982,6 +983,7 @@ public final class AppState {
 
     public internal(set) var openSceneIds: Set<SolstoneSceneID> = [] {
         didSet {
+            if oldValue.contains(.journal) && !openSceneIds.contains(.journal) { journalPage.close() }
             if oldValue.contains(.settings) && !openSceneIds.contains(.settings) {
                 clearLatestFrame()
             } else if !oldValue.contains(.settings) && openSceneIds.contains(.settings) {
@@ -2943,6 +2945,7 @@ public final class AppState {
         tilePins?.wipe()
         WebTileOpener.shared.forgetJournal()
         dashboardLockPairingState = .cleared
+        journalPage.retire()
         dashboardLock.changeJournal()
         notices.discardPendingDeviceHistory()
         if !reconcileDeviceHistoryPairingAndReportChange() {
@@ -2964,6 +2967,7 @@ public final class AppState {
         tilePins?.wipe()
         WebTileOpener.shared.forgetJournal()
         dashboardLockPairingState = .cleared
+        journalPage.retire()
         dashboardLock.changeJournal()
         // A cleared answer also ends any mark attempt for the old credential, so a
         // later pairing never compares its answer against a stale revision.
@@ -3973,6 +3977,7 @@ public final class AppState {
             let shouldReset = dashboardLockPairingState != .cleared || hadLockState
             dashboardLockPairingState = .cleared
             if shouldReset {
+                journalPage.retire()
                 dashboardLock.changeJournal()
                 notices.routeOrPairingChanged()
             }
@@ -3988,6 +3993,7 @@ public final class AppState {
         switch dashboardLockPairingState {
         case .paired(let previous) where previous != revision:
             dashboardLockPairingState = .paired(revision)
+            journalPage.retire()
             dashboardLock.changeJournal()
             notices.routeOrPairingChanged()
         case .paired:
@@ -4408,10 +4414,10 @@ public final class AppState {
             self?.tunnelLifecycleOwner.sourcePort
         }
         notices.isCovered = { [weak self] in
-            self?.dashboardLock.covered ?? false
+            self?.dashboardLock.covered == true || self?.journalPage.checkingReturn == true
         }
         notices.isOverlayShown = { [weak self] in
-            self?.dashboardLock.overlayShown ?? false
+            self?.dashboardLock.overlayShown == true || (self?.openSceneIds.contains(.journal) == true && self?.journalPage.waiting == true)
         }
         notices.isJournalSceneOpen = { [weak self] in
             self?.openSceneIds.contains(.journal) ?? false
@@ -4423,6 +4429,7 @@ public final class AppState {
 
     internal func startTunnelLifecycleOwner() {
         _ = pairingCoordinator.refreshPendingActions(markConfirmed: isJournalMarkConfirmed)
+        tunnelLifecycleOwner.retireJournalPage = { [weak self] in self?.journalPage.retire() }
         tunnelLifecycleOwner.onNetworkPathChange = { [weak self] in
             self?.uploadCoordinator.noteNetworkChanged()
             self?.importSource?.networkPathChanged()
@@ -4434,6 +4441,7 @@ public final class AppState {
     }
 
     internal func stopTunnelLifecycleOwner() {
+        journalPage.retire()
         stopNoticeLoop()
         tunnelLifecycleObservationEnabled = false
         previousTunnelLifecycleState = nil
@@ -4482,6 +4490,7 @@ public final class AppState {
                 || dashboardLock.journalTimeoutSeconds != nil
             if dashboardLockPairingState != .cleared || hadLockState {
                 dashboardLockPairingState = .cleared
+                journalPage.retire()
                 dashboardLock.changeJournal()
             }
         case .disconnected, .connecting, .error:

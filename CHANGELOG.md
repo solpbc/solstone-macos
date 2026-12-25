@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- with a recent version of your journal, you can close the dashboard window and come back to the same place, including what you were typing. the app keeps the page until your mac needs the memory or you quit the app.
+
+### Fixed
+
+- security fix. another app on your mac could have taken the dashboard's local address and received requests meant for your journal while solstone reconnected. your journal can't tell whether this happened. solstone now keeps that address reserved.
+- if the dashboard goes blank, the app tries to reopen it. you may lose what you were typing.
+- if a link won't open because the connection dropped, the app tries to reconnect right away.
+
 ## [2.0.108] - 2026-12-24
 
 ### Changed

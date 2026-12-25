@@ -73,7 +73,7 @@ private final class NoticeSink {
 }
 
 @MainActor
-private final class ScriptedNoticeTransport: NoticeTransport {
+final class ScriptedNoticeTransport: NoticeTransport {
     var routes: [String: NoticeHTTPResult] = [:]
     var queuedRoutes: [String: [NoticeHTTPResult]] = [:]
     var calls: [String] = []

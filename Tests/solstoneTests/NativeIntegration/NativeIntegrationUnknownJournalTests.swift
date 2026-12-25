@@ -32,10 +32,10 @@ struct NativeIntegrationUnknownJournalTests {
         var second: NativeJournalFixture?
         let forwarder = try LoopbackForwarder(target: first.ready.directDoorPort)
         do {
-            let firstPairing = try await pair(with: first)
+            let firstPairing = try await first.pair()
             let started = try await NativeJournalFixture.start()
             second = started
-            let secondPairing = try await pair(with: started)
+            let secondPairing = try await started.pair()
             try await exercise(
                 firstPairing: firstPairing,
                 secondPairing: secondPairing,
@@ -55,26 +55,6 @@ struct NativeIntegrationUnknownJournalTests {
             #expect(stopped.allAdmittedProcessesGone)
             #expect(stopped.fixtureTreeRemoved)
         }
-    }
-
-    private func pair(with fixture: NativeJournalFixture) async throws -> StoredPairing {
-        let base = fixture.ready.conveyBaseURL
-        _ = try await establishNativeJournalSession(client: JournalInitClient(baseURL: base))
-        let port = fixture.ready.directDoorPort
-        let bound = await NativeJournalFixture.waitUntil(timeout: .seconds(20)) {
-            NativeJournalFixture.loopbackPortAccepts(port)
-        }
-        #expect(bound, "door did not bind on \(port)")
-        let response: SameMachinePairStartResponse
-        switch await SameMachinePairStartClient().start(baseURL: base, deviceLabel: "native-integration") {
-        case .success(let started): response = started
-        case .failure(let failure): throw DoorTestError.pairStart("\(failure.kind): \(failure.detail)")
-        }
-        return try await PairClient(clientInfo: SPLRuntime.clientInfo).pair(
-            pairURL: try PairURL(string: response.pairLink),
-            deviceLabel: "native-integration",
-            relayEndpoint: try #require(URL(string: "https://127.0.0.1:1"))
-        )
     }
 
     private func exercise(

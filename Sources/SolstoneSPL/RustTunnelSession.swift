@@ -7,6 +7,29 @@ import ImportArchiveBridge
 import os
 import Security
 
+/// One app-owned loopback address for the lifetime of a pairing. The
+/// task-local applies only to starting an ordinary bridge, including both
+/// kinds of tunnel session. Control sessions remain independent.
+public final class JournalOriginReservation: Sendable {
+    @TaskLocal public static var current: JournalOriginReservation?
+    fileprivate let handle: UInt64
+
+    public init() { handle = sol_origin_create() }
+
+    public func release() async {
+        await withCheckedContinuation { continuation in
+            SPLFFI.queue.async { [handle] in
+                sol_origin_release(handle)
+                continuation.resume()
+            }
+        }
+    }
+
+    deinit {
+        SPLFFI.queue.async { [handle] in sol_origin_release(handle) }
+    }
+}
+
 private let sessionLog = SPLLogging.logger(for: .session)
 
 // MARK: - In-Place Upgrade Outcome
@@ -195,8 +218,10 @@ enum SPLSessionFFI {
             max_request_body_bytes: maxRequestBodyBytes
         )
         do {
+            let owner = JournalOriginReservation.current
             let resp = try await SPLFFI.callAsync(request, as: FFIStartBridgeResponse.self) { ptr, len in
-                spl_session_start_bridge(sid, ptr, len)
+                if let owner { return sol_origin_serve(owner.handle, sid, ptr, len) }
+                return spl_session_start_bridge(sid, ptr, len)
             }
             guard resp.port != 0 else {
                 throw LoopbackProxyError.listenerMissingPort

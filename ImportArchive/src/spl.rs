@@ -528,6 +528,57 @@ pub unsafe extern "C" fn spl_session_request_upgrade(
     )
 }
 
+// Handles keep a late Swift call from dereferencing an already retired
+// origin. Never hold the table lock across a blocking session operation.
+type Origins = std::collections::HashMap<u64, std::sync::Arc<abi::LoopbackReservation>>;
+static ORIGINS: std::sync::LazyLock<std::sync::Mutex<Origins>> =
+    std::sync::LazyLock::new(std::sync::Mutex::default);
+
+#[unsafe(no_mangle)]
+pub extern "C" fn sol_origin_create() -> u64 {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    let id = NEXT.fetch_add(1, Ordering::Relaxed);
+    ORIGINS
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .insert(id, Default::default());
+    id
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn sol_origin_release(id: u64) {
+    let owner = ORIGINS
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .remove(&id);
+    if let Some(owner) = owner {
+        owner.release();
+    }
+}
+
+/// # Safety
+/// See `spl_client_ffi.h` input pointer contract.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sol_origin_serve(
+    handle: u64,
+    session_id: u64,
+    req_json: *const u8,
+    req_len: usize,
+) -> SplBytes {
+    call_id_slice_ffi(session_id, req_json, req_len, false, |id, body| {
+        let owner = ORIGINS
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(&handle)
+            .cloned();
+        match owner {
+            Some(owner) => abi::session_start_reserved_bridge(id, body, &owner),
+            None => Zeroizing::new(INVALID_INPUT_JSON.to_vec()),
+        }
+    })
+}
+
 /// # Safety
 /// See `spl_client_ffi.h` input pointer contract.
 #[unsafe(no_mangle)]
