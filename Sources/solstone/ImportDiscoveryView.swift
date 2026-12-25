@@ -504,14 +504,14 @@ enum ImportDiscoveryLogic {
             if abs(v - v.rounded()) < 0.005 {
                 return "\(Int(v.rounded())) GiB"
             }
-            return String(format: "%.1f GiB", v)
+            return "\(sizeNumber(v, places: 1)) GiB"
         }
         if d >= mib {
             let v = d / mib
             if v >= 10 || abs(v - v.rounded()) < 0.05 {
                 return "\(Int(v.rounded())) MiB"
             }
-            return String(format: "%.1f MiB", v)
+            return "\(sizeNumber(v, places: 1)) MiB"
         }
         if d >= kib {
             return "\(max(1, Int((d / kib).rounded()))) KiB"

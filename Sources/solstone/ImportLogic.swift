@@ -277,6 +277,11 @@ enum ImportHandoffStatus: Equatable, Sendable {
     case gone
 }
 
+/// A size's number, with the decimal mark of the language on screen.
+func sizeNumber(_ value: Double, places: Int) -> String {
+    String(format: "%.\(places)f", locale: Locale(identifier: MacStrings.language), value)
+}
+
 /// Formats byte sizes on the same binary scale as the journal's live transfer strip (`0 B`, `4.0 MB`, `4.0 GB`).
 func importFormatBytes(_ bytes: Int64) -> String {
     let clamped = max(0, bytes)
@@ -286,9 +291,9 @@ func importFormatBytes(_ bytes: Int64) -> String {
     let gib = mib * 1024.0
     let value = Double(clamped)
     if value < kib { return "\(clamped) B" }
-    if value < mib { return String(format: "%.0f KB", value / kib) }
-    if value < gib { return String(format: "%.1f MB", value / mib) }
-    return String(format: "%.1f GB", value / gib)
+    if value < mib { return "\(sizeNumber(value / kib, places: 0)) KB" }
+    if value < gib { return "\(sizeNumber(value / mib, places: 1)) MB" }
+    return "\(sizeNumber(value / gib, places: 1)) GB"
 }
 
 /// Computes lowercase 64-hex SHA-256 of an in-memory chunk.

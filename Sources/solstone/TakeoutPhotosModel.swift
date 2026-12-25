@@ -491,8 +491,8 @@ public enum TakeoutPhotosModel {
         if idx == 0 {
             formatted = String(Int64(value.rounded()))
         } else {
-            let raw = value >= 10.0 ? String(format: "%.1f", value) : String(format: "%.2f", value)
-            formatted = raw.replacingOccurrences(of: #"\.?0+$"#, with: "", options: .regularExpression)
+            let raw = sizeNumber(value, places: value >= 10.0 ? 1 : 2)
+            formatted = raw.replacingOccurrences(of: #"[.,]?0+$"#, with: "", options: .regularExpression)
         }
         return "\(formatted) \(units[idx])"
     }

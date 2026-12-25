@@ -449,14 +449,14 @@ enum FolderSourceClassify {
         let mb: Double = 1_000_000
         let gb: Double = 1_000_000_000
         if Double(b) >= gb {
-            return String(format: "%.1f GB", Double(b) / gb)
+            return "\(sizeNumber(Double(b) / gb, places: 1)) GB"
         }
         if Double(b) >= mb {
             let val = Double(b) / mb
-            return val >= 10 ? String(format: "%.0f MB", val) : String(format: "%.1f MB", val)
+            return "\(sizeNumber(val, places: val >= 10 ? 0 : 1)) MB"
         }
         if Double(b) >= kb {
-            return String(format: "%.0f KB", Double(b) / kb)
+            return "\(sizeNumber(Double(b) / kb, places: 0)) KB"
         }
         return "\(b) B"
     }
