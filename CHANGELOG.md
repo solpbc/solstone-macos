@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - on home, on the import and updates pages and in the screen recording steps, long labels and buttons now move to a new line instead of being cut off or running past the edge. this mostly happened in languages with longer words than English.
 - file sizes now use your language's decimal mark, and month names keep their capital letter in languages that write one, such as German.
 - on the import page and for your screenshots folder, the app now uses the name Finder shows for a folder such as downloads or documents.
+- in setup, a download's size is now shown whole. before, part of it could be cut, so 483.3 MB could read as 83.3 MB.
 
 ## [2.0.108] - 2026-12-24
 
