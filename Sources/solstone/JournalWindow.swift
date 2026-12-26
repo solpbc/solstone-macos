@@ -352,14 +352,8 @@ struct JournalWindowSceneRoot: View {
                 .disabled(appState.journalPage.waiting)
                 .overlay {
                     if appState.journalPage.waiting {
-                        ZStack {
-                            Color(nsColor: .windowBackgroundColor).ignoresSafeArea()
-                            if appState.journalPage.unverified {
-                                VStack {
-                                    Text(UICopy.JOURNAL_WINDOW_ERROR)
-                                    Button(UICopy.JOURNAL_WINDOW_RETRY) { appState.journalPage.retry() }
-                                }
-                            } else { ProgressView(UICopy.JOURNAL_WINDOW_LOADING) }
+                        JournalReturnCover(unverified: appState.journalPage.unverified) {
+                            appState.journalPage.retry()
                         }
                     }
                 }
@@ -781,6 +775,30 @@ private struct JournalWindowView: View {
             }
         }
         .modifier(JournalWindowCard())
+    }
+}
+
+/// Covers a kept page until it may be shown again, on the same ground as the lock.
+struct JournalReturnCover: View {
+    let unverified: Bool
+    let retry: () -> Void
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        ZStack {
+            SetupChromeColor.sheet(for: scheme).ignoresSafeArea()
+            if unverified {
+                VStack(spacing: 12) {
+                    Text(UICopy.JOURNAL_WINDOW_ERROR)
+                        .font(.headline)
+                    Button(UICopy.JOURNAL_WINDOW_RETRY, action: retry)
+                }
+                .modifier(JournalWindowCard())
+            } else {
+                ProgressView(UICopy.JOURNAL_WINDOW_LOADING)
+                    .controlSize(.large)
+            }
+        }
     }
 }
 
