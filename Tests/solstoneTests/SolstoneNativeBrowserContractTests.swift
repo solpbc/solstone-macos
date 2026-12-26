@@ -58,7 +58,7 @@ struct SolstoneNativeBrowserContractTests {
         #expect(adoption.count == 8)
     }
 
-    @Test func projectionMatchesConstantsRsAndAuthority() throws {
+    @Test func projectionMatchesAuthority() throws {
         let projection = try BrowserContractProjection(rootURL: vendorURL)
 
         #expect(projection.bundleVersion == "1.4.0")
@@ -94,6 +94,63 @@ struct SolstoneNativeBrowserContractTests {
         #expect(projection.legacyPermanentReasons.sorted() == ["expired_unaccepted", "stale_generation"].sorted())
     }
 
+    private func limits(at root: URL) throws -> [Int] {
+        let b = try BrowserContractProjection(rootURL: root).stringBounds
+        return [
+            b.instStringMax, b.idStringMax, b.titleStringMax, b.urlStringMax, b.siteStringMax,
+            b.adapterStringMax, b.ctxStringMax, b.typeStringMax, b.linkHostStringMax,
+            b.levelStringMax, b.labelStringMax, b.textMax, b.blockDepthMax, b.blocksMax
+        ]
+    }
+
+    @Test func schemaBoundsWithoutRustSource() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let contract = root.appendingPathComponent("contracts/native-browser")
+        try FileManager.default.createDirectory(at: contract, withIntermediateDirectories: true)
+        let source = vendorURL.appendingPathComponent("contracts/native-browser")
+        try FileManager.default.copyItem(at: source.appendingPathComponent("authority.json"),
+                                         to: contract.appendingPathComponent("authority.json"))
+        let schema = contract.appendingPathComponent("browser.schema.json")
+        #expect(throws: (any Error).self) { try limits(at: root) }
+
+        try FileManager.default.copyItem(at: source.appendingPathComponent("browser.schema.json"), to: schema)
+        let expected = [128, 256, 8192, 32768, 512, 64, 256, 64, 512, 16, 300, 2001, 4096, 1500]
+        #expect(try limits(at: root) == expected)
+
+        func writeSchema(_ inst: String) throws {
+            let json = """
+            {"$defs": {
+              "instString": {\(inst)},
+              "idString": {"maxLength": 1},
+              "titleString": {"maxLength": 2},
+              "urlString": {"maxLength": 3},
+              "siteString": {"maxLength": 4},
+              "adapterString": {"maxLength": 5},
+              "ctxString": {"maxLength": 6},
+              "typeString": {"maxLength": 7},
+              "linkHostString": {"maxLength": 8},
+              "levelString": {"maxLength": 9},
+              "blockAttributes": {"properties": {"label": {"maxLength": 10}}},
+              "textBlock": {"properties": {"text": {"maxLength": 11}}},
+              "blockDepth": {"maximum": 12},
+              "snapshot": {"properties": {"blocks": {"maxItems": 13}}}
+            }}
+            """
+            try Data(json.utf8).write(to: schema)
+        }
+
+        try writeSchema(#""maxLength": 0"#)
+        #expect(try limits(at: root) == Array(0...13))
+
+        try Data("{".utf8).write(to: schema)
+        #expect(throws: (any Error).self) { try limits(at: root) }
+        for value in ["", "-1", "true", "1.5", "9007199254740992"] {
+            try writeSchema(value.isEmpty ? "" : #""maxLength": \#(value)"#)
+            #expect(throws: (any Error).self) { try limits(at: root) }
+        }
+    }
+
     @Test func previewResourceLookupUsesBundleResources() throws {
         let root = URL(fileURLWithPath: "/private/var/tmp", isDirectory: true)
             .appendingPathComponent("browser-resource-lookup-\(UUID().uuidString)", isDirectory: true)
@@ -101,8 +158,6 @@ struct SolstoneNativeBrowserContractTests {
         let vendor = root.appendingPathComponent("Contents/Resources/vendor", isDirectory: true)
         let paths = [
             "contracts/native-browser/authority.json",
-            "crates/native-browser-frame/src/constants.rs",
-            "contracts/native-browser/envelope.schema.json",
             "contracts/native-browser/browser.schema.json",
             "contracts/native-browser/manifest.json"
         ]

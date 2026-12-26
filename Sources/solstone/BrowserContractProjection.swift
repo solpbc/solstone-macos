@@ -70,18 +70,12 @@ public final class BrowserContractProjection: Sendable {
     public let receiptClasses: [String: [String]]
     public let legacyPermanentReasons: [String]
     public let canonicalKeyOrder: [String: [String]]
-    public let constantsRs: [String: String]
     public let authorityJsonData: Data
-    public let envelopeSchemaData: Data
-    public let browserSchemaData: Data
-    public let manifestJsonData: Data
 
     public static func vendorRootURL(bundleURL: URL) -> URL? {
         let root = bundleURL.appendingPathComponent("Contents/Resources/vendor", isDirectory: true)
         let relativePaths = [
             "contracts/native-browser/authority.json",
-            "crates/native-browser-frame/src/constants.rs",
-            "contracts/native-browser/envelope.schema.json",
             "contracts/native-browser/browser.schema.json",
             "contracts/native-browser/manifest.json"
         ]
@@ -183,68 +177,49 @@ public final class BrowserContractProjection: Sendable {
         self.legacyPermanentReasons = legacyPermanentReasons
         self.canonicalKeyOrder = canonicalKeyOrder
 
-        // Read constants.rs
-        let constantsRsURL = rootURL.appendingPathComponent("crates/native-browser-frame/src/constants.rs")
-        let constantsRsContent = try String(contentsOf: constantsRsURL, encoding: .utf8)
-        var parsedConstants: [String: String] = [:]
-        for line in constantsRsContent.components(separatedBy: .newlines) {
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            if trimmed.hasPrefix("pub const ") {
-                let rest = trimmed.dropFirst("pub const ".count)
-                if let colonIdx = rest.firstIndex(of: ":") {
-                    let name = String(rest[..<colonIdx]).trimmingCharacters(in: .whitespaces)
-                    let afterColon = rest[rest.index(after: colonIdx)...]
-                    if let eqIdx = afterColon.firstIndex(of: "=") {
-                        var val = String(afterColon[afterColon.index(after: eqIdx)...]).trimmingCharacters(in: .whitespaces)
-                        if val.hasSuffix(";") { val = String(val.dropLast()).trimmingCharacters(in: .whitespaces) }
-                        parsedConstants[name] = val
-                    }
-                }
+        let schemaURL = rootURL.appendingPathComponent("contracts/native-browser/browser.schema.json")
+        let schemaData = try Data(contentsOf: schemaURL)
+        guard let schema = try? JSONSerialization.jsonObject(with: schemaData) as? [String: Any],
+              let definitions = schema["$defs"] as? [String: Any] else {
+            throw NSError(domain: "BrowserContractProjection", code: 2, userInfo: [
+                NSLocalizedDescriptionKey: "Invalid browser.schema.json or missing $defs"
+            ])
+        }
+
+        func bound(_ path: String...) throws -> Int {
+            var value: Any? = definitions
+            for key in path {
+                value = (value as? [String: Any])?[key]
             }
-        }
-        self.constantsRs = parsedConstants
-
-        guard let instStringMax = parsedConstants["INST_STRING_MAX"].flatMap(Int.init),
-              let idStringMax = parsedConstants["ID_STRING_MAX"].flatMap(Int.init),
-              let titleStringMax = parsedConstants["TITLE_STRING_MAX"].flatMap(Int.init),
-              let urlStringMax = parsedConstants["URL_STRING_MAX"].flatMap(Int.init),
-              let siteStringMax = parsedConstants["SITE_STRING_MAX"].flatMap(Int.init),
-              let adapterStringMax = parsedConstants["ADAPTER_STRING_MAX"].flatMap(Int.init),
-              let ctxStringMax = parsedConstants["CTX_STRING_MAX"].flatMap(Int.init),
-              let typeStringMax = parsedConstants["TYPE_STRING_MAX"].flatMap(Int.init),
-              let linkHostStringMax = parsedConstants["LINK_HOST_STRING_MAX"].flatMap(Int.init),
-              let levelStringMax = parsedConstants["LEVEL_STRING_MAX"].flatMap(Int.init),
-              let labelStringMax = parsedConstants["LABEL_STRING_MAX"].flatMap(Int.init),
-              let textMax = parsedConstants["TEXT_MAX"].flatMap(Int.init),
-              let blockDepthMax = parsedConstants["BLOCK_DEPTH_MAX"].flatMap(Int.init),
-              let blocksMax = parsedConstants["BLOCKS_MAX"].flatMap(Int.init) else {
-            throw NSError(domain: "BrowserContractProjection", code: 2, userInfo: [NSLocalizedDescriptionKey: "Invalid or incomplete constants.rs"])
+            guard let number = value as? NSNumber, CFGetTypeID(number) != CFBooleanGetTypeID(),
+                  let limit = Int(exactly: number), (0...9_007_199_254_740_991).contains(limit) else {
+                throw NSError(domain: "BrowserContractProjection", code: 2, userInfo: [
+                    NSLocalizedDescriptionKey: "Invalid browser.schema.json bound at $defs.\(path.joined(separator: "."))"
+                ])
+            }
+            return limit
         }
 
-        self.stringBounds = StringBounds(
+        self.stringBounds = try StringBounds(
             version: versionBound,
             generation: genBound,
             periodId: periodIdBound,
             failureCode: failureCodeBound,
-            instStringMax: instStringMax,
-            idStringMax: idStringMax,
-            titleStringMax: titleStringMax,
-            urlStringMax: urlStringMax,
-            siteStringMax: siteStringMax,
-            adapterStringMax: adapterStringMax,
-            ctxStringMax: ctxStringMax,
-            typeStringMax: typeStringMax,
-            linkHostStringMax: linkHostStringMax,
-            levelStringMax: levelStringMax,
-            labelStringMax: labelStringMax,
-            textMax: textMax,
-            blockDepthMax: blockDepthMax,
-            blocksMax: blocksMax
+            instStringMax: bound("instString", "maxLength"),
+            idStringMax: bound("idString", "maxLength"),
+            titleStringMax: bound("titleString", "maxLength"),
+            urlStringMax: bound("urlString", "maxLength"),
+            siteStringMax: bound("siteString", "maxLength"),
+            adapterStringMax: bound("adapterString", "maxLength"),
+            ctxStringMax: bound("ctxString", "maxLength"),
+            typeStringMax: bound("typeString", "maxLength"),
+            linkHostStringMax: bound("linkHostString", "maxLength"),
+            levelStringMax: bound("levelString", "maxLength"),
+            labelStringMax: bound("blockAttributes", "properties", "label", "maxLength"),
+            textMax: bound("textBlock", "properties", "text", "maxLength"),
+            blockDepthMax: bound("blockDepth", "maximum"),
+            blocksMax: bound("snapshot", "properties", "blocks", "maxItems")
         )
-
-        self.envelopeSchemaData = try Data(contentsOf: rootURL.appendingPathComponent("contracts/native-browser/envelope.schema.json"))
-        self.browserSchemaData = try Data(contentsOf: rootURL.appendingPathComponent("contracts/native-browser/browser.schema.json"))
-        self.manifestJsonData = try Data(contentsOf: rootURL.appendingPathComponent("contracts/native-browser/manifest.json"))
     }
 }
 
