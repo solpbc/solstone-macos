@@ -26,7 +26,7 @@ macos.addmore.journal.loading = ジャーナルのソースを読み込んでい
 
 macos.addmore.journal.notready = ジャーナルの同期を追加するには、"ジャーナル"でこのmacの接続を完了してください。
 
-macos.addmore.journal.opensources = ジャーナルでソースを開く
+macos.addmore.journal.opensources = ジャーナルでソース画面を開く
 
 macos.addmore.journal.unpaired = メールとそのほかのジャーナルの同期を追加するには、ジャーナルを接続してください。
 
@@ -832,7 +832,7 @@ macos.folders.addfolder = フォルダを追加
 
 macos.folders.alreadyadded = { $folder }はすでに追加されています。
 
-macos.folders.backfillstatus = 以前の日は、最近の日のあとで処理されます。進行状況は、ジャーナルの"状態"で確認できます。
+macos.folders.backfillstatus = 最近の日が先に処理され、それより前の日はそのあとに処理されます。進行状況は、ジャーナルの"状態"で確認できます。
 
 macos.folders.bringin = { $count ->
    *[other] { $count }件を取り込む
@@ -976,7 +976,7 @@ macos.folders.journalupdate = ジャーナルのアップデートを待って�
 
 macos.folders.kind.documents = 書類
 
-macos.folders.kind.documents.desc = PDFと長めのテキストの書類。保存されない状態が1時間続くと、改訂した内容が入ります。
+macos.folders.kind.documents.desc = PDFと長めのテキストの書類。1時間保存がないと、改訂した内容が入ります。
 
 macos.folders.kind.notes = メモ
 
@@ -1108,7 +1108,7 @@ macos.folders.photos.statusoriginals = { $count ->
    *[other] 元のファイル{ $display }個を選択済み
 }
 
-macos.folders.photos.statuspaused = 写真の選択は一時停止中です。写真は入っていません。
+macos.folders.photos.statuspaused = 写真の選択は一時停止中です。現在は写真は入りません。
 
 macos.folders.photos.statusscanning = 写真の詳細をスキャンしています… スキャン中は、写真は入りません。
 
@@ -1928,7 +1928,7 @@ macos.ui.notesprogresscount = { $count ->
    *[other] { $count }件中{ $done }件のメモがジャーナルにあります
 }
 
-macos.ui.nothingthismachas = このmacに残していたものが、このリンク経由でそのジャーナルに送られたことはありません。間違ったリンクを貼り付けたか、何か問題がある可能性があります。もう一度試すか、お問い合わせください。お手伝いします。
+macos.ui.nothingthismachas = このmacに残していたものは、このリンク経由でそのジャーナルに送られていません。間違ったリンクを貼り付けたか、何か問題がある可能性があります。もう一度試すか、お問い合わせください。お手伝いします。
 
 macos.ui.notonthismaccount = { $count ->
    *[other] { $count }件はまだこのmacにありません
@@ -2052,7 +2052,7 @@ macos.ui.waitingtosynccount = { $count ->
 
 macos.ui.whatanswered = 応答したもの
 
-macos.ui.yourcurrentpairingstays = 現在のペアリングは引き続き使われます。このmacに残していたものが、このリンク経由でそのジャーナルに送られたことはありません。
+macos.ui.yourcurrentpairingstays = 現在のペアリングは引き続き使われます。このmacに残していたものは、このリンク経由でそのジャーナルに送られていません。
 
 macos.ui.yourjournalalreadyhas = ジャーナルには、"{ $vault }"という名前の保管庫（Vault）がすでにあります（{ $from }{ $when }）。続けると、両方のデバイスの変更がジャーナルに入ります。
 

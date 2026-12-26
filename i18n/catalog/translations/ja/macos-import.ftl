@@ -458,7 +458,7 @@ macos.desktopglance.connected = 接続済み ·{ $slot0 }{ $value0 }
 
 macos.desktopglance.connectedallcaughtup = 接続済み · すべて最新です
 
-macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = ここで選んだファイルや、このウィンドウにドロップしたファイルを追加します。ジャーナルが種類を判別します。
+macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = ここで選んだファイル、またはこのウィンドウにドロップしたファイルを追加します。ジャーナルが種類を判別します。
 
 macos.desktopimportpage.allimporthistory = ジャーナルのすべてのインポート履歴
 
@@ -475,7 +475,7 @@ macos.desktopimportpage.applenotes.empty = メモ（Apple）にメモは見つ�
 macos.desktopimportpage.applenotes.heading = メモ（Apple）
 
 macos.desktopimportpage.applenotes.lockedskipped.plural = { $count ->
-   *[other] ロックされたメモ{ $count }件は含めませんでした。
+   *[other] ロックされたメモ{ $count }件を除外しました。
 }
 
 macos.desktopimportpage.applenotes.onlylocked = メモ（Apple）で見つかったのは、ロックされたメモだけでした。
@@ -874,7 +874,7 @@ macos.desktopimportpage.moreimports = ほかのインポート
 
 macos.desktopimportpage.moreimportssubline = ジャーナルにあるガイド、オプション、インポート履歴
 
-macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = 現在、ジャーナルに入っていません。理由はそれぞれに表示されます。
+macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = 現在、ジャーナルに送信していません。理由はそれぞれに表示されます。
 
 macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = 何も変わっていません。すでに次の段階へ進んでいる可能性があります。リストを確認してください。
 
@@ -930,7 +930,7 @@ macos.desktopimportpage.reviewdetail = ジャーナルに保存されました�
 
 macos.desktopimportpage.reviewdetailhour = ジャーナルに保存されました。ジャーナルが待機中のコピーを削除する前に、1時間以内に確認してください。
 
-macos.desktopimportpage.reviewexpired = ジャーナルにある待機中のコピーは期限切れになりました。ファイルはまだこのデバイスで保管しています。
+macos.desktopimportpage.reviewexpired = ジャーナルにある待機中のコピーは期限切れになりました。ファイルは引き続きこのデバイスで保管しています。
 
 macos.desktopimportpage.reviewinyourjournal = ジャーナルで確認
 
@@ -1125,7 +1125,7 @@ macos.desktopimportpage.takeoutphotos.details.localdups = { $count ->
 }
 
 macos.desktopimportpage.takeoutphotos.details.otherleftout = { $count ->
-   *[other] そのほかに含めていない項目{ $display }件
+   *[other] そのほかに除外された項目{ $display }件
 }
 
 macos.desktopimportpage.takeoutphotos.details.summary = インポートの詳細
@@ -1240,7 +1240,7 @@ macos.desktopimportpage.takeoutphotos.how.trigger = スキャンのしくみ
 
 macos.desktopimportpage.takeoutphotos.interrupted.changedheading = 一時停止中 · エクスポートが変更されました
 
-macos.desktopimportpage.takeoutphotos.interrupted.changedscanbody = スキャン中にエクスポートが変更されたため、新しくスキャンを開始してください。ジャーナルには何も入っていません。
+macos.desktopimportpage.takeoutphotos.interrupted.changedscanbody = スキャン中にエクスポートが変更されたため、新しくスキャンを開始してください。ジャーナルには何も入りませんでした。
 
 macos.desktopimportpage.takeoutphotos.interrupted.changedtransferbody = スキャン後にエクスポートが変更されたため、残りの写真を取り込むには、新しくスキャンを開始してください。
 
@@ -1282,7 +1282,7 @@ macos.desktopimportpage.takeoutphotos.interrupted.restartheadingcounts = { $coun
 
 macos.desktopimportpage.takeoutphotos.interrupted.restartheadingplain = インポートは一時停止中
 
-macos.desktopimportpage.takeoutphotos.interrupted.scanbody = ジャーナルには何も入っていません。エクスポートはそのまま残ります。
+macos.desktopimportpage.takeoutphotos.interrupted.scanbody = ジャーナルには何も入りませんでした。エクスポートはそのまま残ります。
 
 macos.desktopimportpage.takeoutphotos.interrupted.scanheading = スキャンが完了しませんでした
 
@@ -1314,7 +1314,7 @@ macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = これはG
 
 macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = ここにGoogle フォトは見つかりませんでした
 
-macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = 一度に選べるアーカイブのパートは128個までなので、以前に選んだパートも含めて、この選択は解除されました。"さらにパートを追加…"を使って、すべてのパートを最大128個ずつ選び直してから、スキャンを1回だけ開始してください。この上限は、新しいエクスポートが必要だという意味ではありません。以前のインポートや一時停止中のインポートには影響しません。
+macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = 一度に選べるアーカイブのパートは128個までなので、以前に選んだパートも含めて、この選択は解除されました。"さらにパートを追加…"を使って、すべてのパートを最大128個ずつ選び直してから、スキャンを1回だけ開始してください。この上限は、新しいエクスポートが必要だという意味ではありません。以前のインポートと、一時停止中のインポートには影響しません。
 
 macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading = 一度に選んだアーカイブのパートが多すぎます
 
@@ -1694,9 +1694,9 @@ macos.migration.installingthejournalapp = journalアプリをインストール�
 
 macos.migration.journaldidntfinishsetupintime = journalアプリのセットアップが時間内に完了しませんでした。solstoneはジャーナルのリンクを変更していません。
 
-macos.migration.journalhandoffcouldntfinishsolstonedid = ジャーナルの受け渡しを完了できませんでした。solstoneはジャーナルのリンクを変更していません。
+macos.migration.journalhandoffcouldntfinishsolstonedid = ジャーナルの引き継ぎを完了できませんでした。solstoneはジャーナルのリンクを変更していません。
 
-macos.migration.journalhandoffstoppedsolstonedidnotchange = ジャーナルの受け渡しが停止しました。solstoneはジャーナルのリンクを変更していません。
+macos.migration.journalhandoffstoppedsolstonedidnotchange = ジャーナルの引き継ぎが停止しました。solstoneはジャーナルのリンクを変更していません。
 
 macos.migration.journalisstillopenquitjournaland = journalアプリがまだ開いています。journalアプリを終了して、もう一度お試しください。
 
