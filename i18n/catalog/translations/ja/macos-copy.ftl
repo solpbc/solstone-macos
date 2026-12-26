@@ -1266,7 +1266,7 @@ macos.local.steps = ネットワーク画面でデバイスまでスクロール
 
 macos.local.tile = このタイルを開くには、ジャーナルを接続してください。
 
-macos.local.unknown = このmacで待機中のものの一部を数えられませんでした。
+macos.local.unknown = このmacで待機中のものをすべては数えられませんでした。
 
 macos.local.waiting = 記憶は、ジャーナルを接続するまでこのデバイスで待機します。
 
@@ -1378,7 +1378,7 @@ macos.photos.page.steady.widen = 最新の状態です。期間を広げる、�
 
 macos.photos.page.systemlibrary = 写真ライブラリが複数ある場合は、システム写真ライブラリだけが入ります。
 
-macos.photos.page.whatittakesin = オンの間、solstoneアプリはライブラリにある写真の詳細を読み取り、どの写真が自分の日々のものかをジャーナルが選べるようにします。そのあと、選ばれた写真だけの小さなコピーを受け取り、ジャーナルに追加します。元の写真はライブラリに残り、非表示の写真は決して読み取らず、ライブラリの中身は何も変更されません。
+macos.photos.page.whatittakesin = オンの間、solstoneアプリはライブラリにある写真の詳細を読み取り、どの写真が自分の日々のものかをジャーナルが選べるようにします。そのあと、選ばれた写真だけの小さなコピーを受け取り、ジャーナルに追加します。元の写真はライブラリに残り、非表示の写真は決して読み取られず、ライブラリの中身は何も変更されません。
 
 macos.photos.reason.albumcheck = ジャーナルは撮影した写真を判別できなかったため、写真を取りこぼさないよう同期を停止しました。solstoneのアップデートを確認してください。
 
@@ -1450,7 +1450,7 @@ macos.settings.activityfollowsyourexclusionsitcontinueswhile = アクティビ�
 
 macos.settings.address = アドレス
 
-macos.settings.addressesincludethesiteandpathwithout = アドレスにはサイトとパスが含まれ、クエリ文字列やフラグメントは含まれません。
+macos.settings.addressesincludethesiteandpathwithout = アドレスにはサイトとパスが含まれ、クエリ文字列とフラグメントは含まれません。
 
 macos.settings.advanced = 詳細設定
 
@@ -1476,7 +1476,7 @@ macos.settings.browseraddresses = ブラウザのアドレス
 
 macos.settings.browseraddressesareunavailable = ブラウザのアドレスは利用できません
 
-macos.settings.checkedonfirefox157settoenglish = 英語に設定したFirefox 157で確認しました。ブラウザのアップデートや別の言語によってタイトルが変わることがあり、その場合、そこでのプライベートウィンドウがジャーナルに入る可能性があります。ウェブページは、自分のタイトルの末尾を、Firefoxがプライベートウィンドウに付ける印と同じにできます。その場合は、それを表示している通常のFirefoxのウィンドウもジャーナルに入りません。Safari、Chrome、Edge、Braveは、そのタイトルにプライベートモードを表示しません。下のオプションでは、別の方法で確認します。ほかのブラウザは判別の対象外のため、それらのプライベートウィンドウはジャーナルに入ります。あるブラウザのすべてのウィンドウをジャーナルに入れないようにするには、上の除外するアプリにそのブラウザを追加してください。
+macos.settings.checkedonfirefox157settoenglish = 英語に設定したFirefox 157で確認しました。ブラウザのアップデートまたは別の言語によってタイトルが変わることがあり、その場合、プライベートウィンドウがジャーナルに入る可能性があります。ウェブページは、自分のタイトルの末尾を、Firefoxがプライベートウィンドウに付ける目印と同じにできます。その場合は、そのページを表示している通常のFirefoxのウィンドウもジャーナルに入りません。Safari、Chrome、Edge、Braveは、そのタイトルにプライベートモードを表示しません。下のオプションでは、別の方法で確認します。ほかのブラウザは判別の対象外のため、プライベートウィンドウがジャーナルに入ります。あるブラウザのすべてのウィンドウをジャーナルに入れないようにするには、上の除外するアプリにそのブラウザを追加してください。
 
 macos.settings.chooseanopenapp = 開いているアプリを選択…
 
@@ -1622,7 +1622,7 @@ macos.settings.privatebrowsing = プライベートブラウジング
 
 macos.settings.protectedvideo = 保護された動画
 
-macos.settings.readsthewindowtitleandmatchesprivate = ウィンドウのタイトルを読み取り、英語に設定されたFirefoxのプライベートウィンドウを判別します。Safari、Chrome、Edge、Braveは、そのタイトルにプライベートモードを表示しません。下のオプションでは、別の方法で確認します。ほかのブラウザは判別の対象外のため、それらのプライベートウィンドウはジャーナルに入ります。あるブラウザのすべてのウィンドウをジャーナルに入れないようにするには、除外するアプリにそのブラウザを追加してください。
+macos.settings.readsthewindowtitleandmatchesprivate = ウィンドウのタイトルを読み取り、英語に設定されたFirefoxのプライベートウィンドウを判別します。Safari、Chrome、Edge、Braveは、そのタイトルにプライベートモードを表示しません。下のオプションでは、別の方法で確認します。ほかのブラウザは判別の対象外のため、プライベートウィンドウがジャーナルに入ります。あるブラウザのすべてのウィンドウをジャーナルに入れないようにするには、除外するアプリにそのブラウザを追加してください。
 
 macos.settings.recheckalldaysincludingpreviouslysynced = 以前に同期した日も含めて、すべての日をもう一度確認します
 
@@ -1644,7 +1644,7 @@ macos.settings.setupguidesolstoneappinstall = セットアップガイド: solst
 
 macos.settings.setupthepaidplan = 有料プランを設定 ↗
 
-macos.settings.silencesbackgroundmusicwhennobodystalking = 誰も話していないときの背景の音楽を無音にします
+macos.settings.silencesbackgroundmusicwhennobodystalking = 誰も話していないときのBGMを無音にします
 
 macos.settings.stopleavingout = 除外をやめる
 
@@ -1668,11 +1668,11 @@ macos.settings.systemsettingsnotificationssolstone = システム設定 → 通�
 
 macos.settings.testconnection = 接続をテスト
 
-macos.settings.testrequestedforthismac = このmacにテスト通知を依頼しました。
+macos.settings.testrequestedforthismac = このmac向けのテスト通知を依頼しました。
 
-macos.settings.theirprivatewindowsreachyourjournal = それらのプライベートウィンドウはジャーナルに入ります。
+macos.settings.theirprivatewindowsreachyourjournal = これらのブラウザのプライベートウィンドウはジャーナルに入ります。
 
-macos.settings.thisissolstoneformacosthesolstone = これは、mac用のsolstoneアプリです。{ $ws }solstoneアプリは共有したものを受け取り、そのすべてがジャーナルに入ります。{ $ws }インストール場所: { $value }{ $ws }ファイル: { $path }{ $ws }ログ: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }ジャーナルのアドレス: { $value3 }{ $ws2 }受け取りが動いていない場合は、ホームを確認してください。{ $ws }同期していない場合は、ジャーナルを確認してください。{ $ws }ソース: { $url }
+macos.settings.thisissolstoneformacosthesolstone = これは、mac用のsolstoneアプリです。{ $ws }solstoneアプリは共有したものを受け取り、そのすべてがジャーナルに入ります。{ $ws }インストール場所: { $value }{ $ws }ファイル: { $path }{ $ws }ログ: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }ジャーナルのアドレス: { $value3 }{ $ws2 }受け取りが動いていない場合は、ホームを確認してください。{ $ws }同期していない場合は、ジャーナルを確認してください。{ $ws }ソースコード: { $url }
 
 macos.settings.thisjournaldoesnthavehistoryyet = このジャーナルには、まだ履歴がありません。
 
@@ -1724,7 +1724,7 @@ macos.settings.yourmemoriesaresentonlytoyour = 記憶は、設定したジャー
 
 macos.setup.downloadfailed = ダウンロードに失敗しました。
 
-macos.setup.downloadprogressisntavailable = ダウンロードの進行状況は利用できません。
+macos.setup.downloadprogressisntavailable = ダウンロードの進行状況を確認できません。
 
 macos.setup.localthinking = ローカルでの思考
 
@@ -1776,7 +1776,7 @@ macos.solstonecaptureapp.settings = 設定…
 
 macos.solstonelogsubsystem.anotherpartofsolstone = solstoneのほかの部分
 
-macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = それらの実行を維持するヘルパー
+macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = 実行を維持するヘルパー
 
 macos.solstonelogsubsystem.theprivatenetwork = プライベートネットワーク
 
@@ -2012,7 +2012,7 @@ macos.ui.thejournalrunningon = このmacで動いているジャーナルは自�
 
 macos.ui.therecordofmoving = solstone for tmuxの移行記録を読み取れません: { $path }。削除せずに、サポートにお問い合わせください。
 
-macos.ui.thesolstoneappcan = solstoneアプリはこの保管庫（Vault）を読み取れません。フォルダがまだそこにあるかと、システム設定の"プライバシーとセキュリティ"にあるそのフォルダへのアクセスを確認してください。
+macos.ui.thesolstoneappcan = solstoneアプリはこの保管庫（Vault）を読み取れません。フォルダがまだそこにあることと、システム設定の"プライバシーとセキュリティ"にあるそのフォルダへのアクセスを確認してください。
 
 macos.ui.thesolstoneappcouldn = solstoneアプリはそのフォルダを読み取れませんでした。システム設定の"プライバシーとセキュリティ"で、そのフォルダへのアクセスを確認してください。
 
