@@ -1238,7 +1238,7 @@ macos.desktopimportpage.takeoutphotos.how.b7 = クラウド上のみのファイ
 
 macos.desktopimportpage.takeoutphotos.how.trigger = スキャンのしくみ
 
-macos.desktopimportpage.takeoutphotos.interrupted.changedheading = 一時停止 · エクスポートが変更されました
+macos.desktopimportpage.takeoutphotos.interrupted.changedheading = 一時停止中 · エクスポートが変更されました
 
 macos.desktopimportpage.takeoutphotos.interrupted.changedscanbody = スキャン中にエクスポートが変更されたため、新しくスキャンを開始してください。ジャーナルには何も入っていません。
 
@@ -1358,7 +1358,7 @@ macos.desktopimportpage.takeoutphotos.recap.suppressed = { $count ->
 
 macos.desktopimportpage.takeoutphotos.review.body = スキャンが完了しました。何かが入る前に、選んだ写真、期間、詳細をジャーナルで確認してください。エクスポートはそのまま残ります。
 
-macos.desktopimportpage.takeoutphotos.review.bodyresuming = 変更していないエクスポートの再スキャンが完了しました。残りの写真を取り込むには、ジャーナルで確認してください。エクスポートはそのまま残ります。
+macos.desktopimportpage.takeoutphotos.review.bodyresuming = 変更していないエクスポートの再スキャンが完了しました。残りの写真を取り込むには、ジャーナルで確定してください。エクスポートはそのまま残ります。
 
 macos.desktopimportpage.takeoutphotos.review.heading = ジャーナルで確認できます
 
@@ -1640,7 +1640,7 @@ macos.info.cfbundlename = solstone
 
 macos.info.nsappleeventsusagedescription = メモをインポートするとき、solstoneアプリはこのmacにあるAppleの"メモ"アプリからメモを読み取り、そのすべてがジャーナルに入ります。
 
-macos.info.nsdesktopfolderusagedescription = スクリーンショットをオンにすると、solstoneアプリはデスクトップにあるスクリーンショットを受け取ります。また、選択したフォルダからメモやファイルを受け取り、探すよう指示すると、デスクトップにエクスポートがないかを調べます。ジャーナルに入るのは、自分で選んだものだけです。
+macos.info.nsdesktopfolderusagedescription = スクリーンショットをオンにすると、solstoneアプリはデスクトップにあるスクリーンショットを受け取ります。また、選択したフォルダからメモとファイルを受け取ります。探すよう指示すると、デスクトップにエクスポートがないかを調べます。ジャーナルに入るのは、自分で選んだものだけです。
 
 macos.info.nsdocumentsfolderusagedescription = 探すよう指示すると、solstoneアプリは"書類"フォルダにエクスポートがないかを調べます。また、選択したフォルダからメモ、スクリーンショット、ファイルを受け取ります。ジャーナルに入るのは、自分で選んだものだけです。
 
@@ -1852,7 +1852,7 @@ macos.settingsview.disablemicrophone = マイクをオフにする
 
 macos.settingsview.pausescreenandaudiowhileprotectedvideoisonscr = 保護された動画が画面に表示されている間は、画面と音声を一時停止
 
-macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = 対応している動画配信のアプリやウェブサイトが表示されている間、画面と音声を一時停止して、動画が真っ黒にならないようにします。サービス名とウィンドウのタイトルを書いた短いメモがジャーナルに入ります。
+macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = 対応している動画配信のアプリまたはウェブサイトが表示されている間、画面と音声を一時停止して、動画が真っ黒にならないようにします。サービス名とウィンドウのタイトルを示した短いメモがジャーナルに入ります。
 
 macos.settingsview.silencemusicincomputersound = コンピューターの音に含まれる音楽を無音にする
 
@@ -1934,7 +1934,7 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = solstoneアプリが見つかりません
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = 確認の対象は、Safari、Chrome、Edge、Braveと、バージョン162以降のFirefoxおよびFirefox Betaです。それより古いFirefox、Firefox Developer EditionとNightly、ZenやLibreWolfなどFirefoxをもとに作られたブラウザ、そのほかのブラウザ、Chrome、Edge、Braveのベータ版とプレビュー版、SafariからDockに追加したウェブアプリは、確認の対象になりません。これらを受け取りから外すには、除外するアプリに追加してください。タブやページを切り替えると、solstoneアプリは確認する間、画面の受け取りを少しの間止めます。除外するページの場合は、数秒間止めます。Chrome、Edge、Brave、Firefoxのウィンドウに2つのページが並んで表示されている間、solstoneはどのウェブサイトが表示されているかを判別できません。そのため、少したつと、ウィンドウの表示が1ページに戻るまで、そのブラウザはsolstoneアプリが画面から受け取るものから除外されます。Firefoxは、メインメニュー、Firefoxのパネル、タブのプレビュー、ブラウジングライブラリー、AIチャットボットのサイドバーのいずれかが開いている間も、solstoneアプリが画面から受け取るものから除外されます。別のウェブサイトのページの中に表示されているウェブサイトは認識されません。Chrome、Edge、Braveのサイドパネルやサイドバー、Firefoxの拡張機能のサイドバーで開いているウェブサイトも認識されません。除外したウェブサイトのタブのタイトルは、ブラウザのタブバーに表示されることがあります。最小化したブラウザのウィンドウの画像も、Dockに表示されることがあります。ウィンドウのタイトルが変わらないまま内容が変わるページや、開いていた時間が0.5秒未満のページは、見落とされることがあります。その場合、Chrome、Edge、Braveでは、ページを離れたあとも数秒間、その画像が画面に残り、ジャーナルに入ることがあります。solstoneの拡張機能もこのリストを使います。Safariではこのアプリに付属する拡張機能が、ほかのブラウザではバージョン0.5.0以降の拡張機能が対象です。拡張機能で除外したウェブサイトはここに表示され、拡張機能で除外をやめたウェブサイトはこのリストから外れます。そのため、そのウェブサイトを表示しているSafari、Chrome、Edge、Brave、Firefoxのウィンドウは、画面としてもアクティビティとしても、再びジャーナルに入ります。拡張機能が古い場合は、拡張機能でもそのサイトを除外してください。除外しているウェブサイトが1つでもある間、Safariのピクチャインピクチャと、macOSに組み込まれたプレーヤーを使うほかのアプリのピクチャインピクチャは、solstoneアプリが画面から受け取るものから除外されます。Chrome、Edge、Braveのピクチャインピクチャは、そのブラウザのウィンドウとして扱われます。除外したウェブサイトのものを表示している間、そのブラウザはsolstoneアプリが画面から受け取るものから除外されます。Firefoxのピクチャインピクチャが開いている間は、何を表示していても、Firefoxはsolstoneアプリが画面から受け取るものから除外されます。
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = 確認の対象は、Safari、Chrome、Edge、Braveと、バージョン162以降のFirefoxおよびFirefox Betaです。それより古いFirefox、Firefox Developer EditionとNightly、ZenやLibreWolfなどFirefoxをもとに作られたブラウザ、そのほかのブラウザ、Chrome、Edge、Braveのベータ版とプレビュー版、SafariからDockに追加したウェブアプリは、確認の対象になりません。これらを受け取りから外すには、除外するアプリに追加してください。タブやページを切り替えると、solstoneアプリは確認する間、画面の受け取りを少しの間止めます。除外するページの場合は、数秒間止めます。Chrome、Edge、Brave、Firefoxのウィンドウに2つのページが並んで表示されている間、solstoneはどのウェブサイトが表示されているかを判別できません。そのため、少したつと、ウィンドウの表示が1ページに戻るまで、そのブラウザはsolstoneアプリが画面から受け取るものから除外されます。Firefoxは、メインメニュー、Firefoxのパネル、タブのプレビュー、ブラウジングライブラリー、AIチャットボットのサイドバーのいずれかが開いている間も、solstoneアプリが画面から受け取るものから除外されます。別のウェブサイトのページの中に表示されているウェブサイトは認識されません。Chrome、Edge、Braveのサイドパネルまたはサイドバー、Firefoxの拡張機能のサイドバーで開いているウェブサイトも認識されません。除外したウェブサイトのタブのタイトルは、ブラウザのタブバーに表示されることがあります。最小化したブラウザのウィンドウの画像も、Dockに表示されることがあります。ウィンドウのタイトルが変わらないまま内容が変わるページ、または開いていた時間が0.5秒未満のページは、見落とされることがあります。また、Chrome、Edge、Braveでは、ページを離れたあとも数秒間、その画像が画面に残り、ジャーナルに入ることがあります。solstoneの拡張機能もこのリストを使います。Safariではこのアプリに付属する拡張機能が、ほかのブラウザではバージョン0.5.0以降の拡張機能が対象です。拡張機能で除外したウェブサイトはここに表示され、拡張機能で除外をやめたウェブサイトはこのリストから外れます。そのため、そのウェブサイトを表示しているSafari、Chrome、Edge、Brave、Firefoxのウィンドウは、画面としてもアクティビティとしても、再びジャーナルに入ります。拡張機能が古い場合は、拡張機能でもそのサイトを除外してください。除外しているウェブサイトが1つでもある間、Safariのピクチャインピクチャと、macOSに組み込まれたプレーヤーを使うほかのアプリのピクチャインピクチャは、solstoneアプリが画面から受け取るものから除外されます。Chrome、Edge、Braveのピクチャインピクチャは、そのブラウザのウィンドウとして扱われます。除外したウェブサイトのものを表示している間、そのブラウザはsolstoneアプリが画面から受け取るものから除外されます。Firefoxのピクチャインピクチャが開いている間は、何を表示していても、Firefoxはsolstoneアプリが画面から受け取るものから除外されます。
 
 macos.uicopy.checkingfor = { $value0 }を確認しています…{ $slot0 }
 
@@ -1994,7 +1994,7 @@ macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = { $value0 }を許�
 
 macos.unknownjournalnotice.relink = もう一度ペアリング
 
-macos.updatecontroller.theupdatercouldntstart = アップデーターを開始できませんでした。
+macos.updatecontroller.theupdatercouldntstart = アップデーターを起動できませんでした。
 
 macos.updatecontroller.theupdatesystemcouldntbeprepared = アップデートのしくみを準備できませんでした。
 
@@ -2120,7 +2120,7 @@ macos.updatescopy.intakewillpausewhilethesolstoneapprestarts = solstoneアプリ
 
 macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }はインストールを待っています{ $slot1 }
 
-macos.updatescopy.journalunavailablewhileapprestarts = { $name }アプリの再起動中は、ジャーナルを利用できません。
+macos.updatescopy.journalunavailablewhileapprestarts = { $name }アプリの再起動中は、ジャーナルは利用できません。
 
 macos.updatescopy.later = あとで
 
