@@ -1922,11 +1922,11 @@ macos.status.relinkwaiting = { $count ->
 
 macos.terminalcontinuityplan.status = ステータス{ $value0 }{ $slot0 }
 
-macos.uicopy.allowbrowsershelp = システム設定で+をクリックし、solstoneを選んでから、"アプリを選択"をクリックしてください。{ $value0 }を追加し、"最初に確認"ではなく"いつでも"を選んでください。
+macos.uicopy.allowbrowsershelp = システム設定で+をクリックし、solstoneを選んでから、"アプリを選択"をクリックしてください。{ $value0 }を追加し、"最初に尋ねる"ではなく"常に許可"を選んでください。
 
 macos.uicopy.allowfirstsosolstonecantellwhichwebsiteawindo = 先に{ $value0 }を許可してください。ウィンドウにどのウェブサイトが表示されているかを、solstoneが判別できるようになります。{ $slot0 }{ $slot1 }
 
-macos.uicopy.allowmorebrowsershelp = システム設定で、solstoneの横にあるⓘをクリックし、{ $value0 }がない場合は追加して、"最初に確認"ではなく"いつでも"を選んでください。
+macos.uicopy.allowmorebrowsershelp = システム設定で、solstoneの横にあるⓘをクリックし、{ $value0 }がない場合は追加して、"最初に尋ねる"ではなく"常に許可"を選んでください。
 
 macos.uicopy.and = { $value0 }{ $slot0 }と{ $slot1 }{ $value1 }
 
