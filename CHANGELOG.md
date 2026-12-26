@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - if the dashboard goes blank, the app tries to reopen it. you may lose what you were typing.
 - if a link won't open because the connection dropped, the app tries to reconnect right away.
 - with dashboard lock on, the first time you unlocked your journal window after opening the app, it could stay locked with another app in front. now the first unlock works.
+- if the window menu was how you first opened your journal after starting the app, its window stayed empty. now your journal opens in it.
 - on macos 27, the about window now opens at a normal size. before, it could open several screens tall, with its links out of reach.
 - on home, on the import and updates pages and in the screen recording steps, long labels and buttons now move to a new line instead of being cut off or running past the edge. this mostly happened in languages with longer words than English.
 - file sizes now use your language's decimal mark, and month names keep their capital letter in languages that write one, such as German.

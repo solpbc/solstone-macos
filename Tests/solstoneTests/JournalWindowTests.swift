@@ -170,6 +170,31 @@ struct JournalWindowCompositionTests {
         ) == UICopy.JOURNAL_MODE_THIS_MAC_LABEL)
     }
 
+    @Test func aJournalWindowShownWithoutARequestAsksForItsPageOnce() {
+        let state = AppState.forSnapshot(initialTunnelPairing: pairing())
+        state.dockMode = .alwaysAccessory
+
+        state.ensureWindowTrackedOpen(.settings)
+        #expect(state.journalOpenIntent == nil)
+
+        // The Window menu shows it: nothing asked for a page yet.
+        state.ensureWindowTrackedOpen(.journal)
+        let asked = state.journalOpenIntent
+        #expect(asked?.destination == .root)
+        #expect(!state.pendingJournalWindowOpen)
+        #expect(state.openSceneIds.contains(.journal))
+
+        // Each time the window becomes key this runs again, and must not load the page again.
+        state.ensureWindowTrackedOpen(.journal)
+        #expect(state.journalOpenIntent == asked)
+
+        // With no journal to open, as on Home, there is nothing to ask for.
+        let unpaired = AppState.forSnapshot()
+        unpaired.dockMode = .alwaysAccessory
+        unpaired.ensureWindowTrackedOpen(.journal)
+        #expect(unpaired.journalOpenIntent == nil)
+    }
+
     @Test func openJournalWindowAndVerifyRoutedReportsRoutingAndRollsBackUnroutedIntent() {
         let state = AppState.forSnapshot(initialTunnelPairing: pairing())
         var openedIDs: [String] = []

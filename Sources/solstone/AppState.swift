@@ -4987,6 +4987,11 @@ public final class AppState {
 
     /// Restores tracking when a scene window becomes visible without an explicit `didOpenWindow(_:)` call.
     public func ensureWindowTrackedOpen(_ id: SolstoneSceneID) {
+        // The Window menu shows the journal's window without asking for a page, so it would stay
+        // empty for good. Ask for the one Home's mark opens.
+        if id == .journal, journalOpenIntent == nil, canOpenJournal, !usesLegacySameMacBrowserDoor {
+            askForJournalPage(.root)
+        }
         guard !openSceneIds.contains(id) else { return }
         Logger.general.notice("Tracked window became visible without openSceneIds entry: \(id.rawValue, privacy: .public)")
         didOpenWindow(id)
@@ -5005,8 +5010,7 @@ public final class AppState {
     }
 
     /// Opens the journal at a view by its number in the side menu. A window with a page only comes
-    /// to the front, because a new open request would load that page again. One the system opened
-    /// has none until something asks for it.
+    /// to the front, because a new open request would load that page again.
     func openJournalView(_ number: Int) {
         guard canOpenJournal, !usesLegacySameMacBrowserDoor, journalPage.fillsWindow != false,
               findJournalWindow(in: NSApp?.windows ?? [])?.attachedSheet == nil else { return }
@@ -5092,17 +5096,21 @@ public final class AppState {
         openWindow: ((String) -> Void)? = nil,
         activate: () -> Void = { NSApp?.activate(ignoringOtherApps: true) }
     ) {
-        nextJournalOpenIntentID += 1
-        journalOpenIntent = JournalOpenIntent(
-            id: nextJournalOpenIntentID,
-            destination: destination
-        )
+        askForJournalPage(destination)
         pendingJournalWindowOpen = true
         if let openWindow {
             routeOpenJournalWindow(appState: self, openWindow: openWindow, activate: activate)
         } else {
             NotificationCenter.default.post(name: .openJournalWindow, object: nil)
         }
+    }
+
+    private func askForJournalPage(_ destination: JournalWindowDestination) {
+        nextJournalOpenIntentID += 1
+        journalOpenIntent = JournalOpenIntent(
+            id: nextJournalOpenIntentID,
+            destination: destination
+        )
     }
 
     /// Opens the journal window and reports whether the scene router handled the dispatch.
