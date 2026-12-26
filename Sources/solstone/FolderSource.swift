@@ -588,13 +588,7 @@ final class FolderSource {
                 await engine.clearPendingPhotoTurnOff(id: folderID)
             },
             onDisabled: { [weak self] in
-                await MainActor.run { [weak self] in
-                    guard let self else { return }
-                    self.photoCapability.record(false, at: self.now())
-                }
-                if let engine = await MainActor.run(body: { [weak self] in self?.engine }) {
-                    await engine.setFolderPhotosCapabilityListed(false)
-                }
+                await self?.markFolderPhotosDisabled(generation: generation)
             }
         )
     }
@@ -664,7 +658,9 @@ final class FolderSource {
         )
     }
 
-    fileprivate func markFolderPhotosDisabledFromRunner() async {
+    fileprivate func markFolderPhotosDisabled(generation: UInt64) async {
+        // What the journal before this pairing takes says nothing about the new one.
+        guard generation == pairingGeneration else { return }
         photoCapability.record(false, at: now())
         await engine.setFolderPhotosCapabilityListed(false)
     }
@@ -1091,7 +1087,7 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
     }
 
     func markFolderPhotosDisabled() async {
-        await source?.markFolderPhotosDisabledFromRunner()
+        await source?.markFolderPhotosDisabled(generation: generation)
     }
 
     func scheduleRetryAfter(milliseconds: Int64) async {

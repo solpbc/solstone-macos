@@ -103,10 +103,11 @@ struct FolderSegmentUpload: Equatable, Sendable {
         var inlineNoteData: Data? = nil
         var imageConversion: FolderImageConversion = .none
 
-        /// Content deliveries need the file's bytes on this Mac; details-only events only need the file to exist.
-        var requiresLocalBytes: Bool {
-            verb != .removed && (sourcePath != nil || inlineNoteData != nil)
-        }
+        var carriesContent: Bool { verb != .removed && (sourcePath != nil || inlineNoteData != nil) }
+
+        /// Content deliveries need the file's bytes on this Mac, except a note, whose text comes along.
+        /// Details-only events only need the file to exist.
+        var requiresLocalBytes: Bool { carriesContent && inlineNoteData == nil }
     }
 
     var folderID: String

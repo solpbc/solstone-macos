@@ -266,6 +266,15 @@ struct FolderNoteChangesTests {
         #expect(await f.take() == ["removed b.md", "renamed a.md -> b.md", "added a.md: newer"])
     }
 
+    @Test func aRenamedNoteThatIsOnlyInICloudHoldsNothing() async throws {
+        let f = try await NoteFolder("one")
+        try f.rename("a.md", "b.md")
+        try await f.save("b.md", "two")
+        try await f.save("a.md", "new")
+        f.reader.setPlaceholders(["b.md"])
+        #expect(await f.take() == ["renamed a.md -> b.md: two", "added a.md: new"])
+    }
+
     @Test func aRenamedNoteStillBeingWrittenIsNotARemoval() async throws {
         let f = try await NoteFolder("one")
         try f.rename("a.md", "b.md")
@@ -756,6 +765,54 @@ struct FolderNoteChangesTests {
         #expect(try folderPending(f.saved()).isEmpty)
     }
 
+    @Test(arguments: [false, true])
+    func aLongNoteCutShortAndUndoneStillGoesWhenNotesAreOff(wasSent: Bool) async throws {
+        let f = try await NoteFolder("one")
+        await f.takeOnlyLongNotes()
+        var essay = longDocument
+        var saved = f.now
+        try await f.save("essay.md", essay)
+        if wasSent {
+            await f.take()
+            essay += "more\n"
+            saved = f.now
+            try await f.save("essay.md", essay)
+            f.now += 3_700
+            await f.look()
+        }
+        try await f.save("essay.md", "short")
+        #expect(try folderPending(f.saved()).isEmpty)
+
+        // The undo gives it its old time back too.
+        try await f.save("essay.md", essay, at: saved)
+        f.now += 3_700
+        await f.look()
+        #expect(await f.take() == ["\(wasSent ? "revised" : "added") essay.md: \(sha256(essay))"])
+    }
+
+    @Test func aLongNoteCutShortElsewhereIsDownloadedOnlyOnce() async throws {
+        let f = try await NoteFolder("one")
+        await f.takeOnlyLongNotes()
+        #expect(await f.engine.setDownloadsFromCloud(id: f.id, on: true))
+        try await f.save("essay.md", longDocument)
+        f.reader.setPlaceholders(["essay.md"])
+        try f.write("essay.md", "short", at: f.now)
+        f.now += 5
+        let target = try #require(await f.engine.scanAll(now: f.now).fetchTargets.first)
+        #expect(target.relPath == "essay.md")
+        #expect(await f.engine.recordCloudFetched(
+            folderID: f.id, expectedRootPath: target.rootPath, relPath: target.relPath, absPath: target.absPath,
+            bookmark: nil, sizeBytes: 5, modifiedMs: Int64(f.now.timeIntervalSince1970 * 1_000)
+        ))
+
+        f.reader.setPlaceholders([])
+        await f.look()
+        #expect(try folderPending(f.saved()).isEmpty)
+        f.reader.setPlaceholders(["essay.md"])
+        f.now += 5
+        #expect(await f.engine.scanAll(now: f.now).fetchTargets.isEmpty)
+    }
+
     @Test func aFileReplacedUnderItsNameStillGoes() async throws {
         let f = try await NoteFolder("one")
         try await f.save("a.md", "two")
@@ -868,6 +925,38 @@ struct FolderNoteChangesTests {
         let content = cutShort ? text : sha256(text)
         #expect(await f.take().sorted() == ["added beside.md: beside", "added final.md: \(content)"])
         #expect(try folderPending(f.saved()).isEmpty)
+    }
+
+    @Test func waitingFilesAreReadAgainOnlyOnce() async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("report.pdf", "%PDF-1.4")
+        try await f.save("photo.jpg", "picture")
+        func readsAtTheNextLook() async -> Int {
+            let before = f.reader.reads.count
+            await f.look()
+            return f.reader.reads.count - before
+        }
+        f.reopen()
+        #expect(await readsAtTheNextLook() == 0, "this version saved the list")
+        try f.editList { _ in }
+        #expect(await readsAtTheNextLook() == 2)
+        f.reopen()
+        #expect(await readsAtTheNextLook() == 0)
+    }
+
+    @Test func aFileThatGoesWithoutItsContentHasNoHourToWait() async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("report.pdf", "%PDF-1.4")
+        await f.take()
+        try f.editList { folder in
+            var files = try #require(folder["files"] as? [String: [String: Any]])
+            files["report.pdf"]?["delivery"] = "metadataOnly"
+            files["report.pdf"]?["pendingRevisionSaveMs"] = Int(f.now.timeIntervalSince1970 * 1_000)
+            folder["files"] = files
+        }
+        f.now += 3_700
+        await f.look()
+        #expect(await f.take() == [])
     }
 
     @Test func readingAFileAgainDoesNotMakeADownloadTheOwnersEdit() async throws {
@@ -1230,6 +1319,13 @@ private final class NoteFolder {
         try FileManager.default.setAttributes([.modificationDate: time], ofItemAtPath: url(name).path)
     }
 
+    /// Only a note long enough to be a document is wanted from now on.
+    func takeOnlyLongNotes() async {
+        var kinds = FolderKinds.allOn
+        (kinds.notes, kinds.other) = (false, false)
+        #expect(await engine.updateKinds(id: id, kinds: kinds))
+    }
+
     /// Save a file now, then look once it has settled.
     func save(_ name: String, _ text: String, at time: Date? = nil) async throws {
         try write(name, text, at: time ?? now)
@@ -1312,6 +1408,7 @@ private final class NoteFolder {
         let url = listURL
         var list = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         var folders = try #require(list["folders"] as? [[String: Any]])
+        folders[0]["waitingFilesReadAgain"] = nil
         try change(&folders[0])
         list["folders"] = folders
         try JSONSerialization.data(withJSONObject: list).write(to: url)

@@ -928,12 +928,12 @@ struct FolderSourceTests {
         let tNew = tOld.addingTimeInterval(600)               // newer closed window
         let tNow = tOld.addingTimeInterval(1200)
 
-        let oldNote = folder.appendingPathComponent("older.md")
-        let newNote = folder.appendingPathComponent("newer.md")
-        try Data("older content\n".utf8).write(to: oldNote)
-        try Data("newer content\n".utf8).write(to: newNote)
-        try FileManager.default.setAttributes([.modificationDate: tOld], ofItemAtPath: oldNote.path)
-        try FileManager.default.setAttributes([.modificationDate: tNew], ofItemAtPath: newNote.path)
+        let older = folder.appendingPathComponent("older.pdf")
+        let newer = folder.appendingPathComponent("newer.pdf")
+        try Data("%PDF-1.4\nolder\n".utf8).write(to: older)
+        try Data("%PDF-1.4\nnewer\n".utf8).write(to: newer)
+        try FileManager.default.setAttributes([.modificationDate: tOld], ofItemAtPath: older.path)
+        try FileManager.default.setAttributes([.modificationDate: tNew], ofItemAtPath: newer.path)
 
         let reader = DatalessOverrideReader()
         let engine = FolderSourceEngine(directory: state, reader: reader, timeZone: { tz })
@@ -944,10 +944,15 @@ struct FolderSourceTests {
         _ = await engine.selectSpan(id: id, span: .allOfIt)
         #expect(await engine.confirmFolder(id: id, now: tNow))
 
-        // Simulate newer.md getting evicted to iCloud while waiting in the newest window.
-        reader.datalessFileName = "newer.md"
+        // Simulate newer.pdf getting evicted to iCloud while waiting in the newest window.
+        reader.datalessFileName = "newer.pdf"
         let upload = try #require(await engine.nextDelivery(now: tNow, ownerPaused: false))
-        #expect(upload.items.map(\.path) == ["older.md"])
+        #expect(upload.items.map(\.path) == ["older.pdf"])
+
+        // Back on this Mac, the newest window goes first.
+        reader.datalessFileName = nil
+        let next = try #require(await engine.nextDelivery(now: tNow, ownerPaused: false))
+        #expect(next.items.map(\.path) == ["newer.pdf"])
     }
 
     @Test func deletedDeliveredDocumentClearsQueuedRevisionAndEmitsRemoved() async throws {

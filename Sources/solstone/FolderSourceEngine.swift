@@ -165,11 +165,12 @@ actor FolderSourceEngine {
         /// else in its window.
         mutating func dropWhatEarlierVersionsLeft() {
             for (name, file) in files {
-                if file.kind == .notes {
+                if file.kind == .notes || file.delivery != .content {
                     files[name]?.pendingRevisionSaveMs = nil
                     files[name]?.pendingRevisionHash = nil
-                } else if let text = file.lastNoteText, let sent = file.lastSentHash,
-                          sent != SHA256.hash(data: Data(text.utf8)).map({ String(format: "%02x", $0) }).joined() {
+                }
+                if file.kind != .notes, let text = file.lastNoteText, let sent = file.lastSentHash,
+                   sent != SHA256.hash(data: Data(text.utf8)).map({ String(format: "%02x", $0) }).joined() {
                     // The journal has had the document since, so it no longer holds this text.
                     files[name]?.lastNoteText = nil
                 }
@@ -233,6 +234,9 @@ actor FolderSourceEngine {
         /// When a file last left each name a note can have, for names the journal has seen one leave: it
         /// skips a note with a time it has already had. `nil` when there are none.
         var leftNames: [String: Int64]?
+        /// True once the files that were waiting when an earlier version saved this folder have been read
+        /// again. `nil` until then.
+        var waitingFilesReadAgain: Bool?
 
         /// Take in a change the journal has.
         mutating func rememberNames(of change: PendingEvent, noteExtensions: Set<String>) {
@@ -332,6 +336,7 @@ actor FolderSourceEngine {
             case backfillDone, deliveredTotal, lastAddedMs, lastCheckedMs, fallbackToDetails
             case attention, cantRead, downloadsFromCloud, cloudRequested, cloudWaiting, cloudWaitingBytes
             case photoPathOptedIn, photoHistoryOptedIn, keepOriginals, photoInterpretation, photoInventoryOwed, leftNames
+            case waitingFilesReadAgain
         }
 
         init(from decoder: Decoder) throws {
@@ -369,6 +374,7 @@ actor FolderSourceEngine {
             photoInterpretation = try c.decodeIfPresent(FolderPhotoInterpretation.self, forKey: .photoInterpretation) ?? .mixed
             photoInventoryOwed = try c.decodeIfPresent(Bool.self, forKey: .photoInventoryOwed)
             leftNames = try c.decodeIfPresent([String: Int64].self, forKey: .leftNames)
+            waitingFilesReadAgain = try c.decodeIfPresent(Bool.self, forKey: .waitingFilesReadAgain)
         }
     }
 
@@ -458,6 +464,7 @@ actor FolderSourceEngine {
                 ledger.folders[index].applyKindChoices()
                 ledger.folders[index].dropWhatEarlierVersionsLeft()
                 let folder = ledger.folders[index]
+                guard folder.waitingFilesReadAgain != true else { continue }
                 filesToReadAgain[folder.id] = Set(
                     folder.pending.lazy.filter { $0.needsItsFile && $0.contentHash != nil }.map(\.relPath)
                 )
@@ -1621,7 +1628,10 @@ actor FolderSourceEngine {
             )
             if delivery == .ignore { continue }
             // Left unread and out of the list, so the look after the journal's answer finds it new.
-            if holdsPhotos && kind == .photos { continue }
+            if holdsPhotos && kind == .photos {
+                ledger.folders[idx].files[file.relativePath] = nil
+                continue
+            }
 
             if delivery == .content && hash == nil && !file.isPlaceholder {
                 if let read = reader.readAndHash(
@@ -2353,7 +2363,16 @@ actor FolderSourceEngine {
             )
             if rawDelivery == .ignore {
                 filesToReadAgain[folderID]?.remove(file.relativePath)
-                if ledger.folders[idx].dropChangesNeedingFile(at: file.relativePath) { changed = true }
+                if ledger.folders[idx].dropChangesNeedingFile(at: file.relativePath) {
+                    changed = true
+                    // Put back just as it was, with its old time, it is still to go. A file that hasn't
+                    // changed since has nothing to put back.
+                    if let tracked = ledger.folders[idx].files[file.relativePath],
+                       tracked.sizeBytes != file.sizeBytes || tracked.modifiedMs != file.modifiedMs {
+                        ledger.folders[idx].files[file.relativePath]?.modifiedMs = 0
+                    }
+                }
+                // A copy the app downloaded keeps its time, or it would be downloaded again.
                 if arrivedFromCloud.contains(file.relativePath),
                    var tracked = ledger.folders[idx].files[file.relativePath] {
                     tracked.sizeBytes = file.sizeBytes
@@ -2847,7 +2866,7 @@ actor FolderSourceEngine {
         )
     }
 
-    /// Whether a change that was waiting when this launch began still needs this file's bytes.
+    /// Whether a change that an earlier version left waiting still needs this file's bytes.
     private func readsAgain(_ path: String, idx: Int) -> Bool {
         let folder = ledger.folders[idx]
         return filesToReadAgain[folder.id]?.contains(path) == true
@@ -3093,10 +3112,10 @@ actor FolderSourceEngine {
                 if ev.verb != .removed {
                     // A failed probe can also mean an unavailable folder. Let a complete scan
                     // reconcile removals, and keep other available items moving.
-                    // Details-only deliveries do not need local bytes, so dataless placeholders can send.
+                    // Details-only deliveries and notes do not need local bytes, so dataless placeholders can send.
                     guard let probe = reader.probeFile(path: absPath, rootPath: rootPath, bookmark: bookmark),
                           probe.isRegular,
-                          (ev.delivery != .content || !probe.isDataless) else {
+                          !ev.needsItsFile || !probe.isDataless else {
                         leftOut.formUnion(names)
                         continue
                     }
@@ -3195,8 +3214,8 @@ actor FolderSourceEngine {
         return upload.items.allSatisfy { item in
             guard let ev = waiting[item.eventID], ev.verb == item.verb else { return false }
             guard item.verb != .removed else { return true }
-            guard item.requiresLocalBytes == (ev.delivery == .content) else { return false }
-            guard item.requiresLocalBytes else { return true }
+            guard item.carriesContent == (ev.delivery == .content) else { return false }
+            guard item.carriesContent else { return true }
             return ev.contentHash == item.expectedSHA256 && ev.kind.kindHint == item.kindHint
                 && (!ev.isPhotoContent || sendsPhotoBytes(folder))
         }
@@ -3664,6 +3683,13 @@ actor FolderSourceEngine {
 
     @discardableResult
     private func save() -> Bool {
+        for idx in ledger.folders.indices where ledger.folders[idx].waitingFilesReadAgain != true {
+            let folder = ledger.folders[idx]
+            let left = filesToReadAgain[folder.id] ?? []
+            if !folder.pending.contains(where: { $0.needsItsFile && left.contains($0.relPath) }) {
+                ledger.folders[idx].waitingFilesReadAgain = true
+            }
+        }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         let data: Data

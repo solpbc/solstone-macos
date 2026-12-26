@@ -117,6 +117,26 @@ struct FolderPhotoChoiceTests {
     }
 
     @Test(arguments: [true, false])
+    func anOlderPhotoGoesOnceALongerSpanIsChosenOffline(takesFolderPhotos: Bool) async throws {
+        let f = try await PhotoFolder(optedIn: true)
+        await f.engine.restartFirstSetup()
+        try f.save("old.jpg", at: f.now.addingTimeInterval(-40 * 86_400))
+        #expect(await f.engine.confirmFolder(id: f.id, now: f.now))
+        await f.engine.setFolderPhotosCapabilityListed(true)
+        await f.scan()
+        #expect(await f.takeFromEngine() == [], "it is from before the days chosen")
+
+        f.reopen()
+        #expect(await f.engine.startWidening(id: f.id))
+        _ = await f.engine.selectSpan(id: f.id, span: .allOfIt)
+        #expect(await f.engine.confirmFolder(id: f.id, now: f.now))
+        #expect(await f.takeFromEngine() == [])
+        await f.engine.setFolderPhotosCapabilityListed(takesFolderPhotos)
+        await f.scan()
+        #expect(await f.takeFromEngine() == ["old.jpg \(takesFolderPhotos ? "details" : "whole")"])
+    }
+
+    @Test(arguments: [true, false])
     func aWaitingPhotoKeepsItsBytesUntilTheJournalAnswers(takesFolderPhotos: Bool) async throws {
         let f = try await PhotoFolder()
         try f.save("new.jpg")
@@ -288,6 +308,29 @@ struct FolderPhotoChoiceTests {
         // A file where the folder for photo state should be.
         try Data().write(to: f.photoState.deletingLastPathComponent())
         #expect(await !f.engine.setPhotoPath(id: f.id, enabled: true))
+    }
+
+    /// It can say so while its photos are looked at, or while it is told that choices are off.
+    @Test(arguments: [false, true])
+    func aJournalPairedBeforeCannotLetPhotosGoWhole(whileTurningOff: Bool) async throws {
+        let f = try await PhotoFolder(optedIn: true)
+        f.journal.whileRefusingPhotos = { [engine = f.engine, source = f.source, id = f.id] in
+            await source.restartFirstSetup()
+            if whileTurningOff { _ = await engine.setPhotoPath(id: id, enabled: true) }
+        }
+        if whileTurningOff {
+            await f.source.setPhotoPath(id: f.id, enabled: false)
+        } else {
+            await f.tick()
+        }
+        #expect(f.journal.whileRefusingPhotos == nil)
+
+        try f.save("new.jpg")
+        try f.save("note.md")
+        f.now += 5
+        #expect(await f.engine.confirmFolder(id: f.id, now: f.now))
+        #expect(await f.takeFromEngine() == ["note.md whole"])
+        #expect(f.reader.photosRead.isEmpty)
     }
 
     @Test(arguments: [nil, "{not a state"])
@@ -583,6 +626,8 @@ private final class PhotoJournal: FolderSourceTransport {
     var onceRead: (() async -> Void)?
     /// Runs once an upload has arrived whose reply is then lost.
     var whileLosingReply: (() async -> Void)?
+    /// Runs while the journal answers a call about photos by saying it doesn't take them.
+    var whileRefusingPhotos: (() async -> Void)?
     private(set) var uploads: [String] = []
     private(set) var photoIDs: [String: Set<String>] = [:]
     private(set) var startsActivated = false
@@ -602,7 +647,7 @@ private final class PhotoJournal: FolderSourceTransport {
     }
 
     static func describe(_ upload: FolderSegmentUpload) -> [String] {
-        upload.items.map { "\($0.path) \($0.requiresLocalBytes ? "whole" : "details")" }
+        upload.items.map { "\($0.path) \($0.sourcePath != nil ? "whole" : "details")" }
     }
 
     func capabilities(serverURL: String) async throws -> [String] {
@@ -646,6 +691,13 @@ private final class PhotoJournal: FolderSourceTransport {
         await work()
     }
 
+    private func refusesPhotos() async -> Bool {
+        guard let work = whileRefusingPhotos else { return false }
+        whileRefusingPhotos = nil
+        await work()
+        return true
+    }
+
     private func keep(_ candidates: [FolderPhotoCandidate]) {
         for photo in candidates { photoIDs[photo.relativePath, default: []].insert(photo.candidateID) }
     }
@@ -677,7 +729,7 @@ private final class PhotoJournal: FolderSourceTransport {
     }
 
     func postFolderPhotoConfigure(_ request: FolderPhotoConfigureRequest, serverURL: String) async -> FolderPhotoHTTPResult<PhotoCollectionStatus> {
-        .ok(status(request.folderID))
+        await refusesPhotos() ? .folderPhotosDisabled : .ok(status(request.folderID))
     }
 
     func fetchFolderPhotoWanted(folderID: String, limit: Int, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoWantedResponse> {
@@ -685,6 +737,6 @@ private final class PhotoJournal: FolderSourceTransport {
     }
 
     func fetchFolderPhotoStatus(folderID: String, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoStatusResponse> {
-        .ok(FolderPhotoStatusResponse(ok: true, status: status(folderID)))
+        await refusesPhotos() ? .folderPhotosDisabled : .ok(FolderPhotoStatusResponse(ok: true, status: status(folderID)))
     }
 }
