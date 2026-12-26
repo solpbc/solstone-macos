@@ -317,7 +317,7 @@ fn enabled_root_survives_daemon_environment_and_late_typed_twin() {
     let daemon = |op: &str, name: &str, token: &str| {
         dispatch_at(base, op, name, token, |_| Ok(base.join("other"))).unwrap()
     };
-    assert_eq!(daemon("scan", "", "pair")["codex"]["pending"], 1);
+    assert_eq!(daemon("scan", CAPABILITY, "pair")["codex"]["pending"], 1);
     daemon(
         "ack",
         "codex",
@@ -380,6 +380,7 @@ fn sync_revisits_materialized_snapshot_with_later_turn() {
     let first =
         logs.join("rollout-2026-08-04T12-00-00-01234567-0123-4567-89ab-0123456789ab.jsonl.zst");
     let mut rows = codex();
+    rows.push(json!({"type":"event_msg","timestamp":AT,"payload":{"type":"agent_message","message":"original answer"}}));
     fs::write(
         &first,
         zstd::encode_all(lines(&rows).as_bytes(), 1).unwrap(),
@@ -387,6 +388,7 @@ fn sync_revisits_materialized_snapshot_with_later_turn() {
     .unwrap();
     let mut state = State {
         once: Some("a".repeat(64)),
+        recent: Some(HashSet::new()),
         through: AT.parse::<Timestamp>().unwrap().as_millisecond(),
         snapshot: BTreeMap::from([(
             snapshot_key(&first),
@@ -399,11 +401,23 @@ fn sync_revisits_materialized_snapshot_with_later_turn() {
     rows.push(later);
     fs::write(first.with_extension(""), lines(&rows)).unwrap();
     fs::remove_file(first).unwrap();
-    scan(base, base, Codex, &mut state, 0, false).unwrap();
-    assert_eq!(state.seen.len(), 1);
+    scan(base, base, Codex, &mut state, 0, true).unwrap();
+    let turns = staged_for(base, Codex);
+    assert_eq!(turns.len(), 2);
+    let last = turns.iter().find(|row| row["input"] == "").unwrap();
+    assert_eq!(last["reply"], "original answer");
+    assert_eq!(last["ms"], state.through);
     state.enabled = true;
-    scan(base, base, Codex, &mut state, 0, false).unwrap();
-    assert_eq!(state.seen.len(), 2);
+    scan(base, base, Codex, &mut state, 0, true).unwrap();
+    let resumed = staged_for(base, Codex);
+    assert_eq!(resumed.len(), 3);
+    assert_eq!(
+        resumed
+            .iter()
+            .filter(|row| row["reply"] == "original answer")
+            .count(),
+        1
+    );
 }
 
 #[test]
@@ -962,15 +976,11 @@ fn a_first_one_time_import_settled_before_it_reads_keeps_last_replies() {
         .unwrap()
         .set_modified(SystemTime::now() - std::time::Duration::from_secs(3600))
         .unwrap();
-    // The crate's half of the host's order: last replies are settled after
-    // an import starts and before its first read. A fresh device: no source
-    // on and no word yet on last replies.
     call("once", "claude_code", "");
     let before = call("status", "", "");
     assert_eq!(before["claude_code"]["busy"], true);
     assert_eq!(before["finals"], false);
-    call("finals", "", "one");
-    let status = call("scan", "", "one");
+    let status = call("scan", FINALS_CAPABILITY, "one");
     assert_eq!(status["finals"], true);
     assert_eq!(status["claude_code"]["busy"], false);
     assert_eq!(status["claude_code"]["pending"], 2);
@@ -1048,4 +1058,205 @@ fn a_turn_still_waiting_on_a_tool_has_no_last_reply_yet() {
     assert!(last(&rows).is_none());
     rows.push(json!({"type":"response_item","timestamp":"2026-08-04T12:41:00Z","payload":{"role":"assistant","type":"message","phase":"final_answer","content":[{"type":"output_text","text":"all pass"}]}}));
     assert_eq!(last(&rows).unwrap().reply.as_deref(), Some("all pass"));
+}
+
+#[test]
+fn once_waits_for_the_current_answer_and_keeps_its_original_quiet_cutoff() {
+    for (previous, answer, mixed) in [
+        ("", FINALS_CAPABILITY, false),
+        ("old", FINALS_CAPABILITY, true),
+        ("old", CAPABILITY, false),
+    ] {
+        let tmp = tempfile::tempdir().unwrap();
+        let root = tmp.path();
+        let call = |op: &str, source: &str, token: &str| {
+            dispatch_at(root, op, source, token, |a| Ok(root.join(a.name()))).unwrap()
+        };
+        let logs = root.join("claude_code/projects/p");
+        folder(&logs).unwrap();
+        let path = logs.join(format!("{SESSION}.jsonl"));
+        let rows = claude_session([AT, AT, "2026-08-04T12:01:00Z"]);
+        fs::write(&path, lines(&rows)).unwrap();
+        File::options()
+            .write(true)
+            .open(&path)
+            .unwrap()
+            .set_modified(SystemTime::now() - std::time::Duration::from_secs(3600))
+            .unwrap();
+        if mixed {
+            let id = "22345678-1234-1234-1234-123456789abc";
+            fs::write(
+                logs.join(format!("{id}.jsonl")),
+                lines(&rows)
+                    .replace(SESSION, id)
+                    .replace("m2", "active-answer")
+                    .replace("beep.h", "active.h")
+                    .replace("u1", "other"),
+            )
+            .unwrap();
+        }
+        call("finals", "", previous);
+        call("scan", "", "old");
+        call("once", "claude_code", "");
+        let state = || load(&root.join("agent-sessions/claude_code/state.json")).unwrap();
+        let initial = state();
+        let pending = call("scan", "", "new");
+        assert_eq!(pending["claude_code"]["busy"], true);
+        assert!(call("next", "", "").is_null());
+        call("trouble", "claude_code", "");
+        for file in fs::read_dir(&logs).unwrap() {
+            let mut f = File::options()
+                .append(true)
+                .open(file.unwrap().path())
+                .unwrap();
+            writeln!(f, "{}", thanks("2026-08-04T12:02:00Z")).unwrap();
+        }
+        let retry = call("scan", "", "new");
+        assert_eq!(retry["claude_code"]["busy"], false);
+        assert_eq!(retry["once"], true);
+        assert_eq!(state().once, initial.once);
+        assert_eq!(state().through, initial.through);
+        assert_eq!(state().snapshot, initial.snapshot);
+        let done = call("scan", answer, "new");
+        assert_eq!(done["once"], false);
+        let mut turns = Vec::new();
+        while let Ok(d) = serde_json::from_value::<Delivery>(call("next", "", "")) {
+            let batch: Value = serde_json::from_slice(&fs::read(d.path).unwrap()).unwrap();
+            assert_eq!(batch["import"], json!(initial.once));
+            turns.extend_from_slice(batch["turns"].as_array().unwrap());
+            call("ack", &d.source, &d.token);
+        }
+        let prompts = turns
+            .iter()
+            .filter(|t| t["input"] == "Why did the build fail?")
+            .count();
+        assert_eq!(prompts, 1 + usize::from(mixed));
+        assert_eq!(
+            turns.len(),
+            prompts + usize::from(answer == FINALS_CAPABILITY)
+        );
+        if answer == FINALS_CAPABILITY {
+            let last = turns.iter().find(|t| t["input"] == "").unwrap();
+            assert_eq!(last["reply"], "The last unit fails: beep.h is missing.");
+            assert_eq!(last["ms"], 1785844860000_i64);
+        }
+        call("scan", answer, "new");
+        assert!(call("next", "", "").is_null());
+    }
+}
+
+#[test]
+fn unknown_support_keeps_once_progress_while_continuous_work_and_retry_run() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path();
+    let home = root.join("claude_code");
+    let logs = home.join("projects/p");
+    folder(&logs).unwrap();
+    for id in [SESSION, "22345678-1234-1234-1234-123456789abc"] {
+        let path = logs.join(format!("{id}.jsonl"));
+        fs::write(
+            &path,
+            lines(&claude_session([AT, AT, AT]))
+                .replace(SESSION, id)
+                .replace("u1", id)
+                .replace("m2", &format!("last-{id}")),
+        )
+        .unwrap();
+        File::options()
+            .write(true)
+            .open(path)
+            .unwrap()
+            .set_modified(SystemTime::now() - std::time::Duration::from_secs(3600))
+            .unwrap();
+    }
+    let call = |op: &str, source: &str, token: &str| {
+        dispatch_at(root, op, source, token, |a| Ok(root.join(a.name()))).unwrap()
+    };
+    call("finals", "", "pair");
+    call("scan", "", "pair");
+    call("once", "claude_code", "");
+    let dir = root.join("agent-sessions/claude_code");
+    let path = dir.join("state.json");
+    let mut slice = load(&path).unwrap();
+    let now = slice.through;
+    scan_with_budget(&dir, &home, ClaudeCode, &mut slice, now, true, 0).unwrap();
+    assert!(slice.more && !slice.held.is_empty() && !slice.seen.is_empty());
+    save(&path, &serde_json::to_vec(&slice).unwrap()).unwrap();
+    call("trouble", "claude_code", "");
+    let other = root.join("codex/sessions");
+    folder(&other).unwrap();
+    fs::write(
+        other.join("rollout-2026-08-04T12-00-00-01234567-0123-4567-89ab-0123456789ab.jsonl"),
+        lines(&codex()),
+    )
+    .unwrap();
+    call("on", "codex", "");
+    let status = call("scan", "", "pair");
+    assert_eq!(status["codex"]["pending"], 1);
+    assert_eq!(call("ready", "claude_code", ""), true);
+    let paused = load(&path).unwrap();
+    assert_eq!(paused.once, slice.once);
+    assert_eq!(paused.resume_at, slice.resume_at);
+    assert_eq!(paused.seen, slice.seen);
+    assert_eq!(paused.held.len(), slice.held.len());
+    call("scan", FINALS_CAPABILITY, "pair");
+    assert!(load(&path).unwrap().once.is_none());
+    assert_eq!(staged(&dir).len(), 4);
+    call("once", "claude_code", "");
+    call("scan", "", "pair");
+    call("off", "claude_code", "");
+    let cancelled = load(&path).unwrap();
+    assert!(
+        cancelled.once.is_none() && cancelled.snapshot.is_empty() && cancelled.recent.is_none()
+    );
+    assert_eq!(
+        call("scan", FINALS_CAPABILITY, "pair")["claude_code"]["pending"],
+        0
+    );
+}
+
+#[test]
+fn a_failed_first_scan_with_finals_still_revisits_unchanged_logs() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path();
+    let logs = root.join("claude_code/projects/p");
+    folder(&logs).unwrap();
+    let path = logs.join(format!("{SESSION}.jsonl"));
+    fs::write(&path, lines(&claude_session([AT, AT, AT]))).unwrap();
+    File::options()
+        .write(true)
+        .open(path)
+        .unwrap()
+        .set_modified(SystemTime::now() - std::time::Duration::from_secs(3600))
+        .unwrap();
+    let call = |op: &str, source: &str, token: &str| {
+        dispatch_at(root, op, source, token, |a| Ok(root.join(a.name())))
+    };
+    call("on", "claude_code", "").unwrap();
+    call("scan", CAPABILITY, "pair").unwrap();
+    let prompt: Delivery = serde_json::from_value(call("next", "", "").unwrap()).unwrap();
+    call("ack", "claude_code", &prompt.token).unwrap();
+    call("off", "claude_code", "").unwrap();
+    call("once", "claude_code", "").unwrap();
+
+    let marker = root.join("agent-sessions/finals");
+    fs::create_dir(&marker).unwrap();
+    assert!(call("scan", FINALS_CAPABILITY, "pair").is_err());
+    fs::remove_dir(&marker).unwrap();
+    assert_eq!(call("status", "", "").unwrap()["once"], true);
+    assert!(call("next", "", "").unwrap().is_null());
+
+    // Fail staging after the journal upgrades, then retry without editing the log.
+    let dir = root.join("agent-sessions/claude_code");
+    let obstacle = dir.join("final");
+    fs::write(&obstacle, "").unwrap();
+    assert!(call("scan", FINALS_CAPABILITY, "pair").is_err());
+    fs::remove_file(obstacle).unwrap();
+    let retry = call("status", "", "").unwrap();
+    assert_eq!(retry["once"], true);
+    assert_eq!(retry["claude_code"]["error"], true);
+    call("scan", FINALS_CAPABILITY, "pair").unwrap();
+    let turns = staged(&dir);
+    assert_eq!(turns.len(), 1);
+    assert_eq!(turns[0]["reply"], "The last unit fails: beep.h is missing.");
 }

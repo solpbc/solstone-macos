@@ -92,6 +92,9 @@ struct State {
     snapshot: BTreeMap<String, (u64, bool)>,
     #[serde(default)]
     through: i64,
+    // Logs still active at the snapshot cutoff. None on older imports.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    recent: Option<HashSet<String>>,
     files: BTreeMap<String, (u64, SystemTime)>,
     seen: HashSet<String>,
     covered: HashSet<String>,
@@ -231,6 +234,13 @@ fn compressed(path: &Path) -> bool {
     path.extension().is_some_and(|e| e == "zst")
 }
 
+fn quiet_at(modified: SystemTime) -> i64 {
+    modified
+        .duration_since(SystemTime::UNIX_EPOCH)
+        .map_or(i64::MAX, |d| d.as_millis() as i64)
+        .saturating_add(QUIET_MS)
+}
+
 fn scan(
     dir: &Path,
     root: &Path,
@@ -330,16 +340,23 @@ fn scan_with_budget(
         files.sort_by(|a, b| a.0.file_name().cmp(&b.0.file_name()));
         let mut codex = reader::Codex::default();
         let mut trailing = None;
-        let mut still = i64::MIN;
+        let mut quiet = i64::MIN;
         let mut whole = true;
         for (path, key, stamp) in files {
             let history = is_history.then_some((&state.covered, now - 30 * 86_400_000));
+            // A re-encoded rollout has no usable byte boundary. Exclude
+            // later events before they can consume the snapshot's answer.
+            let through = state.once.as_ref().and_then(|_| {
+                let (_, encoded) = state.snapshot.get(&snapshot_key(&path))?;
+                (*encoded != compressed(&path)).then_some(state.through)
+            });
             let file = File::open(&path)?.take(stamp.0);
             let rows = if path.extension().is_some_and(|e| e == "zst") {
-                zstd::Decoder::new(file)
-                    .and_then(|z| reader::read_part(BufReader::new(z), agent, history, &mut codex))
+                zstd::Decoder::new(file).and_then(|z| {
+                    reader::read_part_until(BufReader::new(z), agent, history, &mut codex, through)
+                })
             } else {
-                reader::read_part(BufReader::new(file), agent, history, &mut codex)
+                reader::read_part_until(BufReader::new(file), agent, history, &mut codex, through)
             };
             let Ok((rows, last)) = rows else {
                 failed = true;
@@ -347,12 +364,15 @@ fn scan_with_budget(
                 break;
             };
             trailing = last;
-            still = still.max(
-                stamp
-                    .1
-                    .duration_since(SystemTime::UNIX_EPOCH)
-                    .map_or(i64::MAX, |d| d.as_millis() as i64),
-            );
+            // Appending while the journal is offline must not change
+            // whether the original snapshot was quiet.
+            if let Some(recent) = &state.recent {
+                if recent.contains(&snapshot_key(&path)) {
+                    quiet = i64::MAX;
+                }
+            } else {
+                quiet = quiet.max(quiet_at(stamp.1));
+            }
             if agent == ClaudeCode
                 && !is_history
                 && let Some(id) = path.file_stem().and_then(|s| s.to_str())
@@ -414,7 +434,6 @@ fn scan_with_budget(
             .filter(|_| whole && finals && !is_history)
             .filter(|last| !state.seen.contains(&last.id))
         {
-            let quiet = still.saturating_add(QUIET_MS);
             // A one-time import judges quiet at its own moment and returns
             // to nothing later.
             let at = if state.once.is_some() {
@@ -445,6 +464,7 @@ fn scan_with_budget(
     state.error = failed;
     if !state.more {
         state.snapshot.clear();
+        state.recent = None;
         if state.once.take().is_some() {
             // A resumed rollout can have a different encoding and already
             // include post-snapshot turns. Revisit it on the next opt-in.
@@ -587,6 +607,22 @@ pub fn declarations(paused: bool) -> Vec<(&'static str, &'static str)> {
         .collect()
 }
 
+/// A saved import may be waiting on a read error, with busy false.
+pub fn needs_scan_answer(status: &Value, pairing_changed: bool) -> bool {
+    status["once"] == true
+        || ((pairing_changed || status["finals"] != true)
+            && AGENTS.iter().any(|a| status[a.name()]["enabled"] == true))
+}
+
+/// The mode for this scan only. An unanswered lookup authorizes no one-time read.
+pub fn scan_mode(listed: Option<&[String]>) -> &'static str {
+    match listed {
+        None => "",
+        Some(list) if list.iter().any(|c| c == FINALS_CAPABILITY) => FINALS_CAPABILITY,
+        Some(_) => CAPABILITY,
+    }
+}
+
 /// Native hosts serialize commands on a background worker. A delivery stays
 /// private until the paired journal advertises support and confirms its mark.
 pub fn dispatch(base: &Path, op: &str, source: &str, token: &str) -> io::Result<Value> {
@@ -601,7 +637,11 @@ fn dispatch_at(
     home_for: impl Fn(Agent) -> io::Result<PathBuf>,
 ) -> io::Result<Value> {
     if !match op {
-        "scan" | "repair" | "next" | "status" | "finals" => source.is_empty(),
+        "scan" => {
+            source.is_empty()
+                || (!token.is_empty() && matches!(source, CAPABILITY | FINALS_CAPABILITY))
+        }
+        "repair" | "next" | "status" | "finals" => source.is_empty(),
         "ack" | "trouble" | "ready" | "once" | "on" | "off" => {
             AGENTS.iter().any(|a| a.name() == source)
         }
@@ -617,24 +657,46 @@ fn dispatch_at(
         .write(true)
         .open(root.join("lock"))?;
     lock.lock()?;
-    // Names the pairing whose journal lists FINALS_CAPABILITY. Another
-    // pairing, or an empty token, sends none.
+    // Apply a fresh answer under the same lock as the read it authorizes.
+    // The marker alone only enables continuous intake and queued deliveries.
     let marker = root.join("finals");
-    let named = fs::read_to_string(&marker).ok();
-    let enabling = op == "finals" && !token.is_empty() && named.as_deref() != Some(&digest(token));
-    if op == "finals" {
-        if token.is_empty() {
-            if named.is_some() {
+    let mut named = match fs::read_to_string(&marker) {
+        Ok(value) => Some(value),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => None,
+        Err(e) if op == "finals" || (op == "scan" && !source.is_empty()) => return Err(e),
+        Err(_) => None,
+    };
+    let answer = match op {
+        "scan" if !source.is_empty() => Some(source == FINALS_CAPABILITY),
+        "finals" => Some(!token.is_empty()),
+        _ => None,
+    };
+    if let Some(takes) = answer {
+        let target = takes.then(|| digest(token));
+        if target != named {
+            if let Some(value) = &target {
+                // Persist both invalidations before the marker. A failed
+                // scan reloads state from disk, and the next pass sees
+                // the marker already set. Keep receipts for sent turns.
+                for agent in AGENTS {
+                    let path = root.join(agent.name()).join("state.json");
+                    let mut state = load(&path)?;
+                    if !state.files.is_empty() || state.resume_at.is_some() {
+                        state.files.clear();
+                        state.resume_at = None;
+                        save(&path, &serde_json::to_vec(&state)?)?;
+                    }
+                }
+                save(&marker, value.as_bytes())?;
+            } else {
                 fs::remove_file(&marker)?;
             }
-        } else if enabling {
-            save(&marker, digest(token).as_bytes())?;
+            named = target;
         }
     }
-    let named = fs::read_to_string(&marker).ok();
     let mut snapshot = [None; 2];
     let mut finals_on = false;
-    let mut result = json!({"terminal_available":terminal()});
+    let mut result = json!({"terminal_available":terminal(), "once":false});
     for (idx, agent) in AGENTS.into_iter().enumerate() {
         let name = agent.name();
         if !source.is_empty() && source != name && matches!(op, "ready" | "ack" | "trouble") {
@@ -706,15 +768,19 @@ fn dispatch_at(
                 "once" if !state.enabled && (state.once.is_none() || state.error) => {
                     state.selected_home = Some(home.clone());
                     state.through = now;
+                    let mut recent = HashSet::new();
                     state.snapshot = discover(&home, agent, false)?
                         .into_iter()
                         .map(|p| {
-                            Ok((
-                                snapshot_key(&p),
-                                (fs::symlink_metadata(&p)?.len(), compressed(&p)),
-                            ))
+                            let key = snapshot_key(&p);
+                            let meta = fs::symlink_metadata(&p)?;
+                            if quiet_at(meta.modified()?) > now {
+                                recent.insert(key.clone());
+                            }
+                            Ok((key, (meta.len(), compressed(&p))))
                         })
                         .collect::<io::Result<_>>()?;
+                    state.recent = Some(recent);
                     state.once = Some(digest(&format!("{name}-{now}")));
                     dirty = true
                 }
@@ -722,6 +788,7 @@ fn dispatch_at(
                     state.selected_home = Some(home.clone());
                     state.enabled = true;
                     state.snapshot.clear();
+                    state.recent = None;
                     state.once = None;
                     dirty = true
                 }
@@ -730,6 +797,7 @@ fn dispatch_at(
                     state.selected_home = None;
                     state.enabled = false;
                     state.snapshot.clear();
+                    state.recent = None;
                     state.once = None;
                     state.more = false;
                     state.error = false;
@@ -758,15 +826,9 @@ fn dispatch_at(
             state.history_day = 0;
             dirty = true
         }
-        if enabling {
-            // Revisit sessions already read, for their last replies. What
-            // was sent stays seen.
-            state.files.clear();
-            dirty = true
-        }
         let finals = named.is_some() && state.pairing == named;
         finals_on |= finals;
-        if op == "scan" && (state.enabled || state.once.is_some()) {
+        if op == "scan" && (state.enabled || (state.once.is_some() && answer.is_some())) {
             dirty |= match scan(&dir, &home, agent, &mut state, now, finals) {
                 Ok(changed) => changed,
                 Err(_) => {
@@ -794,6 +856,9 @@ fn dispatch_at(
         let detected = discover(&home, agent, true);
         let error = state.error || detected.is_err() || blocked.try_exists()?;
         snapshot[idx] = state.enabled.then_some(error);
+        if state.once.is_some() {
+            result["once"] = json!(true);
+        }
         result[name] = json!({"detected":detected.as_ref().is_ok_and(|v|!v.is_empty()),"enabled":state.enabled,
             "pending":queue.len(),"busy":state.once.is_some() && !error,"error":error});
     }

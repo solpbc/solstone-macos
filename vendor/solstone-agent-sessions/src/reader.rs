@@ -422,11 +422,22 @@ pub(crate) fn read<R: BufRead>(
     read_part(reader, agent, history, &mut Codex::default()).map(|(rows, _)| rows)
 }
 
+#[cfg(test)]
 pub(crate) fn read_part<R: BufRead>(
+    reader: R,
+    agent: Agent,
+    history: Option<(&HashSet<String>, i64)>,
+    codex: &mut Codex,
+) -> io::Result<(Vec<Turn>, Option<Turn>)> {
+    read_part_until(reader, agent, history, codex, None)
+}
+
+pub(crate) fn read_part_until<R: BufRead>(
     mut reader: R,
     agent: Agent,
     history: Option<(&HashSet<String>, i64)>,
     codex: &mut Codex,
+    through: Option<i64>,
 ) -> io::Result<(Vec<Turn>, Option<Turn>)> {
     let mut claude = Claude::default();
     let mut retained = 0usize;
@@ -452,6 +463,9 @@ pub(crate) fn read_part<R: BufRead>(
             continue;
         }
         let r: Value = serde_json::from_slice(&line).map_err(|_| io::ErrorKind::InvalidData)?;
+        if through.is_some_and(|limit| instant(&r).is_some_and(|ms| ms > limit)) {
+            continue;
+        }
         let item = if let Some((covered, before)) = history {
             let Some(ms) = r["timestamp"].as_i64() else {
                 continue;

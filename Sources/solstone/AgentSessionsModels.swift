@@ -39,6 +39,7 @@ struct AgentSessionsStatus: Decodable, Equatable, Hashable, Sendable {
     var codex: AgentSessionSourceStatus
     /// Whether the paired journal takes a session's last reply sent alone.
     var finals: Bool?
+    var once: Bool?
 
     init(
         terminalAvailable: Bool = false,

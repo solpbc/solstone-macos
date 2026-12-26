@@ -129,17 +129,6 @@ public final class AppState {
         generation == sessionGeneration && canOpenJournalForImport && !pauseManager.isPaused && !config.syncPaused && !Task.isCancelled
     }
 
-    /// Turns last replies on or off by what the journal listed. Only a list the journal returned decides.
-    private func settleFinals(_ listed: [String]?, identity: String, force: Bool = false) async {
-        guard let listed else { return }
-        let takes = listed.contains("agent_sessions_v2")
-        if takes && (force || agentSessions.finals != true) {
-            await updateSessions("finals", token: identity)
-        } else if !takes && (force || agentSessions.finals == true) {
-            await updateSessions("finals")
-        }
-    }
-
     private func deliverSessions() async -> FolderSyncSchedule {
         let generation = sessionGeneration
         return await sessionSyncController.runPass(
@@ -160,9 +149,6 @@ public final class AppState {
                 guard let client = self?.folderSourceClient else { return nil }
                 return try? await client.capabilities(serverURL: address)
             },
-            settleFinals: { [weak self] listed, identity, force in
-                await self?.settleFinals(listed, identity: identity, force: force)
-            },
             deliverPending: { [weak self] address, identity, fetched in
                 await self?.uploadPendingSessions(generation: generation, address: address, identity: identity, fetched: fetched)
             }
@@ -177,8 +163,13 @@ public final class AppState {
         } else {
             listed = try? await client.capabilities(serverURL: address)
         }
-        guard sessionsCurrent(generation) else { return }
-        await settleFinals(listed, identity: identity)
+        guard sessionsCurrent(generation), currentJournalIdentity().fingerprint?.value == identity else { return }
+        if let listed {
+            let takes = listed.contains("agent_sessions_v2")
+            if takes != (agentSessions.finals == true) {
+                guard await updateSessions("finals", token: takes ? identity : "") else { return }
+            }
+        }
         let supported = listed ?? []
         guard supported.contains("agent_sessions_v1") else {
             if agentSessions.claudeCode.pending > 0 { _ = await AgentSessionBridge.trouble("claude_code") }

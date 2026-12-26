@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- if the app couldn't reach your journal right away when you chose "import once" for Claude Code or Codex, the last reply in a session could be missing.
 - after a lot of browsing, the solstone app could stop taking in pages from the solstone extension for good, and new pages after that didn't reach your journal. that no longer happens. if it had stopped on your mac, it starts taking in pages again when you open the updated app.
 - if your mac lost power, or the app quit unexpectedly or was force-quit, while it was saving a page from your browser, the app could stop taking in pages from the solstone extension, even after you reopened it. it now recovers when it opens, and pages it had already taken in still go into your journal.
 

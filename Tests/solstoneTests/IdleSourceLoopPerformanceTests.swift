@@ -79,6 +79,46 @@ struct IdleSourceLoopPerformanceTests {
         #expect(stoppedTurns == 1)
     }
 
+    @Test @MainActor func pendingOnceRetriesAfterAnUnansweredLookupEvenWhenBusyIsFalse() async {
+        let controller = AgentSessionWorkerController()
+        var status = AgentSessionsStatus.empty
+        status.codex.error = true
+        status.finals = true
+        status.once = true
+        var scans: [String] = []
+        var pairing = "new"
+        for answer: [String]? in [nil, ["agent_sessions_v1"], ["agent_sessions_v1", "agent_sessions_v2"]] {
+            let schedule = await controller.runPass(
+                currentStatus: { status }, isDeliverable: { true }, identity: { pairing },
+                resolveAddress: { "local" },
+                updateStatus: { action, mode, token in
+                    if action == "scan" {
+                        #expect(token == "new")
+                        scans.append(mode)
+                    }
+                    return true
+                },
+                fetchCapabilities: { _ in answer },
+                deliverPending: { _, _, _ in }
+            )
+            #expect(schedule == .after(.seconds(5)))
+        }
+        #expect(scans == ["", "agent_sessions_v1", "agent_sessions_v2"])
+        _ = await controller.runPass(
+            currentStatus: { status }, isDeliverable: { true }, identity: { pairing },
+            resolveAddress: { "local" },
+            updateStatus: { action, _, _ in
+                #expect(action != "scan")
+                return true
+            },
+            fetchCapabilities: { _ in
+                pairing = "replacement"
+                return ["agent_sessions_v1", "agent_sessions_v2"]
+            },
+            deliverPending: { _, _, _ in Issue.record("stale delivery") }
+        )
+    }
+
     @Test @MainActor func agentSessionControllerParksWhenIdleRefreshesOnFocusAndResetsFinalsOnPairingSwitch() async {
         let controller = AgentSessionWorkerController()
         var status = AgentSessionsStatus.empty
@@ -89,7 +129,6 @@ struct IdleSourceLoopPerformanceTests {
 
         var actions: [(String, String, String)] = []
         var capabilityCalls = 0
-        var settledFinals: [([String]?, String, Bool)] = []
         var deliverCalls = 0
         var nextDetectedOnStatus = false
         var failNextAction: String? = nil
@@ -110,22 +149,14 @@ struct IdleSourceLoopPerformanceTests {
                         status.terminalAvailable = true
                         status.codex.detected = true
                     }
-                    if action == "finals" {
-                        status.finals = !token.isEmpty
+                    if action == "scan" && !agent.isEmpty {
+                        status.finals = agent == "agent_sessions_v2"
                     }
                     return true
                 },
                 fetchCapabilities: { _ in
                     capabilityCalls += 1
                     return ["agent_sessions_v1", "agent_sessions_v2"]
-                },
-                settleFinals: { listed, identity, force in
-                    settledFinals.append((listed, identity, force))
-                    if listed?.contains("agent_sessions_v2") == true {
-                        status.finals = true
-                    } else if force {
-                        status.finals = false
-                    }
                 },
                 deliverPending: { _, _, _ in
                     deliverCalls += 1
@@ -171,29 +202,29 @@ struct IdleSourceLoopPerformanceTests {
         status.codex.enabled = true
         #expect(await step() == .after(.seconds(5)))
         #expect(capabilityCalls == 1)
-        #expect(settledFinals.count == 1)
-        #expect(settledFinals[0].1 == "pair-A")
+        #expect(actions.last?.1 == "agent_sessions_v2")
+        #expect(actions.last?.2 == "pair-A")
         #expect(actions.map(\.0) == ["status", "scan"])
         #expect(status.finals == true)
 
         // 5. Switch to pair-B within 600 s with a one-time import (busy == true) while
         // status.finals is STILL true from pair-A (matching Rust's state.pairing == named seam):
-        // pairing switch MUST negotiate capabilities and force settleFinals BEFORE "scan".
+        // pairing switch MUST negotiate capabilities and pass the new answer to the first scan.
         now = now.addingTimeInterval(30)
         currentIdentity = "pair-B"
         status.codex.enabled = false
+        status.once = true
         status.codex.busy = true
         #expect(status.finals == true)
         actions.removeAll()
         #expect(await step() == .after(.seconds(5)))
         #expect(capabilityCalls == 2)
-        #expect(settledFinals.count == 2)
-        #expect(settledFinals[1].1 == "pair-B")
-        #expect(settledFinals[1].2 == true)
+        #expect(actions.last?.1 == "agent_sessions_v2")
         #expect(actions.map(\.0) == ["scan"])
         #expect(actions[0].2 == "pair-B")
 
         // Once busy completes and pending == 0, controller parks again.
+        status.once = false
         status.codex.busy = false
         actions.removeAll()
         #expect(await step() == .park)
@@ -228,7 +259,6 @@ struct IdleSourceLoopPerformanceTests {
                 return true
             },
             fetchCapabilities: { _ in nil },
-            settleFinals: { _, _, _ in },
             deliverPending: { _, _, _ in },
             now: { now }
         )
