@@ -10,7 +10,7 @@ macos.accessibility.removeitem = { $name } 제거
 
 macos.addmore.import.browseall = 내 저널의 모든 가져오기 도구 둘러보기
 
-macos.addmore.import.browseall.sub = 일기, 메모, AI 채팅, 블로그, 운동 및 신체, 캘린더, 오디오
+macos.addmore.import.browseall.sub = 일기 앱, 메모, AI 채팅, 블로그, 운동 및 신체, 캘린더, 오디오
 
 macos.addmore.import.fallback = 다른 앱의 안내식 가져오기 도구를 둘러보려면 내 저널을 여세요.
 
@@ -84,7 +84,7 @@ macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = Finder�
 
 macos.appplacementrepair.openapplications = 응용 프로그램 폴더 열기
 
-macos.appplacementrepair.solstonecouldntmoveitself = solstone이 자신을 옮기지 못했습니다
+macos.appplacementrepair.solstonecouldntmoveitself = solstone이 스스로 이동하지 못했습니다
 
 macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone이 다음에 실행할 때 다시 찾지 못할 수 있는 위치에서 실행되고 있어, macOS가 화면 기록 권한을 기억하지 못할 수 있습니다. 안정적인 위치인 응용 프로그램 폴더에 solstone을 설치하면 다시 열립니다.
 
@@ -144,7 +144,7 @@ macos.capture.screenshot = 디스플레이 { $display }의 스크린샷 도구�
 
 macos.connection.samemac = 이 mac에 있는 내 저널에 연결됨
 
-macos.connection.throughjournal = 내 저널을 통해 동기화를 연결할 수 있음
+macos.connection.throughjournal = 내 저널을 통해 동기화 연결 가능
 
 macos.copy.accessibilitycaution = 진단 정보를 복사하지 못했습니다
 
@@ -278,7 +278,7 @@ macos.copy.microphoneinputschanged = 이 오디오 인터페이스의 입력이 
 
 macos.copy.microphonelayoutunavailable = 이 오디오 인터페이스의 입력을 읽을 수 없습니다.
 
-macos.copy.microphonemodehelp = 블루투스 헤드셋은 마이크가 열려 있는 동안 소리가 더 나빠집니다. 그래서 기본적으로는 통화 앱 같은 다른 앱이 이미 마이크를 사용하고 있을 때만 내 저널에 들어갑니다.
+macos.copy.microphonemodehelp = 블루투스 헤드셋은 마이크가 열려 있는 동안 소리가 더 나빠집니다. 그래서 기본적으로는 통화 앱 같은 다른 앱이 이미 사용 중일 때만 헤드셋 마이크 소리가 내 저널에 들어갑니다.
 
 macos.copy.microphonemodewheninuse = 다른 앱이 사용할 때
 
@@ -376,9 +376,9 @@ macos.copy.settingslastdeliverynever = 아직 추가된 항목 없음
 
 macos.copy.settingslocaljournalfoundexisting = 이 mac에서 기존 저널을 찾았습니다
 
-macos.copy.settingslocaljournalinstallexisting = 기존 저널을 다시 온라인으로 만들려면 저널 앱을 설치하세요
+macos.copy.settingslocaljournalinstallexisting = 기존 저널을 다시 온라인 상태로 만들려면 저널 앱을 설치하세요
 
-macos.copy.settingslocaljournalopenexisting = 기존 저널을 다시 온라인으로 만들려면 저널 앱을 여세요
+macos.copy.settingslocaljournalopenexisting = 기존 저널을 다시 온라인 상태로 만들려면 저널 앱을 여세요
 
 macos.copy.settingslogexportaction = 최근 로그 보기
 
@@ -386,7 +386,7 @@ macos.copy.settingslogexportempty = 지난 24시간 동안의 로그 없음
 
 macos.copy.settingslogexportfailed = 최근 로그를 읽지 못했습니다
 
-macos.copy.settingslogexportintro = 이 mac에 있는 solstone의 로그를 최근 24시간까지 읽어 보세요. 원하면 사본을 저장하세요.
+macos.copy.settingslogexportintro = 이 mac에 있는 solstone의 최대 24시간 전까지의 로그를 읽어 보세요. 원하면 사본을 저장하세요.
 
 macos.copy.settingslogexportpartial = 일부 로그를 읽지 못했습니다
 
@@ -448,7 +448,7 @@ macos.copy.settingspermissionsscreenrecordingresethint = solstone이 이미 응�
 
 macos.copy.settingspermissionsscreenreopen = 이미 켰습니까? solstone을 다시 여세요
 
-macos.copy.settingspermissionsscreenwaiting = 시스템 설정에서 solstone을 켜기를 기다리는 중…
+macos.copy.settingspermissionsscreenwaiting = 시스템 설정에서 solstone을 켤 때까지 기다리는 중…
 
 macos.copy.settingsprereqpermissions = 권한도 허용해야 합니다 →
 
@@ -522,7 +522,7 @@ macos.copy.setupopenthejournalapptocontinue = 계속하려면 저널 앱을 여�
 
 macos.copy.setupscreenandcomputersound = 화면과 컴퓨터 소리
 
-macos.copy.setupscreenexplainer = 화면과 화면의 컴퓨터 소리가 내 저널에 들어가며, 사용하는 앱과 그 창 제목도 함께 들어갑니다. 직접 켤 때까지는 꺼져 있습니다.
+macos.copy.setupscreenexplainer = 화면과 컴퓨터 소리가 내 저널에 들어가며, 사용하는 앱과 그 창 제목도 함께 들어갑니다. 직접 켤 때까지는 꺼져 있습니다.
 
 macos.copy.setupscreenheadline = 화면과 컴퓨터 소리 공유
 
@@ -584,7 +584,7 @@ macos.copy.sourcesbrowserneedsextupdate = 확장 프로그램 업데이트 필�
 
 macos.copy.sourcesbrowsernewerextension = 한 브라우저의 solstone 확장 프로그램에 더 새로운 solstone 앱이 필요합니다. 업데이트 화면을 확인하세요.
 
-macos.copy.sourcesbrowserpaused = solstone 앱의 나머지 부분과 함께 일시 중지되었습니다. 단, solstone 확장 프로그램이 계속하도록 설정되어 있으면 예외입니다. 일시 중지해도 이미 받은 것은 보류되지 않습니다.
+macos.copy.sourcesbrowserpaused = solstone 앱의 나머지 부분과 함께 일시 중지되었습니다. 단, solstone 확장 프로그램이 계속 작동하도록 설정되어 있으면 예외입니다. 일시 중지해도 이미 받은 것은 보류되지 않습니다.
 
 macos.copy.sourcesbrowserregistrationbroken = 브라우저가 이 mac에서 solstone 앱을 찾을 수 없습니다.
 
@@ -630,7 +630,7 @@ macos.copy.sourcessegmentsexplainer = 여기에서 켠 화면과 오디오는 5�
 
 macos.copy.sourcesunavailable = 켠 소스가 시작되지 않았습니다
 
-macos.copy.sourcesunavailablereason = 다른 앱이 장치를 사용 중이거나 장치 연결이 빠져 있을 수 있습니다.
+macos.copy.sourcesunavailablereason = 다른 앱이 기기를 사용 중이거나 연결이 빠져 있을 수 있습니다.
 
 macos.copy.stepof = { $m }단계 중 { $n }단계
 
@@ -808,7 +808,7 @@ macos.desktopstatuspane.nothingwaitingtosync = 동기화 대기 중인 항목 �
 
 macos.desktopstatuspane.onthisdevice = 이 기기에 있음
 
-macos.desktopstatuspane.remove = { $value0 } 항목을{ $slot0 }제거하시겠습니까?
+macos.desktopstatuspane.remove = { $value0 } 항목을{ $slot0 }삭제하시겠습니까?
 
 macos.desktopstatuspane.status = 상태
 
@@ -852,7 +852,7 @@ macos.folders.chooseatleastone = 가져올 종류를 하나 이상 선택하세�
 
 macos.folders.choosefolder = 폴더 선택
 
-macos.folders.cloud.confirmbody.icloud = 이 옵션을 켜면 내용이 들어올 가능성이 있는 파일만 다운로드합니다. 조건에 맞는 것은 내 저널에 들어가고, 다운로드한 사본은 그 뒤 이 mac에서 모두 삭제됩니다. 파일은 변경 없이 iCloud에 남습니다. 저전력 모드이거나 잠자기 상태이거나 데이터 통신 연결 또는 데이터 절약 연결을 사용하는 동안에는 다운로드가 대기합니다.
+macos.folders.cloud.confirmbody.icloud = 이 옵션을 켜면 내용이 들어올 가능성이 있는 파일만 다운로드합니다. 조건에 맞는 것은 내 저널에 들어가고, 다운로드한 각 사본은 그 뒤 이 mac에서 삭제됩니다. 파일은 변경 없이 iCloud에 남습니다. 저전력 모드이거나 잠자기 상태이거나 데이터 통신 연결 또는 데이터 절약 연결을 사용하는 동안에는 다운로드가 대기합니다.
 
 macos.folders.cloud.confirmbody.storage = 이 옵션을 켜면 내용이 들어올 가능성이 있는 파일만 다운로드합니다. 조건에 맞는 것은 내 저널에 들어가고, 다운로드한 사본은 저장소 앱이 그 사본을 지워 공간을 확보할 때까지 이 mac에 남습니다. 파일은 변경 없이 클라우드 저장소에 남습니다. 저전력 모드이거나 잠자기 상태이거나 데이터 통신 연결 또는 데이터 절약 연결을 사용하는 동안에는 다운로드가 대기합니다.
 
@@ -894,7 +894,7 @@ macos.folders.cloud.offnote.icloud = iCloud에만 저장된 파일의 내용은 
 
 macos.folders.cloud.offnote.storage = 클라우드 저장소에만 저장된 파일의 내용은 이 옵션을 켜거나 이 mac에서 파일을 열 때까지 들어올 수 없습니다.
 
-macos.folders.cloud.onnote.icloud = 내용이 들어올 가능성이 있는 파일만 다운로드합니다. 조건에 맞는 것은 내 저널에 들어가고, 다운로드한 사본은 그 뒤 이 mac에서 모두 삭제됩니다.
+macos.folders.cloud.onnote.icloud = 내용이 들어올 가능성이 있는 파일만 다운로드합니다. 조건에 맞는 것은 내 저널에 들어가고, 다운로드한 각 사본은 그 뒤 이 mac에서 삭제됩니다.
 
 macos.folders.cloud.onnote.storage = 내용이 들어올 가능성이 있는 파일만 다운로드합니다. 조건에 맞는 것은 내 저널에 들어가고, 다운로드한 사본은 저장소 앱이 그 사본을 지워 공간을 확보할 때까지 이 mac에 남습니다.
 
@@ -1155,7 +1155,7 @@ macos.folders.previewmetaonly = { $count ->
 }
 
 macos.folders.previewspan = { $count ->
-   *[other] 항목 { $count }개 · { $start } ~ { $end }
+   *[other] 항목 { $count }개 · { $start }~{ $end }
 }
 
 macos.folders.previewzero = 선택한 기존 항목 0개
