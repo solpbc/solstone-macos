@@ -424,8 +424,6 @@ macos.copy.on = เปิดอยู่ · { $host }
 
 macos.copy.pairingdisconnectconfirm = ตัดการเชื่อมต่อ mac เครื่องนี้จาก journal ของคุณไหม? journal ของคุณจะเก็บทุกอย่างไว้ คุณจับคู่ใหม่ได้ทุกเมื่อ
 
-macos.copy.pairingnotentitledrecovery = จับคู่ journal ของคุณแล้ว แต่ไม่มีแพ็กเกจแบบชำระเงิน จึงซิงก์ผ่านอินเทอร์เน็ตไม่ได้ คุณยังเชื่อมต่อโดยตรงได้แม้ไม่มีแพ็กเกจ เมื่อเชื่อมต่อกับ journal ของคุณได้
-
 macos.copy.pairingsavefailed = จับคู่สำเร็จ แต่ mac เครื่องนี้บันทึกการจับคู่ไม่ได้ ลองอีกครั้ง
 
 macos.copy.permissionsopenaction = เปิดการตั้งค่าสิทธิ์ →
@@ -1983,8 +1981,6 @@ macos.settings.grantaccesstoseeopenapps = ให้สิทธิ์เพื�
 
 macos.settings.hidewindowswhosetitlecontainsthesekeywords = ซ่อนหน้าต่างที่มีคำเหล่านี้ในชื่อ
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = สถานะไอคอน
 
 macos.settings.ifitconnectsagainitcomesback = หากเชื่อมต่ออีกครั้ง จะกลับมาใช้ค่าเริ่มต้น หากต้องการให้ปิดไว้ ให้ปิดโดยตรง
@@ -2086,8 +2082,6 @@ macos.settings.safari = Safari
 macos.settings.segmentsarekeptonthismacuntil = ช่วงจะเก็บไว้บน mac เครื่องนี้จนกว่า journal ของคุณจะกลับมา
 
 macos.settings.setupguidesolstoneappinstall = คู่มือการตั้งค่า: solstone.app/install
-
-macos.settings.setupthepaidplan = ตั้งค่าแพ็กเกจแบบชำระเงิน ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = ปิดเสียงเพลงพื้นหลังเมื่อไม่มีคนพูด
 

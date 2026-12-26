@@ -374,8 +374,6 @@ macos.copy.on = attivo · { $host }
 
 macos.copy.pairingdisconnectconfirm = vuoi disconnettere questo mac dal tuo diario? il tuo diario tiene tutto. puoi abbinarlo di nuovo in qualsiasi momento.
 
-macos.copy.pairingnotentitledrecovery = il tuo diario è abbinato, ma non è nel piano a pagamento, quindi non può sincronizzare via internet. puoi ancora connetterti direttamente, senza il piano, ogni volta che il tuo diario è raggiungibile.
-
 macos.copy.pairingsavefailed = l'abbinamento è riuscito, ma non è stato possibile salvarlo su questo mac. riprova.
 
 macos.copy.permissionsopenaction = apri i permessi →
@@ -1568,8 +1566,6 @@ macos.settings.grantaccesstoseeopenapps = concedi l'accesso per vedere le app ap
 
 macos.settings.hidewindowswhosetitlecontainsthesekeywords = nascondi le finestre il cui titolo contiene queste parole chiave.
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = stati dell'icona
 
 macos.settings.ifitconnectsagainitcomesback = se il microfono si riconnette, torna all'impostazione predefinita. per lasciarlo disattivato, disattivalo invece di rimuoverlo.
@@ -1671,8 +1667,6 @@ macos.settings.safari = Safari
 macos.settings.segmentsarekeptonthismacuntil = i segmenti restano su questo mac finché il tuo diario non torna disponibile
 
 macos.settings.setupguidesolstoneappinstall = guida alla configurazione iniziale: solstone.app/install
-
-macos.settings.setupthepaidplan = configura il piano a pagamento ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = silenzia la musica di sottofondo quando non parla nessuno
 

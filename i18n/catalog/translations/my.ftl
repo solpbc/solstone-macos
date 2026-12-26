@@ -282,8 +282,6 @@ macos.copy.on = ဖွင့်ထား · { $host }
 
 macos.copy.pairingdisconnectconfirm = ဤ mac ကို ဂျာနယ်မှ ဖြုတ်မည်လား။ ဂျာနယ်က အားလုံးကို ဆက်သိမ်းထားမည်။ အချိန်မရွေး ပြန်တွဲချိတ်နိုင်သည်။
 
-macos.copy.pairingnotentitledrecovery = ဂျာနယ်ကို တွဲချိတ်ထားသော်လည်း အခပေးအစီအစဉ် မရှိသဖြင့် အင်တာနက်မှ ထပ်တူညှိမရပါ။ ဂျာနယ်ကို ဆက်သွယ်နိုင်ချိန်တိုင်း အစီအစဉ်မရှိဘဲ တိုက်ရိုက် ချိတ်ဆက်နိုင်ဆဲဖြစ်သည်။
-
 macos.copy.pairingsavefailed = တွဲချိတ်ပြီးပြီ၊ ဤ mac တွင် သိမ်းမရပါ။ ထပ်စမ်းပါ။
 
 macos.copy.permissionsopenaction = စနစ်ခွင့်ပြုချက်များ ဖွင့် →
@@ -1310,8 +1308,6 @@ macos.settings.grantaccesstoseeopenapps = ဖွင့်ထားသည့် �
 
 macos.settings.hidewindowswhosetitlecontainsthesekeywords = ဤစကားလုံးများ ပါသည့် ခေါင်းစဉ်ရှိ ဝင်းဒိုးများကို ဝှက်ထားပါ။
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = အိုင်ကွန် အခြေအနေများ
 
 macos.settings.ifitconnectsagainitcomesback = ပြန်ချိတ်ဆက်ပါက မူလဆက်တင်နှင့် ပြန်ပေါ်မည်။ ဆက်ပိတ်ထားလိုလျှင် ဖယ်ရှားမည့်အစား ပိတ်ပါ။
@@ -1413,8 +1409,6 @@ macos.settings.safari = Safari
 macos.settings.segmentsarekeptonthismacuntil = ဂျာနယ် ပြန်မရမချင်း အပိုင်းများကို ဤ mac ပေါ်တွင် သိမ်းထားသည်
 
 macos.settings.setupguidesolstoneappinstall = ကနဦး စီစဉ်သတ်မှတ်ရန် လမ်းညွှန်: solstone.app/install
-
-macos.settings.setupthepaidplan = အခပေးအစီအစဉ် သတ်မှတ် ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = စကားပြောသူ မရှိချိန် နောက်ခံတေးဂီတကို အသံပိတ်သည်
 

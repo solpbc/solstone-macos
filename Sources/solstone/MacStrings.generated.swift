@@ -1159,8 +1159,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_copy_pairingnotentitledrecovery() -> String {
-        render("m6d61636f732e636f70792e70616972696e676e6f74656e7469746c65647265636f76657279", [])
+    static func macos_copy_pairingjournalupdate() -> String {
+        render("m6d61636f732e636f70792e70616972696e676a6f75726e616c757064617465", [])
     }
 
     @usableFromInline
@@ -7494,11 +7494,6 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_settings_httpslinksolstoneapp() -> String {
-        render("m6d61636f732e73657474696e67732e68747470736c696e6b736f6c73746f6e65617070", [])
-    }
-
-    @usableFromInline
     static func macos_settings_iconstates() -> String {
         render("m6d61636f732e73657474696e67732e69636f6e737461746573", [])
     }
@@ -7811,11 +7806,6 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_settings_setupguidesolstoneappinstall() -> String {
         render("m6d61636f732e73657474696e67732e73657475706775696465736f6c73746f6e65617070696e7374616c6c", [])
-    }
-
-    @usableFromInline
-    static func macos_settings_setupthepaidplan() -> String {
-        render("m6d61636f732e73657474696e67732e736574757074686570616964706c616e", [])
     }
 
     @usableFromInline

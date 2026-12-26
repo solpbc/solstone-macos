@@ -300,8 +300,6 @@ macos.copy.on = オン · { $host }
 
 macos.copy.pairingdisconnectconfirm = このmacとジャーナルの接続を解除しますか？ ジャーナルにはすべて残ります。いつでももう一度ペアリングできます。
 
-macos.copy.pairingnotentitledrecovery = ジャーナルはペアリング済みですが、有料プランではないため、インターネット経由では同期できません。ジャーナルに接続できるときは、プランなしでも直接接続できます。
-
 macos.copy.pairingsavefailed = ペアリングはできましたが、このmacに保存できませんでした。もう一度お試しください。
 
 macos.copy.permissionsopenaction = 権限画面を開く →
@@ -1514,8 +1512,6 @@ macos.settings.history = 履歴
 
 macos.settings.historyisntreadyinthisjournalyet = 履歴は、このジャーナルではまだ準備ができていません。
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = アイコンの状態
 
 macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = iPhoneミラーリングがオンの場合、macosはiphoneからのアラートもミラーリングすることがあります。
@@ -1641,8 +1637,6 @@ macos.settings.segmentsarekeptonthismacuntil = 区間は、ジャーナルが戻
 macos.settings.sendtestnotification = テスト通知を送信
 
 macos.settings.setupguidesolstoneappinstall = セットアップガイド: solstone.app/install
-
-macos.settings.setupthepaidplan = 有料プランを設定 ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = 誰も話していないときのBGMを無音にします
 

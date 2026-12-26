@@ -92,7 +92,7 @@ struct SettingsViewTests {
         #expect(journalConnectionRecoveryAction(for: .unreachable(nil)) == .coalescedReconnect)
         #expect(journalConnectionRecoveryAction(for: .unreachable("timeout")) == .coalescedReconnect)
         #expect(journalConnectionRecoveryAction(for: .loopbackUnavailable) == .coalescedReconnect)
-        #expect(journalConnectionRecoveryAction(for: .notEntitled) == .paidPlan)
+        #expect(journalConnectionRecoveryAction(for: .notEntitled) == .none)
         #expect(journalConnectionRecoveryAction(for: .revoked) == .retryRevokedRetirement)
         #expect(journalConnectionRecoveryAction(for: .mismatch) == .mismatchFreshLinkAndSupport)
         #expect(journalConnectionRecoveryAction(for: .notServing) == .none)
@@ -136,8 +136,7 @@ struct SettingsViewTests {
             hasPersistedPairing: true,
             isTunnelManaged: true
         )
-        #expect(notEntitled.caption != nil)
-        #expect(notEntitled.caption == "your journal is paired, but it isn't on the paid plan, so it can't sync over the internet. you can still reach it directly, without the plan, whenever your journal is reachable.")
+        #expect(notEntitled.caption == UICopy.PAIRING_NOTENTITLED_RECOVERY)
 
         let noRoute = TunnelLifecycleOwner.reduceConnectionVerdict(
             state: .disconnected,
@@ -295,7 +294,6 @@ struct SettingsViewTests {
 
         let allRecoveryIDs: Set<String> = [
             AXID.Settings.Service.pairingRetry,
-            AXID.Settings.Service.pairingPaidPlanLink,
             AXID.Settings.Service.pairingMismatchFreshLink,
             AXID.Settings.Service.pairingMismatchSupport
         ]
@@ -308,7 +306,7 @@ struct SettingsViewTests {
             .filter { allRecoveryIDs.contains($0.identifier) }
         #expect(configuredRecoveryNodes.isEmpty)
 
-        // 2. Mismatch: exactly 2 mismatch recovery controls (freshLink, support) and 0 retry/paidPlan
+        // 2. Mismatch: exactly 2 mismatch recovery controls (freshLink, support) and no retry
         let mismatchView = SettingsView(
             appState: configuredApp,
             updateController: updateController,
@@ -324,7 +322,6 @@ struct SettingsViewTests {
             #expect(mismatchIDs.contains(AXID.Settings.Service.pairingMismatchFreshLink))
             #expect(mismatchIDs.contains(AXID.Settings.Service.pairingMismatchSupport))
             #expect(!mismatchIDs.contains(AXID.Settings.Service.pairingRetry))
-            #expect(!mismatchIDs.contains(AXID.Settings.Service.pairingPaidPlanLink))
         }
 
         // 3. Nested re-link: no duplicate recovery controls
@@ -366,7 +363,7 @@ struct SettingsViewTests {
         #expect(pairingTruthSection.contains(targetIdentifier))
     }
 
-    @Test @MainActor func openerRefusalAndSuccessIsolation() {
+    @Test @MainActor func supportOpenerHandlesRefusalAndSuccess() {
         final class OpenResultBox: @unchecked Sendable {
             var result = false
         }
@@ -391,17 +388,6 @@ struct SettingsViewTests {
             }
         )
 
-        // Test entitlement opener failure
-        box.result = false
-        let entFailResult = settings.openEntitlementURL()
-        #expect(!entFailResult)
-        #expect(openedURLs.last?.absoluteString == "https://link.solstone.app")
-
-        // Test entitlement opener success
-        box.result = true
-        let entSuccessResult = settings.openEntitlementURL()
-        #expect(entSuccessResult)
-
         // Test support mailto failure
         box.result = false
         let supFailResult = settings.openSupportMailto()
@@ -412,36 +398,6 @@ struct SettingsViewTests {
         box.result = true
         let supSuccessResult = settings.openSupportMailto()
         #expect(supSuccessResult)
-
-        // Test isolation: openEntitlementURL success does not clear supportOpenFailed
-        let supportFailedSettings = SettingsView(
-            appState: appState,
-            updateController: updateController,
-            openURL: { _ in true },
-            initialEntitlementOpenFailed: false,
-            initialSupportOpenFailed: true
-        )
-        #expect(supportFailedSettings.supportOpenFailed)
-        #expect(!supportFailedSettings.entitlementOpenFailed)
-        let entSucceeded = supportFailedSettings.openEntitlementURL()
-        #expect(entSucceeded)
-        #expect(supportFailedSettings.supportOpenFailed)
-        #expect(!supportFailedSettings.entitlementOpenFailed)
-
-        // Test isolation: openSupportMailto success does not clear entitlementOpenFailed
-        let entFailedSettings = SettingsView(
-            appState: appState,
-            updateController: updateController,
-            openURL: { _ in true },
-            initialEntitlementOpenFailed: true,
-            initialSupportOpenFailed: false
-        )
-        #expect(entFailedSettings.entitlementOpenFailed)
-        #expect(!entFailedSettings.supportOpenFailed)
-        let supSucceeded = entFailedSettings.openSupportMailto()
-        #expect(supSucceeded)
-        #expect(entFailedSettings.entitlementOpenFailed)
-        #expect(!entFailedSettings.supportOpenFailed)
     }
 
     @Test @MainActor func acceptedOrdinaryPairingLinkRevealsPairField() throws {

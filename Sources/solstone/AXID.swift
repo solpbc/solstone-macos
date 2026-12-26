@@ -416,7 +416,6 @@ enum AXID {
 
             static let pairingFlowState = "settings.service.pairing.flow.state"
             static let pairingFailureState = "settings.service.pairing.failure.state"
-            static let pairingPaidPlanLink = "settings.service.pairing.paidPlanLink"
             static let pairingDisconnectConfirm = "settings.service.pairing.disconnectConfirm"
             static let pairingDisconnectCancel = "settings.service.pairing.disconnectCancel"
             static let pairingMarkConfirm = "settings.service.pairing.markConfirm"

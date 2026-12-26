@@ -300,8 +300,6 @@ macos.copy.on = aktif · { $host }
 
 macos.copy.pairingdisconnectconfirm = putuskan koneksi mac ini dari jurnal Anda? jurnal Anda menyimpan semuanya. Anda dapat memasangkannya lagi kapan saja.
 
-macos.copy.pairingnotentitledrecovery = jurnal Anda sudah dipasangkan, tetapi tidak berada di paket berbayar, jadi tidak dapat disinkronkan melalui internet. Anda tetap dapat terhubung ke jurnal Anda secara langsung, tanpa paket tersebut, kapan pun jurnal Anda dapat dijangkau.
-
 macos.copy.pairingsavefailed = pemasangan berhasil, tetapi mac ini tidak dapat menyimpannya. coba lagi.
 
 macos.copy.permissionsopenaction = buka izin →
@@ -1516,8 +1514,6 @@ macos.settings.history = riwayat
 
 macos.settings.historyisntreadyinthisjournalyet = riwayat belum siap di jurnal ini.
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = status ikon
 
 macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = jika Pencerminan iPhone aktif, macos mungkin juga mencerminkan peringatan dari iPhone Anda.
@@ -1643,8 +1639,6 @@ macos.settings.segmentsarekeptonthismacuntil = segmen disimpan di mac ini sampai
 macos.settings.sendtestnotification = kirim notifikasi uji
 
 macos.settings.setupguidesolstoneappinstall = panduan penyiapan: solstone.app/install
-
-macos.settings.setupthepaidplan = siapkan paket berbayar ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = membisukan musik latar saat tidak ada yang berbicara
 

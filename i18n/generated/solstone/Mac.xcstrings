@@ -17348,72 +17348,72 @@
         }
       }
     },
-    "m6d61636f732e636f70792e70616972696e676e6f74656e7469746c65647265636f76657279": {
+    "m6d61636f732e636f70792e70616972696e676a6f75726e616c757064617465": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dein Journal ist gekoppelt. ohne den kostenpflichtigen Plan ist kein Abgleich über das Internet möglich. du kannst weiterhin eine direkte Verbindung herstellen, wann immer dein Journal erreichbar ist."
+            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal is paired, but it isn't on the paid plan, so it can't sync over the internet. you can still reach it directly, without the plan, whenever your journal is reachable."
+            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "tu diario está vinculado, pero sin el plan de pago no puede sincronizar por internet. sin el plan, todavía puedes conectarte directamente cuando tu diario esté accesible."
+            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ton journal est associé. sans abonnement payant, il ne peut pas se synchroniser par internet. tu peux toujours le joindre directement, sans abonnement, quand il est joignable."
+            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके जर्नल से जोड़ी बनी है, लेकिन भुगतान वाला प्लान चालू नहीं है, इसलिए इंटरनेट से सिंक नहीं हो सकता। जब भी आपका जर्नल पहुँच में हो, आप बिना प्लान के सीधे उस तक पहुँच सकते हैं।"
+            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "il tuo diario è abbinato, ma non è nel piano a pagamento, quindi non può sincronizzare via internet. puoi ancora connetterti direttamente, senza il piano, ogni volta che il tuo diario è raggiungibile."
+            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဂျာနယ်ကို တွဲချိတ်ထားသော်လည်း အခပေးအစီအစဉ် မရှိသဖြင့် အင်တာနက်မှ ထပ်တူညှိမရပါ။ ဂျာနယ်ကို ဆက်သွယ်နိုင်ချိန်တိုင်း အစီအစဉ်မရှိဘဲ တိုက်ရိုက် ချိတ်ဆက်နိုင်ဆဲဖြစ်သည်။"
+            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "o seu diário está pareado, mas não está no plano pago, então não consegue sincronizar pela internet. você ainda pode conectar a ele diretamente, sem o plano, sempre que o seu diário estiver acessível."
+            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ జర్నల్ పెయిర్ అయింది. చెల్లింపు ప్లాన్ లేకపోవడంతో ఇంటర్నెట్ ద్వారా సింక్ చేయడం సాధ్యం కాదు. మీ జర్నల్ అందుబాటులో ఉన్నప్పుడు ప్లాన్ లేకుండానే నేరుగా కనెక్ట్ అవ్వవచ్చు."
+            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "จับคู่ journal ของคุณแล้ว แต่ไม่มีแพ็กเกจแบบชำระเงิน จึงซิงก์ผ่านอินเทอร์เน็ตไม่ได้ คุณยังเชื่อมต่อโดยตรงได้แม้ไม่มีแพ็กเกจ เมื่อเชื่อมต่อกับ journal ของคุณได้"
+            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 journal 已配对，但不在付费方案中，所以无法通过互联网同步。只要你的 journal 能连上，你仍可以不使用该方案直接连上它。"
+            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
           }
         }
       }
@@ -138774,76 +138774,6 @@
         }
       }
     },
-    "m6d61636f732e73657474696e67732e68747470736c696e6b736f6c73746f6e65617070": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://link.solstone.app"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://link.solstone.app"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://link.solstone.app"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://link.solstone.app"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://link.solstone.app"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://link.solstone.app"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://link.solstone.app"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://link.solstone.app"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://link.solstone.app"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://link.solstone.app"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://link.solstone.app"
-          }
-        }
-      }
-    },
     "m6d61636f732e73657474696e67732e69636f6e737461746573": {
       "localizations": {
         "de": {
@@ -143250,76 +143180,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "设置指南：solstone.app/install"
-          }
-        }
-      }
-    },
-    "m6d61636f732e73657474696e67732e736574757074686570616964706c616e": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "bezahlten Tarif einrichten ↗"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "set up the paid plan ↗"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "configurar el plan de pago ↗"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "configurer l’abonnement payant ↗"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "भुगतान वाला प्लान सेट अप करें ↗"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "configura il piano a pagamento ↗"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "အခပေးအစီအစဉ် သတ်မှတ် ↗"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "configurar o plano pago ↗"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "చెల్లించే ప్లాన్‌ను సెటప్ చేయండి ↗"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ตั้งค่าแพ็กเกจแบบชำระเงิน ↗"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设置付费方案 ↗"
           }
         }
       }

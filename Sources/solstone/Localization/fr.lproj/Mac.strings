@@ -434,8 +434,8 @@
 	<string>activé · ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f70792e70616972696e67646973636f6e6e656374636f6e6669726d</key>
 	<string>déconnecter ce mac de ton journal ? ton journal garde tout. tu peux refaire l’association à tout moment.</string>
-	<key>m6d61636f732e636f70792e70616972696e676e6f74656e7469746c65647265636f76657279</key>
-	<string>ton journal est associé. sans abonnement payant, il ne peut pas se synchroniser par internet. tu peux toujours le joindre directement, sans abonnement, quand il est joignable.</string>
+	<key>m6d61636f732e636f70792e70616972696e676a6f75726e616c757064617465</key>
+	<string>this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on.</string>
 	<key>m6d61636f732e636f70792e70616972696e67736176656661696c6564</key>
 	<string>l’association a réussi, mais ce mac n’a pas pu l’enregistrer. réessaie.</string>
 	<key>m6d61636f732e636f70792e7065726d697373696f6e736f70656e616374696f6e</key>
@@ -2706,8 +2706,6 @@
 	<string>historique</string>
 	<key>m6d61636f732e73657474696e67732e686973746f727969736e747265616479696e746869736a6f75726e616c796574</key>
 	<string>l’historique n’est pas encore prêt dans ce journal.</string>
-	<key>m6d61636f732e73657474696e67732e68747470736c696e6b736f6c73746f6e65617070</key>
-	<string>https://link.solstone.app</string>
 	<key>m6d61636f732e73657474696e67732e69636f6e737461746573</key>
 	<string>états de l’icône</string>
 	<key>m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65</key>
@@ -2834,8 +2832,6 @@
 	<string>envoyer une notification de test</string>
 	<key>m6d61636f732e73657474696e67732e73657475706775696465736f6c73746f6e65617070696e7374616c6c</key>
 	<string>guide de configuration : solstone.app/install</string>
-	<key>m6d61636f732e73657474696e67732e736574757074686570616964706c616e</key>
-	<string>configurer l’abonnement payant ↗</string>
 	<key>m6d61636f732e73657474696e67732e73696c656e6365736261636b67726f756e646d757369637768656e6e6f626f64797374616c6b696e67</key>
 	<string>coupe la musique de fond quand personne ne parle</string>
 	<key>m6d61636f732e73657474696e67732e73746f706c656176696e676f7574</key>

@@ -1,0 +1,16 @@
+{
+  "description": "How to restore internet sync for a paired Mac.",
+  "context": "Shown below the internet sync error. Update the journal on the computer running it, not the Mac app. Match the network view and private network option names in the journal.",
+  "surfaces": [
+    "copy"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 177,
+  "source_revision": "786f1fbb6f1e9c959565e506fa4d5d5bb277b6acc32d1963b3e764a2946d5158",
+  "risk": "routine",
+  "auto_merge": true
+}

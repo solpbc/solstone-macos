@@ -113,7 +113,6 @@ enum JournalConnectionRecoveryAction: Equatable {
     case none
     case reevaluatePairing
     case coalescedReconnect
-    case paidPlan
     case retryRevokedRetirement
     case mismatchFreshLinkAndSupport
 }
@@ -125,13 +124,11 @@ func journalConnectionRecoveryAction(for cause: JournalConnectionFailureCause?) 
         return .reevaluatePairing
     case .unreachable, .loopbackUnavailable:
         return .coalescedReconnect
-    case .notEntitled:
-        return .paidPlan
     case .revoked:
         return .retryRevokedRetirement
     case .mismatch:
         return .mismatchFreshLinkAndSupport
-    case .notServing:
+    case .notEntitled, .notServing:
         return .none
     }
 }
@@ -266,7 +263,6 @@ struct SettingsView: View {
     @State var relinkNeedsPairingLink = false
     @State var showPairingFlow = false
     @State var replacementConfirmationPresented = false
-    @State var entitlementOpenFailed = false
     @State var supportOpenFailed = false
 
     let localIdentityFetch: @MainActor @Sendable (String) async -> JournalIdentityResolution
@@ -323,8 +319,6 @@ struct SettingsView: View {
         logExportChooseSaveURL: @escaping @MainActor (LogExportDocument) -> URL? = { _ in
             presentLogExportSavePanel()
         },
-        initialEntitlementOpenFailed: Bool = false,
-        initialSupportOpenFailed: Bool = false,
         initialPairingMismatch: Bool = false
     ) {
         self.appState = appState
@@ -355,8 +349,6 @@ struct SettingsView: View {
         self._localOnDiskDiscoveryPath = State(initialValue: initialLocalOnDiskDiscoveryPath)
         self._localDiscoveryCompleted = State(initialValue: initialLocalDiscoveryCompleted)
         self._showPairingFlow = State(initialValue: initialShowPairingFlow)
-        self._entitlementOpenFailed = State(initialValue: initialEntitlementOpenFailed)
-        self._supportOpenFailed = State(initialValue: initialSupportOpenFailed)
         self._pairingMismatch = State(initialValue: initialPairingMismatch)
     }
 
@@ -1835,6 +1827,8 @@ struct SettingsView: View {
                             Text(caption)
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
+                                .lineLimit(nil)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                         configuredJournalRecoveryRow(for: presentation.failureCause)
                     }
@@ -2726,21 +2720,6 @@ struct SettingsView: View {
     }
 
     @discardableResult
-    func openEntitlementURL() -> Bool {
-        guard let url = URL(string: "https://link.solstone.app") else {
-            entitlementOpenFailed = true
-            return false
-        }
-        if openURL(url) {
-            entitlementOpenFailed = false
-            return true
-        } else {
-            entitlementOpenFailed = true
-            return false
-        }
-    }
-
-    @discardableResult
     func openSupportMailto() -> Bool {
         guard let url = URL(string: "mailto:support@solstone.app") else {
             supportOpenFailed = true
@@ -2785,19 +2764,6 @@ struct SettingsView: View {
             }
             .disabled(pairingIsBusy)
             .accessibilityIdentifier(AXID.Settings.Service.pairingRetry)
-        case .paidPlan:
-            Button(MacStrings.macos_settings_setupthepaidplan()) {
-                openEntitlementURL()
-            }
-            .font(.caption)
-            .accessibilityIdentifier(AXID.Settings.Service.pairingPaidPlanLink)
-
-            if entitlementOpenFailed {
-                Text(MacStrings.macos_settings_httpslinksolstoneapp())
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .textSelection(.enabled)
-            }
         }
     }
 
@@ -2870,20 +2836,8 @@ struct SettingsView: View {
                 Text(caption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-            }
-            if presentation.failureCause == .notEntitled {
-                Button(MacStrings.macos_settings_setupthepaidplan()) {
-                    openEntitlementURL()
-                }
-                .font(.caption)
-                .accessibilityIdentifier(AXID.Settings.Service.pairingPaidPlanLink)
-
-                if entitlementOpenFailed {
-                    Text(MacStrings.macos_settings_httpslinksolstoneapp())
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .textSelection(.enabled)
-                }
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }

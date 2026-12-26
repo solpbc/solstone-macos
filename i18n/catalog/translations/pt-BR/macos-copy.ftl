@@ -308,8 +308,6 @@ macos.copy.on = ativado · { $host }
 
 macos.copy.pairingdisconnectconfirm = desconectar este mac do seu diário? o seu diário mantém tudo. você pode parear de novo quando quiser.
 
-macos.copy.pairingnotentitledrecovery = o seu diário está pareado, mas não está no plano pago, então não consegue sincronizar pela internet. você ainda pode conectar a ele diretamente, sem o plano, sempre que o seu diário estiver acessível.
-
 macos.copy.pairingsavefailed = o pareamento funcionou, mas este mac não conseguiu salvá-lo. tente novamente.
 
 macos.copy.permissionsopenaction = abrir permissões →
@@ -1520,8 +1518,6 @@ macos.settings.history = histórico
 
 macos.settings.historyisntreadyinthisjournalyet = o histórico ainda não está pronto neste diário.
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = estados do ícone
 
 macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = se o Espelhamento do iPhone estiver ativado, o macos também pode espelhar alertas do seu iPhone.
@@ -1647,8 +1643,6 @@ macos.settings.segmentsarekeptonthismacuntil = os segmentos ficam neste mac até
 macos.settings.sendtestnotification = enviar notificação de teste
 
 macos.settings.setupguidesolstoneappinstall = guia de configuração: solstone.app/install
-
-macos.settings.setupthepaidplan = configurar o plano pago ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = silencia a música de fundo quando ninguém está falando
 

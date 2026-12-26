@@ -282,8 +282,6 @@ macos.copy.on = ఆన్ · { $host }
 
 macos.copy.pairingdisconnectconfirm = ఈ mac‌ను మీ జర్నల్ నుండి డిస్‌కనెక్ట్ చేయాలా? మీ జర్నల్ అంతా ఉంచుకుంటుంది. మీరు ఎప్పుడైనా మళ్ళీ పెయిరింగ్ చేయవచ్చు.
 
-macos.copy.pairingnotentitledrecovery = మీ జర్నల్ పెయిర్ అయింది. చెల్లింపు ప్లాన్ లేకపోవడంతో ఇంటర్నెట్ ద్వారా సింక్ చేయడం సాధ్యం కాదు. మీ జర్నల్ అందుబాటులో ఉన్నప్పుడు ప్లాన్ లేకుండానే నేరుగా కనెక్ట్ అవ్వవచ్చు.
-
 macos.copy.pairingsavefailed = పెయిరింగ్ పని చేసింది, కానీ ఈ mac దాన్ని సేవ్ చేయలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
 
 macos.copy.permissionsopenaction = అనుమతులు తెరవండి →
@@ -1310,8 +1308,6 @@ macos.settings.grantaccesstoseeopenapps = తెరిచి ఉన్న యా
 
 macos.settings.hidewindowswhosetitlecontainsthesekeywords = టైటిల్‌లో ఈ కీవర్డ్‌లు ఉన్న విండోలను దాచండి.
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = ఐకాన్ స్థితులు
 
 macos.settings.ifitconnectsagainitcomesback = మైక్రోఫోన్ మళ్ళీ కనెక్ట్ అయితే డిఫాల్ట్ సెట్టింగ్‌తో తిరిగి వస్తుంది. ఆఫ్‌లోనే ఉంచాలంటే తీసివేయకుండా ఆఫ్ చేయండి.
@@ -1413,8 +1409,6 @@ macos.settings.safari = Safari
 macos.settings.segmentsarekeptonthismacuntil = మీ జర్నల్ తిరిగి వచ్చే వరకు సెగ్మెంట్‌లు ఈ mac‌లో ఉంచబడతాయి
 
 macos.settings.setupguidesolstoneappinstall = సెటప్ గైడ్: solstone.app/install
-
-macos.settings.setupthepaidplan = చెల్లించే ప్లాన్‌ను సెటప్ చేయండి ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = ఎవరూ మాట్లాడనప్పుడు బ్యాక్‌గ్రౌండ్ సంగీతాన్ని నిశ్శబ్దం చేస్తుంది
 

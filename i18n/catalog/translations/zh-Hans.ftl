@@ -282,8 +282,6 @@ macos.copy.on = 开 · { $host }
 
 macos.copy.pairingdisconnectconfirm = 断开这台 mac 与你的 journal 的连接？你的 journal 会留着全部内容。你可以随时再配对。
 
-macos.copy.pairingnotentitledrecovery = 你的 journal 已配对，但不在付费方案中，所以无法通过互联网同步。只要你的 journal 能连上，你仍可以不使用该方案直接连上它。
-
 macos.copy.pairingsavefailed = 配对成功了，但这台 mac 未能保存这次配对。重试。
 
 macos.copy.permissionsopenaction = 打开权限 →
@@ -1310,8 +1308,6 @@ macos.settings.grantaccesstoseeopenapps = 授予访问权限以查看已打开�
 
 macos.settings.hidewindowswhosetitlecontainsthesekeywords = 隐藏标题包含这些关键词的窗口。
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = 图标状态
 
 macos.settings.ifitconnectsagainitcomesback = 如果它再次连接，会恢复为默认设置。要让它保持关闭，改为关闭它。
@@ -1413,8 +1409,6 @@ macos.settings.safari = Safari
 macos.settings.segmentsarekeptonthismacuntil = 这些段会留在这台 mac 上，直到你的 journal 恢复连接。
 
 macos.settings.setupguidesolstoneappinstall = 设置指南：solstone.app/install
-
-macos.settings.setupthepaidplan = 设置付费方案 ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = 没有人说话时会静音背景音乐
 

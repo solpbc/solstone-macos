@@ -287,7 +287,7 @@ macos.copy.on = on · { $host }
 
 macos.copy.pairingdisconnectconfirm = disconnect this mac from your journal? your journal keeps everything. you can pair again anytime.
 
-macos.copy.pairingnotentitledrecovery = your journal is paired, but it isn't on the paid plan, so it can't sync over the internet. you can still reach it directly, without the plan, whenever your journal is reachable.
+macos.copy.pairingjournalupdate = this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on.
 
 macos.copy.pairingsavefailed = pairing worked, but this mac couldn't save it. try again.
 
@@ -1377,8 +1377,6 @@ macos.settings.historyisntreadyinthisjournalyet = history isn't ready in this jo
 
 macos.settings.hidewindowswhosetitlecontainsthesekeywords = hide windows whose title contains these keywords.
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = icon states
 
 macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = if iPhone Mirroring is on, macos may also mirror alerts from your iphone.
@@ -1493,8 +1491,6 @@ macos.settings.segmentsarekeptonthismacuntil = segments are kept on this mac unt
 
 macos.settings.sendtestnotification = send test notification
 macos.settings.setupguidesolstoneappinstall = setup guide: solstone.app/install
-
-macos.settings.setupthepaidplan = set up the paid plan ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = silences background music when nobody's talking
 

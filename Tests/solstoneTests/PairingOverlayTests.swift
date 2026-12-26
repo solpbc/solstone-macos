@@ -10,7 +10,7 @@ import Testing
 @Suite("Pairing overlay", .serialized)
 @MainActor
 struct PairingOverlayTests {
-    @Test func notEntitledRendersDistinctPairedButTierAttention() {
+    @Test func notEntitledShowsJournalUpdateWhilePaired() {
         let presentation = TunnelLifecycleOwner.reduceConnectionVerdict(
             state: .error(.notEntitled),
             presented: .offline,
@@ -18,7 +18,7 @@ struct PairingOverlayTests {
             isTunnelManaged: true
         )
 
-        #expect(presentation.message == "can't sync over the internet yet")
+        #expect(presentation.message == MacStrings.macos_app_cantsyncovertheinternetyet())
         #expect(presentation.caption == UICopy.PAIRING_NOTENTITLED_RECOVERY)
         #expect(presentation.severity == .attention)
         #expect(presentation.axToken == PairingConnectionAXState.notEntitled.axToken)

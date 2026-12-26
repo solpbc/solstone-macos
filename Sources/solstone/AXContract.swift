@@ -272,7 +272,6 @@ enum AXContract {
         AXID.Settings.Service.unknownJournalList,
         AXID.Settings.Service.pairingFlowState,
         AXID.Settings.Service.pairingFailureState,
-        AXID.Settings.Service.pairingPaidPlanLink,
         AXID.Settings.Service.pairingDisconnectConfirm,
         AXID.Settings.Service.pairingDisconnectCancel,
         AXID.Settings.Service.pairingMarkConfirm,

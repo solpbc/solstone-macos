@@ -300,8 +300,6 @@ macos.copy.on = 켜짐 · { $host }
 
 macos.copy.pairingdisconnectconfirm = 이 mac과 내 저널의 연결을 끊으시겠습니까? 내 저널은 모든 것을 보관합니다. 언제든 다시 페어링할 수 있습니다.
 
-macos.copy.pairingnotentitledrecovery = 내 저널이 페어링되었지만 유료 요금제를 사용하지 않아 인터넷으로 동기화할 수 없습니다. 요금제가 없어도 내 저널이 연결 가능한 상태라면 언제든 직접 연결할 수 있습니다.
-
 macos.copy.pairingsavefailed = 페어링되었지만 이 mac이 페어링을 저장하지 못했습니다. 다시 시도하세요.
 
 macos.copy.permissionsopenaction = 권한 화면 열기 →
@@ -1514,8 +1512,6 @@ macos.settings.history = 기록
 
 macos.settings.historyisntreadyinthisjournalyet = 이 저널에서는 기록이 아직 준비되지 않았습니다.
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = 아이콘 상태
 
 macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = iPhone 미러링이 켜져 있으면 macos가 iphone의 알림도 미러링할 수 있습니다.
@@ -1641,8 +1637,6 @@ macos.settings.segmentsarekeptonthismacuntil = 내 저널이 다시 연결될 �
 macos.settings.sendtestnotification = 테스트 알림 보내기
 
 macos.settings.setupguidesolstoneappinstall = 설정 안내: solstone.app/install
-
-macos.settings.setupthepaidplan = 유료 요금제 설정 ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = 말하는 사람이 없을 때 배경 음악을 무음 처리합니다
 

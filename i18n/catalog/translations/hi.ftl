@@ -282,8 +282,6 @@ macos.copy.on = चालू · { $host }
 
 macos.copy.pairingdisconnectconfirm = इस Mac को अपने जर्नल से डिस्कनेक्ट करें? आपका जर्नल सब कुछ रखता है। आप जब चाहें फिर जोड़ी बना सकते हैं।
 
-macos.copy.pairingnotentitledrecovery = आपके जर्नल से जोड़ी बनी है, लेकिन भुगतान वाला प्लान चालू नहीं है, इसलिए इंटरनेट से सिंक नहीं हो सकता। जब भी आपका जर्नल पहुँच में हो, आप बिना प्लान के सीधे उस तक पहुँच सकते हैं।
-
 macos.copy.pairingsavefailed = जोड़ी बन गई, लेकिन यह Mac उसे सहेज नहीं सका। फिर कोशिश करें।
 
 macos.copy.permissionsopenaction = अनुमतियाँ खोलें →
@@ -1310,8 +1308,6 @@ macos.settings.grantaccesstoseeopenapps = खुले ऐप देखने �
 
 macos.settings.hidewindowswhosetitlecontainsthesekeywords = ऐसी विंडो छिपाएँ जिनके शीर्षक में ये कीवर्ड हों।
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = आइकन की स्थितियाँ
 
 macos.settings.ifitconnectsagainitcomesback = यह फिर कनेक्ट हुआ तो अपनी डिफ़ॉल्ट सेटिंग के साथ लौटेगा। इसे बंद रखना हो तो स्विच बंद करें।
@@ -1413,8 +1409,6 @@ macos.settings.safari = Safari
 macos.settings.segmentsarekeptonthismacuntil = आपका जर्नल लौटने तक खंड इस Mac पर सहेजे रहते हैं
 
 macos.settings.setupguidesolstoneappinstall = सेटअप गाइड: solstone.app/install
-
-macos.settings.setupthepaidplan = भुगतान वाला प्लान सेट अप करें ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = कोई बोल नहीं रहा हो तो बैकग्राउंड संगीत बंद करता है
 

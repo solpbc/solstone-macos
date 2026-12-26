@@ -429,8 +429,6 @@ macos.copy.on = an · { $host }
 
 macos.copy.pairingdisconnectconfirm = diesen Mac von deinem Journal trennen? dein Journal behält alles. du kannst jederzeit wieder koppeln.
 
-macos.copy.pairingnotentitledrecovery = dein Journal ist gekoppelt. ohne den kostenpflichtigen Plan ist kein Abgleich über das Internet möglich. du kannst weiterhin eine direkte Verbindung herstellen, wann immer dein Journal erreichbar ist.
-
 macos.copy.pairingsavefailed = die Kopplung hat geklappt, aber dieser Mac konnte sie nicht speichern. versuch es noch einmal.
 
 macos.copy.permissionsopenaction = Berechtigungen öffnen →
@@ -2056,8 +2054,6 @@ macos.settings.grantaccesstoseeopenapps = Zugriff gewähren, um offene Apps zu s
 
 macos.settings.hidewindowswhosetitlecontainsthesekeywords = Fenster mit diesen Stichwörtern im Titel ausblenden.
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = Symbolstatus
 
 macos.settings.ifitconnectsagainitcomesback = wenn sich das Mikrofon wieder verbindet, gilt die Standardeinstellung. schalte es aus, statt es zu entfernen, wenn es aus bleiben soll.
@@ -2159,8 +2155,6 @@ macos.settings.safari = Safari
 macos.settings.segmentsarekeptonthismacuntil = Segmente bleiben auf diesem Mac, bis dein Journal wieder da ist
 
 macos.settings.setupguidesolstoneappinstall = Einrichtungsanleitung: solstone.app/install
-
-macos.settings.setupthepaidplan = bezahlten Tarif einrichten ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = schaltet Hintergrundmusik stumm, wenn niemand spricht
 

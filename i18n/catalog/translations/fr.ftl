@@ -282,8 +282,6 @@ macos.copy.on = activé · { $host }
 
 macos.copy.pairingdisconnectconfirm = déconnecter ce mac de ton journal ? ton journal garde tout. tu peux refaire l’association à tout moment.
 
-macos.copy.pairingnotentitledrecovery = ton journal est associé. sans abonnement payant, il ne peut pas se synchroniser par internet. tu peux toujours le joindre directement, sans abonnement, quand il est joignable.
-
 macos.copy.pairingsavefailed = l’association a réussi, mais ce mac n’a pas pu l’enregistrer. réessaie.
 
 macos.copy.permissionsopenaction = ouvrir les autorisations →
@@ -1310,8 +1308,6 @@ macos.settings.grantaccesstoseeopenapps = autoriser l’accès aux apps ouvertes
 
 macos.settings.hidewindowswhosetitlecontainsthesekeywords = masquer les fenêtres dont le titre contient ces mots-clés.
 
-macos.settings.httpslinksolstoneapp = { $url }
-
 macos.settings.iconstates = états de l’icône
 
 macos.settings.ifitconnectsagainitcomesback = s’il se reconnecte, il retrouve son réglage par défaut. pour qu’il reste désactivé, désactive-le au lieu de le retirer.
@@ -1413,8 +1409,6 @@ macos.settings.safari = Safari
 macos.settings.segmentsarekeptonthismacuntil = les segments restent sur ce mac jusqu’au retour de ton journal
 
 macos.settings.setupguidesolstoneappinstall = guide de configuration : solstone.app/install
-
-macos.settings.setupthepaidplan = configurer l’abonnement payant ↗
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = coupe la musique de fond quand personne ne parle
 

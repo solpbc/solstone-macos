@@ -433,7 +433,7 @@ public enum UICopy {
     public static let JOURNAL_MODE_THIS_MAC_LABEL = MacStrings.macos_copy_journalmodethismaclabel()
     public static let JOURNAL_MODE_ANOTHER_MACHINE_LABEL = MacStrings.macos_copy_journalmodeanothermachinelabel()
     public static let PAIRING_LINK_PLACEHOLDER = MacStrings.macos_setup_pairinglinkplaceholder()
-    public static let PAIRING_NOTENTITLED_RECOVERY = MacStrings.macos_copy_pairingnotentitledrecovery()
+    public static let PAIRING_NOTENTITLED_RECOVERY = MacStrings.macos_copy_pairingjournalupdate()
     public static let PAIRING_DISCONNECT_CONFIRM = MacStrings.macos_copy_pairingdisconnectconfirm()
     public static let PAIRING_SAVE_FAILED = MacStrings.macos_copy_pairingsavefailed()
     public static let SAME_MACHINE_LINK_ALREADY_LINKED = MacStrings.macos_copy_samemachinelinkalreadylinked()

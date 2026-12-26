@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - security fix. another app on your mac could have taken the dashboard's local address and received requests meant for your journal while solstone reconnected. your journal can't tell whether this happened. solstone now keeps that address reserved.
+- if your mac couldn't sync over the internet, the app sometimes said you had to pay for the free private network. it now asks you to update your journal.
 - if the dashboard goes blank, the app tries to reopen it. you may lose what you were typing.
 - if a link won't open because the connection dropped, the app tries to reconnect right away.
 - with dashboard lock on, the first time you unlocked your journal window after opening the app, it could stay locked with another app in front. now the first unlock works.
