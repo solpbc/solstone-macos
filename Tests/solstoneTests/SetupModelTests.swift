@@ -145,6 +145,58 @@ private final class CallCounter: @unchecked Sendable {
 @Suite("Setup model")
 @MainActor
 struct SetupModelTests {
+    @Test func incomingLinkSupersedesLocalInvitation() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let model = SetupModel(enabled: true, mailboxDirectory: dir)
+        let app = AppState.forSnapshot(setupModel: model)
+        try #require(model.setPhase(.journal))
+        try #require(model.canDiscoverJournal)
+        let driver = JournalMarkConfirmationDriver()
+        var starts = 0
+        var resume: CheckedContinuation<Void, Never>?
+        app.startLocalKeyedPairing = {
+            starts += 1
+            if starts == 1 { await withCheckedContinuation { resume = $0 } }
+            return .success(.init(expectedJID: "fixture", fragment: WipedBytes(copying: Data([1]))))
+        }
+        let first = Task { await model.connectDiscoveredJournal(driver: driver) }
+        try await waitUntil { resume != nil }
+        #expect(model.requestingLocalInvitation)
+        _ = await model.connectDiscoveredJournal(driver: driver)
+        #expect(starts == 1)
+        app.pendingPairingLink = "incoming"
+        resume?.resume()
+        let result = await first.value
+        #expect(result == nil)
+        #expect(app.pendingPairingLink == "incoming")
+        #expect(!model.requestingLocalInvitation)
+        #expect(app.pairingCoordinator.state == .idle)
+        #expect(!driver.isPresented)
+    }
+
+    @Test(arguments: [true, false])
+    func refusedLocalInvitationAllowsRetryOrPaste(refusedAtStart: Bool) async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let model = SetupModel(enabled: true, mailboxDirectory: dir)
+        let app = AppState.forSnapshot(setupModel: model)
+        try #require(model.setPhase(.journal))
+        app.startLocalKeyedPairing = {
+            if refusedAtStart { return .failure(.init(kind: .httpStatus(404))) }
+            return .success(.init(expectedJID: "fixture", fragment: WipedBytes(copying: Data([1]))))
+        }
+        let driver = JournalMarkConfirmationDriver()
+        let result = await model.connectDiscoveredJournal(driver: driver)
+        #expect(result?.message != nil)
+        #expect(result?.evidence == (refusedAtStart ? .pairingSameMachineRefused : .pairingSameMachineCeremonyFailed))
+        #expect(model.canDiscoverJournal)
+        #expect(!model.requestingLocalInvitation)
+        #expect(!app.isJournalMarkConfirmed)
+        #expect(!driver.isPresented)
+        #expect(app.pairingCoordinator.state == .idle)
+    }
+
     private func makeTempDir() throws -> URL {
         let url = URL(fileURLWithPath: "/var/tmp").appendingPathComponent("setup-model-tests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)

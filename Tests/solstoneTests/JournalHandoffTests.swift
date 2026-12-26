@@ -559,9 +559,11 @@ struct JournalHandoffTests {
         let flow = onDiskAdoptionFlow(world: world)
 
         flow.start(discoveredPath: world.journalRoot.path, observerName: world.state.config.observerName)
+        #expect(flow.launchInProgress)
         try await waitUntil("on-disk adoption waiting after acquire") {
             flow.state == .waitingForJournal
         }
+        #expect(!flow.launchInProgress)
 
         let handoff = try readHandoff(at: world.dependencies.handoffFileURL)
         #expect(handoff.journalRootPath == world.journalRoot.path)

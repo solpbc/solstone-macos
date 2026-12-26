@@ -3226,7 +3226,7 @@ para los comandos del diario, elige "abrir terminal de administración" en el me
 	<key>m6d61636f732e75692e746865636865636b6f66796f7572</key>
 	<string>la revisión de la marca de tu diario no terminó. eso no significa que las marcas discrepen.</string>
 	<key>m6d61636f732e75692e7468656a6f75726e616c72756e6e696e676f6e</key>
-	<string>el diario que se ejecuta en esta mac no es tuyo, así que la app de solstone no se conectará a él, no lo abrirá ni mostrará su marca. en una mac compartida, suele ser el diario de otra persona.</string>
+	<string>the solstone app couldn't confirm this journal is yours.</string>
 	<key>m6d61636f732e75692e7468657265636f72646f666d6f76696e67</key>
 	<string>no se puede leer el registro del traspaso de solstone para tmux: ⁨%1$@⁩. por favor, contacta a soporte y no lo elimines.</string>
 	<key>m6d61636f732e75692e746865736f6c73746f6e6561707063616e</key>

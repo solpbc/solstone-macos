@@ -3226,7 +3226,7 @@ solstoneアプリは共有したものを受け取り、そのすべてがジャ
 	<key>m6d61636f732e75692e746865636865636b6f66796f7572</key>
 	<string>ジャーナルのしるしの確認が完了しませんでした。しるしが一致しないという意味ではありません。</string>
 	<key>m6d61636f732e75692e7468656a6f75726e616c72756e6e696e676f6e</key>
-	<string>このmacで動いているジャーナルは自分のものではないため、solstoneアプリがそれに接続したり、開いたり、しるしを表示したりすることはありません。共有のmacでは、通常はほかの人のジャーナルです。</string>
+	<string>the solstone app couldn't confirm this journal is yours.</string>
 	<key>m6d61636f732e75692e7468657265636f72646f666d6f76696e67</key>
 	<string>solstone for tmuxの移行記録を読み取れません: ⁨%1$@⁩。削除せずに、サポートにお問い合わせください。</string>
 	<key>m6d61636f732e75692e746865736f6c73746f6e6561707063616e</key>

@@ -446,6 +446,13 @@ final class PairingCoordinator {
         state = .paired
     }
 
+    // Setup keeps the local error beside its retry button. Never clear a held
+    // credential, switch, or another attempt on behalf of that button.
+    func dismissFailedLocalAttempt() {
+        guard case .failed = state else { return }
+        state = .idle
+    }
+
     func recordInvalidLink(reason: String) {
         state = .failed(.invalidLink(reason))
     }

@@ -7,6 +7,8 @@ import SetupChrome
 import SolstoneCore
 import SwiftUI
 import Testing
+import UpdateKit
+import os
 @testable import solstone
 
 @Suite("SetupStepViews")
@@ -216,6 +218,59 @@ struct SetupStepViewTests {
         #expect(state.permissionSourceLiveState(for: .screen) == screenLiveBefore)
         #expect(model.continuation?.accepted == acceptedBefore)
         #expect(model.continuation?.mode == modeBefore)
+    }
+
+    @Test(arguments: [false, true])
+    func welcomeConnectLooksForRunningJournalAndKeepsPaste(running: Bool) async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let model = SetupModel(enabled: true, mailboxDirectory: dir)
+        let app = AppState.forSnapshot(setupModel: model)
+        try #require(model.setPhase(.journal))
+        let updates = UpdateController(feedURL: nil, publicKey: nil, log: .setup,
+                                       errorDomain: "test", defaults: .standard) { _, _ in nil }
+        var probes = 0
+        var misses = 0
+        var starts = 0
+        app.startLocalKeyedPairing = {
+            starts += 1
+            return .failure(.init(kind: .httpStatus(404)))
+        }
+        var settings = SettingsView(
+            appState: app, updateController: updates, initialStorageUsedMB: 0,
+            freshFlow: FreshJournalFlow(dependencies: .inert()),
+            localIdentityFetch: { _ in
+                probes += 1
+                return running ? .mark(.uiTestSample, instanceID: "fixture") : .absent
+            },
+            onDiskJournalDiscovery: { misses += 1; return .none }
+        )
+        let welcome = hostInWindow(settings)
+        #expect(probes == 0)
+        welcome.window.close()
+        settings.initialSetupConnectRevealed = true
+        let controls = OSAllocatedUnfairLock(initialState: [String]())
+        let host = hostInWindow(settings.onPreferenceChange(SetupControlIDs.self) { ids in
+            controls.withLock { $0 = ids }
+        })
+        defer { host.window.close() }
+        try await waitUntil {
+            probes > 0 && controls.withLock { ids in
+                ids.contains(AXID.Settings.Service.pairingLink)
+                    && (!running || ids.contains(AXID.Settings.Service.localJournalConfirm))
+            }
+        }
+        #expect(misses == (running ? 0 : 1))
+        let ids = controls.withLock { $0 }
+        #expect(ids.filter { $0 == AXID.Settings.Service.localJournalConfirm }.count == (running ? 1 : 0))
+        #expect(ids.filter { $0 == AXID.Settings.Service.pairingLink }.count == 1)
+        #expect(ids.filter { $0 == AXID.Settings.Service.pairingConnect }.count == 1)
+        app.pendingPairingLink = "solstone://pair#0R0J6HB7H6NWVVR1VTPVXVYAZTXBW0938NKRKAYDXW00"
+        try await waitUntil {
+            model.blocksOnPairingLink && controls.withLock { !$0.contains(AXID.Settings.Service.localJournalConfirm) }
+        }
+        #expect(starts == 0)
+        #expect(app.pairingCoordinator.state == .idle)
     }
 
     // 4. Hosted reveal test

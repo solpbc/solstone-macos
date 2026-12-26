@@ -3226,7 +3226,7 @@ für Befehle des Journals wähle "Admin-Terminal öffnen" im Menü der Journal-A
 	<key>m6d61636f732e75692e746865636865636b6f66796f7572</key>
 	<string>Prüfung der mark deines Journals unvollständig. das heißt nicht, dass die marks voneinander abweichen.</string>
 	<key>m6d61636f732e75692e7468656a6f75726e616c72756e6e696e676f6e</key>
-	<string>das Journal, das auf diesem Mac läuft, ist nicht deins, also verbindet sich die solstone-App nicht damit, öffnet es nicht und zeigt seine mark nicht. auf einem geteilten Mac ist es meist das Journal einer anderen Person.</string>
+	<string>the solstone app couldn't confirm this journal is yours.</string>
 	<key>m6d61636f732e75692e7468657265636f72646f666d6f76696e67</key>
 	<string>der Datensatz zum Hereinholen von solstone für tmux lässt sich nicht lesen: ⁨%1$@⁩. bitte wende dich an den Support und lösche ihn nicht.</string>
 	<key>m6d61636f732e75692e746865736f6c73746f6e6561707063616e</key>

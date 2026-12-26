@@ -4,6 +4,7 @@
 import AppKit
 import ApplicationServices
 import JournalMarkKit
+import SetupChrome
 @preconcurrency import ScreenCaptureKit
 import SwiftUI
 import UniformTypeIdentifiers
@@ -248,6 +249,7 @@ struct SettingsView: View {
     @State var journalMarkRederiveEligible = false
     @State var journalMarkRederiveStarted = false
     @State var journalMarkRederiveTask: Task<Void, Never>?
+    var initialSetupConnectRevealed = false
     @State var localJournalMark: JournalMark?
     @State var localOnDiskDiscoveryPath: String?
     @State var localOnDiskAdoptionAction: OnDiskJournalAdoptionAction = .install
@@ -393,14 +395,17 @@ struct SettingsView: View {
     var settingsContent: some View {
         Group {
             if appState.setupModel.phase != nil {
-                SetupView(model: appState.setupModel, appState: appState, journalMarkDriver: journalMarkDriver) { draft in
-                    if !draft.isEmpty {
-                        pairingLink = draft
-                        showPairingFlow = true
-                    }
-                    navigate(.home)
-                    phonePushed = false
-                }
+                SetupView(model: appState.setupModel, appState: appState, journalMarkDriver: journalMarkDriver,
+                          localJournalOffer: AnyView(setupLocalJournalOffer),
+                          journalLaunchInProgress: onDiskJournalAdoptionFlow.launchInProgress,
+                          onLocalStart: { draft in
+                              if !draft.isEmpty {
+                                  pairingLink = draft
+                                  showPairingFlow = true
+                              }
+                              navigate(.home)
+                              phonePushed = false
+                          }, connectChoiceRevealed: initialSetupConnectRevealed)
             } else {
                 shellChromeContent
                     .background {
@@ -1682,17 +1687,7 @@ struct SettingsView: View {
             if observerKey.isEmpty { observerKey = appState.config.serverKey ?? "" }
             refreshLocalJournalDiscoveryIfNeeded()
         }
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            reprobeLocalJournalOnReturn()
-        }
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { notification in
-            guard let window = notification.object as? NSWindow,
-                  SolstoneSceneID.settings.matches(windowIdentifier: window.identifier?.rawValue)
-            else {
-                return
-            }
-            reprobeLocalJournalOnReturn()
-        }
+        .background(localJournalReturnObserver)
         .onChange(of: appState.config.serverURL) { _, _ in
             observerURL = appState.config.serverURL ?? ""
             refreshLocalJournalDiscoveryIfNeeded()
@@ -2025,125 +2020,7 @@ struct SettingsView: View {
         } else {
             GroupBox {
                 VStack(alignment: .leading, spacing: 12) {
-                    if !localDiscoveryCompleted {
-                        HStack(spacing: 8) {
-                            ProgressView()
-                                .scaleEffect(0.5)
-                                .accessibilityHidden(true)
-                            Text(MacStrings.macos_settings_lookingforyourjournalonthismac())
-                                .foregroundStyle(.secondary)
-                        }
-                        AXStateCompanion(
-                            id: AXID.Settings.Service.localJournalDiscoveryState,
-                            value: LocalJournalDiscoveryAXState.searching.axToken
-                        )
-                        AXStateCompanion(
-                            id: AXID.Settings.Service.localJournalDiscoveryPathState,
-                            value: ""
-                        )
-                    } else {
-                        switch localJournalDiscoveryPanelModel {
-                        case .foundRunning(let mark):
-                            Text(MacStrings.macos_settings_foundyourjournalonthismac())
-                                .font(.headline)
-                            JournalMarkView(mark: mark)
-                            WaitingBeforeConfirmation(waiting: appState.journalPillInputs.confirmationWaiting)
-                            AXStateCompanion(
-                                id: AXID.Settings.Service.localJournalDiscoveryState,
-                                value: LocalJournalDiscoveryAXState.foundRunning.axToken
-                            )
-                            AXStateCompanion(
-                                id: AXID.Settings.Service.localJournalDiscoveryPathState,
-                                value: ""
-                            )
-                            HStack {
-                                Button(UICopy.SETUP_CONNECT_TO_YOUR_JOURNAL) {
-                                    confirmLocalJournalLink()
-                                }
-                                .accessibilityIdentifier(AXID.Settings.Service.localJournalConfirm)
-                                .disabled(localLinkInProgress)
-
-                                if localLinkInProgress {
-                                    ProgressView()
-                                        .scaleEffect(0.5)
-                                        .accessibilityLabel(UICopy.SETUP_CONNECTING_TO_YOUR_JOURNAL)
-                                }
-                            }
-
-                        case .foundOnDisk(let path):
-                            Text(UICopy.SETTINGS_LOCAL_JOURNAL_FOUND_EXISTING)
-                                .font(.headline)
-                            Text(path)
-                                .font(.caption.monospaced())
-                                .textSelection(.enabled)
-                            AXStateCompanion(
-                                id: AXID.Settings.Service.localJournalDiscoveryState,
-                                value: LocalJournalDiscoveryAXState.foundOnDisk.axToken
-                            )
-                            AXStateCompanion(
-                                id: AXID.Settings.Service.localJournalDiscoveryPathState,
-                                value: path
-                            )
-                            AXStateCompanion(
-                                id: AXID.Settings.Service.createJournalState,
-                                value: onDiskJournalAdoptionFlow.state.axState.axToken
-                            )
-                            // A journal is here but its mark can't be read until it runs: the generic
-                            // mark, spoken as not read yet rather than as not set up.
-                            JournalMarkView(mark: nil, isReadPending: true)
-                            Button(localOnDiskAdoptionAction.buttonTitle) {
-                                onDiskJournalAdoptionFlow.start(
-                                    discoveredPath: path,
-                                    observerName: appState.config.observerName,
-                                    action: localOnDiskAdoptionAction
-                                )
-                            }
-                            .accessibilityIdentifier(AXID.Settings.Service.createJournalThisMac)
-                            .disabled(onDiskJournalAdoptionFlow.state.isBusy)
-
-                            if onDiskJournalAdoptionFlow.state != .idle {
-                                Text(onDiskJournalAdoptionFlow.state.ownerStatusMessage)
-                                    .font(.caption)
-                                    .foregroundStyle(freshJournalStatusColor(for: onDiskJournalAdoptionFlow.state))
-                                if onDiskJournalAdoptionFlow.state.offersJournalAppDownload {
-                                    JournalAppDownloadLink()
-                                }
-                            }
-
-                            localJournalPairButton
-
-                        case .uncommitted:
-                            Text(UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP)
-                                .font(.headline)
-                            JournalMarkView(mark: nil)
-                            AXStateCompanion(
-                                id: AXID.Settings.Service.localJournalDiscoveryState,
-                                value: LocalJournalDiscoveryAXState.notFound.axToken
-                            )
-                            AXStateCompanion(
-                                id: AXID.Settings.Service.localJournalDiscoveryPathState,
-                                value: ""
-                            )
-                            localJournalPairButton
-
-                        case .notOwnJournal:
-                            Text(UICopy.LOCAL_JOURNAL_NOT_YOURS)
-                                .font(.headline)
-                            JournalMarkView(mark: nil)
-                            AXStateCompanion(
-                                id: AXID.Settings.Service.localJournalDiscoveryState,
-                                value: LocalJournalDiscoveryAXState.notFound.axToken
-                            )
-                            AXStateCompanion(
-                                id: AXID.Settings.Service.localJournalDiscoveryPathState,
-                                value: ""
-                            )
-                            localJournalPairButton
-
-                        case .none:
-                            EmptyView()
-                        }
-                    }
+                    localJournalDetails(inSetup: false)
 
                     if let localLinkError {
                         Text(localLinkError)
@@ -2161,6 +2038,190 @@ struct SettingsView: View {
 
         if showPairingFlow {
             pairingSection
+        }
+    }
+
+    private var localJournalReturnObserver: some View {
+        Color.clear
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                reprobeLocalJournalOnReturn()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { notification in
+                guard let window = notification.object as? NSWindow,
+                      SolstoneSceneID.settings.matches(windowIdentifier: window.identifier?.rawValue)
+                else {
+                    return
+                }
+                reprobeLocalJournalOnReturn()
+            }
+    }
+
+    // Setup already has the link field and the other two choices. Share only the
+    // lookup and its result, never the Settings fallback or advanced controls.
+    private var setupLocalJournalOffer: some View {
+        VStack(spacing: 4) {
+            localJournalDetails(inSetup: true)
+            if let localLinkError {
+                SetupErrorText(localLinkError)
+            }
+        }
+        .buttonStyle(WelcomeActionStyle(primary: true))
+        .background(localJournalReturnObserver)
+        .onAppear { refreshLocalJournalDiscoveryIfNeeded() }
+        .onDisappear {
+            appState.setupModel.cancelLocalInvitation()
+            localDiscoveryTask?.cancel()
+            localDiscoveryInFlight = false
+            localDiscoveryCompleted = false
+            localJournalMark = nil
+            localOnDiskDiscoveryPath = nil
+            localJournalIsNotYours = false
+            localLinkNotice = nil
+            localLinkError = nil
+        }
+    }
+
+    private func connectFromSetup() {
+        guard !localLinkInProgress else { return }
+        localLinkInProgress = true
+        localLinkError = nil
+        Task { @MainActor in
+            defer { localLinkInProgress = false }
+            let outcome = await appState.setupModel.connectDiscoveredJournal(driver: journalMarkDriver)
+            guard appState.setupModel.canDiscoverJournal else { return }
+            if outcome?.evidence == .pairingSameMachineNotOwnJournal {
+                localJournalMark = nil
+                localJournalIsNotYours = true
+            } else {
+                localLinkError = outcome?.message
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func localJournalDetails(inSetup: Bool) -> some View {
+        if !localDiscoveryCompleted {
+            HStack(spacing: 8) {
+                ProgressView()
+                    .scaleEffect(0.5)
+                    .accessibilityHidden(true)
+                Text(MacStrings.macos_settings_lookingforyourjournalonthismac())
+                    .foregroundStyle(.secondary)
+            }
+            AXStateCompanion(
+                id: AXID.Settings.Service.localJournalDiscoveryState,
+                value: LocalJournalDiscoveryAXState.searching.axToken
+            )
+            AXStateCompanion(
+                id: AXID.Settings.Service.localJournalDiscoveryPathState,
+                value: ""
+            )
+        } else {
+            switch localJournalDiscoveryPanelModel {
+            case .foundRunning(let mark):
+                Text(MacStrings.macos_settings_foundyourjournalonthismac())
+                    .font(.headline)
+                JournalMarkView(mark: mark)
+                WaitingBeforeConfirmation(waiting: appState.journalPillInputs.confirmationWaiting)
+                AXStateCompanion(
+                    id: AXID.Settings.Service.localJournalDiscoveryState,
+                    value: LocalJournalDiscoveryAXState.foundRunning.axToken
+                )
+                AXStateCompanion(
+                    id: AXID.Settings.Service.localJournalDiscoveryPathState,
+                    value: ""
+                )
+                HStack {
+                    Button(UICopy.SETUP_CONNECT_TO_YOUR_JOURNAL) {
+                        if inSetup {
+                            connectFromSetup()
+                        } else {
+                            confirmLocalJournalLink()
+                        }
+                    }
+                    .setupControl(AXID.Settings.Service.localJournalConfirm)
+                    .disabled(localLinkInProgress)
+
+                    if localLinkInProgress {
+                        ProgressView()
+                            .scaleEffect(0.5)
+                            .accessibilityLabel(UICopy.SETUP_CONNECTING_TO_YOUR_JOURNAL)
+                    }
+                }
+
+            case .foundOnDisk(let path):
+                Text(UICopy.SETTINGS_LOCAL_JOURNAL_FOUND_EXISTING)
+                    .font(.headline)
+                Text(path)
+                    .font(.caption.monospaced())
+                    .textSelection(.enabled)
+                AXStateCompanion(
+                    id: AXID.Settings.Service.localJournalDiscoveryState,
+                    value: LocalJournalDiscoveryAXState.foundOnDisk.axToken
+                )
+                AXStateCompanion(
+                    id: AXID.Settings.Service.localJournalDiscoveryPathState,
+                    value: path
+                )
+                AXStateCompanion(
+                    id: AXID.Settings.Service.createJournalState,
+                    value: onDiskJournalAdoptionFlow.state.axState.axToken
+                )
+                // A journal is here but its mark can't be read until it runs: the generic
+                // mark, spoken as not read yet rather than as not set up.
+                JournalMarkView(mark: nil, isReadPending: true)
+                Button(localOnDiskAdoptionAction.buttonTitle) {
+                    onDiskJournalAdoptionFlow.start(
+                        discoveredPath: path,
+                        observerName: appState.config.observerName,
+                        action: localOnDiskAdoptionAction
+                    )
+                }
+                .accessibilityIdentifier(AXID.Settings.Service.createJournalThisMac)
+                .disabled(onDiskJournalAdoptionFlow.state.isBusy)
+
+                if onDiskJournalAdoptionFlow.state != .idle {
+                    Text(onDiskJournalAdoptionFlow.state.ownerStatusMessage)
+                        .font(.caption)
+                        .foregroundStyle(freshJournalStatusColor(for: onDiskJournalAdoptionFlow.state))
+                    if onDiskJournalAdoptionFlow.state.offersJournalAppDownload {
+                        JournalAppDownloadLink()
+                    }
+                }
+
+                if !inSetup { localJournalPairButton }
+
+            case .uncommitted:
+                Text(UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP)
+                    .font(.headline)
+                JournalMarkView(mark: nil)
+                AXStateCompanion(
+                    id: AXID.Settings.Service.localJournalDiscoveryState,
+                    value: LocalJournalDiscoveryAXState.notFound.axToken
+                )
+                AXStateCompanion(
+                    id: AXID.Settings.Service.localJournalDiscoveryPathState,
+                    value: ""
+                )
+                if !inSetup { localJournalPairButton }
+
+            case .notOwnJournal:
+                Text(UICopy.LOCAL_JOURNAL_NOT_YOURS)
+                    .font(.headline)
+                JournalMarkView(mark: nil)
+                AXStateCompanion(
+                    id: AXID.Settings.Service.localJournalDiscoveryState,
+                    value: LocalJournalDiscoveryAXState.notFound.axToken
+                )
+                AXStateCompanion(
+                    id: AXID.Settings.Service.localJournalDiscoveryPathState,
+                    value: ""
+                )
+                if !inSetup { localJournalPairButton }
+
+            case .none:
+                EmptyView()
+            }
         }
     }
 
@@ -3184,6 +3245,10 @@ struct SettingsView: View {
                 current: localJournalDiscoveryPanelModel,
                 probeResult: probeResult
             )
+            localJournalIsNotYours = false
+            if localLinkNotice == UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP {
+                localLinkNotice = nil
+            }
             switch nextModel {
             case .foundRunning(let mark):
                 localJournalMark = mark

@@ -3226,7 +3226,7 @@ for journal commands, choose "open admin terminal" in the journal app's menu.</s
 	<key>m6d61636f732e75692e746865636865636b6f66796f7572</key>
 	<string>the check of your journal's mark didn't finish. that doesn't mean the marks disagree.</string>
 	<key>m6d61636f732e75692e7468656a6f75726e616c72756e6e696e676f6e</key>
-	<string>the journal running on this mac isn't yours, so the solstone app won't connect to it, open it or show its mark. on a shared mac, it's usually someone else's journal.</string>
+	<string>the solstone app couldn't confirm this journal is yours.</string>
 	<key>m6d61636f732e75692e7468657265636f72646f666d6f76696e67</key>
 	<string>the record of moving solstone for tmux can't be read: %1$@. please contact support, and don't delete it.</string>
 	<key>m6d61636f732e75692e746865736f6c73746f6e6561707063616e</key>

@@ -3226,7 +3226,7 @@ untuk perintah jurnal, pilih "buka terminal admin" di menu aplikasi jurnal.</str
 	<key>m6d61636f732e75692e746865636865636b6f66796f7572</key>
 	<string>pemeriksaan tanda jurnal Anda tidak selesai. itu tidak berarti kedua tanda berbeda.</string>
 	<key>m6d61636f732e75692e7468656a6f75726e616c72756e6e696e676f6e</key>
-	<string>jurnal yang berjalan di mac ini bukan milik Anda, jadi aplikasi solstone tidak akan terhubung ke sana, membukanya, atau menampilkan tandanya. di mac bersama, biasanya itu adalah jurnal orang lain.</string>
+	<string>the solstone app couldn't confirm this journal is yours.</string>
 	<key>m6d61636f732e75692e7468657265636f72646f666d6f76696e67</key>
 	<string>catatan pemindahan solstone for tmux tidak dapat dibaca: ⁨%1$@⁩. mohon hubungi dukungan, dan jangan hapus catatan itu.</string>
 	<key>m6d61636f732e75692e746865736f6c73746f6e6561707063616e</key>

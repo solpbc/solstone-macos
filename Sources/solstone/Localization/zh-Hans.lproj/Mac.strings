@@ -3226,7 +3226,7 @@ solstone 应用收下你分享给它的内容，全部进入你的 journal。
 	<key>m6d61636f732e75692e746865636865636b6f66796f7572</key>
 	<string>你的 journal 的标记没核对完。这不表示两边的标记不一致。</string>
 	<key>m6d61636f732e75692e7468656a6f75726e616c72756e6e696e676f6e</key>
-	<string>这台 mac 上正在运行的 journal 不是你的，所以 solstone 应用不会连接它、打开它或显示它的标记。在共享的 mac 上，它通常是别人的 journal。</string>
+	<string>the solstone app couldn't confirm this journal is yours.</string>
 	<key>m6d61636f732e75692e7468657265636f72646f666d6f76696e67</key>
 	<string>无法读取 solstone for tmux 的迁移记录：⁨%1$@⁩。请联系支持，不要删除该记录。</string>
 	<key>m6d61636f732e75692e746865736f6c73746f6e6561707063616e</key>

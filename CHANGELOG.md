@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- when you choose "i already have a journal" on the welcome screen, the solstone app now looks for your journal on this mac. if it finds your journal running here, you can connect without pasting a link.
 - if you allowed websites one at a time in Safari, an open page could still go into your journal after you turned the solstone extension off for that site. the extension now checks that Safari still allows the site first.
 - when you let a site back in through the solstone extension in Safari, another site you'd left out in the solstone app on your mac could come back in too. it now stays out.
 - if the solstone app ran out of room for pages while other pages were waiting to go into your journal, the extension in Safari could say browser pages were off. it now tells you when that space is full.

@@ -200767,85 +200767,85 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "das Journal, das auf diesem Mac läuft, ist nicht deins, also verbindet sich die solstone-App nicht damit, öffnet es nicht und zeigt seine mark nicht. auf einem geteilten Mac ist es meist das Journal einer anderen Person."
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "the journal running on this mac isn't yours, so the solstone app won't connect to it, open it or show its mark. on a shared mac, it's usually someone else's journal."
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "el diario que se ejecuta en esta mac no es tuyo, así que la app de solstone no se conectará a él, no lo abrirá ni mostrará su marca. en una mac compartida, suele ser el diario de otra persona."
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "le journal en cours d’exécution sur ce mac n’est pas le tien. l’app solstone ne s’y connectera pas, ne l’ouvrira pas et n’affichera pas sa marque. sur un mac partagé, c’est généralement le journal de quelqu’un d’autre."
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इस Mac पर चल रहा जर्नल आपका नहीं है। इसलिए solstone ऐप उससे कनेक्ट नहीं होगा, उसे नहीं खोलेगा और उसका निशान नहीं दिखाएगा। साझा Mac पर आम तौर पर यह किसी और का जर्नल होता है।"
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "jurnal yang berjalan di mac ini bukan milik Anda, jadi aplikasi solstone tidak akan terhubung ke sana, membukanya, atau menampilkan tandanya. di mac bersama, biasanya itu adalah jurnal orang lain."
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "il diario in esecuzione su questo mac non è il tuo, quindi l'app di solstone non si connetterà a esso, non lo aprirà e non ne mostrerà la marca. su un mac condiviso, di solito è il diario di qualcun altro."
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このmacで動いているジャーナルは自分のものではないため、solstoneアプリがそれに接続したり、開いたり、しるしを表示したりすることはありません。共有のmacでは、通常はほかの人のジャーナルです。"
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 mac에서 실행 중인 저널은 내 저널이 아니므로, solstone 앱은 그 저널에 연결하거나 저널을 열거나 저널의 표식을 표시하지 않습니다. 여러 사람이 함께 쓰는 mac이라면 대개 다른 사람의 저널입니다."
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဤ mac ပေါ်တွင် လည်ပတ်နေသည့် ဂျာနယ်ကို မပိုင်သဖြင့် solstone အက်ပ်က ထိုဂျာနယ်ကို ချိတ်ဆက်ခြင်း၊ ဖွင့်ခြင်း သို့မဟုတ် ၎င်း၏ အမှတ်အသားကို ပြခြင်း မပြုပါ။ မျှသုံးသည့် mac တွင် အများအားဖြင့် အခြားသူ၏ ဂျာနယ် ဖြစ်သည်။"
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "o diário em execução neste mac não é o seu, então o app solstone não vai conectar a ele, abri-lo nem mostrar a marca dele. num mac compartilhado, em geral é o diário de outra pessoa."
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈ mac లో నడుస్తున్న జర్నల్ మీది కాదు, కాబట్టి solstone యాప్ దానితో కనెక్ట్ కాదు, దాన్ని తెరవదు, దాని మార్క్ చూపించదు. పంచుకున్న mac లో, అది సాధారణంగా మరొకరి జర్నల్."
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal ที่ทำงานบน mac เครื่องนี้ไม่ใช่ของคุณ แอป solstone จึงจะไม่เชื่อมต่อ ไม่เปิด และไม่แสดงเครื่องหมายของ journal นั้น หากใช้ mac ร่วมกัน ก็มักเป็น journal ของคนอื่น"
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这台 mac 上正在运行的 journal 不是你的，所以 solstone 应用不会连接它、打开它或显示它的标记。在共享的 mac 上，它通常是别人的 journal。"
+            "value": "the solstone app couldn't confirm this journal is yours."
           }
         }
       }

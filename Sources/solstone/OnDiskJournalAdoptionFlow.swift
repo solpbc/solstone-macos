@@ -54,7 +54,9 @@ struct OnDiskJournalAdoptionFlowDependencies {
 final class OnDiskJournalAdoptionFlow {
     private(set) var state: FreshJournalState = .idle
 
-    @ObservationIgnored
+    // Includes the interval before the acquirer reports its first progress.
+    // Once launch returns, waiting for the journal must not block other choices.
+    var launchInProgress: Bool { task != nil }
     private var task: Task<Void, Never>?
     @ObservationIgnored
     private let dependencies: OnDiskJournalAdoptionFlowDependencies

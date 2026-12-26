@@ -736,6 +736,43 @@ final class SetupModel {
         setPhase(.microphone)
     }
 
+    // Discovery is an offer only. A link arriving while the owner socket
+    // prepares an invitation takes priority, even if it is then cleared.
+    private var localInvitationID: UUID?
+    var requestingLocalInvitation: Bool { localInvitationID != nil }
+
+    var canDiscoverJournal: Bool {
+        canChooseLocalSetup && continuation?.mode == nil && !blocksOnPairingLink
+            && appState?.pendingPairingLinkError == nil && appState?.pairingCoordinator.state == .idle
+    }
+
+    func cancelLocalInvitation() {
+        localInvitationID = nil
+    }
+
+    func connectDiscoveredJournal(driver: JournalMarkConfirmationDriver) async -> SameMachineLinkOutcome? {
+        guard let appState, canDiscoverJournal, !requestingLocalInvitation,
+              appState.tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld else { return nil }
+        let id = UUID()
+        localInvitationID = id
+        defer { if localInvitationID == id { localInvitationID = nil } }
+
+        let invitation = await appState.startLocalKeyedPairing()
+        guard localInvitationID == id, canDiscoverJournal, !Task.isCancelled else {
+            if case .success(let response) = invitation { response.fragment.wipe() }
+            return nil
+        }
+        let outcome = await runSettingsSameComputerLink(
+            appState: appState, journalMarkDriver: driver, startKeyedPairing: { invitation }
+        )
+        if localInvitationID == id, !blocksOnPairingLink,
+           outcome.evidence == .pairingSameMachineCeremonyFailed,
+           appState.tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld {
+            appState.pairingCoordinator.dismissFailedLocalAttempt()
+        }
+        return outcome
+    }
+
     private var journalPairingLinkHeld = false
 
     var blocksOnPairingLink: Bool {
@@ -745,6 +782,7 @@ final class SetupModel {
     internal func setJournalPairingLinkHeld(_ held: Bool) {
         journalPairingLinkHeld = held
         if held {
+            cancelLocalInvitation()
             stopJournalPolling()
             journalPollingText = nil
             journalPollingError = nil

@@ -3226,7 +3226,7 @@ pour les commandes du journal, choisis "ouvrir le terminal d’administration" d
 	<key>m6d61636f732e75692e746865636865636b6f66796f7572</key>
 	<string>la vérification de la marque de ton journal ne s’est pas terminée. cela ne veut pas dire que les marques diffèrent.</string>
 	<key>m6d61636f732e75692e7468656a6f75726e616c72756e6e696e676f6e</key>
-	<string>le journal en cours d’exécution sur ce mac n’est pas le tien. l’app solstone ne s’y connectera pas, ne l’ouvrira pas et n’affichera pas sa marque. sur un mac partagé, c’est généralement le journal de quelqu’un d’autre.</string>
+	<string>the solstone app couldn't confirm this journal is yours.</string>
 	<key>m6d61636f732e75692e7468657265636f72646f666d6f76696e67</key>
 	<string>impossible de lire le relevé du transfert de solstone pour tmux : ⁨%1$@⁩. contacte l’assistance et ne le supprime pas.</string>
 	<key>m6d61636f732e75692e746865736f6c73746f6e6561707063616e</key>

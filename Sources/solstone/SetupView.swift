@@ -7,6 +7,27 @@ import SetupChrome
 import SolstoneCore
 import SwiftUI
 
+// The window test process can host SwiftUI without AppKit exporting an AX tree.
+// Report the identifiers on the mounted controls, including duplicates.
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+struct SetupControlIDs: PreferenceKey {
+    static let defaultValue: [String] = []
+    static func reduce(value: inout [String], nextValue: () -> [String]) {
+        value += nextValue()
+    }
+}
+#endif
+
+extension View {
+    func setupControl(_ id: String) -> some View {
+        #if DEBUG || SOLSTONE_TEST_SUPPORT
+        accessibilityIdentifier(id).preference(key: SetupControlIDs.self, value: [id])
+        #else
+        accessibilityIdentifier(id)
+        #endif
+    }
+}
+
 struct SetupView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.openWindow) private var openWindow
@@ -15,6 +36,8 @@ struct SetupView: View {
     let journalMarkDriver: JournalMarkConfirmationDriver
     var sun: SunArcBackgroundView = SunArcBackgroundView()
     var welcomeFrameTime: TimeInterval?
+    var localJournalOffer: AnyView?
+    var journalLaunchInProgress = false
     var onLocalStart: (String) -> Void = { _ in }
 
     @State private var localSaveFailed = false
@@ -693,6 +716,7 @@ struct SetupView: View {
             Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
         }
         .accessibilityIdentifier(AXID.Settings.Setup.Journal.create)
+        .disabled(journalLaunchInProgress)
         if showsEntry {
             action.buttonStyle(WelcomeActionStyle(primary: false))
         } else {
@@ -714,6 +738,7 @@ struct SetupView: View {
                         .frame(minHeight: 44)
                 }
                 .buttonStyle(.plain)
+                .disabled(model.requestingLocalInvitation)
             }
             HStack(spacing: 40) {
                 VStack(alignment: .leading, spacing: 14) {
@@ -737,20 +762,35 @@ struct SetupView: View {
                 .foregroundStyle(SetupChromeColor.softInk(for: colorScheme))
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
-                VStack(spacing: 14) {
-                    pairingLinkBlock
-                    if model.canChooseCreate { createButton }
-                    if model.canChooseLocalSetup { startLocallyButton }
+                ScrollView {
+                    connectActions
                 }
-                .padding(20)
-                .background(SetupChromeColor.sheet(for: colorScheme), in: RoundedRectangle(cornerRadius: 18))
-                .overlay(RoundedRectangle(cornerRadius: 18).stroke(SetupChromeColor.hairline(for: colorScheme)))
+                .defaultScrollAnchor(.center, for: .alignment)
+                .scrollBounceBehavior(.basedOnSize)
                 .frame(maxWidth: .infinity)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .padding(.horizontal, 30)
         .padding(.vertical, 12)
+    }
+
+    private var connectActions: some View {
+        VStack(spacing: 14) {
+            if connectChoiceRevealed && !hasPendingPairing &&
+                (model.canDiscoverJournal || model.requestingLocalInvitation) {
+                localJournalOffer
+            }
+            Group {
+                pairingLinkBlock
+                if model.canChooseCreate { createButton }
+                if model.canChooseLocalSetup { startLocallyButton }
+            }
+            .disabled(model.requestingLocalInvitation || appState.pairingCoordinator.state == .pairing)
+        }
+        .padding(20)
+        .background(SetupChromeColor.sheet(for: colorScheme), in: RoundedRectangle(cornerRadius: 18))
+        .overlay(RoundedRectangle(cornerRadius: 18).stroke(SetupChromeColor.hairline(for: colorScheme)))
     }
 
     private var pairingLinkBlock: some View {
@@ -761,14 +801,14 @@ struct SetupView: View {
             HStack(spacing: 8) {
                 TextField(MacStrings.macos_setup_pairinglinkplaceholder(), text: $pairingLinkInput)
                     .textFieldStyle(.roundedBorder)
-                    .accessibilityIdentifier(AXID.Settings.Service.pairingLink)
+                    .setupControl(AXID.Settings.Service.pairingLink)
                 Button(MacStrings.macos_settings_connect()) {
                     Task {
                         _ = await appState.submitPairingInput(pairingLinkInput)
                     }
                 }
                 .buttonStyle(SetupSecondaryButtonStyle())
-                .accessibilityIdentifier(AXID.Settings.Service.pairingConnect)
+                .setupControl(AXID.Settings.Service.pairingConnect)
                 .disabled(pairingLinkInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
             if !showsEntry { PairingLinkHelp() }

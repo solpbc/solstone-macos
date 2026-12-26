@@ -3226,7 +3226,7 @@
 	<key>m6d61636f732e75692e746865636865636b6f66796f7572</key>
 	<string>ตรวจสอบเครื่องหมายของ journal ของคุณไม่เสร็จ ยังสรุปไม่ได้ว่าเครื่องหมายไม่ตรงกัน</string>
 	<key>m6d61636f732e75692e7468656a6f75726e616c72756e6e696e676f6e</key>
-	<string>journal ที่ทำงานบน mac เครื่องนี้ไม่ใช่ของคุณ แอป solstone จึงจะไม่เชื่อมต่อ ไม่เปิด และไม่แสดงเครื่องหมายของ journal นั้น หากใช้ mac ร่วมกัน ก็มักเป็น journal ของคนอื่น</string>
+	<string>the solstone app couldn't confirm this journal is yours.</string>
 	<key>m6d61636f732e75692e7468657265636f72646f666d6f76696e67</key>
 	<string>อ่านบันทึกการย้าย solstone สำหรับ tmux ไม่ได้: ⁨%1$@⁩ ติดต่อฝ่ายช่วยเหลือและเก็บบันทึกนั้นไว้</string>
 	<key>m6d61636f732e75692e746865736f6c73746f6e6561707063616e</key>

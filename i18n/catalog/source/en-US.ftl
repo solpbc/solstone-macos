@@ -1812,7 +1812,7 @@ macos.ui.thatfolderisnt = that folder isn't an Obsidian vault, so nothing was se
 
 macos.ui.thecheckofyour = the check of your journal's mark didn't finish. that doesn't mean the marks disagree.
 
-macos.ui.thejournalrunningon = the journal running on this mac isn't yours, so the solstone app won't connect to it, open it or show its mark. on a shared mac, it's usually someone else's journal.
+macos.ui.thejournalrunningon = the solstone app couldn't confirm this journal is yours.
 
 macos.ui.therecordofmoving = the record of moving solstone for tmux can't be read: { $path }. please contact support, and don't delete it.
 
