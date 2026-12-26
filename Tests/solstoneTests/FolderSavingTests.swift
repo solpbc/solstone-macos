@@ -312,9 +312,10 @@ struct FolderSavingTests {
         let f = try await SavedFolder()
         for number in 1...120 { try f.save("\(number).md") }
         f.now += 5
+        let before = f.reader.reads
         f.reader.secondsPerRead = 0.05
         let look = Task { await f.source.tick() }
-        try await f.until { f.reader.reads > 0 }
+        try await f.until { f.reader.reads > before }
         let off = Task { await f.source.turnOffFolder(id: f.id) }
         await Task.yield()
         await f.source.shutdown()
