@@ -927,7 +927,8 @@ struct FolderNoteChangesTests {
         #expect(try folderPending(f.saved()).isEmpty)
     }
 
-    @Test func waitingFilesAreReadAgainOnlyOnce() async throws {
+    @Test(arguments: ["sizeBytes", "eventMs", "contentHash", "isRevision"])
+    func aWaitingFileIsReadAgainOnceOnlyIfItsChangeMayBeForOtherBytes(differing field: String) async throws {
         let f = try await NoteFolder("one")
         try await f.save("report.pdf", "%PDF-1.4")
         try await f.save("photo.jpg", "picture")
@@ -939,9 +940,52 @@ struct FolderNoteChangesTests {
         f.reopen()
         #expect(await readsAtTheNextLook() == 0, "this version saved the list")
         try f.editList { _ in }
-        #expect(await readsAtTheNextLook() == 2)
+        #expect(await readsAtTheNextLook() == 0, "both changes are for the files as they were last read")
+        try f.editList { folder in
+            var pending = folderPending(folder)
+            let index = try #require(pending.firstIndex { $0["relPath"] as? String == "report.pdf" })
+            let other: [String: Any] = ["sizeBytes": 1, "eventMs": 1, "contentHash": "0", "isRevision": true]
+            pending[index][field] = other[field]
+            folder["pending"] = pending
+        }
+        #expect(await readsAtTheNextLook() == 1)
         f.reopen()
         #expect(await readsAtTheNextLook() == 0)
+    }
+
+    @Test func aNewVersionAnEarlierVersionGaveTheOldHashStillGoes() async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("report.pdf", "%PDF-1.4")
+        await f.take()
+        try await f.save("report.pdf", "%PDF-1.4 again")
+        f.now += 3_700
+        await f.look()
+        try f.editList { folder in
+            var files = try #require(folder["files"] as? [String: [String: Any]])
+            files["report.pdf"]?["contentHash"] = sha256("%PDF-1.4")
+            folder["files"] = files
+            var pending = folderPending(folder)
+            #expect(pending.map { $0["isRevision"] as? Bool } == [true])
+            pending[0]["contentHash"] = sha256("%PDF-1.4")
+            folder["pending"] = pending
+        }
+        await f.look()
+        f.now += 3_700
+        await f.look()
+        #expect(await f.take() == ["revised report.pdf: \(sha256("%PDF-1.4 again"))"])
+    }
+
+    @Test(arguments: ["a.md", "new.md", "report.pdf"])
+    func aFileThatCantBeReadIsLeftForTheNextLook(name: String) async throws {
+        let f = try await NoteFolder("one")
+        try f.write(name, "two", at: f.now)
+        try f.setReadable(false, name)
+        await f.look()
+        #expect(await f.take() == [])
+        try f.setReadable(true, name)
+        await f.look()
+        let verb = name == "a.md" ? "edited" : "added"
+        #expect(await f.take() == ["\(verb) \(name): \(name == "report.pdf" ? sha256("two") : "two")"])
     }
 
     @Test func aFileThatGoesWithoutItsContentHasNoHourToWait() async throws {
@@ -966,6 +1010,9 @@ struct FolderNoteChangesTests {
             var files = try #require(folder["files"] as? [String: [String: Any]])
             files["report.pdf"]?["fetchedFromCloud"] = true
             folder["files"] = files
+            var pending = folderPending(folder)
+            pending[0]["isRevision"] = true
+            folder["pending"] = pending
         }
         try await f.save("a.md", "two")
         let files = try #require(f.saved()["files"] as? [String: [String: Any]])
@@ -1317,6 +1364,10 @@ private final class NoteFolder {
     func write(_ name: String, _ bytes: Data, at time: Date) throws {
         try bytes.write(to: url(name))
         try FileManager.default.setAttributes([.modificationDate: time], ofItemAtPath: url(name).path)
+    }
+
+    func setReadable(_ isReadable: Bool, _ name: String) throws {
+        try FileManager.default.setAttributes([.posixPermissions: isReadable ? 0o600 : 0], ofItemAtPath: url(name).path)
     }
 
     /// Only a note long enough to be a document is wanted from now on.

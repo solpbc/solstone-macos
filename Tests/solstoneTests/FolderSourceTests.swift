@@ -2096,8 +2096,8 @@ struct FolderSourceTests {
             .filter { $0.lastPathComponent.hasPrefix("ledger.unreadable-") }
     }
 
-    @Test(arguments: ["corrupt", "version", "permission"])
-    func anUnreadLedgerIsKeptAsideByTheNextSaveNotReplaced(cause: String) async throws {
+    @Test(arguments: ["corrupt", "version"])
+    func anUnusableLedgerIsKeptAsideByTheNextFolderNotReplaced(cause: String) async throws {
         let base = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: base) }
         let folder = base.appendingPathComponent("Notes", isDirectory: true)
@@ -2108,9 +2108,6 @@ struct FolderSourceTests {
         let ledgerURL = stateDir.appendingPathComponent("ledger.json")
         let original = Data((cause == "corrupt" ? #"{"v":1,"folders":[{"id":"# : #"{"v":\#(cause == "version" ? 99 : 1),"folders":[]}"#).utf8)
         try original.write(to: ledgerURL)
-        if cause == "permission" {
-            try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: ledgerURL.path)
-        }
 
         // Reading alone changes nothing on disk.
         let engine = FolderSourceEngine(directory: stateDir)
@@ -2123,7 +2120,6 @@ struct FolderSourceTests {
         let kept = try setAsideLedgers(in: stateDir)
         #expect(kept.count == 1)
         let keptURL = try #require(kept.first)
-        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: keptURL.path)
         #expect(try Data(contentsOf: keptURL) == original)
         #expect(try String(contentsOf: ledgerURL, encoding: .utf8).contains(id))
     }
@@ -2155,7 +2151,7 @@ struct FolderSourceTests {
             }
             try FileManager.default.moveItem(at: source, to: destination)
         })
-        _ = await engine.checkAndAddFolder(rawPath: first.path, overlapContext: .init())
+        #expect(await engine.checkAndAddFolder(rawPath: first.path, overlapContext: .init()) == .notSaved)
         #expect(try Data(contentsOf: ledgerURL) == original)
         #expect(try setAsideLedgers(in: stateDir).isEmpty)
 
@@ -2297,7 +2293,7 @@ struct FolderSourceTests {
         }
         #expect(invalidations.withLock { $0 } == 0)
         #expect(emptySource.workerLastScheduleForTesting == .park)
-        emptySource.shutdown()
+        await emptySource.shutdown()
 
         // 2. 0 folders with pending photo turn-off: polls when connected + supported, parks when offline or unsupported.
         let turnOffStateDir = base.appendingPathComponent("turnoff-state", isDirectory: true)
@@ -2342,7 +2338,7 @@ struct FolderSourceTests {
             try await Task.sleep(for: .milliseconds(10))
         }
         #expect(turnOffSource.workerLastScheduleForTesting == .park)
-        turnOffSource.shutdown()
+        await turnOffSource.shutdown()
 
         // 3. Pending photo turn-off with journal lacking folder_photos_v2 parks instead of spinning.
         let unsupportedStateDir = base.appendingPathComponent("unsupported-turnoff-state", isDirectory: true)
@@ -2365,7 +2361,7 @@ struct FolderSourceTests {
             try await Task.sleep(for: .milliseconds(10))
         }
         #expect(unsupportedSource.workerLastScheduleForTesting == .park)
-        unsupportedSource.shutdown()
+        await unsupportedSource.shutdown()
 
         // 4. Configured folder turned off (all folders .off) parks cleanly.
         let offFolderDir = base.appendingPathComponent("off-folder-content", isDirectory: true)
@@ -2400,6 +2396,6 @@ struct FolderSourceTests {
         #expect(offSource.snapshot.folders.count == 1)
         #expect(offSource.snapshot.folders.first?.mode == .off)
         #expect(offSource.workerLastScheduleForTesting == .park)
-        offSource.shutdown()
+        await offSource.shutdown()
     }
 }

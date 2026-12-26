@@ -1246,7 +1246,7 @@ struct ScreenshotEngineTests {
             try await Task.sleep(for: .milliseconds(10))
         }
         #expect(source.workerLastScheduleForTesting != .park)
-        source.shutdown()
+        await source.shutdown()
 
         // 2. Initial TCC denial (consented + enabled + denied + !accessHeld -> action == .openScreenshotSettings)
         // must NOT park permanently so granting permission recovers without relaunch.
@@ -1279,7 +1279,134 @@ struct ScreenshotEngineTests {
             try await Task.sleep(for: .milliseconds(10))
         }
         #expect(deniedSource.snapshot.action != .openScreenshotSettings)
-        deniedSource.shutdown()
+        await deniedSource.shutdown()
+    }
+
+    // MARK: - A choice that can't be saved
+
+    /// Screenshots that are on, with one waiting to go, and the app's own loop running.
+    @MainActor private func runningSource(
+        in dir: URL, reader: FakeShots, transport: FakeShotTransport = FakeShotTransport(), serverURL: String? = nil
+    ) async throws -> ScreenshotSource {
+        reader.files = [shot(when: Date().addingTimeInterval(-60))]
+        let engine = ScreenshotEngine(directory: dir, reader: reader, transport: transport, timeZone: { self.denver })
+        _ = await engine.allow(now: Date(), pause: .running, paired: true)
+        await engine.confirm(now: Date())
+        let source = ScreenshotSource(
+            engine: engine, pauseFact: { .running }, paired: { true }, syncPaused: { false }, serverURL: { serverURL }
+        )
+        await source.start()
+        return source
+    }
+
+    private func saved(in dir: URL) async -> ScreenshotSnapshot {
+        await ScreenshotEngine(directory: dir, reader: FakeShots(), transport: FakeShotTransport())
+            .snapshot(now: Date(), pause: .running, paired: true)
+    }
+
+    /// A file where the folder should be stops every save, whoever asks.
+    private func blockSaving(_ isBlocked: Bool, in dir: URL) throws {
+        let aside = dir.appendingPathExtension("aside")
+        if isBlocked {
+            try FileManager.default.moveItem(at: dir, to: aside)
+            try Data().write(to: dir)
+        } else {
+            try FileManager.default.removeItem(at: dir)
+            try FileManager.default.moveItem(at: aside, to: dir)
+        }
+    }
+
+    @MainActor private func until(_ isDone: () -> Bool) async throws {
+        for _ in 0..<500 {
+            if isDone() { return }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        Issue.record("it never happened")
+    }
+
+    @Test @MainActor func theLoopSavesAnOffLaterWithNothingLeftOn() async throws {
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let source = try await runningSource(in: dir, reader: FakeShots())
+        try await until { source.workerLastScheduleForTesting != nil }
+        try blockSaving(true, in: dir)
+        await source.turnOff()
+        #expect(source.snapshot.state == .off)
+        #expect(source.snapshot.isChoiceUnsaved)
+        let turns = source.workerTurnCountForTesting
+        try await until { source.workerTurnCountForTesting > turns }
+        #expect(source.workerLastScheduleForTesting == .after(.seconds(15)))
+
+        try blockSaving(false, in: dir)
+        #expect(await saved(in: dir).state == .on)
+        source.nudge()
+        try await until { !source.snapshot.isChoiceUnsaved }
+        #expect(await saved(in: dir).state == .off)
+        try await until { source.workerLastScheduleForTesting == .park }
+        await source.shutdown()
+    }
+
+    @Test @MainActor func aReceiptThatCantBeSavedIsRetriedWithoutTheNotice() async throws {
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let transport = FakeShotTransport()
+        transport.onSend = { try? self.blockSaving(true, in: dir) }
+        let source = try await runningSource(in: dir, reader: FakeShots(), transport: transport, serverURL: "http://127.0.0.1:9")
+        try await until { source.snapshot.isRetryOwed }
+        #expect(transport.sent.count == 1)
+        #expect(!source.snapshot.isChoiceUnsaved)
+        try blockSaving(false, in: dir)
+        #expect(await saved(in: dir).waiting == 1)
+        source.nudge()
+        try await until { !source.snapshot.isRetryOwed }
+        #expect(await saved(in: dir).waiting == 0)
+        await source.shutdown()
+    }
+
+    @Test @MainActor func anOffThatCouldntBeSavedIsTriedAgainAtQuit() async throws {
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let source = try await runningSource(in: dir, reader: FakeShots())
+        try await until { source.workerLastScheduleForTesting != nil }
+        try blockSaving(true, in: dir)
+        await source.turnOff()
+        let turns = source.workerTurnCountForTesting
+        try await until { source.workerTurnCountForTesting > turns }
+        try blockSaving(false, in: dir)
+        await source.shutdown()
+        #expect(await saved(in: dir).state == .off)
+    }
+
+    @Test @MainActor func anOffChosenDuringALongLookIsSavedAtQuit() async throws {
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let reader = FakeShots()
+        let source = try await runningSource(in: dir, reader: reader)
+        try await until { source.workerLastScheduleForTesting != nil }
+        reader.isSlow = true
+        source.nudge()
+        try await until { reader.isListing }
+        let off = Task { await source.turnOff() }
+        await Task.yield()
+        await source.shutdown()
+        #expect(await saved(in: dir).state == .off)
+        reader.isSlow = false
+        await off.value
+    }
+
+    @Test @MainActor func anOffChosenDuringASendThatNeverAnswersIsSavedAtQuit() async throws {
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let transport = FakeShotTransport()
+        // Quitting ends the task it waits in.
+        transport.onSend = { while !Task.isCancelled { try? await Task.sleep(for: .seconds(600)) } }
+        let source = try await runningSource(in: dir, reader: FakeShots(), transport: transport, serverURL: "http://127.0.0.1:9")
+        try await until { !transport.sent.isEmpty }
+        let off = Task { await source.turnOff() }
+        await Task.yield()
+        await source.shutdown()
+        #expect(await saved(in: dir).state == .off)
+        await off.value
     }
 }
 
@@ -1294,6 +1421,10 @@ private final class FakeShots: ScreenshotReading, @unchecked Sendable {
     var listCount = 0
     var denied = false
     var incomplete = false
+    /// A listing goes on until it is ended.
+    var isSlow = false
+    private(set) var isListing = false
+    let look = FolderSyncLook()
     var download: @Sendable (ScreenshotCandidate) throws -> Void = { _ in }
 
     func startDownload(_ file: ScreenshotCandidate) throws { try download(file) }
@@ -1302,6 +1433,13 @@ private final class FakeShots: ScreenshotReading, @unchecked Sendable {
     func homePath() -> String { "/Users/a" }
     func list(_ folder: ScreenshotFolder, now: Date) -> ScreenshotList {
         listCount += 1
+        isListing = true
+        defer { isListing = false }
+        let longest = Date().addingTimeInterval(20)
+        while isSlow, Date() < longest {
+            if look.isEnded { return .failed }
+            Thread.sleep(forTimeInterval: 0.01)
+        }
         if denied { return .denied }
         if incomplete { return .failed }
         return .files(files)
@@ -1351,6 +1489,18 @@ struct ScreenshotReadCacheTests {
         #expect(changed.sha256 != first.sha256)
         cache.keep(paths: [])
         #expect(cache.count == 0)
+    }
+
+    @Test func aListingCutShortReadsNothingMoreAndIsNotWhole() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("shots-end-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        try ScreenshotBytes.pngHeader(width: 2, height: 3).write(to: dir.appendingPathComponent("shot.png"))
+        let folder = ScreenshotFolder(path: dir.path, name: "Shots", isDesktop: false)
+        let reader = ScreenshotMacReader()
+        #expect(reader.list(folder, now: Date()) == .files([]))
+        await reader.look.quit { #expect(reader.list(folder, now: Date()) == .failed) }
+        #expect(reader.list(folder, now: Date()) == .files([]))
     }
 
     @Test func stagingUsesTheSelectedMarkedBytesAndRejectsAReplacement() throws {

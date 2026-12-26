@@ -1250,15 +1250,14 @@ public final class AppState {
 #endif
         shortcutController.unregister()
         sessionSyncWorker.stop()
-        obsidianSource?.shutdown()
-        screenshotSource?.shutdown()
+        async let sources: Void = shutDownSources()
         photosSource?.shutdown()
-        folderSource?.shutdown()
         importSource?.shutdown()
         exportTransferManager.cancelForUnpair()
         await terminalSource?.shutdown()
         await stopRecording(reason: .quit)
         await drainRemixQueueForTermination()
+        await sources
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
         guard appQuitCoordinator.preparationGeneration == generation else { return }
         await browserHostListener?.finalizeCommittedClose(generation: generation)
@@ -1352,15 +1351,22 @@ public final class AppState {
         guard appQuitCoordinator.preparationGeneration == generation else { return }
 #endif
         sessionSyncWorker.stop()
-        obsidianSource?.shutdown()
-        screenshotSource?.shutdown()
+        async let sources: Void = shutDownSources()
         photosSource?.shutdown()
-        folderSource?.shutdown()
         importSource?.shutdown()
         exportTransferManager.cancelForUnpair()
         await terminalSource?.shutdown()
         await stopRecording(reason: .update)
         await drainRemixQueueForTermination()
+        await sources
+    }
+
+    /// Each can take a few seconds to save the owner's last choices, so they go at once.
+    private func shutDownSources() async {
+        async let obsidian: Void? = obsidianSource?.shutdown()
+        async let screenshots: Void? = screenshotSource?.shutdown()
+        async let folders: Void? = folderSource?.shutdown()
+        _ = await (obsidian, screenshots, folders)
     }
 
     private func drainRemixQueueForTermination() async {

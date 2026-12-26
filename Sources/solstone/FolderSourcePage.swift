@@ -192,6 +192,7 @@ private enum FolderPickNotice: Equatable {
     case overlap(path: String, name: String, overlap: FolderOverlapInfo)
     case refusedLocal
     case refusedStorageProvider
+    case notSaved
     case repointFailed
 }
 
@@ -433,8 +434,8 @@ struct FolderSourcePaneView: View {
                     pickNewFolder()
                 }
 
-            case .repointFailed:
-                Text(MacStrings.macos_folders_repointfailed())
+            case .notSaved, .repointFailed:
+                Text(notice == .notSaved ? UICopy.ERROR_SAVE_CONFIG : MacStrings.macos_folders_repointfailed())
                     .font(.callout)
                     .foregroundStyle(DeckStyle.attentionInk)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1398,6 +1399,8 @@ struct FolderSourcePaneView: View {
             pickNotice = .refusedLocal
         case .refusedStorageProvider:
             pickNotice = .refusedStorageProvider
+        case .notSaved:
+            pickNotice = .notSaved
         }
     }
 

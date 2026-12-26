@@ -1254,6 +1254,7 @@ private final class FakeJournal: ObsidianJournalTransport, @unchecked Sendable {
     let serverURLs = Locked<[String]>([])
     let capabilityFails = Locked(false)
     let vaultsHook = Locked<(@Sendable () async -> Void)?>(nil)
+    let sendHook = Locked<(@Sendable () async -> Void)?>(nil)
 
     func capabilities(serverURL: String) async throws -> [String] {
         serverURLs.mutate { $0.append(serverURL) }
@@ -1275,6 +1276,7 @@ private final class FakeJournal: ObsidianJournalTransport, @unchecked Sendable {
     ) async -> FolderSyncAnswer {
         guard await isCurrent() else { return .retry }
         sent.mutate { $0.append(file.url.lastPathComponent) }
+        await sendHook.value?()
         var outcome: FolderSyncAnswer = .delivered
         outcomes.mutate {
             if !$0.isEmpty { outcome = $0.removeFirst() }
@@ -1344,9 +1346,27 @@ struct ObsidianDeliveryTests {
 
         @MainActor func advance(_ seconds: TimeInterval) { clock.mutate { $0 = $0.addingTimeInterval(seconds) } }
         var serverURL: String { "http://127.0.0.1:9999/my-journal-identity-marker" }
+
+        /// A folder with something in it where the state should be stops every save of it, whoever asks.
+        func blockSaving(_ isBlocked: Bool) throws {
+            let files = FileManager.default
+            let state = fixture.store.appendingPathComponent("state.json")
+            let aside = fixture.base.appendingPathComponent("state-aside.json")
+            if isBlocked {
+                try files.moveItem(at: state, to: aside)
+                try files.createDirectory(at: state.appendingPathComponent("in-the-way"), withIntermediateDirectories: true)
+            } else {
+                try files.removeItem(at: state)
+                try files.moveItem(at: aside, to: state)
+            }
+        }
+
+        func saved() async -> ObsidianSourceState { await fixture.makeEngine().currentState() }
     }
 
-    private func makeHarness(url: String = "http://127.0.0.1:9999/my-journal-identity-marker") async throws -> Harness {
+    private func makeHarness(
+        url: String = "http://127.0.0.1:9999/my-journal-identity-marker", runsLoop: Bool = false
+    ) async throws -> Harness {
         let fixture = try Fixture()
         try fixture.write("a.md", "first note", at: date("2026-11-08T09:40:05-07:00"))
         let engine = await fixture.makeEngine()
@@ -1360,7 +1380,7 @@ struct ObsidianDeliveryTests {
             isHeld: { held.value },
             clock: { clock.value },
             configURL: fixture.base.appendingPathComponent("no-config.json"),
-            runsLoop: false
+            runsLoop: runsLoop
         )
         return Harness(fixture: fixture, engine: engine, journal: journal, source: source, clock: clock, held: held)
     }
@@ -1890,6 +1910,163 @@ struct ObsidianDeliveryTests {
         #expect(!harness.source.offUnsaved)
         #expect(harness.source.refusal == nil)
         #expect(await harness.fixture.makeEngine().currentState().enabled == false)
+    }
+
+    // MARK: - A choice that can't be saved
+
+    private func until(_ isDone: () -> Bool) async throws {
+        for _ in 0..<500 {
+            if isDone() { return }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        Issue.record("it never happened")
+    }
+
+    @Test func theLoopSavesAnOffLaterWithNoVaultLeftOn() async throws {
+        let harness = try await makeHarness(runsLoop: true)
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        await harness.source.turnOn(harness.fixture.root)
+        try await until { harness.source.phase == .on }
+        try harness.blockSaving(true)
+        await harness.source.turnOff()
+        #expect(harness.source.phase == .off)
+        #expect(harness.source.unsavedChoice == .off)
+        try harness.blockSaving(false)
+        #expect(await harness.saved().enabled)
+        harness.source.nudge()
+        try await until { harness.source.unsavedChoice == nil }
+        #expect(harness.source.refusal == nil)
+        #expect(await harness.saved().enabled == false)
+        await harness.source.shutdown()
+    }
+
+    @Test func aDeclineThatCantBeSavedKeepsWhatWaitsUntilItIs() async throws {
+        let harness = try await makeHarness()
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.engine.setFirstSendCleared()
+        await harness.engine.scan(now: harness.clock.value)
+        await harness.source.restartFirstSetup()
+        harness.journal.vaultsAnswer.value = [ObsidianJournalVault(vault: "Notes", device: nil, lastSyncedAt: nil)]
+        await harness.source.tick()
+        #expect(harness.source.alreadySynced != nil)
+        #expect(try harness.fixture.pendingEntryFiles().count == 1)
+
+        try harness.blockSaving(true)
+        await harness.source.cancelAfterAlreadySynced()
+        #expect(harness.source.phase == .off)
+        #expect(harness.source.offUnsaved)
+        #expect(try harness.fixture.pendingEntryFiles().count == 1)
+        // The button that is left says to turn it off.
+        await harness.source.turnOff()
+        #expect(harness.source.offUnsaved)
+
+        try harness.blockSaving(false)
+        await harness.source.tick()
+        #expect(!harness.source.offUnsaved)
+        #expect(try harness.fixture.pendingEntryFiles().isEmpty)
+        #expect(await harness.saved().vaultPath == nil)
+    }
+
+    @Test func goingAheadIsSavedOnceItCanBe() async throws {
+        let harness = try await makeHarness()
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        harness.journal.vaultsAnswer.value = [ObsidianJournalVault(vault: "Notes", device: nil, lastSyncedAt: nil)]
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.source.tick()
+        #expect(harness.source.alreadySynced != nil)
+        try harness.blockSaving(true)
+        await harness.source.continueAfterAlreadySynced()
+        #expect(harness.source.unsavedChoice == .goAhead)
+        #expect(!harness.source.offUnsaved)
+        try harness.blockSaving(false)
+        harness.held.value = true
+        await harness.source.tick()
+        #expect(harness.source.unsavedChoice == nil)
+        #expect(await harness.saved().firstSendCleared)
+    }
+
+    @Test func aReceiptThatCantBeSavedIsRetriedWithoutTheNotice() async throws {
+        let harness = try await makeHarness()
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        harness.journal.sendHook.value = { try? harness.blockSaving(true) }
+        await harness.source.turnOn(harness.fixture.root)
+        harness.advance(600)
+        await harness.source.tick()
+        #expect(harness.journal.sent.value.count == 1)
+        #expect(harness.source.unsavedChoice == nil)
+        try harness.blockSaving(false)
+        #expect(await harness.saved().firstSyncTotal == 1)
+        await harness.source.tick()
+        #expect(await harness.saved().firstSyncTotal == nil)
+    }
+
+    @Test func anOffThatCouldntBeSavedIsTriedAgainAtQuit() async throws {
+        let harness = try await makeHarness()
+        await harness.source.turnOn(harness.fixture.root)
+        try harness.blockSaving(true)
+        await harness.source.turnOff()
+        try harness.blockSaving(false)
+        await harness.source.shutdown()
+        #expect(await harness.saved().enabled == false)
+    }
+
+    @Test func anOffChosenDuringALongLookIsSavedAtQuit() async throws {
+        let harness = try await makeHarness()
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        try harness.fixture.write("b.md", "second note")
+        let notes = ["a.md", "b.md"].map { harness.fixture.root.appendingPathComponent($0).path }
+        let isReading = Locked(false)
+        // Opening a pipe waits for its other end, so the look is held up by each note in turn.
+        harness.fixture.walkHook.value = { _ in
+            for note in notes {
+                unlink(note)
+                mkfifo(note, 0o600)
+            }
+            isReading.value = true
+        }
+        @Sendable func letGo(_ note: String) {
+            for _ in 0..<500 {
+                let other = open(note, O_WRONLY | O_NONBLOCK)
+                if other >= 0 {
+                    close(other)
+                    return
+                }
+                usleep(10_000)
+            }
+        }
+        await harness.source.turnOn(harness.fixture.root)
+        let look = Task { await harness.source.tick() }
+        try await until { isReading.value }
+        let off = Task { await harness.source.turnOff() }
+        await Task.yield()
+        Thread.detachNewThread {
+            usleep(200_000)
+            letGo(notes[0])
+        }
+        await harness.source.shutdown()
+        #expect(await harness.saved().enabled == false)
+        Thread.detachNewThread { letGo(notes[1]) }
+        await off.value
+        await look.value
+        #expect(await harness.saved().firstScanDone == false, "part of a look says nothing about the rest")
+    }
+
+    @Test func anOffChosenDuringASendThatNeverAnswersIsSavedAtQuit() async throws {
+        let harness = try await makeHarness()
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        harness.journal.sendHook.value = { try? await Task.sleep(for: .seconds(600)) }
+        await harness.source.turnOn(harness.fixture.root)
+        harness.advance(600)
+        let look = Task { await harness.source.tick() }
+        try await until { !harness.journal.sent.value.isEmpty }
+        let off = Task { await harness.source.turnOff() }
+        await Task.yield()
+        await harness.source.shutdown()
+        #expect(await harness.saved().enabled == false)
+        look.cancel()
+        await off.value
+        await look.value
     }
 
     @Test func anUnclearedVaultIsNotReadAndSaysItIsSettingUp() async throws {

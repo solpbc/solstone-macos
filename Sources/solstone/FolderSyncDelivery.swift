@@ -2,6 +2,8 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import os
+import SolstoneCore
 
 enum FolderSyncAnswer: Equatable, Sendable {
     case delivered, invalid, ahead, retry
@@ -54,6 +56,38 @@ struct FolderSyncCapability: Sendable {
     mutating func reset() {
         supported = nil
         checkedAt = nil
+    }
+}
+
+/// Tells an engine that is busy reading files that something else is waiting for it.
+final class FolderSyncLook: Sendable {
+    private struct Waiting {
+        var choices = 0
+        var isQuitting = false
+    }
+
+    private let waiting = OSAllocatedUnfairLock(initialState: Waiting())
+
+    /// A look reads no more files once the owner has made a choice or the app is quitting. A later one
+    /// finds the rest.
+    var isEnded: Bool { waiting.withLock { $0.choices > 0 || $0.isQuitting } }
+
+    /// Work that can't stop part-way is undone when a choice would otherwise be lost.
+    var isChoiceAtRisk: Bool { waiting.withLock { $0.choices > 0 && $0.isQuitting } }
+
+    /// Makes a choice of the owner's without waiting for a look to read every file.
+    func choose<T>(isolation: isolated (any Actor)? = #isolation, _ choice: () async -> T) async -> T {
+        waiting.withLock { $0.choices += 1 }
+        defer { waiting.withLock { $0.choices -= 1 } }
+        return await choice()
+    }
+
+    /// Lets a source save the owner's last choices as the app quits. Something other than reading can
+    /// still keep the engine busy, so this gives up after a few seconds.
+    func quit(within seconds: Double = 3, saving save: @escaping @Sendable () async -> Void) async {
+        waiting.withLock { $0.isQuitting = true }
+        try? await withTimeout(seconds: seconds, operation: save)
+        waiting.withLock { $0.isQuitting = false }
     }
 }
 

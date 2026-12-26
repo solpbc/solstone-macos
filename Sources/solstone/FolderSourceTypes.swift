@@ -227,6 +227,8 @@ enum FolderPickOutcome: Equatable, Sendable {
     case needsOverlapConfirmation(path: String, name: String, overlap: FolderOverlapInfo)
     case refusedLocal
     case refusedStorageProvider
+    /// The list of folders can't be read or replaced right now.
+    case notSaved
 }
 
 /// One facet available on the paired journal.
@@ -557,6 +559,10 @@ struct FoldersSnapshot: Equatable, Sendable {
     var facets: [FolderFacet] = []
     var facetsState: FolderFacetsState = .unpaired
     var busy: Bool = false
+    /// The next look has something to read or save again, even with no folder on.
+    var isRetryOwed = false
+    /// A choice the owner made here isn't saved yet.
+    var isChoiceUnsaved = false
 
     static let empty = FoldersSnapshot()
 

@@ -146,8 +146,10 @@ final class ObsidianVaultSource {
     private(set) var foundVaults: [ObsidianFoundVault] = []
     private(set) var alreadySynced: AlreadySynced?
     var refusal: Refusal?
+    /// The owner's last choice here, while it isn't saved. Each pass tries again.
+    private(set) var unsavedChoice: ObsidianUnsavedChoice?
     /// The owner turned it off, but that wasn't saved, so the next launch would turn it on.
-    private(set) var offUnsaved = false
+    var offUnsaved: Bool { unsavedChoice == .off || unsavedChoice == .decline }
     /// A new pairing's fresh start that isn't saved yet. Each pass tries again first, and
     /// nothing is delivered until it is.
     private var restartOwed = false
@@ -294,7 +296,7 @@ final class ObsidianVaultSource {
             }
             if restartOwed { restartOwed = await !engine.restartFirstSetup() }
             guard offs == offCount else { return }
-            offUnsaved = false
+            await showUnsavedChoice()
             active = true
             wasHeld = isHeld()
             lastScanSucceeded = true
@@ -312,10 +314,25 @@ final class ObsidianVaultSource {
         active = false
         stopLoop()
         alreadySynced = nil
-        offUnsaved = await !engine.setEnabled(false)
+        await engine.look.choose { _ = await engine.setEnabled(false) }
+        await finishTurningOff()
+    }
+
+    private func finishTurningOff() async {
+        await showUnsavedChoice()
         refusal = offUnsaved ? .notSaved : nil
         applySnapshot(await engine.snapshot())
         refreshPhase()
+        // It keeps trying to save that until it can.
+        if offUnsaved { startLoop() }
+    }
+
+    /// Shows whether the owner's last choice is saved.
+    private func showUnsavedChoice() async {
+        let choice = await engine.unsavedChoice
+        guard choice != unsavedChoice else { return }
+        unsavedChoice = choice
+        if choice == nil, refusal == .notSaved { refusal = nil }
     }
 
     /// The owner goes ahead although the journal has this vault from elsewhere.
@@ -323,7 +340,8 @@ final class ObsidianVaultSource {
         let warning = alreadySynced
         let generation = setupGeneration
         alreadySynced = nil
-        let cleared = await engine.setFirstSendCleared()
+        let cleared = await engine.setFirstSendCleared(byOwner: true)
+        await showUnsavedChoice()
         refusal = cleared ? nil : .notSaved
         if !cleared && active && generation == setupGeneration { alreadySynced = warning }
         nextScanAt = .distantPast
@@ -339,10 +357,8 @@ final class ObsidianVaultSource {
         alreadySynced = nil
         active = false
         stopLoop()
-        offUnsaved = await !engine.discardUnsentVault()
-        refusal = offUnsaved ? .notSaved : nil
-        applySnapshot(await engine.snapshot())
-        refreshPhase()
+        await engine.look.choose { _ = await engine.discardUnsentVault() }
+        await finishTurningOff()
     }
 
     /// A new pairing. On or off, the vault's notes go once more, after the same-name check.
@@ -355,18 +371,16 @@ final class ObsidianVaultSource {
         restartOwed = true
         restartOwed = await !engine.restartFirstSetup()
         applySnapshot(await engine.snapshot())
-        if offUnsaved && !restartOwed && !snapshot.state.enabled {
-            // That save carried the off with it.
-            offUnsaved = false
-            refusal = nil
-        }
+        await showUnsavedChoice()
         refreshPhase()
         nudge()
     }
 
-    /// Ends the loop as the app quits. Everything waiting is already on disk.
-    func shutdown() {
+    /// Ends the loop as the app quits. Everything waiting is already on disk, except perhaps the owner's
+    /// last choice, which is ahead of the last save here.
+    func shutdown() async {
         stopLoop()
+        await engine.look.quit { [engine] in await engine.saveWhatIsOwed() }
     }
 
     /// Runs one pass soon, without waiting for the next tick.
@@ -377,7 +391,7 @@ final class ObsidianVaultSource {
             if tickRunning { retryPending = true }
         }
         wasHeld = currentlyHeld
-        if active { worker.wake() }
+        worker.wake()
     }
 
     /// Explicit owner retry: forces an immediate scan even if a tick is finishing.
@@ -396,10 +410,13 @@ final class ObsidianVaultSource {
     private func startLoop() {
         guard runsLoop else { return }
         worker.start { [weak self] in
-            guard let self, self.active else { return nil }
+            guard let self else { return nil }
             await self.tick()
-            return .seconds(Self.tickSeconds)
+            let isRetryOwed = await self.engine.isRetryOwed
+            return self.active || isRetryOwed ? .seconds(Self.tickSeconds) : nil
         }
+        // It may be running already, to save an earlier off.
+        worker.wake()
     }
 
     private func stopLoop() {
@@ -408,6 +425,10 @@ final class ObsidianVaultSource {
 
     /// One pass: scan if it's time, then close windows and deliver unless held.
     func tick() async {
+        if await engine.isRetryOwed {
+            await engine.saveWhatIsOwed()
+            await showUnsavedChoice()
+        }
         guard active, !tickRunning else { return }
         tickRunning = true
         defer {

@@ -136,6 +136,11 @@ actor ScreenshotEngine {
     /// What `ledger.json` holds now. A tick that changed only `lastChecked` (or nothing) leaves
     /// the file alone: the check time is shown from memory, and a restart checks again at once.
     private var saved: ScreenshotLedger?
+    /// The last save didn't work. Each look tries again.
+    private var isUnsaved = false
+    /// What it missed is a choice the owner made.
+    private var isChoiceUnsaved = false
+    nonisolated var look: FolderSyncLook { reader.look }
     private var capability = FolderSyncCapability("screenshots", policy: .untilSupported(recheck: capabilityRecheck))
     private var sending = false
     private var deliveryPaused = false
@@ -176,7 +181,10 @@ actor ScreenshotEngine {
     }
 
     func snapshot(now: Date, pause: ScreenshotPauseFact, paired: Bool) -> ScreenshotSnapshot {
-        presentScreenshots(facts(now: now, pause: pause, paired: paired))
+        var snapshot = presentScreenshots(facts(now: now, pause: pause, paired: paired))
+        snapshot.isRetryOwed = isUnsaved
+        snapshot.isChoiceUnsaved = isChoiceUnsaved
+        return snapshot
     }
 
     func allow(now: Date, pause: ScreenshotPauseFact, paired: Bool) async -> ScreenshotSnapshot {
@@ -193,7 +201,7 @@ actor ScreenshotEngine {
         ledger.access = .ok
         ledger.accessHeld = false
         scan(now: now)
-        save()
+        saveChoice()
         return await tick(now: now, pause: pause, serverURL: nil, paired: paired, syncPaused: true)
     }
 
@@ -211,7 +219,7 @@ actor ScreenshotEngine {
         ledger.access = .ok
         ledger.accessHeld = false
         scan(now: now)
-        save()
+        saveChoice()
         return await tick(now: now, pause: pause, serverURL: nil, paired: paired, syncPaused: true)
     }
 
@@ -222,7 +230,7 @@ actor ScreenshotEngine {
         ledger.items.removeAll { $0.inFrozen && ($0.outcome == .pending || $0.outcome == .held) }
         ledger.pauseWindows.removeAll()
         ledger.seenCandidates.removeAll()
-        save()
+        saveChoice()
     }
 
     /// The switch turned on. Before the folder was ever read, that asks for it, as `allow` does.
@@ -241,7 +249,7 @@ actor ScreenshotEngine {
         ledger.confirmed = false
         ledger.access = ledger.access == .moved ? .moved : .ok
         scan(now: now)
-        save()
+        saveChoice()
     }
 
     /// A new pairing: the journal paired now gets this source's first setup. The chooser comes
@@ -264,7 +272,7 @@ actor ScreenshotEngine {
     func select(span: ScreenshotSpan, now: Date) {
         ledger.span = span
         if ledger.consented, !ledger.confirmed { scan(now: now) }
-        save()
+        saveChoice()
     }
 
     func confirm(now: Date) {
@@ -299,7 +307,7 @@ actor ScreenshotEngine {
         ledger.liveFrom = start
         ledger.confirmed = true
         ledger.wasOn = true
-        save()
+        saveChoice()
     }
 
     func retryUnreadable() {
@@ -308,7 +316,7 @@ actor ScreenshotEngine {
             ledger.downloadAttempts?.removeValue(forKey: path)
             ledger.items[index].outcome = .pending
         }
-        save()
+        saveChoice()
     }
 
     func tick(
@@ -758,15 +766,30 @@ actor ScreenshotEngine {
         var unchecked = ledger
         unchecked.lastChecked = saved?.lastChecked
         // Before the owner allows the folder there is nothing to keep.
-        guard unchecked != (saved ?? ScreenshotLedger()) else { return true }
-        do {
-            let data = try JSONEncoder().encode(ledger)
-            try data.write(to: fileURL, options: .atomic)
-            saved = ledger
-            return true
-        } catch {
-            screenshotLog.error("screenshots ledger not saved: \(error.localizedDescription, privacy: .public)")
-            return false
+        if unchecked != (saved ?? ScreenshotLedger()) {
+            do {
+                let data = try JSONEncoder().encode(ledger)
+                try data.write(to: fileURL, options: .atomic)
+                saved = ledger
+            } catch {
+                screenshotLog.error("screenshots ledger not saved: \(error.localizedDescription, privacy: .public)")
+                isUnsaved = true
+                return false
+            }
         }
+        isUnsaved = false
+        isChoiceUnsaved = false
+        return true
+    }
+
+    /// Saves a choice the owner made. It counts from now on either way, and the owner is told while it
+    /// isn't saved.
+    private func saveChoice() {
+        if !save() { isChoiceUnsaved = true }
+    }
+
+    /// Tries again to save what couldn't be saved.
+    func saveWhatIsOwed() {
+        if isUnsaved { save() }
     }
 }

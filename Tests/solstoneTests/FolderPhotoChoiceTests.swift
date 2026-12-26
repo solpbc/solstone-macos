@@ -137,6 +137,48 @@ struct FolderPhotoChoiceTests {
     }
 
     @Test(arguments: [true, false])
+    func aScreenshotThatCantBeOpenedIsLeftForTheNextLook(isNew: Bool) async throws {
+        let f = try await PhotoFolder(optedIn: true)
+        if !isNew {
+            try f.saveScreenshot("shot.jpg")
+            await f.scan()
+            #expect(await f.takeFromEngine() == ["shot.jpg whole"])
+        }
+        try f.saveScreenshot("shot.jpg", picture: "another.jpg")
+        try f.setReadable(false, "shot.jpg")
+        await f.scan()
+        #expect(await f.takeFromEngine() == [], "it isn't known to be a photo")
+        try f.setReadable(true, "shot.jpg")
+        await f.scan()
+        #expect(await f.takeFromEngine() == ["shot.jpg whole"])
+    }
+
+    @Test func aScreenshotThatCantBeOpenedDuringSetupIsLeftForTheNextLook() async throws {
+        let f = try await PhotoFolder(optedIn: true)
+        try f.saveScreenshot("shot.jpg")
+        try f.setReadable(false, "shot.jpg")
+        await f.source.startWidening(id: f.id)
+        #expect(await f.engine.confirmFolder(id: f.id, now: f.now))
+        #expect(await f.takeFromEngine() == [])
+        try f.setReadable(true, "shot.jpg")
+        await f.scan()
+        #expect(await f.takeFromEngine() == ["shot.jpg whole"])
+    }
+
+    @Test func aRenamedPhotoGoesOnlyAsNewOnceItsFolderIsSetUpAgain() async throws {
+        let f = try await PhotoFolder(["a.jpg"], optedIn: true)
+        try f.rename("a.jpg", "b.jpg")
+        await f.scan()
+        #expect(await f.waiting() == 1)
+        await f.engine.restartFirstSetup()
+        #expect(await f.engine.confirmFolder(id: f.id, now: f.now))
+        #expect(await f.takeFromEngine() == [])
+        await f.engine.setFolderPhotosCapabilityListed(false)
+        await f.scan()
+        #expect(await f.takeFromEngine() == ["b.jpg whole"])
+    }
+
+    @Test(arguments: [true, false])
     func aWaitingPhotoKeepsItsBytesUntilTheJournalAnswers(takesFolderPhotos: Bool) async throws {
         let f = try await PhotoFolder()
         try f.save("new.jpg")
@@ -333,6 +375,21 @@ struct FolderPhotoChoiceTests {
         #expect(f.reader.photosRead.isEmpty)
     }
 
+    enum LettingGo: CaseIterable { case photoChoicesOff, folderOff, remove }
+
+    @Test(arguments: LettingGo.allCases)
+    func aChoiceForTheJournalPairedBeforeIsNotSentAfterANewPairing(_ choice: LettingGo) async throws {
+        let f = try await PhotoFolder(optedIn: true)
+        f.journal.whileLookedUp = { [source = f.source] in await source.restartFirstSetup() }
+        switch choice {
+        case .photoChoicesOff: await f.source.setPhotoPath(id: f.id, enabled: false)
+        case .folderOff: await f.source.turnOffFolder(id: f.id)
+        case .remove: await f.source.removeFolder(id: f.id)
+        }
+        #expect(f.journal.whileLookedUp == nil)
+        #expect(f.journal.turnOffs == 0)
+    }
+
     @Test(arguments: [nil, "{not a state"])
     func lostPhotoStateBringsNothingInAsNew(contents: String?) async throws {
         let f = try await PhotoFolder(["old.jpg"])
@@ -431,7 +488,7 @@ private final class PhotoFolder {
         let source = FolderSource(
             engine: engine, reader: reader, transport: journal,
             ownerPaused: { false }, paired: { true }, syncPaused: { false },
-            serverURL: { await journal.url }, now: { clock.now }, runsLoop: false
+            serverURL: { await journal.lookUp() }, now: { clock.now }, runsLoop: false
         )
         return (engine, source)
     }
@@ -446,6 +503,23 @@ private final class PhotoFolder {
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         try (name.hasSuffix(".jpg") ? Self.jpeg(name) : Data(name.utf8)).write(to: url)
         try FileManager.default.setAttributes([.modificationDate: time ?? now], ofItemAtPath: url.path)
+    }
+
+    /// `picture` gives it the picture another name would have.
+    func saveScreenshot(_ name: String, picture: String? = nil) throws {
+        let url = folder.appendingPathComponent(name)
+        try Self.jpeg(picture ?? name).write(to: url)
+        let mark = try PropertyListSerialization.data(fromPropertyList: true, format: .binary, options: 0)
+        let isMarked = mark.withUnsafeBytes {
+            setxattr(url.path, ScreenshotMac.screenCaptureAttribute, $0.baseAddress, mark.count, 0, 0) == 0
+        }
+        #expect(isMarked)
+        try FileManager.default.setAttributes([.modificationDate: now], ofItemAtPath: url.path)
+    }
+
+    func setReadable(_ isReadable: Bool, _ name: String) throws {
+        let path = folder.appendingPathComponent(name).path
+        try FileManager.default.setAttributes([.posixPermissions: isReadable ? 0o600 : 0], ofItemAtPath: path)
     }
 
     func rename(_ from: String, _ to: String) throws {
@@ -599,6 +673,8 @@ private final class WatchedReader: FolderSystemReading, @unchecked Sendable {
         base.readMetadata(path: path, canonicalRoot: canonicalRoot, isImage: isImage)
     }
 
+    func canOpen(path: String, canonicalRoot: String) -> Bool { base.canOpen(path: path, canonicalRoot: canonicalRoot) }
+
     func readAndHash(path: String, canonicalRoot: String, expectedDevice: UInt64?, expectedInode: UInt64?, maxInlineBytes: Int?) -> FolderFileReadResult? {
         noteRead(path)
         return base.readAndHash(path: path, canonicalRoot: canonicalRoot, expectedDevice: nil, expectedInode: expectedInode, maxInlineBytes: maxInlineBytes)
@@ -631,6 +707,9 @@ private final class PhotoJournal: FolderSourceTransport {
     private(set) var uploads: [String] = []
     private(set) var photoIDs: [String: Set<String>] = [:]
     private(set) var startsActivated = false
+    private(set) var turnOffs = 0
+    /// Runs while its address is looked up.
+    var whileLookedUp: (() async -> Void)?
     let http = ObserverURLProtocolStore()
     private let live: FolderLiveTransport
 
@@ -640,6 +719,15 @@ private final class PhotoJournal: FolderSourceTransport {
     }
 
     var photos: [String] { photoIDs.keys.sorted() }
+
+    func lookUp() async -> String? {
+        let found = url
+        if let work = whileLookedUp {
+            whileLookedUp = nil
+            await work()
+        }
+        return found
+    }
 
     func forget() {
         photoIDs = [:]
@@ -729,7 +817,8 @@ private final class PhotoJournal: FolderSourceTransport {
     }
 
     func postFolderPhotoConfigure(_ request: FolderPhotoConfigureRequest, serverURL: String) async -> FolderPhotoHTTPResult<PhotoCollectionStatus> {
-        await refusesPhotos() ? .folderPhotosDisabled : .ok(status(request.folderID))
+        if request.turnOff { turnOffs += 1 }
+        return await refusesPhotos() ? .folderPhotosDisabled : .ok(status(request.folderID))
     }
 
     func fetchFolderPhotoWanted(folderID: String, limit: Int, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoWantedResponse> {

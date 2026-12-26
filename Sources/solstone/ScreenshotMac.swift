@@ -301,6 +301,7 @@ struct ScreenshotMacReader: ScreenshotReading {
     var glowPrivacy: GlowPrivacy? = nil
     let cache = ScreenshotReadCache()
     let markCache: ScreenshotMarkCache
+    let look = FolderSyncLook()
 
     init(glowPrivacy: GlowPrivacy? = nil, markCache: ScreenshotMarkCache = ScreenshotMarkCache()) {
         self.glowPrivacy = glowPrivacy
@@ -318,10 +319,12 @@ struct ScreenshotMacReader: ScreenshotReading {
         var files: [ScreenshotCandidate] = []
         var stubPaths: [String] = []
         var seenPaths = Set<String>()
+        var isCutShort = false
         let result = FolderSyncFiles.withAccess(to: url) {
             FolderSyncFiles.withoutMaterialization {
                 FolderSyncFiles.list(folder.path) { entry in
-                    guard entry.isRegular else { return }
+                    if look.isEnded { isCutShort = true }
+                    guard entry.isRegular, !isCutShort else { return }
                     if let target = entry.cloudStubTarget {
                         // A stub can keep a known path waiting. It does not prove a screenshot.
                         stubPaths.append(url.appendingPathComponent(target).path)
@@ -353,6 +356,7 @@ struct ScreenshotMacReader: ScreenshotReading {
                 }
             }
         }
+        guard !isCutShort else { return .failed }
         switch result {
         case .complete:
             let named = Set(files.map(\.path))

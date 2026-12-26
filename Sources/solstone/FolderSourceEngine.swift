@@ -14,6 +14,8 @@ import SolstonePhotosCore
 /// Zero journal identity is stored in `ledger.json`.
 actor FolderSourceEngine {
     static let ledgerFileName = "ledger.json"
+    /// Lists that couldn't be used are kept under this name.
+    private static let setAsideListPrefix = "ledger.unreadable-"
     static let ledgerVersion = 1
     private static let leftNamesKept = 10_000
     private static let retryDelaysMs: [Int64] = [30_000, 120_000, 600_000, 1_800_000]
@@ -86,6 +88,13 @@ actor FolderSourceEngine {
 
         /// Whether this reads its file when it goes, so it can only go while the file has the same bytes.
         var needsItsFile: Bool { delivery == .content && inlineNoteText == nil }
+
+        /// Whether this is for `file` as it was last read. An earlier version could give a new version of a
+        /// document the hash of the one before, so those never say.
+        func isKnown(toMatch file: TrackedFile) -> Bool {
+            !isRevision && contentHash == file.contentHash && sizeBytes == file.sizeBytes
+                && eventMs == min(file.modifiedMs, observedMs)
+        }
 
         /// A document's content replaces the note that had its name, so it goes after any note text
         /// still waiting there.
@@ -403,7 +412,6 @@ actor FolderSourceEngine {
 
     private let directory: URL
     private let ledgerURL: URL
-    private let photosDirectoryURL: URL
     private let reader: any FolderSystemReading
     nonisolated internal var readerForTesting: any FolderSystemReading { reader }
     private let totals: SourceTotals?
@@ -412,9 +420,31 @@ actor FolderSourceEngine {
     private let onDelivered: @Sendable () async -> Void
 
     private var ledger: Ledger
-    /// True while `ledger.json` holds something this launch could not read. The first save moves
-    /// it aside instead of replacing it.
-    private var ledgerNeedsSetAside = false
+    /// Why the saved list isn't in use. Until it is, nothing is taken in, sent, deleted or saved.
+    private enum ListFault {
+        /// It can't be read right now. The next look reads it again.
+        case unreadable
+        /// It is damaged or from a newer version. Only a folder the owner adds starts a new list, and
+        /// this one is kept beside it.
+        case unusable
+    }
+    private var listFault: ListFault?
+    /// A journal was paired, and the folders in the saved list still have to be set up for it.
+    private var isSetupOwed: Bool
+    /// The same, for the next launch: a file beside the list, while the list doesn't have it.
+    private var isSetupMarked: Bool
+    /// The list has changes that couldn't be saved. Each look tries again.
+    private var isUnsaved = false
+    /// One of them is a choice the owner made.
+    private var isListChoiceUnsaved = false
+    /// Folders whose photo state couldn't be saved, and those of them where that was the owner's choice.
+    private var unsavedPhotoStates: Set<String> = []
+    private var unsavedPhotoChoices: Set<String> = []
+    /// Until the choice that lets go of these is saved, a restart goes back to the one before it, which
+    /// still needs them.
+    private var photoStatesLetGo: Set<String> = []
+    private var releasesOwed: [CloudReleaseTarget] = []
+    nonisolated let look = FolderSyncLook()
     /// The folder whose changes are on their way to the journal. A look at it waits for the answer,
     /// so the answer can't be taken for a newer change.
     private var uploadingFolderID: String?
@@ -452,26 +482,15 @@ actor FolderSourceEngine {
     ) {
         self.directory = directory
         self.ledgerURL = directory.appendingPathComponent(Self.ledgerFileName)
-        self.photosDirectoryURL = directory.appendingPathComponent("photos", isDirectory: true)
         self.reader = reader
         self.totals = totals
         self.timeZone = timeZone
         self.moveFile = moveFile
         self.onDelivered = onDelivered
-        if let decoded = Self.readLedger(at: ledgerURL, unread: &ledgerNeedsSetAside) {
-            self.ledger = decoded
-            for index in ledger.folders.indices {
-                ledger.folders[index].applyKindChoices()
-                ledger.folders[index].dropWhatEarlierVersionsLeft()
-                let folder = ledger.folders[index]
-                guard folder.waitingFilesReadAgain != true else { continue }
-                filesToReadAgain[folder.id] = Set(
-                    folder.pending.lazy.filter { $0.needsItsFile && $0.contentHash != nil }.map(\.relPath)
-                )
-            }
-        } else {
-            self.ledger = Ledger(v: Self.ledgerVersion, folders: [])
-        }
+        let isMarked = FileManager.default.fileExists(atPath: Self.setupOwedURL(in: directory).path)
+        self.isSetupOwed = isMarked
+        self.isSetupMarked = isMarked
+        (self.ledger, self.listFault, self.filesToReadAgain) = Self.openList(in: directory)
     }
 
     func setFolderPhotosCapabilityListed(_ listed: Bool?) {
@@ -540,6 +559,8 @@ actor FolderSourceEngine {
         guard access == .ok else {
             return reader.isThirdPartyStoragePath(rawPath) ? .refusedStorageProvider : .refusedLocal
         }
+        // The list comes back when it can be read, and may already have this folder.
+        guard listFault != .unreadable else { return .notSaved }
         let canonical = FolderSourceClassify.canonicalPath(rawPath)
         if reader.isPackageDirectory(path: canonical, bookmark: bookmark) {
             return .refusedLocal
@@ -587,14 +608,18 @@ actor FolderSourceEngine {
             keepOriginals: false,
             photoInterpretation: suggestedInterp
         )
-        ledger.folders.append(record)
+        if listFault == .unusable {
+            guard startNewList(with: record) else { return .notSaved }
+        } else {
+            ledger.folders.append(record)
+        }
         if enableSharedPhotos {
             var state = Self.newPhotoState()
             state.prepareNewFolderSetup()
             photoStates[id] = state
-            savePhotoSyncState(state, folderID: id)
+            savePhotoChoice(state, folderID: id)
         }
-        save()
+        saveChoice()
         return .added(id: id)
     }
 
@@ -649,7 +674,7 @@ actor FolderSourceEngine {
                     state.handleScanRestart()
                     state.needsWalkBeforeFullScan = true
                     photoStates[id] = state
-                    savePhotoSyncState(state, folderID: id)
+                    savePhotoChoice(state, folderID: id)
                 }
                 ledger.folders[idx].photoHistoryOptedIn = false
             }
@@ -659,7 +684,7 @@ actor FolderSourceEngine {
         ledger.folders[idx].name = name
         ledger.folders[idx].bookmark = bookmark
         ledger.folders[idx].attention = nil
-        save()
+        saveChoice()
         scheduleCloudReleases(releases)
         return true
     }
@@ -684,7 +709,7 @@ actor FolderSourceEngine {
             if var state = loadPhotoSyncState(folderID: id) {
                 state.requestExplicitReenable()
                 photoStates[id] = state
-                savePhotoSyncState(state, folderID: id)
+                savePhotoChoice(state, folderID: id)
             }
         }
         let unwantedKeys = ledger.folders[idx].files.compactMap { key, tracked in
@@ -694,7 +719,7 @@ actor FolderSourceEngine {
             ledger.folders[idx].files.removeValue(forKey: key)
         }
         let releases = collectReadyCloudReleases(idx: idx, candidates: Set(ledger.folders[idx].files.keys))
-        save()
+        saveChoice()
         scheduleCloudReleases(releases)
         return true
     }
@@ -706,7 +731,7 @@ actor FolderSourceEngine {
         ledger.folders[idx].downloadsFromCloud = next
         // Keep `cloudRequested` and `fetchedFromCloud` when turning off so copies this app
         // already downloaded still finish delivering and get released once the journal has them.
-        save()
+        saveChoice()
         return true
     }
 
@@ -758,8 +783,11 @@ actor FolderSourceEngine {
         }
     }
 
-    private func scheduleCloudReleases(_ targets: [CloudReleaseTarget]) {
-        guard !targets.isEmpty else { return }
+    private func scheduleCloudReleases(_ newTargets: [CloudReleaseTarget]) {
+        releasesOwed += newTargets
+        guard !isUnsaved, !releasesOwed.isEmpty else { return }
+        let targets = releasesOwed
+        releasesOwed = []
         let reader = self.reader
         let taskID = UUID()
         let task = Task.detached(priority: .utility) {
@@ -795,17 +823,17 @@ actor FolderSourceEngine {
             if var state = loadPhotoSyncState(folderID: id) {
                 state.markPostSetupFacetDirty()
                 photoStates[id] = state
-                savePhotoSyncState(state, folderID: id)
+                savePhotoChoice(state, folderID: id)
             }
         }
-        save()
+        saveChoice()
         return true
     }
 
     func selectSpan(id: String, span: FolderSpan) -> Bool {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
         ledger.folders[idx].span = span
-        save()
+        saveChoice()
         return true
     }
 
@@ -814,7 +842,7 @@ actor FolderSourceEngine {
         guard ledger.folders[idx].mode == .on || ledger.folders[idx].mode == .paused else { return false }
         ledger.folders[idx].widening = true
         ledger.folders[idx].returning = true
-        save()
+        saveChoice()
         return true
     }
 
@@ -822,7 +850,7 @@ actor FolderSourceEngine {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return }
         ledger.folders[idx].widening = false
         previews[id] = nil
-        save()
+        saveChoice()
     }
 
     func pauseFolder(id: String) -> Bool {
@@ -834,10 +862,10 @@ actor FolderSourceEngine {
             if var state = loadPhotoSyncState(folderID: id) {
                 state.markPausedDirty()
                 photoStates[id] = state
-                savePhotoSyncState(state, folderID: id)
+                savePhotoChoice(state, folderID: id)
             }
         }
-        save()
+        saveChoice()
         return true
     }
 
@@ -850,10 +878,10 @@ actor FolderSourceEngine {
             if var state = loadPhotoSyncState(folderID: id) {
                 state.markPausedDirty()
                 photoStates[id] = state
-                savePhotoSyncState(state, folderID: id)
+                savePhotoChoice(state, folderID: id)
             }
         }
-        save()
+        saveChoice()
         return true
     }
 
@@ -894,7 +922,7 @@ actor FolderSourceEngine {
             photoStates[id]?.lastStatus = nil
         }
         previews[id] = nil
-        save()
+        saveChoice()
         scheduleCloudReleases(releases)
         return true
     }
@@ -914,7 +942,7 @@ actor FolderSourceEngine {
             if var state = loadPhotoSyncState(folderID: id) {
                 state.requestExplicitReenable()
                 photoStates[id] = state
-                savePhotoSyncState(state, folderID: id)
+                savePhotoChoice(state, folderID: id)
             }
         }
         save()
@@ -939,14 +967,13 @@ actor FolderSourceEngine {
         ledger.folders.removeAll { $0.id == id }
         previews[id] = nil
         bumpPhotoStateEpoch(for: id)
-        photoStates.removeValue(forKey: id)
-        deletePhotoSyncState(folderID: id)
+        letGoOfPhotoState(folderID: id)
         let removed = ledger.folders.count != before
         if removed {
             if hadPhotoPath {
                 ledger.pendingPhotoTurnOffs.insert(id)
             }
-            save()
+            saveChoice()
             scheduleCloudReleases(releases)
         }
         return removed
@@ -956,6 +983,11 @@ actor FolderSourceEngine {
     /// can follow the new pairing as soon as the mark gate opens.
     func restartFirstSetup() {
         uploadingFolderID = nil
+        isSetupOwed = listFault != nil
+        guard !isSetupOwed else {
+            markSetupOwed()
+            return
+        }
         for idx in ledger.folders.indices {
             if ledger.folders[idx].mode == .on || ledger.folders[idx].mode == .paused {
                 ledger.folders[idx].pausedBeforeSetup = ledger.folders[idx].mode == .paused
@@ -999,7 +1031,21 @@ actor FolderSourceEngine {
         ledger.pendingPhotoTurnOffs.removeAll()
         folderPhotosCapabilityListed = nil
         previews.removeAll()
-        save()
+        if !save() { markSetupOwed() }
+    }
+
+    private static func setupOwedURL(in directory: URL) -> URL {
+        directory.appendingPathComponent("setup-owed")
+    }
+
+    private func markSetupOwed() {
+        if FileManager.default.createFile(atPath: Self.setupOwedURL(in: directory).path, contents: nil) { isSetupMarked = true }
+    }
+
+    private func clearSetupMark() {
+        guard isSetupMarked else { return }
+        isSetupMarked = false
+        try? FileManager.default.removeItem(at: Self.setupOwedURL(in: directory))
     }
 
     // MARK: - Shared Folder-Photo Owner Mutations
@@ -1008,7 +1054,9 @@ actor FolderSourceEngine {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
         bumpPhotoStateEpoch(for: id)
         if enabled {
-            var state = loadPhotoSyncState(folderID: id) ?? Self.newPhotoState()
+            // What is left of choices that were turned off isn't theirs to go on with.
+            let earlier = photoStatesLetGo.contains(id) ? nil : loadPhotoSyncState(folderID: id)
+            var state = earlier ?? Self.newPhotoState()
             ledger.folders[idx].photoPathOptedIn = true
             if folderPhotosCapabilityListed == true {
                 _ = ledger.folders[idx].downgradePendingPhotoContentToMetadataOnly()
@@ -1029,18 +1077,17 @@ actor FolderSourceEngine {
             }
             ledger.folders[idx].photoHistoryOptedIn = false
             photoStates[id] = state
-            let isStateSaved = savePhotoSyncState(state, folderID: id)
+            let isStateSaved = savePhotoChoice(state, folderID: id)
             previews[id] = nil
-            return save() && isStateSaved
+            return saveChoice() && isStateSaved
         } else {
             ledger.folders[idx].photoPathOptedIn = false
             ledger.folders[idx].photoHistoryOptedIn = false
             ledger.folders[idx].photoInventoryOwed = nil
             ledger.pendingPhotoTurnOffs.insert(id)
-            photoStates.removeValue(forKey: id)
-            deletePhotoSyncState(folderID: id)
+            letGoOfPhotoState(folderID: id)
             previews[id] = nil
-            save()
+            saveChoice()
             return true
         }
     }
@@ -1080,9 +1127,9 @@ actor FolderSourceEngine {
         if ledger.folders[idx].photoPathOptedIn, var state = loadPhotoSyncState(folderID: id) {
             state.markPostSetupInterpretationDirty()
             photoStates[id] = state
-            savePhotoSyncState(state, folderID: id)
+            savePhotoChoice(state, folderID: id)
         }
-        save()
+        saveChoice()
         return true
     }
 
@@ -1094,9 +1141,9 @@ actor FolderSourceEngine {
         if ledger.folders[idx].photoPathOptedIn, var state = loadPhotoSyncState(folderID: id) {
             state.markPostSetupKeepOriginalsDirty()
             photoStates[id] = state
-            savePhotoSyncState(state, folderID: id)
+            savePhotoChoice(state, folderID: id)
         }
-        save()
+        saveChoice()
         return true
     }
 
@@ -1107,20 +1154,20 @@ actor FolderSourceEngine {
         else { return false }
         bumpPhotoConfigGen(for: id)
         state.scanOlderPhotoHistory()
-        return letOlderPhotosIn(idx: idx, state)
+        letOlderPhotosIn(idx: idx, state)
+        return true
     }
 
     /// The owner asked for older photos, so which ones were there first no longer matters.
-    private func letOlderPhotosIn(idx: Int, _ state: FolderPhotoSyncState) -> Bool {
+    private func letOlderPhotosIn(idx: Int, _ state: FolderPhotoSyncState) {
         let id = ledger.folders[idx].id
-        guard savePhotoSyncState(state, folderID: id) else { return false }
         photoStates[id] = state
+        savePhotoChoice(state, folderID: id)
         if ledger.folders[idx].photoInventoryOwed != nil {
             bumpPhotoStateEpoch(for: id)
             ledger.folders[idx].photoInventoryOwed = nil
-            save()
+            saveChoice()
         }
-        return true
     }
 
     func includePhotoHistory(id: String, range: PhotoRangeSpec) -> Bool {
@@ -1130,7 +1177,8 @@ actor FolderSourceEngine {
         else { return false }
         bumpPhotoConfigGen(for: id)
         state.unlockHistory(range: range)
-        return letOlderPhotosIn(idx: idx, state)
+        letOlderPhotosIn(idx: idx, state)
+        return true
     }
 
     func pendingPhotoTurnOffIDs() -> [String] {
@@ -1313,6 +1361,7 @@ actor FolderSourceEngine {
         var estimateItems: [FolderEstimateItem] = []
 
         for file in walk.files {
+            if look.isChoiceAtRisk { return nil }
             if let cutoffMs, file.modifiedMs < cutoffMs {
                 continue
             }
@@ -1449,12 +1498,15 @@ actor FolderSourceEngine {
     func confirmFolder(id: String, now: Date) async -> Bool {
         guard let initialIdx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
         guard ledger.folders[initialIdx].kinds.anySelected else { return false }
+        let mode = ledger.folders[initialIdx].mode
         let rootPath = ledger.folders[initialIdx].path
         let bookmark = ledger.folders[initialIdx].bookmark
 
         let walk = await walkOffActor(rootPath: rootPath, bookmark: bookmark)
+        // An Off or a pause chosen while the folder was being listed is the later choice.
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }),
               ledger.folders[idx].path == rootPath,
+              ledger.folders[idx].mode == mode,
               ledger.folders[idx].kinds.anySelected else { return false }
 
         let tz = timeZone()
@@ -1487,7 +1539,8 @@ actor FolderSourceEngine {
             return false
         }
 
-        ledger.folders[idx].mode = ledger.folders[idx].pausedBeforeSetup == true ? .paused : .on
+        let before = ledger.folders[idx]
+        ledger.folders[idx].mode = before.pausedBeforeSetup == true ? .paused : .on
         ledger.folders[idx].pausedBeforeSetup = nil
         ledger.folders[idx].returning = true
         ledger.folders[idx].widening = false
@@ -1517,6 +1570,12 @@ actor FolderSourceEngine {
         var cloudWaitingCount = 0
         var cloudWaitingBytes: Int64 = 0
         for file in walk.files {
+            // Older files it hadn't got to would come in later, whatever span was chosen. In a first setup
+            // nothing is saved as on until this is done.
+            if before.mode != .settingUp, look.isChoiceAtRisk {
+                ledger.folders[idx] = before
+                return false
+            }
             if waitingPaths.contains(file.relativePath) { continue }
             // A document edit that waits its hour goes as a revision, whatever span is chosen now.
             if let existing = ledger.folders[idx].files[file.relativePath],
@@ -1630,6 +1689,11 @@ actor FolderSourceEngine {
             // Left unread and out of the list, so the look after the journal's answer finds it new.
             if holdsPhotos && kind == .photos {
                 ledger.folders[idx].files[file.relativePath] = nil
+                ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath && $0.verb == .renamed }
+                continue
+            }
+            if delivery != .content, isImage, isUnopened(file, isScreenshot: isScreenshot, canonicalRoot: canonicalRoot) {
+                ledger.folders[idx].cantRead += 1
                 continue
             }
 
@@ -1719,10 +1783,10 @@ actor FolderSourceEngine {
             var state = Self.newPhotoState()
             state.prepareNewFolderSetup()
             photoStates[id] = state
-            savePhotoSyncState(state, folderID: id)
+            savePhotoChoice(state, folderID: id)
         }
         previews[id] = nil
-        save()
+        saveChoice()
         return true
     }
 
@@ -2174,6 +2238,11 @@ actor FolderSourceEngine {
             }
         }
         for file in remainingNew {
+            // Something is waiting for the engine, so a file that would be read is left for the next look.
+            if !file.isPlaceholder, look.isEnded {
+                if arrivedFromCloud.remove(file.relativePath) != nil { stillUnsettledRequested.insert(file.relativePath) }
+                continue
+            }
             let isImage = supported.isImageExtension(file.fileExtension)
             let isScreenshot: Bool
             let platform: FolderPlatformMetadata?
@@ -2235,6 +2304,13 @@ actor FolderSourceEngine {
                         cloudEvaluatedUnwanted: true
                     )
                     changed = true
+                }
+                continue
+            }
+            if delivery != .content, isImage, isUnopened(file, isScreenshot: isScreenshot, canonicalRoot: canonicalRoot) {
+                ledger.folders[idx].cantRead += 1
+                if arrivedFromCloud.contains(file.relativePath) {
+                    readFailedArrivals.insert(file.relativePath)
                 }
                 continue
             }
@@ -2320,6 +2396,11 @@ actor FolderSourceEngine {
         // 4. Modified files: notes coalesce in five-minute window (with revert suppression);
         // already-delivered documents/transcripts enter/reset the one-hour revision cool-down.
         for file in modifiedCandidates {
+            // Something is waiting for the engine, so a file that would be read is left for the next look.
+            if !file.isPlaceholder, look.isEnded {
+                if arrivedFromCloud.remove(file.relativePath) != nil { stillUnsettledRequested.insert(file.relativePath) }
+                continue
+            }
             let isImage = supported.isImageExtension(file.fileExtension)
             let isScreenshot: Bool
             let platform: FolderPlatformMetadata?
@@ -2361,6 +2442,13 @@ actor FolderSourceEngine {
                 supported: supported,
                 sharedPhotoPath: sharedPhotoPath
             )
+            if rawDelivery != .content, isImage, isUnopened(file, isScreenshot: isScreenshot, canonicalRoot: canonicalRoot) {
+                ledger.folders[idx].cantRead += 1
+                if arrivedFromCloud.contains(file.relativePath) {
+                    readFailedArrivals.insert(file.relativePath)
+                }
+                continue
+            }
             if rawDelivery == .ignore {
                 filesToReadAgain[folderID]?.remove(file.relativePath)
                 if ledger.folders[idx].dropChangesNeedingFile(at: file.relativePath) {
@@ -2864,6 +2952,12 @@ actor FolderSourceEngine {
             inlineNoteText: nil,
             platform: platform
         )
+    }
+
+    /// A screenshot's mark is on its file, so a picture that can't be opened just now may be one. The next
+    /// look tries again.
+    private func isUnopened(_ picture: FolderScannedFile, isScreenshot: Bool, canonicalRoot: String) -> Bool {
+        !isScreenshot && !picture.isPlaceholder && !reader.canOpen(path: picture.absolutePath, canonicalRoot: canonicalRoot)
     }
 
     /// Whether a change that an earlier version left waiting still needs this file's bytes.
@@ -3514,7 +3608,7 @@ actor FolderSourceEngine {
         let busy = ledger.folders.contains { f in
             f.mode == .on && f.attention == nil && !f.pending.isEmpty
         }
-        return FoldersSnapshot.compose(
+        var snapshot = FoldersSnapshot.compose(
             folders: summaries,
             paired: paired,
             ownerPaused: ownerPaused,
@@ -3524,6 +3618,9 @@ actor FolderSourceEngine {
             facetsState: facetsState,
             busy: busy
         )
+        snapshot.isRetryOwed = isRetryOwed
+        snapshot.isChoiceUnsaved = isListChoiceUnsaved || !unsavedPhotoChoices.isEmpty
+        return snapshot
     }
 
     func folderPaths() -> [(id: String, path: String, name: String)] {
@@ -3631,6 +3728,24 @@ actor FolderSourceEngine {
 
     @discardableResult
     private func savePhotoSyncState(_ state: FolderPhotoSyncState, folderID: String) -> Bool {
+        guard writePhotoSyncState(state, folderID: folderID) else {
+            unsavedPhotoStates.insert(folderID)
+            return false
+        }
+        unsavedPhotoStates.remove(folderID)
+        unsavedPhotoChoices.remove(folderID)
+        return true
+    }
+
+    /// Saves the photo part of a choice the owner made.
+    @discardableResult
+    private func savePhotoChoice(_ state: FolderPhotoSyncState, folderID: String) -> Bool {
+        let isSaved = savePhotoSyncState(state, folderID: folderID)
+        if !isSaved { unsavedPhotoChoices.insert(folderID) }
+        return isSaved
+    }
+
+    private func writePhotoSyncState(_ state: FolderPhotoSyncState, folderID: String) -> Bool {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         guard let data = try? encoder.encode(state) else { return false }
@@ -3653,26 +3768,132 @@ actor FolderSourceEngine {
         }
     }
 
-    private func deletePhotoSyncState(folderID: String) {
+    private func letGoOfPhotoState(folderID: String) {
         photoStates.removeValue(forKey: folderID)
-        try? FileManager.default.removeItem(at: photoSyncStateURL(for: folderID))
-        try? FileManager.default.removeItem(at: unreadPhotoStateURL(for: folderID))
+        unsavedPhotoStates.remove(folderID)
+        unsavedPhotoChoices.remove(folderID)
+        photoStatesLetGo.insert(folderID)
     }
 
-    /// The saved ledger, or nil. `unread` is set when a file is there but could not be used, which
-    /// is not the same as having no ledger yet.
-    private static func readLedger(at url: URL, unread: inout Bool) -> Ledger? {
+    private func deletePhotoStatesLetGo() {
+        let inUse = Set(ledger.folders.lazy.filter(\.photoPathOptedIn).map(\.id))
+        for folderID in photoStatesLetGo.subtracting(inUse) {
+            try? FileManager.default.removeItem(at: photoSyncStateURL(for: folderID))
+            try? FileManager.default.removeItem(at: unreadPhotoStateURL(for: folderID))
+        }
+        photoStatesLetGo = []
+    }
+
+    private enum SavedLedger {
+        case ledger(Ledger)
+        /// There is none yet.
+        case missing
+        case fault(ListFault)
+    }
+
+    private static func readLedger(at url: URL) -> SavedLedger {
+        let data: Data
         do {
-            let decoded = try JSONDecoder().decode(Ledger.self, from: Data(contentsOf: url))
-            if decoded.v == ledgerVersion { return decoded }
-            Logger.upload.error("Folder ledger has version \(decoded.v), expected \(ledgerVersion)")
+            data = try Data(contentsOf: url)
         } catch CocoaError.fileReadNoSuchFile {
-            return nil
+            return .missing
         } catch {
             Logger.upload.error("Folder ledger not read: \(describe(error), privacy: .public)")
+            return .fault(.unreadable)
         }
-        unread = true
-        return nil
+        do {
+            let decoded = try JSONDecoder().decode(Ledger.self, from: data)
+            if decoded.v == ledgerVersion { return .ledger(decoded) }
+            Logger.upload.error("Folder ledger has version \(decoded.v), expected \(ledgerVersion)")
+        } catch {
+            Logger.upload.error("Folder ledger makes no sense: \(describe(error), privacy: .public)")
+        }
+        return .fault(.unusable)
+    }
+
+    private static func openList(
+        in directory: URL
+    ) -> (ledger: Ledger, fault: ListFault?, filesToReadAgain: [String: Set<String>]) {
+        var ledger = Ledger(v: ledgerVersion, folders: [])
+        switch readLedger(at: directory.appendingPathComponent(ledgerFileName)) {
+        case .ledger(let saved):
+            ledger = saved
+        case .missing:
+            return (ledger, nil, [:])
+        case .fault(let fault):
+            return (ledger, fault, [:])
+        }
+        var filesToReadAgain: [String: Set<String>] = [:]
+        for index in ledger.folders.indices {
+            ledger.folders[index].applyKindChoices()
+            ledger.folders[index].dropWhatEarlierVersionsLeft()
+            let folder = ledger.folders[index]
+            guard folder.waitingFilesReadAgain != true else { continue }
+            filesToReadAgain[folder.id] = Set(folder.pending.lazy.filter { ev in
+                ev.needsItsFile && ev.contentHash != nil
+                    && folder.files[ev.relPath].map(ev.isKnown(toMatch:)) != true
+            }.map(\.relPath))
+        }
+        deletePhotoStatesNoFolderHas(ledger, in: directory)
+        return (ledger, nil, filesToReadAgain)
+    }
+
+    /// The app can stop between saving that a folder is gone and deleting its photo state.
+    private static func deletePhotoStatesNoFolderHas(_ ledger: Ledger, in directory: URL) {
+        let files = FileManager.default
+        // Folders in a list that was set aside still own what is here.
+        guard let names = try? files.contentsOfDirectory(atPath: directory.path),
+              !names.contains(where: { $0.hasPrefix(setAsideListPrefix) }) else { return }
+        let photos = directory.appendingPathComponent("photos", isDirectory: true)
+        let inUse = Set(ledger.folders.flatMap { ["\($0.id).json", "\($0.id).json.unread"] })
+        for name in (try? files.contentsOfDirectory(atPath: photos.path)) ?? [] {
+            guard name.hasSuffix(".json") || name.hasSuffix(".json.unread"), !inUse.contains(name) else { continue }
+            try? files.removeItem(at: photos.appendingPathComponent(name))
+        }
+    }
+
+    /// Whether the next look has something to read or save again.
+    var isRetryOwed: Bool {
+        listFault == .unreadable || (isSetupOwed && listFault == nil) || isUnsaved || !unsavedPhotoStates.isEmpty
+    }
+
+    /// Reads a list that couldn't be read before. True when its folders are back, which then ask the
+    /// journal afresh what it takes.
+    func readListAgain() -> Bool {
+        guard listFault == .unreadable else { return false }
+        let opened = Self.openList(in: directory)
+        guard opened.fault != .unreadable else { return false }
+        (ledger, listFault, filesToReadAgain) = opened
+        folderPhotosCapabilityListed = nil
+        return listFault == nil
+    }
+
+    /// Finishes what couldn't be saved before.
+    func saveWhatIsOwed() {
+        if isSetupOwed, listFault == nil { restartFirstSetup() }
+        for id in unsavedPhotoStates {
+            if let state = photoStates[id] {
+                savePhotoSyncState(state, folderID: id)
+            } else {
+                unsavedPhotoStates.remove(id)
+                unsavedPhotoChoices.remove(id)
+            }
+        }
+        if isUnsaved { save() }
+    }
+
+    /// Adding a folder starts a new list when the old one can't be used. Nothing changes if the old one
+    /// can't be kept.
+    private func startNewList(with folder: FolderRecord) -> Bool {
+        ledger.folders = [folder]
+        guard writeLedger(settingAsideOldList: true) else {
+            ledger.folders = []
+            return false
+        }
+        listFault = nil
+        isSetupOwed = false
+        clearSetupMark()
+        return true
     }
 
     /// Error domain and code only: a description can carry a path.
@@ -3683,6 +3904,26 @@ actor FolderSourceEngine {
 
     @discardableResult
     private func save() -> Bool {
+        guard listFault == nil else { return false }
+        isUnsaved = !writeLedger()
+        guard !isUnsaved else { return false }
+        isListChoiceUnsaved = false
+        clearSetupMark()
+        deletePhotoStatesLetGo()
+        scheduleCloudReleases([])
+        return true
+    }
+
+    /// Saves a choice the owner made. It counts from now on either way, and the owner is told while it
+    /// isn't saved.
+    @discardableResult
+    private func saveChoice() -> Bool {
+        let isSaved = save()
+        if !isSaved { isListChoiceUnsaved = true }
+        return isSaved
+    }
+
+    private func writeLedger(settingAsideOldList: Bool = false) -> Bool {
         for idx in ledger.folders.indices where ledger.folders[idx].waitingFilesReadAgain != true {
             let folder = ledger.folders[idx]
             let left = filesToReadAgain[folder.id] ?? []
@@ -3704,7 +3945,7 @@ actor FolderSourceEngine {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try data.write(to: temp, options: .atomic)
             try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: temp.path)
-            if ledgerNeedsSetAside {
+            if settingAsideOldList {
                 try setAsideUnreadLedger(replacingWith: temp)
             } else if FileManager.default.fileExists(atPath: ledgerURL.path) {
                 _ = try FileManager.default.replaceItemAt(ledgerURL, withItemAt: temp)
@@ -3722,7 +3963,7 @@ actor FolderSourceEngine {
     /// Keeps the unread file beside the new one. The new ledger is already on disk at `temp`, and
     /// the old one goes back if the new one can't take its place, so the old bytes are never lost.
     private func setAsideUnreadLedger(replacingWith temp: URL) throws {
-        let aside = directory.appendingPathComponent("ledger.unreadable-\(Self.ms(Date())).json")
+        let aside = directory.appendingPathComponent("\(Self.setAsideListPrefix)\(Self.ms(Date())).json")
         var movedAside = false
         do {
             try moveFile(ledgerURL, aside)
@@ -3742,7 +3983,6 @@ actor FolderSourceEngine {
             }
             throw error
         }
-        ledgerNeedsSetAside = false
         if movedAside { Logger.upload.error("Folder ledger that could not be read was kept aside") }
     }
 

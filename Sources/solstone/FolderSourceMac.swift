@@ -96,6 +96,7 @@ protocol FolderSystemReading: Sendable {
     func walk(rootPath: String, bookmark: Data?) -> FolderWalkResult
     func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe?
     func readMetadata(path: String, canonicalRoot: String, isImage: Bool) -> (isScreenshot: Bool, platform: FolderPlatformMetadata?)
+    func canOpen(path: String, canonicalRoot: String) -> Bool
     func readAndHash(path: String, canonicalRoot: String, expectedDevice: UInt64?, expectedInode: UInt64?, maxInlineBytes: Int?) -> FolderFileReadResult?
     func stageFile(sourcePath: String, canonicalRoot: String, destinationURL: URL, expectedSHA256: String?, imageConversion: FolderImageConversion, maxImagePixels: Int64, maxBytes: Int64) -> FolderStagedFileResult
     /// Download one cloud-only file so its bytes are local. Blocks until local, failed, or `timeout` elapses.
@@ -159,6 +160,8 @@ extension FolderSystemReading {
             isDataless: p.isDataless
         )
     }
+
+    func canOpen(path: String, canonicalRoot: String) -> Bool { true }
 
     func fetchFromCloud(path: String, rootPath: String, bookmark: Data?, timeout: TimeInterval) -> FolderCloudFetchResult {
         .failed
@@ -1140,6 +1143,14 @@ struct FolderSourceMacReader: FolderSystemReading {
 
             return (isScreenshot, meta.sanitized())
         } ?? (false, nil)
+    }
+
+    func canOpen(path: String, canonicalRoot: String) -> Bool {
+        FolderSyncFiles.withoutMaterialization {
+            guard let opened = Self.openLocalRegularFile(path: path, canonicalRoot: canonicalRoot) else { return false }
+            close(opened.fd)
+            return true
+        } ?? false
     }
 
     func readAndHash(

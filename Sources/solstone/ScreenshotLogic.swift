@@ -343,6 +343,8 @@ protocol ScreenshotReading: Sendable {
     func homePath() -> String
     func list(_ folder: ScreenshotFolder, now: Date) -> ScreenshotList
     func startDownload(_ file: ScreenshotCandidate) throws
+    /// Once this has ended, a listing reads no further, and fails.
+    var look: FolderSyncLook { get }
 }
 
 protocol ScreenshotTransport: FolderSyncJournalTransport {
@@ -399,6 +401,10 @@ struct ScreenshotSnapshot: Equatable, Sendable {
     var busy = false
     /// True when screenshots have never been consented, enabled, or confirmed on this Mac.
     var neverEnabled = true
+    /// The next look has something to save again, even when this is off.
+    var isRetryOwed = false
+    /// A choice the owner made here isn't saved yet.
+    var isChoiceUnsaved = false
 
     /// The page's one action for this state (desktop-shell § 2.7). Choosing another folder is
     /// not one of them: it sits with the `folder` fact.

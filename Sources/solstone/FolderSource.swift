@@ -130,6 +130,7 @@ final class FolderSource {
     func start() async {
         shuttingDown = false
         cloudPolicy?.start()
+        await engine.saveWhatIsOwed()
         await publishSnapshot()
         guard runsLoop, !shuttingDown else { return }
         worker.start { [weak self] () -> FolderSyncSchedule in
@@ -148,16 +149,18 @@ final class FolderSource {
         }
         let allInactive = snapshot.folders.isEmpty
             || (!snapshot.hasRunningOrPaused && snapshot.waiting == 0 && snapshot.folders.allSatisfy { $0.mode == .off })
-        if allInactive && !hasConnectablePendingPhotoTurnOffs {
+        if allInactive && !hasConnectablePendingPhotoTurnOffs && !snapshot.isRetryOwed {
             return .park
         }
         return .after(.seconds(15))
     }
 
-    func shutdown() {
+    /// The app is quitting. Choices already made are ahead of the last save here.
+    func shutdown() async {
         shuttingDown = true
         cloudPolicy?.stop()
         worker.stop()
+        await engine.look.quit { [engine] in await engine.saveWhatIsOwed() }
     }
 
     func waitForCloudReleases() async {
@@ -216,7 +219,7 @@ final class FolderSource {
     }
 
     func setKinds(id: String, kinds: FolderKinds) async {
-        let changed = await engine.updateKinds(id: id, kinds: kinds)
+        let changed = await engine.look.choose { await engine.updateKinds(id: id, kinds: kinds) }
         await publishSnapshot()
         guard changed, let summary = snapshot.folders.first(where: { $0.id == id }) else { return }
         if summary.mode == .settingUp || summary.widening {
@@ -231,7 +234,7 @@ final class FolderSource {
     }
 
     func setDownloadsFromCloud(id: String, on: Bool) async {
-        let changed = await engine.setDownloadsFromCloud(id: id, on: on)
+        let changed = await engine.look.choose { await engine.setDownloadsFromCloud(id: id, on: on) }
         if on {
             cloudBackoffUntil = .distantPast
             cloudFileSetAside[id] = nil
@@ -279,7 +282,7 @@ final class FolderSource {
     }
 
     func pauseFolder(id: String) async {
-        _ = await engine.pauseFolder(id: id)
+        _ = await engine.look.choose { await engine.pauseFolder(id: id) }
         await publishSnapshot()
         nudge()
     }
@@ -293,10 +296,11 @@ final class FolderSource {
     func turnOffFolder(id: String) async {
         cloudFileSetAside[id] = nil
         photoRetryAfter[id] = nil
-        _ = await engine.turnOffFolder(id: id)
+        _ = await engine.look.choose { await engine.turnOffFolder(id: id) }
         await publishSnapshot()
+        let generation = pairingGeneration
         if paired(), let url = await serverURL() {
-            await flushPendingPhotoTurnOffs(serverURL: url, generation: pairingGeneration)
+            await flushPendingPhotoTurnOffs(serverURL: url, generation: generation)
         }
         nudge()
     }
@@ -313,10 +317,11 @@ final class FolderSource {
     func removeFolder(id: String) async {
         cloudFileSetAside[id] = nil
         photoRetryAfter[id] = nil
-        _ = await engine.removeFolder(id: id)
+        _ = await engine.look.choose { await engine.removeFolder(id: id) }
         await publishSnapshot()
+        let generation = pairingGeneration
         if paired(), let url = await serverURL() {
-            await flushPendingPhotoTurnOffs(serverURL: url, generation: pairingGeneration)
+            await flushPendingPhotoTurnOffs(serverURL: url, generation: generation)
         }
         nudge()
     }
@@ -328,15 +333,18 @@ final class FolderSource {
     }
 
     func setPhotoPath(id: String, enabled: Bool, includeHistory: Bool = false) async {
-        let isSaved = await engine.setPhotoPath(id: id, enabled: enabled, includeHistory: includeHistory)
+        let isSaved = await engine.look.choose {
+            await engine.setPhotoPath(id: id, enabled: enabled, includeHistory: includeHistory)
+        }
         photoRetryAfter[id] = nil
         await publishSnapshot()
         guard isSaved else { return }
+        let generation = pairingGeneration
         if paired(), let url = await serverURL() {
             if !enabled {
-                await flushPendingPhotoTurnOffs(serverURL: url, generation: pairingGeneration)
+                await flushPendingPhotoTurnOffs(serverURL: url, generation: generation)
             } else if await ensureCapability(serverURL: url), photoCapability.supported == true {
-                await syncFolderPhotos(folderID: id, serverURL: url, generation: pairingGeneration)
+                await syncFolderPhotos(folderID: id, serverURL: url, generation: generation)
                 await publishSnapshot()
             }
         }
@@ -361,11 +369,12 @@ final class FolderSource {
         guard await engine.scanOlderPhotoHistory(id: id) else { return }
         photoRetryAfter[id] = nil
         await publishSnapshot()
+        let generation = pairingGeneration
         if paired(), let url = await serverURL(),
            await ensureCapability(serverURL: url),
            photoCapability.supported == true
         {
-            await syncFolderPhotos(folderID: id, serverURL: url, generation: pairingGeneration)
+            await syncFolderPhotos(folderID: id, serverURL: url, generation: generation)
             await publishSnapshot()
         }
         nudge()
@@ -488,6 +497,15 @@ final class FolderSource {
     // MARK: - Periodic tick
 
     func tick() async {
+        if await engine.isRetryOwed {
+            if await engine.readListAgain() {
+                capability.reset()
+                photoCapability.reset()
+                supportedRefreshDue = .distantPast
+            }
+            await engine.saveWhatIsOwed()
+            await publishSnapshot()
+        }
         let currentNow = now()
         let generation = pairingGeneration
         let canConnect = paired() && !shuttingDown && !ownerPaused() && !syncPaused()
@@ -877,9 +895,12 @@ final class FolderSource {
             cloudHoldReason: holdReason,
             now: now()
         )
+        let isNewlyOwed = next.isRetryOwed && !snapshot.isRetryOwed
         if snapshot != next {
             snapshot = next
         }
+        // With no folder on, nothing else would wake the loop to try again.
+        if isNewlyOwed { nudge() }
     }
 }
 

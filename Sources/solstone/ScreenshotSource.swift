@@ -70,18 +70,24 @@ final class ScreenshotSource {
 
     func start() async {
         shuttingDown = false
-        applySnapshot(await engine.snapshot(now: Date(), pause: pauseFact(), paired: paired()))
+        await publish()
         guard runsLoop, !shuttingDown else { return }
         worker.start { [weak self] () -> FolderSyncSchedule in
             guard let self else { return .stop }
+            if self.snapshot.isRetryOwed {
+                await self.engine.saveWhatIsOwed()
+                await self.publish()
+            }
             await self.refresh()
             return self.nextSchedule()
         }
     }
 
-    func shutdown() {
+    /// The app is quitting. A choice already made is ahead of the last save here.
+    func shutdown() async {
         shuttingDown = true
         worker.stop()
+        await engine.look.quit { [engine] in await engine.saveWhatIsOwed() }
     }
 
     func nudge() {
@@ -102,7 +108,8 @@ final class ScreenshotSource {
     }
 
     func turnOff() async {
-        await engine.turnOff()
+        await engine.look.choose { await engine.turnOff() }
+        await publish()
         await refresh()
         worker.wake()
     }
@@ -135,7 +142,7 @@ final class ScreenshotSource {
     /// A new pairing. Saved before it returns; nothing goes until the owner confirms the count.
     func restartFirstSetup() async {
         await engine.restartFirstSetup(now: Date())
-        applySnapshot(await engine.snapshot(now: Date(), pause: pauseFact(), paired: paired()))
+        await publish()
         worker.wake()
     }
 
@@ -148,6 +155,11 @@ final class ScreenshotSource {
         await engine.retryUnreadable()
         await refresh()
         worker.wake()
+    }
+
+    /// Shows what the engine has, without a look.
+    private func publish() async {
+        applySnapshot(await engine.snapshot(now: Date(), pause: pauseFact(), paired: paired()))
     }
 
     private func applySnapshot(_ next: ScreenshotSnapshot) {
@@ -164,6 +176,7 @@ final class ScreenshotSource {
             && !snapshot.busy
             && snapshot.waiting == 0
             && !snapshot.showChooser
+            && !snapshot.isRetryOwed
             && snapshot.action != .openScreenshotSettings {
             return .park
         }

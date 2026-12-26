@@ -160,6 +160,15 @@ struct ObsidianOutboxFile: Equatable, Sendable {
     let window: ObsidianWindow
 }
 
+/// What the owner chose last, while it isn't saved.
+enum ObsidianUnsavedChoice: Sendable {
+    /// To send the vault although the journal has one of its name.
+    case goAhead
+    case off
+    /// Not to send it, which also turns it off and drops what it had waiting.
+    case decline
+}
+
 /// The table, the pending windows and the outbox. All file work happens on this actor's
 /// own queue so a long scan can't starve the cooperative pool.
 actor ObsidianEngine {
@@ -200,6 +209,13 @@ actor ObsidianEngine {
     }
     /// Whether the most recent scan completed and persisted without failure.
     private(set) var lastScanSucceeded = true
+    /// What `state.json` holds, as far as this launch has read or saved it.
+    private var savedState = ObsidianSourceState()
+    private(set) var unsavedChoice: ObsidianUnsavedChoice?
+    /// Whether there is something to save again.
+    var isRetryOwed: Bool { unsavedChoice != nil || state != savedState }
+    nonisolated let look = FolderSyncLook()
+    private var isScanCutShort = false
 
     private func ensureReadBuffer() {
         if readBuffer.isEmpty {
@@ -285,6 +301,7 @@ actor ObsidianEngine {
         if let data = try? Data(contentsOf: stateURL), let decoded = try? decoder.decode(ObsidianSourceState.self, from: data) {
             state = decoded
         }
+        savedState = state
         // The first scan saves its table and this flag together. A table without it is left from
         // before a new pairing, and would keep notes from the journal paired now.
         if let path = state.vaultPath, state.firstScanDone {
@@ -504,6 +521,7 @@ actor ObsidianEngine {
             state = previous
             return false
         }
+        unsavedChoice = nil
         if previous.vaultPath != root.path {
             table = state.firstScanDone ? loadTable(forVaultAt: root.path) : [:]
             partUnreadable = false
@@ -518,6 +536,11 @@ actor ObsidianEngine {
     /// Returns false if the choice couldn't be saved, so the next launch may not have it.
     @discardableResult
     func setEnabled(_ enabled: Bool) -> Bool {
+        if !enabled {
+            // Declining a vault turned it off too.
+            guard unsavedChoice != .decline else { return discardUnsentVault() }
+            unsavedChoice = .off
+        }
         guard ensureRecovered() else { return false }
         state.enabled = enabled
         return saveState()
@@ -525,10 +548,10 @@ actor ObsidianEngine {
 
     /// Returns false if it didn't take effect.
     @discardableResult
-    func setFirstSendCleared() -> Bool {
+    func setFirstSendCleared(byOwner: Bool = false) -> Bool {
         guard ensureRecovered() else { return false }
         state.firstSendCleared = true
-        saveState()
+        if !saveState(), byOwner { unsavedChoice = .goAhead }
         return true
     }
 
@@ -545,6 +568,8 @@ actor ObsidianEngine {
             state = previous
             return false
         }
+        // The owner went ahead for the journal paired before.
+        if unsavedChoice == .goAhead { unsavedChoice = nil }
         table = [:]
         try? fileManager.removeItem(at: tablesRoot)
         try? fileManager.createDirectory(at: tablesRoot, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
@@ -561,8 +586,18 @@ actor ObsidianEngine {
     /// Returns false if that couldn't be saved.
     @discardableResult
     func discardUnsentVault() -> Bool {
+        unsavedChoice = .decline
         guard ensureRecovered() else { return false }
-        let vault = state.vaultName
+        let declined = state
+        state = ObsidianSourceState(knownVaults: state.knownVaults)
+        // Until that is saved, a restart goes back to this vault and what it has waiting.
+        guard saveState() else {
+            state = declined
+            state.enabled = false
+            return false
+        }
+        unsavedChoice = nil
+        let vault = declined.vaultName
         // Waiting changes carry only the vault's name. A cleared vault of the same name owns
         // them: this one hasn't been read since the last pairing.
         let anothers = (state.knownVaults ?? [:]).contains { path, memo in
@@ -577,14 +612,13 @@ actor ObsidianEngine {
             if directoryNames(directory).isEmpty { try? fileManager.removeItem(at: directory) }
         }
         table = [:]
-        if let path = state.vaultPath { try? fileManager.removeItem(at: tableFile(forVaultAt: path)) }
+        if let path = declined.vaultPath { try? fileManager.removeItem(at: tableFile(forVaultAt: path)) }
         lastCheckedMs = nil
         vaultUnreadable = false
         partUnreadable = false
         notOnDevice = 0
         tooLarge = 0
-        state = ObsidianSourceState(knownVaults: state.knownVaults)
-        return saveState()
+        return true
     }
 
     // MARK: - Scan
@@ -597,6 +631,8 @@ actor ObsidianEngine {
 
     /// Reads and hashes a note. Opens the file for reading only.
     private func read(root: String, path: String) -> NoteRead {
+        if look.isEnded { isScanCutShort = true }
+        guard !isScanCutShort else { return .unreadable }
         let result = FolderSyncFiles.withoutMaterialization { readLocal(path: root + "/" + path) }
         if let result { return result }
         scanReadFailed = true
@@ -704,6 +740,7 @@ actor ObsidianEngine {
         }
         vaultUnreadable = false
         scanReadFailed = false
+        isScanCutShort = false
         let zone = timeZone()
         let nowMs = Self.milliseconds(now)
         let observed = ObsidianStamp(milliseconds: nowMs, timeZone: zone)
@@ -1067,7 +1104,7 @@ actor ObsidianEngine {
             }
             if overlay.stagingFailed { break }
         }
-        if overlay.stagingFailed {
+        if overlay.stagingFailed || isScanCutShort {
             wipeCommitStaging()
             lastScanSucceeded = false
             return snapshot()
@@ -1185,6 +1222,7 @@ actor ObsidianEngine {
         }
         table = nextTable
         state = nextState
+        noteSaved()
         pendingCount = nextPendingCount
         lastCheckedMs = nowMs
         notOnDevice = placeholders
@@ -2639,10 +2677,31 @@ actor ObsidianEngine {
     private func saveState() -> Bool {
         do {
             try writeDurably(encoder.encode(state), to: stateURL)
+            noteSaved()
             return true
         } catch {
             Logger.upload.error("Obsidian state not saved: \(error.localizedDescription, privacy: .public)")
             return false
+        }
+    }
+
+    private func noteSaved() {
+        savedState = state
+        switch unsavedChoice {
+        case .off where !state.enabled, .goAhead where state.firstSendCleared: unsavedChoice = nil
+        default: break
+        }
+    }
+
+    /// Tries again to save what couldn't be saved. Recovering a commit reads the state from disk again,
+    /// so a choice is made again rather than only written again.
+    func saveWhatIsOwed() {
+        switch unsavedChoice {
+        case .off: setEnabled(false)
+        case .decline: discardUnsentVault()
+        case .goAhead: setFirstSendCleared(byOwner: true)
+        case nil:
+            if state != savedState, ensureRecovered() { saveState() }
         }
     }
 
