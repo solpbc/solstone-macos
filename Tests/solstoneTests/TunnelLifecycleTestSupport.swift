@@ -281,6 +281,9 @@ actor FakeTunnelReconnectingSession: TunnelReconnecting {
 
     private let connectionModeValue: ConnectionMode?
     private let connectedVia: ConnectedVia
+    private let upgrade: @Sendable ([TransportEndpoint]) async -> InPlaceUpgradeOutcome
+    private(set) var upgradeCandidates: [[TransportEndpoint]] = []
+    private(set) var testLoopbackBinding: LoopbackBinding?
     nonisolated let pairing: StoredPairing?
     let clientInfo: SPLClientInfo?
     let policy: SessionPolicy?
@@ -311,13 +314,15 @@ actor FakeTunnelReconnectingSession: TunnelReconnecting {
         clientInfo: SPLClientInfo? = nil,
         policy: SessionPolicy? = nil,
         shouldThrowOnConnect: Error? = nil,
-        armConnectGate: Bool = false
+        armConnectGate: Bool = false,
+        upgrade: @escaping @Sendable ([TransportEndpoint]) async -> InPlaceUpgradeOutcome = { _ in .unreachable }
     ) {
         let sightings = AsyncStream<UnknownJournalSighting>.makeStream()
         self.unknownJournalSightings = sightings.stream
         self.sightingContinuation = sightings.continuation
         self.connectionModeValue = connectionMode
         self.connectedVia = connectedVia
+        self.upgrade = upgrade
         self.pairing = pairing
         self.clientInfo = clientInfo
         self.policy = policy
@@ -368,7 +373,6 @@ actor FakeTunnelReconnectingSession: TunnelReconnecting {
     }
 
     private var testLoopbackFD: Int32 = -1
-    private var testLoopbackBinding: LoopbackBinding?
 
     func disconnect() async {
         disconnectCallCount += 1
@@ -984,7 +988,21 @@ extension FakeTunnelReconnectingSession: TunnelGeneration {
     }
 
     func connectedEndpoint() async -> TransportEndpoint? {
-        recordedEndpoints.last?.first
+        let endpoints = recordedEndpoints.last
+        return endpoints?.first { $0.connectedVia == connectedVia } ?? endpoints?.first
+    }
+
+    func reconnectInPlace(
+        endpoints: [TransportEndpoint],
+        preferredEndpoint: TransportEndpoint?
+    ) async throws -> (via: ConnectedVia, endpoint: TransportEndpoint?) {
+        let via = try await connect(endpoints: endpoints, preferredEndpoint: preferredEndpoint)
+        return (via, await connectedEndpoint())
+    }
+
+    func upgradeInPlace(directEndpoints: [TransportEndpoint]) async throws -> InPlaceUpgradeOutcome {
+        upgradeCandidates.append(directEndpoints)
+        return await upgrade(directEndpoints)
     }
 
     func isTransferring(quiet _: Duration, pendingLimit _: Duration) async -> Bool {

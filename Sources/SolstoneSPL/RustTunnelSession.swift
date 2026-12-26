@@ -331,8 +331,6 @@ enum SPLSessionFFI {
 ///   (waking `wait_events`) -> await pump exit -> final non-blocking `spl_session_poll_events`
 ///   drain -> `spl_session_destroy`.
 actor RustTunnelSession: TunnelGeneration {
-    nonisolated var supportsInPlaceReconnect: Bool { true }
-
     nonisolated var stateUpdates: AsyncStream<TunnelState> { stateStream }
     nonisolated var connectionModeUpdates: AsyncStream<ConnectionMode?> { connectionModeStream }
 

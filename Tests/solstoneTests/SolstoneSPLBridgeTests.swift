@@ -1034,80 +1034,179 @@ struct SolstoneSPLBridgeTests {
         await upgradeSession.disconnect()
     }
 
-    @Test func supervisorReturnsToBetterPathUpgradeTimerAndRequestUpgradeTransitions() async throws {
-        let bundle = try TestLocalSPLPeer.makeCertBundle()
-        let relayURL = URL(string: "https://link.solstone.app")!
-        let lanEndpoint = TransportEndpoint.lan(host: "10.0.0.5", port: 7657, scope: "lan")
-        let relayEndpoint = TransportEndpoint.relay(endpoint: relayURL, instanceID: bundle.instanceID, deviceToken: "tok")
-
-        let upgradeGate = AsyncGate()
-        let recordedUpgradeDelays = OSAllocatedUnfairLock(initialState: [Duration]())
-        let fakeSession = FakeInPlaceUpgradeGeneration(
-            initialVia: .relay(endpoint: relayURL),
-            initialEndpoint: relayEndpoint,
-            upgradeResult: .upgraded(via: .lanDirect(host: "10.0.0.5", port: 7657), endpoint: lanEndpoint)
-        )
-        let makeCount = OSAllocatedUnfairLock(initialState: 0)
-
-        let policy = SessionPolicy(returnsToBetterPath: true)
-        let supervisor = TunnelSupervisor(
-            pairing: TestLocalSPLPeer.makeStoredPairing(bundle: bundle, directPort: 7657),
-            clientInfo: SPLClientInfo(userAgent: "solstone-macos/test", platform: .macos),
-            policy: policy,
-            upgradeSleeper: { delay in
-                recordedUpgradeDelays.withLock { $0.append(delay) }
-                await upgradeGate.enterAndWait()
-            },
-            makeSession: { _, _, _, _ in
-                makeCount.withLock { $0 += 1 }
-                return fakeSession
-            },
-            refusalLedger: HandshakeRefusalLedger(credential: bundle.clientFingerprint, store: EphemeralRefusalStore())
-        )
-        defer { Task { await supervisor.disconnect() } }
-
-        let via = try await supervisor.connect(endpoints: [lanEndpoint, relayEndpoint])
-        #expect(via == .relay(endpoint: relayURL))
-        #expect(await supervisor.connectionMode == .plViaSpl)
-
-        // 1. Automatic returnsToBetterPath timer schedules 30 s upgrade probe via upgradeSleeper.
-        try await upgradeGate.waitUntilEntered(timeout: .seconds(5))
-        #expect(recordedUpgradeDelays.withLock { $0.first } == .seconds(30))
-
-        // Release timer -> upgradeInPlace promotes the SAME generation in place to LAN direct.
-        await upgradeGate.release()
-        for _ in 0..<40 where await supervisor.connectionMode != .plDirect {
-            try await Task.sleep(for: .milliseconds(50))
+    @Test func automaticUpgradeKeepsTheActiveTransferAndBridge() async throws {
+        let lan = TransportEndpoint.lan(host: "10.0.0.5", port: 7657, scope: "lan")
+        let relay = TransportEndpoint.relay(endpoint: URL(string: "https://relay.example")!, instanceID: "instance-1", deviceToken: "tok")
+        let child = FakeTunnelReconnectingSession(connectedVia: relay.connectedVia) { _ in
+            .upgraded(via: lan.connectedVia, endpoint: lan)
         }
-        #expect(await supervisor.connectionMode == .plDirect)
-        #expect(await fakeSession.upgradeCalls == 1)
-        #expect(makeCount.withLock { $0 } == 1, "in-place upgrade must preserve the single active generation")
-
-        // 2. Explicit requestUpgrade() when stopped with .refusalsExhausted pauses supervisor cleanly.
-        let stopSession = FakeInPlaceUpgradeGeneration(
-            initialVia: .relay(endpoint: relayURL),
-            initialEndpoint: relayEndpoint,
-            upgradeResult: .stopped(.refusalsExhausted)
-        )
-        let stopSupervisor = TunnelSupervisor(
-            pairing: TestLocalSPLPeer.makeStoredPairing(bundle: bundle, directPort: 7657),
+        let sessions = SessionRecorder()
+        let routes = OSAllocatedUnfairLock(initialState: [ConnectedVia]())
+        let timer = AsyncGate()
+        let supervisor = TunnelSupervisor(
+            pairing: pairing(),
             clientInfo: SPLClientInfo(userAgent: "solstone-macos/test", platform: .macos),
             policy: SessionPolicy(returnsToBetterPath: true),
-            upgradeSleeper: { _ in
-                try await Task.sleep(for: .seconds(300))
+            upgradeSleeper: { delay in
+                try #require(delay == .seconds(30))
+                await timer.enterAndWait()
             },
-            makeSession: { _, _, _, _ in stopSession },
-            refusalLedger: HandshakeRefusalLedger(credential: bundle.clientFingerprint, store: EphemeralRefusalStore())
+            makeSession: { _, _, _, _ in
+                sessions.append(child)
+                return child
+            },
+            stateEmissionTestObserver: { state in
+                if case .connected(let via) = state { routes.withLock { $0.append(via) } }
+            }
         )
-        defer { Task { await stopSupervisor.disconnect() } }
+        defer { Task { await timer.release(); await supervisor.disconnect() } }
 
-        _ = try await stopSupervisor.connect(endpoints: [lanEndpoint, relayEndpoint])
-        await stopSupervisor.requestUpgrade()
-        for _ in 0..<40 where await stopSupervisor.attemptState != .terminal(.refusalsExhausted) {
-            try await Task.sleep(for: .milliseconds(50))
+        #expect(try await supervisor.connect(endpoints: [lan, relay]) == relay.connectedVia)
+        let binding = try await supervisor.startLoopbackBridge(preferredPort: nil)
+        await child.setTransferring(true)
+        try await waitUntil { routes.withLock { $0 == [relay.connectedVia] } }
+        #expect(await supervisor.connectionMode == .plViaSpl)
+        #expect(await supervisor.isTransferring(quiet: .seconds(5), pendingLimit: .seconds(30)))
+        try await timer.waitUntilEntered(timeout: .seconds(5))
+        await timer.release()
+        try await waitUntil { routes.withLock { $0.contains(lan.connectedVia) } }
+        #expect(try await supervisor.connect(endpoints: [lan, relay]) == lan.connectedVia)
+        #expect(await supervisor.connectionMode == .plDirect)
+        #expect(await child.upgradeCandidates == [[lan]])
+        #expect(await supervisor.isTransferring(quiet: .seconds(5), pendingLimit: .seconds(30)))
+        await child.setTransferring(false)
+        #expect(await supervisor.isTransferring(quiet: .seconds(5), pendingLimit: .seconds(30)) == false)
+        #expect(await child.testLoopbackBinding?.port == binding.port)
+        #expect(await child.disconnectCallCount == 0)
+        #expect(await child.connectCallCount == 1)
+        #expect(sessions.count == 1)
+    }
+
+    @Test func refusedUpgradeStopsTheBridgeAndLatchesTheRefusal() async throws {
+        let lan = TransportEndpoint.lan(host: "10.0.0.5", port: 7657, scope: "lan")
+        let relay = TransportEndpoint.relay(endpoint: URL(string: "https://relay.example")!, instanceID: "instance-1", deviceToken: "tok")
+        let child = FakeTunnelReconnectingSession(connectedVia: relay.connectedVia) { _ in
+            .stopped(.refusalsExhausted)
         }
-        #expect(await stopSupervisor.attemptState == .terminal(.refusalsExhausted))
-        #expect(await stopSession.upgradeCalls == 1)
+        let supervisor = TunnelSupervisor(
+            pairing: pairing(),
+            clientInfo: SPLClientInfo(userAgent: "solstone-macos/test", platform: .macos),
+            policy: SessionPolicy(returnsToBetterPath: true),
+            makeSession: { _, _, _, _ in child }
+        )
+        defer { Task { await supervisor.disconnect() } }
+        _ = try await supervisor.connect(endpoints: [lan, relay])
+        _ = try await supervisor.startLoopbackBridge(preferredPort: nil)
+        await supervisor.requestUpgrade()
+        try await waitUntil { await supervisor.reconnectStatus?.terminalPause == true }
+        #expect(await supervisor.attemptState == .terminal(.refusalsExhausted))
+        #expect(await child.testLoopbackBinding == nil)
+        #expect(await child.upgradeCandidates == [[lan]])
+        await #expect(throws: SessionError.refusalsExhausted) {
+            try await supervisor.connect(endpoints: [lan, relay])
+        }
+        #expect(await child.connectCallCount == 1)
+    }
+
+    @Test(arguments: [false, true])
+    func lateUpgradeCannotPromoteAfterLossOrDisconnect(disconnect: Bool) async throws {
+        let lan = TransportEndpoint.lan(host: "10.0.0.5", port: 7657, scope: "lan")
+        let relay = TransportEndpoint.relay(endpoint: URL(string: "https://relay.example")!, instanceID: "instance-1", deviceToken: "tok")
+        let gate = AsyncGate()
+        let sessions = SessionRecorder()
+        let probes = OSAllocatedUnfairLock(initialState: 0)
+        let direct = OSAllocatedUnfairLock(initialState: false)
+        let retryScheduled = OSAllocatedUnfairLock(initialState: false)
+        let supervisor = TunnelSupervisor(
+            pairing: pairing(),
+            clientInfo: SPLClientInfo(userAgent: "solstone-macos/test", platform: .macos),
+            policy: SessionPolicy(returnsToBetterPath: true),
+            reconnectBackoff: ReconnectBackoff(schedule: .table([.milliseconds(10)]), jitterRange: 1...1),
+            upgradeSleeper: { delay in
+                if probes.withLock({ $0 >= 2 }), delay == .seconds(120) {
+                    retryScheduled.withLock { $0 = true }
+                }
+                try await Task.sleep(for: delay)
+            },
+            makeSession: { _, _, _, _ in
+                let child = FakeTunnelReconnectingSession(connectedVia: relay.connectedVia) { _ in
+                    let first = probes.withLock { count in count += 1; return count == 1 }
+                    guard first else { return .unreachable }
+                    await gate.enterAndWait()
+                    return .upgraded(via: lan.connectedVia, endpoint: lan)
+                }
+                sessions.append(child)
+                return child
+            },
+            stateEmissionTestObserver: { state in
+                if state == .connected(via: lan.connectedVia) { direct.withLock { $0 = true } }
+            }
+        )
+        defer { Task { await gate.release(); await supervisor.disconnect() } }
+        _ = try await supervisor.connect(endpoints: [lan, relay])
+        let binding = try await supervisor.startLoopbackBridge(preferredPort: nil)
+        let child = sessions[0]
+        await supervisor.requestUpgrade()
+        try await gate.waitUntilEntered(timeout: .seconds(5))
+        if disconnect {
+            await supervisor.disconnect()
+            #expect(await supervisor.attemptState == .idle)
+            #expect(await child.testLoopbackBinding == nil)
+            _ = try await supervisor.connect(endpoints: [lan, relay])
+            _ = try await supervisor.startLoopbackBridge(preferredPort: nil)
+        } else {
+            child.emitState(.failed(.inboundClosed(fault: nil)))
+            try await waitUntil { await child.connectCallCount == 2 }
+            try await waitUntil { await supervisor.attemptState == .connected }
+            #expect(sessions.count == 1)
+            #expect(await child.testLoopbackBinding?.port == binding.port)
+        }
+        let live = try #require(sessions.sessions.last)
+        let liveBinding = try #require(await live.testLoopbackBinding)
+        let connectCount = await live.connectCallCount
+        let sessionCount = sessions.count
+        await gate.release()
+
+        // Only a still-live relay can take a new probe after the old upgrade finishes.
+        try await waitUntil {
+            if probes.withLock({ $0 >= 2 }) { return true }
+            await supervisor.requestUpgrade()
+            return false
+        }
+        try await waitUntil { retryScheduled.withLock { $0 } }
+        #expect(!direct.withLock { $0 })
+        #expect(await supervisor.connectionMode == .plViaSpl)
+        #expect(try await supervisor.connect(endpoints: [lan, relay]) == relay.connectedVia)
+        #expect(await live.connectCallCount == connectCount)
+        #expect(await live.testLoopbackBinding == liveBinding)
+        #expect(sessions.count == sessionCount)
+    }
+
+    @Test func lateStopFromPreBridgeRetryPausesTheSuccessor() async throws {
+        let original = FakeTunnelReconnectingSession(shouldThrowOnConnect: SessionError.unreachable)
+        let retry = FakeTunnelReconnectingSession(armConnectGate: true)
+        let sessions = SessionRecorder()
+        let supervisor = TunnelSupervisor(
+            pairing: pairing(),
+            clientInfo: SPLClientInfo(userAgent: "solstone-macos/test", platform: .macos),
+            reconnectBackoff: ReconnectBackoff(schedule: .table([.milliseconds(10)]), jitterRange: 1...1),
+            makeSession: { _, _, _, _ in
+                let child = sessions.count == 0 ? original : retry
+                sessions.append(child)
+                return child
+            }
+        )
+        let connect = Task { try await supervisor.connect(endpoints: TransportEndpoint.candidates(for: pairing())) }
+        defer { Task { await supervisor.disconnect() } }
+        try await waitUntil { await retry.pendingConnectCount == 1 }
+        #expect(await original.isDisconnected == false)
+        original.emitState(.failed(.revoked))
+        try await waitUntil { await supervisor.reconnectStatus?.terminalPause == true }
+        #expect(await supervisor.reconnectStatus?.reason == .revoked)
+        #expect(await original.isDisconnected)
+        #expect(await retry.isDisconnected)
+        #expect(sessions.count == 2)
+        _ = await connect.result
     }
 
     @Test func relayOriginCanonicalizationNormalizesWssAndTrailingSlashAndUpdateRelayPropagatesFailure() async throws {
@@ -2568,7 +2667,6 @@ private actor FakeBridgedReconnectGeneration: TunnelGeneration {
         case succeedWithMidReconnectStaleDrop(via: ConnectedVia, endpoint: TransportEndpoint)
     }
 
-    nonisolated var supportsInPlaceReconnect: Bool { true }
     nonisolated var stateUpdates: AsyncStream<TunnelState> { stateStream }
     nonisolated var connectionModeUpdates: AsyncStream<ConnectionMode?> { modeStream }
 
@@ -2676,14 +2774,10 @@ private actor FakeBridgedReconnectGeneration: TunnelGeneration {
 private actor AsyncGate {
     private var entered = false
     private var released = false
-    private var enteredWaiters: [CheckedContinuation<Void, Never>] = []
     private var releaseWaiters: [CheckedContinuation<Void, Never>] = []
 
     func enterAndWait() async {
         entered = true
-        let ew = enteredWaiters
-        enteredWaiters.removeAll()
-        for w in ew { w.resume() }
         if released { return }
         await withCheckedContinuation { cont in
             if released {
@@ -2695,28 +2789,10 @@ private actor AsyncGate {
     }
 
     func waitUntilEntered(timeout: Duration) async throws {
-        if entered { return }
-        try await withThrowingTaskGroup(of: Void.self) { group in
-            group.addTask {
-                await self.awaitEntered()
-            }
-            group.addTask {
-                try await Task.sleep(for: timeout)
-                throw CancellationError()
-            }
-            _ = try await group.next()
-            group.cancelAll()
-        }
-    }
-
-    private func awaitEntered() async {
-        if entered { return }
-        await withCheckedContinuation { cont in
-            if entered {
-                cont.resume()
-            } else {
-                enteredWaiters.append(cont)
-            }
+        let deadline = ContinuousClock.now + timeout
+        while !entered {
+            guard ContinuousClock.now < deadline else { throw CancellationError() }
+            try await Task.sleep(for: .milliseconds(10))
         }
     }
 
@@ -2725,70 +2801,5 @@ private actor AsyncGate {
         let rw = releaseWaiters
         releaseWaiters.removeAll()
         for w in rw { w.resume() }
-    }
-}
-
-private actor FakeInPlaceUpgradeGeneration: TunnelGeneration {
-    nonisolated var supportsInPlaceReconnect: Bool { true }
-    nonisolated var stateUpdates: AsyncStream<TunnelState> { stateStream }
-    nonisolated var connectionModeUpdates: AsyncStream<ConnectionMode?> { modeStream }
-
-    private(set) var connectionMode: ConnectionMode?
-    private(set) var upgradeCalls = 0
-
-    private let initialVia: ConnectedVia
-    private var currentEndpoint: TransportEndpoint
-    private let upgradeResult: InPlaceUpgradeOutcome
-    private let stateStream: AsyncStream<TunnelState>
-    private let stateCont: AsyncStream<TunnelState>.Continuation
-    private let modeStream: AsyncStream<ConnectionMode?>
-    private let modeCont: AsyncStream<ConnectionMode?>.Continuation
-
-    init(initialVia: ConnectedVia, initialEndpoint: TransportEndpoint, upgradeResult: InPlaceUpgradeOutcome) {
-        self.initialVia = initialVia
-        self.currentEndpoint = initialEndpoint
-        self.upgradeResult = upgradeResult
-        let s = AsyncStream<TunnelState>.makeStream()
-        self.stateStream = s.stream
-        self.stateCont = s.continuation
-        let m = AsyncStream<ConnectionMode?>.makeStream()
-        self.modeStream = m.stream
-        self.modeCont = m.continuation
-    }
-
-    func connect(endpoints: [TransportEndpoint]) async throws -> ConnectedVia {
-        try await connect(endpoints: endpoints, preferredEndpoint: nil)
-    }
-
-    func connect(endpoints: [TransportEndpoint], preferredEndpoint: TransportEndpoint?) async throws -> ConnectedVia {
-        let mode: ConnectionMode = currentEndpoint.isDirect ? .plDirect : .plViaSpl
-        connectionMode = mode
-        modeCont.yield(mode)
-        stateCont.yield(.connected(via: initialVia))
-        return initialVia
-    }
-
-    func connectedEndpoint() async -> TransportEndpoint? { currentEndpoint }
-    func inboundActivitySnapshot() async -> UInt64 { 0 }
-    func isTransferring(quiet: Duration, pendingLimit: Duration) async -> Bool { false }
-    func setKeepaliveInterval(_ interval: Duration) async {}
-    func startLoopbackBridge(preferredPort: UInt16?, onPeerStreamReset: PeerStreamResetObserver?) async throws -> LoopbackBinding {
-        LoopbackBinding(port: 1, fallback: nil)
-    }
-    func stopLoopbackBridge() async {}
-
-    func upgradeInPlace(directEndpoints: [TransportEndpoint]) async throws -> InPlaceUpgradeOutcome {
-        upgradeCalls += 1
-        if case .upgraded(_, let ep) = upgradeResult, let ep {
-            currentEndpoint = ep
-            connectionMode = .plDirect
-            modeCont.yield(.plDirect)
-        }
-        return upgradeResult
-    }
-
-    func disconnect() async {
-        stateCont.finish()
-        modeCont.finish()
     }
 }

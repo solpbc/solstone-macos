@@ -7,8 +7,6 @@ import os
 private let supervisorLog = SPLLogging.logger(for: .session)
 
 protocol TunnelGeneration: TunnelSessioning {
-    var supportsInPlaceReconnect: Bool { get }
-
     @discardableResult
     func connect(endpoints: [TransportEndpoint], preferredEndpoint: TransportEndpoint?) async throws -> ConnectedVia
     func connectedEndpoint() async -> TransportEndpoint?
@@ -25,23 +23,6 @@ protocol TunnelGeneration: TunnelSessioning {
         preferredEndpoint: TransportEndpoint?
     ) async throws -> (via: ConnectedVia, endpoint: TransportEndpoint?)
     func upgradeInPlace(directEndpoints: [TransportEndpoint]) async throws -> InPlaceUpgradeOutcome
-}
-
-extension TunnelGeneration {
-    var supportsInPlaceReconnect: Bool { false }
-
-    func reconnectInPlace(
-        endpoints: [TransportEndpoint],
-        preferredEndpoint: TransportEndpoint?
-    ) async throws -> (via: ConnectedVia, endpoint: TransportEndpoint?) {
-        let via = try await connect(endpoints: endpoints, preferredEndpoint: preferredEndpoint)
-        let endpoint = await connectedEndpoint()
-        return (via: via, endpoint: endpoint)
-    }
-
-    func upgradeInPlace(directEndpoints: [TransportEndpoint]) async throws -> InPlaceUpgradeOutcome {
-        .unreachable
-    }
 }
 
 struct TunnelGenerationContext: Sendable {
@@ -122,10 +103,6 @@ public actor TunnelSupervisor: TunnelSessioning {
 
     private static let stableGenerationInterval: Duration = .seconds(60)
     private static let upgradeDelays: [Duration] = [.seconds(30), .seconds(120), .seconds(600)]
-    private static let drainQuiet: Duration = .seconds(5)
-    private static let drainPendingLimit: Duration = .seconds(30)
-    private static let drainCap: Duration = .seconds(120)
-    private static let drainPoll: Duration = .seconds(1)
 
     private let pairing: StoredPairing
     private let clientInfo: SPLClientInfo
@@ -182,7 +159,6 @@ public actor TunnelSupervisor: TunnelSessioning {
     private var upgradeAttempts = 0
     private var upgradeDialing = false
     private var lastPromotedToken: UInt64?
-    private var draining: [UInt64: (session: any TunnelGeneration, task: Task<Void, Never>)] = [:]
     private var planner = DialPlanner()
     private var backoff = ReconnectBackoff()
     private var pendingRetryStep: ReconnectBackoff.Step?
@@ -342,7 +318,6 @@ public actor TunnelSupervisor: TunnelSessioning {
         lifecycle = .idle
         hasActiveBridge = false
         cancelUpgrade()
-        await disconnectDraining()
         pendingRedrive = nil
         redriveSourceToken = nil
         redriveTask?.cancel()
@@ -538,7 +513,7 @@ public actor TunnelSupervisor: TunnelSessioning {
         // Post-bridge in-place reconnect on the established RustTunnelSession keeps
         // 127.0.0.1:<establishedLoopbackPort> continuously bound across carrier drops
         // and manual requestReconnect() calls.
-        if hasActiveBridge, let current = generation, current.session.supportsInPlaceReconnect {
+        if hasActiveBridge, let current = generation {
             return try await reconnectBridgedGeneration(current)
         }
 
@@ -931,7 +906,6 @@ public actor TunnelSupervisor: TunnelSessioning {
         lifecycle = .paused
         hasActiveBridge = false
         cancelUpgrade()
-        await disconnectDraining()
         pendingRedrive = nil
         redriveSourceToken = nil
         redriveTask?.cancel()
@@ -1003,148 +977,42 @@ public actor TunnelSupervisor: TunnelSessioning {
         upgradeDialing = true
         defer { upgradeDialing = false }
 
-        // On bridged RustTunnelSession, promote carrier in-place so the loopback
-        // listener stays bound on the same port without dropping active requests.
-        if current.session.supportsInPlaceReconnect {
-            let outcome = (try? await current.session.upgradeInPlace(directEndpoints: better)) ?? .unreachable
-            switch outcome {
-            case .alreadyDirect:
-                if currentEndpoint?.isDirect == false, isCurrentHealthyGeneration(token) {
-                    if let ep = await current.session.connectedEndpoint(), ep.isDirect {
-                        nextGenerationToken += 1
-                        activeCarrierToken = nextGenerationToken
-                        lastPromotedToken = activeCarrierToken
-                        currentEndpoint = ep
-                        currentVia = ep.connectedVia
-                    }
-                    setConnectionMode(.plDirect)
+        let outcome = (try? await current.session.upgradeInPlace(directEndpoints: better)) ?? .unreachable
+        switch outcome {
+        case .alreadyDirect:
+            if currentEndpoint?.isDirect == false, isCurrentHealthyGeneration(token) {
+                if let ep = await current.session.connectedEndpoint(), ep.isDirect {
+                    nextGenerationToken += 1
+                    activeCarrierToken = nextGenerationToken
+                    lastPromotedToken = activeCarrierToken
+                    currentEndpoint = ep
+                    currentVia = ep.connectedVia
                 }
-                return
-            case .stopped(let error):
-                await pause(error)
-                return
-            case .upgraded(let via, let upgradedEndpoint):
-                guard isCurrentHealthyGeneration(token) else { return }
-                nextGenerationToken += 1
-                activeCarrierToken = nextGenerationToken
-                lastPromotedToken = activeCarrierToken
-                currentVia = via
-                currentEndpoint = upgradedEndpoint
                 setConnectionMode(.plDirect)
-                planner.noteConnected(endpoint: upgradedEndpoint, now: now())
-                armStabilityTimer(for: token)
-                publishAttemptState(.connected)
-                publish(.connected(via: via))
-                scheduleUpgrade(from: token, connectedTo: upgradedEndpoint, immediately: false)
-                return
-            case .unreachable:
-                if isCurrentHealthyGeneration(token) {
-                    scheduleUpgrade(from: token, connectedTo: endpoint, immediately: false)
-                }
-                return
             }
-        }
-
-        // Non-in-place fallback for test fake generations.
-        let candidate = await makeSession(pairing, clientInfo, policy, generationContext)
-        guard isCurrentHealthyGeneration(token) else {
-            await candidate.disconnect()
             return
-        }
-        let via: ConnectedVia
-        do {
-            via = try await candidate.connect(endpoints: better, preferredEndpoint: nil)
-        } catch {
-            await candidate.disconnect()
-            if let sessionError = error as? SessionError, Self.isStop(sessionError) {
-                await pause(sessionError)
-                return
-            }
+        case .stopped(let error):
+            await pause(error)
+            return
+        case .upgraded(let via, let upgradedEndpoint):
+            guard isCurrentHealthyGeneration(token) else { return }
+            nextGenerationToken += 1
+            activeCarrierToken = nextGenerationToken
+            lastPromotedToken = activeCarrierToken
+            currentVia = via
+            currentEndpoint = upgradedEndpoint
+            setConnectionMode(.plDirect)
+            planner.noteConnected(endpoint: upgradedEndpoint, now: now())
+            armStabilityTimer(for: token)
+            publishAttemptState(.connected)
+            publish(.connected(via: via))
+            scheduleUpgrade(from: token, connectedTo: upgradedEndpoint, immediately: false)
+            return
+        case .unreachable:
             if isCurrentHealthyGeneration(token) {
                 scheduleUpgrade(from: token, connectedTo: endpoint, immediately: false)
             }
             return
-        }
-        let upgradedEndpoint = await candidate.connectedEndpoint()
-        await applyKeepaliveInterval(to: candidate)
-        guard isCurrentHealthyGeneration(token) else {
-            await candidate.disconnect()
-            return
-        }
-        promote(candidate, via: via, endpoint: upgradedEndpoint, replacing: current)
-    }
-
-    private func promote(
-        _ session: any TunnelGeneration,
-        via: ConnectedVia,
-        endpoint: TransportEndpoint?,
-        replacing old: Generation
-    ) {
-        cancelStabilityTimer()
-        stateTask?.cancel()
-        stateTask = nil
-        modeTask?.cancel()
-        modeTask = nil
-        nextGenerationToken += 1
-        let token = nextGenerationToken
-        lastPromotedToken = token
-        generation = Generation(token: token, session: session)
-        activeCarrierToken = token
-        generationFailure = nil
-        currentVia = via
-        currentEndpoint = endpoint
-        stateTask = Task { [session] in
-            var connected = false
-            for await state in session.stateUpdates {
-                if !connected {
-                    if case .connected = state { connected = true }
-                    continue
-                }
-                await self.handleChildState(state, token: token)
-            }
-        }
-        modeTask = Task { [session] in
-            for await mode in session.connectionModeUpdates where mode != nil {
-                await self.handleChildMode(mode, token: token)
-            }
-        }
-        drain(old)
-        setConnectionMode(endpoint?.isDirect == false ? .plViaSpl : .plDirect)
-        planner.noteConnected(endpoint: endpoint, now: now())
-        armStabilityTimer(for: token)
-        publishAttemptState(.connected)
-        publish(.connected(via: via))
-        scheduleUpgrade(from: token, connectedTo: endpoint, immediately: false)
-    }
-
-    private func drain(_ old: Generation) {
-        let token = old.token
-        let session = old.session
-        let start = now()
-        let now = now
-        let poll = upgradeSleeper
-        let task = Task {
-            while true {
-                let busy = await session.isTransferring(quiet: Self.drainQuiet, pendingLimit: Self.drainPendingLimit)
-                if !busy || start.duration(to: now()) >= Self.drainCap { break }
-                do { try await poll(Self.drainPoll) } catch { break }
-            }
-            await self.finishDrain(token)
-        }
-        draining[token] = (session, task)
-    }
-
-    private func finishDrain(_ token: UInt64) async {
-        guard let entry = draining.removeValue(forKey: token) else { return }
-        await entry.session.disconnect()
-    }
-
-    private func disconnectDraining() async {
-        let entries = draining
-        draining.removeAll()
-        for (_, entry) in entries {
-            entry.task.cancel()
-            await entry.session.disconnect()
         }
     }
 
