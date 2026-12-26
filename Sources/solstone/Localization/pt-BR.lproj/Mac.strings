@@ -435,7 +435,7 @@
 	<key>m6d61636f732e636f70792e70616972696e67646973636f6e6e656374636f6e6669726d</key>
 	<string>desconectar este mac do seu diário? o seu diário mantém tudo. você pode parear de novo quando quiser.</string>
 	<key>m6d61636f732e636f70792e70616972696e676a6f75726e616c757064617465</key>
-	<string>this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on.</string>
+	<string>este mac continua pareado. atualize seu diário no computador em que ele roda. depois, abra a página de rede no seu diário e verifique se a rede privada está ativada.</string>
 	<key>m6d61636f732e636f70792e70616972696e67736176656661696c6564</key>
 	<string>o pareamento funcionou, mas este mac não conseguiu salvá-lo. tente novamente.</string>
 	<key>m6d61636f732e636f70792e7065726d697373696f6e736f70656e616374696f6e</key>

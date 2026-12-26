@@ -435,7 +435,7 @@
 	<key>m6d61636f732e636f70792e70616972696e67646973636f6e6e656374636f6e6669726d</key>
 	<string>diesen Mac von deinem Journal trennen? dein Journal behält alles. du kannst jederzeit wieder koppeln.</string>
 	<key>m6d61636f732e636f70792e70616972696e676a6f75726e616c757064617465</key>
-	<string>this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on.</string>
+	<string>dieser Mac ist noch gekoppelt. aktualisiere dein Journal auf dem Computer, auf dem es läuft. öffne im Journal die Ansicht Netzwerk und prüfe, ob privates Netzwerk an ist.</string>
 	<key>m6d61636f732e636f70792e70616972696e67736176656661696c6564</key>
 	<string>die Kopplung hat geklappt, aber dieser Mac konnte sie nicht speichern. versuch es noch einmal.</string>
 	<key>m6d61636f732e636f70792e7065726d697373696f6e736f70656e616374696f6e</key>

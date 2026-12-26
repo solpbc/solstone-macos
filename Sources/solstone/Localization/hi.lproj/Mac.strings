@@ -435,7 +435,7 @@
 	<key>m6d61636f732e636f70792e70616972696e67646973636f6e6e656374636f6e6669726d</key>
 	<string>इस Mac को अपने जर्नल से डिस्कनेक्ट करें? आपका जर्नल सब कुछ रखता है। आप जब चाहें फिर जोड़ी बना सकते हैं।</string>
 	<key>m6d61636f732e636f70792e70616972696e676a6f75726e616c757064617465</key>
-	<string>this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on.</string>
+	<string>इस Mac की जोड़ी अब भी बनी है। जिस कंप्यूटर पर जर्नल चलता है, वहाँ इसे अपडेट करें। फिर अपने जर्नल का नेटवर्क व्यू खोलकर जाँचें कि निजी नेटवर्क चालू है।</string>
 	<key>m6d61636f732e636f70792e70616972696e67736176656661696c6564</key>
 	<string>जोड़ी बन गई, लेकिन यह Mac उसे सहेज नहीं सका। फिर कोशिश करें।</string>
 	<key>m6d61636f732e636f70792e7065726d697373696f6e736f70656e616374696f6e</key>

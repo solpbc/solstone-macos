@@ -435,7 +435,7 @@
 	<key>m6d61636f732e636f70792e70616972696e67646973636f6e6e656374636f6e6669726d</key>
 	<string>断开这台 mac 与你的 journal 的连接？你的 journal 会留着全部内容。你可以随时再配对。</string>
 	<key>m6d61636f732e636f70792e70616972696e676a6f75726e616c757064617465</key>
-	<string>this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on.</string>
+	<string>这台 mac 仍处于配对状态。在运行 journal 的电脑上更新你的 journal，然后打开 journal 的网络视图，检查专用网络是否已开启。</string>
 	<key>m6d61636f732e636f70792e70616972696e67736176656661696c6564</key>
 	<string>配对成功了，但这台 mac 未能保存这次配对。重试。</string>
 	<key>m6d61636f732e636f70792e7065726d697373696f6e736f70656e616374696f6e</key>

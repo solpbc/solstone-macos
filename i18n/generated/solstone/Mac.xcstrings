@@ -17353,7 +17353,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
+            "value": "dieser Mac ist noch gekoppelt. aktualisiere dein Journal auf dem Computer, auf dem es läuft. öffne im Journal die Ansicht Netzwerk und prüfe, ob privates Netzwerk an ist."
           }
         },
         "en-US": {
@@ -17365,55 +17365,55 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
+            "value": "esta mac sigue vinculada. actualiza tu diario en la computadora donde se ejecuta. después abre la vista de red en tu diario y revisa que la red privada esté activada."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
+            "value": "ce mac est toujours associé. mets à jour ton journal sur l’ordinateur où il fonctionne. ouvre ensuite la vue réseau de ton journal et vérifie que le réseau privé est activé."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
+            "value": "इस Mac की जोड़ी अब भी बनी है। जिस कंप्यूटर पर जर्नल चलता है, वहाँ इसे अपडेट करें। फिर अपने जर्नल का नेटवर्क व्यू खोलकर जाँचें कि निजी नेटवर्क चालू है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
+            "value": "questo mac è ancora abbinato. aggiorna il tuo diario sul computer che lo esegue. poi apri la vista rete nel tuo diario e controlla che rete privata sia attiva."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
+            "value": "ဤ mac ကို တွဲချိတ်ထားဆဲ။ ဂျာနယ် လည်ပတ်နေသည့် ကွန်ပျူတာတွင် အပ်ဒိတ်လုပ်ပြီး ကွန်ရက် မြင်ကွင်း၌ သီးသန့်ကွန်ရက် ဖွင့်ထားကြောင်း စစ်ဆေးပါ။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
+            "value": "este mac continua pareado. atualize seu diário no computador em que ele roda. depois, abra a página de rede no seu diário e verifique se a rede privada está ativada."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
+            "value": "ఈ mac ఇంకా పెయిర్ అయి ఉంది. మీ జర్నల్ నడుస్తున్న కంప్యూటర్‌లో దాన్ని అప్‌డేట్ చేయండి. తర్వాత మీ జర్నల్ నెట్‌వర్క్ వీక్షణను తెరిచి, ప్రైవేట్ నెట్‌వర్క్ ఆన్‌లో ఉందని సరిచూడండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
+            "value": "mac เครื่องนี้ยังจับคู่อยู่ อัปเดต journal ของคุณบนคอมพิวเตอร์ที่รันอยู่ จากนั้นเปิดหน้าเครือข่ายใน journal แล้วตรวจสอบว่าเครือข่ายส่วนตัวเปิดอยู่"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on."
+            "value": "这台 mac 仍处于配对状态。在运行 journal 的电脑上更新你的 journal，然后打开 journal 的网络视图，检查专用网络是否已开启。"
           }
         }
       }

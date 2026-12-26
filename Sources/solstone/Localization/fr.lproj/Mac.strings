@@ -435,7 +435,7 @@
 	<key>m6d61636f732e636f70792e70616972696e67646973636f6e6e656374636f6e6669726d</key>
 	<string>déconnecter ce mac de ton journal ? ton journal garde tout. tu peux refaire l’association à tout moment.</string>
 	<key>m6d61636f732e636f70792e70616972696e676a6f75726e616c757064617465</key>
-	<string>this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on.</string>
+	<string>ce mac est toujours associé. mets à jour ton journal sur l’ordinateur où il fonctionne. ouvre ensuite la vue réseau de ton journal et vérifie que le réseau privé est activé.</string>
 	<key>m6d61636f732e636f70792e70616972696e67736176656661696c6564</key>
 	<string>l’association a réussi, mais ce mac n’a pas pu l’enregistrer. réessaie.</string>
 	<key>m6d61636f732e636f70792e7065726d697373696f6e736f70656e616374696f6e</key>

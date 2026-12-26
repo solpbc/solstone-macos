@@ -435,7 +435,7 @@
 	<key>m6d61636f732e636f70792e70616972696e67646973636f6e6e656374636f6e6669726d</key>
 	<string>vuoi disconnettere questo mac dal tuo diario? il tuo diario tiene tutto. puoi abbinarlo di nuovo in qualsiasi momento.</string>
 	<key>m6d61636f732e636f70792e70616972696e676a6f75726e616c757064617465</key>
-	<string>this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on.</string>
+	<string>questo mac è ancora abbinato. aggiorna il tuo diario sul computer che lo esegue. poi apri la vista rete nel tuo diario e controlla che rete privata sia attiva.</string>
 	<key>m6d61636f732e636f70792e70616972696e67736176656661696c6564</key>
 	<string>l'abbinamento è riuscito, ma non è stato possibile salvarlo su questo mac. riprova.</string>
 	<key>m6d61636f732e636f70792e7065726d697373696f6e736f70656e616374696f6e</key>

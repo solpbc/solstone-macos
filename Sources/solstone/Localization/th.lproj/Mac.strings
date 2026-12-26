@@ -435,7 +435,7 @@
 	<key>m6d61636f732e636f70792e70616972696e67646973636f6e6e656374636f6e6669726d</key>
 	<string>ตัดการเชื่อมต่อ mac เครื่องนี้จาก journal ของคุณไหม? journal ของคุณจะเก็บทุกอย่างไว้ คุณจับคู่ใหม่ได้ทุกเมื่อ</string>
 	<key>m6d61636f732e636f70792e70616972696e676a6f75726e616c757064617465</key>
-	<string>this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on.</string>
+	<string>mac เครื่องนี้ยังจับคู่อยู่ อัปเดต journal ของคุณบนคอมพิวเตอร์ที่รันอยู่ จากนั้นเปิดหน้าเครือข่ายใน journal แล้วตรวจสอบว่าเครือข่ายส่วนตัวเปิดอยู่</string>
 	<key>m6d61636f732e636f70792e70616972696e67736176656661696c6564</key>
 	<string>จับคู่สำเร็จ แต่ mac เครื่องนี้บันทึกการจับคู่ไม่ได้ ลองอีกครั้ง</string>
 	<key>m6d61636f732e636f70792e7065726d697373696f6e736f70656e616374696f6e</key>

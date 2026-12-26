@@ -435,7 +435,7 @@
 	<key>m6d61636f732e636f70792e70616972696e67646973636f6e6e656374636f6e6669726d</key>
 	<string>ఈ mac‌ను మీ జర్నల్ నుండి డిస్‌కనెక్ట్ చేయాలా? మీ జర్నల్ అంతా ఉంచుకుంటుంది. మీరు ఎప్పుడైనా మళ్ళీ పెయిరింగ్ చేయవచ్చు.</string>
 	<key>m6d61636f732e636f70792e70616972696e676a6f75726e616c757064617465</key>
-	<string>this mac is still paired. update your journal on the computer where it runs. then open the network view in your journal and check that private network is on.</string>
+	<string>ఈ mac ఇంకా పెయిర్ అయి ఉంది. మీ జర్నల్ నడుస్తున్న కంప్యూటర్‌లో దాన్ని అప్‌డేట్ చేయండి. తర్వాత మీ జర్నల్ నెట్‌వర్క్ వీక్షణను తెరిచి, ప్రైవేట్ నెట్‌వర్క్ ఆన్‌లో ఉందని సరిచూడండి.</string>
 	<key>m6d61636f732e636f70792e70616972696e67736176656661696c6564</key>
 	<string>పెయిరింగ్ పని చేసింది, కానీ ఈ mac దాన్ని సేవ్ చేయలేకపోయింది. మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e636f70792e7065726d697373696f6e736f70656e616374696f6e</key>
