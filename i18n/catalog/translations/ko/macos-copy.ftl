@@ -1446,7 +1446,7 @@ macos.screenshots.cannotread = { $count ->
 
 macos.settings.activity = 활동
 
-macos.settings.activityfollowsyourexclusionsitcontinueswhile = 활동에도 제외 설정이 적용됩니다. 보호된 동영상 때문에 화면과 오디오가 멈춘 동안에도 활동은 계속됩니다. 제목이 있다고 해서 그것을 보거나 읽었다는 뜻은 아닙니다.
+macos.settings.activityfollowsyourexclusionsitcontinueswhile = 활동에도 제외 설정이 적용됩니다. 보호된 동영상 때문에 화면과 오디오가 멈춘 동안에도 활동은 계속됩니다. 제목이 있다고 해서 그 내용을 보거나 읽었다는 뜻은 아닙니다.
 
 macos.settings.address = 주소
 
@@ -1476,7 +1476,7 @@ macos.settings.browseraddresses = 브라우저 주소
 
 macos.settings.browseraddressesareunavailable = 브라우저 주소를 사용할 수 없음
 
-macos.settings.checkedonfirefox157settoenglish = 영어로 설정된 Firefox 157에서 확인했습니다. 브라우저 업데이트나 다른 언어로 제목이 달라질 수 있으며, 그러면 Firefox의 시크릿 창이 내 저널에 들어갈 수 있습니다. 웹 페이지가 자신의 제목 끝을 Firefox가 시크릿 창을 표시하는 방식과 똑같이 끝낼 수도 있으며, 그러면 그 페이지를 표시하는 일반 Firefox 창도 제외됩니다. Safari, Chrome, Edge, Brave는 그 제목에 시크릿 모드를 표시하지 않으므로, 아래 옵션이 다른 방법으로 확인합니다. 다른 브라우저는 찾아내지 않으므로, 그 브라우저의 시크릿 창은 내 저널에 들어갑니다. 어떤 브라우저의 모든 창을 내 저널에서 제외하려면 위의 제외한 앱에 그 브라우저를 추가하세요.
+macos.settings.checkedonfirefox157settoenglish = 영어로 설정된 Firefox 157에서 확인했습니다. 브라우저 업데이트나 다른 언어로 제목이 달라질 수 있으며, 그러면 Firefox의 시크릿 창이 내 저널에 들어갈 수 있습니다. 웹 페이지가 Firefox에서 시크릿 창을 표시하는 방식과 똑같이 제목을 끝낼 수도 있으며, 그러면 그 페이지를 표시하는 일반 Firefox 창도 제외됩니다. Safari, Chrome, Edge, Brave는 창 제목에 시크릿 모드를 표시하지 않으므로, 아래 옵션이 다른 방법으로 확인합니다. 다른 브라우저는 찾아내지 않으므로, 그 브라우저의 시크릿 창은 내 저널에 들어갑니다. 어떤 브라우저의 모든 창을 내 저널에서 제외하려면 위의 제외한 앱에 그 브라우저를 추가하세요.
 
 macos.settings.chooseanopenapp = 열린 앱 선택…
 
@@ -1622,7 +1622,7 @@ macos.settings.privatebrowsing = 비공개 브라우징
 
 macos.settings.protectedvideo = 보호된 동영상
 
-macos.settings.readsthewindowtitleandmatchesprivate = 창 제목을 읽어 영어로 설정된 Firefox의 시크릿 창을 찾아냅니다. Safari, Chrome, Edge, Brave는 그 제목에 시크릿 모드를 표시하지 않으므로, 아래 옵션이 다른 방법으로 확인합니다. 다른 브라우저는 찾아내지 않으므로, 그 브라우저의 시크릿 창은 내 저널에 들어갑니다. 어떤 브라우저의 모든 창을 내 저널에서 제외하려면 제외한 앱에 그 브라우저를 추가하세요.
+macos.settings.readsthewindowtitleandmatchesprivate = 창 제목을 읽어 영어로 설정된 Firefox의 시크릿 창을 찾아냅니다. Safari, Chrome, Edge, Brave는 창 제목에 시크릿 모드를 표시하지 않으므로, 아래 옵션이 다른 방법으로 확인합니다. 다른 브라우저는 찾아내지 않으므로, 그 브라우저의 시크릿 창은 내 저널에 들어갑니다. 어떤 브라우저의 모든 창을 내 저널에서 제외하려면 제외한 앱에 그 브라우저를 추가하세요.
 
 macos.settings.recheckalldaysincludingpreviouslysynced = 이전에 동기화한 날짜를 포함해 모든 날짜 다시 확인
 
@@ -1776,7 +1776,7 @@ macos.solstonecaptureapp.settings = 설정…
 
 macos.solstonelogsubsystem.anotherpartofsolstone = solstone의 다른 부분
 
-macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = 계속 실행되게 하는 도우미
+macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = 계속 실행되게 하는 보조 프로그램
 
 macos.solstonelogsubsystem.theprivatenetwork = 비공개 네트워크
 
