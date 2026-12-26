@@ -7,10 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.109] - 2026-12-26
+
 ### Added
 
 - your journal can fill the screen, with a close button always in view. press ⌃⌘F to start and to go back to a window.
-- new keys: ⌘0 brings home to the front. with an up-to-date journal, ⌘1 to ⌘9 open its views in the order of its menu.
+- new keyboard shortcuts: ⌘0 brings the solstone window to the front. with journal 2.0.122 or later, ⌘1 to ⌘9 open your journal's views in the order of its menu.
 
 ### Changed
 
@@ -21,16 +23,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- security fix. another app on your mac could have taken the dashboard's local address and received requests meant for your journal while solstone reconnected. your journal can't tell whether this happened. solstone now keeps that address reserved.
+- security fix. another app on your mac could have taken the dashboard's local address while solstone reconnected, received requests meant for your journal, and used what they carried to reach your journal with the same access this mac has. your journal can't tell whether this happened. you can look in your journal's network and agents views for a device or agent you don't recognize, and unpair or disconnect it. that shows only devices and agents that were added, not what was read, changed or shared. the solstone app now keeps that address reserved.
 - if your mac couldn't sync over the internet, the app sometimes said you had to pay for the free private network. it now asks you to update your journal.
 - if the dashboard goes blank, the app tries to reopen it. you may lose what you were typing.
-- if a link won't open because the connection dropped, the app tries to reconnect right away.
 - with dashboard lock on, the first time you unlocked your journal window after opening the app, it could stay locked with another app in front. now the first unlock works.
-- if the window menu was how you first opened your journal after starting the app, its window stayed empty. now your journal opens in it.
+- if the Window menu was how you first opened your journal after starting the app, the journal window stayed empty. now your journal opens in it.
 - on macos 27, the about window now opens at a normal size. before, it could open several screens tall, with its links out of reach.
-- on home, on the import and updates pages and in the screen recording steps, long labels and buttons now move to a new line instead of being cut off or running past the edge. this mostly happened in languages with longer words than English.
-- file sizes now use your language's decimal mark, and month names keep their capital letter in languages that write one, such as German.
-- on the import page and for your screenshots folder, the app now uses the name Finder shows for a folder such as downloads or documents.
+- on home, on the import and updates pages and in the screen recording steps, long labels and buttons now move to a new line instead of being cut off or running past the edge.
+- file sizes now use your language's decimal mark, and month names keep their capital letter in German.
+- on the import page, the app now uses the name Finder shows for a folder such as downloads or documents.
 - in setup, a download's size is now shown whole. before, part of it could be cut, so 483.3 MB could read as 83.3 MB.
 
 ## [2.0.108] - 2026-12-24
