@@ -43,6 +43,9 @@ final class FolderSource {
     internal var readerForTesting: any FolderSystemReading { reader }
     internal var engineReaderForTesting: any FolderSystemReading { engine.readerForTesting }
 
+    /// Whether the last check of an upload, the final one being just before it leaves, stopped it.
+    private var isUploadStopped = false
+
     init(
         engine: FolderSourceEngine,
         reader: any FolderSystemReading = FolderSourceMacReader(),
@@ -325,9 +328,10 @@ final class FolderSource {
     }
 
     func setPhotoPath(id: String, enabled: Bool, includeHistory: Bool = false) async {
-        guard await engine.setPhotoPath(id: id, enabled: enabled, includeHistory: includeHistory) else { return }
+        let isSaved = await engine.setPhotoPath(id: id, enabled: enabled, includeHistory: includeHistory)
         photoRetryAfter[id] = nil
         await publishSnapshot()
+        guard isSaved else { return }
         if paired(), let url = await serverURL() {
             if !enabled {
                 await flushPendingPhotoTurnOffs(serverURL: url, generation: pairingGeneration)
@@ -536,6 +540,8 @@ final class FolderSource {
                     }
                 )
                 guard generation == pairingGeneration else { break }
+                // Changed while it was prepared, so nothing went. That isn't a failed try: prepare it again.
+                if answer == .retry, isUploadStopped, await engine.dropIfStale(upload) { continue }
                 await engine.recordAnswer(answer, for: upload, now: now())
                 switch answer {
                 case .delivered, .deliveredWithRefused, .allFilesRefused, .invalid:
@@ -614,7 +620,6 @@ final class FolderSource {
     ) async {
         let folderID = spec.id
         guard activePhotoSyncTokens[folderID] == nil else { return }
-        guard !(await engine.isCorruptPhotoState(folderID: folderID)) else { return }
         let currentNow = now()
         if let due = photoRetryAfter[folderID], currentNow < due { return }
 
@@ -840,15 +845,20 @@ final class FolderSource {
     }
 
     private func canSend(_ upload: FolderSegmentUpload, generation: UInt64) async -> Bool {
-        guard await engine.canSend(upload) else { return false }
-        return generation == pairingGeneration && paired() && !shuttingDown && !syncPaused() && !ownerPaused()
+        let isUnchanged = await engine.canSend(upload)
+        let canSend = isUnchanged && generation == pairingGeneration && paired() && !shuttingDown && !syncPaused() && !ownerPaused()
+        isUploadStopped = !canSend
+        return canSend
     }
 
     private func ensureCapability(serverURL: String) async -> Bool {
         let currentNow = now()
+        let generation = pairingGeneration
         if capability.needsCheck(at: currentNow) || photoCapability.needsCheck(at: currentNow) {
             do {
                 let caps = try await transport.capabilities(serverURL: serverURL)
+                // What the journal before this pairing takes says nothing about the new one.
+                guard generation == pairingGeneration else { return false }
                 capability.record(caps.contains(capability.name), at: currentNow)
                 photoCapability.record(FolderPhotoWire.supportsCapability(caps), at: currentNow)
                 await engine.setFolderPhotosCapabilityListed(photoCapability.supported)
@@ -1003,16 +1013,7 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
         return await Task.detached(priority: .utility) { () -> FolderPhotoWalkProbeOutcome? in
             let walk = reader.walk(rootPath: spec.path, bookmark: spec.bookmark)
             guard walk.status == .ok, !walk.packagePrefixes.contains("") else { return nil }
-            let allWalked: [FolderPhotoWalkedFile] = walk.files.map { file in
-                let ino = file.inode != 0 ? FolderPhotoInode(device: file.device, inode: file.inode) : nil
-                return FolderPhotoWalkedFile(
-                    relativePath: file.relativePath,
-                    inode: ino,
-                    sizeBytes: UInt64(max(0, file.sizeBytes)),
-                    mtimeMs: file.modifiedMs,
-                    isPlaceholder: file.isPlaceholder
-                )
-            }
+            let allWalked = walk.files.map(\.photoListing)
             let photoFiles: [FolderPhotoWalkedFile] = walk.files.compactMap { file -> FolderPhotoWalkedFile? in
                 let ext = file.fileExtension.lowercased()
                 guard FolderPhotoMetadataConstants.supportedStillExtensions.contains(ext)
@@ -1021,16 +1022,10 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
                 if reader.isCloudScreenshotPlaceholder(path: file.absolutePath, rootPath: spec.path, bookmark: spec.bookmark) {
                     return nil
                 }
-                let ino = file.inode != 0 ? FolderPhotoInode(device: file.device, inode: file.inode) : nil
-                return FolderPhotoWalkedFile(
-                    relativePath: file.relativePath,
-                    inode: ino,
-                    sizeBytes: UInt64(max(0, file.sizeBytes)),
-                    mtimeMs: file.modifiedMs,
-                    isPlaceholder: file.isPlaceholder
-                )
+                return file.photoListing
             }
             var working = state
+            if spec.photoInventoryOwed { working.holdOut(walk) }
             let probes = working.planMetadataProbes(
                 allWalkedFiles: allWalked,
                 photoFiles: photoFiles,
@@ -1049,13 +1044,15 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
                 results.append(FolderPhotoMetadataProbeResult(relativePath: probe.relativePath, outcome: outcome))
             }
             let downed = walk.unreachablePrefixes + Array(walk.deferredPaths)
+            // A folder this app isn't allowed into can't hold up a scan of older photos the owner asked for.
+            let isWhole = walk.complete || (state.olderPhotoHistoryScanRequested && walk.isWholeButForDeniedDirs)
             let changed = working.applyWalkAndProbes(
                 allWalkedFiles: allWalked,
                 photoFiles: photoFiles,
                 probeResults: results,
-                completeListing: walk.complete,
+                completeListing: isWhole,
                 downedSubmounts: downed
-            )
+            ) || working.preOptInExcluded != state.preOptInExcluded
             return FolderPhotoWalkProbeOutcome(state: working, completeListing: walk.complete, changed: changed)
         }.value
     }

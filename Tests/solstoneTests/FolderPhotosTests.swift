@@ -417,7 +417,6 @@ struct FolderPhotosTests {
         #expect(summary.photoInterpretation == .mixed)
 
         #expect(await engine.readPhotoSyncState(folderID: "legacy-mac-1") == nil)
-        #expect(await engine.isCorruptPhotoState(folderID: "legacy-mac-1") == true)
         await engine.writePhotoSyncState(FolderPhotoSyncState(), folderID: "legacy-mac-1")
         #expect(try Data(contentsOf: corruptURL) == corruptBytes)
 

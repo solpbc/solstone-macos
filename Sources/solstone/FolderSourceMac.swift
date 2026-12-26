@@ -50,6 +50,13 @@ struct FolderWalkResult: Equatable, Sendable {
     /// parts under these prefixes are retired locally without emitting journal removals.
     var packagePrefixes: [String] = []
     var unreadableDirs: Int = 0
+    /// How many of `unreachablePrefixes` this app isn't allowed into.
+    var deniedDirs: Int = 0
+    /// The volumes the listed directories are on.
+    var volumes: Set<UInt64> = []
+
+    /// Whether only folders this app isn't allowed into were missed.
+    var isWholeButForDeniedDirs: Bool { status == .ok && unreachablePrefixes.count == deniedDirs }
 }
 
 /// Read result from safely streaming a local non-dataless file on disk.
@@ -446,6 +453,7 @@ struct FolderSourceMacReader: FolderSystemReading {
                 } else {
                     result.unreachablePrefixes.append(relPrefix)
                     result.unreadableDirs += 1
+                    result.deniedDirs += 1
                 }
                 result.complete = false
                 return
@@ -561,6 +569,7 @@ struct FolderSourceMacReader: FolderSystemReading {
         }
 
         descend(dirPath: canonicalRoot, relPrefix: "")
+        result.volumes = Set(visitedDirs.map { UInt64($0.dev) })
         // Filter before classification, including PDF and metadata-only
         // delivery. A withheld replacement is not a removal of the old file.
         if let privacy, privacy.hasExclusions {

@@ -540,6 +540,7 @@ struct FolderLiveTransport: FolderSourceTransport {
                 let candidateName = String(format: "c_%02d.%@", partNumber, targetExt)
                 let destURL = staging.appendingPathComponent(candidateName)
 
+                guard !Task.isCancelled, await isCurrent() else { return .retry }
                 let staged = reader.stageFile(
                     sourcePath: sourcePath,
                     canonicalRoot: canonicalRoot,
