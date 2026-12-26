@@ -451,7 +451,7 @@ struct ScreenshotMacReader: ScreenshotReading {
             path: path, marked: true, platformDate: platform, fileDate: mtime,
             byteCount: size, stable: stable, header: known?.header ?? Data(), sha256: known?.sha256,
             pixelCount: known?.pixels, unreadable: false, fileExtension: url.pathExtension,
-            cloudOnly: entry.isDataless
+            cloudOnly: entry.isDataless, fileID: UInt64(entry.info.st_ino)
         )
         guard stable, !entry.isDataless, known == nil else { return candidate }
         if let bytes = FolderSyncFiles.withoutMaterialization({ readBytes(entry) }) ?? nil {

@@ -24,6 +24,9 @@ struct ScreenshotStoredItem: Codable, Equatable, Sendable {
     /// when the real hash becomes known, including when that hash is already queued.
     var cloudSlot: Bool?
     var cloudHash: String?
+    /// Which file this was, for a row that has only its path to go by. Optional so a ledger
+    /// saved before it existed still decodes.
+    var fileID: UInt64?
 
     var hash: String? {
         if cloudSlot == true { return cloudHash }
@@ -33,6 +36,13 @@ struct ScreenshotStoredItem: Codable, Equatable, Sendable {
     func matchesMetadata(of file: ScreenshotCandidate) -> Bool {
         path == file.path && capturedAt == file.when && byteCount == file.byteCount
             && (cloudSlot != true || id == file.cloudIdentity)
+    }
+
+    /// Whether the file at this row's path is the one the row was made for. Nil when a row
+    /// saved without a file number can't tell.
+    func isSameFile(as file: ScreenshotCandidate) -> Bool? {
+        if let fileID, let other = file.fileID { return fileID == other }
+        return matchesMetadata(of: file) ? true : nil
     }
 }
 
@@ -85,6 +95,7 @@ struct ScreenshotCandidateRecord: Codable, Equatable, Sendable {
     var unreadable: Bool
     var fileExtension: String
     var cloudOnly: Bool?
+    var fileID: UInt64?
 
     init(_ file: ScreenshotCandidate) {
         path = file.path
@@ -99,13 +110,15 @@ struct ScreenshotCandidateRecord: Codable, Equatable, Sendable {
         unreadable = file.unreadable
         fileExtension = file.fileExtension
         cloudOnly = file.cloudOnly ? true : nil
+        fileID = file.fileID
     }
 
     var candidate: ScreenshotCandidate {
         ScreenshotCandidate(
             path: path, marked: marked, platformDate: platformDate, fileDate: fileDate,
             byteCount: byteCount, stable: stable, header: header, sha256: sha256,
-            pixelCount: pixelCount, unreadable: unreadable, fileExtension: fileExtension, cloudOnly: cloudOnly ?? false
+            pixelCount: pixelCount, unreadable: unreadable, fileExtension: fileExtension, cloudOnly: cloudOnly ?? false,
+            fileID: fileID
         )
     }
 }
@@ -271,6 +284,11 @@ actor ScreenshotEngine {
                 ledger.items.append(item)
                 continue
             }
+            if item.outcome == .unreadable {
+                // Only the path ties these two together, so the row takes on the file just counted.
+                ledger.items[index] = item
+                continue
+            }
             ledger.items[index].inFrozen = true
             // Seen gone and back: the journal hasn't got it.
             if ledger.items[index].outcome == .deleted {
@@ -331,6 +349,8 @@ actor ScreenshotEngine {
     }
 
     private func scan(now: Date) {
+        // Off reads nothing, whatever asks for the count.
+        guard ledger.enabled else { return }
         noteMove()
         guard ledger.consented, ledger.access != .moved, let path = ledger.path else { return }
         let folder = ScreenshotFolder(path: path, name: ledger.folderName, isDesktop: ledger.isDesktop)
@@ -377,6 +397,15 @@ actor ScreenshotEngine {
         for index in ledger.items.indices {
             let item = ledger.items[index]
             guard item.outcome == .pending || item.outcome == .held else { continue }
+            if item.hash == nil, item.cloudSlot != true, let file = byPath[item.path] {
+                // Another file can take the path of a screenshot that was never read. It comes in
+                // below on its own terms, not as the one the owner counted.
+                let same = item.isSameFile(as: file)
+                if same != true {
+                    ledger.items[index].outcome = same == false && !file.unreadable ? .deleted : .unreadable
+                    continue
+                }
+            }
             if deferredPaths.contains(item.path) {
                 if let file = byPath[item.path], !item.matchesMetadata(of: file) {
                     ledger.items[index].outcome = .deleted
@@ -468,7 +497,8 @@ actor ScreenshotEngine {
             return ScreenshotStoredItem(
                 id: "path:\(file.path)", path: file.path, outcome: .unreadable,
                 capturedAt: file.when, takenFrom: nil, byteCount: file.byteCount,
-                fileName: nil, inFrozen: frozen, fileExtension: file.fileExtension
+                fileName: nil, inFrozen: frozen, fileExtension: file.fileExtension,
+                fileID: file.fileID
             )
         }
         let kind = ScreenshotBytes.kind(header: file.header)

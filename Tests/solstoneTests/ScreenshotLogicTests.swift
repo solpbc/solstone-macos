@@ -568,6 +568,38 @@ struct ScreenshotEngineTests {
         #expect(transport.sent.map(\.hash) == ["one", "one"])
     }
 
+    @Test func aNewPairingWhileOffReadsNothingAndKeepsWhatIsWaiting() async throws {
+        let reader = FakeShots()
+        let transport = FakeShotTransport()
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let dayOne = ScreenshotCalendar.gregorian(in: denver).date(byAdding: .day, value: -1, to: now())!
+        let engine = ScreenshotEngine(directory: dir, reader: reader, transport: transport, timeZone: { self.denver })
+        _ = await engine.allow(now: dayOne, pause: .running, paired: true)
+        await engine.confirm(now: dayOne)
+        reader.files = [shot(hash: "waiting", when: dayOne.addingTimeInterval(30))]
+        let held = await engine.tick(now: dayOne.addingTimeInterval(60), pause: .running, serverURL: nil, paired: true, syncPaused: false)
+        #expect(held.waiting == 1)
+        await engine.turnOff()
+        reader.files.append(shot(path: "/Users/a/Desktop/later.png", hash: "later", when: dayOne.addingTimeInterval(120)))
+        let looks = reader.listCount
+
+        await engine.restartFirstSetup(now: now())
+        let off = await engine.tick(now: now(), pause: .running, serverURL: "http://127.0.0.1:9", paired: true, syncPaused: false)
+        #expect(reader.listCount == looks)
+        #expect(off.state == .off)
+        let saved = try JSONDecoder().decode(ScreenshotLedger.self, from: Data(contentsOf: dir.appendingPathComponent("ledger.json")))
+        #expect(saved.seenCandidates.isEmpty)
+        #expect(saved.items.map(\.id) == ["waiting"])
+        #expect(saved.items.map(\.outcome) == [.pending])
+
+        _ = await engine.turnOn(now: now(), pause: .running, paired: true)
+        await engine.select(span: .fromToday, now: now())
+        await engine.confirm(now: now())
+        _ = await engine.tick(now: now(), pause: .running, serverURL: "http://127.0.0.1:9", paired: true, syncPaused: false)
+        #expect(transport.sent.map(\.hash) == ["waiting"])
+    }
+
     @Test func aScreenshotWaitingWhenANewPairingLandsStillGoes() async throws {
         let reader = FakeShots()
         let transport = FakeShotTransport()
@@ -834,6 +866,169 @@ struct ScreenshotEngineTests {
         #expect(done.unreadableLine == nil)
         #expect(done.waiting == 0)
         #expect(transport.sent.map(\.hash) == [hydrated.sha256])
+    }
+
+    /// A marked screenshot on disk, so the reader supplies everything the engine compares.
+    private func writeShot(_ url: URL, width: UInt32, taken: Date) throws {
+        try ScreenshotBytes.pngHeader(width: width, height: 3).write(to: url)
+        let mark = try PropertyListSerialization.data(fromPropertyList: true, format: .binary, options: 0)
+        try #require(mark.withUnsafeBytes {
+            setxattr(url.path, ScreenshotMac.screenCaptureAttribute, $0.baseAddress, $0.count, 0, 0)
+        } == 0)
+        try FileManager.default.setAttributes([.creationDate: taken, .modificationDate: taken], ofItemAtPath: url.path)
+    }
+
+    /// Denies the bytes alone. The mark and the dates stay readable.
+    private func setReadable(_ readable: Bool, _ url: URL) throws {
+        let chmod = Process()
+        chmod.executableURL = URL(fileURLWithPath: "/bin/chmod")
+        chmod.arguments = readable ? ["-N", url.path] : ["+a", "everyone deny read", url.path]
+        try chmod.run()
+        chmod.waitUntilExit()
+        try #require(chmod.terminationStatus == 0)
+    }
+
+    @Test func aReplacementAtAnUnreadableScreenshotsPathDoesNotGoInItsPlace() async throws {
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let folder = dir.appendingPathComponent("shots", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let path = folder.appendingPathComponent("one.png")
+        let start = Date(timeIntervalSince1970: (Date().timeIntervalSince1970 - 900).rounded(.down))
+        try writeShot(path, width: 2, taken: start.addingTimeInterval(-60))
+        try setReadable(false, path)
+        let transport = FakeShotTransport()
+        let engine = ScreenshotEngine(directory: dir, reader: ScreenshotMacReader(), transport: transport)
+        let choice = ScreenshotFolder(path: folder.path, name: "shots", isDesktop: false)
+        _ = await engine.choose(choice, now: start, pause: .running, paired: true)
+        await engine.confirm(now: start)
+        let frozen = await engine.tick(now: start, pause: .running, serverURL: nil, paired: true, syncPaused: true)
+        #expect(frozen.unreadableLine == ScreenshotCopy.unreadableLine(1))
+
+        let paused = ScreenshotPauseFact(paused: true, expiration: nil)
+        _ = await engine.tick(now: start.addingTimeInterval(60), pause: paused, serverURL: nil, paired: true, syncPaused: true)
+        let other = dir.appendingPathComponent("other.png")
+        try writeShot(other, width: 7, taken: start.addingTimeInterval(120))
+        try setReadable(false, other)
+        try FileManager.default.removeItem(at: path)
+        try FileManager.default.moveItem(at: other, to: path)
+        _ = await engine.tick(now: start.addingTimeInterval(180), pause: .running, serverURL: nil, paired: true, syncPaused: true)
+
+        let restarted = ScreenshotEngine(directory: dir, reader: ScreenshotMacReader(), transport: transport)
+        await restarted.retryUnreadable()
+        let unread = await restarted.tick(
+            now: start.addingTimeInterval(200), pause: .running, serverURL: "http://127.0.0.1:9", paired: true, syncPaused: false
+        )
+        #expect(unread.unreadableLine == ScreenshotCopy.unreadableLine(1))
+        #expect(unread.waiting == 0)
+
+        try setReadable(true, path)
+        await restarted.retryUnreadable()
+        let done = await restarted.tick(
+            now: start.addingTimeInterval(220), pause: .running, serverURL: "http://127.0.0.1:9", paired: true, syncPaused: false
+        )
+        #expect(transport.sent.isEmpty)
+        #expect(done.unreadableLine == nil)
+        #expect(done.waiting == 0)
+    }
+
+    @Test func anUnreadableScreenshotThatBecomesReadableStillGoes() async throws {
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let folder = dir.appendingPathComponent("shots", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let path = folder.appendingPathComponent("one.png")
+        let start = Date(timeIntervalSince1970: (Date().timeIntervalSince1970 - 900).rounded(.down))
+        try writeShot(path, width: 2, taken: start.addingTimeInterval(-60))
+        try setReadable(false, path)
+        let transport = FakeShotTransport()
+        let engine = ScreenshotEngine(directory: dir, reader: ScreenshotMacReader(), transport: transport)
+        let choice = ScreenshotFolder(path: folder.path, name: "shots", isDesktop: false)
+        _ = await engine.choose(choice, now: start, pause: .running, paired: true)
+        await engine.confirm(now: start)
+
+        // The same file, finished since: its size and change time are new.
+        let file = try FileHandle(forWritingTo: path)
+        try file.seekToEnd()
+        try file.write(contentsOf: Data(repeating: 1, count: 40))
+        try file.close()
+        try FileManager.default.setAttributes([.modificationDate: start.addingTimeInterval(30)], ofItemAtPath: path.path)
+        try setReadable(true, path)
+        let restarted = ScreenshotEngine(directory: dir, reader: ScreenshotMacReader(), transport: transport)
+        await restarted.retryUnreadable()
+        let done = await restarted.tick(
+            now: start.addingTimeInterval(60), pause: .running, serverURL: "http://127.0.0.1:9", paired: true, syncPaused: false
+        )
+        #expect(transport.sent.map(\.sourcePath) == [path.path])
+        #expect(done.unreadableLine == nil)
+        #expect(done.waiting == 0)
+        let saved = try JSONDecoder().decode(ScreenshotLedger.self, from: Data(contentsOf: dir.appendingPathComponent("ledger.json")))
+        #expect(saved.items.filter(\.inFrozen).map(\.outcome) == [.deleted, .delivered])
+    }
+
+    @Test func anOlderUnreadableRowGoesOnlyWhenSizeAndTimeStillMatch() async throws {
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let start = now()
+        let taken = start.addingTimeInterval(-60)
+        // Both were chosen from inside a pause, so only the choice lets either go.
+        let old = """
+        {"version":1,"consented":true,"enabled":true,"confirmed":true,"wasOn":true,"path":"/Users/a/Desktop",
+        "folderName":"Desktop","isDesktop":true,"ownerChose":false,"systemPathAtConsent":"/Users/a/Desktop",
+        "access":"ok","accessHeld":true,"movedName":"Desktop","span":"last30Days","items":[
+        {"id":"path:/Users/a/Desktop/same.png","path":"/Users/a/Desktop/same.png","outcome":"unreadable",
+        "capturedAt":\(taken.timeIntervalSinceReferenceDate),"byteCount":32,"inFrozen":true,"fileExtension":"png"},
+        {"id":"path:/Users/a/Desktop/other.png","path":"/Users/a/Desktop/other.png","outcome":"unreadable",
+        "capturedAt":\(taken.timeIntervalSinceReferenceDate),"byteCount":32,"inFrozen":true,"fileExtension":"png"}],
+        "pauseWindows":[{"start":\(taken.addingTimeInterval(-10).timeIntervalSinceReferenceDate),
+        "end":\(start.addingTimeInterval(60).timeIntervalSinceReferenceDate)}],"seenCandidates":[]}
+        """
+        try old.write(to: dir.appendingPathComponent("ledger.json"), atomically: true, encoding: .utf8)
+        let reader = FakeShots()
+        reader.files = [
+            shot(path: "/Users/a/Desktop/same.png", hash: "same", when: taken),
+            shot(path: "/Users/a/Desktop/other.png", hash: "other", when: start.addingTimeInterval(10)),
+        ]
+        let transport = FakeShotTransport()
+        let engine = ScreenshotEngine(directory: dir, reader: reader, transport: transport)
+        await engine.retryUnreadable()
+        let done = await engine.tick(
+            now: start.addingTimeInterval(90), pause: .running, serverURL: "http://127.0.0.1:9", paired: true, syncPaused: false
+        )
+        #expect(transport.sent.map(\.hash) == ["same"])
+        #expect(done.unreadableLine == ScreenshotCopy.unreadableLine(1))
+        #expect(done.waiting == 0)
+    }
+
+    @Test func anotherUnreadableFileCountedAtTheSamePathGoesOnceItCanBeRead() async throws {
+        let reader = FakeShots()
+        let transport = FakeShotTransport()
+        let start = now()
+        func unreadable(when: Date, bytes: Int) -> ScreenshotCandidate {
+            var file = shot(when: when, bytes: bytes)
+            file.sha256 = nil
+            file.unreadable = true
+            return file
+        }
+        reader.files = [unreadable(when: start.addingTimeInterval(-60), bytes: 32)]
+        let engine = ScreenshotEngine(directory: try directory(), reader: reader, transport: transport, timeZone: { self.denver })
+        _ = await engine.allow(now: start, pause: .running, paired: true)
+        await engine.confirm(now: start)
+        _ = await engine.tick(now: start.addingTimeInterval(60), pause: ScreenshotPauseFact(paused: true, expiration: nil), serverURL: nil, paired: true, syncPaused: true)
+        let during = start.addingTimeInterval(70)
+        reader.files = [unreadable(when: during, bytes: 48)]
+        _ = await engine.tick(now: start.addingTimeInterval(120), pause: .running, serverURL: nil, paired: true, syncPaused: true)
+
+        // The owner's new count includes the file that is there now.
+        await engine.restartFirstSetup(now: start.addingTimeInterval(130))
+        await engine.confirm(now: start.addingTimeInterval(130))
+        reader.files = [shot(hash: "counted", when: during, bytes: 48)]
+        await engine.retryUnreadable()
+        let done = await engine.tick(
+            now: start.addingTimeInterval(140), pause: .running, serverURL: "http://127.0.0.1:9", paired: true, syncPaused: false
+        )
+        #expect(transport.sent.map(\.hash) == ["counted"])
+        #expect(done.unreadableLine == nil)
     }
 
     @Test func incompleteListingCannotConfirmAnEmptyCount() async throws {

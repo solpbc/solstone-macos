@@ -303,6 +303,9 @@ struct ScreenshotCandidate: Equatable, Sendable {
     var unreadable: Bool
     var fileExtension: String
     var cloudOnly = false
+    /// The file's own number. It stays when the file changes. On Mac disks another file gets a
+    /// different one; a few other disks use a deleted file's number again.
+    var fileID: UInt64?
 
     var when: Date? { platformDate ?? fileDate }
     var takenFrom: String? {
