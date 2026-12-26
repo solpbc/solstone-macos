@@ -15,6 +15,7 @@ import SolstonePhotosCore
 actor FolderSourceEngine {
     static let ledgerFileName = "ledger.json"
     static let ledgerVersion = 1
+    private static let leftNamesKept = 10_000
     private static let retryDelaysMs: [Int64] = [30_000, 120_000, 600_000, 1_800_000]
 
     struct OverlapContext: Sendable {
@@ -75,6 +76,18 @@ actor FolderSourceEngine {
         var names: [String] { previousPath.map { [relPath, $0] } ?? [relPath] }
 
         func isAbout(_ path: String) -> Bool { relPath == path || previousPath == path }
+
+        /// Whether this goes in turn with the other changes to its names. The journal ignores a note
+        /// change older than the one it holds, but a removal takes away whatever note is there, and a
+        /// rename says which name to remove.
+        var isInOrder: Bool { kind == .notes || verb == .removed || verb == .renamed }
+
+        /// Whether this reads its file when it goes, so it can only go while the file has the same bytes.
+        var needsItsFile: Bool { delivery == .content && inlineNoteText == nil }
+
+        /// A document's content replaces the note that had its name, so it goes after any note text
+        /// still waiting there.
+        var followsNoteText: Bool { kind.isText && !isInOrder && delivery == .content }
 
         /// Whether a newer change to the file at `path` in the same window takes this one's place.
         /// A rename and a removal each say something the newer change doesn't.
@@ -145,6 +158,41 @@ actor FolderSourceEngine {
                 return details
             }
         }
+
+        /// Earlier versions kept changes whose bytes are gone. One could never go, and held everything
+        /// else in its window.
+        mutating func dropWhatEarlierVersionsLeft() {
+            for (name, file) in files {
+                if file.kind == .notes {
+                    files[name]?.pendingRevisionSaveMs = nil
+                    files[name]?.pendingRevisionHash = nil
+                } else if let text = file.lastNoteText, let sent = file.lastSentHash,
+                          sent != SHA256.hash(data: Data(text.utf8)).map({ String(format: "%02x", $0) }).joined() {
+                    // The journal has had the document since, so it no longer holds this text.
+                    files[name]?.lastNoteText = nil
+                }
+            }
+            pending.removeAll { [files] ev in
+                guard ev.needsItsFile, ev.contentHash != nil else { return false }
+                guard let file = files[ev.relPath] else { return true }
+                // Some were marked as notes, but a note's change carries its text.
+                return file.kind == .notes && file.contentHash != ev.contentHash
+            }
+        }
+
+        /// Drops the waiting changes to a file that is no longer taken in, when they need the bytes it
+        /// had. Returns whether there were any.
+        mutating func dropChangesNeedingFile(at path: String) -> Bool {
+            let count = pending.count
+            pending.removeAll { $0.relPath == path && $0.needsItsFile }
+            guard pending.count != count || files[path]?.pendingRevisionSaveMs != nil else { return false }
+            files[path]?.pendingRevisionSaveMs = nil
+            files[path]?.pendingRevisionHash = nil
+            // Should those bytes come back, they are a change again.
+            let sent = files[path]?.lastSentHash
+            files[path]?.contentHash = sent
+            return true
+        }
         var returning: Bool = false
         var widening: Bool = false
         var kinds: FolderKinds = .allOn
@@ -177,6 +225,24 @@ actor FolderSourceEngine {
         var keepOriginals: Bool = false
         /// Safe default `.mixed`; owner may choose `.personalPhotoCollection`.
         var photoInterpretation: FolderPhotoInterpretation = .mixed
+        /// When a file last left each name a note can have, for names the journal has seen one leave: it
+        /// skips a note with a time it has already had. `nil` when there are none.
+        var leftNames: [String: Int64]?
+
+        /// Take in a change the journal has.
+        mutating func rememberNames(of change: PendingEvent, noteExtensions: Set<String>) {
+            var names = leftNames ?? [:]
+            leftNames = nil
+            if change.verb != .removed { names[change.relPath] = nil }
+            if let left = change.verb == .removed ? change.relPath : change.previousPath,
+               noteExtensions.contains((left as NSString).pathExtension.lowercased()) {
+                names[left] = change.eventMs
+                if names.count > FolderSourceEngine.leftNamesKept, let oldest = names.min(by: { $0.value < $1.value }) {
+                    names[oldest.key] = nil
+                }
+            }
+            if !names.isEmpty { leftNames = names }
+        }
 
         var sharedPhotoPathActive: Bool { photoPathOptedIn && kinds.photos }
 
@@ -257,7 +323,7 @@ actor FolderSourceEngine {
             case kinds, facet, span, overlap, spanFromMs, files, pending
             case backfillDone, deliveredTotal, lastAddedMs, lastCheckedMs, fallbackToDetails
             case attention, cantRead, downloadsFromCloud, cloudRequested, cloudWaiting, cloudWaitingBytes
-            case photoPathOptedIn, photoHistoryOptedIn, keepOriginals, photoInterpretation
+            case photoPathOptedIn, photoHistoryOptedIn, keepOriginals, photoInterpretation, leftNames
         }
 
         init(from decoder: Decoder) throws {
@@ -293,6 +359,7 @@ actor FolderSourceEngine {
             photoHistoryOptedIn = try c.decodeIfPresent(Bool.self, forKey: .photoHistoryOptedIn) ?? false
             keepOriginals = try c.decodeIfPresent(Bool.self, forKey: .keepOriginals) ?? false
             photoInterpretation = try c.decodeIfPresent(FolderPhotoInterpretation.self, forKey: .photoInterpretation) ?? .mixed
+            leftNames = try c.decodeIfPresent([String: Int64].self, forKey: .leftNames)
         }
     }
 
@@ -337,6 +404,9 @@ actor FolderSourceEngine {
     /// so the answer can't be taken for a newer change.
     private var uploadingFolderID: String?
     private var supported: FolderSupportedList = .defaults
+    /// Files that had a change waiting for their bytes when this launch began. An earlier version could
+    /// save one with bytes the file no longer has, so the next look reads each of them again.
+    private var filesToReadAgain: [String: Set<String>] = [:]
     private var previews: [String: FolderPreviewSummary] = [:]
     private var cloudReleaseTasks: [UUID: Task<Void, Never>] = [:]
     private var folderPhotosCapabilityListed: Bool? = nil
@@ -376,9 +446,14 @@ actor FolderSourceEngine {
             self.ledger = decoded
             for index in ledger.folders.indices {
                 ledger.folders[index].applyKindChoices()
+                ledger.folders[index].dropWhatEarlierVersionsLeft()
                 if ledger.folders[index].sharedPhotoPathActive {
                     ledger.folders[index].downgradePendingPhotoContentToMetadataOnly()
                 }
+                let folder = ledger.folders[index]
+                filesToReadAgain[folder.id] = Set(
+                    folder.pending.lazy.filter { $0.needsItsFile && $0.contentHash != nil }.map(\.relPath)
+                )
             }
         } else {
             self.ledger = Ledger(v: Self.ledgerVersion, folders: [])
@@ -866,6 +941,7 @@ actor FolderSourceEngine {
             ledger.folders[idx].cloudWaiting = nil
             ledger.folders[idx].cloudWaitingBytes = nil
             ledger.folders[idx].photoHistoryOptedIn = false
+            ledger.folders[idx].leftNames = nil
             for key in ledger.folders[idx].files.keys {
                 ledger.folders[idx].files[key]?.deliveredToJournal = false
                 ledger.folders[idx].files[key]?.contentHash = nil
@@ -1504,7 +1580,8 @@ actor FolderSourceEngine {
                 ? noteData.flatMap(FolderSourceClassify.decodeText)
                 : nil
 
-            let evMs = min(file.modifiedMs, nowMs)
+            let leftMs = kind == .notes ? ledger.folders[idx].leftNames?[file.relativePath] : nil
+            let evMs = Self.changeMs(file.modifiedMs, sent: leftMs, waiting: nil, nowMs: nowMs)
             let evStamp = ObsidianStamp(milliseconds: evMs, timeZone: tz)
             guard evStamp.isRepresentable else { continue }
             let win = evStamp.window
@@ -1727,9 +1804,38 @@ actor FolderSourceEngine {
         // they can never go. A note's changes go in order now, so they would hold every later one.
         do {
             let files = ledger.folders[idx].files
-            let waiting = ledger.folders[idx].pending.count
-            ledger.folders[idx].pending.removeAll { $0.kind == .notes && $0.verb != .removed && files[$0.relPath] == nil }
-            if ledger.folders[idx].pending.count != waiting { changed = true }
+            func isLeftBehind(_ ev: PendingEvent) -> Bool { ev.kind == .notes && ev.verb != .removed && files[ev.relPath] == nil }
+            let left = ledger.folders[idx].pending.filter(isLeftBehind)
+            if !left.isEmpty {
+                ledger.folders[idx].pending.removeAll(where: isLeftBehind)
+                changed = true
+            }
+            // Text among them can be the only copy of the note's last edit, which goes where the note is now.
+            for var text in left where text.inlineNoteText != nil {
+                let pending = ledger.folders[idx].pending
+                guard let hash = text.contentHash, let note = files.values.filter({ file in
+                    file.kind == .notes && file.contentHash == hash && file.lastSentHash != hash
+                        && !pending.contains { $0.relPath == file.relPath && $0.inlineNoteText != nil }
+                }).min(by: { $0.relPath < $1.relPath }) else { continue }
+                text.relPath = note.relPath
+                queueNote(text, afterTried: text.tries > 0, idx: idx, nowMs: nowMs)
+            }
+        }
+        // They also gave a note put back with its old time that time, even with its removal still
+        // waiting. It goes after the removal now, so it needs a later time, but not one that would put
+        // it after its own later edits.
+        var lastMs: [String: Int64] = [:]
+        for at in ledger.folders[idx].pending.indices {
+            let ev = ledger.folders[idx].pending[at]
+            if ev.verb == .removed {
+                lastMs[ev.relPath] = ev.eventMs
+            } else if ev.verb != .renamed, ev.inlineNoteText != nil, let before = lastMs[ev.relPath] {
+                if ev.eventMs <= before {
+                    ledger.folders[idx].pending[at].setTime(before + 1, folderID: folderID, timeZone: tz)
+                    changed = true
+                }
+                lastMs[ev.relPath] = max(ev.eventMs, before + 1)
+            }
         }
         let previouslyRequested = Set(ledger.folders[idx].cloudRequested ?? [])
         var stillUnsettledRequested: Set<String> = []
@@ -1790,7 +1896,8 @@ actor FolderSourceEngine {
             }
 
             if let tracked = ledger.folders[idx].files[file.relativePath] {
-                if tracked.sizeBytes != file.sizeBytes || tracked.modifiedMs != file.modifiedMs {
+                if tracked.sizeBytes != file.sizeBytes || tracked.modifiedMs != file.modifiedMs
+                    || readsAgain(file.relativePath, idx: idx) {
                     modifiedCandidates.append(file)
                 } else if arrivedFromCloud.contains(file.relativePath),
                           !tracked.deliveredToJournal,
@@ -1839,6 +1946,7 @@ actor FolderSourceEngine {
                    old.device == cand.device && old.inode == cand.inode && cand.inode != 0 {
                     matchedOld = oldRel
                     isEdited = old.sizeBytes != cand.sizeBytes || old.modifiedMs != cand.modifiedMs
+                        || readsAgain(oldRel, idx: idx)
                     break
                 }
             }
@@ -1919,12 +2027,14 @@ actor FolderSourceEngine {
                     // earlier version sent the new one first. Other kinds have no such order, so
                     // theirs is left out when the name is in use again.
                     let knownAs = rename?.previousPath ?? oldRel
-                    let isTaken = old.kind == .notes
+                    // The journal may still hold its text as a note after it became a document.
+                    let isNote = old.kind == .notes || old.lastNoteText != nil
+                    let isTaken = isNote
                         ? ledger.folders[idx].files[knownAs]?.deliveredToJournal == true
                             && !ledger.folders[idx].pending.contains { $0.relPath == knownAs }
                         : seenPaths.contains(knownAs) || walk.deferredPaths.contains(knownAs)
                     if isTaken { continue }
-                    let leftMs = old.kind == .notes ? rename?.eventMs : nil
+                    let leftMs = isNote ? rename?.eventMs : nil
                     let evMs = leftMs ?? Self.changeMs(nowMs, waiting: lastWaitingMs(idx: idx, naming: knownAs), nowMs: nowMs)
                     let evStamp = ObsidianStamp(milliseconds: evMs, timeZone: tz)
                     let win = evStamp.window
@@ -2052,7 +2162,10 @@ actor FolderSourceEngine {
                 : nil
 
             let evMs = kind == .notes
-                ? Self.changeMs(file.modifiedMs, waiting: lastWaitingByName[file.relativePath], nowMs: nowMs)
+                ? Self.changeMs(
+                    file.modifiedMs, sent: ledger.folders[idx].leftNames?[file.relativePath],
+                    waiting: lastWaitingByName[file.relativePath], nowMs: nowMs
+                )
                 : min(file.modifiedMs, nowMs)
             let evStamp = ObsidianStamp(milliseconds: evMs, timeZone: tz)
             guard evStamp.isRepresentable else {
@@ -2149,6 +2262,8 @@ actor FolderSourceEngine {
                 sharedPhotoPath: sharedPhotoPath
             )
             if rawDelivery == .ignore {
+                filesToReadAgain[folderID]?.remove(file.relativePath)
+                if ledger.folders[idx].dropChangesNeedingFile(at: file.relativePath) { changed = true }
                 if arrivedFromCloud.contains(file.relativePath),
                    var tracked = ledger.folders[idx].files[file.relativePath] {
                     tracked.sizeBytes = file.sizeBytes
@@ -2185,11 +2300,14 @@ actor FolderSourceEngine {
             if tracked.lastNoteMs == nil, tracked.deliveredToJournal, tracked.kind == .notes {
                 tracked.lastNoteMs = tracked.modifiedMs
             }
+            filesToReadAgain[folderID]?.remove(file.relativePath)
+            let isUntouched = tracked.sizeBytes == file.sizeBytes && tracked.modifiedMs == file.modifiedMs
+                && tracked.contentHash == newHash
             tracked.sizeBytes = file.sizeBytes
             tracked.modifiedMs = file.modifiedMs
             tracked.fileExtension = file.fileExtension
             tracked.kind = kind
-            if !arrivedFromCloud.contains(file.relativePath) && !file.isPlaceholder {
+            if !arrivedFromCloud.contains(file.relativePath) && !file.isPlaceholder && !isUntouched {
                 // Local edit by the owner or another app: never release this file as an app download.
                 tracked.fetchedFromCloud = nil
             }
@@ -2211,11 +2329,19 @@ actor FolderSourceEngine {
                     changed = true
                 }
                 ledger.folders[idx].files[file.relativePath] = tracked
+                if ledger.folders[idx].dropChangesNeedingFile(at: file.relativePath) { changed = true }
                 continue
             }
             tracked.delivery = delivery
             tracked.excludedBeforeSpan = false
 
+            // A change that needs other bytes than the file has now can never go, in any window. A note's
+            // own change sees to that itself.
+            if kind != .notes, let newHash {
+                ledger.folders[idx].pending.removeAll {
+                    $0.relPath == file.relativePath && $0.needsItsFile && $0.contentHash != nil && $0.contentHash != newHash
+                }
+            }
             let alreadyPending = ledger.folders[idx].pending.contains { $0.relPath == file.relativePath }
             if let newHash, newHash == tracked.contentHash, (tracked.deliveredToJournal || alreadyPending) {
                 // Metadata-only touch with identical bytes on an already delivered/queued file: no duplicate send.
@@ -2325,7 +2451,11 @@ actor FolderSourceEngine {
                 ledger.folders[idx].files[file.relativePath] = tracked
 
             case (_, .metadataOnly, _):
-                ledger.folders[idx].pending.removeAll { $0.isReplaced(at: file.relativePath, in: win) }
+                ledger.folders[idx].pending.removeAll {
+                    $0.isReplaced(at: file.relativePath, in: win) || ($0.relPath == file.relativePath && $0.needsItsFile)
+                }
+                tracked.pendingRevisionSaveMs = nil
+                tracked.pendingRevisionHash = nil
                 ledger.folders[idx].pending.append(PendingEvent(
                     id: Self.eventID(folderID: folderID, relPath: file.relativePath, verb: .edited, ms: evMs),
                     relPath: file.relativePath,
@@ -2627,30 +2757,51 @@ actor FolderSourceEngine {
         )
     }
 
+    /// Whether a change that was waiting when this launch began still needs this file's bytes.
+    private func readsAgain(_ path: String, idx: Int) -> Bool {
+        let folder = ledger.folders[idx]
+        return filesToReadAgain[folder.id]?.contains(path) == true
+            && folder.pending.contains { $0.relPath == path && $0.needsItsFile }
+    }
+
     /// Queue a note's current text, once per five-minute window. Text the journal already has goes
     /// again only while another change to the note is still waiting, or `afterTried` when one was
     /// sent without an answer: the journal may have it.
     private func queueNote(_ note: PendingEvent, afterTried: Bool = false, idx: Int, nowMs: Int64) {
         let path = note.relPath
+        let isNote = ledger.folders[idx].files[path]?.kind == .notes
+        if isNote {
+            // It may have been a document until now.
+            ledger.folders[idx].files[path]?.pendingRevisionSaveMs = nil
+            ledger.folders[idx].files[path]?.pendingRevisionHash = nil
+        }
         let tracked = ledger.folders[idx].files[path]
+        let sentMs = [tracked?.lastNoteMs, ledger.folders[idx].leftNames?[path]].compactMap { $0 }.max()
         var change = note
         change.previousPath = nil
         change.verb = tracked?.lastNoteText != nil || tracked?.deliveredToJournal == true ? .edited : .added
         change.retryAtMs = nil
-        change.tries = 0
         change.setTime(
-            Self.changeMs(note.eventMs, sent: tracked?.lastNoteMs, waiting: lastWaitingMs(idx: idx, naming: path), nowMs: nowMs),
+            Self.changeMs(note.eventMs, sent: sentMs, waiting: lastWaitingMs(idx: idx, naming: path), nowMs: nowMs),
             folderID: ledger.folders[idx].id, timeZone: timeZone()
         )
 
         var pending = ledger.folders[idx].pending
         ledger.folders[idx].pending = []
         defer { ledger.folders[idx].pending = pending }
-        let wasTried = afterTried || pending.contains { $0.isReplaced(at: path, in: change.window) && $0.tries > 0 }
-        pending.removeAll { $0.isReplaced(at: path, in: change.window) }
+        // A document's bytes, or text that couldn't be read when it was queued, may never match the file
+        // again. They would hold their whole window, and this change with it.
+        let window = change.window
+        func isReplaced(_ ev: PendingEvent) -> Bool {
+            ev.isReplaced(at: path, in: window)
+                || (isNote && ev.delivery == .content && ev.inlineNoteText == nil && ev.isReplaced(at: path, in: ev.window))
+        }
+        let wasTried = afterTried || pending.contains { isReplaced($0) && $0.tries > 0 }
+        pending.removeAll(where: isReplaced)
+        change.tries = wasTried ? 1 : 0
         // A rename waiting in this window takes the text along in one line, unless it was already
         // tried or another file has had the name since.
-        let rename = pending.indices.first { at in
+        let rename = change.inlineNoteText == nil ? nil : pending.indices.first { at in
             pending[at].relPath == path && pending[at].verb == .renamed && pending[at].window == change.window
                 && pending[at].tries == 0
                 && !pending.indices.contains { $0 != at && pending[$0].isAbout(path) && pending[$0].eventMs >= pending[at].eventMs }
@@ -2665,10 +2816,13 @@ actor FolderSourceEngine {
             $0 != rename && pending[$0].relPath == path && pending[$0].inlineNoteText != nil
         }
         if let rename {
+            // A note's text, even when the file is a document by now.
+            if carriesText { pending[rename].kind = .notes }
             pending[rename].delivery = carriesText ? .content : .metadataOnly
             pending[rename].contentHash = carriesText ? change.contentHash : nil
             pending[rename].inlineNoteText = carriesText ? change.inlineNoteText : nil
             pending[rename].isFallbackDetailsOnly = false
+            pending[rename].tries = change.tries
             pending[rename].backfill = pending[rename].backfill || change.backfill
             pending[rename].observedMs = change.observedMs
             pending[rename].observedRFC3339 = change.observedRFC3339
@@ -2726,7 +2880,8 @@ actor FolderSourceEngine {
     }
 
     /// A folder's changes that can go now, oldest first. A note's change waits until the one before it
-    /// on each of its names can go in the same upload.
+    /// on each of its names can go in the same upload. A document's content waits for note text at its
+    /// name, unless that is earlier and goes in the same upload.
     private static func readyChanges(_ pending: [PendingEvent], nowMs: Int64) -> [PendingEvent] {
         let oldestFirst = pending.indices.sorted { lhs, rhs in
             if pending[lhs].eventMs != pending[rhs].eventMs { return pending[lhs].eventMs < pending[rhs].eventMs }
@@ -2734,16 +2889,22 @@ actor FolderSourceEngine {
         }
         // The window the latest change on each name goes in, or `.some(nil)` while it waits.
         var latest: [String: ObsidianWindow?] = [:]
+        var lastTextMs: [String: Int64] = [:]
+        for index in oldestFirst where pending[index].inlineNoteText != nil {
+            lastTextMs[pending[index].relPath] = pending[index].eventMs
+        }
         var ready: [PendingEvent] = []
         for index in oldestFirst {
             let ev = pending[index]
             var isReady = ev.windowEndMs <= nowMs && (ev.retryAtMs ?? .min) <= nowMs
-            if ev.kind == .notes {
+            if ev.isInOrder {
                 isReady = isReady && ev.names.allSatisfy { name in
                     guard let before = latest[name] else { return true }
                     return before == ev.window
                 }
                 for name in ev.names { latest.updateValue(isReady ? ev.window : nil, forKey: name) }
+            } else if ev.followsNoteText, let textMs = lastTextMs[ev.relPath] {
+                isReady = isReady && textMs <= ev.eventMs && latest[ev.relPath] == .some(ev.window)
             }
             if isReady { ready.append(ev) }
         }
@@ -2756,11 +2917,11 @@ actor FolderSourceEngine {
         var older: Set<String> = []
         var first: PendingEvent?
         var holdsNewer = false
-        for ev in ready where ev.kind == .notes {
+        for ev in ready where ev.isInOrder {
             if ev.tries >= retryDelaysMs.count {
                 if first == nil, older.isDisjoint(with: ev.names) { first = ev }
                 holdsNewer = holdsNewer || pending.contains { other in
-                    other.kind == .notes && other.windowEndMs > ev.windowEndMs && ev.names.contains(where: other.isAbout)
+                    (other.isInOrder || other.followsNoteText) && other.windowEndMs > ev.windowEndMs && ev.names.contains(where: other.isAbout)
                 }
             }
             older.formUnion(ev.names)
@@ -2831,8 +2992,8 @@ actor FolderSourceEngine {
 
             for ev in windowEvents {
                 guard items.count < FolderSourceWireConstants.maxFileLines else { break }
-                let names = ev.kind == .notes ? ev.names : []
-                guard leftOut.isDisjoint(with: names) else {
+                let names = ev.isInOrder ? ev.names : []
+                guard leftOut.isDisjoint(with: ev.followsNoteText ? ev.names : names) else {
                     leftOut.formUnion(names)
                     continue
                 }
@@ -3032,7 +3193,7 @@ actor FolderSourceEngine {
     ) {
         let folderID = ledger.folders[idx].id
         var remaining: [PendingEvent] = []
-        var deliveredCount = 0
+        var delivered: [PendingEvent] = []
         var backfillCount = 0
         var deliveredTotalIDs: [String] = []
 
@@ -3066,7 +3227,7 @@ actor FolderSourceEngine {
                 ledger.folders[idx].fallbackToDetails += 1
             }
 
-            deliveredCount += 1
+            delivered.append(ev)
             if ev.backfill { backfillCount += 1 }
             if ev.verb != .removed {
                 if ev.verb != .renamed || ev.delivery == .content {
@@ -3077,6 +3238,9 @@ actor FolderSourceEngine {
                 }
                 if let text = ev.inlineNoteText {
                     ledger.folders[idx].files[ev.relPath]?.lastNoteText = text
+                } else if ev.delivery == .content {
+                    // The journal has it as something other than the note's text now.
+                    ledger.folders[idx].files[ev.relPath]?.lastNoteText = nil
                 }
                 if ev.kind == .notes {
                     ledger.folders[idx].files[ev.relPath]?.lastNoteMs = ev.eventMs
@@ -3089,8 +3253,9 @@ actor FolderSourceEngine {
         }
 
         ledger.folders[idx].pending = remaining
-        if deliveredCount > 0 {
-            ledger.folders[idx].deliveredTotal += deliveredCount
+        for ev in delivered.sorted(by: { $0.eventMs < $1.eventMs }) { ledger.folders[idx].rememberNames(of: ev, noteExtensions: supported.noteExtensions) }
+        if !delivered.isEmpty {
+            ledger.folders[idx].deliveredTotal += delivered.count
             ledger.folders[idx].lastAddedMs = nowMs
         }
         if backfillCount > 0 {

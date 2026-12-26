@@ -109,6 +109,9 @@ enum FolderFileKind: String, Codable, Equatable, Sendable, CaseIterable {
     case photos
     case other
 
+    /// Notes, and the longer texts a note can turn into.
+    var isText: Bool { self == .notes || self == .documents || self == .transcripts }
+
     /// Wire `kind_hint` sent on folder activity lines and estimate items.
     var kindHint: String? {
         switch self {

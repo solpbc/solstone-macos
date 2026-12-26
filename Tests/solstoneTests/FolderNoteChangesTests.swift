@@ -29,7 +29,7 @@ struct FolderNoteChangesTests {
         f.nextWindow()
 
         let upload = try #require(await f.next())
-        let lines = try await activityLines(of: upload, reader: f.reader)
+        let lines = try await activityLines(of: upload, from: f)
         #expect(lines.count == 2)
         #expect(lines[0]["event"] as? String == "renamed")
         #expect(lines[0]["previous_path"] as? String == "a.md")
@@ -529,7 +529,428 @@ struct FolderNoteChangesTests {
         #expect(await f.take() == ["renamed b.md -> c.md: B", "edited c.md: C"])
     }
 
+    // MARK: - A note that is a document for a while
+
+    @Test func aNoteThatWasADocumentForAWhileHoldsNothing() async throws {
+        // Undone within the hour it waits as a document.
+        let f = try await NoteFolder("one")
+        try await f.save("a.md", longDocument)
+        #expect(try f.savedKind("a.md") == "documents")
+        #expect(await f.take() == [])
+        try await f.save("a.md", "one")
+        f.now += 3_700
+        await f.look()
+        #expect(await f.take() == [])
+        #expect(try folderPending(f.saved()).isEmpty)
+
+        // Never sent, and cut short in a later window.
+        try await f.save("draft.md", longDocument)
+        try await f.save("beside.md", "beside")
+        f.nextWindow()
+        try await f.save("draft.md", "short")
+        #expect(await f.take().sorted() == ["added beside.md: beside", "added draft.md: short"])
+        #expect(try folderPending(f.saved()).isEmpty)
+
+    }
+
+    /// Earlier versions marked it with the kind its file had by then.
+    @Test(arguments: ["documents", "notes"])
+    func aDocumentAnEarlierVersionLeftWaitingHoldsNothing(kind: String) async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("beside.md", "beside")
+        await f.take()
+        try await f.save("c.md", longDocument)
+        try await f.save("beside.md", "beside, edited")
+        var left = try folderPending(f.saved())
+        let index = try #require(left.firstIndex { $0["relPath"] as? String == "c.md" })
+        left[index]["kind"] = kind
+        #expect(left[index]["contentHash"] as? String == sha256(longDocument))
+        #expect(left[index]["inlineNoteText"] == nil)
+        f.nextWindow()
+        try await f.save("c.md", "short")
+        try f.editList { folder in
+            var files = try #require(folder["files"] as? [String: [String: Any]])
+            files["c.md"]?["pendingRevisionSaveMs"] = left[index]["eventMs"]
+            folder["files"] = files
+            folder["pending"] = left + folderPending(folder).filter { $0["relPath"] as? String == "c.md" }
+        }
+        #expect(await f.take().sorted() == ["added c.md: short", "edited beside.md: beside, edited"])
+        f.now += 3_700
+        await f.look()
+        #expect(await f.take() == [])
+        #expect(try folderPending(f.saved()).isEmpty)
+    }
+
+    @Test func undoingADocumentTheJournalMayHaveSendsTheNote() async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("a.md", longDocument)
+        f.now += 3_700
+        await f.look()
+        #expect(await f.take() == ["revised a.md: \(sha256(longDocument))"])
+        try await f.save("a.md", "one")
+        #expect(await f.take() == ["edited a.md: one"])
+
+        // Sent without an answer, then undone twice in one window.
+        try await f.save("a.md", longDocument)
+        f.now += 3_700
+        await f.look()
+        await f.engine.recordAnswer(.retry, for: try #require(await f.next()), now: f.now)
+        f.startWindow()
+        for text in ["one", "two", "one"] { try await f.save("a.md", text) }
+        #expect(await f.take() == ["edited a.md: one"])
+    }
+
+    @Test(arguments: [false, true])
+    func aDocumentGoesAfterTheNoteItWas(renamed: Bool) async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("a.md", "two")
+        if !renamed { f.startWindow() }
+        try await f.save("a.md", longDocument)
+        if renamed {
+            try f.rename("a.md", "b.md")
+            await f.look()
+            #expect(try folderPending(f.saved()).map { $0["kind"] as? String } == ["notes"])
+        }
+        // Nothing goes until the document's hour is over too.
+        f.now += 3_700
+        await f.look()
+        #expect(await f.take() == (renamed
+            ? ["renamed a.md -> b.md: two", "revised b.md: \(sha256(longDocument))"]
+            : ["edited a.md: two", "revised a.md: \(sha256(longDocument))"]))
+    }
+
+    @Test func aDocumentIsNotHeldByAFailingWindowItsNoteIsIn() async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("a.md", "two")
+        try await f.save("bad.pdf", "%PDF-1.4")
+        f.startWindow()
+        try await f.save("a.md", longDocument)
+        f.now += 3_700
+        await f.look()
+        for step in [30.0, 120, 600, 1_800] {
+            let both = try #require(await f.next())
+            #expect(both.items.map(\.path) == ["a.md", "bad.pdf"])
+            await f.engine.recordAnswer(.retry, for: both, now: f.now)
+            f.now += step
+        }
+        for line in ["edited a.md: two", "revised a.md: \(sha256(longDocument))"] {
+            let alone = try #require(await f.next())
+            #expect(f.lines(alone) == [line])
+            await f.engine.recordAnswer(.delivered(), for: alone, now: f.now)
+        }
+    }
+
+    @Test func aNewNoteGoesAfterTheRemovalOfADocumentWithItsName() async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("a.md", longDocument)
+        f.now += 3_700
+        await f.look()
+        await f.take()
+        try f.remove("a.md")
+        await f.look()
+        f.nextWindow()
+        try await f.save("a.md", "new")
+        #expect(await f.take() == ["removed a.md", "added a.md: new"])
+    }
+
+    @Test func aNoteDeletedOnceItIsADocumentLeavesTheJournal() async throws {
+        let f = try await NoteFolder("one")
+        try f.rename("a.md", "b.md")
+        await f.look()
+        try await f.save("b.md", longDocument)
+        // Something new has its old name, and is gone too before it's sent.
+        try f.remove("b.md")
+        try await f.save("a.md", "new")
+        try f.remove("a.md")
+        await f.look()
+        #expect(await f.take() == ["removed a.md"])
+    }
+
+    @Test(arguments: [false, true])
+    func aNewNoteGoesAfterTheRemovalOfAnyFileWithItsName(isOlderCopy: Bool) async throws {
+        let f = try await NoteFolder("one")
+        let saved = f.now
+        try f.write("b.md", notText, at: saved)
+        await f.look()
+        #expect(await f.take() == ["added b.md"])
+        try f.remove("b.md")
+        await f.look()
+        f.nextWindow()
+        try await f.save("b.md", "new", at: isOlderCopy ? saved : f.now)
+        #expect(await f.take() == ["removed b.md", "added b.md: new"])
+    }
+
+    @Test func aRenamedDocumentCutDownToANoteGoesAfterItsRename() async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("draft.md", longDocument)
+        await f.take()
+        try f.rename("draft.md", "final.md")
+        await f.look()
+        f.nextWindow()
+        try await f.save("final.md", "short")
+        f.nextWindow()
+        // Only the first upload goes before the note is deleted.
+        let first = try #require(await f.next())
+        #expect(f.lines(first) == ["renamed draft.md -> final.md"])
+        await f.engine.recordAnswer(await f.send(first), for: first, now: f.now)
+        try f.remove("final.md")
+        await f.look()
+        #expect(await f.take() == ["removed final.md"])
+    }
+
+    // MARK: - A file whose bytes have changed
+
+    @Test(arguments: [false, true])
+    func anEditedPictureGoesAsItIsNow(wasSent: Bool) async throws {
+        let f = try await NoteFolder("one")
+        if wasSent {
+            try await f.save("photo.jpg", "first")
+            await f.take()
+        }
+        try await f.save("photo.jpg", "second")
+        try await f.save("beside.md", "beside")
+        f.nextWindow()
+        try await f.save("photo.jpg", "third, cropped")
+        let verb = wasSent ? "edited" : "added"
+        #expect(await f.take().sorted() == ["added beside.md: beside", "\(verb) photo.jpg: \(sha256("third, cropped"))"].sorted())
+        #expect(try folderPending(f.saved()).isEmpty)
+
+        // Undone in a later window.
+        try await f.save("photo.jpg", "fourth")
+        try await f.save("beside.md", "beside, edited")
+        f.nextWindow()
+        try await f.save("photo.jpg", "third, cropped")
+        #expect(await f.take() == ["edited beside.md: beside, edited"])
+        #expect(try folderPending(f.saved()).isEmpty)
+    }
+
+    @Test(arguments: [(false, true), (true, true), (false, false)])
+    func aDocumentThatIsNoLongerTextHoldsNothing(wasSent: Bool, takesOtherFiles: Bool) async throws {
+        let f = try await NoteFolder("one")
+        var kinds = FolderKinds.allOn
+        kinds.other = takesOtherFiles
+        _ = await f.engine.updateKinds(id: f.id, kinds: kinds)
+        try await f.save("essay.md", longDocument)
+        if wasSent {
+            await f.take()
+            try await f.save("essay.md", longDocument + " more")
+            f.now += 3_700
+            await f.look()
+        }
+        try await f.save("beside.md", "beside")
+        f.nextWindow()
+        try f.write("essay.md", notText, at: f.now)
+        await f.look()
+        let details = takesOtherFiles ? ["edited essay.md"] : []
+        #expect(await f.take() == details + ["added beside.md: beside"])
+        #expect(try folderPending(f.saved()).isEmpty)
+
+        // Text again for a while, but not until its hour is over.
+        try await f.save("essay.md", longDocument)
+        f.nextWindow()
+        try f.write("essay.md", notText + Data([0xff]), at: f.now)
+        await f.look()
+        f.now += 3_700
+        await f.look()
+        #expect(await f.take() == details)
+        #expect(try folderPending(f.saved()).isEmpty)
+    }
+
+    @Test func aFileReplacedUnderItsNameStillGoes() async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("a.md", "two")
+        try await f.save("report.pdf", "%PDF-1.4 v1")
+        f.nextWindow()
+        // Saved as new files, so neither is the one its change was queued for.
+        try f.remove("a.md")
+        try f.remove("report.pdf")
+        try f.write("a.md", "three", at: f.now)
+        try await f.save("report.pdf", "%PDF-1.4 v2")
+        #expect(await f.take().sorted() == [
+            "added report.pdf: \(sha256("%PDF-1.4 v2"))", "edited a.md: three", "edited a.md: two",
+        ])
+    }
+
+    // MARK: - A note put back
+
+    enum Left: CaseIterable { case removed, renamedWithText, removedAsADocument }
+
+    @Test(arguments: Left.allCases, [false, true])
+    func aNotePutBackWithItsOldTimeIsANewChange(after left: Left, turnedOffAndOn: Bool) async throws {
+        let f = try await NoteFolder("one")
+        if left == .removedAsADocument {
+            try await f.save("a.md", longDocument)
+            f.now += 3_700
+            await f.look()
+            await f.take()
+        }
+        let attributes = try FileManager.default.attributesOfItem(atPath: f.url("a.md").path)
+        let saved = try #require(attributes[.modificationDate] as? Date)
+        if left == .renamedWithText {
+            try f.rename("a.md", "b.md")
+            try await f.save("b.md", "one, edited")
+        } else {
+            try f.remove("a.md")
+            await f.look()
+        }
+        #expect(await f.take().count == 1)
+
+        if turnedOffAndOn {
+            #expect(await f.engine.turnOffFolder(id: f.id))
+            #expect(await f.engine.turnOnFolder(id: f.id))
+        }
+        f.reopen()
+        let before = f.now
+        try f.write("a.md", "one", at: saved)
+        if turnedOffAndOn {
+            _ = await f.engine.selectSpan(id: f.id, span: .allOfIt)
+            #expect(await f.engine.confirmFolder(id: f.id, now: f.now))
+        }
+        await f.look()
+        let back = try #require(folderPending(f.saved()).first { $0["relPath"] as? String == "a.md" })
+        #expect(try #require(back["eventMs"] as? Int) >= Int(before.timeIntervalSince1970 * 1000))
+        #expect(await f.take() == ["added a.md: one"])
+        #expect((try f.saved()["leftNames"] as? [String: Int])?["a.md"] == nil)
+    }
+
+    @Test func onlyTheNewestNamesLeftAreKept() async throws {
+        let f = try await NoteFolder("one")
+        try f.editList { folder in
+            folder["leftNames"] = Dictionary(uniqueKeysWithValues: (1...10_000).map { ("old \($0).md", $0) })
+        }
+        try f.remove("a.md")
+        await f.look()
+        await f.take()
+        let names = try #require(f.saved()["leftNames"] as? [String: Int])
+        #expect(names.count == 10_000)
+        #expect(names["a.md"] != nil && names["old 1.md"] == nil && names["old 2.md"] != nil)
+        await f.engine.restartFirstSetup()
+        #expect(try f.saved()["leftNames"] == nil, "a new journal hasn't seen any of them")
+    }
+
+    @Test func onlyNamesANoteCanHaveAreRemembered() async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("report.pdf", "%PDF-1.4")
+        try await f.save("b.TXT", "two")
+        await f.take()
+        for name in ["a.md", "b.TXT", "report.pdf"] { try f.remove(name) }
+        await f.look()
+        await f.take()
+        let names = try #require(f.saved()["leftNames"] as? [String: Int])
+        #expect(names.keys.sorted() == ["a.md", "b.TXT"])
+    }
+
     // MARK: - Lists saved by an earlier version
+
+    @Test(arguments: [false, true])
+    func aDocumentAnEarlierVersionRenamedAndEditedAtOnceStillGoes(cutShort: Bool) async throws {
+        let text = cutShort ? "short" : longDocument + " more"
+        let f = try await NoteFolder("one")
+        try await f.save("draft.md", longDocument)
+        try await f.save("beside.md", "beside")
+        try f.rename("draft.md", "final.md")
+        await f.look()
+        try f.write("final.md", text, at: f.now)
+        try f.editList { folder in
+            // It kept the first bytes' hash with the new size and time.
+            var files = try #require(folder["files"] as? [String: [String: Any]])
+            files["final.md"]?["sizeBytes"] = text.utf8.count
+            files["final.md"]?["modifiedMs"] = Int(f.now.timeIntervalSince1970 * 1_000)
+            folder["files"] = files
+            // A change to a file that has since gone was left too.
+            var pending = folderPending(folder)
+            var gone = try #require(pending.first { $0["relPath"] as? String == "final.md" })
+            gone.merge(["id": "gone", "relPath": "gone.md"]) { $1 }
+            pending.append(gone)
+            folder["pending"] = pending
+        }
+        await f.look()
+        let content = cutShort ? text : sha256(text)
+        #expect(await f.take().sorted() == ["added beside.md: beside", "added final.md: \(content)"])
+        #expect(try folderPending(f.saved()).isEmpty)
+    }
+
+    @Test func readingAFileAgainDoesNotMakeADownloadTheOwnersEdit() async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("report.pdf", "%PDF-1.4")
+        try f.editList { folder in
+            var files = try #require(folder["files"] as? [String: [String: Any]])
+            files["report.pdf"]?["fetchedFromCloud"] = true
+            folder["files"] = files
+        }
+        try await f.save("a.md", "two")
+        let files = try #require(f.saved()["files"] as? [String: [String: Any]])
+        #expect(files["report.pdf"]?["fetchedFromCloud"] as? Bool == true)
+    }
+
+    @Test(arguments: [false, true])
+    func aNoteAnEarlierVersionPutBackGoesAfterItsRemoval(editedSince: Bool) async throws {
+        let f = try await NoteFolder("one")
+        let saved = f.now
+        f.nextWindow()
+        try f.remove("a.md")
+        await f.look()
+        try f.write("same time.md", "beside", at: saved)
+        try await f.save("a.md", "older copy", at: saved)
+        if editedSince {
+            f.nextWindow()
+            try await f.save("a.md", "newer")
+        }
+        f.nextWindow()
+        try f.editList { folder in
+            // It gave the note its own old time.
+            var pending = folderPending(folder)
+            let old = try #require(pending.first { $0["relPath"] as? String == "same time.md" })
+            let index = try #require(pending.firstIndex { $0["verb"] as? String == "added" && $0["relPath"] as? String == "a.md" })
+            for key in ["eventMs", "atRFC3339", "window", "windowEndMs"] { pending[index][key] = old[key] }
+            folder["pending"] = pending
+        }
+        await f.look()
+        #expect(await f.take().filter { $0.contains("a.md") }
+            == ["removed a.md", "added a.md: older copy"] + (editedSince ? ["added a.md: newer"] : []))
+    }
+
+    @Test func aDocumentAnEarlierVersionSentCanBeCutBackToTheNoteItWas() async throws {
+        let f = try await NoteFolder("one")
+        try await f.save("a.md", longDocument)
+        f.now += 3_700
+        await f.look()
+        #expect(await f.take() == ["revised a.md: \(sha256(longDocument))"])
+        try f.editList { folder in
+            var files = try #require(folder["files"] as? [String: [String: Any]])
+            files["a.md"]?["lastNoteText"] = "one"
+            folder["files"] = files
+        }
+        try await f.save("a.md", "one")
+        #expect(await f.take() == ["edited a.md: one"])
+    }
+
+    @Test func textAnEarlierVersionLeftAtAnOldNameGoesWhereTheNoteIs() async throws {
+        let f = try await NoteFolder("one")
+        // Another note with the same text, which the journal has.
+        try await f.save("b.md", "one, edited")
+        await f.take()
+        try await f.save("a.md", "one, edited")
+        try f.rename("a.md", "c.md")
+        try f.editList { folder in
+            var files = try #require(folder["files"] as? [String: [String: Any]])
+            files["c.md"] = files.removeValue(forKey: "a.md")
+            files["c.md"]?["relPath"] = "c.md"
+            folder["files"] = files
+            let edit = try #require(folderPending(folder).first)
+            var rename = edit.filter { !["contentHash", "inlineNoteText"].contains($0.key) }
+            rename.merge([
+                "id": "rename", "relPath": "c.md", "previousPath": "a.md", "verb": "renamed", "delivery": "metadataOnly",
+                "eventMs": try #require(edit["eventMs"] as? Int) + 1_000,
+            ]) { $1 }
+            folder["pending"] = [edit, rename]
+        }
+        await f.look()
+        f.reopen()
+        await f.look()
+        #expect(await f.take() == ["renamed a.md -> c.md: one, edited"])
+        #expect(try folderPending(f.saved()).isEmpty)
+    }
 
     @Test(arguments: ["a.md", "c.md"])
     func aRenameAnEarlierVersionLeftBehindHoldsNothing(renamedAgainTo last: String) async throws {
@@ -738,20 +1159,22 @@ struct FolderNoteChangesTests {
 
     private func sha256(_ text: String) -> String { NoteFolder.sha256(text) }
 
+    /// Bytes that no text file has.
+    private let notText = Data([0xff, 0x00, 0xc3, 0x28, 0x81])
+
+    /// Enough prose under two levels of heading to count as a document.
+    private let longDocument = "# Part one\n" + (1...180).map {
+        "This is an ordinary sentence of prose, number \($0), in a long note.\n"
+    }.joined() + "## Part two\n"
+
     private func folderPending(_ folder: [String: Any]) -> [[String: Any]] {
         folder["pending"] as? [[String: Any]] ?? []
     }
 
     /// The activity lines an upload sends, as the journal gets them.
-    private func activityLines(of upload: FolderSegmentUpload, reader: CountingReader) async throws -> [[String: Any]] {
-        let store = ObserverURLProtocolStore()
-        store.enqueue(statusCode: 200, body: #"{"status":"ok"}"#)
-        let client = UploadClient(sessionConfiguration: observerURLProtocolConfiguration(store: store))
-        let answer = await FolderLiveTransport(journal: client).sendSegment(
-            upload, reader: reader, supported: .defaults, serverURL: "http://journal.test", isCurrent: { true }
-        )
-        #expect(answer == .delivered())
-        let body = String(decoding: try #require(store.requestBodyData.first ?? nil), as: UTF8.self)
+    private func activityLines(of upload: FolderSegmentUpload, from f: NoteFolder) async throws -> [[String: Any]] {
+        #expect(await f.send(upload) == .delivered())
+        let body = String(decoding: try #require(f.http.requestBodyData.last ?? nil), as: UTF8.self)
         return try body.split(whereSeparator: \.isNewline)
             .filter { $0.hasPrefix("{") && $0.contains("\"event\"") }
             .map { try #require(JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any]) }
@@ -765,6 +1188,8 @@ private final class NoteFolder {
     let folder: URL
     static let zone = TimeZone(secondsFromGMT: 0)!
     let reader = CountingReader()
+    let http = ObserverURLProtocolStore()
+    private let journal: FolderLiveTransport
     private(set) var engine: FolderSourceEngine
     private(set) var id = ""
     let clock = TestClock(Date(timeIntervalSince1970: 1_795_689_610))
@@ -781,6 +1206,8 @@ private final class NoteFolder {
         folder = base.appendingPathComponent("Notes", isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         engine = FolderSourceEngine(directory: base.appendingPathComponent("state", isDirectory: true), reader: reader, timeZone: { [zone = Self.zone] in zone })
+        http.registerRoute(matching: { _ in true }, body: #"{"status":"ok"}"#)
+        journal = FolderLiveTransport(journal: UploadClient(sessionConfiguration: observerURLProtocolConfiguration(store: http)))
         guard case .added(let added) = await engine.checkAndAddFolder(rawPath: folder.path, overlapContext: .init()) else {
             throw CocoaError(.fileNoSuchFile)
         }
@@ -796,8 +1223,10 @@ private final class NoteFolder {
     func url(_ name: String) -> URL { folder.appendingPathComponent(name) }
 
     /// Written in place, as a file keeps its identity through an ordinary save.
-    func write(_ name: String, _ text: String, at time: Date) throws {
-        try Data(text.utf8).write(to: url(name))
+    func write(_ name: String, _ text: String, at time: Date) throws { try write(name, Data(text.utf8), at: time) }
+
+    func write(_ name: String, _ bytes: Data, at time: Date) throws {
+        try bytes.write(to: url(name))
         try FileManager.default.setAttributes([.modificationDate: time], ofItemAtPath: url(name).path)
     }
 
@@ -820,7 +1249,19 @@ private final class NoteFolder {
 
     func nextWindow() { now += 310 }
 
+    /// Moves to just after a window has begun.
+    func startWindow() { now = Date(timeIntervalSince1970: (now.timeIntervalSince1970 / 300).rounded(.up) * 300 + 10) }
+
     func next() async -> FolderSegmentUpload? { await engine.nextDelivery(now: now, ownerPaused: false) }
+
+    /// Prepares an upload as the app does, for a journal that takes everything. A change that no longer
+    /// matches its file isn't sent.
+    func send(_ upload: FolderSegmentUpload) async -> FolderDeliveryAnswer {
+        await journal.sendSegment(
+            upload, reader: reader, supported: .defaults, serverURL: "http://journal.test",
+            isCurrent: { [engine] in await engine.canSend(upload) }
+        )
+    }
 
     /// Everything that goes once the current window closes, in order.
     @discardableResult
@@ -828,8 +1269,9 @@ private final class NoteFolder {
         nextWindow()
         var sent: [String] = []
         while let upload = await next() {
-            sent += lines(upload)
-            await engine.recordAnswer(.delivered(), for: upload, now: now)
+            let answer = await send(upload)
+            if answer == .delivered() { sent += lines(upload) }
+            await engine.recordAnswer(answer, for: upload, now: now)
         }
         return sent
     }
@@ -853,9 +1295,21 @@ private final class NoteFolder {
         engine = FolderSourceEngine(directory: state, reader: reader, timeZone: { [zone = Self.zone] in zone })
     }
 
+    /// The folder as it is saved.
+    func saved() throws -> [String: Any] {
+        let list = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: listURL)) as? [String: Any])
+        return try #require((list["folders"] as? [[String: Any]])?.first)
+    }
+
+    func savedKind(_ name: String) throws -> String? {
+        (try saved()["files"] as? [String: [String: Any]])?[name]?["kind"] as? String
+    }
+
+    private var listURL: URL { state.appendingPathComponent(FolderSourceEngine.ledgerFileName) }
+
     /// Changes the saved list into one an earlier version could have left.
     func editList(_ change: (inout [String: Any]) throws -> Void) throws {
-        let url = state.appendingPathComponent(FolderSourceEngine.ledgerFileName)
+        let url = listURL
         var list = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         var folders = try #require(list["folders"] as? [[String: Any]])
         try change(&folders[0])
