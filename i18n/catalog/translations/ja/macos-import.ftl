@@ -1882,7 +1882,7 @@ macos.social.join.feedback.needsupdate = たった今確認しました。ジャ
 
 macos.social.join.feedback.notready = たった今確認しました。ジャーナルはまだセットアップ中か復元中です。
 
-macos.social.join.feedback.unreachable = 現在、ジャーナルを確認できません。招待はまだこのデバイスに保存されています。しばらくしてから、もう一度お試しください。
+macos.social.join.feedback.unreachable = 現在、ジャーナルを確認できません。招待は引き続きこのデバイスに保存されています。しばらくしてから、もう一度お試しください。
 
 macos.social.join.needsupdate.body = この招待には、共有に対応した新しいバージョンのジャーナルが必要です。招待はこのデバイスに保存されたままなので、送り直してもらう必要はありません。ジャーナルをアップデートしたら、もう一度お試しください。
 
