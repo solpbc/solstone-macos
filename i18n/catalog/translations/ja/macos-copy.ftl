@@ -24,7 +24,7 @@ macos.addmore.journal.fallback = メールとそのほかの同期は、ジャ�
 
 macos.addmore.journal.loading = ジャーナルのソースを読み込んでいます…
 
-macos.addmore.journal.notready = ジャーナルの同期を追加するには、"ジャーナル"でこのmacの接続を完了してください。
+macos.addmore.journal.notready = ジャーナルの同期を追加するには、「ジャーナル」でこのmacの接続を完了してください。
 
 macos.addmore.journal.opensources = ジャーナルでソース画面を開く
 
@@ -78,15 +78,15 @@ macos.addmore.setup = セットアップ
 
 macos.appplacementrepair.installandreopen = インストールして開き直す
 
-macos.appplacementrepair.installsolstoneinapplications = "アプリケーション"フォルダにsolstoneをインストール
+macos.appplacementrepair.installsolstoneinapplications = 「アプリケーション」フォルダにsolstoneをインストール
 
-macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = Finderでsolstone.appを"アプリケーション"フォルダへ移動し、そこから開いてください。
+macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = Finderでsolstone.appを「アプリケーション」フォルダへ移動し、そこから開いてください。
 
-macos.appplacementrepair.openapplications = "アプリケーション"フォルダを開く
+macos.appplacementrepair.openapplications = 「アプリケーション」フォルダを開く
 
 macos.appplacementrepair.solstonecouldntmoveitself = solstone自身では移動できませんでした
 
-macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstoneは、次の起動時に見つからない可能性がある場所で実行されています。そのため、macOSが画面収録の権限を覚えていないことがあります。確実な場所である"アプリケーション"フォルダにsolstoneをインストールしてください。インストール後に再び開きます。
+macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstoneは、次の起動時に見つからない可能性がある場所で実行されています。そのため、macOSが画面収録の権限を覚えていないことがあります。確実な場所である「アプリケーション」フォルダにsolstoneをインストールしてください。インストール後に再び開きます。
 
 macos.audio.recovered = { $count ->
    *[other] { $names }は一度途切れましたが、戻りました。この区間の一部が欠けている可能性があります。
@@ -178,7 +178,7 @@ macos.copy.errorinvalidaddress = bank.comのようなウェブサイトのアド
 
 macos.copy.errorlimitreached = 除外できるウェブサイトは200件までです。
 
-macos.copy.errorloginitem = お使いのmacで"ログイン時に開く"を変更できませんでした。スイッチを使って、もう一度お試しください。
+macos.copy.errorloginitem = お使いのmacで「ログイン時に開く」を変更できませんでした。スイッチを使って、もう一度お試しください。
 
 macos.copy.errorsaveconfig = その変更を保存できませんでした。もう一度お試しください。
 
@@ -272,7 +272,7 @@ macos.copy.menubarsourcesoffopensettings2 = 両方のソースがオフです ·
 
 macos.copy.menubarsyncpaused = オン、同期は一時停止中
 
-macos.copy.microphonealwayscallmode = "常に"に設定すると、このヘッドセットは通話モードのままになり、ヘッドセットから聞こえる音はすべて電話の通話のような音になります。
+macos.copy.microphonealwayscallmode = 「常に」に設定すると、このヘッドセットは通話モードのままになり、ヘッドセットから聞こえる音はすべて電話の通話のような音になります。
 
 macos.copy.microphoneinputschanged = このインターフェイスの入力が変わりました。ジャーナルに使う入力を選んでください。
 
@@ -444,7 +444,7 @@ macos.copy.settingspermissionsscreenexplainer = 共有したものがジャー�
 
 macos.copy.settingspermissionsscreenrecordingbreadcrumb = システム設定 › プライバシーとセキュリティ › 画面収録とシステムオーディオ録音
 
-macos.copy.settingspermissionsscreenrecordingresethint = solstoneがすでに"アプリケーション"フォルダにあるのに、"画面収録とシステムオーディオ録音"に表示されない場合は、古いsolstoneの項目があれば外してから、もう一度画面収録をオンにしてください。
+macos.copy.settingspermissionsscreenrecordingresethint = solstoneがすでに「アプリケーション」フォルダにあるのに、「画面収録とシステムオーディオ録音」に表示されない場合は、古いsolstoneの項目があれば外してから、もう一度画面収録をオンにしてください。
 
 macos.copy.settingspermissionsscreenreopen = すでにオンにしましたか？ solstoneを開き直す
 
@@ -474,13 +474,13 @@ macos.copy.settingssetupsharednotgranted = 未許可
 
 macos.copy.settingssetupsharednotrequired = このmacでは不要
 
-macos.copy.settingssetupsolappaction = "アプリケーション"フォルダを開く →
+macos.copy.settingssetupsolappaction = 「アプリケーション」フォルダを開く →
 
 macos.copy.settingssetupsolapplabel = solstoneアプリ
 
 macos.copy.settingssetupsolappneedsattention = 移動が必要です
 
-macos.copy.settingssetupsolappready = "アプリケーション"フォルダにあります
+macos.copy.settingssetupsolappready = 「アプリケーション」フォルダにあります
 
 macos.copy.settingssetupverdictready = セットアップは完了しています
 
@@ -498,7 +498,7 @@ macos.copy.setupconnecttoyourjournal = ジャーナルに接続
 
 macos.copy.setupcouldntfinish = セットアップを完了できませんでした。もう一度お試しください。
 
-macos.copy.setupcouldntinstalljournalapp = "アプリケーション"フォルダにjournalアプリをインストールできませんでした。ダウンロードして"アプリケーション"フォルダにドラッグし、macから求められたら管理者の名前とパスワードを入力してください。その後、もう一度お試しください。
+macos.copy.setupcouldntinstalljournalapp = 「アプリケーション」フォルダにjournalアプリをインストールできませんでした。ダウンロードして「アプリケーション」フォルダにドラッグし、macから求められたら管理者の名前とパスワードを入力してください。その後、もう一度お試しください。
 
 macos.copy.setupcouldntreachyourjournal = ジャーナルに接続できませんでした。もう一度お試しください。
 
@@ -588,13 +588,13 @@ macos.copy.sourcesbrowserpaused = solstoneの拡張機能が続行する設定�
 
 macos.copy.sourcesbrowserregistrationbroken = ブラウザが、このmacのsolstoneアプリを見つけられません。
 
-macos.copy.sourcesbrowsersafarioff = Safariではオフです。オンにするには、"機能拡張"でsolstoneにチェックを入れてください。
+macos.copy.sourcesbrowsersafarioff = Safariではオフです。オンにするには、「機能拡張」でsolstoneにチェックを入れてください。
 
 macos.copy.sourcesbrowsersafarion = Safariではオンです
 
 macos.copy.sourcesbrowsersafarisettingsaction = Safariの設定を開く
 
-macos.copy.sourcesbrowsersafarisettingsfailed = Safariの設定を開けませんでした。Safariで設定を開き、"機能拡張"を選んでください。
+macos.copy.sourcesbrowsersafarisettingsfailed = Safariの設定を開けませんでした。Safariで設定を開き、「機能拡張」を選んでください。
 
 macos.copy.sourcesbrowsersafariunavailable = Safariのsolstoneの拡張機能を確認できません
 
@@ -834,7 +834,7 @@ macos.folders.addfolder = フォルダを追加
 
 macos.folders.alreadyadded = { $folder }はすでに追加されています。
 
-macos.folders.backfillstatus = 最近の日が先に処理され、それより前の日はそのあとに処理されます。進行状況は、ジャーナルの"状態"で確認できます。
+macos.folders.backfillstatus = 最近の日が先に処理され、それより前の日はそのあとに処理されます。進行状況は、ジャーナルの「状態」で確認できます。
 
 macos.folders.bringin = { $count ->
    *[other] { $count }件を取り込む
@@ -1038,13 +1038,13 @@ macos.folders.overlapchoose = 別のフォルダを選択
 
 macos.folders.overlapfact.folder = { $name }フォルダと重なっています。
 
-macos.folders.overlapfact.obsidian = Obsidianの保管庫（Vault）"{ $name }"と重なっています。
+macos.folders.overlapfact.obsidian = Obsidianの保管庫（Vault）「{ $name }」と重なっています。
 
 macos.folders.overlapfact.screenshots = スクリーンショットのフォルダ（{ $name }）と重なっています。
 
 macos.folders.overlapheading.folder = このフォルダは{ $name }フォルダと重なっています。
 
-macos.folders.overlapheading.obsidian = このフォルダはObsidianの保管庫（Vault）"{ $name }"と重なっています。
+macos.folders.overlapheading.obsidian = このフォルダはObsidianの保管庫（Vault）「{ $name }」と重なっています。
 
 macos.folders.overlapheading.screenshots = このフォルダはスクリーンショットのフォルダ（{ $name }）と重なっています。
 
@@ -1252,7 +1252,7 @@ macos.local.find = ジャーナルを実行しているコンピューターか�
 
 macos.local.injournal = ジャーナル内
 
-macos.local.more = スマートフォンでは、"その他"から始めてください。
+macos.local.more = スマートフォンでは、「その他」から始めてください。
 
 macos.local.range = 先にジャーナルを接続すると、どこまでさかのぼるかを選ぶのは1回だけで済みます。
 
@@ -1262,7 +1262,7 @@ macos.local.save = このデバイスは選択を保存できませんでした�
 
 macos.local.start = 記憶を始める
 
-macos.local.steps = ネットワーク画面でデバイスまでスクロールし、"デバイスをペアリング"を選んでください。
+macos.local.steps = ネットワーク画面でデバイスまでスクロールし、「デバイスをペアリング」を選んでください。
 
 macos.local.tile = このタイルを開くには、ジャーナルを接続してください。
 
@@ -1346,7 +1346,7 @@ macos.photos.action.turnon = 写真をオンにする
 
 macos.photos.fact.keepswhatsin = すでにジャーナルにあるものは、一時停止してもオフにしても残ります。
 
-macos.photos.fact.staysifdeleted = すでにジャーナルにある写真は、"写真"アプリから削除してもジャーナルに残ります。
+macos.photos.fact.staysifdeleted = すでにジャーナルにある写真は、「写真」アプリから削除してもジャーナルに残ります。
 
 macos.photos.hint.scan = 写真ライブラリの詳細をスキャンし、ジャーナルを開いて取り込む内容を選べるようにします。
 
@@ -1396,7 +1396,7 @@ macos.photos.reason.restricted = このmacの制限により、solstoneアプリ
 
 macos.photos.reason.scanfailed = solstoneアプリはライブラリのスキャンを完了できませんでした。次の確認のときに、もう一度試します。
 
-macos.photos.reason.unavailable = solstoneアプリは写真ライブラリを開けないため、このmacから新しく入るものはありません。システム写真ライブラリが"写真"アプリで開くと、続きから再開します。
+macos.photos.reason.unavailable = solstoneアプリは写真ライブラリを開けないため、このmacから新しく入るものはありません。システム写真ライブラリが「写真」アプリで開くと、続きから再開します。
 
 macos.photos.reason.unpaired = ライブラリをスキャンして、取り込む写真を選ぶには、先にジャーナルを接続してください。
 
@@ -1424,7 +1424,7 @@ macos.photos.tile.scanfailed = ライブラリのスキャンを完了できま�
 
 macos.photos.tile.scanning = ライブラリをスキャンしています…
 
-macos.photos.tile.steady = "写真"アプリから
+macos.photos.tile.steady = 「写真」アプリから
 
 macos.photos.tile.unavailable = 写真ライブラリを開けません。
 
@@ -1912,7 +1912,7 @@ macos.ui.lastupdated = 、最終更新: { $value }
 
 macos.ui.linked = リンク済み
 
-macos.ui.macoshasofffor = macOSで、solstoneの"{ $value }"がオフになっています。
+macos.ui.macoshasofffor = macOSで、solstoneの「{ $value }」がオフになっています。
 
 macos.ui.moveit = 移行
 
@@ -1972,7 +1972,7 @@ macos.ui.solstonefortmuxis2 = solstone for tmuxがまだ実行中です。
 
 macos.ui.solstoneisalreadyrunning = solstoneはすでに実行中です。メニューバーで確認してください。
 
-macos.ui.solstoneistheapp = solstoneはメニューバーにあるアプリで、ここで実行するコマンドはありません。{ $ws }開くには: open -a solstone{ $ws }ジャーナルのコマンドを使うには、journalアプリのメニューで"管理者のターミナルを開く"を選んでください。
+macos.ui.solstoneistheapp = solstoneはメニューバーにあるアプリで、ここで実行するコマンドはありません。{ $ws }開くには: open -a solstone{ $ws }ジャーナルのコマンドを使うには、journalアプリのメニューで「管理者のターミナルを開く」を選んでください。
 
 macos.ui.somenotescouldnt = 一部のメモをジャーナルに入れられませんでした。solstoneアプリは、次に再起動したときにもう一度試します。
 
@@ -1980,7 +1980,7 @@ macos.ui.somethingansweredinsteadof = ジャーナルの代わりに別のもの
 
 macos.ui.somethingansweredthismac = リレー経由で何かがこのmacに応答しましたが、このmacとペアリングされているジャーナルではありません。直接の接続に比べると、確実ではありません。
 
-macos.ui.somethingansweredthismac2 = { $address }で何かがこのmacに応答しましたが、このmacとペアリングされているジャーナルではありません。現在そのアドレスを使っている別のデバイスか、アイデンティティがリセットされた場合は自分のジャーナルの可能性があります。"応答したもの"の下にあるしるしが、現在ジャーナルに表示されているしるしと一致する場合は、このmacをもう一度ペアリングしてください。
+macos.ui.somethingansweredthismac2 = { $address }で何かがこのmacに応答しましたが、このmacとペアリングされているジャーナルではありません。現在そのアドレスを使っている別のデバイスか、アイデンティティがリセットされた場合は自分のジャーナルの可能性があります。「応答したもの」の下にあるしるしが、現在ジャーナルに表示されているしるしと一致する場合は、このmacをもう一度ペアリングしてください。
 
 macos.ui.somethingsolstonefortmux = solstone for tmuxが残したものの一部を読み取れませんでした。
 
@@ -2008,9 +2008,9 @@ macos.ui.thejournalrunningon = このmacで動いているジャーナルは自�
 
 macos.ui.therecordofmoving = solstone for tmuxの移行記録を読み取れません: { $path }。削除せずに、サポートにお問い合わせください。
 
-macos.ui.thesolstoneappcan = solstoneアプリはこの保管庫（Vault）を読み取れません。フォルダがまだそこにあることと、システム設定の"プライバシーとセキュリティ"にあるそのフォルダへのアクセスを確認してください。
+macos.ui.thesolstoneappcan = solstoneアプリはこの保管庫（Vault）を読み取れません。フォルダがまだそこにあることと、システム設定の「プライバシーとセキュリティ」にあるそのフォルダへのアクセスを確認してください。
 
-macos.ui.thesolstoneappcouldn = solstoneアプリはそのフォルダを読み取れませんでした。システム設定の"プライバシーとセキュリティ"で、そのフォルダへのアクセスを確認してください。
+macos.ui.thesolstoneappcouldn = solstoneアプリはそのフォルダを読み取れませんでした。システム設定の「プライバシーとセキュリティ」で、そのフォルダへのアクセスを確認してください。
 
 macos.ui.thesolstoneapptakes = solstoneアプリは、このmacにある1つの保管庫（Vault）のメモを受け取ります。まずすべてのメモがジャーナルに入り、その後は変更されるたびに1件ずつ入ります。保管庫（Vault）はそのまま残ります。
 
@@ -2056,7 +2056,7 @@ macos.ui.whatanswered = 応答したもの
 
 macos.ui.yourcurrentpairingstays = 現在のペアリングは引き続き使われます。このmacに残していたものは、このリンク経由でそのジャーナルに送られていません。
 
-macos.ui.yourjournalalreadyhas = ジャーナルには、"{ $vault }"という名前の保管庫（Vault）がすでにあります（{ $from }{ $when }）。続けると、両方のデバイスの変更がジャーナルに入ります。
+macos.ui.yourjournalalreadyhas = ジャーナルには、「{ $vault }」という名前の保管庫（Vault）がすでにあります（{ $from }{ $when }）。続けると、両方のデバイスの変更がジャーナルに入ります。
 
 macos.updatestabview.unknown = 不明
 

@@ -28,7 +28,7 @@ macos.agents.checking = セッションを確認しています…
 
 macos.agents.checkingdetail = { $agent }のセッションを確認しています…
 
-macos.agents.choicehelper = "オンのままにする"では、既存の履歴がジャーナルに入り、新しいセッションのためにソースはオンのままになります。"1回だけインポート"では、既存の履歴を1回取り込み、ソースはオフのままです。
+macos.agents.choicehelper = 「オンのままにする」では、既存の履歴がジャーナルに入り、新しいセッションのためにソースはオンのままになります。「1回だけインポート」では、既存の履歴を1回取り込み、ソースはオフのままです。
 
 macos.agents.claudecode.takesin = solstoneアプリは、Claude Codeで入力した内容をその前の返答と一緒に受け取り、セッションで30分間やり取りがないと、そのセッションの最後の返答も受け取ります。そのすべてがジャーナルに入ります。ツールの出力と、非対話型またはSDKのセッションは含めません。Claude Codeに残っている会話履歴より古いプロンプトは、返答なしで届きます。
 
@@ -326,7 +326,7 @@ macos.desktop.shared.copy.pickerempty = ほかにペアリング済みのデバ�
 
 macos.desktop.shared.copy.replaceconfirmbody = このデバイスが、選択したデバイスの名前と、ジャーナル内の履歴を引き継ぎます。選択したデバイスはジャーナルにアクセスできなくなります。
 
-macos.desktop.shared.copy.replaceconfirmtitle.argument = "{ $selecteddevicelabel }"を置き換えますか？
+macos.desktop.shared.copy.replaceconfirmtitle.argument = 「{ $selecteddevicelabel }」を置き換えますか？
 
 macos.desktop.shared.copy.replaceconfirmtitlefallback = 選択したデバイスを置き換えますか？
 
@@ -602,9 +602,9 @@ macos.desktopimportpage.discovery.confirmmixedbloggersized = このインポー�
 
 macos.desktopimportpage.discovery.confirmmixedbloggerunsized = このインポートで取り込むのはBloggerのみですが、ファイル全体が、インポート処理のためにジャーナルに送られます。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。
 
-macos.desktopimportpage.discovery.confirmmixedgeminisized = このインポートで取り込むのはGeminiのアクティビティのみですが、{ $size }のファイル全体が、インポート処理のためにジャーナルに送られます。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。ただし、ジャーナルでGeminiの"元のファイルを残す"がオンの場合は削除しません。
+macos.desktopimportpage.discovery.confirmmixedgeminisized = このインポートで取り込むのはGeminiのアクティビティのみですが、{ $size }のファイル全体が、インポート処理のためにジャーナルに送られます。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。ただし、ジャーナルでGeminiの「元のファイルを残す」がオンの場合は削除しません。
 
-macos.desktopimportpage.discovery.confirmmixedgeminiunsized = このインポートで取り込むのはGeminiのアクティビティのみですが、ファイル全体が、インポート処理のためにジャーナルに送られます。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。ただし、ジャーナルでGeminiの"元のファイルを残す"がオンの場合は削除しません。
+macos.desktopimportpage.discovery.confirmmixedgeminiunsized = このインポートで取り込むのはGeminiのアクティビティのみですが、ファイル全体が、インポート処理のためにジャーナルに送られます。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。ただし、ジャーナルでGeminiの「元のファイルを残す」がオンの場合は削除しません。
 
 macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = このインポートで取り込むのはGoogle KeepとBloggerのみですが、{ $size }のファイル全体が、インポート処理のためにジャーナルに送られます。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。
 
@@ -618,9 +618,9 @@ macos.desktopimportpage.discovery.confirmregularautoremovesized = この{ $size 
 
 macos.desktopimportpage.discovery.confirmregularautoremoveunsized = このファイルは、インポート処理のためにジャーナルに送られます。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。
 
-macos.desktopimportpage.discovery.confirmregularkeepablesized = この{ $size }のファイルは、インポート処理のためにジャーナルに送られます。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。ただし、ジャーナルでこの形式の"元のファイルを残す"がオンの場合は削除しません。
+macos.desktopimportpage.discovery.confirmregularkeepablesized = この{ $size }のファイルは、インポート処理のためにジャーナルに送られます。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。ただし、ジャーナルでこの形式の「元のファイルを残す」がオンの場合は削除しません。
 
-macos.desktopimportpage.discovery.confirmregularkeepableunsized = このファイルは、インポート処理のためにジャーナルに送られます。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。ただし、ジャーナルでこの形式の"元のファイルを残す"がオンの場合は削除しません。
+macos.desktopimportpage.discovery.confirmregularkeepableunsized = このファイルは、インポート処理のためにジャーナルに送られます。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。ただし、ジャーナルでこの形式の「元のファイルを残す」がオンの場合は削除しません。
 
 macos.desktopimportpage.discovery.confirmwithphotosbloggersized = Google フォトも含む{ $size }のファイル全体が、インポート処理のためにジャーナルに送られます。このインポートで取り込むのはBloggerのみで、Google フォトは取り込みません。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。
 
@@ -692,7 +692,7 @@ macos.desktopimportpage.discovery.metasized = { $folder } · { $size } · { $dat
 
 macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 
-macos.desktopimportpage.discovery.mixedcaveatgemini = 混在ZIP · これを選ぶと、インポート処理のためにファイル全体がジャーナルに送られます。完了すると、ジャーナルはアップロードしたコピーを削除します。ただし、Geminiの"元のファイルを残す"がオンの場合は削除しません。
+macos.desktopimportpage.discovery.mixedcaveatgemini = 混在ZIP · これを選ぶと、インポート処理のためにファイル全体がジャーナルに送られます。完了すると、ジャーナルはアップロードしたコピーを削除します。ただし、Geminiの「元のファイルを残す」がオンの場合は削除しません。
 
 macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = 写真のスキャンは、ファイル全体をコピーせずに元の場所のまま行い、思い出に残る写真だけが入ります。Bloggerをインポートする場合は、Google フォトも含むファイル全体が、インポート処理のためにジャーナルに送られ、入るのはBloggerだけです。
 
@@ -816,7 +816,7 @@ macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
 
 macos.desktopimportpage.discovery.stopped = { $folder }の確認を停止し、保存されていた候補と、無視した候補の情報を消去しました。すでに選んだインポートには影響しません。
 
-macos.desktopimportpage.discovery.stoppedmacnote = solstoneアプリはこのフォルダの登録を解除しますが、システム設定の"ファイルとフォルダ"は変更しません。
+macos.desktopimportpage.discovery.stoppedmacnote = solstoneアプリはこのフォルダの登録を解除しますが、システム設定の「ファイルとフォルダ」は変更しません。
 
 macos.desktopimportpage.discovery.switchbody = { $oldfolder }の確認は停止し、保存されている、無視した候補の情報は消去されます。すでに選んだインポートには影響しません。
 
@@ -1310,11 +1310,11 @@ macos.desktopimportpage.takeoutphotos.issue.mixed.heading = これらのパー�
 
 macos.desktopimportpage.takeoutphotos.issue.notphotos.body = solstoneアプリは、選んだものの中にGoogle フォトのエクスポートを見つけられませんでした。ファイルには手を加えません。
 
-macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = これはGoogle フォトではなく、{ $kind }のようです。代わりに"ファイルを選択…"から選んでください。
+macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = これはGoogle フォトではなく、{ $kind }のようです。代わりに「ファイルを選択…」から選んでください。
 
 macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = ここにGoogle フォトは見つかりませんでした
 
-macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = 一度に選べるアーカイブのパートは128個までなので、以前に選んだパートも含めて、この選択は解除されました。"さらにパートを追加…"を使って、すべてのパートを最大128個ずつ選び直してから、スキャンを1回だけ開始してください。この上限は、新しいエクスポートが必要だという意味ではありません。以前のインポートと、一時停止中のインポートには影響しません。
+macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = 一度に選べるアーカイブのパートは128個までなので、以前に選んだパートも含めて、この選択は解除されました。「さらにパートを追加…」を使って、すべてのパートを最大128個ずつ選び直してから、スキャンを1回だけ開始してください。この上限は、新しいエクスポートが必要だという意味ではありません。以前のインポートと、一時停止中のインポートには影響しません。
 
 macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading = 一度に選んだアーカイブのパートが多すぎます
 
@@ -1638,13 +1638,13 @@ macos.info.cfbundledisplayname = solstone
 
 macos.info.cfbundlename = solstone
 
-macos.info.nsappleeventsusagedescription = メモをインポートするとき、solstoneアプリはこのmacにあるAppleの"メモ"アプリからメモを読み取り、そのすべてがジャーナルに入ります。
+macos.info.nsappleeventsusagedescription = メモをインポートするとき、solstoneアプリはこのmacにあるAppleの「メモ」アプリからメモを読み取り、そのすべてがジャーナルに入ります。
 
 macos.info.nsdesktopfolderusagedescription = スクリーンショットをオンにすると、solstoneアプリはデスクトップにあるスクリーンショットを受け取ります。また、選択したフォルダからメモとファイルを受け取ります。探すよう指示すると、デスクトップにエクスポートがないかを調べます。ジャーナルに入るのは、自分で選んだものだけです。
 
-macos.info.nsdocumentsfolderusagedescription = 探すよう指示すると、solstoneアプリは"書類"フォルダにエクスポートがないかを調べます。また、選択したフォルダからメモ、スクリーンショット、ファイルを受け取ります。ジャーナルに入るのは、自分で選んだものだけです。
+macos.info.nsdocumentsfolderusagedescription = 探すよう指示すると、solstoneアプリは「書類」フォルダにエクスポートがないかを調べます。また、選択したフォルダからメモ、スクリーンショット、ファイルを受け取ります。ジャーナルに入るのは、自分で選んだものだけです。
 
-macos.info.nsdownloadsfolderusagedescription = 探すよう指示すると、solstoneアプリは"ダウンロード"フォルダにエクスポートがないかを調べます。また、選択したフォルダからメモ、スクリーンショット、ファイルを受け取ります。ジャーナルに入るのは、自分で選んだものだけです。
+macos.info.nsdownloadsfolderusagedescription = 探すよう指示すると、solstoneアプリは「ダウンロード」フォルダにエクスポートがないかを調べます。また、選択したフォルダからメモ、スクリーンショット、ファイルを受け取ります。ジャーナルに入るのは、自分で選んだものだけです。
 
 macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. All rights reserved.
 
@@ -1842,11 +1842,11 @@ macos.settingsview.allowforactivity = アクティビティに{ $value0 }を許�
 
 macos.settingsview.appname = アプリ名
 
-macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = 入力した名前は、"現在開いているアプリ"に表示されるアプリの名前と完全に一致する場合にのみ機能します。
+macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = 入力した名前は、「現在開いているアプリ」に表示されるアプリの名前と完全に一致する場合にのみ機能します。
 
 macos.settingsview.calculating = 計算中
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = 確認したのはSafari 27、Chrome 154、Edge 154、Brave 1.96で、どれも英語に設定した状態です。ブラウザのアップデートや別の言語によってタイトルが変わることがあり、その場合、そこでのプライベートウィンドウがジャーナルに入る可能性があります。これらのブラウザの新しいウィンドウは、確認が済むまでの少しの間、ジャーナルに入りません。これをオフにすると、読み取りは止まります。アクセス権も取り消すには、システム設定の"プライバシーとセキュリティ"にある{ $value0 }で、solstoneを外してください。{ $slot0 }
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = 確認したのはSafari 27、Chrome 154、Edge 154、Brave 1.96で、どれも英語に設定した状態です。ブラウザのアップデートや別の言語によってタイトルが変わることがあり、その場合、そこでのプライベートウィンドウがジャーナルに入る可能性があります。これらのブラウザの新しいウィンドウは、確認が済むまでの少しの間、ジャーナルに入りません。これをオフにすると、読み取りは止まります。アクセス権も取り消すには、システム設定の「プライバシーとセキュリティ」にある{ $value0 }で、solstoneを外してください。{ $slot0 }
 
 macos.settingsview.disablemicrophone = マイクをオフにする
 
@@ -1922,11 +1922,11 @@ macos.status.relinkwaiting = { $count ->
 
 macos.terminalcontinuityplan.status = ステータス{ $value0 }{ $slot0 }
 
-macos.uicopy.allowbrowsershelp = システム設定で+をクリックし、solstoneを選んでから、"アプリを選択"をクリックしてください。{ $value0 }を追加し、"最初に尋ねる"ではなく"常に許可"を選んでください。
+macos.uicopy.allowbrowsershelp = システム設定で+をクリックし、solstoneを選んでから、「アプリを選択」をクリックしてください。{ $value0 }を追加し、「最初に尋ねる」ではなく「常に許可」を選んでください。
 
 macos.uicopy.allowfirstsosolstonecantellwhichwebsiteawindo = 先に{ $value0 }を許可してください。ウィンドウにどのウェブサイトが表示されているかを、solstoneが判別できるようになります。{ $slot0 }{ $slot1 }
 
-macos.uicopy.allowmorebrowsershelp = システム設定で、solstoneの横にあるⓘをクリックし、{ $value0 }がない場合は追加して、"最初に尋ねる"ではなく"常に許可"を選んでください。
+macos.uicopy.allowmorebrowsershelp = システム設定で、solstoneの横にあるⓘをクリックし、{ $value0 }がない場合は追加して、「最初に尋ねる」ではなく「常に許可」を選んでください。
 
 macos.uicopy.and = { $value0 }{ $slot0 }と{ $slot1 }{ $value1 }
 
@@ -2010,9 +2010,9 @@ macos.updates.automaticchecksareoffyoucanstill = 自動での確認はオフで�
 
 macos.updates.checkingforupdates = アップデートを確認しています
 
-macos.updates.chooseupdatesinthejournalapps = journalアプリのサイドバーで"アップデート"を選んでください。
+macos.updates.chooseupdatesinthejournalapps = journalアプリのサイドバーで「アップデート」を選んでください。
 
-macos.updates.debugreleasenotes130 = ### 追加{ $ws }- 画面の解析を、すべて自分のApple Silicon搭載Macで実行できるようになりました。設定でデバイス上のオプションを選ぶと、その処理はローカルで実行され、それらの画面の画像に関するものがクラウドのプロバイダーに送られることはありません。この機能は自分でオンにした場合にのみ動作し、今のところ画像認識だけに対応しています。16 GB以上のメモリを搭載したMacが必要です。初めてオンにしたときに、モデルを1回だけダウンロードします。{ $ws }- ジャーナルに確認が必要なことがあると、メニューバーに表示され、再起動やセットアップのための設定を開けるようになりました。{ $ws }- 何も別にインストールしなくても、AnthropicまたはOpenAIのアカウントでsolstoneを使えるようになりました。設定でプロバイダーをオンにしてキーを貼り付けると、必要なものはsolstoneが自動でインストールします。{ $ws2 }### 変更{ $ws }- タイムライン画面を作り直しました。どのウィンドウの幅にも収まり、各項目がどこから来たかをその日へのリンクとともに示し、新しい日がまとまるとその場で更新されます。{ $ws }- 長いToDoリストの読み込みが速くなりました。最初にリスト全体を表示する代わりに、内容を絞った画面と"さらに表示"を表示します。{ $ws }- スマートフォンのペアリングがより確実になりました。また、メニューの一時停止の表示が"一時停止中 - 残り8分"になり、solstoneが再開するまでの残り時間がはっきりわかるようになりました。{ $ws2 }### 修正{ $ws }- ジャーナルにある、再生できなかった動画と音声が正しく再生されるようになりました。まれに再生できないファイルが残る場合は、よりわかりやすいメッセージが表示されます。{ $ws }- 発話の密な部分で、文字起こしが完全に失敗することがありました。今は自動で回復し、失敗した区間は、何も示さずに消える代わりに表示されます。{ $ws }- コールドスタート時にページの読み込みがときどき止まる問題と、1.2.1で一時停止とエラーのメニューバーアイコンから太陽が消えていた問題を、どちらも解消しました。あわせて、内部の安定性も改善しました。
+macos.updates.debugreleasenotes130 = ### 追加{ $ws }- 画面の解析を、すべて自分のApple Silicon搭載Macで実行できるようになりました。設定でデバイス上のオプションを選ぶと、その処理はローカルで実行され、それらの画面の画像に関するものがクラウドのプロバイダーに送られることはありません。この機能は自分でオンにした場合にのみ動作し、今のところ画像認識だけに対応しています。16 GB以上のメモリを搭載したMacが必要です。初めてオンにしたときに、モデルを1回だけダウンロードします。{ $ws }- ジャーナルに確認が必要なことがあると、メニューバーに表示され、再起動やセットアップのための設定を開けるようになりました。{ $ws }- 何も別にインストールしなくても、AnthropicまたはOpenAIのアカウントでsolstoneを使えるようになりました。設定でプロバイダーをオンにしてキーを貼り付けると、必要なものはsolstoneが自動でインストールします。{ $ws2 }### 変更{ $ws }- タイムライン画面を作り直しました。どのウィンドウの幅にも収まり、各項目がどこから来たかをその日へのリンクとともに示し、新しい日がまとまるとその場で更新されます。{ $ws }- 長いToDoリストの読み込みが速くなりました。最初にリスト全体を表示する代わりに、内容を絞った画面と「さらに表示」を表示します。{ $ws }- スマートフォンのペアリングがより確実になりました。また、メニューの一時停止の表示が「一時停止中 - 残り8分」になり、solstoneが再開するまでの残り時間がはっきりわかるようになりました。{ $ws2 }### 修正{ $ws }- ジャーナルにある、再生できなかった動画と音声が正しく再生されるようになりました。まれに再生できないファイルが残る場合は、よりわかりやすいメッセージが表示されます。{ $ws }- 発話の密な部分で、文字起こしが完全に失敗することがありました。今は自動で回復し、失敗した区間は、何も示さずに消える代わりに表示されます。{ $ws }- コールドスタート時にページの読み込みがときどき止まる問題と、1.2.1で一時停止とエラーのメニューバーアイコンから太陽が消えていた問題を、どちらも解消しました。あわせて、内部の安定性も改善しました。
 
 macos.updates.debugstate = デバッグ状態
 
@@ -2110,7 +2110,7 @@ macos.updates.wecouldntcheckrightnowversion = 現在、確認できません。�
 
 macos.updates.willletyouknowwhentheupdate = アップデートをインストールできるようになると、{ $value }がお知らせします。
 
-macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = アップデートの準備ができてから数日たっています。今すぐ{ $value0 }アプリを再起動してインストールするか、"あとで"を選んでください。{ $value1 }{ $slot0 }{ $slot1 }{ $slot2 }
+macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = アップデートの準備ができてから数日たっています。今すぐ{ $value0 }アプリを再起動してインストールするか、「あとで」を選んでください。{ $value1 }{ $slot0 }{ $slot1 }{ $slot2 }
 
 macos.updatescopy.deferredupdate = 延期したアップデート
 
