@@ -300,6 +300,8 @@ macos.copy.on = オン · { $host }
 
 macos.copy.pairingdisconnectconfirm = このmacとジャーナルの接続を解除しますか？ ジャーナルにはすべて残ります。いつでももう一度ペアリングできます。
 
+macos.copy.pairingjournalupdate = このmacは引き続きペアリング済みです。ジャーナルを実行しているコンピューターで、ジャーナルをアップデートしてください。そのあと、ジャーナルのネットワーク画面を開き、プライベートネットワークがオンであることを確認してください。
+
 macos.copy.pairingsavefailed = ペアリングはできましたが、このmacに保存できませんでした。もう一度お試しください。
 
 macos.copy.permissionsopenaction = 権限画面を開く →
