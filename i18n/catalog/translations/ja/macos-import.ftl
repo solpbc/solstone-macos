@@ -1,4 +1,4 @@
-macos.about.apublicbenefitcorporationyourdatais = public benefit corporation（公益の実現を目的に定めた、米国コロラド州の会社形態）です。法的拘束力のある誓約により、データを販売することは決してありません。
+macos.about.apublicbenefitcorporationyourdatais = public benefit corporation（公益の実現を目的に定めた、米国コロラド州の会社形態）です。法的拘束力のある誓約により、所有者のデータが販売されることは決してありません。
 
 macos.about.bysolpbc.mark = 提供: { $company }
 
