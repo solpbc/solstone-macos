@@ -4013,3 +4013,5 @@ macos.folders.overlapheading.obsidian = dieser Ordner überschneidet sich mit de
 macos.folders.overlapheading.screenshots = dieser Ordner überschneidet sich mit deinem Ordner für Bildschirmfotos ({ $name }).
 
 macos.updatescopy.journalunavailablewhileapprestarts = dein Journal wird nicht verfügbar sein, während die App { $name } neu startet.
+
+macos.copy.pairingjournalupdate = dieser Mac ist noch gekoppelt. aktualisiere dein Journal auf dem Computer, auf dem es läuft. öffne im Journal die Ansicht Netzwerk und prüfe, ob privates Netzwerk an ist.

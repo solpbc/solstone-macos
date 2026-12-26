@@ -3837,3 +3837,5 @@ macos.folders.overlapheading.obsidian = โฟลเดอร์นี้ทั�
 macos.folders.overlapheading.screenshots = โฟลเดอร์นี้ทับซ้อนกับโฟลเดอร์ภาพหน้าจอ ({ $name }) ของคุณ
 
 macos.updatescopy.journalunavailablewhileapprestarts = journal ของคุณจะใช้งานไม่ได้ขณะที่แอป { $name } เริ่มใหม่
+
+macos.copy.pairingjournalupdate = mac เครื่องนี้ยังจับคู่อยู่ อัปเดต journal ของคุณบนคอมพิวเตอร์ที่รันอยู่ จากนั้นเปิดหน้าเครือข่ายใน journal แล้วตรวจสอบว่าเครือข่ายส่วนตัวเปิดอยู่

@@ -2245,3 +2245,5 @@ macos.folders.overlapheading.folder = esta pasta se sobrepõe à sua pasta { $na
 macos.folders.overlapheading.obsidian = esta pasta se sobrepõe ao seu cofre do Obsidian ({ $name }).
 
 macos.folders.overlapheading.screenshots = esta pasta se sobrepõe à sua pasta de capturas de tela ({ $name }).
+
+macos.copy.pairingjournalupdate = este mac continua pareado. atualize seu diário no computador em que ele roda. depois, abra a página de rede no seu diário e verifique se a rede privada está ativada.

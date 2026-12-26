@@ -4153,3 +4153,5 @@ macos.folders.overlapheading.obsidian = esta carpeta se superpone con tu bóveda
 macos.folders.overlapheading.screenshots = esta carpeta se superpone con tu carpeta de capturas de pantalla ({ $name }).
 
 macos.updatescopy.journalunavailablewhileapprestarts = tu diario no estará disponible mientras se reinicia la app { $name }.
+
+macos.copy.pairingjournalupdate = esta mac sigue vinculada. actualiza tu diario en la computadora donde se ejecuta. después abre la vista de red en tu diario y revisa que la red privada esté activada.

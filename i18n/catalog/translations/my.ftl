@@ -3907,3 +3907,5 @@ macos.folders.overlapheading.obsidian = ဤဖိုင်တွဲသည် သ
 macos.folders.overlapheading.screenshots = ဤဖိုင်တွဲသည် သင့် မျက်နှာပြင်ပုံများ ဖိုင်တွဲ ({ $name }) နှင့် ထပ်နေသည်။
 
 macos.updatescopy.journalunavailablewhileapprestarts = { $name } အက်ပ် ပြန်စတင်နေစဉ် သင့်ဂျာနယ်ကို သုံးမရနိုင်ပါ။
+
+macos.copy.pairingjournalupdate = ဤ mac ကို တွဲချိတ်ထားဆဲ။ ဂျာနယ် လည်ပတ်နေသည့် ကွန်ပျူတာတွင် အပ်ဒိတ်လုပ်ပြီး ကွန်ရက် မြင်ကွင်း၌ သီးသန့်ကွန်ရက် ဖွင့်ထားကြောင်း စစ်ဆေးပါ။

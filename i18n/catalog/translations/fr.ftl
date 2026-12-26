@@ -4161,3 +4161,5 @@ macos.folders.overlapheading.obsidian = ce dossier chevauche ton coffre Obsidian
 macos.folders.overlapheading.screenshots = ce dossier chevauche ton dossier de captures d’écran ({ $name }).
 
 macos.updatescopy.journalunavailablewhileapprestarts = ton journal sera indisponible pendant le redémarrage de l’app { $name }.
+
+macos.copy.pairingjournalupdate = ce mac est toujours associé. mets à jour ton journal sur l’ordinateur où il fonctionne. ouvre ensuite la vue réseau de ton journal et vérifie que le réseau privé est activé.

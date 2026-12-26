@@ -4163,3 +4163,5 @@ macos.folders.overlapheading.obsidian = questa cartella si sovrappone al tuo vau
 macos.folders.overlapheading.screenshots = questa cartella si sovrappone alla cartella degli screenshot ({ $name }).
 
 macos.updatescopy.journalunavailablewhileapprestarts = il tuo diario non sarà disponibile mentre l'app { $name } si riavvia.
+
+macos.copy.pairingjournalupdate = questo mac è ancora abbinato. aggiorna il tuo diario sul computer che lo esegue. poi apri la vista rete nel tuo diario e controlla che rete privata sia attiva.

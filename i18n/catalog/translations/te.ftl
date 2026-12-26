@@ -4031,3 +4031,5 @@ macos.folders.overlapheading.obsidian = ఈ ఫోల్డర్ మీ Obsidia
 macos.folders.overlapheading.screenshots = ఈ ఫోల్డర్ మీ స్క్రీన్‌షాట్‌ల ఫోల్డర్‌తో ({ $name }) ఓవర్‌ల్యాప్ అవుతుంది.
 
 macos.updatescopy.journalunavailablewhileapprestarts = { $name } యాప్ రీస్టార్ట్ అవుతున్నప్పుడు మీ జర్నల్ అందుబాటులో ఉండదు.
+
+macos.copy.pairingjournalupdate = ఈ mac ఇంకా పెయిర్ అయి ఉంది. మీ జర్నల్ నడుస్తున్న కంప్యూటర్‌లో దాన్ని అప్‌డేట్ చేయండి. తర్వాత మీ జర్నల్ నెట్‌వర్క్ వీక్షణను తెరిచి, ప్రైవేట్ నెట్‌వర్క్ ఆన్‌లో ఉందని సరిచూడండి.

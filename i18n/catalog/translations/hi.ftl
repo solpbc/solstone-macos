@@ -3996,3 +3996,5 @@ macos.folders.overlapheading.obsidian = यह फ़ोल्डर आपक�
 macos.folders.overlapheading.screenshots = यह फ़ोल्डर आपके स्क्रीनशॉट फ़ोल्डर ({ $name }) के साथ फ़ाइलें साझा करता है।
 
 macos.updatescopy.journalunavailablewhileapprestarts = { $name } ऐप रीस्टार्ट होते समय आपका जर्नल उपलब्ध नहीं रहेगा।
+
+macos.copy.pairingjournalupdate = इस Mac की जोड़ी अब भी बनी है। जिस कंप्यूटर पर जर्नल चलता है, वहाँ इसे अपडेट करें। फिर अपने जर्नल का नेटवर्क व्यू खोलकर जाँचें कि निजी नेटवर्क चालू है।

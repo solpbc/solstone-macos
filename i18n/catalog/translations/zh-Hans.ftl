@@ -3837,3 +3837,5 @@ macos.folders.overlapheading.obsidian = 此文件夹与你的 Obsidian 仓库（
 macos.folders.overlapheading.screenshots = 此文件夹与你的截图文件夹（{ $name }）重叠。
 
 macos.updatescopy.journalunavailablewhileapprestarts = { $name } 应用重启期间，你的 journal 将不可用。
+
+macos.copy.pairingjournalupdate = 这台 mac 仍处于配对状态。在运行 journal 的电脑上更新你的 journal，然后打开 journal 的网络视图，检查专用网络是否已开启。
