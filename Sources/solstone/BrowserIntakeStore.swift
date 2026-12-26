@@ -137,6 +137,12 @@ public final class BrowserIntakeStore: @unchecked Sendable {
     // An empty replacement counts as a prospective active period.
     private let drainPagesPerActivePeriod = 64
     private let fixedDrainPages = 128
+    /// The newest receipts kept for each browser install, whatever their age, and the most kept for
+    /// all installs together. The extension sends one page at a time and offers it again until it
+    /// is answered, even days later, so a repeat is among its install's newest receipts. The room
+    /// beyond the last one covers page deletions a power cut can undo in the browser.
+    static let receiptsKeptPerInstall = 2048
+    static let receiptsKeptInAll = 8192
     #if DEBUG || SOLSTONE_TEST_SUPPORT
     private var automaticFullRollbackCount = 0
     #endif
@@ -173,7 +179,6 @@ public final class BrowserIntakeStore: @unchecked Sendable {
     private var staleAnchorMs: UInt64 = 0
     private var staleElapsedHighWaterMs: UInt64 = 0
     private var heldPayloadBytes: Int = 0
-    private var heldDedupBytes: Int = 0
     private var stagingDirectories: [URL] = []
     private var stagingReservations: [URL: Int] = [:]
     private var stagingPeriodIDs: [URL: String] = [:]
@@ -376,7 +381,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             try Self.chmodPath(rootURL, 0o700)
             let dbURL = rootURL.appendingPathComponent("intake.sqlite")
             stage = "schema-version"
-            if try Self.userVersion(at: dbURL) != 1 {
+            if try userVersion(at: dbURL) != 1 {
                 try resetSpoolContents()
             }
             let periodsDir = rootURL.appendingPathComponent("periods")
@@ -473,20 +478,37 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         }
     }
 
-    private static func userVersion(at databaseURL: URL) throws -> Int {
+    private func userVersion(at databaseURL: URL) throws -> Int {
         guard FileManager.default.fileExists(atPath: databaseURL.path) else { return 0 }
-        try assertNoSymlinkAncestors(databaseURL)
-        try assertRegularFile(databaseURL)
+        try Self.assertNoSymlinkAncestors(databaseURL)
+        try Self.assertRegularFile(databaseURL)
+        if let version = try Self.readUserVersion(at: databaseURL, flags: SQLITE_OPEN_READONLY) { return version }
+        // The app stopped in the middle of a write. SQLite puts the old pages back from its
+        // journal, which takes a writable connection.
+        try validateDatabasePaths()
+        guard let version = try Self.readUserVersion(at: databaseURL, flags: SQLITE_OPEN_READWRITE) else {
+            throw BrowserIntakeStoreError.localIO
+        }
+        return version
+    }
+
+    /// Nil only when a rollback journal has to be played back first (SQLITE_READONLY_ROLLBACK). Any
+    /// other failure throws, so an old WAL is never opened for writing before its size is checked.
+    private static func readUserVersion(at databaseURL: URL, flags: Int32) throws -> Int? {
         var handle: OpaquePointer?
-        guard sqlite3_open_v2(databaseURL.path, &handle, SQLITE_OPEN_READONLY, nil) == SQLITE_OK,
-              let handle else { throw BrowserIntakeStoreError.localIO }
         defer { sqlite3_close_v2(handle) }
+        guard sqlite3_open_v2(databaseURL.path, &handle, flags, nil) == SQLITE_OK,
+              sqlite3_exec(handle, "PRAGMA fullfsync = ON", nil, nil, nil) == SQLITE_OK else {
+            throw BrowserIntakeStoreError.localIO
+        }
         var statement: OpaquePointer?
-        guard sqlite3_prepare_v2(handle, "PRAGMA user_version", -1, &statement, nil) == SQLITE_OK,
-              let statement else { throw BrowserIntakeStoreError.localIO }
         defer { sqlite3_finalize(statement) }
-        guard sqlite3_step(statement) == SQLITE_ROW else { throw BrowserIntakeStoreError.localIO }
-        return Int(sqlite3_column_int(statement, 0))
+        if sqlite3_prepare_v2(handle, "PRAGMA user_version", -1, &statement, nil) == SQLITE_OK,
+           sqlite3_step(statement) == SQLITE_ROW {
+            return Int(sqlite3_column_int(statement, 0))
+        }
+        guard sqlite3_extended_errcode(handle) == SQLITE_READONLY | (3 << 8) else { throw BrowserIntakeStoreError.localIO }
+        return nil
     }
 
     private func resetSpoolContents() throws {
@@ -901,6 +923,17 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             // cleanup prevent safely recovering the delivery reserve.
             isStoreFailed = true
         }
+        if !isStoreFailed {
+            // A store already full of receipts has no open period, so no later check would run.
+            do {
+                try execute("BEGIN IMMEDIATE;")
+                try deleteSurplusReceiptsLocked()
+                try execute("COMMIT;")
+            } catch {
+                do { try rollbackIfActiveLocked() } catch { isStoreFailed = true }
+                Logger.storage.error("Browser receipt cleanup failed: \(error.localizedDescription, privacy: .public)")
+            }
+        }
 
         currentOpenPeriodId = try query("SELECT period_id FROM periods WHERE state = 'open' ORDER BY created_at_ms DESC LIMIT 1") { stmt in
                 let rc = try stepChecked(stmt)
@@ -1165,17 +1198,6 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             }
             heldPayloadBytes = payloadBytes
 
-            var dedupBytes = 0
-            try query("SELECT generation, inst, batch_id, period_id, reason, class FROM receipts") { stmt in
-                while true {
-                    let rc = try stepChecked(stmt)
-                    if rc == SQLITE_DONE { break }
-                    guard rc == SQLITE_ROW else { throw BrowserIntakeStoreError.localIO }
-                    dedupBytes += (0..<6).reduce(0) { $0 + Int(sqlite3_column_bytes(stmt, Int32($1))) }
-                }
-            }
-            heldDedupBytes = dedupBytes
-
             earliestHeldMs = try query("SELECT MIN(accepted_at_ms) FROM receipts r JOIN periods p ON r.period_id = p.period_id WHERE p.state IN ('open', 'finalized', 'delivered', 'removed') AND p.cleanup_durable = 0 AND r.accepted_at_ms IS NOT NULL") { stmt in
                 guard try stepChecked(stmt) == SQLITE_ROW else { throw BrowserIntakeStoreError.localIO }
                 return sqlite3_column_type(stmt, 0) == SQLITE_NULL ? 0 : UInt64(sqlite3_column_int64(stmt, 0))
@@ -1193,7 +1215,6 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         } catch {
             isStoreFailed = true
             heldPayloadBytes = Int.max
-            heldDedupBytes = Int.max
         }
     }
 
@@ -2162,7 +2183,6 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         try fileHandle.close()
 
         heldPayloadBytes += batchBytesData.count
-        heldDedupBytes += newDedupBytes
         if earliestHeldMs == 0 || durableNowMs < earliestHeldMs {
             earliestHeldMs = durableNowMs
         }
@@ -2574,6 +2594,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
                         guard try stepChecked(stmt) == SQLITE_DONE else { throw BrowserIntakeStoreError.localIO }
                     }
                 }
+                try deleteSurplusReceiptsLocked()
                 try execute("COMMIT;")
             }
             let reclaimedDirs = try reclaimEmptyUnreferencedPeriodDirectories()
@@ -2583,6 +2604,33 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         } catch {
             try? rollbackIfActiveLocked()
             Logger.storage.error("Browser spool completed-period cleanup failed: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    /// Drops receipts no repeat can need: their period is finished, the contract's retention has
+    /// passed, and their install has enough newer ones. A finished period has no row left, or was
+    /// discarded, which is only recorded once its pages are gone. Most receipts name periods deleted
+    /// long ago, so this starts from the receipts.
+    private func deleteSurplusReceiptsLocked() throws {
+        let retention = projection.policy.acceptedRetentionMs
+        guard storedFloorMs > retention else { return }
+        let installs = try query("SELECT COUNT(DISTINCT inst) FROM receipts") { stmt in
+            guard try stepChecked(stmt) == SQLITE_ROW else { throw BrowserIntakeStoreError.localIO }
+            return Int(sqlite3_column_int64(stmt, 0))
+        }
+        let kept = max(1, min(Self.receiptsKeptPerInstall, Self.receiptsKeptInAll / max(1, installs)))
+        try query("""
+            DELETE FROM receipts WHERE rowid IN (
+              SELECT r.id FROM (
+                SELECT rowid AS id, period_id, accepted_at_ms,
+                       ROW_NUMBER() OVER (PARTITION BY inst ORDER BY rowid DESC) AS newest
+                FROM receipts) r
+              WHERE r.newest > ? AND r.accepted_at_ms < ?
+                AND NOT EXISTS (SELECT 1 FROM periods p WHERE p.period_id = r.period_id AND p.state <> 'discarded'))
+            """) { stmt in
+            try bindInt64Checked(stmt, 1, Int64(kept))
+            try bindInt64Checked(stmt, 2, Int64(storedFloorMs - retention))
+            guard try stepChecked(stmt) == SQLITE_DONE else { throw BrowserIntakeStoreError.localIO }
         }
     }
 
