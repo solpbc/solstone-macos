@@ -45,6 +45,7 @@ public struct UpdatesTabView: View {
             Text(copy.privacyFootnote)
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
 
             #if DEBUG
             Divider()
@@ -68,29 +69,33 @@ public struct UpdatesTabView: View {
     }
 
     private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(copy.appHeader(version: appVersion))
-                    .font(.title3)
-                    .fontWeight(.semibold)
+        UpdatesHeaderLayout {
+            Text(copy.appHeader(version: appVersion))
+                .font(.title3)
+                .fontWeight(.semibold)
+                .fixedSize(horizontal: false, vertical: true)
 
-                // Only tick relative time when a check has occurred; 30 s matches minute granularity.
-                if controller.lastCheckedAt != nil {
-                    TimelineView(.periodic(from: .now, by: 30.0)) { context in
-                        Text(lastCheckedSubtitle(now: context.date))
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                } else {
-                    Text(copy.lastCheckedNever)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            Spacer()
+            headerSubtitle
 
             headerTrailing
+        }
+    }
+
+    @ViewBuilder
+    private var headerSubtitle: some View {
+        // Only tick relative time when a check has occurred; 30 s matches minute granularity.
+        if controller.lastCheckedAt != nil {
+            TimelineView(.periodic(from: .now, by: 30.0)) { context in
+                Text(lastCheckedSubtitle(now: context.date))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        } else {
+            Text(copy.lastCheckedNever)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -376,20 +381,25 @@ public struct UpdatesTabView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(alignment)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private var autoUpdateGroupBox: some View {
         GroupBox(label: Text(copy.autoUpdateGroupTitle).font(.headline)) {
             VStack(alignment: .leading, spacing: 12) {
-                Toggle(copy.autoCheckToggleLabel, isOn: $controller.automaticChecksEnabled)
-                    .accessibilityIdentifier(UpdatesAXID.automaticChecks)
+                Toggle(isOn: $controller.automaticChecksEnabled) {
+                    Text(copy.autoCheckToggleLabel)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityIdentifier(UpdatesAXID.automaticChecks)
 
                 if !controller.automaticChecksEnabled {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(copy.automaticChecksOff)
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
                         Button(copy.actionEnableAutomaticChecks) {
                             controller.automaticChecksEnabled = true
                         }
@@ -409,8 +419,11 @@ public struct UpdatesTabView: View {
                     value: frequencyBinding.wrappedValue.rawValue
                 )
 
-                Toggle(copy.autoDownloadToggleLabel, isOn: $controller.automaticDownloadsEnabled)
-                    .accessibilityIdentifier(UpdatesAXID.automaticDownloads)
+                Toggle(isOn: $controller.automaticDownloadsEnabled) {
+                    Text(copy.autoDownloadToggleLabel)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityIdentifier(UpdatesAXID.automaticDownloads)
             }
             .padding(.vertical, 4)
         }
@@ -459,9 +472,11 @@ public struct UpdatesTabView: View {
             Text(title)
                 .font(.title3)
                 .fontWeight(.semibold)
+                .fixedSize(horizontal: false, vertical: true)
 
             Text(subtitle)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -570,6 +585,107 @@ public struct UpdatesTabView: View {
             Button(title, action: action)
                 .disabled(disabled)
         }
+    }
+}
+
+private struct UpdatesHeaderLayout: Layout {
+    var horizontalSpacing: CGFloat = 12
+    var verticalSpacing: CGFloat = 4
+    var stackedSpacing: CGFloat = 8
+    var minimumLeadingWidth: CGFloat = 140
+
+    func sizeThatFits(
+        proposal: ProposedViewSize,
+        subviews: Subviews,
+        cache: inout ()
+    ) -> CGSize {
+        guard subviews.count == 3 else { return .zero }
+        let availableWidth = proposal.width ?? .infinity
+        let title = subviews[0]
+        let subtitle = subviews[1]
+        let trailing = subviews[2]
+
+        if shouldStack(availableWidth: availableWidth, title: title, trailing: trailing) {
+            let childProposal = ProposedViewSize(width: availableWidth.isFinite ? availableWidth : nil, height: nil)
+            let titleSize = title.sizeThatFits(childProposal)
+            let subtitleSize = subtitle.sizeThatFits(childProposal)
+            let trailingSize = trailing.sizeThatFits(childProposal)
+            let width = availableWidth.isFinite
+                ? availableWidth
+                : max(titleSize.width, subtitleSize.width, trailingSize.width)
+            let height = titleSize.height + verticalSpacing + subtitleSize.height + stackedSpacing + trailingSize.height
+            return CGSize(width: width, height: height)
+        }
+
+        let maxTrailingWidth = availableWidth.isFinite ? availableWidth * 0.46 : nil
+        let trailingSize = trailing.sizeThatFits(ProposedViewSize(width: maxTrailingWidth, height: nil))
+        let leadingWidth = availableWidth.isFinite ? max(0, availableWidth - horizontalSpacing - trailingSize.width) : nil
+        let leadingProposal = ProposedViewSize(width: leadingWidth, height: nil)
+        let titleSize = title.sizeThatFits(leadingProposal)
+        let subtitleSize = subtitle.sizeThatFits(leadingProposal)
+        let leadingHeight = titleSize.height + verticalSpacing + subtitleSize.height
+        let width = availableWidth.isFinite
+            ? availableWidth
+            : max(titleSize.width, subtitleSize.width) + horizontalSpacing + trailingSize.width
+        return CGSize(width: width, height: max(leadingHeight, trailingSize.height))
+    }
+
+    func placeSubviews(
+        in bounds: CGRect,
+        proposal: ProposedViewSize,
+        subviews: Subviews,
+        cache: inout ()
+    ) {
+        guard subviews.count == 3 else { return }
+        let title = subviews[0]
+        let subtitle = subviews[1]
+        let trailing = subviews[2]
+
+        if shouldStack(availableWidth: bounds.width, title: title, trailing: trailing) {
+            let fullProposal = ProposedViewSize(width: bounds.width, height: nil)
+            let titleSize = title.sizeThatFits(fullProposal)
+            let subtitleSize = subtitle.sizeThatFits(fullProposal)
+            let trailingSize = trailing.sizeThatFits(fullProposal)
+
+            var y = bounds.minY
+            title.place(at: CGPoint(x: bounds.minX, y: y), proposal: fullProposal)
+            y += titleSize.height + verticalSpacing
+            subtitle.place(at: CGPoint(x: bounds.minX, y: y), proposal: fullProposal)
+            y += subtitleSize.height + stackedSpacing
+            trailing.place(
+                at: CGPoint(x: bounds.minX, y: y),
+                proposal: ProposedViewSize(width: trailingSize.width, height: trailingSize.height)
+            )
+            return
+        }
+
+        let maxTrailingWidth = bounds.width * 0.46
+        let trailingSize = trailing.sizeThatFits(ProposedViewSize(width: maxTrailingWidth, height: nil))
+        let leadingWidth = max(0, bounds.width - horizontalSpacing - trailingSize.width)
+        let leadingProposal = ProposedViewSize(width: leadingWidth, height: nil)
+        let titleSize = title.sizeThatFits(leadingProposal)
+
+        title.place(at: CGPoint(x: bounds.minX, y: bounds.minY), proposal: leadingProposal)
+        subtitle.place(
+            at: CGPoint(x: bounds.minX, y: bounds.minY + titleSize.height + verticalSpacing),
+            proposal: leadingProposal
+        )
+        trailing.place(
+            at: CGPoint(x: bounds.maxX - trailingSize.width, y: bounds.minY),
+            proposal: ProposedViewSize(width: trailingSize.width, height: trailingSize.height)
+        )
+    }
+
+    private func shouldStack(
+        availableWidth: CGFloat,
+        title: LayoutSubview,
+        trailing: LayoutSubview
+    ) -> Bool {
+        guard availableWidth.isFinite else { return false }
+        let titleIdeal = title.sizeThatFits(.unspecified).width
+        let trailingWidth = trailing.sizeThatFits(ProposedViewSize(width: availableWidth * 0.46, height: nil)).width
+        let remaining = availableWidth - horizontalSpacing - trailingWidth
+        return remaining < max(titleIdeal, minimumLeadingWidth)
     }
 }
 
