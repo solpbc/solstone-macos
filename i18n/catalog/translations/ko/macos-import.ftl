@@ -22,7 +22,7 @@ macos.about.sourcecodeongithub = github의 소스 코드
 
 macos.aboutpresentation.journalversionunknown = 저널 버전을 알 수 없음
 
-macos.agents.automationwarning = 직접 입력하는 세션에만 사용하세요. 여기에서 다른 도구가 { $agent } 세션을 조작하거나 감싸서 실행한다면 사용하지 마세요. 자동으로 입력된 내용도 직접 입력한 내용과 똑같아 보이기 때문입니다.
+macos.agents.automationwarning = 직접 입력하는 세션에만 사용하세요. 여기에서 다른 도구가 { $agent }의 실행을 제어하거나 래핑한다면 사용하지 마세요. 자동으로 입력된 내용도 직접 입력한 내용과 똑같아 보이기 때문입니다.
 
 macos.agents.checking = 세션 확인 중…
 
@@ -30,9 +30,9 @@ macos.agents.checkingdetail = { $agent } 세션을 확인하는 중…
 
 macos.agents.choicehelper = "계속 켜 두기"를 선택하면 기존 기록이 내 저널에 들어가고, 새 세션을 위해 소스가 계속 켜져 있습니다. "한 번만 가져오기"를 선택하면 기존 기록을 한 번 가져오고 소스는 꺼진 상태로 유지됩니다.
 
-macos.agents.claudecode.takesin = solstone 앱은 Claude Code에 입력한 내용을 그 직전의 답변과 함께 받고, 세션이 30분 동안 조용하면 그 세션의 마지막 답변도 받습니다. 이 모든 것은 내 저널에 들어갑니다. 도구 출력과 비대화형 세션 또는 SDK 세션은 제외됩니다. Claude Code가 보관하는 대화 기록보다 오래된 프롬프트는 답변 없이 들어옵니다.
+macos.agents.claudecode.takesin = solstone 앱은 Claude Code에 입력한 내용을 그 직전의 답변과 함께 받고, 세션에 30분 동안 활동이 없으면 그 세션의 마지막 답변도 받습니다. 이 모든 것은 내 저널에 들어갑니다. 도구 출력과 비대화형 세션 또는 SDK 세션은 제외됩니다. Claude Code가 보관하는 대화 기록보다 오래된 프롬프트는 답변 없이 들어옵니다.
 
-macos.agents.codex.takesin = solstone 앱은 Codex에 입력한 내용을 그 직전의 답변과 함께 받고, 세션이 30분 동안 조용하면 그 세션의 마지막 답변도 받습니다. 이 모든 것은 내 저널에 들어갑니다. 도구 출력과 비대화형 세션 또는 SDK 세션은 제외됩니다.
+macos.agents.codex.takesin = solstone 앱은 Codex에 입력한 내용을 그 직전의 답변과 함께 받고, 세션에 30분 동안 활동이 없으면 그 세션의 마지막 답변도 받습니다. 이 모든 것은 내 저널에 들어갑니다. 도구 출력과 비대화형 세션 또는 SDK 세션은 제외됩니다.
 
 macos.agents.importing = 기록 가져오는 중…
 
@@ -62,7 +62,7 @@ macos.app.allgoodonsyncedto = 모두 정상 · 켜짐, { $journalslot }에 동�
 
 macos.app.cantreachyourjournalrightnow = 지금 내 저널에 연결할 수 없습니다
 
-macos.app.cantsyncovertheinternetyet = 아직 인터넷을 통해 동기화할 수 없음
+macos.app.cantsyncovertheinternetyet = 아직 인터넷을 통해 동기화할 수 없습니다
 
 macos.app.catchingupcount = { $count ->
    *[other] 밀린 작업 처리 중 · 구간 { $count }개 중 { $checked }개 확인
@@ -72,7 +72,7 @@ macos.app.catchingupretryinganupload = 밀린 작업 처리 중 · 업로드 다
 
 macos.app.catchingupsendingthelatest = 밀린 작업 처리 중 · 최신 항목 보내는 중
 
-macos.app.connectionunavailable = 연결 정보 없음
+macos.app.connectionunavailable = 연결을 사용할 수 없음
 
 macos.app.couldntaddthistoyourjournal = 내 저널에 추가하지 못했습니다
 
@@ -588,9 +588,9 @@ macos.desktopimportpage.discovery.confirmbtnsendentire = 전체 파일 보내기
 
 macos.desktopimportpage.discovery.confirmdestination = 보낼 곳
 
-macos.desktopimportpage.discovery.confirmhealthsized = 가져오기 처리를 위해 { $size } 파일 전체가 내 저널로 전송됩니다. 무엇이든 추가하기 전에 미리 보고 확인할 수 있도록 내 저널이 파일을 한 시간 동안 보관하며, 실행이 끝나면 업로드한 사본을 자동으로 삭제합니다.
+macos.desktopimportpage.discovery.confirmhealthsized = 가져오기 처리를 위해 { $size } 파일 전체가 내 저널로 전송됩니다. 항목을 추가하기 전에 미리 보고 확인할 수 있도록 내 저널이 파일을 한 시간 동안 보관하며, 실행이 끝나면 업로드한 사본을 자동으로 삭제합니다.
 
-macos.desktopimportpage.discovery.confirmhealthunsized = 가져오기 처리를 위해 파일 전체가 내 저널로 전송됩니다. 무엇이든 추가하기 전에 미리 보고 확인할 수 있도록 내 저널이 파일을 한 시간 동안 보관하며, 실행이 끝나면 업로드한 사본을 자동으로 삭제합니다.
+macos.desktopimportpage.discovery.confirmhealthunsized = 가져오기 처리를 위해 파일 전체가 내 저널로 전송됩니다. 항목을 추가하기 전에 미리 보고 확인할 수 있도록 내 저널이 파일을 한 시간 동안 보관하며, 실행이 끝나면 업로드한 사본을 자동으로 삭제합니다.
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = 가져오기 처리를 위해 이 mac이 이 폴더에 있는 항목, 사진, 오디오를 내보내기 파일 하나로 묶어 내 저널로 보내며, 필요하면 사진을 변환합니다. 내 저널은 파일을 확인하고, 가져오기가 끝나면 업로드한 사본을 자동으로 삭제합니다.
 
@@ -793,7 +793,7 @@ macos.desktopimportpage.discovery.scopemanual = 내 저널이 가져올 수 있�
 macos.desktopimportpage.discovery.skippedbody = solstone 앱은 아무것도 저절로 다운로드되지 않도록 클라우드 자리 표시자를 건너뜁니다. 진행 중인 다운로드, 링크, 숨겨진 항목, 암호화되었거나 읽을 수 없는 ZIP 파일, 목록 한도를 넘는 압축 파일도 건너뛰며, 매우 큰 폴더에서 확인 한도에 도달하면 나머지 항목도 건너뜁니다.
 
 macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
-   *[other] { $folder } 폴더에서 확인할 수 없는 항목 { $count }개를 건너뛰었습니다.
+   *[other] { $folder } 폴더에서 확인하지 못한 항목 { $count }개를 건너뛰었습니다.
 }
 
 macos.desktopimportpage.discovery.skippedlimit = { $folder } 폴더의 일부 항목을 확인하지 못했습니다.
