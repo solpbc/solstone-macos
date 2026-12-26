@@ -391,11 +391,12 @@ terminal-helper:
 APP_ICON_BUILD := .build/app-icon
 
 .PHONY: app-icon
+# Full paths: actool's helper process can outlive a build and run in another one's directory.
 app-icon:
 	@rm -rf "$(APP_ICON_BUILD)" && mkdir -p "$(APP_ICON_BUILD)"
-	@xcrun actool assets/AppIcon.icon --compile "$(APP_ICON_BUILD)" --app-icon AppIcon \
+	@xcrun actool "$(CURDIR)/assets/AppIcon.icon" --compile "$(CURDIR)/$(APP_ICON_BUILD)" --app-icon AppIcon \
 		--platform macosx --minimum-deployment-target 15.0 --errors --warnings \
-		--output-format human-readable-text --output-partial-info-plist "$(APP_ICON_BUILD)/partial.plist"
+		--output-format human-readable-text --output-partial-info-plist "$(CURDIR)/$(APP_ICON_BUILD)/partial.plist"
 	@xcrun assetutil --info "$(APP_ICON_BUILD)/Assets.car" > "$(APP_ICON_BUILD)/assets.json"
 	@grep -q IconImageStack "$(APP_ICON_BUILD)/assets.json" || { echo "error: actool did not produce a layered AppIcon" >&2; exit 1; }
 
