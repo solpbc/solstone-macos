@@ -1269,12 +1269,43 @@ func deckUploadPhase(_ status: UploadCoordinator.Status) -> DeckUploadPhase {
 
 // MARK: - small pieces
 
-/// The greeting bands every solstone app shares.
-func deckGreeting(forHour hour: Int) -> String {
-    switch hour {
-    case 5...11: return MacStrings.macos_desktopshellmodel_goodmorning()
-    case 12...16: return MacStrings.macos_desktopshellmodel_goodafternoon()
-    default: return MacStrings.macos_desktopshellmodel_goodevening()
+enum DeckGreetingBand: Equatable {
+    case morning
+    case afternoon
+    case lateAfternoon
+    case evening
+}
+
+func isIndonesianCatalogLanguage(_ language: String) -> Bool {
+    let primary = language
+        .trimmingCharacters(in: .whitespacesAndNewlines)
+        .lowercased()
+        .replacingOccurrences(of: "_", with: "-")
+        .split(separator: "-")
+        .first
+    return primary == "id" || primary == "in"
+}
+
+func deckGreetingBand(forHour hour: Int, language: String = MacStrings.language) -> DeckGreetingBand {
+    if (5...11).contains(hour) { return .morning }
+    if isIndonesianCatalogLanguage(language) {
+        switch hour {
+        case 12...14: return .afternoon
+        case 15...17: return .lateAfternoon
+        default: return .evening
+        }
+    }
+    if (12...16).contains(hour) { return .afternoon }
+    return .evening
+}
+
+/// The greeting bands every solstone app shares (with Indonesian's four dayparts).
+func deckGreeting(forHour hour: Int, language: String = MacStrings.language) -> String {
+    switch deckGreetingBand(forHour: hour, language: language) {
+    case .morning: return MacStrings.macos_desktopshellmodel_goodmorning()
+    case .afternoon: return MacStrings.macos_desktopshellmodel_goodafternoon()
+    case .lateAfternoon: return MacStrings.macos_desktopshellmodel_goodlateafternoon()
+    case .evening: return MacStrings.macos_desktopshellmodel_goodevening()
     }
 }
 

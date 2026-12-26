@@ -736,7 +736,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = వేచి ఉన్న బ�
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = పేజీలను వదలండి
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = పంపడానికి ఇంకా వేచి ఉన్న బ్రౌజర్ పేజీలు ఈ పరికరం నుండి తీసివేయబడతాయి.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = మీ జర్నల్‌లోకి వెళ్ళడానికి ఇంకా వేచి ఉన్న బ్రౌజర్ పేజీలు ఈ పరికరం నుండి తొలగించబడతాయి.
 
 macos.desktop.shared.copy.sourcesbrowserheld = కొత్త బ్రౌజర్ పేజీలు ఇప్పుడు స్వీకరించబడడం లేదు.
 
@@ -1036,9 +1036,9 @@ macos.desktopstatuspane.nothingwaitingtosync = సింక్ కోసం వ�
 
 macos.desktopstatuspane.onthisdevice = ఈ పరికరంలో
 
-macos.desktopstatuspane.remove = { $slot0 }{ $value0 } తీసివేయాలా?
+macos.desktopstatuspane.remove = { $value0 }{ $slot0 }తొలగించాలా?
 
-macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = ఇది ఈ పరికరంలోని కాపీని తీసివేస్తుంది, కాబట్టి మీ జర్నల్ స్వీకరించనిది దానికి చేరదు.
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = ఇది ఈ పరికరంలోని కాపీని తొలగిస్తుంది, కాబట్టి మీ జర్నల్ స్వీకరించనిది దానికి చేరదు.
 
 macos.desktopstatuspane.waitingtosync = సింక్ కోసం వేచి ఉంది
 
@@ -3835,7 +3835,7 @@ macos.desktopimportpage.discovery.neverchecked = ఇంకా తనిఖీ �
 macos.desktopshellmodel.syncblocked = మీ జర్నల్ ప్రస్తుతం కొత్త అంశాలను స్వీకరించడం లేదు
 macos.desktopstatuspane.cantcheckwaiting = ఈ పరికరంలో ఏవి వేచి ఉన్నాయో ప్రస్తుతం తనిఖీ చేయడం సాధ్యం కాదు
 macos.desktopstatuspane.status = స్థితి
-macos.desktopstatuspane.unwrittenremovefailed = ఈ పరికరం నుండి ఈ కాపీని తీసివేయడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.
+macos.desktopstatuspane.unwrittenremovefailed = ఈ పరికరం నుండి ఈ కాపీని తొలగించడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.
 macos.desktopstatuspane.waitingonthisdevice = ఈ పరికరంలో వేచి ఉన్నాయి
 macos.folders.repointfailed = ఆ ఫోల్డర్‌కు మారడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.
 macos.local.doorcreate = జర్నల్‌ను సెటప్ చేయండి
@@ -4033,3 +4033,9 @@ macos.folders.overlapheading.screenshots = ఈ ఫోల్డర్ మీ స�
 macos.updatescopy.journalunavailablewhileapprestarts = { $name } యాప్ రీస్టార్ట్ అవుతున్నప్పుడు మీ జర్నల్ అందుబాటులో ఉండదు.
 
 macos.copy.pairingjournalupdate = ఈ mac ఇంకా పెయిర్ అయి ఉంది. మీ జర్నల్ నడుస్తున్న కంప్యూటర్‌లో దాన్ని అప్‌డేట్ చేయండి. తర్వాత మీ జర్నల్ నెట్‌వర్క్ వీక్షణను తెరిచి, ప్రైవేట్ నెట్‌వర్క్ ఆన్‌లో ఉందని సరిచూడండి.
+
+macos.desktopstatuspane.delete = తొలగించండి
+
+macos.accessibility.deleteitem = { $name } తొలగించండి
+
+macos.desktopshellmodel.goodlateafternoon = శుభ మధ్యాహ్నం

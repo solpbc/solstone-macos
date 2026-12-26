@@ -794,13 +794,13 @@ macos.desktopstatuspane.nothingwaitingtosync = nada aguardando sincronizar
 
 macos.desktopstatuspane.onthisdevice = neste dispositivo
 
-macos.desktopstatuspane.remove = remover{ $slot0 }{ $value0 }?
+macos.desktopstatuspane.remove = excluir{ $slot0 }{ $value0 }?
 
 macos.desktopstatuspane.status = estado
 
-macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = isto remove a cópia neste dispositivo, então o que o seu diário não recebeu não vai chegar a ele.
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = isto exclui a cópia neste dispositivo, então o que o seu diário não recebeu não vai chegar lá.
 
-macos.desktopstatuspane.unwrittenremovefailed = não foi possível remover esta cópia deste dispositivo. tente novamente.
+macos.desktopstatuspane.unwrittenremovefailed = não foi possível excluir esta cópia deste dispositivo. tente novamente.
 
 macos.desktopstatuspane.waitingonthisdevice = aguardando neste dispositivo
 
@@ -2247,3 +2247,9 @@ macos.folders.overlapheading.obsidian = esta pasta se sobrepõe ao seu cofre do 
 macos.folders.overlapheading.screenshots = esta pasta se sobrepõe à sua pasta de capturas de tela ({ $name }).
 
 macos.copy.pairingjournalupdate = este mac continua pareado. atualize seu diário no computador em que ele roda. depois, abra a página de rede no seu diário e verifique se a rede privada está ativada.
+
+macos.desktopstatuspane.delete = excluir
+
+macos.accessibility.deleteitem = excluir { $name }
+
+macos.desktopshellmodel.goodlateafternoon = boa tarde

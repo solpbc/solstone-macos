@@ -753,7 +753,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = discard waiting browser pages
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = discard pages
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = browser pages still waiting to be sent will be removed from this device.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = browser pages still waiting to go into your journal will be deleted from this device.
 
 macos.desktop.shared.copy.sourcesbrowserheld = new browser pages aren't being taken in right now.
 
@@ -1082,9 +1082,9 @@ macos.desktopstatuspane.nothingwaitingtosync = nothing waiting to sync
 
 macos.desktopstatuspane.onthisdevice = on this device
 
-macos.desktopstatuspane.remove = remove{ $slot0 }{ $value0 }?
+macos.desktopstatuspane.remove = delete{ $slot0 }{ $value0 }?
 
-macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = this removes the copy on this device, so what your journal didn't take won't reach it.
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = this deletes the copy on this device, so what your journal didn't take won't reach it.
 
 macos.desktopstatuspane.waitingtosync = waiting to sync
 
@@ -4095,7 +4095,7 @@ macos.desktopstatuspane.cantcheckwaiting = can't check what's waiting on this de
 
 macos.desktopstatuspane.status = status
 
-macos.desktopstatuspane.unwrittenremovefailed = couldn't remove this copy from this device. try again.
+macos.desktopstatuspane.unwrittenremovefailed = couldn't delete this copy from this device. try again.
 
 macos.desktopstatuspane.waitingonthisdevice = waiting on this device
 
@@ -4140,3 +4140,9 @@ macos.terminal.reason.unknown = reason unavailable
 macos.journalauth.callback.received = you can close this tab and return to your journal to see the result.
 
 macos.journalauth.callback.rejected = this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there.
+
+macos.desktopstatuspane.delete = delete
+
+macos.accessibility.deleteitem = delete { $name }
+
+macos.desktopshellmodel.goodlateafternoon = good afternoon

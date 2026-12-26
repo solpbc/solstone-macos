@@ -2097,3 +2097,9 @@ macos.webtile.menu.manage = 타일 페이지에서 관리
 macos.webtile.menu.reload = 타일 새로 고침
 
 macos.webtile.offline = 지금은 내 저널에 연결할 수 없습니다. 이 타일을 열려면 다시 연결하세요.
+
+macos.desktopstatuspane.delete = 삭제
+
+macos.accessibility.deleteitem = { $name } 삭제
+
+macos.desktopshellmodel.goodlateafternoon = 안녕하세요

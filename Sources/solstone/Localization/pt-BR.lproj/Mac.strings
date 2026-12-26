@@ -16,6 +16,8 @@
 	<string>código-fonte no github</string>
 	<key>m6d61636f732e61626f757470726573656e746174696f6e2e6a6f75726e616c76657273696f6e756e6b6e6f776e</key>
 	<string>versão do diário desconhecida</string>
+	<key>m6d61636f732e6163636573736962696c6974792e64656c6574656974656d</key>
+	<string>excluir ⁨%1$@⁩</string>
 	<key>m6d61636f732e6163636573736962696c6974792e7072697661746577696e646f77736b657074</key>
 	<string>janelas privadas no Safari, no Chrome, no Edge e no Brave ficam de fora do seu diário</string>
 	<key>m6d61636f732e6163636573736962696c6974792e7072697661746577696e646f77736e6f74776f726b696e67</key>
@@ -965,7 +967,7 @@
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264636f6d6d6974</key>
 	<string>descartar páginas</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264636f6e6669726d</key>
-	<string>as páginas do navegador que ainda estão aguardando envio serão removidas deste dispositivo.</string>
+	<string>as páginas do navegador que ainda aguardam ir para o seu diário serão excluídas deste dispositivo.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657268656c64</key>
 	<string>páginas novas do navegador não estão sendo recebidas agora.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f777365727061676573</key>
@@ -1850,6 +1852,8 @@
 	<string>boa tarde</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646576656e696e67</key>
 	<string>boa noite</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646c61746561667465726e6f6f6e</key>
+	<string>boa tarde</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646d6f726e696e67</key>
 	<string>bom dia</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6c6573737468616e616d696e757465</key>
@@ -1946,6 +1950,8 @@
 	<string>conectando…</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e636f6e6e656374696f6e</key>
 	<string>conexão</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e64656c657465</key>
+	<string>excluir</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e65766572797468696e676973696e796f7572</key>
 	<string>tudo está no seu diário</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e6e6f7468696e6777616974696e67746f73796e63</key>
@@ -1953,13 +1959,13 @@
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e6f6e74686973646576696365</key>
 	<string>neste dispositivo</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e72656d6f7665</key>
-	<string>remover ⁨%1$@⁩?</string>
+	<string>excluir ⁨%1$@⁩?</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e737461747573</key>
 	<string>estado</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e7468697372656d6f766573746865636f70796f6e74686973646576696365736f77686174796f75726a6f75726e</key>
-	<string>isto remove a cópia neste dispositivo, então o que o seu diário não recebeu não vai chegar a ele.</string>
+	<string>isto exclui a cópia neste dispositivo, então o que o seu diário não recebeu não vai chegar lá.</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e756e7772697474656e72656d6f76656661696c6564</key>
-	<string>não foi possível remover esta cópia deste dispositivo. tente novamente.</string>
+	<string>não foi possível excluir esta cópia deste dispositivo. tente novamente.</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e676f6e74686973646576696365</key>
 	<string>aguardando neste dispositivo</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e67746f73796e63</key>

@@ -372,7 +372,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = buang halaman browser yang men
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = buang halaman
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = halaman browser yang masih menunggu dikirim akan dikeluarkan dari perangkat ini.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = halaman browser yang masih menunggu masuk ke jurnal Anda akan dihapus dari perangkat ini.
 
 macos.desktop.shared.copy.sourcesbrowserheld = saat ini halaman browser baru tidak diterima.
 

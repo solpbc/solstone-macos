@@ -1,0 +1,21 @@
+{
+  "description": "delete { $name }",
+  "context": "Accessibility label for deleting an unwritten local copy in Sources/solstone/DesktopStatusPane.swift. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "55a2382df9e02349e1a1b48248dcaf89e2a7939fff812a5a47ef88156b41d9bf",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,6 +1,6 @@
 {
-  "description": "browser pages still waiting to be sent will be removed from this device.",
-  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift. The same sentence is on Windows as windows.desktop.shared.copy.sourcesbrowserdiscardconfirm. Keep the two translations consistent.",
+  "description": "browser pages still waiting to go into your journal will be deleted from this device.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift. Sibling on Windows: windows.desktop.shared.copy.sourcesbrowserdiscardconfirm, Linux: linux.window.browserdiscardconfirm.",
   "surfaces": [
     "copy"
   ],
@@ -9,8 +9,8 @@
   ],
   "arguments": [],
   "format_intent": "text",
-  "max_length": 72,
-  "source_revision": "7d15368c25b28e7cda98a3154b504f1f55c97479ed6c724734cc5056a9e541a9",
+  "max_length": 136,
+  "source_revision": "1c0f594b4c165a2aeb2c75de520a9dd473b485c1817f6edc3f86c452f431e28e",
   "risk": "routine",
   "auto_merge": true
 }

@@ -944,7 +944,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = wartende Browserseiten verwerf
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = Seiten verwerfen
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = Browserseiten, die noch auf den Versand warten, werden von diesem Gerät entfernt.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = Browserseiten, die noch darauf warten, in dein Journal zu gehen, werden von diesem Gerät gelöscht.
 
 macos.desktop.shared.copy.sourcesbrowserheld = neue Browserseiten werden gerade nicht entgegengenommen.
 
@@ -1423,9 +1423,9 @@ macos.desktopstatuspane.nothingwaitingtosync = nichts wartet auf den Abgleich
 
 macos.desktopstatuspane.onthisdevice = auf diesem Gerät
 
-macos.desktopstatuspane.remove = { $value0 }{ $slot0 }entfernen?
+macos.desktopstatuspane.remove = { $value0 }{ $slot0 }löschen?
 
-macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = das entfernt die Kopie auf diesem Gerät. was dein Journal noch nicht entgegengenommen hat, kommt dort nicht mehr an.
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = das löscht die Kopie auf diesem Gerät. was dein Journal noch nicht entgegengenommen hat, kommt dort nicht mehr an.
 
 macos.desktopstatuspane.waitingtosync = wartet auf den Abgleich
 
@@ -3817,7 +3817,7 @@ macos.desktopimportpage.discovery.neverchecked = noch nicht geprüft
 macos.desktopshellmodel.syncblocked = dein Journal nimmt gerade keine neuen Elemente entgegen
 macos.desktopstatuspane.cantcheckwaiting = gerade kann nicht geprüft werden, was auf diesem Gerät wartet
 macos.desktopstatuspane.status = Status
-macos.desktopstatuspane.unwrittenremovefailed = diese Kopie konnte nicht von diesem Gerät entfernt werden. versuch es noch einmal.
+macos.desktopstatuspane.unwrittenremovefailed = diese Kopie konnte nicht von diesem Gerät gelöscht werden. versuch es noch einmal.
 macos.desktopstatuspane.waitingonthisdevice = wartet auf diesem Gerät
 macos.folders.repointfailed = zu diesem Ordner konnte nicht gewechselt werden. versuch es noch einmal.
 macos.local.doorcreate = Journal einrichten
@@ -4015,3 +4015,9 @@ macos.folders.overlapheading.screenshots = dieser Ordner überschneidet sich mit
 macos.updatescopy.journalunavailablewhileapprestarts = dein Journal wird nicht verfügbar sein, während die App { $name } neu startet.
 
 macos.copy.pairingjournalupdate = dieser Mac ist noch gekoppelt. aktualisiere dein Journal auf dem Computer, auf dem es läuft. öffne im Journal die Ansicht Netzwerk und prüfe, ob privates Netzwerk an ist.
+
+macos.desktopstatuspane.delete = löschen
+
+macos.accessibility.deleteitem = { $name } löschen
+
+macos.desktopshellmodel.goodlateafternoon = guten Tag

@@ -1,0 +1,16 @@
+{
+  "description": "delete",
+  "context": "Shown by Sources/solstone/DesktopStatusPane.swift. Button and destructive confirm button to permanently delete an unwritten local copy from this Mac. Distinct from import-list 'remove' (macos.desktopimportpage.remove), where the owner's original file stays intact.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "0f56f5bbdaba9fb6acf87bbee442ac7e1f04ae5e46c7de333d33f550e9ee0c23",
+  "risk": "routine",
+  "auto_merge": true
+}

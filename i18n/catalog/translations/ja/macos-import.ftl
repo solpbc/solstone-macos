@@ -372,7 +372,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = 待機中のブラウザのペ
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = ページを破棄
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = まだ送信待ちのブラウザのページは、このデバイスから削除されます。
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = まだジャーナルに入るのを待っているブラウザのページは、このデバイスから削除されます。
 
 macos.desktop.shared.copy.sourcesbrowserheld = 現在、ブラウザの新しいページは受け取っていません。
 

@@ -89,6 +89,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_accessibility_deleteitem(_ name: String) -> String {
+        render("m6d61636f732e6163636573736962696c6974792e64656c6574656974656d", [name])
+    }
+
+    @usableFromInline
     static func macos_accessibility_removeitem(_ name: String) -> String {
         render("m6d61636f732e6163636573736962696c6974792e72656d6f76656974656d", [name])
     }
@@ -5034,6 +5039,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_desktopshellmodel_goodlateafternoon() -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646c61746561667465726e6f6f6e", [])
+    }
+
+    @usableFromInline
     static func macos_desktopshellmodel_goodevening() -> String {
         render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646576656e696e67", [])
     }
@@ -5331,6 +5341,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_desktopstatuspane_connection() -> String {
         render("m6d61636f732e6465736b746f7073746174757370616e652e636f6e6e656374696f6e", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopstatuspane_delete() -> String {
+        render("m6d61636f732e6465736b746f7073746174757370616e652e64656c657465", [])
     }
 
     @usableFromInline

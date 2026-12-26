@@ -736,7 +736,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = supprimer les pages web en att
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = supprimer les pages
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = les pages web encore en attente d’envoi seront supprimées de cet appareil.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = les pages de navigateur encore en attente d’entrer dans ton journal seront supprimées de cet appareil.
 
 macos.desktop.shared.copy.sourcesbrowserheld = l’app ne reçoit pas de nouvelles pages web pour l’instant.
 
@@ -1036,9 +1036,9 @@ macos.desktopstatuspane.nothingwaitingtosync = rien en attente de synchronisatio
 
 macos.desktopstatuspane.onthisdevice = sur cet appareil
 
-macos.desktopstatuspane.remove = retirer{ $slot0 }{ $value0 } ?
+macos.desktopstatuspane.remove = supprimer{ $slot0 }{ $value0 } ?
 
-macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = cette action retire la copie de cet appareil. ce que ton journal n’a pas reçu n’y arrivera pas.
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = cette action supprime la copie de cet appareil. ce que ton journal n’a pas reçu n’y arrivera pas.
 
 macos.desktopstatuspane.waitingtosync = en attente de synchronisation
 
@@ -3934,7 +3934,7 @@ macos.desktopimportpage.discovery.neverchecked = pas encore vérifié
 macos.desktopshellmodel.syncblocked = ton journal n’accepte pas de nouveaux éléments pour l’instant
 macos.desktopstatuspane.cantcheckwaiting = impossible de vérifier ce qui attend sur cet appareil pour l’instant
 macos.desktopstatuspane.status = état
-macos.desktopstatuspane.unwrittenremovefailed = impossible de retirer cette copie de cet appareil. réessaie.
+macos.desktopstatuspane.unwrittenremovefailed = impossible de supprimer cette copie de cet appareil. réessaie.
 macos.desktopstatuspane.waitingonthisdevice = en attente sur cet appareil
 macos.folders.repointfailed = impossible de passer à ce dossier. réessaie.
 macos.local.doorcreate = configurer un journal
@@ -4163,3 +4163,9 @@ macos.folders.overlapheading.screenshots = ce dossier chevauche ton dossier de c
 macos.updatescopy.journalunavailablewhileapprestarts = ton journal sera indisponible pendant le redémarrage de l’app { $name }.
 
 macos.copy.pairingjournalupdate = ce mac est toujours associé. mets à jour ton journal sur l’ordinateur où il fonctionne. ouvre ensuite la vue réseau de ton journal et vérifie que le réseau privé est activé.
+
+macos.desktopstatuspane.delete = supprimer
+
+macos.accessibility.deleteitem = supprimer { $name }
+
+macos.desktopshellmodel.goodlateafternoon = bonjour

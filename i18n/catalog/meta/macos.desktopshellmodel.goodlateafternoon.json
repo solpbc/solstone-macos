@@ -1,0 +1,16 @@
+{
+  "description": "Late-afternoon Home greeting for languages with four dayparts (~15:00-17:59 local time, e.g. Indonesian 'selamat sore').",
+  "context": "Shown by Sources/solstone/DesktopShellModel.swift between 15:00 and 17:59 for languages with a fourth daypart such as Indonesian ('selamat sore'). Languages with three dayparts repeat their normal afternoon greeting here and keep 12:00-16:59.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "b6ad3d68389977f2bfbcfaa60320ac6469640c9afbc2d8e59a56894e4a40f5b2",
+  "risk": "routine",
+  "auto_merge": true
+}

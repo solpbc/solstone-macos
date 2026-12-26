@@ -736,7 +736,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = 丢弃等待中的浏览器页
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = 丢弃页面
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = 仍在等待发送的浏览器页面会从这台设备上移除。
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = 仍在等待进入你的 journal 的浏览器页面会从这台设备删除。
 
 macos.desktop.shared.copy.sourcesbrowserheld = 现在不会收下新的浏览器页面。
 
@@ -1036,9 +1036,9 @@ macos.desktopstatuspane.nothingwaitingtosync = 没有等待同步的内容
 
 macos.desktopstatuspane.onthisdevice = 在这台设备上
 
-macos.desktopstatuspane.remove = 移除{ $slot0 }{ $value0 }？
+macos.desktopstatuspane.remove = 删除{ $slot0 }{ $value0 }？
 
-macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = 此操作会移除这台设备上的副本，journal 尚未收下的内容也就不会送到你的 journal。
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = 此操作会删除这台设备上的副本，journal 尚未收下的内容也就不会送到你的 journal。
 
 macos.desktopstatuspane.waitingtosync = 等待同步
 
@@ -3672,7 +3672,7 @@ macos.desktopimportpage.discovery.neverchecked = 尚未检查
 macos.desktopshellmodel.syncblocked = 你的 journal 目前不接收新内容
 macos.desktopstatuspane.cantcheckwaiting = 目前无法检查这台设备上正在等待的内容
 macos.desktopstatuspane.status = 状态
-macos.desktopstatuspane.unwrittenremovefailed = 无法从这台设备移除这份副本。重试。
+macos.desktopstatuspane.unwrittenremovefailed = 无法从这台设备删除这份副本。重试。
 macos.desktopstatuspane.waitingonthisdevice = 在这台设备上等待
 macos.folders.repointfailed = 无法切换到该文件夹。重试。
 macos.local.doorcreate = 设置 journal
@@ -3839,3 +3839,9 @@ macos.folders.overlapheading.screenshots = 此文件夹与你的截图文件夹�
 macos.updatescopy.journalunavailablewhileapprestarts = { $name } 应用重启期间，你的 journal 将不可用。
 
 macos.copy.pairingjournalupdate = 这台 mac 仍处于配对状态。在运行 journal 的电脑上更新你的 journal，然后打开 journal 的网络视图，检查专用网络是否已开启。
+
+macos.desktopstatuspane.delete = 删除
+
+macos.accessibility.deleteitem = 删除 { $name }
+
+macos.desktopshellmodel.goodlateafternoon = 下午好

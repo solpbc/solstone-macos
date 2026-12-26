@@ -324,6 +324,26 @@
       "selector": null
     },
     {
+      "id": "macos.accessibility.deleteitem",
+      "resource": "m6d61636f732e6163636573736962696c6974792e64656c6574656974656d",
+      "namespace": "macos.accessibility",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.accessibility.downloadaction",
       "resource": "m6d61636f732e6163636573736962696c6974792e646f776e6c6f6164616374696f6e",
       "namespace": "macos.accessibility",
@@ -16722,6 +16742,18 @@
       "selector": null
     },
     {
+      "id": "macos.desktopshellmodel.goodlateafternoon",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646c61746561667465726e6f6f6e",
+      "namespace": "macos.desktopshellmodel",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.desktopshellmodel.goodmorning",
       "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646d6f726e696e67",
       "namespace": "macos.desktopshellmodel",
@@ -18099,6 +18131,18 @@
     {
       "id": "macos.desktopstatuspane.connection",
       "resource": "m6d61636f732e6465736b746f7073746174757370616e652e636f6e6e656374696f6e",
+      "namespace": "macos.desktopstatuspane",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopstatuspane.delete",
+      "resource": "m6d61636f732e6465736b746f7073746174757370616e652e64656c657465",
       "namespace": "macos.desktopstatuspane",
       "owner": "macos",
       "tombstone": false,

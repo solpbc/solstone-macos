@@ -428,6 +428,57 @@ struct DesktopShellModelTests {
         #expect(deckGreeting(forHour: 12) == deckGreeting(forHour: 16))
         #expect(deckGreeting(forHour: 4) == deckGreeting(forHour: 17))
         #expect(Set([deckGreeting(forHour: 9), deckGreeting(forHour: 14), deckGreeting(forHour: 20)]).count == 3)
+
+        for loc in ["en-US", "de"] {
+            #expect(deckGreetingBand(forHour: 4, language: loc) == .evening)
+            #expect(deckGreetingBand(forHour: 5, language: loc) == .morning)
+            #expect(deckGreetingBand(forHour: 11, language: loc) == .morning)
+            #expect(deckGreetingBand(forHour: 12, language: loc) == .afternoon)
+            #expect(deckGreetingBand(forHour: 14, language: loc) == .afternoon)
+            #expect(deckGreetingBand(forHour: 15, language: loc) == .afternoon)
+            #expect(deckGreetingBand(forHour: 16, language: loc) == .afternoon)
+            #expect(deckGreetingBand(forHour: 17, language: loc) == .evening)
+            #expect(deckGreetingBand(forHour: 18, language: loc) == .evening)
+            #expect(deckGreetingBand(forHour: 23, language: loc) == .evening)
+        }
+        for loc in ["id", "id-ID", "in-ID", "id_ID"] {
+            #expect(deckGreetingBand(forHour: 4, language: loc) == .evening)
+            #expect(deckGreetingBand(forHour: 5, language: loc) == .morning)
+            #expect(deckGreetingBand(forHour: 11, language: loc) == .morning)
+            #expect(deckGreetingBand(forHour: 12, language: loc) == .afternoon)
+            #expect(deckGreetingBand(forHour: 14, language: loc) == .afternoon)
+            #expect(deckGreetingBand(forHour: 15, language: loc) == .lateAfternoon)
+            #expect(deckGreetingBand(forHour: 16, language: loc) == .lateAfternoon)
+            #expect(deckGreetingBand(forHour: 17, language: loc) == .lateAfternoon)
+            #expect(deckGreetingBand(forHour: 18, language: loc) == .evening)
+            #expect(deckGreetingBand(forHour: 23, language: loc) == .evening)
+        }
+    }
+
+    @Test func unwrittenDeleteDistinguishesFromImportRemove() throws {
+        #expect(UnwrittenCopy.delete == MacStrings.macos_desktopstatuspane_delete())
+        #expect(ImportCopy.remove == MacStrings.macos_desktopimportpage_remove())
+        #expect(UnwrittenCopy.delete != ImportCopy.remove)
+        #expect(UnwrittenCopy.deleteItemA11y("x") == MacStrings.macos_accessibility_deleteitem("x"))
+        #expect(ImportCopy.removeItemA11y("x") == MacStrings.macos_accessibility_removeitem("x"))
+        #expect(UnwrittenCopy.deleteItemA11y("x") != ImportCopy.removeItemA11y("x"))
+        #expect(UnwrittenCopy.confirmTitle("x") != ImportCopy.removeTitle("x"))
+        #expect(UnwrittenCopy.confirmMessage != ImportCopy.plainRemove)
+
+        let idStringsURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/solstone/Localization/id.lproj/Mac.strings")
+        let table = try #require(NSDictionary(contentsOf: idStringsURL) as? [String: String])
+        func key(_ id: String) -> String { "m" + id.utf8.map { String(format: "%02x", $0) }.joined() }
+        let afternoon = try #require(table[key("macos.desktopshellmodel.goodafternoon")])
+        let lateAfternoon = try #require(table[key("macos.desktopshellmodel.goodlateafternoon")])
+        #expect(!afternoon.isEmpty && !lateAfternoon.isEmpty && afternoon != lateAfternoon)
+        let deleteAction = try #require(table[key("macos.desktopstatuspane.delete")])
+        let importRemove = try #require(table[key("macos.desktopimportpage.remove")])
+        #expect(!deleteAction.isEmpty && !importRemove.isEmpty && deleteAction != importRemove)
+        let deleteA11y = try #require(table[key("macos.accessibility.deleteitem")])
+        let removeA11y = try #require(table[key("macos.accessibility.removeitem")])
+        #expect(!deleteA11y.isEmpty && !removeA11y.isEmpty && deleteA11y != removeA11y)
     }
 
     @Test func widthsPickTheLayoutAndTheDeckNeverReflowsWithThePane() {

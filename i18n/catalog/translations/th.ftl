@@ -939,7 +939,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = ละทิ้งหน้า
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = ละทิ้งหน้าเว็บ
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = หน้าเว็บที่ยังรอส่งจะถูกนำออกจากอุปกรณ์นี้
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = หน้าจากเบราว์เซอร์ที่ยังรอเข้า journal ของคุณจะถูกลบออกจากอุปกรณ์นี้
 
 macos.desktop.shared.copy.sourcesbrowserheld = ตอนนี้ไม่ได้รับหน้าเว็บใหม่
 
@@ -1405,9 +1405,9 @@ macos.desktopstatuspane.nothingwaitingtosync = ไม่มีรายการ
 
 macos.desktopstatuspane.onthisdevice = บนอุปกรณ์นี้
 
-macos.desktopstatuspane.remove = นำ{ $slot0 }{ $value0 } ออกไหม?
+macos.desktopstatuspane.remove = ลบ{ $slot0 }{ $value0 } ไหม?
 
-macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = การดำเนินการนี้จะนำสำเนาบนอุปกรณ์นี้ออก สิ่งที่ journal ของคุณยังไม่ได้รับจะส่งไปไม่ถึง
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = การดำเนินการนี้จะลบสำเนาบนอุปกรณ์นี้ สิ่งที่ journal ของคุณยังไม่ได้รับจะส่งไปไม่ถึง
 
 macos.desktopstatuspane.waitingtosync = รอซิงก์
 
@@ -3672,7 +3672,7 @@ macos.desktopimportpage.discovery.neverchecked = ยังไม่เคยต�
 macos.desktopshellmodel.syncblocked = ตอนนี้ journal ของคุณยังไม่รับรายการใหม่
 macos.desktopstatuspane.cantcheckwaiting = ตอนนี้ตรวจสอบรายการที่รออยู่บนอุปกรณ์นี้ไม่ได้
 macos.desktopstatuspane.status = สถานะ
-macos.desktopstatuspane.unwrittenremovefailed = นำสำเนานี้ออกจากอุปกรณ์นี้ไม่ได้ ลองอีกครั้ง
+macos.desktopstatuspane.unwrittenremovefailed = ลบสำเนานี้ออกจากอุปกรณ์นี้ไม่ได้ ลองอีกครั้ง
 macos.desktopstatuspane.waitingonthisdevice = รออยู่บนอุปกรณ์นี้
 macos.folders.repointfailed = สลับไปใช้โฟลเดอร์นั้นไม่ได้ ลองอีกครั้ง
 macos.local.doorcreate = ตั้งค่า journal
@@ -3839,3 +3839,9 @@ macos.folders.overlapheading.screenshots = โฟลเดอร์นี้ท�
 macos.updatescopy.journalunavailablewhileapprestarts = journal ของคุณจะใช้งานไม่ได้ขณะที่แอป { $name } เริ่มใหม่
 
 macos.copy.pairingjournalupdate = mac เครื่องนี้ยังจับคู่อยู่ อัปเดต journal ของคุณบนคอมพิวเตอร์ที่รันอยู่ จากนั้นเปิดหน้าเครือข่ายใน journal แล้วตรวจสอบว่าเครือข่ายส่วนตัวเปิดอยู่
+
+macos.desktopstatuspane.delete = ลบ
+
+macos.accessibility.deleteitem = ลบ { $name }
+
+macos.desktopshellmodel.goodlateafternoon = สวัสดีตอนบ่าย

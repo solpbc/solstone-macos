@@ -736,7 +736,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = ပို့ရန် စေ�
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = စာမျက်နှာများ ဖယ်ပစ်
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = ပို့ရန် စောင့်နေသေးသည့် ဘရောက်ဇာစာမျက်နှာများကို ဤစက်မှ ဖယ်ရှားမည်။
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = သင့်ဂျာနယ်ထဲသို့ ဝင်ရန် စောင့်နေဆဲ ဘရောက်ဇာစာမျက်နှာများကို ဤစက်မှ ဖျက်မည်။
 
 macos.desktop.shared.copy.sourcesbrowserheld = ဘရောက်ဇာစာမျက်နှာ အသစ်များကို ယခု လက်မခံပါ။
 
@@ -1036,9 +1036,9 @@ macos.desktopstatuspane.nothingwaitingtosync = ထပ်တူညှိရန်
 
 macos.desktopstatuspane.onthisdevice = ဤစက်တွင်
 
-macos.desktopstatuspane.remove = { $value0 }{ $slot0 }ကို ဖယ်ရှားမည်လား။
+macos.desktopstatuspane.remove = { $value0 }{ $slot0 }ကို ဖျက်မည်လား။
 
-macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = ဤစက်ပေါ်ရှိ မိတ္တူကို ဖယ်ရှားမည်။ ထို့ကြောင့် ဂျာနယ်က မလက်ခံခဲ့သည့်အရာ ထိုဂျာနယ်ထဲ ရောက်မည် မဟုတ်ပါ။
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = ဤစက်ပေါ်ရှိ မိတ္တူကို ဖျက်မည်။ ထို့ကြောင့် ဂျာနယ်က မလက်ခံခဲ့သည့်အရာ ထိုဂျာနယ်ထဲ ရောက်မည် မဟုတ်ပါ။
 
 macos.desktopstatuspane.waitingtosync = ထပ်တူညှိရန် စောင့်နေသည်
 
@@ -3742,7 +3742,7 @@ macos.desktopimportpage.discovery.neverchecked = မစစ်ဆေးရသေ�
 macos.desktopshellmodel.syncblocked = သင့်ဂျာနယ်သည် ယခု အရာအသစ်များကို လက်မခံနေပါ
 macos.desktopstatuspane.cantcheckwaiting = ဤစက်တွင် စောင့်နေသည့်အရာများကို ယခု စစ်ဆေးမရပါ
 macos.desktopstatuspane.status = အခြေအနေ
-macos.desktopstatuspane.unwrittenremovefailed = ဤမိတ္တူကို ဤစက်မှ ဖယ်ရှားမရပါ။ ထပ်စမ်းပါ။
+macos.desktopstatuspane.unwrittenremovefailed = ဤမိတ္တူကို ဤစက်မှ ဖျက်မရပါ။ ထပ်စမ်းပါ။
 macos.desktopstatuspane.waitingonthisdevice = ဤစက်တွင် စောင့်နေသည်
 macos.folders.repointfailed = ထိုဖိုင်တွဲသို့ ပြောင်းမရပါ။ ထပ်စမ်းပါ။
 macos.local.doorcreate = ဂျာနယ် စီစဉ်သတ်မှတ်
@@ -3909,3 +3909,9 @@ macos.folders.overlapheading.screenshots = ဤဖိုင်တွဲသည် 
 macos.updatescopy.journalunavailablewhileapprestarts = { $name } အက်ပ် ပြန်စတင်နေစဉ် သင့်ဂျာနယ်ကို သုံးမရနိုင်ပါ။
 
 macos.copy.pairingjournalupdate = ဤ mac ကို တွဲချိတ်ထားဆဲ။ ဂျာနယ် လည်ပတ်နေသည့် ကွန်ပျူတာတွင် ဂျာနယ်ကို အပ်ဒိတ်လုပ်ပါ။ ထို့နောက် ဂျာနယ်ရှိ ကွန်ရက် မြင်ကွင်းကို ဖွင့်ပြီး သီးသန့်ကွန်ရက် ဖွင့်ထားကြောင်း စစ်ဆေးပါ။
+
+macos.desktopstatuspane.delete = ဖျက်
+
+macos.accessibility.deleteitem = { $name } ကို ဖျက်
+
+macos.desktopshellmodel.goodlateafternoon = နေ့လယ်ခင်း မင်္ဂလာပါ

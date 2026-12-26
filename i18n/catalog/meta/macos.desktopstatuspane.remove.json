@@ -1,6 +1,6 @@
 {
-  "description": "remove {name}?",
-  "context": "Shown by Sources/solstone/DesktopStatusPane.swift. Arguments preserve the existing presentation values.",
+  "description": "delete {name}?",
+  "context": "Shown by Sources/solstone/DesktopStatusPane.swift. Confirmation title to permanently delete an unwritten local copy from this Mac.",
   "surfaces": [
     "native-app"
   ],
@@ -15,7 +15,7 @@
   ],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "d7835c2ca7f64729af092741cac31e63f62d51b9d83393d976958520932428d5",
+  "source_revision": "04a91db6f7ba5c1d809c8e11b43333a5e0cc07548066738ad28c830bfeb0c2ce",
   "risk": "routine",
   "auto_merge": true,
   "protected_slots": [

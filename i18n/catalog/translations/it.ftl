@@ -830,7 +830,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = scarta le pagine del browser i
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = scarta le pagine
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = le pagine del browser ancora in attesa di invio saranno rimosse da questo dispositivo.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = le pagine del browser ancora in attesa di entrare nel tuo diario saranno eliminate da questo dispositivo.
 
 macos.desktop.shared.copy.sourcesbrowserheld = non si stanno prendendo nuove pagine del browser ora.
 
@@ -1238,9 +1238,9 @@ macos.desktopstatuspane.nothingwaitingtosync = niente in attesa di sincronizzazi
 
 macos.desktopstatuspane.onthisdevice = su questo dispositivo
 
-macos.desktopstatuspane.remove = rimuovere{ $slot0 }{ $value0 }?
+macos.desktopstatuspane.remove = eliminare{ $slot0 }{ $value0 }?
 
-macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = questa azione rimuove la copia dal dispositivo. ciò che il tuo diario non ha preso non ci arriverà più.
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = questa azione elimina la copia da questo dispositivo. ciò che il tuo diario non ha preso non ci arriverà più.
 
 macos.desktopstatuspane.waitingtosync = in attesa di sincronizzazione
 
@@ -3936,7 +3936,7 @@ macos.desktopimportpage.discovery.neverchecked = non ancora controllato
 macos.desktopshellmodel.syncblocked = il tuo diario non sta ricevendo nuovi elementi in questo momento
 macos.desktopstatuspane.cantcheckwaiting = al momento non è possibile controllare cosa è in attesa su questo dispositivo
 macos.desktopstatuspane.status = stato
-macos.desktopstatuspane.unwrittenremovefailed = non è stato possibile rimuovere questa copia da questo dispositivo. riprova.
+macos.desktopstatuspane.unwrittenremovefailed = non è stato possibile eliminare questa copia da questo dispositivo. riprova.
 macos.desktopstatuspane.waitingonthisdevice = in attesa su questo dispositivo
 macos.folders.repointfailed = non è stato possibile passare a quella cartella. riprova.
 macos.local.doorcreate = configura un diario
@@ -4165,3 +4165,9 @@ macos.folders.overlapheading.screenshots = questa cartella si sovrappone alla ca
 macos.updatescopy.journalunavailablewhileapprestarts = il tuo diario non sarà disponibile mentre l'app { $name } si riavvia.
 
 macos.copy.pairingjournalupdate = questo mac è ancora abbinato. aggiorna il tuo diario sul computer che lo esegue. poi apri la vista rete nel tuo diario e controlla che rete privata sia attiva.
+
+macos.desktopstatuspane.delete = elimina
+
+macos.accessibility.deleteitem = elimina { $name }
+
+macos.desktopshellmodel.goodlateafternoon = buon pomeriggio

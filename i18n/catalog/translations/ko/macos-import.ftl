@@ -372,7 +372,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = 대기 중인 브라우저 페
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = 페이지 버리기
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = 아직 전송 대기 중인 브라우저 페이지가 이 기기에서 삭제됩니다.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = 아직 내 저널로 전송 대기 중인 브라우저 페이지가 이 기기에서 삭제됩니다.
 
 macos.desktop.shared.copy.sourcesbrowserheld = 지금은 새 브라우저 페이지를 받지 않습니다.
 

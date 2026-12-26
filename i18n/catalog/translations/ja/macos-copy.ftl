@@ -2097,3 +2097,9 @@ macos.webtile.menu.manage = タイルページで管理
 macos.webtile.menu.reload = タイルを再読み込み
 
 macos.webtile.offline = 現在ジャーナルに接続できません。このタイルを開くには再接続してください。
+
+macos.desktopstatuspane.delete = 削除
+
+macos.accessibility.deleteitem = { $name }を削除
+
+macos.desktopshellmodel.goodlateafternoon = こんにちは

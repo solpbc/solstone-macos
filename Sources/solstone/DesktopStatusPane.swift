@@ -503,9 +503,9 @@ struct UnwrittenSegmentRows: View {
                         Text(UnwrittenCopy.reason).foregroundStyle(.secondary)
                     }
                     Spacer(minLength: 8)
-                    Button(UnwrittenCopy.remove) { confirming = segment }
+                    Button(UnwrittenCopy.delete) { confirming = segment }
                         .disabled(passRunning)
-                        .accessibilityLabel(MacStrings.macos_accessibility_removeitem(name))
+                        .accessibilityLabel(UnwrittenCopy.deleteItemA11y(name))
                         .accessibilityIdentifier(AXID.Deck.unwrittenRemove(segment.day, segment.segment))
                 }
                 .accessibilityElement(children: .contain)
@@ -520,7 +520,7 @@ struct UnwrittenSegmentRows: View {
             titleVisibility: .visible,
             presenting: confirming
         ) { segment in
-            Button(UnwrittenCopy.remove, role: .destructive) {
+            Button(UnwrittenCopy.delete, role: .destructive) {
                 removeFailed = false
                 Task {
                     let result = await coordinator.removeUnwritten(segment)
@@ -536,10 +536,11 @@ struct UnwrittenSegmentRows: View {
 
 enum UnwrittenCopy {
     static let reason = MacStrings.macos_desktopstatuspane_yourjournalcouldnttakeallofthis()
-    static let remove = MacStrings.macos_desktopimportpage_remove()
+    static let delete = MacStrings.macos_desktopstatuspane_delete()
     static let cancel = MacStrings.macos_desktop_shared_setup_cancel()
     static let confirmMessage = MacStrings.macos_desktopstatuspane_thisremovesthecopyonthisdevicesowhatyourjourn()
     static func confirmTitle(_ name: String) -> String { MacStrings.macos_desktopstatuspane_remove("\(name)") }
+    static func deleteItemA11y(_ name: String) -> String { MacStrings.macos_accessibility_deleteitem(name) }
 }
 
 /// Whether `remove` waits: a pass is running unless sync is paused.

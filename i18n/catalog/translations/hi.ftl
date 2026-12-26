@@ -736,7 +736,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = भेजने की प्�
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = पेज हटाएँ
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = भेजने की प्रतीक्षा वाले ब्राउज़र पेज इस डिवाइस से हट जाएँगे।
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = आपके जर्नल में जाने की प्रतीक्षा कर रहे ब्राउज़र पेज इस डिवाइस से मिटा दिए जाएँगे।
 
 macos.desktop.shared.copy.sourcesbrowserheld = अभी नए ब्राउज़र पेज नहीं लिए जा रहे हैं।
 
@@ -1036,9 +1036,9 @@ macos.desktopstatuspane.nothingwaitingtosync = सिंक के इंतज�
 
 macos.desktopstatuspane.onthisdevice = इस डिवाइस पर
 
-macos.desktopstatuspane.remove = { $value0 }{ $slot0 }हटाएँ?
+macos.desktopstatuspane.remove = { $value0 }{ $slot0 }मिटाएँ?
 
-macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = इससे इस डिवाइस की कॉपी हट जाती है। आपके जर्नल ने जो हिस्सा नहीं लिया, वह उस तक नहीं पहुँचेगा।
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = इससे इस डिवाइस की कॉपी मिट जाती है। आपके जर्नल ने जो हिस्सा नहीं लिया, वह उस तक नहीं पहुँचेगा।
 
 macos.desktopstatuspane.waitingtosync = सिंक होने की प्रतीक्षा
 
@@ -3800,7 +3800,7 @@ macos.desktopimportpage.discovery.neverchecked = अभी तक जाँच�
 macos.desktopshellmodel.syncblocked = आपका जर्नल अभी नए आइटम नहीं ले रहा है
 macos.desktopstatuspane.cantcheckwaiting = अभी यह नहीं जाँचा जा सका कि इस डिवाइस पर क्या प्रतीक्षा में है
 macos.desktopstatuspane.status = स्थिति
-macos.desktopstatuspane.unwrittenremovefailed = इस डिवाइस से यह कॉपी हटाई नहीं जा सकी। फिर कोशिश करें।
+macos.desktopstatuspane.unwrittenremovefailed = इस डिवाइस से यह कॉपी मिटाई नहीं जा सकी। फिर कोशिश करें।
 macos.desktopstatuspane.waitingonthisdevice = इस डिवाइस पर प्रतीक्षा में
 macos.folders.repointfailed = उस फ़ोल्डर पर बदला नहीं जा सका। फिर कोशिश करें।
 macos.local.doorcreate = जर्नल सेट अप करें
@@ -3998,3 +3998,9 @@ macos.folders.overlapheading.screenshots = यह फ़ोल्डर आप�
 macos.updatescopy.journalunavailablewhileapprestarts = { $name } ऐप रीस्टार्ट होते समय आपका जर्नल उपलब्ध नहीं रहेगा।
 
 macos.copy.pairingjournalupdate = इस Mac की जोड़ी अब भी बनी है। जिस कंप्यूटर पर जर्नल चलता है, वहाँ इसे अपडेट करें। फिर अपने जर्नल का नेटवर्क व्यू खोलकर जाँचें कि निजी नेटवर्क चालू है।
+
+macos.desktopstatuspane.delete = मिटाएँ
+
+macos.accessibility.deleteitem = { $name } मिटाएँ
+
+macos.desktopshellmodel.goodlateafternoon = शुभ दोपहर

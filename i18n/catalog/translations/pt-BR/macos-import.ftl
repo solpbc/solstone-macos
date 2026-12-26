@@ -378,7 +378,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscard = descartar páginas do navegado
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = descartar páginas
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = as páginas do navegador que ainda estão aguardando envio serão removidas deste dispositivo.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = as páginas do navegador que ainda aguardam ir para o seu diário serão excluídas deste dispositivo.
 
 macos.desktop.shared.copy.sourcesbrowserheld = páginas novas do navegador não estão sendo recebidas agora.
 

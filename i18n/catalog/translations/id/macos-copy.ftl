@@ -808,7 +808,7 @@ macos.desktopstatuspane.nothingwaitingtosync = tidak ada yang menunggu sinkronis
 
 macos.desktopstatuspane.onthisdevice = di perangkat ini
 
-macos.desktopstatuspane.remove = keluarkan{ $slot0 }{ $value0 }?
+macos.desktopstatuspane.remove = hapus{ $slot0 }{ $value0 }?
 
 macos.desktopstatuspane.status = status
 
@@ -2099,3 +2099,9 @@ macos.webtile.menu.manage = kelola di petak
 macos.webtile.menu.reload = muat ulang petak
 
 macos.webtile.offline = jurnal Anda tidak dapat dijangkau saat ini. hubungkan kembali untuk membuka petak ini.
+
+macos.desktopstatuspane.delete = hapus
+
+macos.accessibility.deleteitem = hapus { $name }
+
+macos.desktopshellmodel.goodlateafternoon = selamat sore
