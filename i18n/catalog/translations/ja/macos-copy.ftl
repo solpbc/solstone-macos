@@ -4,7 +4,7 @@ macos.accessibility.downloadrow = { $name }、{ $detail }
 
 macos.accessibility.privatewindowskept = Safari、Chrome、Edge、Braveのプライベートウィンドウはジャーナルに入りません
 
-macos.accessibility.privatewindowsnotworking = Safari、Chrome、Edge、Braveの確認が機能していないため、これらのプライベートウィンドウがジャーナルに入ります
+macos.accessibility.privatewindowsnotworking = Safari、Chrome、Edge、Braveの確認が機能していないため、これらのブラウザのプライベートウィンドウがジャーナルに入ります
 
 macos.accessibility.removeitem = { $name }を外す
 
@@ -86,7 +86,7 @@ macos.appplacementrepair.openapplications = "アプリケーション"フォル�
 
 macos.appplacementrepair.solstonecouldntmoveitself = solstone自身では移動できませんでした
 
-macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstoneは、次の起動時に見つからない可能性がある場所で実行されています。そのため、macOSが画面収録の権限を覚えていないことがあります。確実な場所である"アプリケーション"フォルダにsolstoneをインストールしてください。インストール後に開き直されます。
+macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstoneは、次の起動時に見つからない可能性がある場所で実行されています。そのため、macOSが画面収録の権限を覚えていないことがあります。確実な場所である"アプリケーション"フォルダにsolstoneをインストールしてください。インストール後に再び開きます。
 
 macos.audio.recovered = { $count ->
    *[other] { $names }は一度途切れましたが、戻りました。この区間の一部が欠けている可能性があります。
@@ -278,7 +278,7 @@ macos.copy.microphoneinputschanged = このインターフェイスの入力が�
 
 macos.copy.microphonelayoutunavailable = このインターフェイスの入力を読み取れません。
 
-macos.copy.microphonemodehelp = Bluetoothヘッドセットは、マイクを使っている間は音質が下がります。そのためデフォルトでは、通話アプリなど別のアプリがすでにマイクを使っている間だけ、ジャーナルに入ります。
+macos.copy.microphonemodehelp = Bluetoothヘッドセットは、マイクを使っている間は音質が下がります。そのためデフォルトでは、通話アプリなど別のアプリがすでにマイクを使っている間だけ、そのマイクの音がジャーナルに入ります。
 
 macos.copy.microphonemodewheninuse = 別のアプリが使っているとき
 
@@ -332,7 +332,7 @@ macos.copy.samemachinelinkunreachable = このmacのジャーナルに接続で�
 
 macos.copy.screenintakecouldnotstart = 受け取りを開始できなかった画面があります。設定を開いてください。
 
-macos.copy.screenintakestopped = 届いていない画面があります。設定を開いてください。
+macos.copy.screenintakestopped = 画像が届いていない画面があります。設定を開いてください。
 
 macos.copy.settingsattentionjournal = ジャーナルのセットアップが必要です
 
@@ -444,7 +444,7 @@ macos.copy.settingspermissionsscreenexplainer = 共有したものがジャー�
 
 macos.copy.settingspermissionsscreenrecordingbreadcrumb = システム設定 › プライバシーとセキュリティ › 画面収録とシステムオーディオ録音
 
-macos.copy.settingspermissionsscreenrecordingresethint = solstoneがすでに"アプリケーション"フォルダにあるのに、"画面収録とシステムオーディオ録音"に表示されない場合は、古いsolstoneの項目をすべて外してから、もう一度画面収録をオンにしてください。
+macos.copy.settingspermissionsscreenrecordingresethint = solstoneがすでに"アプリケーション"フォルダにあるのに、"画面収録とシステムオーディオ録音"に表示されない場合は、古いsolstoneの項目があれば外してから、もう一度画面収録をオンにしてください。
 
 macos.copy.settingspermissionsscreenreopen = すでにオンにしましたか？ solstoneを開き直す
 
@@ -522,7 +522,7 @@ macos.copy.setupopenthejournalapptocontinue = 続けるには、journalアプリ
 
 macos.copy.setupscreenandcomputersound = 画面とコンピューターの音
 
-macos.copy.setupscreenexplainer = 画面とそのコンピューターの音が、使っているアプリとそのウィンドウのタイトルとともに、ジャーナルに入ります。オンにするまでは、どちらもオフのままです。
+macos.copy.setupscreenexplainer = 画面とそのコンピューターの音が、使っているアプリとそのウィンドウのタイトルとともに、ジャーナルに入ります。オンにするまでは、すべてオフのままです。
 
 macos.copy.setupscreenheadline = 画面とコンピューターの音を共有
 
@@ -576,7 +576,7 @@ macos.copy.sourcesbrowserheadlinewaiting = オン · ブラウザの接続を待
 
 macos.copy.sourcesbrowserintakeoff = ブラウザのページはオフです。ブラウザから新しく受け取るものはありません。
 
-macos.copy.sourcesbrowserlostandheld = 一部のブラウザのページは残せなかったため、ジャーナルに入りません。現在、ブラウザの新しいページは受け取っていません。
+macos.copy.sourcesbrowserlostandheld = ブラウザのページの一部は残せなかったため、ジャーナルに入りません。現在、ブラウザの新しいページは受け取っていません。
 
 macos.copy.sourcesbrowserneedsappupdate = solstoneアプリのアップデートが必要です
 
@@ -600,7 +600,7 @@ macos.copy.sourcesbrowsersafariunavailable = Safariのsolstoneの拡張機能を
 
 macos.copy.sourcesbrowsersnohistory = まだ接続したブラウザはありません
 
-macos.copy.sourcesbrowserstale = 一部のブラウザのページが、ジャーナルに入るのを1週間を超えて待っています。引き続き、このmacに残しています。
+macos.copy.sourcesbrowserstale = ブラウザのページの一部が、ジャーナルに入るのを1週間を超えて待っています。引き続き、このmacに残しています。
 
 macos.copy.sourcesbrowserunknown = ブラウザの状態はまだわかりません。
 
@@ -656,9 +656,9 @@ macos.desktopshellmodel.activityisstillon = アクティビティは引き続き
 
 macos.desktopshellmodel.addthesolstoneextensiontoabrowseronthismac = このmacのブラウザにsolstoneの拡張機能を追加してください。
 
-macos.desktopshellmodel.ascreencouldntstart = 開始できなかった画面があります。
+macos.desktopshellmodel.ascreencouldntstart = 受け取りを開始できなかった画面があります。
 
-macos.desktopshellmodel.ascreenisntcomingthrough = 届いていない画面があります。
+macos.desktopshellmodel.ascreenisntcomingthrough = 画像が届いていない画面があります。
 
 macos.desktopshellmodel.audio = 音声
 
@@ -824,7 +824,7 @@ macos.desktopstatuspane.whatiswaiting = 待機中のもの
 
 macos.desktopstatuspane.yourjournalcouldnttakeallofthis = ジャーナルが受け取れなかった部分があります。
 
-macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (配信状況は不明)
+macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (受け渡し状況は不明)
 
 macos.diagnostics.unavailable = 利用できません
 
@@ -990,7 +990,7 @@ macos.folders.kind.other.desc = インストーラー、音声、動画、その
 
 macos.folders.kind.photos = 写真
 
-macos.folders.kind.photos.desc = 写真とその他の画像。
+macos.folders.kind.photos.desc = 写真とそのほかの画像。
 
 macos.folders.kind.screenshots = スクリーンショット
 
