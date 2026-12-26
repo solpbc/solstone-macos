@@ -21,40 +21,6 @@
     return SITE_RULE_HOST_PATTERN;
   }
 
-  // Pure classifier for incoming browser permissions.
-  function classifySiteGrant(pattern) {
-    const p = String(pattern || "").trim();
-    if (!p || p === "<all_urls>" || p === "*://*/*") return null;
-    if (/:\d+\/\*$/.test(p)) return null;
-    if (/^https?:\/\/\*\.[^/]+\/\*$/.test(p)) return null;
-
-    const siteWild = /^\*:\/\/\*\.([^/]+)\/\*$/.exec(p);
-    if (siteWild) {
-      const H = siteWild[1].toLowerCase();
-      if (!H || H.includes(":") || H === "*") return null;
-      const scheme = isLocalHostname(H) ? "http:" : "https:";
-      return { host: H, origin: `${scheme}//${H}`, siteWide: true, exactOnly: false };
-    }
-
-    const siteExact = /^\*:\/\/([^/]+)\/\*$/.exec(p);
-    if (siteExact) {
-      const H = siteExact[1].toLowerCase();
-      if (!H || H.includes(":") || H.startsWith("*.") || H === "*") return null;
-      const scheme = isLocalHostname(H) ? "http:" : "https:";
-      return { host: H, origin: `${scheme}//${H}`, siteWide: true, exactOnly: true };
-    }
-
-    const schemeExact = /^(https?):\/\/([^/]+)\/\*$/.exec(p);
-    if (schemeExact) {
-      const scheme = schemeExact[1].toLowerCase();
-      const H = schemeExact[2].toLowerCase();
-      if (!H || H.includes(":") || H.startsWith("*.") || H === "*") return null;
-      return { host: H, origin: `${scheme}://${H}`, siteWide: false, exactOnly: true };
-    }
-
-    return null;
-  }
-
   // Split "name:port" -> {hostname, port}. Conservative: only treats a trailing
   // ":<digits>" as a port (leaves IPv6 literals and bare hosts alone).
   function splitHost(host) {
@@ -90,10 +56,6 @@
   // was granted under. It still counts for that host alone.
   function exactPatternFor(host) {
     return `*://${matchHostFor(host)}/*`;
-  }
-
-  function sitePatternsFor(host) {
-    return [...new Set([matchPatternFor(host), exactPatternFor(host)])];
   }
 
   // What the browser grants a chosen site: "site" (it and its subdomains),
@@ -133,11 +95,10 @@
   // the browser grants its own whole-site pattern. A wider site's grant, the
   // all-sites grant, or its own grant lapsing never changes it, so a site
   // added before sites covered their subdomains is never widened silently.
-  // With no stored answer yet (`priorKnown` false), a site the browser covers
+  // With no stored answer yet, a site the browser covers
   // only through someone else's pattern counts as exact until the owner widens it.
-  function exactScope({ chosen, live, prior, priorKnown }) {
+  function exactScope({ chosen, live }) {
     const liveSet = new Set(live || []);
-    const before = new Set(prior || []);
     const exact = [];
     for (const origin of chosen || []) {
       let host = "";
@@ -155,10 +116,6 @@
         ((scheme === "https") && liveSet.has(`https://${host}/*`)) ||
         ((scheme === "http") && liveSet.has(`http://${host}/*`));
       if (ownExact) { exact.push(origin); continue; }
-      if (priorKnown) {
-        if (before.has(origin)) exact.push(origin);
-        continue;
-      }
       if (liveSet.has("*://*/*") || coveredByWiderSite(host, liveSet)) exact.push(origin);
     }
     return exact.sort();
@@ -210,63 +167,6 @@
     return entries.find((entry) => entry === origin) ||
       entries.find((entry) => originCoveredBy(entry, origin, exact.has(entry), wide.has(entry))) || null;
   }
-
-  function permissionOriginForUrl(input) {
-    const raw = String(input || "").trim();
-    if (!raw) return "";
-    try {
-      const url = new URL(raw);
-      if (url.protocol !== "http:" && url.protocol !== "https:") return "";
-      return `${url.origin}/*`;
-    } catch (_e) {
-      return "";
-    }
-  }
-
-  function permissionPatternHostname(pattern) {
-    const raw = String(pattern || "").trim();
-    const wildcard = /^\*:\/\/([^/]+)\/\*$/.exec(raw);
-    if (wildcard) return splitHost(wildcard[1]).hostname;
-    try {
-      return new URL(raw).hostname.toLowerCase();
-    } catch (_e) {
-      return "";
-    }
-  }
-
-  // Permission removal is broader than exact getAll() membership: Chrome can
-  // remove a port-bearing grant with a port-less pattern. Compare hostnames so
-  // a site cleanup cannot silently sever the journal or relay it still needs.
-  function removalSubsumesProtectedOrigin(removalPattern, protectedOrigins) {
-    const removedHostname = permissionPatternHostname(removalPattern);
-    if (!removedHostname) return false;
-    return [...(protectedOrigins || [])].some((origin) => permissionPatternHostname(origin) === removedHostname);
-  }
-
-  // Self-gate: should a tab currently at `locationHost` be observed, given the
-  // owner's allowlist? Rules:
-  //   - exact "host:port" entry  -> observe only that exact host:port
-  //   - port-less entry          -> observe that hostname on any port
-  // This gives port precision despite the coarse (port-less) match pattern.
-  function hostAllowed(locationHost, allowlist) {
-    const lh = String(locationHost || "").toLowerCase();
-    const lhn = splitHost(lh).hostname;
-    for (const entry of allowlist || []) {
-      const e = String(entry || "").toLowerCase();
-      if (!e) continue;
-      if (e === lh) return true;
-      const es = splitHost(e);
-      if (!es.port && es.hostname === lhn) return true;
-    }
-    return false;
-  }
-
-  function hostObservable(locationHost, allowlist, pausedHosts) {
-    if (!hostAllowed(locationHost, allowlist)) return false;
-    return !((pausedHosts || {})[matchHostFor(locationHost)]);
-  }
-
-  const ALL_SITES_CONSENT_VERSION = 1;
 
   // A hostname an owner can name: letters, digits and hyphens in dotted labels,
   // or a dotted IPv4 address. Browsers disagree on odd input (Chromium keeps a
@@ -422,14 +322,7 @@
     if (mHost && mHost[1] !== "*") {
       pHost = mHost[1].toLowerCase();
     }
-    if (pHost && Array.isArray(leftOutHosts) && leftOutHosts.length > 0) {
-      const normalizedPHost = siteHostname(pHost);
-      const isLeftOut = leftOutHosts.some((excluded) => {
-        const exh = siteHostname(excluded);
-        return normalizedPHost === exh || normalizedPHost.endsWith(`.${exh}`);
-      });
-      if (isLeftOut) return true;
-    }
+    if (pHost && leftOutHosts?.some(site => leftOutCovers(site, pHost))) return true;
 
     let h = null;
     const mWild = /^\*:\/\/\*\.([^/:]+)\/\*$/.exec(p);
@@ -607,14 +500,6 @@
     return false;
   }
 
-  function isValidHostInput(input) {
-    const raw = String(input || "").trim();
-    if (!raw || /\s/.test(raw) || raw.includes("/")) return false;
-    const host = raw.replace(/:\d+$/, "").toLowerCase();
-    if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(host)) return true;
-    return /^[a-z0-9-]+(?:\.[a-z0-9-]+)*$/.test(host);
-  }
-
   // A site the owner adds is one origin, which covers its subdomains. A pasted
   // http(s) address keeps its scheme and port; a typed one means https, or http
   // for a local name such as localhost or a router's address. Any path is
@@ -648,8 +533,6 @@
       exact = exactScope({
         chosen: fence.entries || [],
         live: applied,
-        prior: exact,
-        priorKnown: false,
       });
       exactKnown = true;
     } else {
@@ -749,15 +632,37 @@
     return `${isLocalHostname(host) ? "http" : "https"}://${hostPort}`;
   }
 
-  // The row for a page: the most specific non-broad grant that allows it
-  // (longest host). A page under only a broad grant keeps its own origin.
-  function pageRowOrigin(patterns, page) {
+  function grantedRowOrigins(patterns) {
+    return [...new Set((patterns || []).map(grantRowOrigin).filter(Boolean))];
+  }
+
+  function siteSummary(state) {
+    const isEverySite = !state?.fence && everySiteLive(state?.livePatterns);
+    const rows = state?.fence ? state.fence.entries || [] : isEverySite ? [] : grantedRowOrigins(state?.livePatterns);
+    return { isEverySite, rows, siteCount: isEverySite ? 1 : rows.length };
+  }
+
+  // A leave-out narrows reading without taking away the browser's grant.
+  function hasLiveBrowserGrant(state) {
+    if (!state || state.sitePolicyPending) return false;
+    if (!state.fence) return (state.livePatterns || []).length > 0;
+    const wide = new Set(state.fence.siteWide || []);
+    return (state.fence.entries || []).some(entry => {
+      let url;
+      try { url = new URL(entry); } catch (_e) { return false; }
+      return !!grantLevel(url.host, state.livePatterns, wide.has(entry), url.protocol);
+    });
+  }
+
+  function leftOutPattern(host) {
+    const exact = host.startsWith("[") || /^(?:\d{1,3}\.){3}\d{1,3}$/.test(host);
+    return "*://" + (exact ? "" : "*.") + host + "/*";
+  }
+
+  // The most specific non-broad row the owner can remove for this page.
+  function coveringRowOrigin(patterns, page) {
     let url;
-    try {
-      url = page instanceof URL ? page : new URL(page);
-    } catch (_e) {
-      return typeof page === "string" ? page : "";
-    }
+    try { url = page instanceof URL ? page : new URL(page); } catch (_e) { return null; }
     let best = null;
     let bestLen = -1;
     for (const pattern of patterns || []) {
@@ -771,28 +676,30 @@
         bestLen = host.length;
       }
     }
-    return best || url.origin;
+    return best;
+  }
+
+  // Errors still belong to the page when only a broad grant covers it.
+  function pageRowOrigin(patterns, page) {
+    let url;
+    try { url = page instanceof URL ? page : new URL(page); } catch (_e) {
+      return typeof page === "string" ? page : "";
+    }
+    return coveringRowOrigin(patterns, url) || url.origin;
   }
 
   globalThis.SolstoneHosts = {
     splitHost,
     matchHostFor,
     matchPatternFor,
-    permissionOriginForUrl,
-    removalSubsumesProtectedOrigin,
-    hostAllowed,
-    hostObservable,
-    ALL_SITES_CONSENT_VERSION,
     excludedHostname,
     originGranted,
-    isValidHostInput,
     chosenOrigin,
     isLocalHostname,
     displayOrigin,
     storedExcludedHostname,
     coversSubdomains,
     exactPatternFor,
-    sitePatternsFor,
     grantLevel,
     exactScope,
     hostCovers,
@@ -801,7 +708,6 @@
     siteForOrigin,
     siteHostname,
     patternSiteHost,
-    classifySiteGrant,
     siteRuleHostPattern,
     plainAllow,
     patternAccounted,
@@ -815,6 +721,11 @@
     applySnapshotToFence,
     beyondExample,
     grantRowOrigin,
+    grantedRowOrigins,
+    siteSummary,
+    hasLiveBrowserGrant,
+    leftOutPattern,
+    coveringRowOrigin,
     pageRowOrigin,
   };
 })();

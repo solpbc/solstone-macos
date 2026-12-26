@@ -6,16 +6,6 @@
 
   const t = (...args) => globalThis.SolstoneI18n.t(...args);
 
-  function siteCountLine(rows) {
-    rows = Array.isArray(rows) ? rows : [];
-    if (rows.length === 0) return "";
-    if (rows.every((row) => row.kind === "on-now" || row.kind === "on")) return t("browser.popup.sitecountallon", {count:rows.length});
-    if (rows.every((row) => row.kind === "paused" || row.kind === "paused-by-browser")) return t("browser.popup.sitecountallpaused", {count:rows.length});
-    const on = rows.filter((row) => row.kind === "on-now" || row.kind === "on").length;
-    if (on > 0) return t("browser.popup.sitecountmixed", {count:rows.length,on});
-    return t("browser.popup.sitecountonly", {count:rows.length});
-  }
-
   function arrange(derived, state, page, extras) {
     state = state || {};
     page = page || {};
@@ -25,25 +15,7 @@
     const H = globalThis.SolstoneHosts;
     const Copy = globalThis.SolstoneCopy;
 
-    const isEverySite = !state.fence && H?.everySiteLive?.(state.livePatterns) === true;
-
-    let entriesForRows = [];
-    if (state.fence) {
-      entriesForRows = state.fence.entries || [];
-    } else if (!isEverySite) {
-      if (Array.isArray(state.livePatterns)) {
-        const seen = new Set();
-        for (const p of state.livePatterns) {
-          if (H.isBroadPattern(p)) continue;
-          const row = H.grantRowOrigin ? H.grantRowOrigin(p) : null;
-          if (row && !seen.has(row)) {
-            seen.add(row);
-            entriesForRows.push(row);
-          }
-        }
-      }
-    }
-
+    const { isEverySite, rows: entriesForRows, siteCount } = H.siteSummary(state);
     const siteRows = entriesForRows.map((entry) => {
       const host = entry.startsWith("http") && H?.displayOrigin
         ? H.displayOrigin(entry) : entry;
@@ -101,14 +73,7 @@
         ? H.siteForOrigin(fenceEntries, page.origin, fenceExact, fenceSiteWide)
         : (fenceEntries.includes(page.origin) ? page.origin : null);
     } else if (!isEverySite) {
-      if (page.origin && Array.isArray(state.livePatterns)) {
-        for (const p of state.livePatterns) {
-          if (!H.isBroadPattern(p) && H.plainAllow(p, page.origin)) {
-            pageSite = H.patternSiteHost(p) ? `https://${H.patternSiteHost(p)}` : page.origin;
-            break;
-          }
-        }
-      }
+      pageSite = H.coveringRowOrigin(state.livePatterns, page.origin);
     }
     const isPageAllowed = !!pageSite;
     const pageWords = Copy ? Copy.pageCopy(state.brand) : null;
@@ -123,9 +88,9 @@
     let siteSecondary = null;
 
     const leftOutList = (state.excludedHosts || []).concat(state.appLeftOut || []);
-    const coveringExcludedSite = page.host ? (leftOutList.find((s) => H?.hostCovers ? H.hostCovers(s, page.host) : false) || null) : null;
+    const coveringExcludedSite = page.host ? (leftOutList.find((s) => H.leftOutCovers(s, page.host)) || null) : null;
     const isEffectivelyLeftOut = !!coveringExcludedSite;
-    const isLocalLeftOut = page.host ? ((state.excludedHosts || []).some((s) => H?.hostCovers ? H.hostCovers(s, page.host) : false)) : false;
+    const isLocalLeftOut = page.host ? ((state.excludedHosts || []).some((s) => H.leftOutCovers(s, page.host))) : false;
 
     if (pageKind === "private" && pageWords) {
       pageState = pageWords.privateState;
@@ -154,7 +119,7 @@
       pageNote = typeof rawLeftOutNote === "function" ? rawLeftOutNote(state.brand) : (rawLeftOutNote || "");
       const site = coveringExcludedSite;
       const includeLabel = site === H.siteHostname(page.host) ? t("browser.popup.stopleavingsiteout") : t("browser.popup.stopleavinghostout", {value1: String(site)});
-      const appCovers = (state.appLeftOut || []).some((s2) => H.hostCovers(s2, page.host));
+      const appCovers = (state.appLeftOut || []).some((s2) => H.leftOutCovers(s2, page.host));
       if ((appCovers || !isLocalLeftOut) && !state.leftOutCapable) {
         siteAction = null;
       } else {
@@ -266,25 +231,8 @@
       }
     }
 
-    let siteCount = 0;
     // One list: the extension's own entries and the app's, counted once.
     const excludedCount = new Set([...(state.excludedHosts || []), ...(state.appLeftOut || [])]).size;
-    if (state.fence) {
-      siteCount = (state.fence.entries || []).length;
-    } else if (isEverySite) {
-      siteCount = 1;
-    } else if (Array.isArray(state.livePatterns)) {
-      const rows = new Set();
-      for (const pattern of state.livePatterns) {
-        if (H.isBroadPattern(pattern)) continue;
-        const row = H.grantRowOrigin ? H.grantRowOrigin(pattern) : null;
-        if (row) rows.add(row);
-      }
-      siteCount = rows.size;
-    } else {
-      siteCount = 0;
-    }
-
     sections.push({
       id: "page",
       kind: pageKind,
@@ -404,5 +352,5 @@
     return grantSite(host, effects);
   }
 
-  globalThis.SolstonePopupView = { arrange, siteCountLine, grantSite, addSite };
+  globalThis.SolstonePopupView = { arrange, grantSite, addSite };
 })();

@@ -4,14 +4,6 @@
 (function () {
   "use strict";
 
-  function firstRun(status) {
-    const C = globalThis.SolstoneCopy;
-    return {
-      kinship: C ? C.WARM_CARD : [],
-      body: C ? C.DISCLOSURE_BODY : "",
-    };
-  }
-
   function renderInto(element, text) {
     if (!element || typeof document === "undefined") return;
     element.replaceChildren();
@@ -36,5 +28,5 @@
     }
   }
 
-  globalThis.SolstoneDisclosure = { firstRun, renderInto };
+  globalThis.SolstoneDisclosure = { renderInto };
 })();

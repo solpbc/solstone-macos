@@ -4,14 +4,6 @@
 (function () {
   "use strict";
 
-  function bytesFromUuidString(s) {
-    const raw = String(s || "").toLowerCase();
-    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(raw)) {
-      throw new Error("invalid UUID");
-    }
-    return Uint8Array.from(raw.replace(/-/g, "").match(/../g).map((x) => Number.parseInt(x, 16)));
-  }
-
   function uuidv7Bytes(nowMs, randomBytes) {
     const rand = randomBytes instanceof Uint8Array ? randomBytes : new Uint8Array(randomBytes || []);
     if (rand.byteLength < 10) throw new Error("uuidv7 needs at least 10 random bytes");
@@ -44,5 +36,5 @@
     return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
   }
 
-  globalThis.SolstoneUuid = { uuidv7Bytes, uuidv7String, bytesFromUuidString };
+  globalThis.SolstoneUuid = { uuidv7Bytes, uuidv7String };
 })();

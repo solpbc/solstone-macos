@@ -71,11 +71,6 @@
         max-height: 240px;
         overflow-y: auto;
       }
-      #disclosure {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow-y: auto;
-      }
       .verdict {
         display: grid;
         grid-template-columns: 10px 1fr;
@@ -198,20 +193,6 @@
       .about-details summary { cursor: pointer; color: var(--soft); font-size: 12px; }
       .about-block { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; font: inherit; margin: 0 0 8px; }
       .about-block:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-      .sheet { padding: 0 14px 14px; }
-      .sheet h1 { margin: 0; font: 700 16px/1.3 "Comfortaa", system-ui, sans-serif; }
-      .sheet p { margin: 10px 0 0; color: var(--soft); }
-      .sheet .strongish { color: var(--ink); }
-      .destbox {
-        margin-top: 12px;
-        padding: 10px 11px;
-        border-radius: 10px;
-        background: var(--surface);
-      }
-      .destbox .k { color: var(--muted); font-size: 11px; letter-spacing: .04em; }
-      .destbox .v { margin-top: 3px; font-weight: 600; }
-      .destbox .u { margin-top: 2px; color: var(--soft); font-size: 12px; overflow-wrap: anywhere; }
-      .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
       footer {
         padding: 9px 14px 12px;
         border-top: 1px solid var(--line);
@@ -346,22 +327,6 @@
       </section>
     </main>
 
-    <section id="disclosure" class="sheet" hidden>
-      <h1 id="disclosureTitle"></h1>
-      <p id="disclosureWhat" class="strongish"></p>
-      <p id="disclosureUnsent"></p>
-      <div class="destbox">
-        <div class="k" data-i18n="browser.chrome.itgoesto"></div>
-        <div id="disclosureDestination" class="v"></div>
-        <div id="disclosureDestinationDetail" class="u"></div>
-      </div>
-      <p id="disclosureChrome"></p>
-      <div class="acts">
-        <button id="disclosureConfirm" class="primary" type="button"></button>
-        <button id="disclosureCancel" type="button"></button>
-      </div>
-    </section>
-
     <footer id="popupFooter">
       <a href="#" id="settingsLink" data-i18n="browser.popup.settings"></a>
     </footer>
@@ -369,6 +334,7 @@
     <script src="i18n/catalog.js"></script>
     <script src="i18n/contracts.js"></script>
     <script src="i18n/index.js"></script>
+    <script src="lib/env.js"></script>
     <script src="lib/copy.js"></script>
     <script src="lib/about.js"></script>
     <script src="lib/hosts.js"></script>

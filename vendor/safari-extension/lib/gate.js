@@ -35,14 +35,12 @@
       return { ok: false, reason: "disconnected" };
     }
     if (lease.standing === true) return { ok: true, lease };
-    const codec = globalThis.SolstoneNativeBrowser;
-    if (!codec || typeof codec.freshnessAuthorizesSkim !== "function") {
-      return { ok: false, reason: "stale" };
-    }
-    const receivedAt = Number(lease.receivedAt || 0);
-    const freshnessMs = Number(lease.freshnessMs || 0);
-    const nowMs = Number(now !== undefined ? now : (typeof performance !== "undefined" && performance.now ? performance.now() : Date.now()));
-    if (!codec.freshnessAuthorizesSkim(receivedAt, freshnessMs, nowMs)) {
+    const { receivedAt, freshnessMs } = lease;
+    const nowMs = now !== undefined ? now : (globalThis.performance?.now?.() ?? Date.now());
+    const max = globalThis.SolstoneNativeBrowserConstants?.FRESHNESS_MS_MAX;
+    if (!Number.isInteger(max) || !Number.isInteger(freshnessMs) || freshnessMs <= 0 || freshnessMs > max ||
+        !Number.isFinite(receivedAt) || !Number.isFinite(nowMs) || nowMs < receivedAt ||
+        nowMs - receivedAt >= freshnessMs) {
       return { ok: false, reason: "stale" };
     }
     return { ok: true, lease };

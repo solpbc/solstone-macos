@@ -130,15 +130,6 @@
       .state-chip.attention::before { background: var(--bad); }
       .state-chip.unavailable { border-color: var(--warn); }
       .state-chip.unavailable::before { background: var(--warn); }
-      .destination-box {
-        margin-top: 12px;
-        padding: 10px 11px;
-        border-radius: 10px;
-        background: var(--surface);
-      }
-      .destination-box .key { color: var(--muted); font-size: 11px; letter-spacing: .04em; }
-      .destination-box .value { margin-top: 3px; font-weight: 600; }
-      .destination-box .detail { margin-top: 2px; color: var(--soft); font-size: 12px; overflow-wrap: anywhere; }
       details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
       summary { cursor: pointer; color: var(--muted); font-size: 12px; }
       .disclosure {
@@ -184,52 +175,24 @@
       .action-message { min-height: 0; margin: 12px 0; color: var(--muted); font-size: 12px; }
       .action-message.ok { color: var(--success-ink); }
       .action-message.bad { color: var(--bad); }
-      .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-      .mode {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 12px 13px;
-        border: 1px solid var(--line);
-        border-radius: 11px;
-      }
-      .mode.current { border-color: var(--orange); background: var(--orange-wash); }
-      .mode-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-      .mode-title { font-weight: 600; }
-      .mode-current { color: var(--ink); font-size: 12px; }
-      .mode-current::before { content: "\2713  "; }
-      .mode-body { margin: 4px 0 0; color: var(--soft); font-size: 13px; }
-      .mode button { margin-top: 10px; }
       .access { margin-top: 14px; padding: 12px 13px; border-radius: 11px; background: var(--ground); }
       .access h3 { margin: 0; }
-      .access-granted { margin: 0; display: flex; gap: 8px; align-items: baseline; }
-      .access-granted::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--success); transform: translateY(-1px); }
       .access-steps { margin: 8px 0 0; padding-left: 22px; }
       .access-steps li { margin-top: 4px; padding-left: 2px; }
       #accessChecking:empty { display: none; }
-      #accessDenied { margin-top: 10px; }
-      #accessGranted:not([hidden]) + #accessMissing[hidden] + #accessDenied { border-top: 1px solid var(--line); padding-top: 10px; }
-      .denied-list { margin: 6px 0 0; padding-left: 22px; overflow-wrap: anywhere; }
       #listHeading { margin-top: 18px; }
-      .regrant {
-        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-        margin: 8px 0; padding: 9px 11px; border-radius: 10px; background: var(--bad-wash); color: var(--bad);
-      }
       .field-error { margin: 6px 0 0; color: var(--bad); font-size: 12px; }
-      .agreement { margin-top: 2px; }
-      .agreement h3 { margin-top: 4px; font-size: 15px; }
       h2:focus-visible, h3:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
       footer { color: var(--muted); font-size: 12px; }
       @media (max-width: 620px) {
         body { padding: 18px; }
         .site { align-items: flex-start; flex-direction: column; }
         .site-copy { flex: 0 1 auto; max-width: 100%; }
-        .modes { grid-template-columns: 1fr; }
       }
       /* iPhone and iPad: one grouped list, in the system's own type and light or dark. */
       :root.mobile { color-scheme: light dark; }
       .mobile body { padding: 8px 16px 32px; font: 17px/1.35 -apple-system, system-ui, sans-serif; }
-      .mobile #pageSubTitle, .mobile #pageFooter, .mobile #sitesHeading, .mobile .modes,
+      .mobile #pageSubTitle, .mobile #pageFooter, .mobile #sitesHeading,
       .mobile #disclosureCard h2 { display: none; }
       .mobile h1 { font-size: 28px; padding: 8px 0 4px; }
       .mobile h3 { margin: 0 0 6px; font-size: 15px; font-weight: 400; color: var(--soft); }
@@ -376,28 +339,6 @@
             <div id="step2Content">
               <div id="step2DisclosureBody" class="disclosure"></div>
               <p id="step2PendingText" class="muted" hidden></p>
-              <div class="actions" id="step2Actions">
-                <button id="agreeDisclosureBtn" class="primary" type="button" hidden data-i18n="browser.options.agreegoon"></button>
-              </div>
-            </div>
-            <div id="step2Completed" hidden>
-              <details id="step2ReReadDetails">
-                <summary id="step2ReadAgain" data-i18n="browser.options.readagain"></summary>
-                <div id="step2ReReadBody" class="disclosure"></div>
-              </details>
-            </div>
-          </section>
-
-          <!-- Step 3 -->
-          <section id="step3Section" class="step">
-            <h2 id="step3HeadingRow">
-              <span id="step3Check" hidden>✓ </span>
-              <span id="step3Heading" data-i18n="browser.options.choosefirst"></span>
-            </h2>
-            <div id="step3Content" hidden>
-              <p id="step3Body" class="muted"></p>
-              <div id="welcomeOffersBlock" hidden></div>
-              <div id="welcomeSiteList"></div>
             </div>
           </section>
         </div>
@@ -419,28 +360,7 @@
         <section id="sitesCard" class="card" aria-labelledby="sitesHeading">
           <h2 id="sitesHeading" tabindex="-1" data-i18n="browser.options.whatyoushare"></h2>
           <div id="sitesMain">
-            <div class="modes" role="group" aria-labelledby="sitesHeading">
-              <div id="modeSelected" class="mode">
-                <div class="mode-head">
-                  <span id="modeSelectedTitle" class="mode-title"></span>
-                  <span id="modeSelectedCurrent" class="mode-current" hidden></span>
-                </div>
-                <p id="modeSelectedBody" class="mode-body"></p>
-                <button id="modeSelectedBtn" type="button" hidden></button>
-              </div>
-              <div id="modeAll" class="mode">
-                <div class="mode-head">
-                  <span id="modeAllTitle" class="mode-title"></span>
-                  <span id="modeAllCurrent" class="mode-current" hidden></span>
-                </div>
-                <p id="modeAllBody" class="mode-body"></p>
-                <button id="modeAllBtn" type="button" hidden></button>
-              </div>
-            </div>
-            <p id="broadInSelectedNote" class="muted" hidden></p>
-
             <div id="accessPanel" class="access" hidden>
-              <p id="accessGranted" class="access-granted" hidden></p>
               <div id="accessMissing" hidden>
                 <h3 id="accessTitle" tabindex="-1"></h3>
                 <p id="accessBody" class="muted"></p>
@@ -452,24 +372,10 @@
                 </div>
                 <p id="accessChecking" class="muted" aria-live="polite"></p>
               </div>
-              <div id="accessDenied" hidden>
-                <p id="accessDeniedTitle"></p>
-                <ul id="accessDeniedList" class="denied-list"></ul>
-                <p id="accessDeniedHelp" class="muted" hidden></p>
-              </div>
             </div>
 
-            <div id="offersBlock" hidden></div>
             <h3 id="listHeading"></h3>
             <p id="siteModeHelp" class="muted" hidden></p>
-            <div id="regrant" class="regrant" hidden>
-              <span id="regrantLine"></span>
-              <button id="regrantBtn" type="button"></button>
-            </div>
-            <div id="exactOnly" class="regrant" hidden>
-              <span id="exactOnlyLine"></span>
-              <button id="exactOnlyBtn" type="button"></button>
-            </div>
             <form id="addForm" novalidate>
               <div class="addrow">
                 <div>
@@ -487,24 +393,7 @@
               <div id="leftOutList"></div>
             </details>
             <p id="leftOutNote" class="muted" hidden></p>
-            <p id="keptNote" class="muted" hidden></p>
           </div>
-          <section id="siteDisclosure" class="agreement" aria-labelledby="siteDisclosureTitle" hidden>
-            <h3 id="siteDisclosureTitle" tabindex="-1"></h3>
-            <p id="siteDisclosureWhat" class="strongish"></p>
-            <p id="siteDisclosureUnsent"></p>
-            <p id="siteDisclosureLeaveOut" hidden></p>
-            <div class="destination-box">
-              <div class="key" data-i18n="browser.chrome.itgoesto"></div>
-              <div id="siteDisclosureDestination" class="value"></div>
-              <div id="siteDisclosureDestinationDetail" class="detail"></div>
-            </div>
-            <p id="siteDisclosureChrome"></p>
-            <div class="actions">
-              <button id="siteDisclosureConfirm" class="primary" type="button"></button>
-              <button id="siteDisclosureCancel" type="button"></button>
-            </div>
-          </section>
         </section>
 
         <section id="pauseCard" class="card" hidden>
@@ -539,6 +428,7 @@
     <script src="i18n/catalog.js"></script>
     <script src="i18n/contracts.js"></script>
     <script src="i18n/index.js"></script>
+    <script src="lib/env.js"></script>
     <script src="lib/copy.js"></script>
     <script src="lib/hosts.js"></script>
     <script src="lib/status.js"></script>

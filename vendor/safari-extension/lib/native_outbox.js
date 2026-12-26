@@ -87,8 +87,7 @@
   }
 
   function buildWireBatch(storedItem, transport) {
-    const records = storedItem.sendSnapshot ? storedItem.snapshotRecords : storedItem.records;
-    return {
+    const batch = {
       type: "batch",
       destination_generation: transport && Object.hasOwn(transport, "destinationGeneration")
         ? transport.destinationGeneration : storedItem.destinationGeneration,
@@ -96,8 +95,18 @@
       batch_id: storedItem.batchId,
       queued_at_ms: transport && Object.hasOwn(transport, "queuedAtMs")
         ? transport.queuedAtMs : storedItem.queuedAtMs,
-      records,
+      records: storedItem.sendSnapshot ? storedItem.snapshotRecords : storedItem.records,
     };
+    // The host compares the record bytes on replay. A batch from before
+    // recovery tagging may already have been accepted with no reply.
+    return storedItem.sendSnapshot === true && storedItem.tagRecovery === true &&
+      storedItem.records?.[0]?.t !== "segment_start" ? recoveryBatch(batch) : batch;
+  }
+
+  function recoveryBatch(snapshot) {
+    return { ...snapshot, records: snapshot.records.map(record => ({
+      ...record, snapshot_reason: "delivery_recovery",
+    })) };
   }
 
   function validateWireBatch(wireBatch) {
@@ -155,7 +164,6 @@
     stampPageContext(snapshotRec, pageContext);
 
     const ctxKey = contextKeyFor(inst, ctx);
-    const maxStamp = { destinationGeneration: maxGeneration, queuedAtMs: maxQueuedAtMs };
     const candidateWire = (records) => ({
       type: "batch",
       destination_generation: maxGeneration,
@@ -213,7 +221,7 @@
           const producerBytes = producerByteBudget(allItems || [], allCursors || []);
           const totalBytes = outboxBytes + producerBytes;
 
-          let recordsToUse = null;
+          let recordsToUse = snapshotRecords;
           const hasValidCursor = cursor && cursor.generation === destinationGeneration && cursor.snapshotRequired !== true && Array.isArray(cursor.blocks);
 
           if (hasValidCursor) {
@@ -236,27 +244,12 @@
             const deltasBytesOk = byteLengthOf(candidateWireBatch) <= consts.EXTENSION_TO_HOST_MAX;
 
             if (deltasCountOk && deltasBytesOk) {
-              recordsToUse = deltas;
-            } else {
-              if (snapshotBytes <= consts.EXTENSION_TO_HOST_MAX) {
-                recordsToUse = snapshotRecords;
-              } else {
-                const err = new Error("batch-oversize");
-                err.code = "batch-oversize";
-                err.disposition = "batch-oversize";
-                fail(t, err);
-                return;
+              const recovery = recoveryBatch(snapshotWire);
+              if (byteLengthOf(recovery) <= consts.EXTENSION_TO_HOST_MAX) {
+                validateWireBatch(candidateWireBatch);
+                validateWireBatch(recovery);
+                recordsToUse = deltas;
               }
-            }
-          } else {
-            if (snapshotBytes <= consts.EXTENSION_TO_HOST_MAX) {
-              recordsToUse = snapshotRecords;
-            } else {
-              const err = new Error("batch-oversize");
-              err.code = "batch-oversize";
-              err.disposition = "batch-oversize";
-              fail(t, err);
-              return;
             }
           }
 
@@ -273,13 +266,9 @@
             snapshotRecords,
             bytes: 0,
             sendSnapshot: false,
+            // Save the encoding choice with the identity and account for its bytes.
+            ...(recordsToUse !== snapshotRecords ? { tagRecovery: true } : {}),
           };
-
-          // Pre-validate BOTH candidate wire batch AND snapshot recovery wire batch
-          const wireBatch = buildWireBatch(storedItem, maxStamp);
-          validateWireBatch(wireBatch);
-          const recoveryBatch = buildWireBatch({ ...storedItem, sendSnapshot: true }, maxStamp);
-          validateWireBatch(recoveryBatch);
 
           let itemBytes = byteLengthOf(storedItem);
           storedItem.bytes = itemBytes;
@@ -400,24 +389,6 @@
     return DB.tx("outbox", "readwrite", (outboxStore) => {
       outboxStore.delete(batchId);
       return true;
-    });
-  }
-
-  async function markSnapshotRequired(inst, ctx) {
-    const ctxKey = contextKeyFor(inst, ctx);
-    return DB.tx("producer", "readwrite", (producerStore, t) => {
-      const req = producerStore.get(ctxKey);
-      req.onsuccess = () => {
-        try {
-          const cursor = req.result;
-          if (cursor) {
-            cursor.snapshotRequired = true;
-            producerStore.put(cursor);
-          }
-        } catch (err) {
-          fail(t, err);
-        }
-      };
     });
   }
 
@@ -694,7 +665,6 @@
     getHead,
     getAll,
     removeBatch,
-    markSnapshotRequired,
     markAllSnapshotRequired,
     pruneCursor,
     retainCursors,

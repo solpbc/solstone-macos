@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- if you allowed websites one at a time in Safari, an open page could still go into your journal after you turned the solstone extension off for that site. the extension now checks that Safari still allows the site first.
+- when you let a site back in through the solstone extension in Safari, another site you'd left out in the solstone app on your mac could come back in too. it now stays out.
+- if the solstone app ran out of room for pages while other pages were waiting to go into your journal, the extension in Safari could say browser pages were off. it now tells you when that space is full.
+- in the solstone extension's popup in Safari, you can now remove local addresses such as localhost:5015. on a subdomain of a local site you left out, the popup now shows that it's left out too.
+- after an update, the solstone extension could say it was on even when Safari no longer allowed any of the sites you'd added. it now shows that no new pages are going into your journal.
 - if you turned screenshots off and later paired this mac with a journal, the app still looked through your screenshots folder. nothing went into your journal. now screenshots leaves that folder alone until you turn it back on.
 - if the app couldn't read a screenshot, and one you took while paused later ended up under the same name, "try again" could put that one in your journal. now it stays out.
 - if the app couldn't reach your journal right away when you chose "import once" for Claude Code or Codex, the last reply in a session could be missing.

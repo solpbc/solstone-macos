@@ -36,16 +36,10 @@
 
   // Where the solstone app runs. Safari on iPhone and iPad carries it on the same
   // device, and reads while it is closed; everywhere else it is a computer.
-  const PLACE = (() => {
-    const nav = typeof navigator !== "undefined" ? navigator : {};
-    const ua = nav.userAgent || "";
-    if (/iPad/.test(ua) || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1)) return "this ipad";
-    if (/iPhone|iPod/.test(ua)) return "this iphone";
-    return "this computer";
-  })();
-  const MOBILE = PLACE !== "this computer";
-  // Safari on iPad opens extensions from a button in its address bar; its page menu lists none.
-  const IPAD = PLACE === "this ipad";
+  const Env = globalThis.SolstoneEnv;
+  const PLACE = Env.place();
+  const MOBILE = Env.isMobile();
+  const IPAD = Env.isIPad();
 
   const disclosure = (place) => {
     const surface = place === "computer" ? "desktop" : "mobile";
@@ -53,7 +47,6 @@
     return [intro, limits, t("browser.copy.disclosure", {place}),
       t("browser.copy.disclosureprivate", {surface}), t("browser.copy.disclosurepause", {surface}), footer].join("\n\n");
   };
-  const DESKTOP_DISCLOSURE = disclosure("computer");
   const DISCLOSURE_BODY = disclosure(PLACE.replace(/^this /, ""));
 
   const STEP1_CANT_REACH_BODY = t("browser.copy.step1cantreach", { place: PLACE });
@@ -62,10 +55,6 @@
   const STEP1_NOT_PAIRED_BODY = t("browser.copy.step1notpaired", { place: PLACE });
   const STEP1_INTAKE_OFF_BODY = t("browser.copy.step1intakeoff");
   const TRUNCATION_ATTENTION = t("browser.copy.truncation");
-
-  function plural(n, one, many) {
-    return n === 1 ? one : many.replace("{n}", String(n));
-  }
 
   const SHARE_EVERY_SITE = t("browser.options.shareeverysite");
   const STOP_SHARING_EVERY_SITE = t("browser.extension.stopsharingeverysite");
@@ -147,7 +136,6 @@
   }
 
   // A named site covers every address under it (see hosts.js coversSubdomains).
-  const LEAVE_OUT_HELP = t("browser.copy.leaveouthelp");
   const ADD_HELP = t("browser.copy.addhelp");
   const FIELD_ERROR = t("browser.copy.fielderror");
   const LEAVE_OUT_FIELD_ERROR = t("browser.extension.enterwebsiteaddresslike");
@@ -216,7 +204,7 @@
 
     if (kind === "left-out") {
       const appLeftOut = Array.isArray(status.appLeftOut) ? status.appLeftOut : [];
-      const appCovers = !!(pageHost && appLeftOut.some((entry) => H?.hostCovers ? H.hostCovers(entry, pageHost) : false));
+      const appCovers = !!(pageHost && appLeftOut.some((entry) => H.leftOutCovers(entry, pageHost)));
       if (appCovers) {
         // With neither the screen nor activity going in, the app's list is all that matters.
         if (!desktop || (desktop.screen !== true && desktop.activity !== true)) return "appLeftOutAppAway";
@@ -337,27 +325,8 @@
     return t("browser.popup.sitecountonly", {count:siteCount});
   }
 
-  function step3Body(brand) {
-    if (MOBILE) return t(IPAD ? "browser.copy.step3ipad" : "browser.copy.step3iphone");
-    return t("browser.copy.step3desktop", { browser: brandKey(brand) });
-  }
-
-  // Linux reasons. Only the can't-reach one is called: the others wait on
-  // command names the Linux app doesn't have yet.
-  function linuxUpdateAppReason(cmd) {
-    return `this extension needs a newer version of the solstone app on ${PLACE}. run ${escapeToken(cmd)} to get it.`;
-  }
-
   function linuxCantReachAppReason(cmd = "solstone-linux doctor") {
     return t("browser.copy.linuxcantreach", {place:PLACE}).replace("solstone-linux doctor", escapeToken(cmd));
-  }
-
-  function linuxIntakeOffReason(cmd) {
-    return `turn them back on with ${escapeToken(cmd)}.`;
-  }
-
-  function linuxStep1IntakeOffBody(cmd) {
-    return `turn them on with ${escapeToken(cmd)}.`;
   }
 
   const VERSION_ONE_SHARE_NOTE = t("browser.extension.sharingeverysiteincludes");
@@ -410,13 +379,11 @@
     brandKey,
     browserName,
     WARM_CARD,
-    DESKTOP_DISCLOSURE,
     DISCLOSURE_BODY,
     VERSION_ONE_SHARE_NOTE,
     everySiteQuestionBody,
     oneSiteQuestionBody,
     alreadyAllowedBody,
-    LEAVE_OUT_HELP,
     leftOutAnnouncement,
     accessCopy,
     pageCopy,
@@ -439,11 +406,7 @@
     STEP1_NOT_PAIRED_BODY,
     STEP1_INTAKE_OFF_BODY,
     TRUNCATION_ATTENTION,
-    step3Body,
-    linuxUpdateAppReason,
     linuxCantReachAppReason,
-    linuxIntakeOffReason,
-    linuxStep1IntakeOffBody,
     classifyFailure,
     joinSentences,
     addHelp,

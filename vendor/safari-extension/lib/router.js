@@ -14,18 +14,9 @@
   const frameChallenges = new Map(); // tabId:frameId -> challenge
   let ctxCounter = 0;
   let grantChain = Promise.resolve();
-  let grantChainDepth = 0;
-  function enqueueGrant(work, { wait = true, chain = true } = {}) {
-    const run = async () => {
-      grantChainDepth++;
-      try { return await work(); }
-      finally { grantChainDepth--; }
-    };
-    const operation = wait
-      ? grantChain.catch(() => {}).then(run)
-      : run();
-    if (chain) grantChain = operation;
-    return operation;
+  function enqueueGrant(work) {
+    grantChain = grantChain.catch(() => {}).then(work);
+    return grantChain;
   }
   let pauseEpoch = 0;
   let agreeInFlight = false;
@@ -51,6 +42,14 @@
       return `${tabId}:${frameId || 0}:${documentId}`;
     }
     return `${tabId}:${frameId || 0}`;
+  }
+
+  // The last page to say hello at the top of a tab. It can be gone by now: a
+  // page back from the browser's cache leaves the second time with no goodbye.
+  function topBinding(tabId) {
+    const prefix = `${tabId}:0:`;
+    for (const [key, binding] of frameBindings) if (key.startsWith(prefix)) return binding;
+    return null;
   }
 
   // A document keeps its context across a restart of the background, so a page
@@ -239,10 +238,8 @@
       const already = await joinedOrigin(port, origin, deps);
       if (already) return already;
 
-      if (typeof deps.beginRead === "function") {
-        const read = await deps.beginRead();
-        if (Array.isArray(read)) port.livePatterns = read;
-      }
+      // Only the background publishes a read after checking its serial.
+      await deps.beginRead?.();
 
       const after = await joinedOrigin(port, origin, deps);
       if (after) return after;
@@ -354,13 +351,7 @@
       const stillCovered = still.origins.some((pattern) => H.plainAllow(pattern, url));
       if (stillCovered) {
         const pageHost = H.storedExcludedHostname(host);
-        if (!Array.isArray(port.excludedHosts)) port.excludedHosts = [];
-        if (pageHost && !port.excludedHosts.includes(pageHost)) {
-          port.excludedHosts = [...port.excludedHosts, pageHost].sort();
-          if (typeof port.excludedGen === "number") port.excludedGen += 1;
-          if (deps.setCfg) await deps.setCfg({ excludedHosts: port.excludedHosts });
-        }
-        port.notify();
+        if (pageHost && await leaveOut(pageHost, deps)) return { ok: false, error: "storage_error" };
         deps.refreshOpenTabs?.();
         if (typeof deps.beginRead === "function") await deps.beginRead();
         return { ok: true, origin, result: "left_out_instead" };
@@ -370,6 +361,55 @@
       if (typeof deps.beginRead === "function") await deps.beginRead();
       return { ok: true, origin };
     });
+  }
+
+  // A later leave-out of the same host overrides an include awaiting storage.
+  const pendingIncludes = new Map();
+
+  async function leaveOut(host, deps, sendRule = false) {
+    const { port } = deps;
+    pendingIncludes.delete(host);
+    if (!port.excludedHosts?.includes(host)) {
+      port.excludedHosts = [...(port.excludedHosts || []), host].sort();
+    }
+    port.excludedGen = (port.excludedGen || 0) + 1;
+    port.notify();
+    const sync = deps.syncSiteRegistrations?.();
+    try {
+      await deps.setCfg?.({ excludedHosts: [...port.excludedHosts] });
+      if (sendRule) port.queueSiteRule?.(host, true);
+      return null;
+    } catch (_e) {
+      return "storage_error";
+    } finally {
+      await sync;
+    }
+  }
+
+  async function include(host, deps) {
+    const { port } = deps;
+    const intent = {};
+    pendingIncludes.set(host, intent);
+    try {
+      // A new app epoch can migrate other sites into the local list mid-save.
+      let gen;
+      do {
+        gen = port.excludedGen;
+        const excludedHosts = (port.excludedHosts || []).filter(h => h !== host);
+        await deps.setCfg?.({ excludedHosts });
+        if (pendingIncludes.get(host) !== intent) return "superseded";
+      } while (gen !== port.excludedGen);
+      port.excludedHosts = (port.excludedHosts || []).filter(h => h !== host);
+      port.excludedGen = (gen || 0) + 1;
+    } catch (_e) {
+      return "storage_error";
+    } finally {
+      if (pendingIncludes.get(host) === intent) pendingIncludes.delete(host);
+    }
+    port.includeHost?.(host);
+    port.notify();
+    await deps.syncSiteRegistrations?.();
+    return null;
   }
 
   async function patternsJustRead(port, deps) {
@@ -581,34 +621,9 @@
           const host = H && H.excludedHostname ? H.excludedHostname(msg.host) : null;
           if (!host || host !== msg.host) return { ok: false, error: "invalid_host" };
           const out = !!msg.out;
-          if (!Array.isArray(port.excludedHosts)) port.excludedHosts = [];
-
-          if (out) {
-            if (!port.excludedHosts.includes(host)) {
-              port.excludedHosts = [...port.excludedHosts, host].sort();
-            }
-            if (typeof port.excludedGen === "number") port.excludedGen += 1;
-            if (deps.setCfg) {
-              try { await deps.setCfg({ excludedHosts: [...port.excludedHosts] }); }
-              catch (_e) { return { ok: false, error: "storage_error" }; }
-            }
-            if (typeof port.queueSiteRule === "function") port.queueSiteRule(host, true);
-            port.notify();
-            await deps.syncSiteRegistrations?.();
-            return { ok: true, host, out: true };
-          }
-
-          const next = port.excludedHosts.filter((h) => h !== host);
-          if (deps.setCfg) {
-            try { await deps.setCfg({ excludedHosts: [...next] }); }
-            catch (_e) { return { ok: false, error: "storage_error" }; }
-          }
-          port.excludedHosts = next;
-          if (typeof port.excludedGen === "number") port.excludedGen += 1;
-          if (typeof port.includeHost === "function") port.includeHost(host);
-          port.notify();
-          await deps.syncSiteRegistrations?.();
-          return { ok: true, host, out: false };
+          const error = out ? await leaveOut(host, deps, true) : await include(host, deps);
+          if (error) return { ok: false, error };
+          return { ok: true, host, out };
         }
 
         case "setPaused": {
@@ -909,6 +924,30 @@
         if (!binding) {
           return { ok: false, error: "challenge_mismatch" };
         }
+        // In Safari an open page's script outlives the site's permission, and
+        // the grants kept here can be older than that. Ask again before using
+        // anything from the page. With every site allowed, Safari has already
+        // checked this read, and the nonce below is its proof.
+        if (port.brand === "safari" && !H.broadLive(port.livePatterns)) {
+          // A site turned off under a wider allowed one stays in the browser's
+          // list, but Safari blanks the address of a tab showing it. A frame of
+          // an allowed site in a page that isn't allowed sees a blank as well,
+          // so a frame needs more: it saw its own site's address there before,
+          // or its site's top page was turned off. While the tab loads, the
+          // address can be the next page's, so the last answer stands.
+          const top = topBinding(tabId);
+          const topDenied = top?.denied === true && top.origin === senderOrigin;
+          if (sender.tab.status !== "loading") {
+            binding.denied = sender.tab.url === "" && (frameId === 0 || binding.sawOwnSite === true || topDenied);
+            if (sender.tab.url?.startsWith(`${senderOrigin}/`)) binding.sawOwnSite = true;
+          } else if (topDenied) {
+            binding.denied = true;
+          }
+          const denied = binding.denied === true;
+          // Asked even for a denied page: a changed list is what tells it to stop.
+          const inForce = await deps.grantInForce?.();
+          if (inForce !== true || denied) return { ok: false, error: "origin_not_granted" };
+        }
         if (H.broadLive(port.livePatterns)) {
           if (!msg.readNonce || binding.readNonce !== msg.readNonce) {
             return { ok: false, error: "read_not_authorized" };
@@ -1088,7 +1127,6 @@
   }
 
   globalThis.SolstoneRouter = {
-    grantChainBusy: () => grantChainDepth > 0,
     route,
     destroyBinding,
     restoreContexts,

@@ -91,21 +91,6 @@
     if (element && !element.hidden && typeof element.focus === "function") element.focus();
   }
 
-  function chosenList() {
-    if (state?.fence && Array.isArray(state.fence.entries)) return state.fence.entries;
-    if (Array.isArray(state && state.livePatterns)) {
-      const H = globalThis.SolstoneHosts;
-      const res = [];
-      for (const p of state.livePatterns) {
-        if (H?.isBroadPattern?.(p)) continue;
-        const row = H?.grantRowOrigin?.(p);
-        if (row) res.push(row);
-      }
-      return res;
-    }
-    return [];
-  }
-
   function fieldError(message) {
     const error = $("siteInputError");
     if (!error) return;
@@ -149,13 +134,13 @@
     try { rawHost = new URL(origin).hostname; } catch (_e) {}
     const effectiveList = (state?.excludedHosts || []).concat(state?.appLeftOut || []);
     // Name the left-out entry that covers it (google.com for mail.google.com).
-    const coveringEntry = rawHost ? effectiveList.find((s) => Hosts?.hostCovers ? Hosts.hostCovers(s, rawHost) : false) : null;
+    const coveringEntry = rawHost ? effectiveList.find((s) => Hosts.leftOutCovers(s, rawHost)) : null;
     if (coveringEntry) {
       announce(Copy.leftOutRefusal(coveringEntry), "bad");
       return;
     }
     const displayHost = Hosts.displayOrigin(origin);
-    if (chosenList().includes(origin)) {
+    if (Hosts.siteSummary(state).rows.includes(origin)) {
       if (inputElement) inputElement.value = "";
       announce(Copy.alreadyAdded(displayHost), "ok");
       focus(inputElement);
@@ -451,13 +436,8 @@
     const rules = heldRules(state);
     const chromeAgreement = rules === "chrome";
     if ($("step2Section")) $("step2Section").hidden = !chromeAgreement;
-    if ($("step3Section")) $("step3Section").hidden = true;
-    if ($("agreeDisclosureBtn")) $("agreeDisclosureBtn").hidden = true;
     if ($("step2Heading")) $("step2Heading").textContent = t("browser.options.takesin");
-    if ($("step3Heading")) $("step3Heading").textContent = t("browser.options.choosefirst");
-    if ($("step3Body") && Copy) $("step3Body").textContent = Copy.step3Body(state ? state.brand : "");
     if ($("step2Check")) $("step2Check").hidden = true;
-    if ($("step2Completed")) $("step2Completed").hidden = true;
     if ($("step2Content")) $("step2Content").hidden = !chromeAgreement;
     if (chromeAgreement && !step1.met) {
       if ($("step2PendingText")) {
@@ -786,25 +766,13 @@
     return Hosts?.everySiteLive?.(state.livePatterns || []) !== true;
   }
 
-  function clearDeniedList() {
-    if ($("accessDenied")) $("accessDenied").hidden = true;
-    if ($("accessDeniedTitle")) $("accessDeniedTitle").textContent = "";
-    if ($("accessDeniedList")) $("accessDeniedList").replaceChildren();
-    if ($("accessDeniedHelp")) {
-      $("accessDeniedHelp").textContent = "";
-      $("accessDeniedHelp").hidden = true;
-    }
-  }
-
   function renderAccess(isBroad) {
-    clearDeniedList();
     const panel = $("accessPanel");
     if (!panel) return;
     dropVersionOneNote($("accessAllow")?.parentNode || panel);
     const offerShare = offersShareEverySite();
     if (state?.fence && !offerShare) {
       panel.hidden = true;
-      syncSettingsEverySiteOn(false);
       return;
     }
     panel.hidden = false;
@@ -813,7 +781,6 @@
 
     if (isBroad) {
       const allSitesFailed = state?.allSitesRegistration === "failed";
-      if ($("accessGranted")) $("accessGranted").hidden = true;
       if ($("accessMissing")) $("accessMissing").hidden = false;
       if ($("accessTitle")) $("accessTitle").textContent = "";
       if (safari) {
@@ -850,7 +817,6 @@
         }
       }
     } else {
-      if ($("accessGranted")) $("accessGranted").hidden = true;
       if ($("accessMissing")) $("accessMissing").hidden = false;
       // Safari can't be asked for every site, so a button here would do nothing.
       // Its own steps are the way, fence or not; once Safari allows every site,
@@ -901,23 +867,12 @@
         }
       }
     }
-    syncSettingsEverySiteOn(false);
   }
 
   function renderSites() {
     const H = globalThis.SolstoneHosts;
-    const everySite = !state?.fence && H?.everySiteLive?.(state?.livePatterns) === true;
-
-    if ($("modeSelected")) $("modeSelected").hidden = true;
-    if ($("modeAll")) $("modeAll").hidden = true;
-    if ($("offersBlock")) $("offersBlock").hidden = true;
-    if ($("broadInSelectedNote")) $("broadInSelectedNote").hidden = true;
-    if ($("regrant")) $("regrant").hidden = true;
-    if ($("exactOnly")) $("exactOnly").hidden = true;
-    if ($("keptNote")) $("keptNote").hidden = true;
-
+    const { isEverySite: everySite, rows } = H.siteSummary(state);
     renderAccess(everySite);
-    syncSettingsEverySiteOn(false);
 
     if ($("listHeading")) {
       $("listHeading").textContent = t("browser.options.yoursites");
@@ -942,25 +897,7 @@
     if ($("addBtn")) $("addBtn").textContent = fieldLeavesOut ? t("browser.options.leaveout") : t("browser.chrome.addthissite");
     if ($("newHost")) $("newHost").placeholder = fieldLeavesOut ? t("browser.options.leaveoutplaceholder") : (Copy.MOBILE ? t("browser.options.mobileplaceholder") : t("browser.options.placeholder"));
 
-    let visibleSites = [];
-    if (state?.fence) {
-      visibleSites = state.fence.entries || [];
-    } else if (everySite) {
-      visibleSites = [];
-    } else if (Array.isArray(state?.livePatterns)) {
-      const origins = new Set();
-      for (const pattern of state.livePatterns) {
-        if (!H.isBroadPattern(pattern)) {
-          const row = H.grantRowOrigin?.(pattern);
-          if (row) origins.add(row);
-        }
-      }
-      visibleSites = Array.from(origins);
-    } else {
-      visibleSites = [];
-    }
-
-    renderSiteRowsInto("siteList", visibleSites);
+    renderSiteRowsInto("siteList", rows);
 
     const leftOutDetails = $("leftOutDetails");
     if (leftOutDetails) {
@@ -992,7 +929,7 @@
             row.append(hostSpan);
 
             // Including a site the app's list also covers has to reach the app, or it stays out.
-            const appCovers = appEx.some((entry) => H.hostCovers(entry, host));
+            const appCovers = appEx.some((entry) => H.leftOutCovers(entry, host));
             if (state?.leftOutCapable || (isLocal && !appCovers)) {
               const btn = document.createElement("button");
               btn.type = "button";
@@ -1122,25 +1059,6 @@
     note.textContent = Copy.VERSION_ONE_SHARE_NOTE;
     if (typeof parent.insertBefore === "function") parent.insertBefore(note, before || null);
     else parent.append(note);
-  }
-
-  function syncSettingsEverySiteOn(live) {
-    const host = $("sitesMain") || $("settingsView");
-    if (!host) return;
-    const existing = findChild(host, "settingsEverySiteOn");
-    if (live !== true) {
-      if (existing) removeChild(host, existing);
-      return;
-    }
-    if (existing) {
-      existing.hidden = false;
-      return;
-    }
-    const line = document.createElement("p");
-    line.id = "settingsEverySiteOn";
-    line.hidden = false;
-    line.textContent = Copy.everySiteOnLine(state?.brand);
-    host.append(line);
   }
 
   function appendActionNote(id, text) {
@@ -1299,7 +1217,7 @@
     return paint(nextState, sequence);
   }
 
-  for (const id of ["step2DisclosureBody", "step2ReReadBody", "settingsDisclosureBody"]) {
+  for (const id of ["step2DisclosureBody", "settingsDisclosureBody"]) {
     renderDisclosure($(id));
   }
 
@@ -1342,8 +1260,6 @@
     });
   }
 
-  $("modeAllBtn")?.addEventListener("click", async () => {});
-  $("modeSelectedBtn")?.addEventListener("click", async () => {});
   $("accessAllow")?.addEventListener("click", async () => {
     clearAnnouncement();
     const H = globalThis.SolstoneHosts;
@@ -1395,12 +1311,6 @@
       if (document.visibilityState === "visible") onReturn();
     });
   }
-  if ($("exactOnlyBtn")) $("exactOnlyBtn").addEventListener("click", async () => {
-    $("exactOnlyBtn").hidden = true;
-  });
-  if ($("regrantBtn")) $("regrantBtn").addEventListener("click", async () => {
-    $("regrantBtn").hidden = true;
-  });
 
   let subscriptionEpoch = 0;
   let reconnectTimer = null;

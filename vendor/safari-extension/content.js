@@ -501,9 +501,6 @@
     } else if (msg.kind === "resnapshot") {
       if (!getDecision().open) requestGrant();
       else doSkim("change");
-    } else if (msg.kind === "stop" || msg.kind === "permissionRemoved") {
-      lease = null;
-      stopObserving();
     } else if (msg.kind === "ping") {
       sendResponse({ ok: true });
     }

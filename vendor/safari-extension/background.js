@@ -10,6 +10,7 @@ if (typeof importScripts === "function") {
     "native-browser/schemas.js",
     "native-browser/schema-validator.js",
     "native-browser/codec.js",
+    "lib/env.js",
     "lib/copy.js",
     "lib/uuid.js",
     "lib/db.js",
@@ -23,6 +24,8 @@ if (typeof importScripts === "function") {
     "lib/safari_port.js",
     "lib/safari_ios_port.js",
     "lib/left_out.js",
+    "lib/truncation_notices.js",
+    "lib/site_rules.js",
     "lib/native_port.js",
     "lib/status.js",
     "lib/tab_age.js",
@@ -46,9 +49,6 @@ const ALARM_NAME = "native-port";
 
 const CONTENT_SCRIPT_FILES = [
   "native-browser/constants.js",
-  "native-browser/schemas.js",
-  "native-browser/schema-validator.js",
-  "native-browser/codec.js",
   "lib/blocks.js",
   "lib/hosts.js",
   "adapters.js",
@@ -464,12 +464,7 @@ async function saveGrantWatch() {
 
 function leftOutExcludeMatches() {
   const hosts = Array.from(new Set([...(port?.excludedHosts || []), ...(port?.appLeftOut || [])])).sort();
-  const matches = [];
-  for (const host of hosts) {
-    const pattern = H.matchPatternFor(host);
-    if (pattern) matches.push(pattern);
-  }
-  return matches;
+  return hosts.map(H.leftOutPattern);
 }
 
 function addScriptGroup(groups, id, match, rowOrigin) {
@@ -525,14 +520,22 @@ function desiredScripts() {
   }));
 }
 
+function sameStringOrder(a, b) {
+  return Array.isArray(a) && a.length === b.length && a.every((value, i) => value === b[i]);
+}
+
+function registrationMatches(current, script) {
+  return current && sameStringSet(current.matches, script.matches) &&
+    sameStringSet(current.excludeMatches, script.excludeMatches) &&
+    sameStringOrder(current.js, CONTENT_SCRIPT_FILES);
+}
+
 function registrationsMatch(desired, registered) {
   const ours = (registered || []).filter((script) => script?.id?.startsWith("cs-"));
   if (ours.length !== desired.length) return false;
   for (const script of desired) {
     const current = ours.find((item) => item.id === script.id);
-    if (!current) return false;
-    if (!sameStringSet(current.matches, script.matches)) return false;
-    if (!sameStringSet(current.excludeMatches, script.excludeMatches)) return false;
+    if (!registrationMatches(current, script)) return false;
   }
   return true;
 }
@@ -558,9 +561,7 @@ async function registerPrepared(script) {
       return "failed";
     }
     const current = registered.find((item) => item?.id === script.id);
-    if (!current ||
-        !sameStringSet(current.matches, script.matches) ||
-        !sameStringSet(current.excludeMatches, script.excludeMatches) ||
+    if (!registrationMatches(current, script) ||
         !Failures.contentScriptRegistrationSatisfied(script.id, registered)) {
       return "failed";
     }
@@ -597,10 +598,7 @@ async function applyDesiredScripts(desired, registered) {
 
   for (const script of desired) {
     const current = (registered || []).find((item) => item.id === script.id);
-    const same = current &&
-      sameStringSet(current.matches, script.matches) &&
-      sameStringSet(current.excludeMatches, script.excludeMatches);
-    if (same) continue;
+    if (registrationMatches(current, script)) continue;
     if (current) {
       try { await chrome.scripting.unregisterContentScripts({ ids: [script.id] }); } catch (_e) {}
     }
@@ -613,14 +611,6 @@ async function applyDesiredScripts(desired, registered) {
       }
     }
   }
-}
-
-async function registerSite() {
-  return syncSiteRegistrations();
-}
-
-async function unregisterSite() {
-  return syncSiteRegistrations();
 }
 
 let registrationChain = Promise.resolve();
@@ -651,7 +641,7 @@ async function reinjectOpenTabs() {
   try {
     tabs = await chrome.tabs.query({});
   } catch (_e) {
-    tabs = [];
+    return;
   }
   for (const tab of tabs || []) {
     if (!tab || tab.id == null || tab.incognito || !tab.url) continue;
@@ -798,8 +788,7 @@ async function applySnapshot(applied, tombstoneFiltered, options = {}) {
   const serial = options.serial ?? port.readSerial;
   const still = () => port && serial === port.readSerial;
   const prevPatterns = port.livePatterns || [];
-  const same = prevPatterns.length === applied.length &&
-    prevPatterns.every((p, i) => p === applied[i]);
+  const patternsChanged = !sameStringSet(prevPatterns, applied);
 
   const prevFence = port.fence;
   const prevFenceEntries = prevFence ? (prevFence.entries || []) : [];
@@ -808,7 +797,6 @@ async function applySnapshot(applied, tombstoneFiltered, options = {}) {
   let intentTaken = false;
   let intentExpired = addIntentExpired();
   let nextFence = port.fence;
-  let nextExcluded = port.excludedHosts;
   let fenceWrite = null;
 
   if (port.fence !== null && typeof port.fence === "object") {
@@ -827,7 +815,6 @@ async function applySnapshot(applied, tombstoneFiltered, options = {}) {
     if (res.ended && !holdCleanEnd) {
       const finished = H.finishFence(res.fence, applied, port.excludedHosts);
       nextFence = finished.fence;
-      nextExcluded = finished.excludedHosts;
       fenceEnded = true;
       fenceWrite = { fence: null, excludedHosts: finished.excludedHosts };
       if (intentTaken || intentExpired) fenceWrite.addIntent = null;
@@ -850,39 +837,47 @@ async function applySnapshot(applied, tombstoneFiltered, options = {}) {
     fenceWrite = { addIntent: null };
   }
 
+  if (!still()) return;
+  // A mixed snapshot can revoke and add in one read. Withdraw immediately,
+  // without granting the additions under the previous fence.
+  let needsUpdate = patternsChanged;
+  if (patternsChanged || tombstoneFiltered) {
+    const live = new Set(applied);
+    const retained = prevPatterns.filter(p => live.has(p));
+    if (tombstoneFiltered || retained.length < prevPatterns.length) {
+      port.livePatterns = retained;
+      port.broadGrant = H.broadLive(retained);
+      port.notify();
+      needsUpdate = retained.length !== applied.length;
+    }
+  }
+
   if (fenceWrite) {
+    // Carry the declines into every later queued save, even if another
+    // read supersedes this one. Keep the fence until the save succeeds.
+    if (fenceEnded) {
+      port.excludedHosts = fenceWrite.excludedHosts;
+      port.excludedGen++;
+    }
     try {
       await setCfg(fenceWrite);
     } catch (_e) {
-      // The read is still the one to publish when the save itself failed.
+      if (fenceEnded) {
+        fenceEnded = false;
+        nextFence = prevFence;
+      }
     }
     if (!still()) return;
-  } else if (!still()) {
-    return;
-  }
-
-  if (fenceWrite) {
     port.fence = nextFence;
     if (intentTaken || intentExpired) port.addIntent = null;
-    if (fenceEnded) {
-      port.excludedHosts = nextExcluded;
-      if (typeof port.excludedGen === "number") port.excludedGen += 1;
-    } else {
-      port.notify();
-    }
   }
 
-  const patternsChanged = !same;
+  // Publish the lease before registration, which can stall.
   if (patternsChanged) {
     port.livePatterns = applied;
     port.broadGrant = H.broadLive(applied);
   }
-
-  // The lease goes out before registration. A stalled register must not leave
-  // the previous, closed lease in place.
-  if (patternsChanged || fenceEnded || fenceEntriesChanged) {
-    port.notify();
-  }
+  if (needsUpdate || fenceWrite) port.notify();
   await pruneOrphanSiteErrors();
   if (!still()) return;
   await syncSiteRegistrations({ grantFanout: options.grantFanout === true });
@@ -929,31 +924,40 @@ function beginRead() {
       if (!port || serial !== port.readSerial) return superseded();
     }
     await reinjectOpenTabs();
+    if (!port || serial !== port.readSerial) return superseded();
     return applied;
   })();
   latestRead = run;
   return run;
 }
 
+// Asks the browser now whether the grant in force is still its own. A list
+// that can't be read is a no. A list that differs is read in full, which tells
+// the open pages, and is a no as well: a page still allowed asks again.
+async function grantInForce() {
+  let origins = null;
+  try {
+    origins = (await chrome.permissions.getAll())?.origins;
+  } catch (_e) {
+    /* unreadable */
+  }
+  if (!port || !Array.isArray(origins)) return false;
+  const live = origins.filter((p) => !port.tombstones?.has(p));
+  if (sameStringSet(live, port.livePatterns)) return true;
+  await beginRead();
+  return false;
+}
+
 // The app renews an unchanged grant every few seconds and pages no longer say
 // hello for it. A browser can drop a site's access with no removal event
-// (Safari), so each renewal still looks at the browser's grant, and a grant
-// that differs from the one in force is read in full.
+// (Safari), so each renewal still looks at the browser's grant. Renewals share
+// a look already under way; the next one, or the minute's read, tries again.
 let renewalGrantCheck = null;
 function checkGrantOnRenewal() {
   if (!port || renewalGrantCheck) return renewalGrantCheck;
-  renewalGrantCheck = (async () => {
-    try {
-      const perms = await chrome.permissions.getAll();
-      if (!port || !Array.isArray(perms?.origins)) return;
-      const live = perms.origins.filter((p) => !port.tombstones?.has(p));
-      if (!sameStringSet(live, port.livePatterns)) await beginRead();
-    } catch (_e) {
-      /* the next renewal or the minute's read tries again */
-    } finally {
-      renewalGrantCheck = null;
-    }
-  })();
+  renewalGrantCheck = grantInForce().catch(() => {}).finally(() => {
+    renewalGrantCheck = null;
+  });
   return renewalGrantCheck;
 }
 
@@ -982,16 +986,10 @@ async function doInit() {
   await chrome.alarms.create(ALARM_NAME, { periodInMinutes: 1 });
 
   const safari = globalThis.SolstoneSafariPort?.isSafari(chrome.runtime) === true;
-  let safariClearedMismatch = false;
   let safariClearedFailed = false;
   if (safari) {
     const res = await checkSafariClearedStorage();
-    if (res.mismatch) {
-      safariClearedMismatch = true;
-      if (!res.cleared) {
-        safariClearedFailed = true;
-      }
-    }
+    safariClearedFailed = res.mismatch && !res.cleared;
   }
 
   const rulesPromise = decideAgreementRules(safari);
@@ -1037,8 +1035,6 @@ async function doInit() {
     let decidedStartup = "existing";
     let decidedSiteGrant = "live";
     let decidedFence = null;
-    let decidedPaused = false;
-    let decidedClearedNotice = false;
 
     if (!rawCfg && !consentCurrent) {
       if (!getAllThrew && getAllOrigins && getAllOrigins.length === 0) {
@@ -1093,8 +1089,6 @@ async function doInit() {
       startup: decidedStartup,
       fence: decidedFence,
     };
-    if (decidedPaused) patchToPersist.paused = true;
-    if (decidedClearedNotice) patchToPersist.clearedNotice = true;
     if (decidedStartup === "existing") patchToPersist.firstRunAnswered = true;
 
     try {
@@ -1122,7 +1116,6 @@ async function doInit() {
     cfg.firstRunAnswered = true;
   }
   const everConnected = !!(await DB.get("meta", "everConnected"));
-  const lossNotice = await DB.get("meta", "lossNotice");
   const storedTruncation = await DB.get("meta", "truncationByOrigin");
   const storedSiteErrors = await DB.get("meta", "siteErrors");
 
@@ -1171,7 +1164,6 @@ async function doInit() {
   port.consentVersion = consentVersion;
   port.agreementRules = rules;
   port.firstRunAnswered = cfg.firstRunAnswered === true;
-  port.lossNotice = lossNotice || null;
   port.everConnected = everConnected;
   port.paused = safariClearedFailed ? true : cfg.paused;
   port.clearedNotice = safariClearedFailed ? true : (cfg.paused === false ? false : !!cfg.clearedNotice);
@@ -1250,15 +1242,13 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const deps = {
       port,
       setCfg,
-      registerSite,
-      unregisterSite,
       syncSiteRegistrations,
       broadcastPause,
       refreshOpenTabs,
       executeBrowserRead,
-      broadcastLeaseUpdate,
       getBrowserIdentity,
       beginRead,
+      grantInForce,
     };
     return Router.route(msg, sender, deps);
   }).then(sendResponse, (err) => {
@@ -1311,7 +1301,8 @@ chrome.permissions.onRemoved.addListener(async (details) => {
   for (const pattern of details?.origins || []) sessionTombstones.add(pattern);
   if (!port) return;
   const currentApplied = (port.livePatterns || []).filter((pattern) => !sessionTombstones.has(pattern));
-  await applySnapshot(currentApplied, true);
+  const serial = ++port.readSerial;
+  await applySnapshot(currentApplied, true, { serial });
   await beginRead();
 });
 
@@ -1347,8 +1338,6 @@ globalThis.SolstoneBackground = {
   ensureInit,
   updateBadge,
   broadcastLeaseUpdate,
-  registerSite,
-  unregisterSite,
   syncSiteRegistrations,
   getCfg,
   setCfg,

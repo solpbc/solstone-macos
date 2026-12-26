@@ -40,29 +40,12 @@
     return null;
   }
 
-  function arraysEqual(a, b) {
-    if (a === b) return true;
-    if (!Array.isArray(a) || !Array.isArray(b)) return false;
-    if (a.length !== b.length) return false;
-    for (let i = 0; i < a.length; i++) {
-      if (a[i] !== b[i]) return false;
-    }
-    return true;
-  }
-
-  function resolveBrand(runtime = typeof chrome !== "undefined" ? chrome.runtime : null) {
-    // Safari's user agent resembles Chrome's, so the extension's own scheme decides.
-    if (runtime && globalThis.SolstoneSafariPort?.isSafari(runtime)) return "safari";
-    const ua = typeof navigator !== "undefined" && navigator.userAgent ? navigator.userAgent : "";
-    if (ua.includes("Firefox/")) return "firefox";
-    if (ua.includes("Edg/")) return "edge";
-    return "chrome";
-  }
+  const Env = globalThis.SolstoneEnv;
 
   function defaultConnectNative() {
     if (typeof chrome === "undefined" || !chrome.runtime?.connectNative) return null;
     const runtime = chrome.runtime;
-    if (globalThis.SolstoneSafariPort?.isSafari(runtime)) {
+    if (Env.isSafari(runtime)) {
       return (host) => globalThis.SolstoneSafariPort.connect(runtime, host);
     }
     return runtime.connectNative.bind(runtime);
@@ -91,7 +74,7 @@
       this.onStatusChange = options.onStatusChange || null;
       // Safari on iPhone and iPad: the handler's last answer stands until the next
       // exchange, and the handler still refuses a batch it wouldn't take.
-      this.standingAuthority = options.standingAuthority ?? globalThis.SolstoneSafariPort?.ios === true;
+      this.standingAuthority = options.standingAuthority ?? Env.standingAuthority();
       this.runtimeId = options.runtimeId || (typeof chrome !== "undefined" && chrome.runtime?.id ? chrome.runtime.id : "");
       this.manifestVersion = options.manifestVersion || "0.2.0";
       this.inst = options.inst !== undefined ? options.inst : null;
@@ -127,9 +110,7 @@
       this.lease = null;
       this.behind = null;
       this.pressure = { active: false };
-      this.siteRejection = null;
       this.lossNotice = null;
-      this.drift = null;
 
       this.drainOwner = false;
       this.inflightBatch = null;
@@ -160,46 +141,24 @@
       this.siteErrors = { registration: {}, enqueue: {} };
       this.allSitesRegistration = null;
       this.pauseWithApp = true;
-      this.startup = null;
-      this.siteGrant = null;
       this.clearedNotice = false;
       this.openTabs = { known: false, openOrigins: null, anyGrantedTabOpen: null };
       this.consentVersion = 0;
-      this.pauseWithApp = true;
-      this.siteWideOrigins = [];
-      this.pendingRemoveOrigins = [];
-      this.offeredOrigins = [];
-      this.declinedHosts = [];
-      this.declinedHostsKnown = false;
-      this.appLeftOut = [];
-      this.appLeftOutRaw = [];
-      this.appLeftOutEpoch = null;
-      this.appLeftOutRev = null;
-      this.leftOutCapable = false;
       this.desktop = null;
-      this.adoptionNotices = [];
-      this.includeHolds = new Set();
-      this.ruleQueue = [];
+      this.resetSiteRules();
       this.excludedGen = 0;
       this.leftOutTail = Promise.resolve();
       this.syncSiteRegistrations = options.syncSiteRegistrations || null;
       // Called on each renewal that keeps the grant, so the browser's own
       // site access is still looked at on the app's cadence.
       this.onRenewal = options.onRenewal || null;
-      this.ruleId = 0;
-      this.outstandingRule = null;
-      this.migrationQueue = [];
-      this.refusedHosts = new Set();
-      this.migrationBlocked = false;
-      this.lastRuleSentAt = null;
-      this.migrationTimer = null;
       this.persistCfg = options.persistCfg || null;
-      this.onLapseReservation = options.onLapseReservation || null;
       this.lastCaptureMessage = null;
+      this.lastCaptureAt = undefined;
       this.heldState = null;
       this.promotedGeneration = null;
       this.capturePermitted = false;
-      this.brand = resolveBrand();
+      this.brand = Env.brand();
       this.platform = options.platform || "";
       this.hostName = resolveHostName(this.runtimeId);
     }
@@ -279,7 +238,6 @@
       else this.registration[origin] = status;
       const saved = await this.persistSiteMaps();
       if (!saved) this.registration = previous;
-      else if (this.ownerSites) this.ownerSites.registration = this.registration;
       return saved;
     }
 
@@ -288,7 +246,6 @@
       this.enqueue[origin] = code;
       const saved = await this.persistSiteMaps();
       if (!saved) this.enqueue = previous;
-      else if (this.ownerSites) this.ownerSites.enqueue = this.enqueue;
       return saved;
     }
 
@@ -306,9 +263,6 @@
       if (!saved) {
         this.registration = previous.registration;
         this.enqueue = previous.enqueue;
-      } else if (this.ownerSites) {
-        this.ownerSites.registration = this.registration;
-        this.ownerSites.enqueue = this.enqueue;
       }
       this.notify();
       return saved;
@@ -324,134 +278,15 @@
         if (kind === "registration") this.registration = previous;
         else this.enqueue = previous;
       } else {
-        if (this.ownerSites) this.ownerSites[kind] = target;
         this.notify();
       }
       return saved;
     }
 
-    serializeTruncation(work) {
-      const operation = this.truncationChain.catch(() => {}).then(work);
-      this.truncationChain = operation;
-      return operation;
-    }
-
-    normalizeTruncation(entry) {
-      if (!entry) return { count: 0, sequence: 0, dismissedThrough: 0, newestId: "", documents: {} };
-      if (Number.isSafeInteger(entry.sequence)) return entry;
-      // Preserve every retained pre-repair identity, including stale UI actions.
-      const dismissed = [...new Set(entry.dismissed || [])];
-      if (entry.dismissThroughId && !dismissed.includes(entry.dismissThroughId)) dismissed.push(entry.dismissThroughId);
-      const pending = [...new Set(entry.pending || [])].filter(id => !dismissed.includes(id));
-      const count = Math.max(pending.length, Number.isSafeInteger(entry.count) ? entry.count : 0);
-      const legacy = Object.fromEntries([...dismissed, ...pending].map((id, i) => [id, i + 1]));
-      return { count, sequence: dismissed.length + count, dismissedThrough: dismissed.length,
-        newestId: count ? `trunc-${dismissed.length + count}` : "", documents: {}, legacy };
-    }
-
-    // Counts and dismissal sequences are independent of outbox history.
-    prepareTruncation(origin, id, { slot = id, documentId = id, omitted = true, legacyId = null } = {}) {
-      const next = { ...this.truncationByOrigin };
-      const current = this.normalizeTruncation(next[origin]);
-      const last = current.documents?.[slot];
-      if (!omitted && !last && !current.legacy) return null;
-      if (last?.documentId === documentId && last.omitted === omitted && (!omitted || last.id === id)) return null;
-      // A slot has one current document, even across origin changes.
-      for (const [otherOrigin, value] of Object.entries(next)) {
-        if (otherOrigin !== origin && Object.hasOwn(value.documents || {}, slot)) {
-          const documents = { ...value.documents }; delete documents[slot];
-          next[otherOrigin] = { ...value, documents };
-        }
-      }
-      const wasLegacy = !last && legacyId && Object.hasOwn(current.legacy || {}, legacyId);
-      const sequence = current.sequence + (omitted && !wasLegacy ? 1 : 0);
-      if (!Number.isSafeInteger(sequence)) throw Object.assign(new Error("notice capacity"), { code: "storage_error" });
-      next[origin] = { ...current, sequence,
-        count: sequence - current.dismissedThrough,
-        newestId: omitted ? `trunc-${sequence}` : current.newestId,
-        documents: { ...current.documents, [slot]: { documentId, id, omitted } },
-      };
-      // Refuse more metadata rather than lose notices or retain page bodies.
-      // The outbox transaction aborts too; the existing site-error exposes it.
-      if (new TextEncoder().encode(JSON.stringify(next)).length > 1024 * 1024) {
-        throw Object.assign(new Error("notice capacity"), { code: "storage_error" });
-      }
-      return next;
-    }
-
-    recordTruncation(origin, id, observation) {
-      return this.serializeTruncation(async () => {
-        try {
-          const next = this.prepareTruncation(origin, id, observation);
-          if (!next) return { ok: true, recorded: false };
-          await DB.put("meta", next, "truncationByOrigin");
-          this.truncationByOrigin = next;
-          this.notify();
-          return { ok: true, recorded: observation?.omitted !== false };
-        } catch (_e) { return { ok: false, error: "storage_error" }; }
-      });
-    }
-
-    enqueueObservedSkim(args, origin, observation) {
-      args = { ...args, blocks: structuredClone(args.blocks) };
-      return this.serializeTruncation(async () => {
-        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify([args.blocks, observation.omitted, observation.clips])));
-        const id = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
-        const legacyId = `${observation.documentId}:${globalThis.SolstoneBlocks.hashStr(JSON.stringify(args.blocks))}:${observation.omitted}:${observation.clips.join(",")}`;
-        const next = this.prepareTruncation(origin, id, { ...observation, legacyId });
-        const result = await Outbox.enqueueSkim({ ...args,
-          writeObservation: next ? meta => meta.put(next, "truncationByOrigin") : null,
-        });
-        if (next) { this.truncationByOrigin = next; this.notify(); }
-        return result;
-      });
-    }
-
-    pruneTruncationDocuments(keepSlot) {
-      return this.serializeTruncation(async () => {
-        const next = { ...this.truncationByOrigin };
-        let changed = false;
-        for (const [origin, entry] of Object.entries(next)) {
-          const documents = { ...entry.documents };
-          for (const slot of Object.keys(documents)) if (!keepSlot(slot, documents[slot])) { delete documents[slot]; changed = true; }
-          next[origin] = { ...entry, documents };
-        }
-        if (!changed) return true;
-        try {
-          await DB.put("meta", next, "truncationByOrigin");
-          this.truncationByOrigin = next;
-          return true;
-        } catch (_e) { return false; }
-      });
-    }
-
-    dismissTruncation(origin, id) {
-      return this.serializeTruncation(async () => {
-        const existing = this.truncationByOrigin[origin];
-        if (!existing) return { ok: true, dismissed: false };
-        const current = this.normalizeTruncation(existing);
-        const match = /^trunc-([1-9][0-9]*)$/.exec(id);
-        const through = match ? Number(match[1]) : current.legacy?.[id];
-        if (!current || !Number.isSafeInteger(through) || through <= current.dismissedThrough || through > current.sequence) {
-          return { ok: true, dismissed: false };
-        }
-        const next = { ...this.truncationByOrigin, [origin]: {
-          ...current, dismissedThrough: through, count: current.sequence - through,
-        } };
-        try { await DB.put("meta", next, "truncationByOrigin"); }
-        catch (_e) { return { ok: false, error: "storage_error" }; }
-        this.truncationByOrigin = next;
-        this.notify();
-        return { ok: true, dismissed: true };
-      });
-    }
-
     getStatus() {
       this.syncCaptureAuthority();
       const nowMs = this.now();
-      const originGranted = !this.sitePolicyPending && (this.fence !== null
-        ? (this.fence.entries || []).length > 0 && (this.livePatterns || []).length > 0
-        : (this.livePatterns || []).length > 0);
+      const originGranted = globalThis.SolstoneHosts.hasLiveBrowserGrant(this);
       const fresh = (this.hostStateDeadline == null || nowMs < this.hostStateDeadline) &&
         (!this.lease || this.lease.standing === true || nowMs < this.lease.receivedAt + this.lease.freshnessMs);
       const capturePermitted = fresh && this.capturePermitted === true;
@@ -514,9 +349,7 @@
         },
         registration: { ...(this.registration || {}) },
         enqueue: { ...(this.enqueue || {}) },
-        siteRejection: null,
         lossNotice: this.lossNotice ? { ...this.lossNotice } : null,
-        drift: this.drift ? { ...this.drift } : null,
         paused: !!this.paused,
         clearedNotice: !!this.clearedNotice,
         consentVersion: this.consentVersion,
@@ -547,56 +380,48 @@
       };
     }
 
-    connect() {
-      // A new native connection never inherits a prior journal's facts.
-      this.about = null;
-      this.aboutDestination = null;
-      this.aboutDeadline = null;
-      this.desktop = null;
-      this.leftOutCapable = false;
-      this.includeHolds.clear();
-      this.ruleQueue = [];
+    resetSession({ clearAbout = false, markSnapshot = false } = {}) {
+      // Fence callbacks before disconnect(), which can call back synchronously.
       this.opEpoch++;
-      this.stateRevision++;
-      this.hostStateDeadline = null;
+      const oldPort = this.livePort;
+      this.livePort = null;
+      this.handshake = "closed";
+      this.settlingRevision = null;
+      this.pendingAuthority = null;
+      this.lastCaptureMessage = null;
+      this.lastCaptureAt = undefined;
+      this.heldState = null;
       this.promotedGeneration = null;
+      this.lease = null;
+      this.hostStateDeadline = null;
+      this.capturePermitted = false;
+      this.hostCapture = null;
+      this.hostDelivery = null;
+      this.hostFailure = null;
+      this.custody = null;
+      this.desktop = null;
+      this.drainOwner = false;
+      this.inflightBatch = null;
+      this.resetSiteRules();
+      if (clearAbout) {
+        this.about = null;
+        this.aboutDestination = null;
+        this.aboutDeadline = null;
+      }
+      try { oldPort?.disconnect(); } catch (_e) { /* already gone */ }
+      // connect publishes the replacement port or its failure.
+      if (!clearAbout) this.notify();
+      if (markSnapshot) return Outbox.markAllSnapshotRequired().catch(() => {});
+    }
+
+    connect() {
+      this.resetSession({ clearAbout: true });
+      this.stateRevision++;
       this.connectionGeneration++;
       const currentEpoch = this.opEpoch;
       const currentGen = this.connectionGeneration;
       const currentToken = mintConnectionToken();
       this.connectionToken = currentToken;
-
-      const oldPort = this.livePort;
-      this.livePort = null;
-      this.handshake = "closed";
-      this.lease = null;
-      this.drainOwner = false;
-      this.inflightBatch = null;
-
-      this.hostCapture = null;
-      this.hostDelivery = null;
-      this.hostFailure = null;
-      this.custody = null;
-      this.capturePermitted = false;
-      this.leftOutCapable = false;
-      this.ruleId = 0;
-      this.outstandingRule = null;
-      this.migrationQueue = [];
-      this.refusedHosts.clear();
-      this.migrationBlocked = false;
-      this.lastRuleSentAt = null;
-      if (this.migrationTimer) {
-        this.clearSchedule(this.migrationTimer);
-        this.migrationTimer = null;
-      }
-
-      if (oldPort) {
-        try {
-          oldPort.disconnect();
-        } catch (_e) {
-          /* ignore */
-        }
-      }
 
       const host = resolveHostName(this.runtimeId);
       this.hostName = host;
@@ -629,7 +454,6 @@
       this.schedule(() => {
         if (this.opEpoch === currentEpoch && this.handshake === "pending") {
           this.handlePortDisconnect(currentEpoch, currentGen, currentToken);
-          try { portObj.disconnect(); } catch (_e) {}
         }
       }, getConsts().HANDSHAKE_MS_BUDGET);
 
@@ -642,9 +466,10 @@
         inst: this.inst,
       };
 
-      portObj.onMessage.addListener((msg) => {
+      portObj.setQueueGuard?.(frame => this.guardQueuedFrame(frame));
+      portObj.onMessage.addListener((msg, arrival) => {
         if (this.opEpoch !== currentEpoch || this.connectionGeneration !== currentGen || this.connectionToken !== currentToken) return;
-        return this.handlePortMessage(msg, currentEpoch, currentGen, currentToken);
+        return this.handlePortMessage(msg, currentEpoch, currentGen, currentToken, portObj.setQueueGuard ? arrival : null);
       });
 
       portObj.onDisconnect.addListener(() => {
@@ -660,32 +485,64 @@
       this.notify();
     }
 
-    async handlePortMessage(msg, epoch, gen, token) {
+    beginSettling(nowMs) {
+      // Surfaces keep showing the last settled state while this settles, but
+      // only while that state is still earned: never past its own lease, and
+      // never past the next renewal, so a transition that never ends can't
+      // hold the owner's surfaces either.
+      const stillSettling = this.settlingRevision != null && this.settlingRevision === this.stateRevision &&
+        nowMs < this.settleUntil;
+      if (!stillSettling) {
+        this.settleUntil = Math.min(nowMs + getConsts().STATE_RENEWAL_MS_INTERVAL, this.hostStateDeadline ?? Infinity);
+      }
+      const revision = ++this.stateRevision;
+      this.settlingRevision = revision;
+      if (this.now() < this.settleUntil) {
+        this.schedule(() => {
+          if (this.settlingRevision === revision && this.stateRevision === revision) this.notify();
+        }, this.settleUntil - this.now());
+      }
+      return revision;
+    }
+
+    renewalKey(val) {
+      return JSON.stringify([{ ...val, type: null }, this.readsThroughAppPause(val)]);
+    }
+
+    // A Safari receipt can still be committing when permission changes. Stop
+    // reads and further sends now, but let the receipt finish on this port.
+    guardQueuedFrame(frame) {
+      const receivedAt = this.now();
+      const decoded = frame === null ? null : globalThis.SolstoneNativeBrowser.decode(frame, "host_to_extension");
+      const arrival = { receivedAt, decoded };
+      const val = decoded?.value;
+      if (val?.type === "accepted" || val?.type === "boundary") return arrival;
+      if (val?.type === "state" && this.heldState?.key === this.renewalKey(val) &&
+          (this.hostStateDeadline == null || receivedAt < this.hostStateDeadline)) return arrival;
+
+      if (val?.type === "state") this.beginSettling(receivedAt);
+      this.pendingAuthority = arrival;
+      this.heldState = null;
+      this.lease = null;
+      this.capturePermitted = false;
+      this.hostCapture = null;
+      this.notify();
+      return arrival;
+    }
+
+    async handlePortMessage(msg, epoch, gen, token, arrival) {
       if (this.opEpoch !== epoch || this.connectionGeneration !== gen || this.connectionToken !== token) return;
       const codec = globalThis.SolstoneNativeBrowser;
       const rawJson = typeof msg === "string" ? msg : JSON.stringify(msg);
-      const decoded = codec.decode(rawJson, "host_to_extension");
+      const decoded = arrival?.decoded ?? codec.decode(rawJson, "host_to_extension");
+      if (arrival && this.pendingAuthority === arrival) this.pendingAuthority = null;
 
       if (decoded.status !== "accept") {
-        this.hostCapture = null;
-        this.hostDelivery = null;
-        this.hostFailure = null;
-        this.custody = null;
-        this.opEpoch++;
-        this.handshake = "closed";
-        this.lease = null;
-        this.capturePermitted = false;
-        if (this.livePort) {
-          try { this.livePort.disconnect(); } catch (_e) {}
-          this.livePort = null;
-        }
-        this.notify();
-        await Outbox.markAllSnapshotRequired().catch(() => {});
-        return;
+        return this.resetSession({ markSnapshot: true });
       }
 
       const val = decoded.value;
-      const nowMs = this.now();
+      const nowMs = arrival?.receivedAt ?? this.now();
 
       if (val.type === "hello_ack" || val.type === "state") {
         if (val.type === "hello_ack") {
@@ -693,25 +550,12 @@
           this.handshake = "ready";
           this.appAnswered = true;
         } else if (this.handshake !== "ready") return;
-        return await this.applyCaptureMessage(val, epoch, gen, token);
+        return await this.applyCaptureMessage(val, epoch, gen, token, nowMs);
       }
 
       if (val.type === "unsupported") {
-        this.hostCapture = null;
-        this.hostDelivery = null;
-        this.hostFailure = null;
-        this.custody = null;
         this.behind = val.behind || "extension";
-        this.opEpoch++;
-        this.handshake = "closed";
-        this.lease = null;
-        this.capturePermitted = false;
-        if (this.livePort) {
-          try { this.livePort.disconnect(); } catch (_e) {}
-          this.livePort = null;
-        }
-
-        this.notify();
+        this.resetSession();
         if (val.behind === "extension") {
           if (typeof this.requestUpdateCheck === "function") {
             this.updateCheck = "pending";
@@ -827,91 +671,17 @@
       }
 
       if (val.type === "bye") {
-        this.opEpoch++;
-        this.handshake = "closed";
-        this.lease = null;
-        this.capturePermitted = false;
-        this.hostCapture = null;
-        this.hostDelivery = null;
-        this.hostFailure = null;
-        this.custody = null;
-        if (this.livePort) {
-          try { this.livePort.disconnect(); } catch (_e) {}
-          this.livePort = null;
-        }
-        this.notify();
-        await Outbox.markAllSnapshotRequired().catch(() => {});
+        return this.resetSession({ markSnapshot: true });
       }
     }
 
-    async applyCaptureMessage(val, epoch, gen, token) {
+    async applyCaptureMessage(val, epoch, gen, token, nowMs = this.now()) {
       if (!val) return;
       this.lastCaptureMessage = val;
+      this.lastCaptureAt = nowMs;
       const codec = globalThis.SolstoneNativeBrowser;
-      const nowMs = this.now();
-
-      if (val.type === "hello_ack" || val.type === "state") {
-        this.leftOutCapable = Object.prototype.hasOwnProperty.call(val, "left_out");
-      }
-
-      if (Object.prototype.hasOwnProperty.call(val, "left_out")) {
-        const res = globalThis.SolstoneLeftOut ? globalThis.SolstoneLeftOut.applyList({
-          epoch: val.left_out_epoch,
-          rev: val.left_out_rev,
-          savedEpoch: this.appLeftOutEpoch,
-          savedRev: this.appLeftOutRev,
-          savedList: this.appLeftOut,
-          savedRawList: this.appLeftOutRaw,
-          localExcluded: this.excludedHosts,
-          frameList: val.left_out,
-          normalizeHost: (h) => (globalThis.SolstoneHosts ? globalThis.SolstoneHosts.excludedHostname(h) : h),
-        }) : { list: val.left_out, rawList: val.left_out, epoch: val.left_out_epoch, rev: val.left_out_rev, localExcluded: this.excludedHosts, migrated: [] };
-
-        const prevExcluded = this.excludedHosts;
-        const prevAppLeftOut = this.appLeftOut;
-        const prevRaw = this.appLeftOutRaw;
-        const prevEpoch = this.appLeftOutEpoch;
-        const prevRev = this.appLeftOutRev;
-
-        const nextExcluded = res.localExcluded;
-        const nextAppLeftOut = res.list;
-        const nextRaw = res.rawList || val.left_out;
-        const nextEpoch = res.epoch;
-        const nextRev = res.rev;
-
-        const excludedChanged = !arraysEqual(nextExcluded, prevExcluded);
-        const appLeftOutChanged = !arraysEqual(nextAppLeftOut, prevAppLeftOut);
-        const rawChanged = !arraysEqual(nextRaw, prevRaw);
-        const epochChanged = nextEpoch !== prevEpoch;
-        const revChanged = nextRev !== prevRev;
-
-        this.appLeftOut = nextAppLeftOut;
-        this.appLeftOutRaw = nextRaw;
-        this.appLeftOutEpoch = nextEpoch;
-        this.appLeftOutRev = nextRev;
-        this.excludedHosts = nextExcluded;
-
-        if (excludedChanged) {
-          this.excludedGen++;
-        }
-
-        const changed = excludedChanged || appLeftOutChanged || rawChanged || epochChanged || revChanged;
-
-        if (changed) {
-          this.commitLeftOut({
-            appLeftOut: this.appLeftOut,
-            appLeftOutRaw: this.appLeftOutRaw,
-            appLeftOutEpoch: this.appLeftOutEpoch,
-            appLeftOutRev: this.appLeftOutRev,
-            excludedHosts: this.excludedHosts,
-          }).catch(() => {});
-        }
-
-        const effectiveChanged = excludedChanged || appLeftOutChanged;
-        if (effectiveChanged && typeof this.syncSiteRegistrations === "function") {
-          this.syncSiteRegistrations().catch(() => {});
-        }
-      }
+      this.applySiteRules(val, nowMs);
+      if (this.pendingAuthority) return;
       if (Object.prototype.hasOwnProperty.call(val, "desktop")) {
         if (val.desktop && typeof val.desktop === "object") {
           const knownSites = ["on", "needs_access", "unreadable", "not_checked"];
@@ -924,45 +694,18 @@
           };
         }
       }
-      if (Object.prototype.hasOwnProperty.call(val, "site_rule_ack")) {
-        if (this.outstandingRule && globalThis.SolstoneLeftOut && Object.prototype.hasOwnProperty.call(val, "left_out")) {
-          const ackStatus = globalThis.SolstoneLeftOut.noteAck({
-            outstandingId: this.outstandingRule.id,
-            ackId: val.site_rule_ack,
-          });
-          if (ackStatus === "settled") {
-            const frameList = Array.isArray(val.left_out) ? val.left_out : [];
-            const result = globalThis.SolstoneLeftOut.ruleResult({
-              outstanding: this.outstandingRule,
-              frameList,
-            });
-            if (result === "refused") {
-              this.refusedHosts.add(this.outstandingRule.host);
-            }
-            const settledHost = this.outstandingRule.host;
-            this.outstandingRule = null;
-            const qIdx = this.migrationQueue.indexOf(settledHost);
-            if (qIdx !== -1) this.migrationQueue.splice(qIdx, 1);
-            this.pumpRuleQueue();
-          }
-        }
-      }
-      if (this.outstandingRule && globalThis.SolstoneLeftOut?.migrationBlocked(this.outstandingRule, nowMs)) {
-        this.migrationBlocked = true;
-      }
-
       // The app repeats its state every few seconds. A repeat of the state in
       // force, on the same connection and before that state lapses, only moves
       // its deadline. Any other state, or the first one after a withdrawal,
       // withdraws authority first.
-      const renewalKey = JSON.stringify([{ ...val, type: null }, this.readsThroughAppPause(val)]);
+      const renewalKey = this.renewalKey(val);
       const held = this.heldState;
       this.heldState = null;
       if (val.type === "state" && held && held.key === renewalKey && held.epoch === epoch && held.gen === gen && held.token === token &&
           held.revision === this.stateRevision && this.settlingRevision == null && this.handshake === "ready" &&
           this.opEpoch === epoch && this.connectionGeneration === gen && this.connectionToken === token &&
           this.hostCapture != null && (this.capturePermitted ? this.lease != null : this.lease == null) &&
-          (this.hostStateDeadline == null || nowMs < this.hostStateDeadline)) {
+          (this.hostStateDeadline == null || this.now() < this.hostStateDeadline)) {
         this.heldState = held;
         held.extend(nowMs);
         if (typeof this.onRenewal === "function") {
@@ -982,23 +725,8 @@
       const about = globalThis.SolstoneAbout?.decode(val.about) || null;
       const deliveryContinues = this.destinationGeneration === val.destination_generation &&
         ["permitted", "paused", "intake_off"].includes(val.capture);
-      // Surfaces keep showing the last settled state while this settles, but
-      // only while that state is still earned: never past its own lease, and
-      // never past the next renewal, so a transition that never ends can't
-      // hold the owner's surfaces either.
-      const stillSettling = this.settlingRevision != null && this.settlingRevision === this.stateRevision &&
-        nowMs < this.settleUntil;
-      if (!stillSettling) {
-        this.settleUntil = Math.min(nowMs + getConsts().STATE_RENEWAL_MS_INTERVAL, this.hostStateDeadline ?? Infinity);
-      }
-      const revision = ++this.stateRevision;
-      this.settlingRevision = revision;
-      if (nowMs < this.settleUntil) {
-        this.schedule(() => {
-          if (this.settlingRevision === revision && this.stateRevision === revision) this.notify();
-        }, this.settleUntil - nowMs);
-      }
-      const current = () => this.opEpoch === epoch && this.connectionGeneration === gen &&
+      const revision = this.beginSettling(nowMs);
+      const current = () => !this.pendingAuthority && this.opEpoch === epoch && this.connectionGeneration === gen &&
         this.connectionToken === token && this.stateRevision === revision && this.handshake === "ready";
       // Withdraw old authority before any durable transition. A newer state
       // aborts this transition's still-active transaction through notify().
@@ -1123,178 +851,8 @@
       if (typeof val.destination_generation === "string" && val.destination_generation.length > 0) {
         this.retryAfterState = false;
       }
-      if (this.leftOutCapable) {
-        const rawList = Array.isArray(this.appLeftOutRaw) ? this.appLeftOutRaw : [];
-        for (const h of this.excludedHosts) {
-          if (!rawList.includes(h) && !this.migrationQueue.includes(h) && !this.refusedHosts.has(h) && !this.includeHolds.has(h)) {
-            this.migrationQueue.push(h);
-          }
-        }
-        this.pumpRuleQueue();
-      }
+      this.syncExcludedHosts();
       await this.drain();
-    }
-
-    commitLeftOut(patch, setCfg = this.persistCfg) {
-      this.leftOutTail = this.leftOutTail.catch(() => {}).then(async () => {
-        const DB = globalThis.SolstoneDB;
-        let genAtStart = this.excludedGen;
-
-        if (patch.appLeftOut !== undefined && DB) await DB.put("meta", patch.appLeftOut, "appLeftOut");
-        if (patch.appLeftOutRaw !== undefined && DB) await DB.put("meta", patch.appLeftOutRaw, "appLeftOutRaw");
-        if (patch.appLeftOutEpoch !== undefined && DB) await DB.put("meta", patch.appLeftOutEpoch, "appLeftOutEpoch");
-        if (patch.appLeftOutRev !== undefined && DB) await DB.put("meta", patch.appLeftOutRev, "appLeftOutRev");
-        if (patch.excludedHosts !== undefined && DB) await DB.put("meta", patch.excludedHosts, "excludedHosts");
-
-        const persist = typeof setCfg === "function" ? setCfg : this.persistCfg;
-        if (typeof persist === "function") {
-          await persist(patch);
-        }
-
-        while (this.excludedGen !== genAtStart) {
-          genAtStart = this.excludedGen;
-          if (DB) await DB.put("meta", [...this.excludedHosts], "excludedHosts");
-          if (typeof persist === "function") {
-            await persist({ excludedHosts: [...this.excludedHosts] });
-          }
-        }
-      });
-      return this.leftOutTail;
-    }
-
-    async commitInclude(host, setCfg = this.persistCfg) {
-      this.includeHolds.add(host);
-      try {
-        await this.commitLeftOut({ excludedHosts: this.excludedHosts.filter((h) => h !== host) }, setCfg);
-      } catch (err) {
-        this.includeHolds.delete(host);
-        throw err;
-      }
-      this.excludedHosts = this.excludedHosts.filter((h) => h !== host);
-      this.excludedGen++;
-      this.includeHost(host);
-      await this.commitLeftOut({ excludedHosts: [...this.excludedHosts] }, setCfg);
-      this.includeHolds.delete(host);
-      if (typeof this.syncSiteRegistrations === "function") {
-        this.syncSiteRegistrations().catch(() => {});
-      }
-      this.notify();
-      return { ok: true, host, out: false };
-    }
-
-    includeHost(host) {
-      const H = globalThis.SolstoneHosts;
-      const norm = H?.excludedHostname ? H.excludedHostname(host) : host;
-      const toInclude = new Set([host]);
-      if (norm) toInclude.add(norm);
-      for (const raw of this.appLeftOutRaw || []) {
-        if (H?.excludedHostname && H.excludedHostname(raw) === norm) {
-          toInclude.add(raw);
-        }
-      }
-      for (const h of toInclude) {
-        if (!this.ruleQueue.some((item) => item.host === h && item.out === false)) {
-          this.ruleQueue.push({ host: h, out: false });
-        }
-      }
-      this.pumpRuleQueue();
-    }
-
-    // Owner rules wait behind any rule already in flight, so an answer is
-    // never matched to the wrong rule.
-    queueSiteRule(host, out) {
-      if (!this.ruleQueue.some((item) => item.host === host && item.out === !!out)) {
-        this.ruleQueue.push({ host, out: !!out });
-      }
-      this.pumpRuleQueue();
-    }
-
-    pumpRuleQueue() {
-      if (!this.leftOutCapable || !this.livePort || this.handshake !== "ready") return;
-      if (this.outstandingRule) {
-        // A rule unanswered for 10 s stops migration for this connection but
-        // never blocks the owner's own later rules.
-        if (this.now() - this.outstandingRule.sentAt < 10000) return;
-        this.migrationBlocked = true;
-        this.outstandingRule = null;
-      }
-      if (this.ruleQueue.length > 0) {
-        const next = this.ruleQueue.shift();
-        this.sendSiteRule(next.host, next.out);
-        return;
-      }
-      this.pumpMigration();
-    }
-
-    sendSiteRule(host, out) {
-      if (!this.leftOutCapable || !this.livePort || this.handshake !== "ready") return false;
-      const id = ++this.ruleId;
-      const msg = { type: "site_rule", id, host, out: !!out };
-      this.outstandingRule = { id, host, out: !!out, sentAt: this.now() };
-      this.lastRuleSentAt = this.now();
-      try {
-        this.livePort.postMessage(msg);
-        return true;
-      } catch (_e) {
-        return false;
-      }
-    }
-
-    pumpMigration() {
-      if (!this.leftOutCapable || !this.livePort || this.handshake !== "ready" || this.migrationBlocked) return;
-      const now = this.now();
-      if (this.outstandingRule) {
-        if (now - this.outstandingRule.sentAt >= 10000 || globalThis.SolstoneLeftOut?.migrationBlocked(this.outstandingRule, now)) {
-          this.migrationBlocked = true;
-        }
-        return;
-      }
-      const H = globalThis.SolstoneHosts;
-      while (this.migrationQueue.length > 0) {
-        const candidate = this.migrationQueue[0];
-        const valid = this.excludedHosts.includes(candidate) &&
-          !this.includeHolds.has(candidate) &&
-          !(this.appLeftOutRaw && this.appLeftOutRaw.includes(candidate)) &&
-          (H?.excludedHostname ? H.excludedHostname(candidate) === candidate : true) &&
-          !this.refusedHosts.has(candidate);
-        if (!valid) {
-          this.migrationQueue.shift();
-          continue;
-        }
-        break;
-      }
-      if (this.migrationQueue.length === 0) return;
-      const nextHost = globalThis.SolstoneLeftOut?.nextMigration({
-        queue: this.migrationQueue,
-        refused: this.refusedHosts,
-        outstanding: this.outstandingRule,
-        now,
-        lastSentAt: this.lastRuleSentAt,
-        blocked: this.migrationBlocked,
-      });
-      if (!nextHost) {
-        if (!this.outstandingRule && !this.migrationBlocked && this.migrationQueue.length > 0) {
-          const waitMs = Math.max(0, 1000 - (now - (this.lastRuleSentAt || 0)));
-          if (!this.migrationTimer && waitMs > 0) {
-            this.migrationTimer = this.schedule(() => {
-              this.migrationTimer = null;
-              this.pumpMigration();
-            }, waitMs);
-          }
-        }
-        return;
-      }
-      const isValid = this.excludedHosts.includes(nextHost) &&
-        !this.includeHolds.has(nextHost) &&
-        !(this.appLeftOutRaw && this.appLeftOutRaw.includes(nextHost)) &&
-        (H?.excludedHostname ? H.excludedHostname(nextHost) === nextHost : true) &&
-        !this.refusedHosts.has(nextHost);
-      if (!isValid) {
-        const idx = this.migrationQueue.indexOf(nextHost);
-        if (idx !== -1) this.migrationQueue.splice(idx, 1);
-        return;
-      }
-      this.sendSiteRule(nextHost, true);
     }
 
     // The setting reaches only the owner's own pause. An app that cannot say
@@ -1309,30 +867,14 @@
     }
 
     async reapplyLastCapture() {
-      if (!this.lastCaptureMessage || this.handshake !== "ready") return;
+      if (this.pendingAuthority || !this.lastCaptureMessage || this.handshake !== "ready") return;
       this.heldState = null;
-      return await this.applyCaptureMessage(this.lastCaptureMessage, this.opEpoch, this.connectionGeneration, this.connectionToken);
+      return await this.applyCaptureMessage(this.lastCaptureMessage, this.opEpoch, this.connectionGeneration, this.connectionToken, this.lastCaptureAt);
     }
 
     handlePortDisconnect(epoch, gen, token) {
       if (this.opEpoch !== epoch || this.connectionGeneration !== gen || this.connectionToken !== token) return;
-      this.opEpoch++;
-      this.livePort = null;
-      this.handshake = "closed";
-      this.lease = null;
-      this.capturePermitted = false;
-      this.drainOwner = false;
-      this.inflightBatch = null;
-      this.hostCapture = null;
-      this.hostDelivery = null;
-      this.hostFailure = null;
-      this.custody = null;
-      this.desktop = null;
-      this.leftOutCapable = false;
-      this.includeHolds.clear();
-      this.ruleQueue = [];
-      Outbox.markAllSnapshotRequired().catch(() => {});
-      this.notify();
+      this.resetSession({ markSnapshot: true });
     }
 
     async poll(now) {
@@ -1341,17 +883,9 @@
       const codec = globalThis.SolstoneNativeBrowser;
       const monoNow = Number(now !== undefined ? now : this.now());
 
-      if (this.livePort && this.handshake === "pending") {
-        if (codec.handshakeExpired(this.handshakeStartedAt, monoNow, consts.HANDSHAKE_MS_BUDGET)) {
-          this.opEpoch++;
-          if (this.livePort) {
-            try { this.livePort.disconnect(); } catch (_e) {}
-            this.livePort = null;
-          }
-          this.handshake = "closed";
-          this.capturePermitted = false;
-          this.notify();
-        }
+      if (this.livePort && this.handshake === "pending" &&
+          codec.handshakeExpired(this.handshakeStartedAt, monoNow, consts.HANDSHAKE_MS_BUDGET)) {
+        this.resetSession({ markSnapshot: true });
       }
 
       if (this.lease || this.hostStateDeadline != null) {
@@ -1390,14 +924,6 @@
       const held = this.pressure.active && this.pressure.blockedAtBytes != null && cap.totalBytes >= this.pressure.blockedAtBytes;
       this.pressure = held ? this.pressure : cap.pressure;
       this.lossNotice = (await DB.get("meta", "lossNotice")) || null;
-    }
-
-    async dismissLoss(seq) {
-      if (this.lossNotice && this.lossNotice.seq === seq) {
-        this.lossNotice = null;
-        this.notify();
-      }
-      return Outbox.dismissLoss(seq);
     }
 
     async drain() {
@@ -1500,6 +1026,8 @@
     }
   }
 
+  Object.assign(SolstoneNativePortController.prototype,
+    globalThis.SolstoneTruncationNotices, globalThis.SolstoneSiteRules);
   SolstoneNativePortController.resolveHostName = resolveHostName;
   globalThis.SolstoneNativePort = SolstoneNativePortController;
 })();

@@ -91,14 +91,6 @@
     });
   }
 
-  async function add(store, val, key) {
-    return tx(store, "readwrite", (os) => {
-      if (key === undefined) os.add(val);
-      else os.add(val, key);
-      return val;
-    });
-  }
-
   async function del(store, key) {
     return tx(store, "readwrite", (os) => {
       os.delete(key);
@@ -122,7 +114,6 @@
     get,
     getAll,
     put,
-    add,
     del,
     clear,
     tx,
