@@ -414,9 +414,9 @@ macos.copy.settingspermissionsopensystemsettings = abrir Configuración del Sist
 
 macos.copy.settingspermissionsscreenexplainer = concédelo para que lo que compartes pueda ir a tu diario.
 
-macos.copy.settingspermissionsscreenrecordingbreadcrumb = Configuración del Sistema › Privacidad y seguridad › Grabación de pantalla y audio del sistema
+macos.copy.settingspermissionsscreenrecordingbreadcrumb = Configuración del Sistema › Privacidad y seguridad › Grabación de audio del sistema y pantalla
 
-macos.copy.settingspermissionsscreenrecordingresethint = si solstone ya está en Aplicaciones pero no aparece en "Grabación de pantalla y audio del sistema", quita las entradas antiguas de solstone y vuelve a intentar activar la grabación de pantalla.
+macos.copy.settingspermissionsscreenrecordingresethint = si solstone ya está en Aplicaciones pero no aparece en "Grabación de audio del sistema y pantalla", quita las entradas antiguas de solstone y vuelve a intentar activar la grabación de pantalla.
 
 macos.copy.settingspermissionsscreenreopen = ¿ya lo activaste? vuelve a abrir solstone
 

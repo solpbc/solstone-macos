@@ -22691,7 +22691,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configuración del Sistema › Privacidad y seguridad › Grabación de pantalla y audio del sistema"
+            "value": "Configuración del Sistema › Privacidad y seguridad › Grabación de audio del sistema y pantalla"
           }
         },
         "fr": {
@@ -22721,7 +22721,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajustes do Sistema › Privacidade e Segurança › Gravação da Tela e do Áudio do Sistema"
+            "value": "Ajustes do Sistema › Privacidade e Segurança › Gravação do Áudio do Sistema e da Tela"
           }
         },
         "te": {
@@ -22761,7 +22761,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "si solstone ya está en Aplicaciones pero no aparece en \"Grabación de pantalla y audio del sistema\", quita las entradas antiguas de solstone y vuelve a intentar activar la grabación de pantalla."
+            "value": "si solstone ya está en Aplicaciones pero no aparece en \"Grabación de audio del sistema y pantalla\", quita las entradas antiguas de solstone y vuelve a intentar activar la grabación de pantalla."
           }
         },
         "fr": {
@@ -22791,7 +22791,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "se o solstone já está em Aplicativos mas não aparece em Gravação da Tela e do Áudio do Sistema, remova qualquer entrada antiga do solstone e tente ativar a gravação da tela de novo."
+            "value": "se o solstone já está em Aplicativos mas não aparece em Gravação do Áudio do Sistema e da Tela, remova qualquer entrada antiga do solstone e tente ativar a gravação da tela de novo."
           }
         },
         "te": {

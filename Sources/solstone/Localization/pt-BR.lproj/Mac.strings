@@ -569,9 +569,9 @@
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e6578706c61696e6572</key>
 	<string>permita o acesso para que o que você compartilha possa entrar no seu diário.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e7265636f7264696e6762726561646372756d62</key>
-	<string>Ajustes do Sistema › Privacidade e Segurança › Gravação da Tela e do Áudio do Sistema</string>
+	<string>Ajustes do Sistema › Privacidade e Segurança › Gravação do Áudio do Sistema e da Tela</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e7265636f7264696e67726573657468696e74</key>
-	<string>se o solstone já está em Aplicativos mas não aparece em Gravação da Tela e do Áudio do Sistema, remova qualquer entrada antiga do solstone e tente ativar a gravação da tela de novo.</string>
+	<string>se o solstone já está em Aplicativos mas não aparece em Gravação do Áudio do Sistema e da Tela, remova qualquer entrada antiga do solstone e tente ativar a gravação da tela de novo.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e72656f70656e</key>
 	<string>já ativou? reabra o solstone</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e77616974696e67</key>
