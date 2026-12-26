@@ -300,7 +300,7 @@ macos.copy.on = aktif · { $host }
 
 macos.copy.pairingdisconnectconfirm = putuskan koneksi mac ini dari jurnal Anda? jurnal Anda menyimpan semuanya. Anda dapat memasangkannya lagi kapan saja.
 
-macos.copy.pairingjournalupdate = mac ini masih dipasangkan. perbarui jurnal Anda di komputer tempat jurnal itu berjalan. lalu buka tampilan jaringan di jurnal Anda dan pastikan jaringan pribadi aktif.
+macos.copy.pairingjournalupdate = mac ini tetap dipasangkan. perbarui jurnal Anda di komputer tempat jurnal itu berjalan. lalu buka tampilan jaringan di jurnal Anda dan pastikan jaringan pribadi aktif.
 
 macos.copy.pairingsavefailed = pemasangan berhasil, tetapi mac ini tidak dapat menyimpannya. coba lagi.
 
