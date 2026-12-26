@@ -1070,7 +1070,7 @@ macos.desktopimportpage.takeoutphotos.completed.matched.allbody = { $count ->
    *[other] 선택된 사진 { $display }장 모두 이미 내 저널에 있는 사진과 일치하여, 사본을 더 추가하지 않고 연결했습니다.
 }
 
-macos.desktopimportpage.takeoutphotos.completed.matched.heading = Google 테이크아웃 사진이 일치합니다
+macos.desktopimportpage.takeoutphotos.completed.matched.heading = Google 테이크아웃 사진이 일치했습니다
 
 macos.desktopimportpage.takeoutphotos.completed.matched.partialbody = { $count ->
    *[other] 선택된 사진 { $display }장은 이미 내 저널에 있는 사진과 일치하여, 사본을 더 추가하지 않고 연결했습니다.
@@ -1356,7 +1356,7 @@ macos.desktopimportpage.takeoutphotos.recap.suppressed = { $count ->
    *[other] 선택된 사진 { $display }장은 이전에 내 저널에서 제거되어 이번에도 들어오지 않았습니다.
 }
 
-macos.desktopimportpage.takeoutphotos.review.body = 스캔이 끝났습니다. 무엇이든 들어오기 전에 내 저널에서 선택된 사진, 날짜 범위, 세부 정보를 검토하세요. 내보내기 파일은 원래 위치에 그대로 있습니다.
+macos.desktopimportpage.takeoutphotos.review.body = 스캔이 끝났습니다. 항목이 들어오기 전에 내 저널에서 선택된 사진, 날짜 범위, 세부 정보를 검토하세요. 내보내기 파일은 원래 위치에 그대로 있습니다.
 
 macos.desktopimportpage.takeoutphotos.review.bodyresuming = 변경하지 않은 내보내기 파일의 재스캔이 끝났습니다. 남은 사진을 가져오려면 내 저널에서 확인하세요. 내보내기 파일은 원래 위치에 그대로 있습니다.
 
@@ -1604,7 +1604,7 @@ macos.glow.settings.sensitivity.heading = 음성 감도
 
 macos.glow.settings.sensitivity.help = 조용한 목소리에 배경이 얼마나 강하게 반응하는지 정합니다.
 
-macos.glow.settings.sensitivity.reset = 3배로 초기화
+macos.glow.settings.sensitivity.reset = 3x로 초기화
 
 macos.glow.settings.shortcut.heading = 단축키
 
@@ -1874,7 +1874,7 @@ macos.setupscreenframe.screen = 화면
 
 macos.shortcut.key = 키{ $code }
 
-macos.shortcut.space = 스페이스바
+macos.shortcut.space = Space
 
 macos.social.join.discard = 초대 버리기
 
@@ -1884,7 +1884,7 @@ macos.social.join.feedback.notready = 방금 확인했습니다. 내 저널을 �
 
 macos.social.join.feedback.unreachable = 지금은 내 저널을 확인하지 못했습니다. 초대는 여전히 이 기기에 저장되어 있습니다. 잠시 후 다시 시도하세요.
 
-macos.social.join.needsupdate.body = 이 초대를 열려면 공유를 지원하는 최신 버전의 내 저널이 필요합니다. 초대는 이 기기에 저장되어 있으므로 다시 받지 않아도 됩니다. 내 저널을 업데이트한 다음 다시 시도하세요.
+macos.social.join.needsupdate.body = 이 초대를 열려면 공유를 지원하는 더 새로운 버전의 내 저널이 필요합니다. 초대는 이 기기에 저장되어 있으므로 다시 받지 않아도 됩니다. 내 저널을 업데이트한 다음 다시 시도하세요.
 
 macos.social.join.needsupdate.title = 내 저널에서 아직 이 초대를 열 수 없습니다
 
@@ -1934,7 +1934,7 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = solstone 앱을 찾을 수 없습니다
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = Safari, Chrome, Edge, Brave에서 확인하며, Firefox와 Firefox Beta에서는 버전 162부터 확인합니다. 이전 버전의 Firefox, Firefox Developer Edition 및 Nightly, Zen이나 LibreWolf처럼 Firefox를 기반으로 만든 브라우저, 그 밖의 브라우저, Chrome, Edge, Brave의 베타 및 미리 보기 버전, Safari에서 Dock에 추가한 웹 앱은 확인하지 않습니다. 이 중 하나를 내 저널에서 제외하려면 제외한 앱에 추가하세요. 탭이나 페이지를 전환하면 solstone 앱은 확인하는 동안 잠시 화면을 받지 않으며, 제외한 웹사이트의 페이지이면 몇 초 동안 받지 않습니다. Chrome, Edge, Brave 또는 Firefox 창에 두 페이지가 나란히 표시되는 동안에는 어떤 웹사이트가 표시되는지 solstone이 알 수 없습니다. 그래서 잠시 후 그 브라우저는 창에 다시 한 페이지만 표시될 때까지 solstone 앱이 화면에서 받는 내용에서 제외됩니다. Firefox는 기본 메뉴, Firefox 패널, 탭 미리 보기, 라이브러리 또는 AI 챗봇 사이드바가 열려 있는 동안에도 solstone 앱이 화면에서 받는 내용에서 제외됩니다. 다른 웹사이트의 페이지 안에 표시된 웹사이트는 인식하지 못합니다. Chrome, Edge 또는 Brave의 측면 패널이나 사이드바, 그리고 Firefox의 확장 기능 사이드바에 열린 웹사이트도 인식하지 못합니다. 제외한 웹사이트의 탭 제목은 브라우저의 탭 막대에 여전히 보일 수 있습니다. 최소화한 브라우저 창의 이미지도 Dock에 여전히 보일 수 있습니다. 창 제목은 그대로인 채 내용이 바뀌는 페이지나 0.5초 미만 동안 열린 페이지는 놓칠 수 있습니다. 그러면 Chrome, Edge 또는 Brave에서는 그 페이지를 떠난 뒤에도 몇 초 동안 페이지의 이미지가 화면에 남아 내 저널에 들어갈 수 있습니다. solstone 확장 프로그램도 이 목록을 사용합니다. Safari에서는 이 앱에 함께 들어 있는 확장 프로그램이, 다른 브라우저에서는 버전 0.5.0 이상의 확장 프로그램이 사용합니다. 확장 프로그램에서 제외한 웹사이트는 여기에 표시되며, 거기에서 제외를 해제하면 이 목록에서도 빠집니다. 그러면 그 웹사이트를 표시하는 Safari, Chrome, Edge, Brave, Firefox 창이 화면과 활동에서 다시 내 저널에 들어갑니다. 이전 버전의 확장 프로그램을 사용한다면 확장 프로그램에서도 그 사이트를 제외하세요. 제외한 웹사이트가 하나라도 있는 동안에는 Safari의 화면 속 화면과, macOS 자체 플레이어를 사용하는 다른 앱의 화면 속 화면이 solstone 앱이 화면에서 받는 내용에서 제외됩니다. Chrome, Edge 또는 Brave의 화면 속 화면은 그 브라우저의 창으로 간주합니다. 제외한 웹사이트의 내용이 거기에 표시되는 동안 그 브라우저는 solstone 앱이 화면에서 받는 내용에서 제외됩니다. Firefox의 화면 속 화면이 열려 있는 동안에는 무엇이 표시되든 Firefox는 solstone 앱이 화면에서 받는 내용에서 제외됩니다.
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = Safari, Chrome, Edge, Brave에서 확인하며, Firefox와 Firefox Beta에서는 162 버전부터 확인합니다. 이전 버전의 Firefox, Firefox Developer Edition 및 Nightly, Zen이나 LibreWolf처럼 Firefox를 기반으로 만든 브라우저, 그 밖의 브라우저, Chrome, Edge, Brave의 베타 및 미리보기 버전, Safari에서 Dock에 추가한 웹 앱은 확인하지 않습니다. 이 중 하나를 내 저널에서 제외하려면 제외한 앱에 추가하세요. 탭이나 페이지를 전환하면 solstone 앱은 확인하는 동안 잠시 화면을 받지 않으며, 제외한 웹사이트의 페이지이면 몇 초 동안 받지 않습니다. Chrome, Edge, Brave 또는 Firefox 창에 두 페이지가 나란히 표시되는 동안에는 어떤 웹사이트가 표시되는지 solstone이 알 수 없습니다. 그래서 잠시 후 그 브라우저는 창에 다시 한 페이지만 표시될 때까지 solstone 앱이 화면에서 받는 내용에서 제외됩니다. Firefox는 기본 메뉴, Firefox 패널, 탭 미리보기, 라이브러리 또는 AI 챗봇 사이드바가 열려 있는 동안에도 solstone 앱이 화면에서 받는 내용에서 제외됩니다. 다른 웹사이트의 페이지 안에 표시된 웹사이트는 인식하지 못합니다. Chrome, Edge 또는 Brave의 측면 패널이나 사이드바, 그리고 Firefox의 확장 기능 사이드바에 열린 웹사이트도 인식하지 못합니다. 제외한 웹사이트의 탭 제목은 브라우저의 탭 막대에 여전히 보일 수 있습니다. 최소화한 브라우저 창의 이미지도 Dock에 여전히 보일 수 있습니다. 창 제목은 그대로인 채 내용이 바뀌는 페이지나 0.5초 미만 동안 열린 페이지는 놓칠 수 있으며, Chrome, Edge 또는 Brave에서는 페이지를 떠난 뒤에도 몇 초 동안 그 페이지의 이미지가 화면에 남아 내 저널에 들어갈 수 있습니다. solstone 확장 프로그램도 이 목록을 사용합니다. Safari에서는 이 앱에 함께 들어 있는 확장 프로그램이, 다른 브라우저에서는 0.5.0 버전 이상의 확장 프로그램이 사용합니다. 확장 프로그램에서 제외한 웹사이트는 여기에 표시되며, 거기에서 제외를 해제하면 이 목록에서도 빠집니다. 그러면 그 웹사이트를 표시하는 Safari, Chrome, Edge, Brave, Firefox 창이 화면과 활동에서 다시 내 저널에 들어갑니다. 이전 버전의 확장 프로그램을 사용한다면 확장 프로그램에서도 그 사이트를 제외하세요. 제외한 웹사이트가 하나라도 있는 동안에는 Safari의 화면 속 화면과, macOS 자체 플레이어를 사용하는 다른 앱의 화면 속 화면이 solstone 앱이 화면에서 받는 내용에서 제외됩니다. Chrome, Edge 또는 Brave의 화면 속 화면은 그 브라우저의 창으로 간주합니다. 제외한 웹사이트의 내용이 거기에 표시되는 동안 그 브라우저는 solstone 앱이 화면에서 받는 내용에서 제외됩니다. Firefox의 화면 속 화면이 열려 있는 동안에는 무엇이 표시되든 Firefox는 solstone 앱이 화면에서 받는 내용에서 제외됩니다.
 
 macos.uicopy.checkingfor = { $value0 } 권한{ $slot0 }확인 중…
 
@@ -1988,7 +1988,7 @@ macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = 권한을 허용할
 
 macos.uicopy.websitesunchecked = solstone은 { $value0 }에 제외한 웹사이트가 열려 있는지 확인할 수 없으므로, 거기에서 연 웹사이트는 제외한 것이라도 내 저널에 들어갑니다.
 
-macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = 제외한 웹사이트가 화면에 있는 Safari, Chrome, Edge, Brave 또는 Firefox 창(Firefox는 버전 162부터) 하나에라도 표시되는 동안에는, 그 창이 다른 창 뒤에 있더라도 그 브라우저는 solstone 앱이 화면에서 받는 내용에서 제외되며, 웹사이트의 제목과 주소는 활동에 들어가지 않습니다. 화면의 나머지 부분은 계속 내 저널에 들어갑니다. bank.com을 제외하면 login.bank.com도 제외됩니다.
+macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = 제외한 웹사이트가 화면에 있는 Safari, Chrome, Edge, Brave 또는 Firefox 창(Firefox는 162 버전부터) 하나에라도 표시되는 동안에는, 그 창이 다른 창 뒤에 있더라도 그 브라우저는 solstone 앱이 화면에서 받는 내용에서 제외되며, 웹사이트의 제목과 주소는 활동에 들어가지 않습니다. 화면의 나머지 부분은 계속 내 저널에 들어갑니다. bank.com을 제외하면 login.bank.com도 제외됩니다.
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = { $value0 } 권한이 있으면{ $slot0 }활동이 브라우저 주소를 내 저널에 추가할 수 있고, 화면 기록을 사용할 수 없을 때는 창 제목도 추가할 수 있습니다. 제외한 웹사이트가 있는지 브라우저를 확인할 때는 이 설정이 켜져 있든 꺼져 있든 같은 권한을 사용합니다.
 
@@ -2012,7 +2012,7 @@ macos.updates.checkingforupdates = 업데이트 확인 중
 
 macos.updates.chooseupdatesinthejournalapps = 저널 앱의 사이드바에서 업데이트를 선택하세요.
 
-macos.updates.debugreleasenotes130 = ### 추가됨{ $ws }- 이제 화면 분석을 전부 내 Apple Silicon Mac에서 실행할 수 있습니다. 설정에서 기기 내 옵션을 선택하면 그 작업이 로컬에서 실행되며, 해당 화면 이미지에 관한 것은 클라우드 제공업체로 전혀 전송되지 않습니다. 직접 켜야 사용할 수 있고, 지금은 비전만 지원하며, 메모리가 16GB 이상인 Mac이 필요합니다. 처음 켤 때 모델을 한 번 다운로드합니다.{ $ws }- 이제 메뉴 막대가 내 저널에 확인이 필요할 때 알려 주고, 다시 시작하거나 초기 설정을 할 수 있도록 설정을 엽니다.{ $ws }- 이제 따로 설치하는 것 없이 Anthropic 또는 OpenAI 계정으로 solstone을 사용할 수 있습니다. 설정에서 제공업체를 켜고 키를 붙여 넣으면 solstone이 필요한 것을 스스로 설치합니다.{ $ws2 }### 변경됨{ $ws }- 타임라인 보기를 다시 만들었습니다. 어떤 창 너비에도 맞고, 각 항목이 온 곳을 그 날짜로 가는 링크와 함께 표시하며, 새 날짜가 정리되면 그 자리에서 새로 고쳐집니다.{ $ws }- 긴 할 일 목록이 더 빨리 열립니다. 이제 solstone은 처음부터 전체 목록을 표시하지 않고, 중요한 항목만 담은 첫 화면과 "더 보기" 버튼을 표시합니다.{ $ws }- 휴대전화 페어링이 더 안정적이며, 메뉴의 일시 중지 상태가 이제 "일시 중지됨 - 8분 남음"으로 표시되어 solstone이 재개될 때까지 남은 시간을 분명히 알 수 있습니다.{ $ws2 }### 수정됨{ $ws }- 내 저널에서 재생되지 않던 동영상과 오디오가 이제 제대로 재생되며, 여전히 재생할 수 없는 드문 파일에는 더 명확한 메시지가 표시됩니다.{ $ws }- 말이 빽빽하게 이어지는 부분에서 전사가 완전히 실패할 수 있었습니다. 이제 스스로 복구되며, 실패한 구간은 알림 없이 사라지지 않고 표시됩니다.{ $ws }- 처음 시작할 때 페이지가 가끔 로드 중에 멈췄고, 1.2.1에서 일시 중지 및 오류 메뉴 막대 아이콘의 해가 사라졌습니다. 두 문제 모두 해결했으며, 내부 안정성도 개선했습니다.
+macos.updates.debugreleasenotes130 = ### 추가됨{ $ws }- 이제 화면 분석을 전부 내 Apple Silicon Mac에서 실행할 수 있습니다. 설정에서 기기 내 옵션을 선택하면 그 작업이 로컬에서 실행되며, 해당 화면 이미지에 관한 것은 클라우드 제공업체로 전혀 전송되지 않습니다. 직접 켜야 사용할 수 있고, 지금은 비전만 지원하며, 메모리가 16 GB 이상인 Mac이 필요합니다. 처음 켤 때 모델을 한 번 다운로드합니다.{ $ws }- 이제 메뉴 막대가 내 저널에 확인이 필요할 때 알려 주고, 다시 시작하거나 초기 설정을 할 수 있도록 설정을 엽니다.{ $ws }- 이제 따로 설치하는 것 없이 Anthropic 또는 OpenAI 계정으로 solstone을 사용할 수 있습니다. 설정에서 제공업체를 켜고 키를 붙여 넣으면 solstone이 필요한 것을 스스로 설치합니다.{ $ws2 }### 변경됨{ $ws }- 타임라인 화면을 다시 만들었습니다. 어떤 창 너비에도 맞고, 각 항목이 온 곳을 그 날짜로 가는 링크와 함께 표시하며, 새 날짜가 정리되면 그 자리에서 새로 고쳐집니다.{ $ws }- 긴 할 일 목록이 더 빨리 열립니다. 이제 solstone은 처음부터 전체 목록을 표시하지 않고, 중요한 항목만 담은 첫 화면과 "더 보기" 버튼을 표시합니다.{ $ws }- 휴대전화 페어링이 더 안정적이며, 메뉴의 일시 중지 상태가 이제 "일시 중지됨 - 8분 남음"으로 표시되어 solstone이 재개될 때까지 남은 시간을 분명히 알 수 있습니다.{ $ws2 }### 수정됨{ $ws }- 내 저널에서 재생되지 않던 동영상과 오디오가 이제 제대로 재생되며, 여전히 재생할 수 없는 드문 파일에는 더 명확한 메시지가 표시됩니다.{ $ws }- 말이 빽빽하게 이어지는 부분에서 전사가 완전히 실패할 수 있었습니다. 이제 스스로 복구되며, 실패한 구간은 알림 없이 사라지지 않고 표시됩니다.{ $ws }- 처음 시작할 때 페이지가 가끔 불러오는 중에 멈췄고, 1.2.1에서 일시 중지 및 오류 메뉴 막대 아이콘의 해가 사라졌습니다. 두 문제 모두 해결했으며, 내부 안정성도 개선했습니다.
 
 macos.updates.debugstate = 디버그 상태
 
