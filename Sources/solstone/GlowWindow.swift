@@ -18,6 +18,15 @@ enum GlowTypingLayout {
     static let minWidth: CGFloat = 56
     static let minHeight: CGFloat = 54
 
+    static func paragraphStyle() -> NSParagraphStyle {
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.alignment = .center
+        if MacStrings.language == "ko" {
+            paragraph.lineBreakStrategy = .hangulWordPriority
+        }
+        return paragraph
+    }
+
     static func edgeInset(for stageSize: CGSize) -> CGFloat {
         guard stageSize.width > 0, stageSize.height > 0 else { return 0 }
         let edge = min(96, max(48, min(stageSize.width, stageSize.height) * 0.16)).rounded()
@@ -65,8 +74,7 @@ enum GlowTypingLayout {
         let extraX = 2 * (containerInset.width + lineFragmentPadding) + 12
         let extraY = 2 * containerInset.height + 8
         let textLimit = max(1, maxWidth - extraX)
-        let paragraph = NSMutableParagraphStyle()
-        paragraph.alignment = .center
+        let paragraph = GlowTypingLayout.paragraphStyle()
         let attrs: [NSAttributedString.Key: Any] = [.font: font, .paragraphStyle: paragraph]
         let bounds = (text as NSString).boundingRect(
             with: NSSize(width: textLimit, height: .greatestFiniteMagnitude),
@@ -180,8 +188,7 @@ final class GlowWindow: NSWindow {
         let scroll = NSTextView.scrollableTextView()
         let editor = scroll.documentView as! NSTextView
         let editorFont = NSFont.systemFont(ofSize: 22)
-        let paragraph = NSMutableParagraphStyle()
-        paragraph.alignment = .center
+        let paragraph = GlowTypingLayout.paragraphStyle()
         scroll.drawsBackground = false
         scroll.hasVerticalScroller = false
         scroll.translatesAutoresizingMaskIntoConstraints = true

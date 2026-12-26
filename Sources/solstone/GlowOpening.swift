@@ -173,9 +173,7 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
             var attrs = editor.typingAttributes
             attrs[.foregroundColor] = text
             if attrs[.paragraphStyle] == nil {
-                let paragraph = NSMutableParagraphStyle()
-                paragraph.alignment = .center
-                attrs[.paragraphStyle] = paragraph
+                attrs[.paragraphStyle] = GlowTypingLayout.paragraphStyle()
             }
             editor.typingAttributes = attrs
         }
