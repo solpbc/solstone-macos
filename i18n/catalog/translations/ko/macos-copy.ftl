@@ -300,6 +300,8 @@ macos.copy.on = 켜짐 · { $host }
 
 macos.copy.pairingdisconnectconfirm = 이 mac과 내 저널의 연결을 끊으시겠습니까? 내 저널은 모든 것을 보관합니다. 언제든 다시 페어링할 수 있습니다.
 
+macos.copy.pairingjournalupdate = 이 mac은 여전히 페어링되어 있습니다. 내 저널이 실행되는 컴퓨터에서 저널을 업데이트하세요. 그런 다음 내 저널에서 네트워크 화면을 열고 비공개 네트워크가 켜져 있는지 확인하세요.
+
 macos.copy.pairingsavefailed = 페어링되었지만 이 mac이 페어링을 저장하지 못했습니다. 다시 시도하세요.
 
 macos.copy.permissionsopenaction = 권한 화면 열기 →
