@@ -190,7 +190,7 @@ macos.dashboardlock.password = mac 암호로 잠금 해제
 
 macos.dashboardlock.paused = 대시보드 잠금이 켜져 있지만 지금은 이 mac에 로그인 암호가 없어 이 앱이 대시보드를 잠글 수 없습니다. 저널 PIN을 설정했다면 저널 PIN은 여전히 대시보드를 잠급니다. 시스템 설정에서 암호를 설정하거나, 여기에서 대시보드 잠금을 끄세요.
 
-macos.dashboardlock.retry = 잠금 해제를 완료하지 못했습니다. 다시 시도하세요.
+macos.dashboardlock.retry = 잠금 해제가 끝나지 않았습니다. 다시 시도하세요.
 
 macos.dashboardlock.settings = 기기 설정 열기
 
@@ -260,7 +260,7 @@ macos.desktop.shared.about.opensourcelocalfirst = 오픈 소스, 로컬 우선.
 
 macos.desktop.shared.about.pendingsettingstab = 저널
 
-macos.desktop.shared.about.setupwelcomebody1 = solstone 앱은 공유한 것을 받으며, 그 모두가 내 저널에 들어갑니다.
+macos.desktop.shared.about.setupwelcomebody1 = solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다.
 
 macos.desktop.shared.about.textcontent = 복사
 
@@ -276,7 +276,7 @@ macos.desktop.shared.app.microphonemodeoff = 꺼짐
 
 macos.desktop.shared.app.notpaired = 페어링되지 않음
 
-macos.desktop.shared.app.offlinetitle = 내 저널에 연결할 수 없음
+macos.desktop.shared.app.offlinetitle = 내 저널에 연결할 수 없습니다
 
 macos.desktop.shared.app.settingsdiagnosticson = 켜짐
 
@@ -288,7 +288,7 @@ macos.desktop.shared.copy.choosedevice = 기기 선택
 
 macos.desktop.shared.copy.decidingtitle = 선택 저장 중
 
-macos.desktop.shared.copy.decisionrefusedbody = 내 저널이 이 선택을 적용하지 못했습니다. 현재 연결은 계속 작동합니다.
+macos.desktop.shared.copy.decisionrefusedbody = 내 저널이 이 선택을 적용하지 못했습니다. 현재 연결은 여전히 작동합니다.
 
 macos.desktop.shared.copy.decisionrefusedtitle = 선택 확인 필요
 
@@ -312,7 +312,7 @@ macos.desktop.shared.copy.journalmarkunverifiedtitle = 확인하지 못했습니
 
 macos.desktop.shared.copy.keepboth = 둘 다 유지
 
-macos.desktop.shared.copy.listunavailablebody = 내 저널에 있는 기기를 불러오지 못했습니다. 내 저널에 연결할 수 있을 때 다시 시도하세요.
+macos.desktop.shared.copy.listunavailablebody = 내 저널의 기기를 불러오지 못했습니다. 내 저널에 연결할 수 있을 때 다시 시도하세요.
 
 macos.desktop.shared.copy.listunavailabletitle = 기기 목록을 사용할 수 없음
 
@@ -334,7 +334,7 @@ macos.desktop.shared.copy.replacedevice = 기기 교체
 
 macos.desktop.shared.copy.replaceofferbody = 둘 다 유지하거나, 이 기기로 교체할 기기를 선택할 수 있습니다.
 
-macos.desktop.shared.copy.replaceoffertitle = 이 기기로 내 기기 중 하나를 교체합니까?
+macos.desktop.shared.copy.replaceoffertitle = 이 기기로 내 기기 중 하나를 교체하는 것입니까?
 
 macos.desktop.shared.copy.settingsjournalopen = 저널 열기
 
@@ -384,7 +384,7 @@ macos.desktop.shared.copy.storageunavailabletitle = 저장된 연결을 사용�
 
 macos.desktop.shared.copy.targetmissingbody = 그 기기는 더 이상 내 저널의 목록에 없습니다. 다른 기기를 선택하거나 둘 다 유지하세요.
 
-macos.desktop.shared.copy.targetmissingtitle = 더 이상 사용할 수 없는 기기
+macos.desktop.shared.copy.targetmissingtitle = 기기를 더 이상 사용할 수 없음
 
 macos.desktop.shared.copy.technicaldetails = 기술 세부 정보
 
@@ -1576,11 +1576,11 @@ macos.glow.name = glow
 
 macos.glow.settings.guide.button = glow 작동 방식 보기
 
-macos.glow.settings.inputs.heading = 입력
+macos.glow.settings.inputs.heading = 입력 장치
 
 macos.glow.settings.mic.default = 시스템 기본값
 
-macos.glow.settings.mic.denied = 마이크 접근 권한이 꺼져 있습니다
+macos.glow.settings.mic.denied = 마이크 접근 꺼짐
 
 macos.glow.settings.mic.label = 마이크
 
@@ -1602,7 +1602,7 @@ macos.glow.settings.scene.stars = 별
 
 macos.glow.settings.sensitivity.heading = 음성 감도
 
-macos.glow.settings.sensitivity.help = 조용한 목소리에 배경이 얼마나 강하게 반응하는지 정합니다.
+macos.glow.settings.sensitivity.help = 작은 목소리에 배경이 얼마나 강하게 반응하는지 정합니다.
 
 macos.glow.settings.sensitivity.reset = 3x로 초기화
 
@@ -1648,15 +1648,15 @@ macos.info.nsdownloadsfolderusagedescription = solstone 앱은 요청하면 다�
 
 macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. All rights reserved.
 
-macos.info.nslocalnetworkusagedescription = solstone 앱은 공유한 것을 받으며, 그 모두가 내 저널에 들어갑니다.
+macos.info.nslocalnetworkusagedescription = solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다.
 
-macos.info.nsmicrophoneusagedescription = solstone 앱은 공유한 것을 받으며, 그 모두가 내 저널에 들어갑니다.
+macos.info.nsmicrophoneusagedescription = solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다.
 
 macos.info.nsphotolibraryusagedescription = solstone 앱은 사진 보관함에 있는 사진의 세부 정보를 읽고, 내 저널이 고른 사진의 작은 사본만 받아 내 저널에 추가합니다. 사진 보관함의 내용은 변경되지 않으며, 가려진 사진은 절대 읽지 않습니다.
 
-macos.info.nsscreencaptureusagedescription = solstone 앱은 공유한 것을 받으며, 그 모두가 내 저널에 들어갑니다.
+macos.info.nsscreencaptureusagedescription = solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다.
 
-macos.info.nssystemaudiorecordingusagedescription = solstone 앱은 공유한 것을 받으며, 그 모두가 내 저널에 들어갑니다.
+macos.info.nssystemaudiorecordingusagedescription = solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다.
 
 macos.journalauth.callback.received = 이 탭을 닫고 내 저널로 돌아가 결과를 확인할 수 있습니다.
 

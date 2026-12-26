@@ -200,7 +200,7 @@ macos.copy.journalmarkconfirmedline = 내 저널입니다
 
 macos.copy.journalmarkconfirmsubtext = 내 저널의 네트워크 화면에 이와 똑같은 표식이 표시됩니다. 정확히 일치해야 합니다.
 
-macos.copy.journalmarkheld = 내 저널의 표식 확인 대기 중
+macos.copy.journalmarkheld = 내 저널의 표식 확인을 기다리는 중
 
 macos.copy.journalmarkheldcaption = 직접 확인할 때까지 대기 중인 것은 아무것도 내 저널로 들어가지 않습니다.
 
@@ -928,7 +928,7 @@ macos.folders.estdays = { $count ->
    *[other] { $count }일
 }
 
-macos.folders.estgloss = 5분 안에 함께 변경된 파일은 구간 하나를 같이 사용합니다. 세부 정보만 들어오는 파일은 생각을 사용하지 않습니다.
+macos.folders.estgloss = 5분 안에 변경된 파일들은 한 구간에 함께 들어갑니다. 세부 정보만 들어오는 파일에는 생각이 쓰이지 않습니다.
 
 macos.folders.estheading = 내 저널의 예상 작업량
 
@@ -1126,7 +1126,7 @@ macos.folders.photos.statuswaiting = { $count ->
    *[other] 이 mac에서 사진 { $display }장 대기 중
 }
 
-macos.folders.photos.statuswaitingnew = 새 사진을 기다리는 중입니다.
+macos.folders.photos.statuswaitingnew = 새 사진을 기다리고 있습니다.
 
 macos.folders.photos.useselection = 내 저널과 함께 사진 선택
 
@@ -1258,7 +1258,7 @@ macos.local.replay = 애니메이션 다시 재생
 
 macos.local.save = 이 기기에 선택한 내용을 저장하지 못했습니다. 다시 시도하세요.
 
-macos.local.start = 기억하기 시작
+macos.local.start = 기억 시작하기
 
 macos.local.steps = 네트워크 화면에서 기기 목록까지 스크롤해 기기 페어링을 선택하세요.
 
@@ -2012,7 +2012,7 @@ macos.ui.thesolstoneappcouldn = solstone 앱이 그 폴더를 읽지 못했습�
 
 macos.ui.thesolstoneapptakes = solstone 앱은 이 mac에 있는 보관함 하나의 메모를 받습니다. 모든 메모가 내 저널에 들어가고, 그다음에는 변경되는 메모가 각각 들어갑니다. 보관함은 그대로 유지됩니다.
 
-macos.ui.thesolstoneextensionshows = solstone 확장 프로그램은 브라우저의 도구 막대에 같은 아이콘을 표시하며, 그 브라우저에서 공유하는 것의 상태를 나타냅니다.
+macos.ui.thesolstoneextensionshows = solstone 확장 프로그램은 브라우저의 도구 모음에 같은 아이콘을 표시하며, 그 브라우저에서 공유하는 것의 상태를 나타냅니다.
 
 macos.ui.thesolstoneextensionworks = solstone 확장 프로그램은 Chrome, Edge, Firefox, Safari에서 작동합니다.
 
