@@ -82,11 +82,17 @@ final class DashboardDeviceLock {
                       let biometric = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil)
                       return (usable, biometric && context.biometryType == .touchID)
                   }, verify: { context, reason in
-                      await withCheckedContinuation { result in
+                      let accepted = await withCheckedContinuation { result in
                           context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { accepted, _ in
                               result.resume(returning: accepted)
                           }
                       }
+                      // After its prompt macOS returns to the app that owns the menu bar. That can still be
+                      // the previous app when this one started in the menu bar, so come back ourselves.
+                      // Only this call, right on the reply, works: macOS ignores a plain `activate()`
+                      // here, and this one too a moment later.
+                      if accepted { NSApp.activate(ignoringOtherApps: true) }
+                      return accepted
                   })
     }
 
