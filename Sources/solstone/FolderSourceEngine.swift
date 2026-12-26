@@ -70,6 +70,26 @@ actor FolderSourceEngine {
         var isFallbackDetailsOnly: Bool = false
         var retryAtMs: Int64?
         var tries: Int = 0
+
+        /// The file's own name, and the one it was renamed from.
+        var names: [String] { previousPath.map { [relPath, $0] } ?? [relPath] }
+
+        func isAbout(_ path: String) -> Bool { relPath == path || previousPath == path }
+
+        /// Whether a newer change to the file at `path` in the same window takes this one's place.
+        /// A rename and a removal each say something the newer change doesn't.
+        func isReplaced(at path: String, in window: ObsidianWindow) -> Bool {
+            relPath == path && self.window == window && verb != .renamed && verb != .removed
+        }
+
+        mutating func setTime(_ ms: Int64, folderID: String, timeZone: TimeZone) {
+            let stamp = ObsidianStamp(milliseconds: ms, timeZone: timeZone)
+            id = FolderSourceEngine.eventID(folderID: folderID, relPath: relPath, verb: verb, ms: ms)
+            eventMs = ms
+            atRFC3339 = stamp.rfc3339
+            window = stamp.window
+            windowEndMs = FolderSourceEngine.windowEndMilliseconds(stamp: stamp)
+        }
     }
 
     struct TrackedFile: Codable, Equatable, Sendable {
@@ -87,6 +107,8 @@ actor FolderSourceEngine {
         var excludedBeforeSpan: Bool = false
         var lastSentHash: String?
         var lastNoteText: String?
+        /// Time of the last note change the journal took. `nil` in a list saved by an earlier version.
+        var lastNoteMs: Int64?
         var pendingRevisionSaveMs: Int64?
         var pendingRevisionHash: String?
         var refusedContentHash: String?
@@ -105,6 +127,10 @@ actor FolderSourceEngine {
         var mode: FolderMode = .settingUp
         var pausedBeforeSetup: Bool?
         var canDeliver: Bool { mode == .on || (mode == .settingUp && pausedBeforeSetup != true) }
+        /// Set up again for a new pairing while a document edit the owner had already confirmed waits its hour.
+        var hasCarriedRevision: Bool {
+            mode == .settingUp && pausedBeforeSetup != nil && files.values.contains { $0.pendingRevisionSaveMs != nil }
+        }
         var downloadsFromCloudOn: Bool { downloadsFromCloud == true }
 
         mutating func applyKindChoices() {
@@ -307,6 +333,9 @@ actor FolderSourceEngine {
     /// True while `ledger.json` holds something this launch could not read. The first save moves
     /// it aside instead of replacing it.
     private var ledgerNeedsSetAside = false
+    /// The folder whose changes are on their way to the journal. A look at it waits for the answer,
+    /// so the answer can't be taken for a newer change.
+    private var uploadingFolderID: String?
     private var supported: FolderSupportedList = .defaults
     private var previews: [String: FolderPreviewSummary] = [:]
     private var cloudReleaseTasks: [UUID: Task<Void, Never>] = [:]
@@ -747,6 +776,10 @@ actor FolderSourceEngine {
         ledger.folders[idx].cloudWaitingBytes = nil
         for key in ledger.folders[idx].files.keys {
             ledger.folders[idx].files[key]?.fetchedFromCloud = nil
+            if ledger.folders[idx].files[key]?.deliveredToJournal == false {
+                ledger.folders[idx].files[key]?.pendingRevisionSaveMs = nil
+                ledger.folders[idx].files[key]?.pendingRevisionHash = nil
+            }
         }
         if hadPhotoPath {
             bumpPhotoStateEpoch(for: id)
@@ -815,6 +848,7 @@ actor FolderSourceEngine {
     /// A new pairing restarts history selection. Events the owner already confirmed
     /// can follow the new pairing as soon as the mark gate opens.
     func restartFirstSetup() {
+        uploadingFolderID = nil
         for idx in ledger.folders.indices {
             if ledger.folders[idx].mode == .on || ledger.folders[idx].mode == .paused {
                 ledger.folders[idx].pausedBeforeSetup = ledger.folders[idx].mode == .paused
@@ -837,8 +871,12 @@ actor FolderSourceEngine {
                 ledger.folders[idx].files[key]?.contentHash = nil
                 ledger.folders[idx].files[key]?.lastSentHash = nil
                 ledger.folders[idx].files[key]?.lastNoteText = nil
-                ledger.folders[idx].files[key]?.pendingRevisionSaveMs = nil
-                ledger.folders[idx].files[key]?.pendingRevisionHash = nil
+                ledger.folders[idx].files[key]?.lastNoteMs = nil
+                // A document edit in its one-hour wait was confirmed too, unless the folder was off.
+                if ledger.folders[idx].pausedBeforeSetup == nil {
+                    ledger.folders[idx].files[key]?.pendingRevisionSaveMs = nil
+                    ledger.folders[idx].files[key]?.pendingRevisionHash = nil
+                }
                 ledger.folders[idx].files[key]?.refusedContentHash = nil
                 ledger.folders[idx].files[key]?.cloudEvaluatedUnwanted = nil
             }
@@ -1324,7 +1362,12 @@ actor FolderSourceEngine {
             ledger.folders[idx].spanFromMs = Int64.min
         }
 
-        let waitingPaths = Set(ledger.folders[idx].pending.filter { $0.verb != .removed }.map(\.relPath))
+        // A plain rename doesn't give a new journal the file.
+        let waitingPaths = Set(
+            ledger.folders[idx].pending
+                .filter { $0.verb != .removed && ($0.verb != .renamed || $0.delivery == .content) }
+                .map(\.relPath)
+        )
         if !ledger.folders[idx].pending.contains(where: \.backfill) && (ledger.folders[idx].cloudWaiting ?? 0) == 0 {
             ledger.folders[idx].backfillDone = 0
         }
@@ -1332,7 +1375,9 @@ actor FolderSourceEngine {
         var cloudWaitingBytes: Int64 = 0
         for file in walk.files {
             if waitingPaths.contains(file.relativePath) { continue }
-            if let existing = ledger.folders[idx].files[file.relativePath], existing.deliveredToJournal {
+            // A document edit that waits its hour goes as a revision, whatever span is chosen now.
+            if let existing = ledger.folders[idx].files[file.relativePath],
+               existing.deliveredToJournal || existing.pendingRevisionSaveMs != nil {
                 continue
             }
 
@@ -1538,7 +1583,7 @@ actor FolderSourceEngine {
     func scanAll(now: Date, cloudSkipPaths: [String: Set<String>] = [:]) async -> ScanOutcome {
         let nowMs = Self.ms(now)
         let targets: [(id: String, path: String, bookmark: Data?)] = ledger.folders.compactMap { f in
-            guard f.mode == .on || f.mode == .paused else { return nil }
+            guard f.mode == .on || f.mode == .paused || f.hasCarriedRevision else { return nil }
             return (f.id, f.path, f.bookmark)
         }
         var dirty = false
@@ -1549,9 +1594,19 @@ actor FolderSourceEngine {
             let walk = await walkOffActor(rootPath: target.path, bookmark: target.bookmark)
             guard let idx = ledger.folders.firstIndex(where: { $0.id == target.id }),
                   ledger.folders[idx].path == target.path,
-                  ledger.folders[idx].mode == .on || ledger.folders[idx].mode == .paused else {
+                  target.id != uploadingFolderID else {
                 continue
             }
+            if ledger.folders[idx].hasCarriedRevision {
+                // Nothing newly found goes before setup is confirmed, but an edit confirmed earlier can.
+                guard walk.status == .ok else { continue }
+                let files = Dictionary(walk.files.map { ($0.relativePath, $0) }, uniquingKeysWith: { $1 })
+                let due = queueDueRevisions(idx: idx, files: files, nowMs: nowMs)
+                if due.changed { dirty = true }
+                allImmediateReleases.append(contentsOf: due.releases)
+                continue
+            }
+            guard ledger.folders[idx].mode == .on || ledger.folders[idx].mode == .paused else { continue }
             let skip = cloudSkipPaths[target.id] ?? []
             let result = scanOne(idx: idx, walk: walk, now: now, nowMs: nowMs, cloudSkipPaths: skip)
             if result.changed { dirty = true }
@@ -1576,6 +1631,7 @@ actor FolderSourceEngine {
         let walk = await walkOffActor(rootPath: targetPath, bookmark: targetBookmark)
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }),
               ledger.folders[idx].path == targetPath,
+              id != uploadingFolderID,
               ledger.folders[idx].mode == .on || ledger.folders[idx].mode == .paused else {
             return ScanOutcome()
         }
@@ -1667,6 +1723,14 @@ actor FolderSourceEngine {
         }
 
         var changed = retirePackageParts(idx: idx, packagePrefixes: walk.packagePrefixes)
+        // Earlier versions left a renamed note's waiting changes under a name it no longer has, where
+        // they can never go. A note's changes go in order now, so they would hold every later one.
+        do {
+            let files = ledger.folders[idx].files
+            let waiting = ledger.folders[idx].pending.count
+            ledger.folders[idx].pending.removeAll { $0.kind == .notes && $0.verb != .removed && files[$0.relPath] == nil }
+            if ledger.folders[idx].pending.count != waiting { changed = true }
+        }
         let previouslyRequested = Set(ledger.folders[idx].cloudRequested ?? [])
         var stillUnsettledRequested: Set<String> = []
         var arrivedFromCloud: Set<String> = []
@@ -1678,6 +1742,7 @@ actor FolderSourceEngine {
         var cloudCandidates: [FolderScannedFile] = []
         var newCandidates: [FolderScannedFile] = []
         var modifiedCandidates: [FolderScannedFile] = []
+        var unsettledNew: [FolderScannedFile] = []
 
         for file in walk.files {
             seenPaths.insert(file.relativePath)
@@ -1715,6 +1780,7 @@ actor FolderSourceEngine {
                     if !file.isPlaceholder && previouslyRequested.contains(file.relativePath) {
                         stillUnsettledRequested.insert(file.relativePath)
                     }
+                    if ledger.folders[idx].files[file.relativePath] == nil { unsettledNew.append(file) }
                     continue
                 }
             }
@@ -1747,6 +1813,11 @@ actor FolderSourceEngine {
                     if seenPaths.contains(rel) { return false }
                     if walk.deferredPaths.contains(rel) { return false }
                     if walk.unreachablePrefixes.contains(where: { rel == $0 || rel.hasPrefix($0 + "/") }) { return false }
+                    // Renamed and still being written: the next look can tell what became of it.
+                    if let old = ledger.folders[idx].files[rel],
+                       unsettledNew.contains(where: { $0.inode != 0 && $0.inode == old.inode && $0.device == old.device }) {
+                        return false
+                    }
                     return true
                 }
                 .sorted()
@@ -1761,11 +1832,13 @@ actor FolderSourceEngine {
 
         for cand in newCandidates {
             var matchedOld: String?
+            var isEdited = false
             // Inode match
             for oldRel in disappearedPaths where !matchedDisappeared.contains(oldRel) {
                 if let old = ledger.folders[idx].files[oldRel],
                    old.device == cand.device && old.inode == cand.inode && cand.inode != 0 {
                     matchedOld = oldRel
+                    isEdited = old.sizeBytes != cand.sizeBytes || old.modifiedMs != cand.modifiedMs
                     break
                 }
             }
@@ -1796,146 +1869,74 @@ actor FolderSourceEngine {
                 oldTracked.relPath = cand.relativePath
                 oldTracked.device = cand.device
                 oldTracked.inode = cand.inode
-                oldTracked.sizeBytes = cand.sizeBytes
-                oldTracked.modifiedMs = cand.modifiedMs
                 oldTracked.fileExtension = cand.fileExtension
-
-                if !oldTracked.deliveredToJournal {
-                    // Rename before first send: update waiting event path in place.
-                    for pIdx in ledger.folders[idx].pending.indices where ledger.folders[idx].pending[pIdx].relPath == oldRel {
-                        ledger.folders[idx].pending[pIdx].relPath = cand.relativePath
-                    }
+                if isEdited {
+                    // Its old size and time stay, so the edit is read and queued with the others below.
+                    modifiedCandidates.append(cand)
                 } else {
-                    let platform: FolderPlatformMetadata?
-                    if !cand.isPlaceholder {
-                        let isImage = supported.isImageExtension(cand.fileExtension)
-                        (_, platform) = reader.readMetadata(path: cand.absolutePath, canonicalRoot: canonicalRoot, isImage: isImage)
-                    } else {
-                        platform = nil
-                    }
-                    let evStamp = ObsidianStamp(milliseconds: nowMs, timeZone: tz)
-                    let win = evStamp.window
-                    let winEndMs = Self.windowEndMilliseconds(stamp: evStamp)
-                    let createdRFC = cand.createdMs.flatMap { Self.optionalRFC3339($0, tz: tz) }
-                    let modifiedRFC = Self.optionalRFC3339(cand.modifiedMs, tz: tz)
-                    ledger.folders[idx].pending.append(PendingEvent(
-                        id: Self.eventID(folderID: folderID, relPath: cand.relativePath, verb: .renamed, ms: nowMs),
-                        relPath: cand.relativePath,
-                        previousPath: oldRel,
-                        verb: .renamed,
-                        kind: oldTracked.kind,
-                        delivery: .metadataOnly,
-                        eventMs: nowMs,
-                        observedMs: nowMs,
-                        atRFC3339: evStamp.rfc3339,
-                        observedRFC3339: nowStamp.rfc3339,
-                        createdRFC3339: createdRFC,
-                        modifiedRFC3339: modifiedRFC,
-                        fileExtension: cand.fileExtension.isEmpty ? nil : cand.fileExtension,
-                        sizeBytes: cand.sizeBytes,
-                        window: win,
-                        windowEndMs: winEndMs,
-                        contentHash: nil,
-                        inlineNoteText: nil,
-                        platform: platform
-                    ))
+                    oldTracked.sizeBytes = cand.sizeBytes
+                    oldTracked.modifiedMs = cand.modifiedMs
                 }
                 ledger.folders[idx].files[cand.relativePath] = oldTracked
+                renameWaitingChanges(idx: idx, from: oldRel, to: cand, canonicalRoot: canonicalRoot, nowMs: nowMs)
                 changed = true
             } else {
                 remainingNew.append(cand)
             }
         }
 
-        // Inode-only rename match for unchanged cloud-only files so renaming an evicted file
-        // emits `.renamed` without a false `.removed` or unnecessary re-download.
-        if !disappearedPaths.isEmpty && !cloudCandidates.isEmpty {
-            var remainingCloud: [FolderScannedFile] = []
-            for cand in cloudCandidates {
-                if ledger.folders[idx].files[cand.relativePath] != nil {
-                    remainingCloud.append(cand)
-                    continue
-                }
-                var matchedOld: String?
-                if cand.inode != 0 {
-                    for oldRel in disappearedPaths where !matchedDisappeared.contains(oldRel) {
-                        if let old = ledger.folders[idx].files[oldRel],
-                           old.device == cand.device,
-                           old.inode == cand.inode,
-                           old.sizeBytes == cand.sizeBytes,
-                           old.modifiedMs == cand.modifiedMs {
-                            matchedOld = oldRel
-                            break
-                        }
-                    }
-                }
-                if let oldRel = matchedOld, var oldTracked = ledger.folders[idx].files.removeValue(forKey: oldRel) {
-                    matchedDisappeared.insert(oldRel)
-                    oldTracked.relPath = cand.relativePath
-                    oldTracked.fileExtension = cand.fileExtension
-                    oldTracked.fetchedFromCloud = nil
-                    if !oldTracked.deliveredToJournal {
-                        for pIdx in ledger.folders[idx].pending.indices where ledger.folders[idx].pending[pIdx].relPath == oldRel {
-                            ledger.folders[idx].pending[pIdx].relPath = cand.relativePath
-                        }
-                    } else {
-                        let evStamp = ObsidianStamp(milliseconds: nowMs, timeZone: tz)
-                        let win = evStamp.window
-                        let winEndMs = Self.windowEndMilliseconds(stamp: evStamp)
-                        ledger.folders[idx].pending.append(PendingEvent(
-                            id: Self.eventID(folderID: folderID, relPath: cand.relativePath, verb: .renamed, ms: nowMs),
-                            relPath: cand.relativePath,
-                            previousPath: oldRel,
-                            verb: .renamed,
-                            kind: oldTracked.kind,
-                            delivery: .metadataOnly,
-                            eventMs: nowMs,
-                            observedMs: nowMs,
-                            atRFC3339: evStamp.rfc3339,
-                            observedRFC3339: nowStamp.rfc3339,
-                            createdRFC3339: cand.createdMs.flatMap { Self.optionalRFC3339($0, tz: tz) },
-                            modifiedRFC3339: Self.optionalRFC3339(cand.modifiedMs, tz: tz),
-                            fileExtension: cand.fileExtension.isEmpty ? nil : cand.fileExtension,
-                            sizeBytes: cand.sizeBytes,
-                            window: win,
-                            windowEndMs: winEndMs,
-                            contentHash: nil,
-                            inlineNoteText: nil,
-                            platform: nil
-                        ))
-                    }
-                    ledger.folders[idx].files[cand.relativePath] = oldTracked
-                    changed = true
-                } else {
-                    remainingCloud.append(cand)
-                }
-            }
-            cloudCandidates = remainingCloud
+        // Inode-only rename match for cloud-only files so renaming an evicted file emits `.renamed`
+        // without a false `.removed`. An edited one keeps its old size and time, so its new bytes
+        // are still wanted.
+        for cand in cloudCandidates where cand.inode != 0 && ledger.folders[idx].files[cand.relativePath] == nil {
+            guard let oldRel = disappearedPaths.first(where: { rel in
+                guard !matchedDisappeared.contains(rel), let old = ledger.folders[idx].files[rel] else { return false }
+                return old.device == cand.device && old.inode == cand.inode
+            }), var oldTracked = ledger.folders[idx].files.removeValue(forKey: oldRel) else { continue }
+            matchedDisappeared.insert(oldRel)
+            oldTracked.relPath = cand.relativePath
+            oldTracked.fileExtension = cand.fileExtension
+            oldTracked.fetchedFromCloud = nil
+            ledger.folders[idx].files[cand.relativePath] = oldTracked
+            renameWaitingChanges(idx: idx, from: oldRel, to: cand, canonicalRoot: canonicalRoot, nowMs: nowMs)
+            changed = true
         }
 
         // 2. Delete-before-send & `removed` events (only when walk.complete == true).
         if walk.complete {
             for oldRel in disappearedPaths where !matchedDisappeared.contains(oldRel) {
                 guard let old = ledger.folders[idx].files.removeValue(forKey: oldRel) else { continue }
+                // Drop unsent changes whose bytes are gone. A removal already waiting still has to go.
+                let rename = ledger.folders[idx].pending.first { $0.relPath == oldRel && $0.verb == .renamed }
+                ledger.folders[idx].pending.removeAll { $0.relPath == oldRel && $0.verb != .removed }
                 if !old.deliveredToJournal {
-                    // Delete before send: drop any waiting events; nothing leaves this Mac.
-                    ledger.folders[idx].pending.removeAll { $0.relPath == oldRel }
+                    // Delete before send: nothing leaves this Mac.
                     changed = true
                 } else if !old.excludedBeforeSpan {
-                    // Already received by the journal: drop any unsent pending edits/revisions
-                    // whose bytes no longer exist on disk, and emit one `removed` activity line.
-                    ledger.folders[idx].pending.removeAll { $0.relPath == oldRel && $0.verb != .removed }
-                    let evStamp = ObsidianStamp(milliseconds: nowMs, timeZone: tz)
+                    changed = true
+                    // The journal still has it under its old name when its rename hasn't gone. A note's
+                    // removal goes at the time it left that name, before anything new there, unless an
+                    // earlier version sent the new one first. Other kinds have no such order, so
+                    // theirs is left out when the name is in use again.
+                    let knownAs = rename?.previousPath ?? oldRel
+                    let isTaken = old.kind == .notes
+                        ? ledger.folders[idx].files[knownAs]?.deliveredToJournal == true
+                            && !ledger.folders[idx].pending.contains { $0.relPath == knownAs }
+                        : seenPaths.contains(knownAs) || walk.deferredPaths.contains(knownAs)
+                    if isTaken { continue }
+                    let leftMs = old.kind == .notes ? rename?.eventMs : nil
+                    let evMs = leftMs ?? Self.changeMs(nowMs, waiting: lastWaitingMs(idx: idx, naming: knownAs), nowMs: nowMs)
+                    let evStamp = ObsidianStamp(milliseconds: evMs, timeZone: tz)
                     let win = evStamp.window
                     let winEndMs = Self.windowEndMilliseconds(stamp: evStamp)
                     ledger.folders[idx].pending.append(PendingEvent(
-                        id: Self.eventID(folderID: folderID, relPath: oldRel, verb: .removed, ms: nowMs),
-                        relPath: oldRel,
+                        id: Self.eventID(folderID: folderID, relPath: knownAs, verb: .removed, ms: evMs),
+                        relPath: knownAs,
                         previousPath: nil,
                         verb: .removed,
                         kind: old.kind,
                         delivery: .metadataOnly,
-                        eventMs: nowMs,
+                        eventMs: evMs,
                         observedMs: nowMs,
                         atRFC3339: evStamp.rfc3339,
                         observedRFC3339: nowStamp.rfc3339,
@@ -1949,12 +1950,19 @@ actor FolderSourceEngine {
                         inlineNoteText: nil,
                         platform: nil
                     ))
-                    changed = true
                 }
             }
         }
 
         // 3. Newly appeared files.
+        var lastWaitingByName: [String: Int64] = [:]
+        if !remainingNew.isEmpty {
+            for ev in ledger.folders[idx].pending {
+                for name in ev.names {
+                    lastWaitingByName[name] = max(lastWaitingByName[name] ?? .min, ev.eventMs)
+                }
+            }
+        }
         for file in remainingNew {
             let isImage = supported.isImageExtension(file.fileExtension)
             let isScreenshot: Bool
@@ -2043,7 +2051,9 @@ actor FolderSourceEngine {
                 ? noteData.flatMap(FolderSourceClassify.decodeText)
                 : nil
 
-            let evMs = min(file.modifiedMs, nowMs)
+            let evMs = kind == .notes
+                ? Self.changeMs(file.modifiedMs, waiting: lastWaitingByName[file.relativePath], nowMs: nowMs)
+                : min(file.modifiedMs, nowMs)
             let evStamp = ObsidianStamp(milliseconds: evMs, timeZone: tz)
             guard evStamp.isRepresentable else {
                 if arrivedFromCloud.contains(file.relativePath) {
@@ -2172,6 +2182,9 @@ actor FolderSourceEngine {
             guard var tracked = ledger.folders[idx].files[file.relativePath] else { continue }
             tracked.device = file.device
             tracked.inode = file.inode
+            if tracked.lastNoteMs == nil, tracked.deliveredToJournal, tracked.kind == .notes {
+                tracked.lastNoteMs = tracked.modifiedMs
+            }
             tracked.sizeBytes = file.sizeBytes
             tracked.modifiedMs = file.modifiedMs
             tracked.fileExtension = file.fileExtension
@@ -2224,46 +2237,18 @@ actor FolderSourceEngine {
             let win = evStamp.window
             let winEndMs = Self.windowEndMilliseconds(stamp: evStamp)
 
-            switch (kind, delivery, tracked.deliveredToJournal) {
+            // A document edit that a new pairing carried over keeps waiting its hour.
+            switch (kind, delivery, tracked.deliveredToJournal || tracked.pendingRevisionSaveMs != nil) {
             case (.notes, .content, _):
-                let currentText = noteData.flatMap(FolderSourceClassify.decodeText)
-                let verb: FolderActivityVerb
-                if let baseline = tracked.lastNoteText, let after = currentText {
-                    if FolderSourceClassify.netLineDiff(before: baseline, after: after) == nil {
-                        // Reverted back to baseline before window closed: drop pending edit.
-                        ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath && $0.window == win }
-                        ledger.folders[idx].files[file.relativePath] = tracked
-                        changed = true
-                        continue
-                    }
-                    verb = .edited
-                } else {
-                    verb = tracked.deliveredToJournal ? .edited : .added
-                }
-                // Coalesce rapid note edits into this five-minute window; send full current note bytes.
-                ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath && $0.window == win }
-                ledger.folders[idx].pending.append(PendingEvent(
-                    id: Self.eventID(folderID: folderID, relPath: file.relativePath, verb: verb, ms: evMs),
-                    relPath: file.relativePath,
-                    previousPath: nil,
-                    verb: verb,
-                    kind: .notes,
-                    delivery: .content,
-                    eventMs: evMs,
-                    observedMs: nowMs,
-                    atRFC3339: evStamp.rfc3339,
-                    observedRFC3339: nowStamp.rfc3339,
-                    createdRFC3339: file.createdMs.flatMap { Self.optionalRFC3339($0, tz: tz) },
-                    modifiedRFC3339: Self.optionalRFC3339(file.modifiedMs, tz: tz),
-                    fileExtension: file.fileExtension.isEmpty ? nil : file.fileExtension,
-                    sizeBytes: file.sizeBytes,
-                    window: win,
-                    windowEndMs: winEndMs,
-                    contentHash: newHash,
-                    inlineNoteText: currentText,
-                    platform: platform
-                ))
                 ledger.folders[idx].files[file.relativePath] = tracked
+                var note = Self.activity(
+                    .edited, file: file, kind: .notes, platform: platform,
+                    ms: evMs, nowMs: nowMs, folderID: folderID, timeZone: tz
+                )
+                note.delivery = .content
+                note.contentHash = newHash
+                note.inlineNoteText = noteData.flatMap(FolderSourceClassify.decodeText)
+                queueNote(note, idx: idx, nowMs: nowMs)
                 changed = true
 
             case (.documents, .content, true), (.transcripts, .content, true):
@@ -2274,13 +2259,19 @@ actor FolderSourceEngine {
                     tracked.pendingRevisionSaveMs = evMs
                     tracked.pendingRevisionHash = newHash
                     changed = true
+                } else {
+                    // Back to what the journal has: nothing to revise.
+                    ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath && $0.isRevision }
+                    tracked.pendingRevisionSaveMs = nil
+                    tracked.pendingRevisionHash = nil
+                    changed = true
                 }
                 ledger.folders[idx].files[file.relativePath] = tracked
 
             case (.documents, .content, false), (.transcripts, .content, false),
                  (.photos, .content, false), (.screenshots, .content, false):
                 // Not yet delivered: refresh its waiting upload in place.
-                ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath }
+                ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath && $0.verb != .renamed && $0.verb != .removed }
                 ledger.folders[idx].pending.append(PendingEvent(
                     id: Self.eventID(folderID: folderID, relPath: file.relativePath, verb: .added, ms: evMs),
                     relPath: file.relativePath,
@@ -2307,7 +2298,7 @@ actor FolderSourceEngine {
 
             case (.photos, .content, true), (.screenshots, .content, true):
                 if newHash != tracked.lastSentHash {
-                    ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath && $0.window == win }
+                    ledger.folders[idx].pending.removeAll { $0.isReplaced(at: file.relativePath, in: win) }
                     ledger.folders[idx].pending.append(PendingEvent(
                         id: Self.eventID(folderID: folderID, relPath: file.relativePath, verb: .edited, ms: evMs),
                         relPath: file.relativePath,
@@ -2334,7 +2325,7 @@ actor FolderSourceEngine {
                 ledger.folders[idx].files[file.relativePath] = tracked
 
             case (_, .metadataOnly, _):
-                ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath && $0.window == win }
+                ledger.folders[idx].pending.removeAll { $0.isReplaced(at: file.relativePath, in: win) }
                 ledger.folders[idx].pending.append(PendingEvent(
                     id: Self.eventID(folderID: folderID, relPath: file.relativePath, verb: .edited, ms: evMs),
                     relPath: file.relativePath,
@@ -2365,73 +2356,9 @@ actor FolderSourceEngine {
         }
 
         // 5. Check one-hour revision cool-down across tracked documents & transcripts.
-        let revWaitMs = supported.documentRevisionCooldownMs
-        let dueKeys = ledger.folders[idx].files.keys.sorted().filter { key in
-            guard let t = ledger.folders[idx].files[key], let saveMs = t.pendingRevisionSaveMs else {
-                return false
-            }
-            return nowMs - saveMs >= revWaitMs
-        }
-
-        for relPath in dueKeys {
-            guard var tracked = ledger.folders[idx].files[relPath],
-                  let saveMs = tracked.pendingRevisionSaveMs else { continue }
-            if !kinds.includes(tracked.kind) && !kinds.other {
-                let wasFetched = tracked.fetchedFromCloud == true
-                tracked.pendingRevisionSaveMs = nil
-                tracked.pendingRevisionHash = nil
-                tracked.fetchedFromCloud = nil
-                ledger.folders[idx].files[relPath] = tracked
-                if wasFetched, let file = walkByRelPath[relPath], !file.isPlaceholder {
-                    immediateReleases.append(CloudReleaseTarget(
-                        rootPath: rootPath,
-                        bookmark: bookmark,
-                        absPath: file.absolutePath,
-                        sizeBytes: file.sizeBytes,
-                        modifiedMs: file.modifiedMs
-                    ))
-                }
-                changed = true
-                continue
-            }
-            let absPath = (rootPath as NSString).appendingPathComponent(relPath)
-            guard let probe = reader.probeFile(path: absPath, rootPath: rootPath, bookmark: bookmark),
-                  (probe.isRegular || probe.isSymlink), !probe.isDataless else {
-                continue
-            }
-            let (_, platform) = reader.readMetadata(path: absPath, canonicalRoot: canonicalRoot, isImage: false)
-            let evStamp = ObsidianStamp(milliseconds: saveMs, timeZone: tz)
-            guard evStamp.isRepresentable else { continue }
-            let win = evStamp.window
-            let winEndMs = Self.windowEndMilliseconds(stamp: evStamp)
-
-            ledger.folders[idx].pending.append(PendingEvent(
-                id: Self.eventID(folderID: folderID, relPath: relPath, verb: .revised, ms: saveMs),
-                relPath: relPath,
-                previousPath: nil,
-                verb: .revised,
-                kind: tracked.kind,
-                delivery: kinds.includes(tracked.kind) ? .content : .metadataOnly,
-                eventMs: saveMs,
-                observedMs: nowMs,
-                atRFC3339: evStamp.rfc3339,
-                observedRFC3339: nowStamp.rfc3339,
-                createdRFC3339: tracked.createdMs.flatMap { Self.optionalRFC3339($0, tz: tz) },
-                modifiedRFC3339: Self.optionalRFC3339(tracked.modifiedMs, tz: tz),
-                fileExtension: tracked.fileExtension.isEmpty ? nil : tracked.fileExtension,
-                sizeBytes: tracked.sizeBytes,
-                window: win,
-                windowEndMs: winEndMs,
-                contentHash: tracked.pendingRevisionHash ?? tracked.contentHash,
-                inlineNoteText: nil,
-                platform: platform,
-                isRevision: true
-            ))
-            tracked.pendingRevisionSaveMs = nil
-            tracked.pendingRevisionHash = nil
-            ledger.folders[idx].files[relPath] = tracked
-            changed = true
-        }
+        let due = queueDueRevisions(idx: idx, files: walkByRelPath, nowMs: nowMs)
+        if due.changed { changed = true }
+        immediateReleases.append(contentsOf: due.releases)
 
         // 6. Reconcile files this app recently downloaded from cloud storage.
         for rel in arrivedFromCloud.sorted() {
@@ -2481,6 +2408,7 @@ actor FolderSourceEngine {
                 .map(\.relPath)
         )
 
+        let revWaitMs = supported.documentRevisionCooldownMs
         let needed = cloudCandidates.filter { file in
             let evStamp = ObsidianStamp(milliseconds: min(file.modifiedMs, nowMs), timeZone: tz)
             guard evStamp.isRepresentable else { return false }
@@ -2568,12 +2496,286 @@ actor FolderSourceEngine {
         return (changed, fetchTargets, immediateReleases, readFailedArrivals.sorted())
     }
 
+    /// Queue each document edit whose one-hour wait is over.
+    private func queueDueRevisions(
+        idx: Int, files: [String: FolderScannedFile], nowMs: Int64
+    ) -> (changed: Bool, releases: [CloudReleaseTarget]) {
+        let tz = timeZone()
+        let nowStamp = ObsidianStamp(milliseconds: nowMs, timeZone: tz)
+        let folderID = ledger.folders[idx].id
+        let rootPath = ledger.folders[idx].path
+        let bookmark = ledger.folders[idx].bookmark
+        let kinds = ledger.folders[idx].kinds
+        let canonicalRoot = FolderSourceClassify.canonicalPath(rootPath)
+        var changed = false
+        var releases: [CloudReleaseTarget] = []
+        let revWaitMs = supported.documentRevisionCooldownMs
+        let dueKeys = ledger.folders[idx].files.keys.sorted().filter { key in
+            guard let t = ledger.folders[idx].files[key], let saveMs = t.pendingRevisionSaveMs else {
+                return false
+            }
+            return nowMs - saveMs >= revWaitMs
+        }
+
+        for relPath in dueKeys {
+            guard var tracked = ledger.folders[idx].files[relPath],
+                  let saveMs = tracked.pendingRevisionSaveMs else { continue }
+            if !kinds.includes(tracked.kind) && !kinds.other {
+                let wasFetched = tracked.fetchedFromCloud == true
+                tracked.pendingRevisionSaveMs = nil
+                tracked.pendingRevisionHash = nil
+                tracked.fetchedFromCloud = nil
+                ledger.folders[idx].files[relPath] = tracked
+                if wasFetched, let file = files[relPath], !file.isPlaceholder {
+                    releases.append(CloudReleaseTarget(
+                        rootPath: rootPath,
+                        bookmark: bookmark,
+                        absPath: file.absolutePath,
+                        sizeBytes: file.sizeBytes,
+                        modifiedMs: file.modifiedMs
+                    ))
+                }
+                changed = true
+                continue
+            }
+            // Changed since: the look that reads its new bytes starts the hour again.
+            if let file = files[relPath], file.sizeBytes != tracked.sizeBytes || file.modifiedMs != tracked.modifiedMs {
+                continue
+            }
+            let absPath = (rootPath as NSString).appendingPathComponent(relPath)
+            guard let probe = reader.probeFile(path: absPath, rootPath: rootPath, bookmark: bookmark),
+                  (probe.isRegular || probe.isSymlink), !probe.isDataless else {
+                continue
+            }
+            let (_, platform) = reader.readMetadata(path: absPath, canonicalRoot: canonicalRoot, isImage: false)
+            let evStamp = ObsidianStamp(milliseconds: saveMs, timeZone: tz)
+            guard evStamp.isRepresentable else { continue }
+            let win = evStamp.window
+            let winEndMs = Self.windowEndMilliseconds(stamp: evStamp)
+
+            ledger.folders[idx].pending.append(PendingEvent(
+                id: Self.eventID(folderID: folderID, relPath: relPath, verb: .revised, ms: saveMs),
+                relPath: relPath,
+                previousPath: nil,
+                verb: .revised,
+                kind: tracked.kind,
+                delivery: kinds.includes(tracked.kind) ? .content : .metadataOnly,
+                eventMs: saveMs,
+                observedMs: nowMs,
+                atRFC3339: evStamp.rfc3339,
+                observedRFC3339: nowStamp.rfc3339,
+                createdRFC3339: tracked.createdMs.flatMap { Self.optionalRFC3339($0, tz: tz) },
+                modifiedRFC3339: Self.optionalRFC3339(tracked.modifiedMs, tz: tz),
+                fileExtension: tracked.fileExtension.isEmpty ? nil : tracked.fileExtension,
+                sizeBytes: tracked.sizeBytes,
+                window: win,
+                windowEndMs: winEndMs,
+                contentHash: tracked.pendingRevisionHash ?? tracked.contentHash,
+                inlineNoteText: nil,
+                platform: platform,
+                isRevision: true
+            ))
+            tracked.pendingRevisionSaveMs = nil
+            tracked.pendingRevisionHash = nil
+            ledger.folders[idx].files[relPath] = tracked
+            changed = true
+        }
+        return (changed, releases)
+    }
+
+    // MARK: - Waiting changes
+
+    /// The journal ignores a note change older than the one it holds, so a change whose file time isn't
+    /// later than the last one sent or waiting is stamped with the time it was seen.
+    private static func changeMs(_ fileMs: Int64, sent: Int64? = nil, waiting: Int64?, nowMs: Int64) -> Int64 {
+        var ms = min(fileMs, nowMs)
+        if let sent, ms <= sent { ms = nowMs }
+        if let waiting, ms <= waiting { ms = max(nowMs, waiting + 1) }
+        return ms
+    }
+
+    private func lastWaitingMs(idx: Int, naming path: String) -> Int64? {
+        ledger.folders[idx].pending.lazy.filter { $0.isAbout(path) }.map(\.eventMs).max()
+    }
+
+    /// A details-only change to `file`.
+    private static func activity(
+        _ verb: FolderActivityVerb, file: FolderScannedFile, kind: FolderFileKind,
+        platform: FolderPlatformMetadata?, ms: Int64, nowMs: Int64, folderID: String, timeZone: TimeZone
+    ) -> PendingEvent {
+        let stamp = ObsidianStamp(milliseconds: ms, timeZone: timeZone)
+        return PendingEvent(
+            id: eventID(folderID: folderID, relPath: file.relativePath, verb: verb, ms: ms),
+            relPath: file.relativePath,
+            previousPath: nil,
+            verb: verb,
+            kind: kind,
+            delivery: .metadataOnly,
+            eventMs: ms,
+            observedMs: nowMs,
+            atRFC3339: stamp.rfc3339,
+            observedRFC3339: ObsidianStamp(milliseconds: nowMs, timeZone: timeZone).rfc3339,
+            createdRFC3339: file.createdMs.flatMap { optionalRFC3339($0, tz: timeZone) },
+            modifiedRFC3339: optionalRFC3339(file.modifiedMs, tz: timeZone),
+            fileExtension: file.fileExtension.isEmpty ? nil : file.fileExtension,
+            sizeBytes: file.sizeBytes,
+            window: stamp.window,
+            windowEndMs: windowEndMilliseconds(stamp: stamp),
+            contentHash: nil,
+            inlineNoteText: nil,
+            platform: platform
+        )
+    }
+
+    /// Queue a note's current text, once per five-minute window. Text the journal already has goes
+    /// again only while another change to the note is still waiting, or `afterTried` when one was
+    /// sent without an answer: the journal may have it.
+    private func queueNote(_ note: PendingEvent, afterTried: Bool = false, idx: Int, nowMs: Int64) {
+        let path = note.relPath
+        let tracked = ledger.folders[idx].files[path]
+        var change = note
+        change.previousPath = nil
+        change.verb = tracked?.lastNoteText != nil || tracked?.deliveredToJournal == true ? .edited : .added
+        change.retryAtMs = nil
+        change.tries = 0
+        change.setTime(
+            Self.changeMs(note.eventMs, sent: tracked?.lastNoteMs, waiting: lastWaitingMs(idx: idx, naming: path), nowMs: nowMs),
+            folderID: ledger.folders[idx].id, timeZone: timeZone()
+        )
+
+        var pending = ledger.folders[idx].pending
+        ledger.folders[idx].pending = []
+        defer { ledger.folders[idx].pending = pending }
+        let wasTried = afterTried || pending.contains { $0.isReplaced(at: path, in: change.window) && $0.tries > 0 }
+        pending.removeAll { $0.isReplaced(at: path, in: change.window) }
+        // A rename waiting in this window takes the text along in one line, unless it was already
+        // tried or another file has had the name since.
+        let rename = pending.indices.first { at in
+            pending[at].relPath == path && pending[at].verb == .renamed && pending[at].window == change.window
+                && pending[at].tries == 0
+                && !pending.indices.contains { $0 != at && pending[$0].isAbout(path) && pending[$0].eventMs >= pending[at].eventMs }
+        }
+        let isUndone: Bool
+        if let before = tracked?.lastNoteText, let after = change.inlineNoteText {
+            isUndone = FolderSourceClassify.netLineDiff(before: before, after: after) == nil
+        } else {
+            isUndone = false
+        }
+        let carriesText = !isUndone || wasTried || pending.indices.contains {
+            $0 != rename && pending[$0].relPath == path && pending[$0].inlineNoteText != nil
+        }
+        if let rename {
+            pending[rename].delivery = carriesText ? .content : .metadataOnly
+            pending[rename].contentHash = carriesText ? change.contentHash : nil
+            pending[rename].inlineNoteText = carriesText ? change.inlineNoteText : nil
+            pending[rename].isFallbackDetailsOnly = false
+            pending[rename].backfill = pending[rename].backfill || change.backfill
+            pending[rename].observedMs = change.observedMs
+            pending[rename].observedRFC3339 = change.observedRFC3339
+            pending[rename].modifiedRFC3339 = change.modifiedRFC3339
+            pending[rename].sizeBytes = change.sizeBytes
+            pending[rename].platform = change.platform
+        } else if carriesText {
+            pending.append(change)
+        }
+    }
+
+    /// Queue a renamed file's rename and bring its waiting changes along. The rename is a plain line,
+    /// with the first one's time and old name when the file was renamed before. Text that was waiting
+    /// follows as an ordinary change, so it can't pass what happened to another file of that name.
+    private func renameWaitingChanges(
+        idx: Int, from oldRel: String, to file: FolderScannedFile, canonicalRoot: String, nowMs: Int64
+    ) {
+        guard let tracked = ledger.folders[idx].files[file.relativePath] else { return }
+        let tz = timeZone()
+        let folderID = ledger.folders[idx].id
+        let waiting = ledger.folders[idx].pending.filter { $0.relPath == oldRel && $0.verb != .removed }
+        if !waiting.isEmpty {
+            ledger.folders[idx].pending.removeAll { $0.relPath == oldRel && $0.verb != .removed }
+        }
+
+        let first = waiting.first { $0.verb == .renamed }
+        let knownAs = first?.previousPath ?? oldRel
+        if tracked.deliveredToJournal || first != nil, knownAs != file.relativePath {
+            let last = [oldRel, file.relativePath].compactMap { lastWaitingMs(idx: idx, naming: $0) }.max()
+            let platform = file.isPlaceholder ? nil : reader.readMetadata(
+                path: file.absolutePath, canonicalRoot: canonicalRoot,
+                isImage: supported.isImageExtension(file.fileExtension)
+            ).platform
+            var rename = Self.activity(
+                .renamed, file: file, kind: tracked.kind, platform: platform,
+                ms: first?.eventMs ?? Self.changeMs(nowMs, waiting: last, nowMs: nowMs),
+                nowMs: nowMs, folderID: folderID, timeZone: tz
+            )
+            rename.previousPath = knownAs
+            rename.retryAtMs = first?.retryAtMs
+            rename.tries = first?.tries ?? 0
+            ledger.folders[idx].pending.append(rename)
+        }
+
+        for var event in waiting where event.verb != .renamed && event.inlineNoteText == nil {
+            event.relPath = file.relativePath
+            event.setTime(event.eventMs, folderID: folderID, timeZone: tz)
+            ledger.folders[idx].pending.append(event)
+        }
+        let texts = waiting.filter { $0.inlineNoteText != nil }
+        if var text = texts.max(by: { $0.eventMs < $1.eventMs }) {
+            text.relPath = file.relativePath
+            queueNote(text, afterTried: texts.contains { $0.tries > 0 }, idx: idx, nowMs: nowMs)
+        }
+    }
+
+    /// A folder's changes that can go now, oldest first. A note's change waits until the one before it
+    /// on each of its names can go in the same upload.
+    private static func readyChanges(_ pending: [PendingEvent], nowMs: Int64) -> [PendingEvent] {
+        let oldestFirst = pending.indices.sorted { lhs, rhs in
+            if pending[lhs].eventMs != pending[rhs].eventMs { return pending[lhs].eventMs < pending[rhs].eventMs }
+            return pending[lhs].relPath < pending[rhs].relPath
+        }
+        // The window the latest change on each name goes in, or `.some(nil)` while it waits.
+        var latest: [String: ObsidianWindow?] = [:]
+        var ready: [PendingEvent] = []
+        for index in oldestFirst {
+            let ev = pending[index]
+            var isReady = ev.windowEndMs <= nowMs && (ev.retryAtMs ?? .min) <= nowMs
+            if ev.kind == .notes {
+                isReady = isReady && ev.names.allSatisfy { name in
+                    guard let before = latest[name] else { return true }
+                    return before == ev.window
+                }
+                for name in ev.names { latest.updateValue(isReady ? ev.window : nil, forKey: name) }
+            }
+            if isReady { ready.append(ev) }
+        }
+        return ready
+    }
+
+    /// One bad file holds its whole window, so once notes there have used up their retry steps and
+    /// newer changes wait behind them, they go one at a time, oldest first.
+    private static func stuckNote(in ready: [PendingEvent], pending: [PendingEvent]) -> PendingEvent? {
+        var older: Set<String> = []
+        var first: PendingEvent?
+        var holdsNewer = false
+        for ev in ready where ev.kind == .notes {
+            if ev.tries >= retryDelaysMs.count {
+                if first == nil, older.isDisjoint(with: ev.names) { first = ev }
+                holdsNewer = holdsNewer || pending.contains { other in
+                    other.kind == .notes && other.windowEndMs > ev.windowEndMs && ev.names.contains(where: other.isAbout)
+                }
+            }
+            older.formUnion(ev.names)
+        }
+        return holdsNewer ? first : nil
+    }
+
     // MARK: - Delivery selection & answer handling
 
-    /// Pick the next closed, due five-minute segment across all `.on` folders (newest window first).
+    /// Pick the next closed, due five-minute segment across all `.on` folders (newest window first,
+    /// but one note's changes go oldest first).
     /// Iterates candidate windows so an evicted/dataless file in one window cannot head-of-line block
     /// older windows or other folders. Returns `nil` while the whole Mac is paused or nothing is ready.
     func nextDelivery(now: Date, ownerPaused: Bool) -> FolderSegmentUpload? {
+        uploadingFolderID = nil
         guard !ownerPaused else { return nil }
         let nowMs = Self.ms(now)
 
@@ -2584,6 +2786,7 @@ actor FolderSourceEngine {
 
         var retiredPackageRoot = false
         var candidateSet: Set<CandidateWindow> = []
+        var readyByFolder: [Int: [PendingEvent]] = [:]
         for idx in ledger.folders.indices {
             let folder = ledger.folders[idx]
             guard folder.canDeliver, folder.attention == nil else { continue }
@@ -2593,9 +2796,9 @@ actor FolderSourceEngine {
                 }
                 continue
             }
-            for ev in folder.pending {
-                guard ev.windowEndMs <= nowMs else { continue }
-                if let retry = ev.retryAtMs, retry > nowMs { continue }
+            let ready = Self.readyChanges(folder.pending, nowMs: nowMs)
+            readyByFolder[idx] = ready
+            for ev in ready {
                 candidateSet.insert(CandidateWindow(idx: idx, window: ev.window))
             }
         }
@@ -2615,19 +2818,24 @@ actor FolderSourceEngine {
             let bookmark = ledger.folders[idx].bookmark
             let canonicalRoot = FolderSourceClassify.canonicalPath(rootPath)
 
-            let windowEvents = ledger.folders[idx].pending
-                .filter { $0.window == targetWindow && $0.windowEndMs <= nowMs && ($0.retryAtMs ?? Int64.min) <= nowMs }
-                .sorted { lhs, rhs in
-                    if lhs.eventMs != rhs.eventMs { return lhs.eventMs < rhs.eventMs }
-                    return lhs.relPath < rhs.relPath
-                }
+            var windowEvents = (readyByFolder[idx] ?? []).filter { $0.window == targetWindow }
+            if let alone = Self.stuckNote(in: windowEvents, pending: ledger.folders[idx].pending) {
+                windowEvents = [alone]
+            }
 
             var items: [FolderSegmentUpload.Item] = []
             var partCount = 0
             var chunkBytes: Int64 = 0
+            // Names of the notes left out of this upload: a later change to one can't go without it.
+            var leftOut: Set<String> = []
 
             for ev in windowEvents {
                 guard items.count < FolderSourceWireConstants.maxFileLines else { break }
+                let names = ev.kind == .notes ? ev.names : []
+                guard leftOut.isDisjoint(with: names) else {
+                    leftOut.formUnion(names)
+                    continue
+                }
 
                 let absPath = (rootPath as NSString).appendingPathComponent(ev.relPath)
                 if ev.verb != .removed {
@@ -2636,12 +2844,19 @@ actor FolderSourceEngine {
                     // Details-only deliveries do not need local bytes, so dataless placeholders can send.
                     guard let probe = reader.probeFile(path: absPath, rootPath: rootPath, bookmark: bookmark),
                           probe.isRegular,
-                          (ev.delivery != .content || !probe.isDataless) else { continue }
+                          (ev.delivery != .content || !probe.isDataless) else {
+                        leftOut.formUnion(names)
+                        continue
+                    }
                 }
                 if ev.delivery == .content && ev.verb != .removed {
-                    if partCount >= FolderSourceWireConstants.maxCompanionParts { continue }
+                    if partCount >= FolderSourceWireConstants.maxCompanionParts {
+                        leftOut.formUnion(names)
+                        continue
+                    }
                     let estimatedSize = max(0, ev.sizeBytes ?? 0)
                     if partCount > 0 && chunkBytes + estimatedSize > FolderSourceWireConstants.maxChunkPayloadBytes {
+                        leftOut.formUnion(names)
                         continue
                     }
                     let ext = (ev.fileExtension ?? "").lowercased()
@@ -2691,6 +2906,7 @@ actor FolderSourceEngine {
 
             if !items.isEmpty {
                 let folder = ledger.folders[idx]
+                uploadingFolderID = folder.id
                 return FolderSegmentUpload(
                     folderID: folder.id,
                     folderName: folder.name,
@@ -2724,6 +2940,7 @@ actor FolderSourceEngine {
 
     /// Record the journal's answer for one delivered segment chunk.
     func recordAnswer(_ answer: FolderDeliveryAnswer, for upload: FolderSegmentUpload, now: Date) async {
+        uploadingFolderID = nil
         guard let idx = ledger.folders.firstIndex(where: { $0.id == upload.folderID }) else { return }
         let nowMs = Self.ms(now)
         let uploadedIDs = Set(upload.items.map(\.eventID))
@@ -2852,12 +3069,17 @@ actor FolderSourceEngine {
             deliveredCount += 1
             if ev.backfill { backfillCount += 1 }
             if ev.verb != .removed {
-                ledger.folders[idx].files[ev.relPath]?.deliveredToJournal = true
+                if ev.verb != .renamed || ev.delivery == .content {
+                    ledger.folders[idx].files[ev.relPath]?.deliveredToJournal = true
+                }
                 if let hash = ev.contentHash, !localFallback.contains(ev.relPath) {
                     ledger.folders[idx].files[ev.relPath]?.lastSentHash = hash
                 }
                 if let text = ev.inlineNoteText {
                     ledger.folders[idx].files[ev.relPath]?.lastNoteText = text
+                }
+                if ev.kind == .notes {
+                    ledger.folders[idx].files[ev.relPath]?.lastNoteMs = ev.eventMs
                 }
             }
             deliveredTotalIDs.append("\(folderID):\(ev.id)")
