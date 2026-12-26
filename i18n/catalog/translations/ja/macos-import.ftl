@@ -30,9 +30,9 @@ macos.agents.checkingdetail = { $agent }のセッションを確認していま�
 
 macos.agents.choicehelper = "オンのままにする"では、既存の履歴がジャーナルに入り、新しいセッションのためにソースはオンのままになります。"1回だけインポート"では、既存の履歴を1回取り込み、ソースはオフのままです。
 
-macos.agents.claudecode.takesin = solstoneアプリは、Claude Codeで入力した内容をその前の返答と一緒に受け取り、セッションで30分間やり取りがないと、そのセッションの最後の返答も受け取ります。そのすべてがジャーナルに入ります。ツールの出力と、非対話型のセッションやSDKのセッションは含めません。Claude Codeに残っている会話履歴より古いプロンプトは、返答なしで届きます。
+macos.agents.claudecode.takesin = solstoneアプリは、Claude Codeで入力した内容をその前の返答と一緒に受け取り、セッションで30分間やり取りがないと、そのセッションの最後の返答も受け取ります。そのすべてがジャーナルに入ります。ツールの出力と、非対話型またはSDKのセッションは含めません。Claude Codeに残っている会話履歴より古いプロンプトは、返答なしで届きます。
 
-macos.agents.codex.takesin = solstoneアプリは、Codexで入力した内容をその前の返答と一緒に受け取り、セッションで30分間やり取りがないと、そのセッションの最後の返答も受け取ります。そのすべてがジャーナルに入ります。ツールの出力と、非対話型のセッションやSDKのセッションは含めません。
+macos.agents.codex.takesin = solstoneアプリは、Codexで入力した内容をその前の返答と一緒に受け取り、セッションで30分間やり取りがないと、そのセッションの最後の返答も受け取ります。そのすべてがジャーナルに入ります。ツールの出力と、非対話型またはSDKのセッションは含めません。
 
 macos.agents.importing = 履歴をインポートしています…
 
@@ -544,7 +544,7 @@ macos.desktopimportpage.discovery.actionclose = 結果を閉じる
 
 macos.desktopimportpage.discovery.actiondismiss = 無視
 
-macos.desktopimportpage.discovery.actionerror = この手順を完了できませんでした。もう一度お試しください。
+macos.desktopimportpage.discovery.actionerror = このステップを完了できませんでした。もう一度お試しください。
 
 macos.desktopimportpage.discovery.actionimport = インポート…
 
@@ -594,9 +594,9 @@ macos.desktopimportpage.discovery.confirmhealthunsized = ファイル全体が�
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = このmacが、このフォルダにある項目、写真、音声を1つのエクスポートにまとめ、インポート処理のためにジャーナルに送ります。必要に応じて写真を変換します。ジャーナルはエクスポートを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = このmacが、この{ $size }のファイルにある項目、写真、音声を1つのエクスポートにまとめ、インポート処理のためにジャーナルに送ります。必要に応じて写真を変換します。Appleのジャーナルアプリのエクスポートでない場合や、まとめられない場合は、ジャーナルには何も送られません。ジャーナルはエクスポートを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = このmacが、この{ $size }のファイルにある項目、写真、音声を1つのエクスポートにまとめ、インポート処理のためにジャーナルに送ります。必要に応じて写真を変換します。Appleのジャーナルアプリのエクスポートでない場合、またはまとめられない場合は、ジャーナルには何も送られません。ジャーナルはエクスポートを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = このmacが、このファイルにある項目、写真、音声を1つのエクスポートにまとめ、インポート処理のためにジャーナルに送ります。必要に応じて写真を変換します。Appleのジャーナルアプリのエクスポートでない場合や、まとめられない場合は、ジャーナルには何も送られません。ジャーナルはエクスポートを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = このmacが、このファイルにある項目、写真、音声を1つのエクスポートにまとめ、インポート処理のためにジャーナルに送ります。必要に応じて写真を変換します。Appleのジャーナルアプリのエクスポートでない場合、またはまとめられない場合は、ジャーナルには何も送られません。ジャーナルはエクスポートを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = このインポートで取り込むのはBloggerのみですが、{ $size }のファイル全体が、インポート処理のためにジャーナルに送られます。ジャーナルはファイルを確認し、インポートが完了すると、アップロードしたコピーを自動で削除します。
 
@@ -642,11 +642,11 @@ macos.desktopimportpage.discovery.deferunpaired = ここでエクスポートを
 
 macos.desktopimportpage.discovery.deferunsupported = ここで対応しているエクスポートを見つけるには、ジャーナルをアップデートしてください。手動でファイルを選ぶことはできます。
 
-macos.desktopimportpage.discovery.detailsb1 = 調べるのは、選んだフォルダの直下にあるファイルと、展開済みの、Appleのジャーナルアプリのエクスポートフォルダ（AppleJournalEntries）、そこにあるローカルのZIPファイル内のファイル一覧だけです。
+macos.desktopimportpage.discovery.detailsb1 = 調べるのは、選んだフォルダの直下にあるファイルと展開済みのAppleのジャーナルアプリのエクスポートフォルダ（AppleJournalEntries）、およびそこにあるローカルのZIPファイル内のファイル一覧だけです。
 
 macos.desktopimportpage.discovery.detailsb2 = 項目の中身を読み取ることも、アーカイブを展開することも、ファイル名、パス、一致した結果をこのコンピューターの外に送信することもありません。
 
-macos.desktopimportpage.discovery.detailsb3 = クラウド上のみのファイル、ダウンロード中のファイル、隠しファイル、リンク、暗号化されたアーカイブや読み取れないアーカイブはスキップします。
+macos.desktopimportpage.discovery.detailsb3 = クラウド上のみのファイル、ダウンロード中のファイル、隠しファイル、リンク、暗号化されたアーカイブまたは読み取れないアーカイブはスキップします。
 
 macos.desktopimportpage.discovery.detailsb4 = 同期中のフォルダとは別のものです。確認をオフにしても、それらのフォルダには影響しません。
 
@@ -776,21 +776,21 @@ macos.desktopimportpage.discovery.repeatmeta = 最終確認: { $when }
 
 macos.desktopimportpage.discovery.repeatmetapartial = 最終確認: { $when } · 一部の項目をスキップ
 
-macos.desktopimportpage.discovery.repeatoptinempty = リクエストしたエクスポートがまだ届いていない場合、solstoneアプリは{ $folder }をもう一度確認できます。確認するのは、アプリの起動時、このmacのスリープ解除時、インポートを開いたとき、アプリの実行中は約15分ごとです。繰り返しの確認では、ここにあるローカルのZIPファイル内のファイル一覧と、展開済みの、Appleのジャーナルアプリのエクスポートフォルダも調べ、新しいエクスポートが届くと、インポートに件数を表示します。
+macos.desktopimportpage.discovery.repeatoptinempty = リクエストしたエクスポートがまだ届いていない場合、solstoneアプリは{ $folder }をもう一度確認できます。確認するのは、アプリの起動時、このmacのスリープ解除時、インポートを開いたとき、アプリの実行中は約15分ごとです。繰り返しの確認では、ここにあるローカルのZIPファイル内のファイル一覧と、展開済みのAppleのジャーナルアプリのエクスポートフォルダも調べ、新しいエクスポートが届くと、インポートに件数を表示します。
 
 macos.desktopimportpage.discovery.repeatoptinenable = { $folder }の確認を続ける
 
 macos.desktopimportpage.discovery.repeatoptinheading = { $folder }の確認を続けますか？
 
-macos.desktopimportpage.discovery.repeatoptinmatches = solstoneアプリは{ $folder }をもう一度確認できます。確認するのは、アプリの起動時、このmacのスリープ解除時、インポートを開いたとき、アプリの実行中は約15分ごとです。繰り返しの確認では、ここにあるローカルのZIPファイル内のファイル一覧と、展開済みの、Appleのジャーナルアプリのエクスポートフォルダも調べます。この確認の結果はそのまま残り、あとから届いた新しいエクスポートだけが、インポートに件数で表示されます。
+macos.desktopimportpage.discovery.repeatoptinmatches = solstoneアプリは{ $folder }をもう一度確認できます。確認するのは、アプリの起動時、このmacのスリープ解除時、インポートを開いたとき、アプリの実行中は約15分ごとです。繰り返しの確認では、ここにあるローカルのZIPファイル内のファイル一覧と、展開済みのAppleのジャーナルアプリのエクスポートフォルダも調べます。この確認の結果はそのまま残り、あとから届いた新しいエクスポートだけが、インポートに件数で表示されます。
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = 今はしない
 
-macos.desktopimportpage.discovery.scopedefault = ジャーナルがインポートできるエクスポートがないか、{ $folder }を確認します。確認では、ファイル名と、そこにあるローカルのZIPファイル内や、展開済みの、Appleのジャーナルアプリのエクスポートフォルダ内のファイル一覧を、関係のないZIPファイルも含めて読み取ります。項目の中身は開かれず、項目を選ぶまで何もジャーナルに送られません。
+macos.desktopimportpage.discovery.scopedefault = ジャーナルがインポートできるエクスポートがないか、{ $folder }を確認します。確認では、ファイル名と、そこにあるローカルのZIPファイル内と展開済みのAppleのジャーナルアプリのエクスポートフォルダ内のファイル一覧を、関係のないZIPファイルも含めて読み取ります。項目の中身は開かれず、項目を選ぶまで何もジャーナルに送られません。
 
-macos.desktopimportpage.discovery.scopemanual = ジャーナルがインポートできるエクスポートがないか確認する、ローカルフォルダを選択してください。確認では、ファイル名と、そこにあるローカルのZIPファイル内や、展開済みの、Appleのジャーナルアプリのエクスポートフォルダ内のファイル一覧を、関係のないZIPファイルも含めて読み取ります。項目の中身は開かれず、項目を選ぶまで何もジャーナルに送られません。
+macos.desktopimportpage.discovery.scopemanual = ジャーナルがインポートできるエクスポートがないか確認する、ローカルフォルダを選択してください。確認では、ファイル名と、そこにあるローカルのZIPファイル内と展開済みのAppleのジャーナルアプリのエクスポートフォルダ内のファイル一覧を、関係のないZIPファイルも含めて読み取ります。項目の中身は開かれず、項目を選ぶまで何もジャーナルに送られません。
 
-macos.desktopimportpage.discovery.skippedbody = solstoneアプリは、何も勝手にダウンロードされないように、クラウド上のみのファイルをスキップします。ダウンロード中のファイル、リンク、非表示の項目、暗号化されたZIPファイルや読み取れないZIPファイル、一覧の上限を超えるアーカイブもスキップし、非常に大きなフォルダで確認の上限に達した場合は、残りの項目もスキップします。
+macos.desktopimportpage.discovery.skippedbody = solstoneアプリは、何も勝手にダウンロードされないように、クラウド上のみのファイルをスキップします。ダウンロード中のファイル、リンク、非表示の項目、暗号化されたZIPファイルまたは読み取れないZIPファイル、一覧の上限を超えるアーカイブもスキップし、非常に大きなフォルダで確認の上限に達した場合は、残りの項目もスキップします。
 
 macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
    *[other] { $folder }で、確認できなかった{ $count }件をスキップしました。
