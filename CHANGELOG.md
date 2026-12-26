@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- the solstone app on your mac and the solstone extension in Safari now come in Japanese and Korean. the journal dashboard inside the app stays in English.
 - the solstone app on your mac and the solstone extension in Safari now come in Indonesian. the journal dashboard inside the app stays in English.
 
 ## [2.0.109] - 2026-12-26

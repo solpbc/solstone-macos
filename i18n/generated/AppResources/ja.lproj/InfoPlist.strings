@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>solstone</string>
+	<key>CFBundleName</key>
+	<string>solstone</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>メモをインポートするとき、solstoneアプリはこのmacにあるAppleの「メモ」アプリからメモを読み取り、そのすべてがジャーナルに入ります。</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>スクリーンショットをオンにすると、solstoneアプリはデスクトップにあるスクリーンショットを受け取ります。また、選択したフォルダからメモとファイルを受け取ります。探すよう指示すると、デスクトップにエクスポートがないかを調べます。ジャーナルに入るのは、自分で選んだものだけです。</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>探すよう指示すると、solstoneアプリは「書類」フォルダにエクスポートがないかを調べます。また、選択したフォルダからメモ、スクリーンショット、ファイルを受け取ります。ジャーナルに入るのは、自分で選んだものだけです。</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>探すよう指示すると、solstoneアプリは「ダウンロード」フォルダにエクスポートがないかを調べます。また、選択したフォルダからメモ、スクリーンショット、ファイルを受け取ります。ジャーナルに入るのは、自分で選んだものだけです。</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 sol pbc. All rights reserved.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>共有したものをsolstoneアプリが受け取り、そのすべてがジャーナルに入ります。</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>共有したものをsolstoneアプリが受け取り、そのすべてがジャーナルに入ります。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>solstoneアプリはライブラリにある写真の詳細を読み取り、ジャーナルが選んだ写真だけを小さなコピーとして受け取って、ジャーナルに追加します。ライブラリの内容は何も変更されません。非表示の写真が読み取られることは決してありません。</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>共有したものをsolstoneアプリが受け取り、そのすべてがジャーナルに入ります。</string>
+	<key>NSSystemAudioRecordingUsageDescription</key>
+	<string>共有したものをsolstoneアプリが受け取り、そのすべてがジャーナルに入ります。</string>
+</dict>
+</plist>

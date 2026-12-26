@@ -157,11 +157,16 @@
     return t("browser.copy.sownsettingsdont", {value1: String(browserName(brand))});
   }
 
+  function joinSentences(parts) {
+    const filtered = (Array.isArray(parts) ? parts : []).filter(Boolean);
+    const locale = globalThis.SolstoneI18n?.locale;
+    const gap = locale === "ja" || locale === "zh-Hans" || locale === "zh-Hant" ? "" : " ";
+    return filtered.join(gap);
+  }
+
   function addHelp(brand) {
     if (MOBILE) return t("browser.extension.addingsitecoversevery");
-    const { locale } = globalThis.SolstoneI18n;
-    const gap = locale === "ja" || locale === "zh-Hans" ? "" : " ";
-    return `${ADD_HELP}${gap}${t("browser.copy.addhelpjoined", {browser: brandKey(brand)})}`;
+    return joinSentences([ADD_HELP, t("browser.copy.addhelpjoined", {browser: brandKey(brand)})]);
   }
 
   function leftOutSummary(n) {
@@ -440,6 +445,7 @@
     linuxIntakeOffReason,
     linuxStep1IntakeOffBody,
     classifyFailure,
+    joinSentences,
     addHelp,
     leftOutSummary,
     leftOutRefusal,

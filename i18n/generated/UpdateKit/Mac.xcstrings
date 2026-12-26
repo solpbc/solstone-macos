@@ -46,6 +46,18 @@
             "value": "solstone"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -117,6 +129,18 @@
           }
         },
         "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone.app"
@@ -198,6 +222,18 @@
             "value": "ricerca degli aggiornamenti non riuscita"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートを確認できませんでした"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트 확인 실패"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -272,6 +308,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "proprio ora"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "たった今"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "방금"
           }
         },
         "my": {
@@ -350,6 +398,18 @@
             "value": "controlla di nuovo"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もう一度確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 확인"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -424,6 +484,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "riprova"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시도"
           }
         },
         "my": {
@@ -502,6 +574,18 @@
             "value": "aggiornamenti"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデート"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -576,6 +660,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "annulla"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취소"
           }
         },
         "my": {
@@ -654,6 +750,18 @@
             "value": "aggiornamenti automatici"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動アップデート"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 업데이트"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -728,6 +836,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "cerca aggiornamenti automaticamente"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートを自動で確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동으로 업데이트 확인"
           }
         },
         "my": {
@@ -806,6 +926,18 @@
             "value": "controlla ora"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今すぐ確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 확인"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -880,6 +1012,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ignora"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "閉じる"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
           }
         },
         "my": {
@@ -958,6 +1102,18 @@
             "value": "scarica"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1032,6 +1188,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "scarica gli aggiornamenti in secondo piano"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートをバックグラウンドでダウンロード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백그라운드에서 업데이트 다운로드"
           }
         },
         "my": {
@@ -1110,6 +1278,18 @@
             "value": "ogni giorno"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎日"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매일"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1184,6 +1364,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ogni mese"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎月"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매월"
           }
         },
         "my": {
@@ -1262,6 +1454,18 @@
             "value": "ogni settimana"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎週"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매주"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1336,6 +1540,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ogni quanto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "頻度"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인 주기"
           }
         },
         "my": {
@@ -1414,6 +1630,18 @@
             "value": "aggiornamenti mai cercati"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートはまだ確認していません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트를 확인한 적 없음"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1488,6 +1716,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "leggi le note complete online"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全文をオンラインで読む"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "온라인에서 전체 업데이트 내용 보기"
           }
         },
         "my": {
@@ -1566,6 +1806,18 @@
             "value": "novità"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新機能"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새로운 기능"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1640,6 +1892,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "controllo in corso…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認しています…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인 중…"
           }
         },
         "my": {
@@ -1718,6 +1982,18 @@
             "value": "non è stato possibile avviare l'aggiornatore."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデーターを起動できませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트 프로그램을 시작하지 못했습니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1792,6 +2068,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "non è stato possibile preparare il sistema di aggiornamento."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートのしくみを準備できませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트 시스템을 준비하지 못했습니다."
           }
         },
         "my": {
@@ -1870,6 +2158,18 @@
             "value": "un download è già in corso"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すでにダウンロードが進行中です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드가 이미 진행 중입니다"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1944,6 +2244,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "un download sta finendo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロードの仕上げをしています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드를 마무리하는 중입니다"
           }
         },
         "my": {
@@ -2022,6 +2334,18 @@
             "value": "un passaggio di installazione è già in corso"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すでにインストーラーへの受け渡しが進行中です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설치 프로그램에 이미 넘겨주는 중입니다"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -2096,6 +2420,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "un aggiornamento richiede prima una scelta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先に、アップデートについての選択が必要です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "먼저 업데이트에 대한 선택이 필요합니다"
           }
         },
         "my": {
@@ -2174,6 +2510,18 @@
             "value": "le ricerche automatiche sono disattivate. puoi ancora cercare manualmente."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動での確認はオフです。手動で確認することはできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 확인이 꺼져 있습니다. 여전히 직접 확인할 수 있습니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -2248,6 +2596,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ricerca di aggiornamenti in corso"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートを確認しています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트 확인 중"
           }
         },
         "my": {
@@ -2326,6 +2686,18 @@
             "value": "### Aggiunte\n- ora puoi eseguire l'analisi dello schermo interamente sul tuo Mac Apple Silicon. scegli l'opzione sul dispositivo nelle impostazioni, e quel lavoro avviene in locale, senza che nulla di quei fotogrammi vada a un fornitore cloud. è facoltativo, per ora solo visione, e serve un Mac con almeno 16 GB di memoria. un download del modello, una volta sola, avviene la prima volta che l'attivi.\n- la barra dei menu ora ti dice quando il tuo diario ha bisogno di attenzione e apre le impostazioni per il riavvio o la configurazione iniziale.\n- ora puoi far funzionare solstone con il tuo account Anthropic o OpenAI senza installare niente separatamente. attiva il fornitore nelle impostazioni e incolla la tua chiave, e solstone installa da solo ciò che gli serve.\n\n### Modifiche\n- la vista della cronologia è stata rifatta. si adatta a qualsiasi larghezza di finestra, mostra da dove viene ogni elemento con un link a quel giorno, e si aggiorna sul posto man mano che arrivano nuovi giorni.\n- le liste lunghe di compiti si caricano più in fretta. solstone ora mostra una prima schermata mirata con un controllo \"mostra altro\", invece di disegnare subito l'intera lista.\n- l'abbinamento di un telefono è più affidabile, e lo stato in pausa nel menu ora dice \"in pausa - 8 min rimasti\", così il tempo di pausa che resta è evidente quando solstone riprende.\n\n### Correzioni\n- i video e l'audio nel tuo diario che non si riproducevano ora si riproducono correttamente, con un messaggio più chiaro per il raro file che ancora non si riproduce.\n- quando la trascrizione incontrava un tratto denso di parlato poteva fallire del tutto; ora si riprende da sola, e i segmenti che sono falliti vengono mostrati invece di sparire in silenzio.\n- a volte delle pagine restavano bloccate a caricare in un avvio a freddo, e le icone di pausa e di errore nella barra dei menu avevano perso il loro sole nella 1.2.1. entrambe le cose sono risolte, insieme a miglioramenti interni di stabilità."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### 追加\n- 画面の解析を、すべて自分のApple Silicon搭載Macで実行できるようになりました。設定でデバイス上のオプションを選ぶと、その処理はローカルで実行され、それらの画面の画像に関するものがクラウドのプロバイダーに送られることはありません。この機能は自分でオンにした場合にのみ動作し、今のところ画像認識だけに対応しています。16 GB以上のメモリを搭載したMacが必要です。初めてオンにしたときに、モデルを1回だけダウンロードします。\n- ジャーナルに確認が必要なことがあると、メニューバーに表示され、再起動やセットアップのための設定を開けるようになりました。\n- 何も別にインストールしなくても、AnthropicまたはOpenAIのアカウントでsolstoneを使えるようになりました。設定でプロバイダーをオンにしてキーを貼り付けると、必要なものはsolstoneが自動でインストールします。\n\n### 変更\n- タイムライン画面を作り直しました。どのウィンドウの幅にも収まり、各項目がどこから来たかをその日へのリンクとともに示し、新しい日がまとまるとその場で更新されます。\n- 長いToDoリストの読み込みが速くなりました。最初にリスト全体を表示する代わりに、内容を絞った画面と「さらに表示」を表示します。\n- スマートフォンのペアリングがより確実になりました。また、メニューの一時停止の表示が「一時停止中 - 残り8分」になり、solstoneが再開するまでの残り時間がはっきりわかるようになりました。\n\n### 修正\n- ジャーナルにある、再生できなかった動画と音声が正しく再生されるようになりました。まれに再生できないファイルが残る場合は、よりわかりやすいメッセージが表示されます。\n- 発話の密な部分で、文字起こしが完全に失敗することがありました。今は自動で回復し、失敗した区間は、何も示さずに消える代わりに表示されます。\n- コールドスタート時にページの読み込みがときどき止まる問題と、1.2.1で一時停止とエラーのメニューバーアイコンから太陽が消えていた問題を、どちらも解消しました。あわせて、内部の安定性も改善しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### 추가됨\n- 이제 화면 분석을 전부 내 Apple Silicon Mac에서 실행할 수 있습니다. 설정에서 기기 내 옵션을 선택하면 그 작업이 로컬에서 실행되며, 해당 화면 이미지에 관한 것은 클라우드 제공업체로 전혀 전송되지 않습니다. 직접 켜야 사용할 수 있고, 지금은 비전만 지원하며, 메모리가 16 GB 이상인 Mac이 필요합니다. 처음 켤 때 모델을 한 번 다운로드합니다.\n- 이제 메뉴 막대가 내 저널에 확인이 필요할 때 알려 주고, 다시 시작하거나 초기 설정을 할 수 있도록 설정을 엽니다.\n- 이제 따로 설치하는 것 없이 Anthropic 또는 OpenAI 계정으로 solstone을 사용할 수 있습니다. 설정에서 제공업체를 켜고 키를 붙여 넣으면 solstone이 필요한 것을 스스로 설치합니다.\n\n### 변경됨\n- 타임라인 화면을 다시 만들었습니다. 어떤 창 너비에도 맞고, 각 항목이 온 곳을 그 날짜로 가는 링크와 함께 표시하며, 새 날짜가 정리되면 그 자리에서 새로 고쳐집니다.\n- 긴 할 일 목록이 더 빨리 열립니다. 이제 solstone은 처음부터 전체 목록을 표시하지 않고, 중요한 항목만 담은 첫 화면과 \"더 보기\" 버튼을 표시합니다.\n- 휴대전화 페어링이 더 안정적이며, 메뉴의 일시 중지 상태가 이제 \"일시 중지됨 - 8분 남음\"으로 표시되어 solstone이 재개될 때까지 남은 시간을 분명히 알 수 있습니다.\n\n### 수정됨\n- 내 저널에서 재생되지 않던 동영상과 오디오가 이제 제대로 재생되며, 여전히 재생할 수 없는 드문 파일에는 더 명확한 메시지가 표시됩니다.\n- 말이 빽빽하게 이어지는 부분에서 전사가 완전히 실패할 수 있었습니다. 이제 스스로 복구되며, 실패한 구간은 알림 없이 사라지지 않고 표시됩니다.\n- 처음 시작할 때 페이지가 가끔 불러오는 중에 멈췄고, 1.2.1에서 일시 중지 및 오류 메뉴 막대 아이콘의 해가 사라졌습니다. 두 문제 모두 해결했으며, 내부 안정성도 개선했습니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -2400,6 +2772,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "stato di debug"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバッグ状態"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "디버그 상태"
           }
         },
         "my": {
@@ -2478,6 +2862,18 @@
             "value": "rinviato, continuerà dopo la configurazione iniziale del diario."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "延期しました。ジャーナルのセットアップのあとに続けます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나중으로 미루었으며, 저널 초기 설정이 끝나면 계속됩니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -2552,6 +2948,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "rinviato, continuerà dopo che il tuo diario è pronto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "延期しました。ジャーナルの準備ができたら続けます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나중으로 미루었으며, 내 저널이 준비되면 계속됩니다."
           }
         },
         "my": {
@@ -2630,6 +3038,18 @@
             "value": "scaricamento completato, ⁨%1$@⁩."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロードが完了し、⁨%1$@⁩。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드 완료, ⁨%1$@⁩."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -2704,6 +3124,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ scaricati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩をダウンロードしました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ 다운로드됨."
           }
         },
         "my": {
@@ -2782,6 +3214,18 @@
             "value": "scaricamento di ⁨%1$@⁩ in corso"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩をダウンロードしています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ 다운로드 중"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -2856,6 +3300,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "scaricamento in corso di un aggiornamento in secondo piano…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートをバックグラウンドでダウンロードしています…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백그라운드에서 업데이트 다운로드 중…"
           }
         },
         "my": {
@@ -2934,6 +3390,18 @@
             "value": "scaricamento in corso di ⁨%1$@⁩ in secondo piano…"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩をバックグラウンドでダウンロードしています…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백그라운드에서 ⁨%1$@⁩ 다운로드 중…"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -3008,6 +3476,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "attiva la ricerca automatica"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動での確認をオンにする"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 확인 켜기"
           }
         },
         "my": {
@@ -3086,6 +3566,18 @@
             "value": "finalizzazione in corso"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終処理中です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마무리 중"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -3160,6 +3652,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "completamento in corso di ⁨%1$@⁩ in secondo piano…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩の仕上げをバックグラウンドで行っています…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백그라운드에서 ⁨%1$@⁩ 마무리 중…"
           }
         },
         "my": {
@@ -3238,6 +3742,18 @@
             "value": "completamento in corso in secondo piano…"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仕上げをバックグラウンドで行っています…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백그라운드에서 마무리 중…"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -3312,6 +3828,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "installa e riavvia ⁨%1$@⁩"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インストールして⁨%1$@⁩を再起動"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설치 후 ⁨%1$@⁩ 다시 시작"
           }
         },
         "my": {
@@ -3390,6 +3918,18 @@
             "value": "installazione di ⁨%1$@⁩ in corso"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩をインストールしています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ 설치 중"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -3464,6 +4004,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ sta passando al programma di installazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩はインストーラーに処理を渡しています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ 앱이 설치 프로그램에 작업을 넘겨주고 있습니다."
           }
         },
         "my": {
@@ -3542,6 +4094,18 @@
             "value": "⁨%1$@⁩ ⁨%2$@⁩ è pronto per il download."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩をダウンロードできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ 버전을 다운로드할 준비가 되었습니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -3616,6 +4180,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩ è pronto quando vuoi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩は、いつでもインストールできます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ 버전이 준비되어 원할 때 설치할 수 있습니다"
           }
         },
         "my": {
@@ -3694,6 +4270,18 @@
             "value": "l'aggiornamento verrà applicato la prossima volta che chiudi e riapri ⁨%1$@⁩."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次に⁨%1$@⁩を終了して開き直すと適用されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음에 ⁨%1$@⁩ 앱을 종료했다가 다시 열면 적용됩니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -3768,6 +4356,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ultimo controllo ⁨%1$@⁩"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終確認: ⁨%1$@⁩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 확인: ⁨%1$@⁩"
           }
         },
         "my": {
@@ -3846,6 +4446,18 @@
             "value": "ultimo controllo ⁨%1$@⁩ · fallito"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終確認: ⁨%1$@⁩ · 確認できませんでした"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 확인: ⁨%1$@⁩ · 확인 실패"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -3920,6 +4532,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ultimo controllo ⁨%1$@⁩ · nessun aggiornamento trovato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終確認: ⁨%1$@⁩ · アップデートは見つかりませんでした"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 확인: ⁨%1$@⁩ · 업데이트 없음"
           }
         },
         "my": {
@@ -3998,6 +4622,18 @@
             "value": "ultimo controllo ⁨%1$@⁩ · versione ⁨%2$@⁩ trovata"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終確認: ⁨%1$@⁩ · バージョン⁨%2$@⁩が見つかりました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 확인: ⁨%1$@⁩ · ⁨%2$@⁩ 버전 찾음"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4072,6 +4708,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ultimo controllo ⁨%1$@⁩ · versione ⁨%2$@⁩ pronta da installare"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終確認: ⁨%1$@⁩ · バージョン⁨%2$@⁩をインストールできます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 확인: ⁨%1$@⁩ · ⁨%2$@⁩ 버전 설치 준비됨"
           }
         },
         "my": {
@@ -4150,6 +4798,18 @@
             "value": "si cerca l'ultima versione ora."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新バージョンを探しています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 최신 버전을 찾고 있습니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4224,6 +4884,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "i controlli di aggiornamento recuperano file di aggiornamento firmati da updates.solstone.app e lasciano registri server ordinari, come visitare qualsiasi sito web. non vengono inviati dati di utilizzo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートの確認では、updates.solstone.appから署名付きのアップデートファイルを取得します。どのウェブサイトを開いたときとも同じように、通常のサーバーログが残ります。使用状況データは送信されません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트를 확인할 때는 updates.solstone.app에서 서명된 업데이트 파일을 가져오며, 웹사이트를 방문할 때와 같은 일반적인 서버 로그가 남습니다. 사용 데이터는 전송되지 않습니다."
           }
         },
         "my": {
@@ -4302,6 +4974,18 @@
             "value": "⁨%1$@⁩ di ⁨%2$@⁩ scaricati."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%2$@⁩中⁨%1$@⁩をダウンロードしました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%2$@⁩ 중 ⁨%1$@⁩ 다운로드됨."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4376,6 +5060,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "preparazione dell'aggiornamento scaricato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロードしたアップデートを準備しています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드한 업데이트를 준비하는 중"
           }
         },
         "my": {
@@ -4454,6 +5150,18 @@
             "value": "pronto da installare ⁨%1$@⁩"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩をインストールできます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ 설치 준비됨"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4528,6 +5236,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "pronto da installare v⁨%1$@⁩"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "v⁨%1$@⁩をインストールできます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "v⁨%1$@⁩ 설치 준비됨"
           }
         },
         "my": {
@@ -4606,6 +5326,18 @@
             "value": "riavvia ⁨%1$@⁩ per installare"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩を再起動してインストール"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ 앱을 다시 시작하여 설치"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4680,6 +5412,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ritentando…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行しています…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시도 중…"
           }
         },
         "my": {
@@ -4758,6 +5502,18 @@
             "value": "l'aggiornamento è scaricato ed è pronto quando vuoi. ⁨%1$@⁩"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートはダウンロード済みで、いつでもインストールできます。⁨%1$@⁩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트가 다운로드되어 원할 때 설치할 수 있습니다. ⁨%1$@⁩"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4832,6 +5588,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "l'aggiornamento è scaricato e si installerà quando ⁨%1$@⁩ si riavvia. ⁨%2$@⁩"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートはダウンロード済みで、⁨%1$@⁩が再び起動したときにインストールされます。⁨%2$@⁩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트가 다운로드되었으며, ⁨%1$@⁩ 앱이 다시 실행될 때 설치됩니다. ⁨%2$@⁩"
           }
         },
         "my": {
@@ -4910,6 +5678,18 @@
             "value": "questa build non può cercare aggiornamenti da sola. scarica l'ultima da ⁨%1$@⁩."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このビルドは自動ではアップデートを確認できません。⁨%1$@⁩から最新版をダウンロードしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 빌드는 스스로 업데이트를 확인할 수 없습니다. ⁨%1$@⁩에서 최신 버전을 다운로드하세요."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4984,6 +5764,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "le ricerche di aggiornamenti non sono in esecuzione ora"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、アップデートの確認は実行されていません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금은 업데이트 확인이 실행되고 있지 않습니다"
           }
         },
         "my": {
@@ -5062,6 +5854,18 @@
             "value": "gli aggiornamenti non sono disponibili in questa build"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このビルドでは、アップデートは利用できません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 빌드에서는 업데이트를 사용할 수 없습니다"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -5136,6 +5940,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "aggiornamenti non disponibili"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートは利用できません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트를 사용할 수 없음"
           }
         },
         "my": {
@@ -5214,6 +6030,18 @@
             "value": "la versione ⁨%1$@⁩ è disponibile"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン⁨%1$@⁩を利用できます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ 버전을 사용할 수 있습니다"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -5288,6 +6116,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "in attesa che l'aggiornatore finisca"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデーターの完了を待っています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트 프로그램이 끝나기를 기다리는 중"
           }
         },
         "my": {
@@ -5366,6 +6206,18 @@
             "value": "non è stato possibile cercare in questo momento."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、確認できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금은 확인하지 못했습니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -5440,6 +6292,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "non è stato possibile cercare in questo momento. la versione ⁨%1$@⁩ era stata trovata prima."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、確認できません。以前の確認で、バージョン⁨%1$@⁩が見つかっています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금은 확인하지 못했습니다. 앞서 ⁨%1$@⁩ 버전을 찾았습니다."
           }
         },
         "my": {
@@ -5518,6 +6382,18 @@
             "value": "⁨%1$@⁩ ti avviserà quando l'aggiornamento è pronto da installare."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートをインストールできるようになると、⁨%1$@⁩がお知らせします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트를 설치할 준비가 되면 ⁨%1$@⁩ 앱에서 알립니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -5592,6 +6468,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "un aggiornamento è pronto da qualche giorno. riavvia l'app di ⁨%1$@⁩ ora per installarlo, oppure scegli \"più tardi\". ⁨%2$@⁩"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートの準備ができてから数日たっています。今すぐ⁨%1$@⁩アプリを再起動してインストールするか、「あとで」を選んでください。⁨%2$@⁩   "
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "며칠 전부터 업데이트가 준비되어 있습니다. 지금 ⁨%1$@⁩ 앱을 다시 시작하여 설치하거나, \"나중에\"를 선택하세요. ⁨%2$@⁩"
           }
         },
         "my": {
@@ -5670,6 +6558,18 @@
             "value": "aggiornamento rinviato"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "延期したアップデート"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나중으로 미룬 업데이트"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -5744,6 +6644,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "aggiornamento rinviato ⁨%1$@⁩"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "延期したアップデート（⁨%1$@⁩） "
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나중으로 미룬 업데이트 ⁨%1$@⁩"
           }
         },
         "my": {
@@ -5822,6 +6734,18 @@
             "value": "la ricezione andrà in pausa mentre l'app di solstone si riavvia."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstoneアプリの再起動中は、受け取りが一時停止します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 앱이 다시 시작되는 동안 수신이 일시 중지됩니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -5896,6 +6820,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩ è in attesa di installazione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩はインストールを待っています "
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ 설치 대기 중"
           }
         },
         "my": {
@@ -5974,6 +6910,18 @@
             "value": "il tuo diario non sarà disponibile mentre l'app ⁨%1$@⁩ si riavvia."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩アプリの再起動中は、ジャーナルは利用できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ 앱이 다시 시작되는 동안 내 저널을 사용할 수 없습니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -6050,6 +6998,18 @@
             "value": "più tardi"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あとで"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나중에"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -6124,6 +7084,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "sconosciuto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알 수 없음"
           }
         },
         "my": {

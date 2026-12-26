@@ -46,6 +46,18 @@
             "value": "nessuna risposta: ⁨%1$@⁩"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "応答がありません: ⁨%1$@⁩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "응답 없음: ⁨%1$@⁩"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -120,6 +132,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "stato ⁨%1$@⁩: ⁨%2$@⁩"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステータス⁨%1$@⁩: ⁨%2$@⁩ "
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상태 코드 ⁨%1$@⁩: ⁨%2$@⁩"
           }
         },
         "my": {
@@ -198,6 +222,18 @@
             "value": "la risposta non aveva alcun link usabile"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "応答に、使えるリンクが含まれていませんでした"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "응답에 사용할 수 있는 링크가 없었습니다"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -272,6 +308,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "motivo non indicato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "理由は示されていません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제공된 이유 없음"
           }
         },
         "my": {

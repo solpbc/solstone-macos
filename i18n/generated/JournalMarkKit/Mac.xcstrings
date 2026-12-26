@@ -46,6 +46,18 @@
             "value": "questo è il tuo diario"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これが自分のジャーナルです"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 저널입니다"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -120,6 +132,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "marca"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "しるし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "표식"
           }
         },
         "my": {
@@ -198,6 +222,18 @@
             "value": "non"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제시되지"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -272,6 +308,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "presentato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "않음"
           }
         },
         "my": {
@@ -350,6 +398,18 @@
             "value": "non disponibile"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "利用できません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없음"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -424,6 +484,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "tuo · diario"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分の · ジャーナル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 · 저널"
           }
         },
         "my": {
@@ -502,6 +574,18 @@
             "value": "il tuo diario, marca non ancora letta"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ジャーナル、しるしはまだ読み取っていません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 저널, 표식을 아직 읽지 않음"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -576,6 +660,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "il tuo diario, non ancora configurato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ジャーナル、まだセットアップされていません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 저널, 아직 설정되지 않음"
           }
         },
         "my": {
@@ -654,6 +750,18 @@
             "value": "la marca del tuo diario, non disponibile in questo momento"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ジャーナルのしるし、現在は利用できません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 저널의 표식, 지금은 사용할 수 없음"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -728,6 +836,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "nessuna identità presentata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アイデンティティは提示されていません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제시된 신원 없음"
           }
         },
         "my": {

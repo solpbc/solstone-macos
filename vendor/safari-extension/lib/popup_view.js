@@ -178,7 +178,7 @@
       const canAdd = state.addSiteEligible === true && state.consentAccepted === true;
       siteAction = { id: "add-site", label: t("browser.chrome.addthissite"), disabled: !canAdd, primary: true };
       if (pageKind === "web" && page.ok && Copy?.MOBILE !== true) {
-        if (leaveOutBlocked) pageNote = [pageNote, Copy.LEAVE_OUT_NEEDS_ACCESS].filter(Boolean).join(" ");
+        if (leaveOutBlocked) pageNote = Copy.joinSentences([pageNote, Copy.LEAVE_OUT_NEEDS_ACCESS]);
         else siteSecondary = { id: "leave-out", label: t("browser.popup.leaveoutthis") };
       }
     } else {

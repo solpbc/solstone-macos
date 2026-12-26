@@ -46,6 +46,18 @@
             "value": "⁨%1$@⁩ · visto l'ultima volta ⁨%2$@⁩"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ · 最後に確認: ⁨%2$@⁩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ · 마지막으로 확인됨: ⁨%2$@⁩"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -120,6 +132,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "app macos di solstone"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macos用のsolstoneアプリ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone macos 앱"
           }
         },
         "my": {
@@ -198,6 +222,18 @@
             "value": "journal"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ジャーナル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저널"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -274,6 +310,18 @@
             "value": "⁨%1$@⁩: versione sconosciuta"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩のバージョン不明"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ 버전을 알 수 없음"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -345,6 +393,18 @@
           }
         },
         "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩"
+          }
+        },
+        "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩"
@@ -426,6 +486,18 @@
             "value": "l'app di solstone"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstoneアプリ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 앱"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -500,6 +572,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "il tuo diario"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ジャーナル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 저널"
           }
         },
         "my": {
@@ -578,6 +662,18 @@
             "value": "un'altra parte di solstone"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstoneのほかの部分"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone의 다른 부분"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -654,6 +750,18 @@
             "value": "il componente che li mantiene in esecuzione"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実行を維持するヘルパー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계속 실행되게 하는 보조 프로그램"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -728,6 +836,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "la rete privata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライベートネットワーク"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비공개 네트워크"
           }
         },
         "my": {

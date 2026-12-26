@@ -46,6 +46,18 @@
             "value": "⁨%1$@⁩: ⁨%2$@⁩"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩、⁨%2$@⁩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -122,6 +134,18 @@
             "value": "⁨%1$@⁩ · ⁨%2$@⁩"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩、⁨%2$@⁩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, ⁨%2$@⁩"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -196,6 +220,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "schermo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면"
           }
         },
         "my": {

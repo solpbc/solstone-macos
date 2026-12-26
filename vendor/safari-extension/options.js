@@ -820,7 +820,7 @@
         if ($("accessBody")) {
           const parts = allSitesFailed ? [Copy.safariStopLine()] : [Copy.everySiteOnLine(state?.brand), Copy.safariStopLine()];
           if (words.grantedNote) parts.push(words.grantedNote);
-          $("accessBody").textContent = parts.join(" ");
+          $("accessBody").textContent = Copy.joinSentences(parts);
           $("accessBody").hidden = false;
         }
         if ($("accessSteps")) {

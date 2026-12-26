@@ -126,7 +126,7 @@
       }
       .site-issue {
         display: grid;
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(120px, 1fr) minmax(0, max-content);
         gap: 3px 8px;
         padding: 8px 0;
         border-top: 1px solid var(--line);
@@ -134,10 +134,17 @@
       .site-issue:first-child { border-top: 0; padding-top: 0; }
       /* Name and reason always share the first column. A row without a button
          leaves the second column empty, so the hostname gets the full width. */
-      .site-issue .h, .site-issue .w { grid-column: 1; }
+      .site-issue .h, .site-issue .w { grid-column: 1; min-width: 0; }
       .site-issue .h { font-weight: 600; overflow-wrap: anywhere; }
-      .site-issue .w { color: var(--soft); font-size: 12px; }
-      .site-issue button { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+      .site-issue .w { color: var(--soft); font-size: 12px; overflow-wrap: break-word; }
+      .site-issue button {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: center;
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
       .page-line { min-width: 0; }
       .page-host { display: block; font-weight: 600; overflow-wrap: anywhere; }
       .page-state { display: block; margin-top: 1px; color: var(--soft); font-size: 12px; }
@@ -145,7 +152,12 @@
       .page-state.bad { color: var(--bad); }
       .page-note { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
       .pact { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
-      .pact button { flex: 1 1 0; min-width: min-content; }
+      .pact button {
+        flex: 1 1 min-content;
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: break-word;
+      }
       .site-count {
         display: flex;
         justify-content: space-between;

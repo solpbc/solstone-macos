@@ -46,6 +46,18 @@
             "value": "solstone"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -117,6 +129,18 @@
           }
         },
         "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone"
@@ -198,6 +222,18 @@
             "value": "l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有したものをsolstoneアプリが受け取り、そのすべてがジャーナルに入ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -272,6 +308,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有したものをsolstoneアプリが受け取り、そのすべてがジャーナルに入ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다."
           }
         },
         "my": {
@@ -350,6 +398,18 @@
             "value": "l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有したものをsolstoneアプリが受け取り、そのすべてがジャーナルに入ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -424,6 +484,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有したものをsolstoneアプリが受け取り、そのすべてがジャーナルに入ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다."
           }
         },
         "my": {
@@ -502,6 +574,18 @@
             "value": "© 2026 sol pbc. tutti i diritti riservati."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc. All rights reserved."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc. All rights reserved."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -576,6 +660,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "l'app di solstone legge le tue note dall'app Note di Apple su questo mac quando le importi, e tutto va nel tuo diario."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモをインポートするとき、solstoneアプリはこのmacにあるAppleの「メモ」アプリからメモを読み取り、そのすべてがジャーナルに入ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 앱은 메모를 가져올 때 이 mac의 Apple 메모에서 메모를 읽으며, 그 모두가 내 저널에 들어갑니다."
           }
         },
         "my": {
@@ -654,6 +750,18 @@
             "value": "l'app di solstone legge i dettagli delle foto nella tua libreria e prende piccole copie solo delle foto che il tuo diario sceglie, aggiungendole al tuo diario. niente nella tua libreria viene modificato e le foto nascoste non vengono mai lette."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstoneアプリはライブラリにある写真の詳細を読み取り、ジャーナルが選んだ写真だけを小さなコピーとして受け取って、ジャーナルに追加します。ライブラリの内容は何も変更されません。非表示の写真が読み取られることは決してありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 앱은 사진 보관함에 있는 사진의 세부 정보를 읽고, 내 저널이 고른 사진의 작은 사본만 받아 내 저널에 추가합니다. 사진 보관함의 내용은 변경되지 않으며, 가려진 사진은 절대 읽지 않습니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -728,6 +836,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "l'app di solstone cerca in Download le esportazioni che le chiedi di controllare, oppure prende note, screenshot o file dalle cartelle che scegli, e solo ciò che scegli va nel tuo diario."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "探すよう指示すると、solstoneアプリは「ダウンロード」フォルダにエクスポートがないかを調べます。また、選択したフォルダからメモ、スクリーンショット、ファイルを受け取ります。ジャーナルに入るのは、自分で選んだものだけです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 앱은 요청하면 다운로드 폴더에 내보내기 파일이 있는지 확인하고, 폴더를 선택하면 그 폴더의 메모, 스크린샷 또는 파일을 받습니다. 선택한 것만 내 저널에 들어갑니다."
           }
         },
         "my": {
@@ -806,6 +926,18 @@
             "value": "l'app di solstone cerca in Documenti le esportazioni che le chiedi di controllare, oppure prende note, screenshot o file dalle cartelle che scegli, e solo ciò che scegli va nel tuo diario."
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "探すよう指示すると、solstoneアプリは「書類」フォルダにエクスポートがないかを調べます。また、選択したフォルダからメモ、スクリーンショット、ファイルを受け取ります。ジャーナルに入るのは、自分で選んだものだけです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 앱은 요청하면 문서 폴더에 내보내기 파일이 있는지 확인하고, 폴더를 선택하면 그 폴더의 메모, 스크린샷 또는 파일을 받습니다. 선택한 것만 내 저널에 들어갑니다."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -880,6 +1012,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "l'app di solstone prende gli screenshot dalla Scrivania quando attivi gli screenshot, oppure note e file dalle cartelle che scegli, oppure controlla la Scrivania in cerca di esportazioni quando glielo chiedi, e solo ciò che scegli va nel tuo diario."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショットをオンにすると、solstoneアプリはデスクトップにあるスクリーンショットを受け取ります。また、選択したフォルダからメモとファイルを受け取ります。探すよう指示すると、デスクトップにエクスポートがないかを調べます。ジャーナルに入るのは、自分で選んだものだけです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 앱은 스크린샷을 켜면 데스크탑 폴더의 스크린샷을 받고, 폴더를 선택하면 그 폴더의 메모와 파일을 받으며, 요청하면 데스크탑 폴더에 내보내기 파일이 있는지 확인합니다. 선택한 것만 내 저널에 들어갑니다."
           }
         },
         "my": {

@@ -108,7 +108,9 @@
       .lead-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; }
       .journal-lead { flex: 1 1 11rem; color: var(--soft); }
       .state-chip {
-        flex: 0 0 auto;
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 100%;
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -116,11 +118,12 @@
         box-sizing: border-box;
         padding: 2px 9px;
         border: 1px solid var(--line);
-        border-radius: 999px;
+        border-radius: 12px;
         color: var(--ink);
         font-size: 12px;
+        overflow-wrap: anywhere;
       }
-      .state-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+      .state-chip::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
       .state-chip.ok { color: var(--success-ink); background: var(--success-wash); border-color: transparent; }
       .state-chip.ok::before { background: var(--success); }
       .state-chip.attention { color: var(--bad); background: var(--bad-wash); border-color: transparent; }
@@ -151,31 +154,32 @@
       .addrow > div { flex: 1; }
       .site {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
+        gap: 8px 12px;
         padding: 9px 0;
         border-top: 1px solid var(--line);
       }
       .site:first-child { border-top: 0; }
       .site-issue {
         display: grid;
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(120px, 1fr) minmax(0, max-content);
         gap: 3px 8px;
         padding: 9px 0;
         border-top: 1px solid var(--line);
       }
       .site-issue:first-child { border-top: 0; padding-top: 0; }
-      .site-issue .site-host, .site-issue .w { grid-column: 1; }
-      .site-issue .w { color: var(--soft); font-size: 12px; }
-      .site-issue button { grid-column: 2; grid-row: 1 / span 2; align-self: center; min-height: 24px; padding: 3px 10px; font-size: 12px; }
-      .site-copy { min-width: 0; overflow-wrap: anywhere; }
+      .site-issue .site-host, .site-issue .w { grid-column: 1; min-width: 0; }
+      .site-issue .w { color: var(--soft); font-size: 12px; overflow-wrap: break-word; }
+      .site-issue button { grid-column: 2; grid-row: 1 / span 2; align-self: center; min-width: 0; max-width: 100%; overflow-wrap: anywhere; min-height: 24px; padding: 3px 10px; font-size: 12px; }
+      .site-copy { flex: 1 1 11rem; min-width: 0; overflow-wrap: anywhere; }
       .site-host { font-weight: 600; overflow-wrap: anywhere; }
       .site-state { color: var(--soft); font-size: 12px; }
       .site-state.ok { color: var(--success-ink); }
       .site-state.bad { color: var(--bad); }
-      .site-actions { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; }
-      .site button { min-height: 24px; padding: 3px 10px; font-size: 12px; }
+      .site-actions { flex: 0 1 auto; min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+      .site button { min-height: 24px; padding: 3px 10px; font-size: 12px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
       .marker-label { display: flex; align-items: center; gap: 8px; margin: 6px 0; color: var(--ink); }
       .action-message { min-height: 0; margin: 12px 0; color: var(--muted); font-size: 12px; }
       .action-message.ok { color: var(--success-ink); }
@@ -219,6 +223,7 @@
       @media (max-width: 620px) {
         body { padding: 18px; }
         .site { align-items: flex-start; flex-direction: column; }
+        .site-copy { flex: 0 1 auto; max-width: 100%; }
         .modes { grid-template-columns: 1fr; }
       }
       /* iPhone and iPad: one grouped list, in the system's own type and light or dark. */
@@ -249,9 +254,10 @@
       /* A settings row: the site and its state on the left, its action on the right. */
       .mobile .site {
         flex-direction: row;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 8px 12px;
         min-height: 60px;
         margin: 0;
         padding: 8px 16px;
@@ -259,6 +265,7 @@
         border-top: 1px solid var(--line);
       }
       .mobile .site:first-child { border-top: 0; }
+      .mobile .site-copy { flex: 1 1 8rem; }
       .mobile .site-issue { padding: 8px 16px; }
       .mobile .site-issue:first-child { padding-top: 8px; }
       .mobile .site-host { font-size: 17px; font-weight: 400; }
@@ -270,6 +277,7 @@
         background: none;
         color: var(--bad);
         font-size: 17px;
+        text-align: left;
       }
       /* Taking a site back in is not a removal, so it is not drawn as one. */
       .mobile .site button.include { color: var(--ink); }
