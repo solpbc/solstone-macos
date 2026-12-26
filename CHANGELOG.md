@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- with "choose photos with your journal" on for a folder, a photo could still go into your journal whole if the solstone app couldn't reach your journal when it started. now only its details go, unless your journal asks for the photo.
+- if some of a folder's photos were only in iCloud, or part of the folder couldn't be reached, when you turned on "choose photos with your journal", those older photos could later come into your journal as if they were new. if you turn it on now, they stay as they are until you scan older photos.
 - when you choose "i already have a journal" on the welcome screen, the solstone app now looks for your journal on this mac. if it finds your journal running here, you can connect without pasting a link.
 - if you allowed websites one at a time in Safari, an open page could still go into your journal after you turned the solstone extension off for that site. the extension now checks that Safari still allows the site first.
 - when you let a site back in through the solstone extension in Safari, another site you'd left out in the solstone app on your mac could come back in too. it now stays out.
@@ -25,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - if the app couldn't reach your journal right away when you chose "import once" for Claude Code or Codex, the last reply in a session could be missing.
 - after a lot of browsing, the solstone app could stop taking in pages from the solstone extension for good, and new pages after that didn't reach your journal. that no longer happens. if it had stopped on your mac, it starts taking in pages again when you open the updated app.
 - if your mac lost power, or the app quit unexpectedly or was force-quit, while it was saving a page from your browser, the app could stop taking in pages from the solstone extension, even after you reopened it. it now recovers when it opens, and pages it had already taken in still go into your journal.
+- when you undid an edit to a note in a folder you've added, put back an older copy, put back a note you had deleted, or edited a note around the time you renamed it, your journal could miss the change. it now gets the text that's in the file. if any of these already happened to a note, your next edit to it brings your journal up to date.
+- in a folder you've added, if you edited a picture again before your last edit had gone into your journal, or cut a long note short, that file and others saved around the same time could get stuck waiting. now they go into your journal as usual.
 
 ## [2.0.109] - 2026-12-26
 
