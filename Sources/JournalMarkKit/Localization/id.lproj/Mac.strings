@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b636f6e6669726d65646c696e65</key>
+	<string>ini jurnal Anda</string>
+	<key>m6d61636f732e6a6f75726e616c6d61726b67656e657269632e6d61726b</key>
+	<string>tanda</string>
+	<key>m6d61636f732e6a6f75726e616c6d61726b67656e657269632e6e6f74</key>
+	<string>tidak</string>
+	<key>m6d61636f732e6a6f75726e616c6d61726b67656e657269632e70726573656e746564</key>
+	<string>diberikan</string>
+	<key>m6d61636f732e6a6f75726e616c6d61726b67656e657269632e756e617661696c61626c65</key>
+	<string>tidak tersedia</string>
+	<key>m6d61636f732e6a6f75726e616c6d61726b67656e657269632e796f75726a6f75726e616c</key>
+	<string>jurnal · Anda</string>
+	<key>m6d61636f732e6a6f75726e616c6d61726b67656e657269632e796f75726a6f75726e616c6d61726b6e6f7472656164796574</key>
+	<string>jurnal Anda, tanda belum dibaca</string>
+	<key>m6d61636f732e6a6f75726e616c6d61726b67656e657269632e796f75726a6f75726e616c6e6f747365747570796574</key>
+	<string>jurnal Anda, belum disiapkan</string>
+	<key>m6d61636f732e6a6f75726e616c6d61726b67656e657269632e796f75726a6f75726e616c736d61726b756e617661696c61626c6572696768746e6f77</key>
+	<string>tanda jurnal Anda, tidak tersedia saat ini</string>
+	<key>m6d61636f732e75692e6e6f6964656e7469747970726573656e746564</key>
+	<string>tidak ada identitas yang diberikan</string>
+</dict>
+</plist>

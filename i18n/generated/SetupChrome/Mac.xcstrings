@@ -34,6 +34,12 @@
             "value": "⁨%1$@⁩ ⁨%2$@⁩"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -99,6 +105,12 @@
           }
         },
         "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, ⁨%2$@⁩"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩, ⁨%2$@⁩"
@@ -172,6 +184,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "स्क्रीन"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "layar"
           }
         },
         "it": {

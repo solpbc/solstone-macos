@@ -34,6 +34,12 @@
             "value": "⁨%1$@⁩ · आखिरी बार ⁨%2$@⁩ दिखा"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ · terakhir terlihat ⁨%2$@⁩"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -102,6 +108,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS के लिए solstone ऐप"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aplikasi solstone untuk macos"
           }
         },
         "it": {
@@ -174,6 +186,12 @@
             "value": "जर्नल"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "journal"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -244,6 +262,12 @@
             "value": "⁨%1$@⁩ अज्ञात"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "versi ⁨%1$@⁩ tidak diketahui"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -309,6 +333,12 @@
           }
         },
         "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩"
@@ -384,6 +414,12 @@
             "value": "solstone ऐप"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aplikasi solstone"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -452,6 +488,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपका जर्नल"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jurnal Anda"
           }
         },
         "it": {
@@ -524,6 +566,12 @@
             "value": "solstone का एक और हिस्सा"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bagian lain dari solstone"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -594,6 +642,12 @@
             "value": "उन्हें चालू रखने वाला सहायक"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "helper yang membuatnya tetap berjalan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -662,6 +716,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "निजी नेटवर्क"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jaringan pribadi"
           }
         },
         "it": {

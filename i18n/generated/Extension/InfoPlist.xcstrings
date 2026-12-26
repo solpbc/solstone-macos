@@ -34,6 +34,12 @@
             "value": "solstone"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -99,6 +105,12 @@
           }
         },
         "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone"

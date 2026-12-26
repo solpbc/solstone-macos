@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>m6d61636f732e61626f75742e736f6c73746f6e65</key>
+	<string>solstone</string>
+	<key>m6d61636f732e61626f75742e736f6c73746f6e65617070</key>
+	<string>solstone.app</string>
+	<key>m6d61636f732e636f70792e73657474696e6773617474656e74696f6e757064617465636865636b6661696c6564</key>
+	<string>pemeriksaan pembaruan gagal</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e6a7573746e6f77</key>
+	<string>baru saja</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e636865636b616761696e</key>
+	<string>periksa lagi</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e74657874636f6e74656e74</key>
+	<string>coba lagi</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e75706461746573</key>
+	<string>pembaruan</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657475702e63616e63656c</key>
+	<string>batal</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e6175746f6d6174696375706461746573</key>
+	<string>pembaruan otomatis</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e636865636b666f72757064617465736175746f6d61746963616c6c79</key>
+	<string>periksa pembaruan secara otomatis</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e636865636b6e6f77</key>
+	<string>periksa sekarang</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e6469736d697373</key>
+	<string>tutup</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e646f776e6c6f6164</key>
+	<string>unduh</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e646f776e6c6f616475706461746573696e7468656261636b67726f756e64</key>
+	<string>unduh pembaruan di latar belakang</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e6576657279646179</key>
+	<string>setiap hari</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e65766572796d6f6e7468</key>
+	<string>setiap bulan</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e65766572797765656b</key>
+	<string>setiap minggu</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e686f776f6674656e</key>
+	<string>seberapa sering</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e6e65766572636865636b6564666f7275706461746573</key>
+	<string>belum pernah memeriksa pembaruan</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e74657874636f6e74656e74</key>
+	<string>baca catatan lengkap secara online</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e77686174736e6577</key>
+	<string>yang baru</string>
+	<key>m6d61636f732e73637265656e73686f742e636865636b696e67</key>
+	<string>memeriksa…</string>
+	<key>m6d61636f732e757064617465636f6e74726f6c6c65722e74686575706461746572636f756c646e747374617274</key>
+	<string>pembaru tidak dapat dimulai.</string>
+	<key>m6d61636f732e757064617465636f6e74726f6c6c65722e74686575706461746573797374656d636f756c646e7462657072657061726564</key>
+	<string>sistem pembaruan tidak dapat disiapkan.</string>
+	<key>m6d61636f732e757064617465732e61646f776e6c6f61646973616c7265616479696e70726f6772657373</key>
+	<string>unduhan sudah berlangsung</string>
+	<key>m6d61636f732e757064617465732e61646f776e6c6f6164697366696e697368696e677570</key>
+	<string>unduhan sedang diselesaikan</string>
+	<key>m6d61636f732e757064617465732e616e696e7374616c6c68616e646f66666973616c7265616479696e70726f6772657373</key>
+	<string>transfer instalasi sudah berlangsung</string>
+	<key>m6d61636f732e757064617465732e616e7570646174656e656564736163686f6963656669727374</key>
+	<string>pembaruan memerlukan pilihan terlebih dahulu</string>
+	<key>m6d61636f732e757064617465732e6175746f6d61746963636865636b736172656f6666796f7563616e7374696c6c</key>
+	<string>pemeriksaan otomatis nonaktif. Anda tetap dapat memeriksa secara manual.</string>
+	<key>m6d61636f732e757064617465732e636865636b696e67666f7275706461746573</key>
+	<string>memeriksa pembaruan</string>
+	<key>m6d61636f732e757064617465732e646562756772656c656173656e6f746573313330</key>
+	<string>### Ditambahkan
+- kini Anda dapat menjalankan analisis layar sepenuhnya di Mac Apple Silicon Anda sendiri. pilih opsi di perangkat pada pengaturan, dan pekerjaan tersebut berjalan secara lokal tanpa apa pun dari gambar tersebut dikirim ke penyedia cloud. fitur ini opsional, saat ini hanya untuk analisis visual, dan memerlukan Mac dengan memori minimal 16 GB. unduhan model satu kali dilakukan saat pertama kali Anda mengaktifkannya.
+- bilah menu kini memberi tahu Anda saat jurnal Anda perlu perhatian dan membuka pengaturan untuk mulai ulang atau penyiapan.
+- kini Anda dapat menjalankan solstone dengan akun Anthropic atau OpenAI tanpa menginstal apa pun secara terpisah. aktifkan penyedia di pengaturan dan tempel kunci Anda, lalu solstone akan menginstal sendiri apa yang dibutuhkannya.
+
+### Diubah
+- tampilan linimasa dibangun ulang. tampilannya menyesuaikan lebar jendela apa pun, menunjukkan asal setiap entri dengan tautan ke hari tersebut, dan diperbarui di tempatnya saat hari baru direkap.
+- daftar tugas panjang dimuat lebih cepat. solstone kini menampilkan layar pertama yang terfokus dengan kontrol "tampilkan lebih banyak", bukan merender seluruh daftar di awal.
+- pemasangan ponsel lebih andal, dan status dijeda di menu kini berbunyi "dijeda - tersisa 8 mnt" agar sisa waktu jeda jelas saat solstone dilanjutkan.
+
+### Diperbaiki
+- video dan audio di jurnal Anda yang sebelumnya tidak dapat diputar kini diputar dengan benar, dengan pesan lebih jelas pada file langka yang masih tidak dapat diputar.
+- saat transkripsi menemui bagian ucapan yang padat, prosesnya dapat gagal sepenuhnya; kini pulih sendiri, dan segmen yang gagal ditampilkan alih-alih hilang diam-diam.
+- halaman sesekali macet memuat saat aplikasi baru dijalankan, dan ikon bilah menu untuk status dijeda dan kesalahan sempat kehilangan gambar mataharinya di 1.2.1. keduanya sudah diselesaikan, bersamaan dengan peningkatan stabilitas internal.</string>
+	<key>m6d61636f732e757064617465732e64656275677374617465</key>
+	<string>status debug</string>
+	<key>m6d61636f732e757064617465732e646566657272656477696c6c636f6e74696e756561667465726a6f75726e616c7365747570</key>
+	<string>ditunda, akan dilanjutkan setelah penyiapan jurnal.</string>
+	<key>m6d61636f732e757064617465732e646566657272656477696c6c636f6e74696e75656166746572796f75726a6f75726e616c6973</key>
+	<string>ditunda, akan dilanjutkan setelah jurnal Anda siap.</string>
+	<key>m6d61636f732e757064617465732e646f776e6c6f6164636f6d706c657465</key>
+	<string>unduhan selesai, ⁨%1$@⁩.</string>
+	<key>m6d61636f732e757064617465732e646f776e6c6f61646564</key>
+	<string>⁨%1$@⁩ diunduh.</string>
+	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67</key>
+	<string>mengunduh ⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67616e757064617465696e7468656261636b67726f756e64</key>
+	<string>mengunduh pembaruan di latar belakang…</string>
+	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67696e7468656261636b67726f756e64</key>
+	<string>mengunduh ⁨%1$@⁩ di latar belakang…</string>
+	<key>m6d61636f732e757064617465732e656e61626c656175746f6d61746963636865636b73</key>
+	<string>aktifkan pemeriksaan otomatis</string>
+	<key>m6d61636f732e757064617465732e66696e616c697a696e67</key>
+	<string>memfinalisasi</string>
+	<key>m6d61636f732e757064617465732e66696e697368696e677570696e7468656261636b67726f756e64</key>
+	<string>menyelesaikan ⁨%1$@⁩ di latar belakang…</string>
+	<key>m6d61636f732e757064617465732e66696e697368696e677570696e7468656261636b67726f756e6432</key>
+	<string>menyelesaikannya di latar belakang…</string>
+	<key>m6d61636f732e757064617465732e696e7374616c6c616e6472657374617274</key>
+	<string>instal dan mulai ulang ⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e696e7374616c6c696e67</key>
+	<string>menginstal ⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e697368616e64696e676f6666746f746865696e7374616c6c6572</key>
+	<string>⁨%1$@⁩ sedang mentransfer proses ke penginstal.</string>
+	<key>m6d61636f732e757064617465732e69737265616479746f646f776e6c6f6164</key>
+	<string>⁨%1$@⁩ ⁨%2$@⁩ siap diunduh.</string>
+	<key>m6d61636f732e757064617465732e697372656164797768656e796f75617265</key>
+	<string>⁨%1$@⁩ ⁨%2$@⁩ siap kapan pun Anda siap</string>
+	<key>m6d61636f732e757064617465732e69746c6c62656170706c6965647468656e65787474696d65</key>
+	<string>akan diterapkan saat Anda berikutnya menutup dan membuka ulang ⁨%1$@⁩.</string>
+	<key>m6d61636f732e757064617465732e6c617374636865636b6564</key>
+	<string>terakhir diperiksa ⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e6c617374636865636b6564636865636b6661696c6564</key>
+	<string>terakhir diperiksa ⁨%1$@⁩ · pemeriksaan gagal</string>
+	<key>m6d61636f732e757064617465732e6c617374636865636b65646e6f757064617465666f756e64</key>
+	<string>terakhir diperiksa ⁨%1$@⁩ · tidak ada pembaruan ditemukan</string>
+	<key>m6d61636f732e757064617465732e6c617374636865636b656476657273696f6e666f756e64</key>
+	<string>terakhir diperiksa ⁨%1$@⁩ · versi ⁨%2$@⁩ ditemukan</string>
+	<key>m6d61636f732e757064617465732e6c617374636865636b656476657273696f6e7265616479746f696e7374616c6c</key>
+	<string>terakhir diperiksa ⁨%1$@⁩ · versi ⁨%2$@⁩ siap diinstal</string>
+	<key>m6d61636f732e757064617465732e6c6f6f6b696e67666f727468656c617465737476657273696f6e6e6f77</key>
+	<string>mencari versi terbaru sekarang.</string>
+	<key>m6d61636f732e757064617465732e6e6f75736167656461746169736576657273656e74757064617465</key>
+	<string>pemeriksaan pembaruan mengambil file pembaruan bertanda tangan dari updates.solstone.app dan meninggalkan log server biasa, seperti saat mengunjungi situs web mana pun. tidak ada data penggunaan yang dikirim.</string>
+	<key>m6d61636f732e757064617465732e6f66646f776e6c6f61646564</key>
+	<string>⁨%1$@⁩ dari ⁨%2$@⁩ diunduh.</string>
+	<key>m6d61636f732e757064617465732e707265706172696e67746865646f776e6c6f61646564757064617465</key>
+	<string>menyiapkan pembaruan yang diunduh</string>
+	<key>m6d61636f732e757064617465732e7265616479746f696e7374616c6c</key>
+	<string>siap menginstal ⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e7265616479746f696e7374616c6c76</key>
+	<string>siap menginstal v⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e72657374617274746f696e7374616c6c</key>
+	<string>mulai ulang ⁨%1$@⁩ untuk menginstalnya</string>
+	<key>m6d61636f732e757064617465732e7265747279696e67</key>
+	<string>mencoba lagi…</string>
+	<key>m6d61636f732e757064617465732e7468657570646174656973646f776e6c6f61646564616e6472656164797768656e</key>
+	<string>pembaruan sudah diunduh dan siap kapan pun Anda siap. ⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e7468657570646174656973646f776e6c6f61646564616e6477696c6c696e7374616c6c</key>
+	<string>pembaruan sudah diunduh dan akan diinstal saat ⁨%1$@⁩ dibuka ulang. ⁨%2$@⁩</string>
+	<key>m6d61636f732e757064617465732e746869736275696c6463616e74636865636b666f7275706461746573</key>
+	<string>build ini tidak dapat memeriksa sendiri pembaruan. unduh versi terbaru dari ⁨%1$@⁩.</string>
+	<key>m6d61636f732e757064617465732e757064617465636865636b736172656e7472756e6e696e6772696768746e6f77</key>
+	<string>pemeriksaan pembaruan sedang tidak berjalan saat ini</string>
+	<key>m6d61636f732e757064617465732e75706461746573617265756e617661696c61626c65696e746869736275696c64</key>
+	<string>pembaruan tidak tersedia di build ini</string>
+	<key>m6d61636f732e757064617465732e75706461746573756e617661696c61626c65</key>
+	<string>pembaruan tidak tersedia</string>
+	<key>m6d61636f732e757064617465732e76657273696f6e6973617661696c61626c65</key>
+	<string>versi ⁨%1$@⁩ tersedia</string>
+	<key>m6d61636f732e757064617465732e77616974696e67666f7274686575706461746572746f66696e697368</key>
+	<string>menunggu pembaru selesai</string>
+	<key>m6d61636f732e757064617465732e7765636f756c646e74636865636b72696768746e6f77</key>
+	<string>kami tidak dapat memeriksa saat ini.</string>
+	<key>m6d61636f732e757064617465732e7765636f756c646e74636865636b72696768746e6f7776657273696f6e</key>
+	<string>kami tidak dapat memeriksa saat ini. versi ⁨%1$@⁩ ditemukan sebelumnya.</string>
+	<key>m6d61636f732e757064617465732e77696c6c6c6574796f756b6e6f777768656e746865757064617465</key>
+	<string>⁨%1$@⁩ akan memberi tahu Anda saat pembaruan siap diinstal.</string>
+	<key>m6d61636f732e75706461746573636f70792e616e7570646174656861736265656e7265616479666f726166657764617973726573746172747468656170706e</key>
+	<string>pembaruan sudah siap selama beberapa hari. mulai ulang aplikasi ⁨%1$@⁩ sekarang untuk menginstalnya, atau pilih nanti. ⁨%2$@⁩</string>
+	<key>m6d61636f732e75706461746573636f70792e6465666572726564757064617465</key>
+	<string>pembaruan yang ditunda</string>
+	<key>m6d61636f732e75706461746573636f70792e646566657272656475706461746532</key>
+	<string>pembaruan yang ditunda ⁨%1$@⁩</string>
+	<key>m6d61636f732e75706461746573636f70792e696e74616b6577696c6c70617573657768696c65746865736f6c73746f6e656170707265737461727473</key>
+	<string>penerimaan akan dijeda selama aplikasi solstone dimulai ulang.</string>
+	<key>m6d61636f732e75706461746573636f70792e697377616974696e67746f696e7374616c6c</key>
+	<string>⁨%1$@⁩ ⁨%2$@⁩ menunggu untuk diinstal</string>
+	<key>m6d61636f732e75706461746573636f70792e6a6f75726e616c756e617661696c61626c657768696c656170707265737461727473</key>
+	<string>jurnal Anda tidak akan tersedia selama aplikasi ⁨%1$@⁩ dimulai ulang.</string>
+	<key>m6d61636f732e75706461746573636f70792e6c61746572</key>
+	<string>nanti</string>
+	<key>m6d61636f732e75706461746573746162766965772e756e6b6e6f776e</key>
+	<string>tidak diketahui</string>
+</dict>
+</plist>

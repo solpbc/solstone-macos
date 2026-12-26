@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>solstone</string>
+	<key>CFBundleName</key>
+	<string>solstone</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>aplikasi solstone membaca catatan Anda dari Catatan (Apple) di mac ini saat Anda mengimpornya, dan semuanya masuk ke jurnal Anda.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>aplikasi solstone menerima tangkapan layar di Desktop saat Anda mengaktifkan tangkapan layar, atau catatan dan file dari folder yang Anda pilih, atau memeriksa Desktop untuk mencari ekspor saat Anda memintanya, dan hanya yang Anda pilih yang masuk ke jurnal Anda.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>aplikasi solstone mencari ekspor yang Anda minta untuk diperiksa di Dokumen, atau menerima catatan, tangkapan layar, atau file dari folder yang Anda pilih, dan hanya yang Anda pilih yang masuk ke jurnal Anda.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>aplikasi solstone mencari ekspor yang Anda minta untuk diperiksa di Unduhan, atau menerima catatan, tangkapan layar, atau file dari folder yang Anda pilih, dan hanya yang Anda pilih yang masuk ke jurnal Anda.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 sol pbc. hak cipta dilindungi undang-undang.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>aplikasi solstone membaca detail foto di perpustakaan Anda dan menerima salinan kecil hanya dari foto yang dipilih jurnal Anda, lalu menambahkannya ke jurnal Anda. tidak ada apa pun di perpustakaan Anda yang diubah, dan foto tersembunyi tidak pernah dibaca.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.</string>
+	<key>NSSystemAudioRecordingUsageDescription</key>
+	<string>aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.</string>
+</dict>
+</plist>

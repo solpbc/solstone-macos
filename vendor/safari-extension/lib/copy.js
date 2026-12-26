@@ -159,7 +159,9 @@
 
   function addHelp(brand) {
     if (MOBILE) return t("browser.extension.addingsitecoversevery");
-    return `${ADD_HELP} ${t("browser.copy.addhelpjoined", {browser: brandKey(brand)})}`;
+    const { locale } = globalThis.SolstoneI18n;
+    const gap = locale === "ja" || locale === "zh-Hans" ? "" : " ";
+    return `${ADD_HELP}${gap}${t("browser.copy.addhelpjoined", {browser: brandKey(brand)})}`;
   }
 
   function leftOutSummary(n) {

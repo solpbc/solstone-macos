@@ -34,6 +34,12 @@
             "value": "कोई जवाब नहीं: ⁨%1$@⁩"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tidak ada jawaban: ⁨%1$@⁩"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -102,6 +108,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "स्थिति ⁨%1$@⁩: ⁨%2$@⁩"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "status ⁨%1$@⁩: ⁨%2$@⁩"
           }
         },
         "it": {
@@ -174,6 +186,12 @@
             "value": "जवाब में इस्तेमाल करने लायक लिंक नहीं था"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jawaban tidak berisi tautan yang dapat digunakan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -242,6 +260,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कोई वजह नहीं दी गई"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tidak ada alasan yang diberikan"
           }
         },
         "it": {

@@ -25,6 +25,8 @@
         --bad-wash: #f8e9e6;
       }
       [hidden] { display: none !important; }
+      /* Korean is written with spaces, so a line ends at one and never inside a word. */
+      :root:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
       body {
         width: 300px;
         max-height: 600px;
@@ -142,8 +144,8 @@
       .page-state.ok { color: var(--success-ink); }
       .page-state.bad { color: var(--bad); }
       .page-note { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
-      .pact { display: flex; gap: 8px; margin-top: 9px; }
-      .pact button { flex: 1 1 0; min-width: 0; }
+      .pact { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+      .pact button { flex: 1 1 0; min-width: min-content; }
       .site-count {
         display: flex;
         justify-content: space-between;

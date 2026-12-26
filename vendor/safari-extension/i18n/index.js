@@ -101,12 +101,19 @@
     return SOURCE_LOCALE;
   }
   const locale = resolveLocale();
+  // Korean joins its endings and units to the word before them ("5개월"), and Chrome
+  // starts a new line at an isolation mark, which splits that word. Text with
+  // right-to-left letters keeps the marks, to keep its order.
+  function joinKorean(text) {
+    return /[\u0590-\u08ff\ufb1d-\ufdcf\ufdf0-\ufdff\ufe70-\ufefc]/.test(text) ? text : text.replace(/[\u2068\u2069]/g, "");
+  }
   function t(id, input = {}) {
     const args = { ...input };
     const selector = contracts[id]?.selector?.name;
     if (selector === "place" && typeof args.place === "string") args.place = args.place.replace(/^this /, "");
     if (selector === "browser" && typeof args.browser === "string") args.browser = args.browser.toLowerCase();
-    return api.render(locale, id, Object.entries(args), { useIsolating: locale !== SOURCE_LOCALE });
+    const text = api.render(locale, id, Object.entries(args), { useIsolating: locale !== SOURCE_LOCALE });
+    return locale === "ko" ? joinKorean(text) : text;
   }
   function localize(root = document) {
     if (locale !== SOURCE_LOCALE && root?.documentElement) root.documentElement.lang = locale;

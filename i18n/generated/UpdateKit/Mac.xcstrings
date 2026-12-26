@@ -34,6 +34,12 @@
             "value": "solstone"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -99,6 +105,12 @@
           }
         },
         "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone.app"
@@ -174,6 +186,12 @@
             "value": "अपडेट की जाँच विफल"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pemeriksaan pembaruan gagal"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -242,6 +260,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अभी-अभी"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "baru saja"
           }
         },
         "it": {
@@ -314,6 +338,12 @@
             "value": "फिर जाँचें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "periksa lagi"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -382,6 +412,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "फिर कोशिश करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "coba lagi"
           }
         },
         "it": {
@@ -454,6 +490,12 @@
             "value": "अपडेट"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pembaruan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -522,6 +564,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "रद्द करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "batal"
           }
         },
         "it": {
@@ -594,6 +642,12 @@
             "value": "अपने आप अपडेट"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pembaruan otomatis"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -662,6 +716,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपडेट अपने आप जाँचें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "periksa pembaruan secara otomatis"
           }
         },
         "it": {
@@ -734,6 +794,12 @@
             "value": "अभी जाँचें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "periksa sekarang"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -802,6 +868,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "बंद करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tutup"
           }
         },
         "it": {
@@ -874,6 +946,12 @@
             "value": "डाउनलोड करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unduh"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -942,6 +1020,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "बैकग्राउंड में अपडेट डाउनलोड करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unduh pembaruan di latar belakang"
           }
         },
         "it": {
@@ -1014,6 +1098,12 @@
             "value": "हर दिन"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "setiap hari"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1082,6 +1172,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "हर महीने"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "setiap bulan"
           }
         },
         "it": {
@@ -1154,6 +1250,12 @@
             "value": "हर हफ़्ते"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "setiap minggu"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1222,6 +1324,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कितनी बार"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seberapa sering"
           }
         },
         "it": {
@@ -1294,6 +1402,12 @@
             "value": "अपडेट के लिए कभी जाँच नहीं हुई"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "belum pernah memeriksa pembaruan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1362,6 +1476,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "पूरे नोट ऑनलाइन पढ़ें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "baca catatan lengkap secara online"
           }
         },
         "it": {
@@ -1434,6 +1554,12 @@
             "value": "नया क्या है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yang baru"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1502,6 +1628,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "जाँच जारी है…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "memeriksa…"
           }
         },
         "it": {
@@ -1574,6 +1706,12 @@
             "value": "अपडेट करने वाला घटक शुरू नहीं हो सका।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pembaru tidak dapat dimulai."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1642,6 +1780,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपडेट सिस्टम तैयार नहीं हो सका।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sistem pembaruan tidak dapat disiapkan."
           }
         },
         "it": {
@@ -1714,6 +1858,12 @@
             "value": "डाउनलोड पहले से जारी है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unduhan sudah berlangsung"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1782,6 +1932,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "डाउनलोड पूरा हो रहा है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unduhan sedang diselesaikan"
           }
         },
         "it": {
@@ -1854,6 +2010,12 @@
             "value": "इंस्टॉलर को सौंपने की प्रक्रिया पहले से जारी है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "transfer instalasi sudah berlangsung"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1922,6 +2084,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपडेट से पहले एक विकल्प चुनना है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pembaruan memerlukan pilihan terlebih dahulu"
           }
         },
         "it": {
@@ -1994,6 +2162,12 @@
             "value": "अपने आप होने वाली जाँच बंद है। आप अब भी खुद जाँच सकते हैं।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pemeriksaan otomatis nonaktif. Anda tetap dapat memeriksa secara manual."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2062,6 +2236,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपडेट की जाँच जारी है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "memeriksa pembaruan"
           }
         },
         "it": {
@@ -2134,6 +2314,12 @@
             "value": "### जोड़ा गया\n- अब स्क्रीन का विश्लेषण पूरी तरह अपने Apple Silicon Mac पर चला सकते हैं। सेटिंग में डिवाइस पर चलाने का विकल्प चुनें। काम यहीं होता है और उन फ़्रेम की कोई जानकारी क्लाउड प्रदाता को नहीं जाती। इसे अपनी मर्ज़ी से चालू करें। अभी यह सिर्फ़ दृश्य विश्लेषण के लिए है और Mac में कम से कम 16 GB मेमोरी चाहिए। पहली बार चालू करने पर मॉडल एक बार डाउनलोड होता है।\n- अब मेनू बार बताता है कि आपके जर्नल पर कब ध्यान देने की ज़रूरत है और फिर शुरू करने या सेटअप के लिए सेटिंग खोलता है।\n- अब कुछ अलग से इंस्टॉल किए बिना अपने Anthropic या OpenAI खाते से solstone चला सकते हैं। सेटिंग में प्रदाता चालू करें और अपनी कुंजी पेस्ट करें। solstone ज़रूरी चीज़ें अपने आप इंस्टॉल करता है।\n\n### बदलाव\n- टाइमलाइन का दृश्य फिर बनाया गया है। यह किसी भी विंडो की चौड़ाई में फ़िट होता है। हर प्रविष्टि कहाँ से आई, यह उस दिन के लिंक के साथ दिखता है। नए दिनों का सार बनते ही दृश्य वहीं अपडेट हो जाता है।\n- लंबी काम की सूचियाँ जल्दी लोड होती हैं। solstone अब पूरी सूची एक साथ दिखाने की जगह पहले हिस्से के साथ \"और दिखाएँ\" का विकल्प देता है।\n- फ़ोन की जोड़ी बनाना ज़्यादा भरोसेमंद है और अब मेनू में \"रुका है - 8 मिनट बाकी\" दिखता है, ताकि solstone के फिर शुरू होने तक बचा समय साफ़ पता चले।\n\n### सुधार\n- आपके जर्नल के जो वीडियो और ऑडियो पहले नहीं चलते थे, अब सही चलते हैं। जो इक्का-दुक्का फ़ाइल अब भी नहीं चलती, उसके लिए साफ़ संदेश दिखता है।\n- तेज़ी से लगातार बोली जाने पर बातचीत को टेक्स्ट में बदलना पहले पूरी तरह विफल हो सकता था। अब यह अपने आप फिर चलने लगता है और जिन खंडों में यह विफल हुआ, वे चुपचाप गायब होने के बजाय दिखते हैं।\n- नए सिरे से शुरू करने पर कभी-कभी पेज लोड होते हुए अटक जाते थे और 1.2.1 में रुकी और त्रुटि वाली स्थितियों के मेनू बार आइकन से सूरज गायब था। दोनों ठीक किए गए हैं और अंदरूनी स्थिरता भी सुधारी गई है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### Ditambahkan\n- kini Anda dapat menjalankan analisis layar sepenuhnya di Mac Apple Silicon Anda sendiri. pilih opsi di perangkat pada pengaturan, dan pekerjaan tersebut berjalan secara lokal tanpa apa pun dari gambar tersebut dikirim ke penyedia cloud. fitur ini opsional, saat ini hanya untuk analisis visual, dan memerlukan Mac dengan memori minimal 16 GB. unduhan model satu kali dilakukan saat pertama kali Anda mengaktifkannya.\n- bilah menu kini memberi tahu Anda saat jurnal Anda perlu perhatian dan membuka pengaturan untuk mulai ulang atau penyiapan.\n- kini Anda dapat menjalankan solstone dengan akun Anthropic atau OpenAI tanpa menginstal apa pun secara terpisah. aktifkan penyedia di pengaturan dan tempel kunci Anda, lalu solstone akan menginstal sendiri apa yang dibutuhkannya.\n\n### Diubah\n- tampilan linimasa dibangun ulang. tampilannya menyesuaikan lebar jendela apa pun, menunjukkan asal setiap entri dengan tautan ke hari tersebut, dan diperbarui di tempatnya saat hari baru direkap.\n- daftar tugas panjang dimuat lebih cepat. solstone kini menampilkan layar pertama yang terfokus dengan kontrol \"tampilkan lebih banyak\", bukan merender seluruh daftar di awal.\n- pemasangan ponsel lebih andal, dan status dijeda di menu kini berbunyi \"dijeda - tersisa 8 mnt\" agar sisa waktu jeda jelas saat solstone dilanjutkan.\n\n### Diperbaiki\n- video dan audio di jurnal Anda yang sebelumnya tidak dapat diputar kini diputar dengan benar, dengan pesan lebih jelas pada file langka yang masih tidak dapat diputar.\n- saat transkripsi menemui bagian ucapan yang padat, prosesnya dapat gagal sepenuhnya; kini pulih sendiri, dan segmen yang gagal ditampilkan alih-alih hilang diam-diam.\n- halaman sesekali macet memuat saat aplikasi baru dijalankan, dan ikon bilah menu untuk status dijeda dan kesalahan sempat kehilangan gambar mataharinya di 1.2.1. keduanya sudah diselesaikan, bersamaan dengan peningkatan stabilitas internal."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2202,6 +2388,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "डीबग की स्थिति"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "status debug"
           }
         },
         "it": {
@@ -2274,6 +2466,12 @@
             "value": "रुका है, जर्नल के सेटअप के बाद जारी रहेगा।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ditunda, akan dilanjutkan setelah penyiapan jurnal."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2342,6 +2540,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "रुका है, आपका जर्नल तैयार होने पर जारी रहेगा।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ditunda, akan dilanjutkan setelah jurnal Anda siap."
           }
         },
         "it": {
@@ -2414,6 +2618,12 @@
             "value": "डाउनलोड पूरा, ⁨%1$@⁩।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unduhan selesai, ⁨%1$@⁩."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2482,6 +2692,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ डाउनलोड हो गया।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ diunduh."
           }
         },
         "it": {
@@ -2554,6 +2770,12 @@
             "value": "⁨%1$@⁩ डाउनलोड हो रहा है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mengunduh ⁨%1$@⁩"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2622,6 +2844,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "बैकग्राउंड में अपडेट डाउनलोड हो रहा है…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mengunduh pembaruan di latar belakang…"
           }
         },
         "it": {
@@ -2694,6 +2922,12 @@
             "value": "⁨%1$@⁩ बैकग्राउंड में डाउनलोड हो रहा है…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mengunduh ⁨%1$@⁩ di latar belakang…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2762,6 +2996,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपने आप जाँच चालू करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aktifkan pemeriksaan otomatis"
           }
         },
         "it": {
@@ -2834,6 +3074,12 @@
             "value": "आखिरी चरण जारी है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "memfinalisasi"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2902,6 +3148,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ का आखिरी चरण बैकग्राउंड में है…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "menyelesaikan ⁨%1$@⁩ di latar belakang…"
           }
         },
         "it": {
@@ -2974,6 +3226,12 @@
             "value": "बैकग्राउंड में आखिरी चरण जारी है…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "menyelesaikannya di latar belakang…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3042,6 +3300,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इंस्टॉल करें और ⁨%1$@⁩ फिर शुरू करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "instal dan mulai ulang ⁨%1$@⁩"
           }
         },
         "it": {
@@ -3114,6 +3378,12 @@
             "value": "⁨%1$@⁩ इंस्टॉल हो रहा है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "menginstal ⁨%1$@⁩"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3182,6 +3452,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ इंस्टॉलर को काम सौंप रहा है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ sedang mentransfer proses ke penginstal."
           }
         },
         "it": {
@@ -3254,6 +3530,12 @@
             "value": "⁨%1$@⁩ ⁨%2$@⁩ डाउनलोड के लिए तैयार है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ siap diunduh."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3322,6 +3604,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩ तैयार है, जब चाहें आगे बढ़ें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ siap kapan pun Anda siap"
           }
         },
         "it": {
@@ -3394,6 +3682,12 @@
             "value": "अगली बार ⁨%1$@⁩ बंद करके फिर खोलने पर यह अपडेट लग जाएगा।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "akan diterapkan saat Anda berikutnya menutup dan membuka ulang ⁨%1$@⁩."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3462,6 +3756,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आखिरी जाँच ⁨%1$@⁩"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terakhir diperiksa ⁨%1$@⁩"
           }
         },
         "it": {
@@ -3534,6 +3834,12 @@
             "value": "आखिरी जाँच ⁨%1$@⁩ · जाँच विफल"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terakhir diperiksa ⁨%1$@⁩ · pemeriksaan gagal"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3602,6 +3908,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आखिरी जाँच ⁨%1$@⁩ · कोई अपडेट नहीं मिला"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terakhir diperiksa ⁨%1$@⁩ · tidak ada pembaruan ditemukan"
           }
         },
         "it": {
@@ -3674,6 +3986,12 @@
             "value": "आखिरी जाँच ⁨%1$@⁩ · वर्शन ⁨%2$@⁩ मिला"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terakhir diperiksa ⁨%1$@⁩ · versi ⁨%2$@⁩ ditemukan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3742,6 +4060,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आखिरी जाँच ⁨%1$@⁩ · वर्शन ⁨%2$@⁩ इंस्टॉल करने के लिए तैयार"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terakhir diperiksa ⁨%1$@⁩ · versi ⁨%2$@⁩ siap diinstal"
           }
         },
         "it": {
@@ -3814,6 +4138,12 @@
             "value": "सबसे नया वर्शन अभी ढूँढा जा रहा है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mencari versi terbaru sekarang."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3882,6 +4212,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपडेट की जाँच updates.solstone.app से हस्ताक्षरित अपडेट फ़ाइलें मँगाती है और किसी भी वेबसाइट पर जाने की तरह सामान्य सर्वर लॉग छोड़ती है। इस्तेमाल का कोई डेटा नहीं भेजा जाता।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pemeriksaan pembaruan mengambil file pembaruan bertanda tangan dari updates.solstone.app dan meninggalkan log server biasa, seperti saat mengunjungi situs web mana pun. tidak ada data penggunaan yang dikirim."
           }
         },
         "it": {
@@ -3954,6 +4290,12 @@
             "value": "⁨%2$@⁩ में से ⁨%1$@⁩ डाउनलोड हो गया।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ dari ⁨%2$@⁩ diunduh."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4022,6 +4364,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "डाउनलोड हुआ अपडेट तैयार हो रहा है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "menyiapkan pembaruan yang diunduh"
           }
         },
         "it": {
@@ -4094,6 +4442,12 @@
             "value": "⁨%1$@⁩ इंस्टॉल करने के लिए तैयार"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "siap menginstal ⁨%1$@⁩"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4162,6 +4516,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "v⁨%1$@⁩ इंस्टॉल करने के लिए तैयार"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "siap menginstal v⁨%1$@⁩"
           }
         },
         "it": {
@@ -4234,6 +4594,12 @@
             "value": "इंस्टॉल करने के लिए ⁨%1$@⁩ फिर शुरू करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mulai ulang ⁨%1$@⁩ untuk menginstalnya"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4302,6 +4668,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "फिर कोशिश जारी है…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mencoba lagi…"
           }
         },
         "it": {
@@ -4374,6 +4746,12 @@
             "value": "अपडेट डाउनलोड हो चुका है और आपके आगे बढ़ने के लिए तैयार है। ⁨%1$@⁩"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pembaruan sudah diunduh dan siap kapan pun Anda siap. ⁨%1$@⁩"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4442,6 +4820,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपडेट डाउनलोड हो चुका है और ⁨%1$@⁩ फिर खुलने पर इंस्टॉल होगा। ⁨%2$@⁩"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pembaruan sudah diunduh dan akan diinstal saat ⁨%1$@⁩ dibuka ulang. ⁨%2$@⁩"
           }
         },
         "it": {
@@ -4514,6 +4898,12 @@
             "value": "यह बिल्ड अपने आप अपडेट की जाँच नहीं कर सकता। ⁨%1$@⁩ से सबसे नया वर्शन डाउनलोड करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "build ini tidak dapat memeriksa sendiri pembaruan. unduh versi terbaru dari ⁨%1$@⁩."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4582,6 +4972,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपडेट की जाँच अभी नहीं चल रही है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pemeriksaan pembaruan sedang tidak berjalan saat ini"
           }
         },
         "it": {
@@ -4654,6 +5050,12 @@
             "value": "इस बिल्ड में अपडेट उपलब्ध नहीं हैं"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pembaruan tidak tersedia di build ini"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4722,6 +5124,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपडेट उपलब्ध नहीं हैं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pembaruan tidak tersedia"
           }
         },
         "it": {
@@ -4794,6 +5202,12 @@
             "value": "वर्शन ⁨%1$@⁩ उपलब्ध है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "versi ⁨%1$@⁩ tersedia"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4862,6 +5276,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपडेट करने वाले घटक के पूरा होने की प्रतीक्षा है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "menunggu pembaru selesai"
           }
         },
         "it": {
@@ -4934,6 +5354,12 @@
             "value": "अभी जाँच नहीं हो सकी।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kami tidak dapat memeriksa saat ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5002,6 +5428,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अभी जाँच नहीं हो सकी। वर्शन ⁨%1$@⁩ पहले मिला था।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kami tidak dapat memeriksa saat ini. versi ⁨%1$@⁩ ditemukan sebelumnya."
           }
         },
         "it": {
@@ -5074,6 +5506,12 @@
             "value": "अपडेट इंस्टॉल करने के लिए तैयार होने पर ⁨%1$@⁩ आपको बताएगा।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ akan memberi tahu Anda saat pembaruan siap diinstal."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5142,6 +5580,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपडेट कुछ दिनों से तैयार है। इंस्टॉल करने के लिए अभी ⁨%1$@⁩ ऐप फिर शुरू करें या \"बाद में\" चुनें। ⁨%2$@⁩"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pembaruan sudah siap selama beberapa hari. mulai ulang aplikasi ⁨%1$@⁩ sekarang untuk menginstalnya, atau pilih nanti. ⁨%2$@⁩"
           }
         },
         "it": {
@@ -5214,6 +5658,12 @@
             "value": "टाला गया अपडेट"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pembaruan yang ditunda"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5282,6 +5732,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "टाला गया अपडेट ⁨%1$@⁩"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pembaruan yang ditunda ⁨%1$@⁩"
           }
         },
         "it": {
@@ -5354,6 +5810,12 @@
             "value": "solstone ऐप के फिर शुरू होते समय डेटा लेना रुकेगा।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "penerimaan akan dijeda selama aplikasi solstone dimulai ulang."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5422,6 +5884,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩ इंस्टॉल होने की प्रतीक्षा में है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ menunggu untuk diinstal"
           }
         },
         "it": {
@@ -5494,6 +5962,12 @@
             "value": "⁨%1$@⁩ ऐप रीस्टार्ट होते समय आपका जर्नल उपलब्ध नहीं रहेगा।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jurnal Anda tidak akan tersedia selama aplikasi ⁨%1$@⁩ dimulai ulang."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5564,6 +6038,12 @@
             "value": "बाद में"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nanti"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5632,6 +6112,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "मालूम नहीं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tidak diketahui"
           }
         },
         "it": {

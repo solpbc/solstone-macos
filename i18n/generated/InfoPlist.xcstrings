@@ -34,6 +34,12 @@
             "value": "solstone"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -99,6 +105,12 @@
           }
         },
         "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone"
@@ -174,6 +186,12 @@
             "value": "आप solstone ऐप के साथ जो साझा करें, ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -242,6 +260,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आप solstone ऐप के साथ जो साझा करें, ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda."
           }
         },
         "it": {
@@ -314,6 +338,12 @@
             "value": "आप solstone ऐप के साथ जो साझा करें, ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -382,6 +412,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आप solstone ऐप के साथ जो साझा करें, ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda."
           }
         },
         "it": {
@@ -454,6 +490,12 @@
             "value": "© 2026 sol pbc। सभी अधिकार सुरक्षित हैं।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc. hak cipta dilindungi undang-undang."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -522,6 +564,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "जब आप इस Mac पर Apple Notes से अपने नोट इंपोर्ट करते हैं, तो solstone ऐप उन्हें पढ़ता है और वह सब आपके जर्नल में जाता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aplikasi solstone membaca catatan Anda dari Catatan (Apple) di mac ini saat Anda mengimpornya, dan semuanya masuk ke jurnal Anda."
           }
         },
         "it": {
@@ -594,6 +642,12 @@
             "value": "solstone ऐप आपकी लाइब्रेरी की फ़ोटो का विवरण पढ़ता है, सिर्फ़ उन्हीं फ़ोटो की छोटी कॉपियाँ लेता है जिन्हें आपका जर्नल चुनता है, और उन्हें आपके जर्नल में जोड़ता है। आपकी लाइब्रेरी में कुछ नहीं बदलता, और छिपी फ़ोटो कभी नहीं पढ़ी जातीं।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aplikasi solstone membaca detail foto di perpustakaan Anda dan menerima salinan kecil hanya dari foto yang dipilih jurnal Anda, lalu menambahkannya ke jurnal Anda. tidak ada apa pun di perpustakaan Anda yang diubah, dan foto tersembunyi tidak pernah dibaca."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -662,6 +716,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "solstone ऐप आपके कहने पर Downloads में एक्सपोर्ट जाँचता है, या आपके चुने फ़ोल्डरों से नोट्स, स्क्रीनशॉट या फ़ाइलें लेता है, और केवल वही आपके जर्नल में जाता है जो आप चुनते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aplikasi solstone mencari ekspor yang Anda minta untuk diperiksa di Unduhan, atau menerima catatan, tangkapan layar, atau file dari folder yang Anda pilih, dan hanya yang Anda pilih yang masuk ke jurnal Anda."
           }
         },
         "it": {
@@ -734,6 +794,12 @@
             "value": "solstone ऐप आपके कहने पर Documents में एक्सपोर्ट जाँचता है, या आपके चुने फ़ोल्डरों से नोट्स, स्क्रीनशॉट या फ़ाइलें लेता है, और केवल वही आपके जर्नल में जाता है जो आप चुनते हैं।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aplikasi solstone mencari ekspor yang Anda minta untuk diperiksa di Dokumen, atau menerima catatan, tangkapan layar, atau file dari folder yang Anda pilih, dan hanya yang Anda pilih yang masuk ke jurnal Anda."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -802,6 +868,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "जब आप स्क्रीनशॉट चालू करते हैं तो solstone ऐप Desktop से स्क्रीनशॉट लेता है, या आपके चुने फ़ोल्डरों से नोट्स व फ़ाइलें लेता है, या आपके कहने पर Desktop में एक्सपोर्ट जाँचता है, और केवल वही आपके जर्नल में जाता है जो आप चुनते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aplikasi solstone menerima tangkapan layar di Desktop saat Anda mengaktifkan tangkapan layar, atau catatan dan file dari folder yang Anda pilih, atau memeriksa Desktop untuk mencari ekspor saat Anda memintanya, dan hanya yang Anda pilih yang masuk ke jurnal Anda."
           }
         },
         "it": {

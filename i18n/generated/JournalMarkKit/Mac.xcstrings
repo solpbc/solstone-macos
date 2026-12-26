@@ -34,6 +34,12 @@
             "value": "यह आपका जर्नल है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ini jurnal Anda"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -102,6 +108,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "निशान"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tanda"
           }
         },
         "it": {
@@ -174,6 +186,12 @@
             "value": "नहीं"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tidak"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -242,6 +260,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "दिखाया गया"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diberikan"
           }
         },
         "it": {
@@ -314,6 +338,12 @@
             "value": "उपलब्ध नहीं"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tidak tersedia"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -382,6 +412,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपका · जर्नल"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jurnal · Anda"
           }
         },
         "it": {
@@ -454,6 +490,12 @@
             "value": "आपका जर्नल, निशान अभी पढ़ा नहीं गया"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jurnal Anda, tanda belum dibaca"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -522,6 +564,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपका जर्नल, सेटअप अभी बाकी है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jurnal Anda, belum disiapkan"
           }
         },
         "it": {
@@ -594,6 +642,12 @@
             "value": "आपके जर्नल का निशान, अभी उपलब्ध नहीं"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tanda jurnal Anda, tidak tersedia saat ini"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -662,6 +716,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "पहचान नहीं दिखाई गई"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tidak ada identitas yang diberikan"
           }
         },
         "it": {

@@ -68,6 +68,8 @@ struct SteadyStateHotspotsPerformanceTests {
                 #expect(monthDayWords(targetDate, now: now, calendar: cal, language: lang) == expected)
             }
         }
+        // Indonesian month names keep their capital.
+        #expect(monthDayWords(sameYearDate, now: now, calendar: Calendar(identifier: .gregorian), language: "id").contains("Mei"))
 
         // 4. UpdatesCopy.byteProgress against uncached ByteCountFormatter in Locale.current.
         let copy = UpdatesCopy(provider: .solstone)
