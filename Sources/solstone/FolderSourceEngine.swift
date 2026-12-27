@@ -248,8 +248,8 @@ actor FolderSourceEngine {
                 files[change.relPath]?.pendingRevisionHash = change.contentHash
             }
             for path in found {
-                let sent = files[path]?.lastSentHash
-                files[path]?.contentHash = sent
+                // With no hash to match, the look goes by what was sent: an edit undone since ends its hour.
+                files[path]?.contentHash = nil
                 files[path]?.modifiedMs = 0
                 // To the look, a copy the app downloaded has just arrived. It is released if nothing goes.
                 if files[path]?.fetchedFromCloud == true { cloudRequested = (cloudRequested ?? []) + [path] }
@@ -2993,7 +2993,10 @@ actor FolderSourceEngine {
                 continue
             }
             // Changed since: the look that reads its new bytes starts the hour again.
-            if let file = files[relPath], file.sizeBytes != tracked.sizeBytes || file.modifiedMs != tracked.modifiedMs {
+            if let file = files[relPath] {
+                if file.sizeBytes != tracked.sizeBytes || file.modifiedMs != tracked.modifiedMs { continue }
+            } else if tracked.modifiedMs == 0 {
+                // Still to be read, in a folder that couldn't be listed.
                 continue
             }
             let absPath = (rootPath as NSString).appendingPathComponent(relPath)

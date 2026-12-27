@@ -1538,6 +1538,76 @@ struct FolderNoteChangesTests {
         #expect(await takeKinds(f) == [])
     }
 
+    /// When the list arrives the edit is still in its hour, or already queued to go.
+    @Test(arguments: [5.0, 70.0])
+    func anEditUndoneBeforeTheListArrivesLeavesNothingWaiting(listAfterMinutes minutes: Double) async throws {
+        let f = try await NoteFolder("A")
+        try await f.save("long.txt", longDocument)
+        #expect(await takeKinds(f) == ["documents: added long.txt: \(sha256(longDocument))"])
+        let saved = f.now
+        try await f.save("long.txt", longDocument + "The end.\n")
+        f.now = saved + minutes * 60
+        await f.look()
+
+        try f.write("long.txt", longDocument, at: f.now)
+        await f.engine.setSupportedList(withChats)
+        await f.look()
+        f.now += 3_600
+        await f.look()
+        #expect(try folderPending(f.saved()).isEmpty)
+        #expect(await takeKinds(f) == [])
+    }
+
+    enum Trouble: CaseIterable { case unreadable, inAFolderThatCantBeListed, renamed }
+
+    @Test(arguments: Trouble.allCases)
+    func aLongChatInTroubleWhenTheListArrivesDoesntGoAsADocument(trouble: Trouble) async throws {
+        let f = try await NoteFolder("A")
+        let files = FileManager.default
+        try files.createDirectory(at: f.url("Sub"), withIntermediateDirectories: false)
+        await f.engine.setSupportedList(withChats)
+        try await f.save("Sub/old.txt", longChat)
+        #expect(await takeKinds(f) == ["transcripts: added Sub/old.txt: \(sha256(longChat))"])
+        // As after the app is opened again with no connection.
+        await f.engine.setSupportedList(.defaults)
+        let saved = f.now
+        let edited = longChat + "User: thanks\n"
+        try f.write("Sub/old.txt", edited, at: saved)
+        try await f.save("Sub/new.txt", longChat)
+
+        switch trouble {
+        case .unreadable:
+            for name in ["Sub/old.txt", "Sub/new.txt"] { try f.setReadable(false, name) }
+        case .inAFolderThatCantBeListed:
+            try files.setAttributes([.posixPermissions: 0o300], ofItemAtPath: f.url("Sub").path)
+        case .renamed:
+            try f.rename("Sub/old.txt", "Sub/old 2.txt")
+            try f.rename("Sub/new.txt", "Sub/new 2.txt")
+        }
+        await f.engine.setSupportedList(withChats)
+        await f.look()
+        f.now = saved + 3_600
+        await f.look()
+        var sent = await takeKinds(f)
+        guard trouble != .renamed else {
+            #expect(sent.sorted() == [
+                "details: renamed Sub/old.txt -> Sub/old 2.txt",
+                "transcripts: added Sub/new 2.txt: \(sha256(longChat))",
+                "transcripts: revised Sub/old 2.txt: \(sha256(edited))",
+            ])
+            return
+        }
+        #expect(sent == [])
+
+        try files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: f.url("Sub").path)
+        for name in ["Sub/old.txt", "Sub/new.txt"] { try f.setReadable(true, name) }
+        await f.look()
+        sent = await takeKinds(f)
+        #expect(sent.sorted() == [
+            "transcripts: added Sub/new.txt: \(sha256(longChat))", "transcripts: revised Sub/old.txt: \(sha256(edited))",
+        ])
+    }
+
     @Test(arguments: [true, false])
     func aLongTextThatIsntAChatStillGoesOnceAsADocument(isNew: Bool) async throws {
         let f = try await NoteFolder("A")
