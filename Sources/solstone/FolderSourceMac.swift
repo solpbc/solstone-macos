@@ -24,6 +24,8 @@ struct FolderScannedFile: Equatable, Sendable {
     /// True when the file's bytes are only in cloud storage (`SF_DATALESS`):
     /// name, size and dates are real, and nothing may read bytes without downloading first.
     var isPlaceholder: Bool = false
+    var photoBirth: FolderPhotoBirth? = nil
+    var onMount = false
 }
 
 /// Output of one non-hydrating recursive folder walk.
@@ -42,6 +44,7 @@ struct FolderWalkResult: Equatable, Sendable {
     /// Relative paths of legacy `.icloud` stubs or in-progress downloads.
     /// Tracked entries matching these paths must not be treated as deleted.
     var deferredPaths: Set<String> = []
+    var mountedDirectories: [String: UInt64] = [:]
     /// Relative directory prefixes (without trailing slash) that were unreadable or failed to list.
     /// Tracked entries under these prefixes must not be treated as deleted.
     var unreachablePrefixes: [String] = []
@@ -439,6 +442,7 @@ struct FolderSourceMacReader: FolderSystemReading {
         }
 
         var result = FolderWalkResult(status: .ok, complete: true)
+        var photoVolumes = FolderPhotoVolumes(rootDevice: canonicalStat.st_dev)
         var fileStats: [(info: stat, isDataless: Bool)] = []
         var visitedDirs: Set<DirIdentity> = [DirIdentity(dev: canonicalStat.st_dev, ino: canonicalStat.st_ino)]
 
@@ -521,6 +525,7 @@ struct FolderSourceMacReader: FolderSystemReading {
                         }
                         let identity = DirIdentity(dev: targetInfo.st_dev, ino: targetInfo.st_ino)
                         if visitedDirs.insert(identity).inserted {
+                            photoVolumes.directory(relPath, device: identity.dev)
                             descend(dirPath: resolved, relPrefix: relPath)
                         }
                     } else if targetMode == S_IFREG {
@@ -551,6 +556,7 @@ struct FolderSourceMacReader: FolderSystemReading {
                     // without downloading any regular file contents.
                     let identity = DirIdentity(dev: entry.info.st_dev, ino: entry.info.st_ino)
                     if visitedDirs.insert(identity).inserted {
+                        photoVolumes.directory(relPath, device: identity.dev)
                         descend(dirPath: entry.path, relPrefix: relPath)
                     }
                     continue
@@ -572,6 +578,12 @@ struct FolderSourceMacReader: FolderSystemReading {
         }
 
         descend(dirPath: canonicalRoot, relPrefix: "")
+        result.mountedDirectories = photoVolumes.mounts
+        for idx in result.files.indices {
+            let identity = photoVolumes.identify(fileStats[idx].info, path: result.files[idx].absolutePath)
+            result.files[idx].photoBirth = identity.birth
+            result.files[idx].onMount = identity.onMount
+        }
         result.volumes = Set(visitedDirs.map { UInt64($0.dev) })
         // Filter before classification, including PDF and metadata-only
         // delivery. A withheld replacement is not a removal of the old file.

@@ -1638,12 +1638,19 @@ struct FolderPhotosTests {
         #expect(transport.scanStarts.count == 1)
         let stateFile = await engine.photoSyncStateURL(for: fid)
 
-        // 2. H turns off; owner explicitly re-enables while unpaired so `pendingActivate = true`
-        //    is ALREADY durably saved on disk (and `needsWalkBeforeFullScan == false`, `items` unchanged
-        //    so Step 1 walk has `changed == false` and the runner hits Step 2's pre-send spend directly).
+        // 2. Save the reactivation and finish its walk with the same files.
+        // The next write must be the pre-send spend, not the walk checkpoint.
         transport.journalTurnedOff = true
         pairedFlag.isPaired = false
         await source.setPhotoPath(id: fid, enabled: true, includeHistory: true)
+        var pending = FolderPhotoSyncState.fromJSONData(try Data(contentsOf: stateFile))
+        #expect(pending.pendingActivate && pending.needsWalkBeforeFullScan)
+        #expect(pending.items.count == 1)
+        let files = pending.items.values.map {
+            FolderPhotoWalkedFile(relativePath: $0.relPath, inode: $0.inode, sizeBytes: $0.sizeBytes, mtimeMs: $0.mtimeMs)
+        }
+        pending.applyWalkAndProbes(allWalkedFiles: files, photoFiles: files, probeResults: [], completeListing: true)
+        await engine.writePhotoSyncState(pending, folderID: fid)
         let savedBeforeSpend = FolderPhotoSyncState.fromJSONData(try Data(contentsOf: stateFile))
         #expect(savedBeforeSpend.pendingActivate == true)
         #expect(savedBeforeSpend.needsWalkBeforeFullScan == false)

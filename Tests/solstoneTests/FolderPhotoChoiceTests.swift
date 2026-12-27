@@ -330,6 +330,26 @@ struct FolderPhotoChoiceTests {
         #expect(f.journal.photoIDs["later.jpg"]?.count == 1)
     }
 
+    @Test func offlineRenamesKeepOnlyTheOlderPhotosOut() async throws {
+        let f = try await PhotoFolder(["a.jpg", "b.jpg", "edited.jpg", "gone.jpg"])
+        await f.optIn()
+        f.journal.url = nil
+        try f.rename("b.jpg", "c.jpg")
+        try f.rename("a.jpg", "b.jpg")
+        try f.save("a.jpg")
+        try f.rename("edited.jpg", "edited.jpg_original")
+        try f.save("edited.jpg")
+        try FileManager.default.removeItem(at: f.folder.appendingPathComponent("gone.jpg"))
+        await f.tick()
+        f.reopen()
+        try f.rename("edited.jpg", "moved.jpg")
+        try f.save("gone.jpg")
+        f.journal.url = PhotoJournal.address
+        await f.tick()
+        await f.tick()
+        #expect(f.journal.photos == ["a.jpg", "gone.jpg"])
+    }
+
     @Test func aHeldOutNameStaysHeldOut() async throws {
         let f = try await PhotoFolder(["a.jpg", "b.jpg", "edited.jpg"])
         await f.optIn()

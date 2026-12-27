@@ -1226,13 +1226,12 @@ actor FolderSourceEngine {
     /// `isCurrent` is false for a look that began before the choice it would settle.
     private func keepOlderPhotosOut(idx: Int, walk: FolderWalkResult, isCurrent: Bool) -> Bool {
         let folderID = ledger.folders[idx].id
-        guard ledger.folders[idx].sharedPhotoPathActive,
+        guard isCurrent, ledger.folders[idx].sharedPhotoPathActive,
               var state = loadPhotoSyncState(folderID: folderID) else { return false }
         let isOwed = ledger.folders[idx].photoInventoryOwed == true
         let before = state.preOptInExcluded
-        state.followHeldOutRenames(in: walk)
-        if isOwed { state.holdOut(walk) }
-        let isSettled = isOwed && isCurrent && state.sawAllHeldOut(in: walk)
+        state.reconcileHeldOut(walk, inventory: isOwed)
+        let isSettled = isOwed && state.sawAllHeldOut(in: walk)
         guard isSettled || state.preOptInExcluded != before else { return false }
         guard savePhotoSyncState(state, folderID: folderID) else { return false }
         photoStates[folderID] = state
@@ -1932,6 +1931,7 @@ actor FolderSourceEngine {
         var allFailedArrivals: [String: [String]] = [:]
         for target in targets {
             let photoEpoch = photoStateEpoch[target.id]
+            let held = photoStates[target.id]?.preOptInExcluded
             let walk = await walkOffActor(rootPath: target.path, bookmark: target.bookmark)
             guard let idx = ledger.folders.firstIndex(where: { $0.id == target.id }),
                   ledger.folders[idx].path == target.path,
@@ -1951,7 +1951,7 @@ actor FolderSourceEngine {
             let skip = cloudSkipPaths[target.id] ?? []
             let result = scanOne(
                 idx: idx, walk: walk, now: now, nowMs: nowMs, cloudSkipPaths: skip,
-                isPhotoChoiceCurrent: photoStateEpoch[target.id] == photoEpoch
+                isPhotoChoiceCurrent: photoStateEpoch[target.id] == photoEpoch && photoStates[target.id]?.preOptInExcluded == held
             )
             if result.changed { dirty = true }
             allFetchTargets.append(contentsOf: result.fetchTargets)
@@ -1973,6 +1973,7 @@ actor FolderSourceEngine {
         let targetPath = ledger.folders[initialIdx].path
         let targetBookmark = ledger.folders[initialIdx].bookmark
         let photoEpoch = photoStateEpoch[id]
+        let held = photoStates[id]?.preOptInExcluded
         let walk = await walkOffActor(rootPath: targetPath, bookmark: targetBookmark)
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }),
               ledger.folders[idx].path == targetPath,
@@ -1983,7 +1984,7 @@ actor FolderSourceEngine {
         let nowMs = Self.ms(now)
         let result = scanOne(
             idx: idx, walk: walk, now: now, nowMs: nowMs, cloudSkipPaths: cloudSkipPaths,
-            isPhotoChoiceCurrent: photoStateEpoch[id] == photoEpoch
+            isPhotoChoiceCurrent: photoStateEpoch[id] == photoEpoch && photoStates[id]?.preOptInExcluded == held
         )
         if result.changed { save() }
         scheduleCloudReleases(result.immediateReleases)
@@ -4152,34 +4153,23 @@ extension FolderScannedFile {
             inode: inode != 0 ? FolderPhotoInode(device: device, inode: inode) : nil,
             sizeBytes: UInt64(max(0, sizeBytes)),
             mtimeMs: modifiedMs,
-            isPlaceholder: isPlaceholder
+            isPlaceholder: isPlaceholder,
+            birth: photoBirth,
+            onMount: onMount
         )
     }
 }
 
 extension FolderPhotoSyncState {
-    /// Follows held-out files that a listing shows under a new name.
-    mutating func followHeldOutRenames(in walk: FolderWalkResult) {
-        guard !preOptInExcluded.isEmpty else { return }
-        let listing = walk.files.map(\.photoListing)
-        let paths = Set(listing.map(\.relativePath))
-        let gone = Set(preOptInExcluded.lazy.filter { !paths.contains($0.relPath) }.compactMap(\.inode))
-        guard !gone.isEmpty, listing.contains(where: { $0.inode.map(gone.contains) ?? false }) else { return }
-        // Planning is what follows them. With no photos to plan for, nothing is read.
-        _ = planMetadataProbes(allWalkedFiles: listing, photoFiles: [], allowRemote: false)
-    }
-
-    /// Holds out every file in a listing. A name that is held already keeps its saved identity unless
-    /// the listing is complete: the file it was saved for may be somewhere the listing missed.
-    mutating func holdOut(_ walk: FolderWalkResult) {
-        var held = Dictionary(preOptInExcluded.map { ($0.relPath, $0) }, uniquingKeysWith: { first, _ in first })
-        for file in walk.files where walk.complete || held[file.relativePath] == nil {
-            held[file.relativePath] = FolderPhotoPreOptInEntry(relPath: file.relativePath, inode: file.photoListing.inode)
+    mutating func reconcileHeldOut(_ walk: FolderWalkResult, inventory: Bool) {
+        guard walk.status == .ok, !walk.packagePrefixes.contains("") else { return }
+        let whole = walk.complete && walk.deferredPaths.isEmpty
+        followHeldOut(walk.files.map(\.photoListing), whole: whole ? walk.mountedDirectories : nil, inventory: inventory)
+        guard inventory else { return }
+        let held = Set(preOptInExcluded.map(\.relPath))
+        for path in walk.deferredPaths.subtracting(held).sorted() {
+            preOptInExcluded.append(FolderPhotoPreOptInEntry(relPath: path))
         }
-        for path in walk.deferredPaths where held[path] == nil {
-            held[path] = FolderPhotoPreOptInEntry(relPath: path)
-        }
-        preOptInExcluded = held.values.sorted { $0.relPath < $1.relPath }
     }
 
     /// Whether a listing missed nothing. An unplugged volume can leave an empty folder behind, and that

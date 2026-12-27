@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- in a folder, renaming an older photo could bring it into your journal even if you chose to leave it out. a new photo with the old name could get skipped.
 - when your mac couldn't reach your journal, some web pages could get skipped.
 - in Safari, the last changes to a page could be missing from your journal if you closed the tab or went to another page.
 - in the solstone extension in Safari, long site names now wrap in the note about what you're leaving out and in the question you see after an update.

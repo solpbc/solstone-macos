@@ -1082,7 +1082,7 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
                 return file.photoListing
             }
             var working = state
-            if spec.photoInventoryOwed { working.holdOut(walk) }
+            if spec.photoInventoryOwed { working.reconcileHeldOut(walk, inventory: true) }
             let probes = working.planMetadataProbes(
                 allWalkedFiles: allWalked,
                 photoFiles: photoFiles,
@@ -1102,13 +1102,14 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
             }
             let downed = walk.unreachablePrefixes + Array(walk.deferredPaths)
             // A folder this app isn't allowed into can't hold up a scan of older photos the owner asked for.
-            let isWhole = walk.complete || (state.olderPhotoHistoryScanRequested && walk.isWholeButForDeniedDirs)
+            let isWhole = walk.complete || ((state.olderPhotoHistoryScanRequested || !state.scanCompleted) && walk.isWholeButForDeniedDirs)
             let changed = working.applyWalkAndProbes(
                 allWalkedFiles: allWalked,
                 photoFiles: photoFiles,
                 probeResults: results,
                 completeListing: isWhole,
-                downedSubmounts: downed
+                downedSubmounts: downed,
+                mountedDirectories: walk.complete ? walk.mountedDirectories : nil
             ) || working.preOptInExcluded != state.preOptInExcluded
             return FolderPhotoWalkProbeOutcome(state: working, completeListing: walk.complete, changed: changed)
         }.value
