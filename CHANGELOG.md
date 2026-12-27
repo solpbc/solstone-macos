@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- when your mac couldn't reach your journal, some web pages could get skipped.
 - when you bring in older screenshots, the progress count no longer says skipped screenshots are in your journal.
 - in German, Italian, Japanese, Korean, Simplified Chinese and Spanish, the solstone extension's steps for Safari now call its settings by the names Safari shows.
 

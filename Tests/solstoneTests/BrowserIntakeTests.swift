@@ -167,6 +167,126 @@ struct BrowserIntakeAdmissionTests {
     }
 
     private func root() throws -> URL { try createTempRoot() }
+    @Test func offlineBrowsingAndDrain() async throws {
+        let url = try root()
+        defer { try? FileManager.default.removeItem(at: url) }
+        let projection = try BrowserContractProjection(rootURL: vendorURL)
+        let clock = BrowserTestClock(Date(timeIntervalSince1970: 1_700_000_000))
+        let limit = 512
+        var expected = [Data]()
+        var latest = Data()
+        do {
+            let store = try BrowserIntakeStore(rootURL: url, projection: projection,
+                ioInjector: BrowserIntakeIOInjector(), metadataPageLimit: limit)
+            let authority = BrowserIntakeAuthority(store: store, projection: projection, wallClock: { clock.now })
+            let generation = try authority.testConnectionGeneration(identityToken: "trip")
+            for window in 0..<32 {
+                var payload = Data()
+                for index in 1...2 {
+                    latest = try snapshot(generation: generation, id: window * 2 + index, now: store.getFloorMs())
+                    guard case .accept(.batch(let batch)) = BrowserPayloadDecoder.decode(
+                        bytes: latest, direction: "extension_to_host", projection: projection
+                    ) else { throw BrowserIntakeStoreError.localIO }
+                    for record in batch.records {
+                        payload.append(record.rawSlice)
+                        payload.append(10)
+                    }
+                    let reply = try authority.accept(bytes: latest, direction: "extension_to_host")
+                    try #require(reply["result"] as? String == "accepted")
+                }
+                expected.append(payload)
+                clock.advance(by: 301)
+                authority.poll(now: clock.now)
+            }
+        }
+
+        let store = try BrowserIntakeStore(rootURL: url, projection: projection,
+            ioInjector: BrowserIntakeIOInjector(), metadataPageLimit: limit)
+        let authority = BrowserIntakeAuthority(store: store, projection: projection, wallClock: { clock.now })
+        let generation = try authority.testConnectionGeneration(identityToken: "trip")
+        let periods = store.getAllFinalizedPeriods()
+        try #require(periods.count == expected.count)
+        let transport = ScriptedBrowserTransport()
+        let pages = expected
+        transport.checkBody = { body, index in
+            #expect(pages.indices.contains(index) && body.range(of: pages[index]) != nil)
+        }
+        transport.succeed = true
+        transport.successStatus = .ok
+        let routeState = BrowserIntakeRouteState()
+        routeState.update(BrowserIntakeRouteCapability(serverURL: "http://127.0.0.1:49323",
+            identityDigest: try #require(store.getActiveIdentityToken()), pairingGeneration: 1,
+            transportIncarnation: 1, credentialIsCurrent: { true }))
+        let planner = BrowserUploadPlanner(store: store, gate: BrowserUploadGate(store: store), client: transport,
+            journalFingerprint: { nil }, reportProvenDelivery: { _ in },
+            serverURLProvider: { "http://127.0.0.1:49323" }, nowMs: { BrowserAgeStamp.wallMilliseconds(clock.now) }, routeState: routeState)
+        await planner.planAndUpload()
+        await planner.planAndUpload()
+        #expect(transport.prepareCount == expected.count)
+        for period in periods {
+            #expect(store.getPeriod(periodId: period.periodId)?.state == "delivered")
+            #expect(!FileManager.default.fileExists(atPath: store.periodFileURL(for: period.periodId).path))
+        }
+        authority.poll(now: clock.now)
+        #expect(!store.storeIsFailed())
+        #expect(try authority.accept(bytes: latest, direction: "extension_to_host")["result"] as? String == "duplicate")
+        let fresh = try snapshot(generation: generation, id: 99999, now: store.getFloorMs())
+        #expect(try authority.accept(bytes: fresh, direction: "extension_to_host")["result"] as? String == "accepted")
+    }
+
+    @Test func fullBacklogCanHoldEveryCollisionUntilProofArrives() async throws {
+        let url = try root()
+        defer { try? FileManager.default.removeItem(at: url) }
+        let projection = try BrowserContractProjection(rootURL: vendorURL)
+        let store = try BrowserIntakeStore(rootURL: url, projection: projection,
+            ioInjector: BrowserIntakeIOInjector(), metadataPageLimit: 512)
+        let clock = BrowserTestClock(Date(timeIntervalSince1970: 1_700_000_000))
+        let authority = BrowserIntakeAuthority(store: store, projection: projection, wallClock: { clock.now })
+        let generation = try authority.testConnectionGeneration(identityToken: "trip")
+        for id in 1...100 {
+            let reply = try authority.accept(bytes: snapshot(generation: generation, id: id, now: store.getFloorMs()), direction: "extension_to_host")
+            if reply["reason"] as? String == "resource_exhausted" { break }
+            try #require(reply["result"] as? String == "accepted")
+            clock.advance(by: 301)
+            authority.poll(now: clock.now)
+        }
+        try #require(store.isQuotaFull())
+        let periods = store.getAllFinalizedPeriods()
+        try #require(periods.count >= 32)
+        let route = BrowserIntakeRouteCapability(serverURL: "http://127.0.0.1:49323",
+            identityDigest: try #require(store.getActiveIdentityToken()), pairingGeneration: 1,
+            transportIncarnation: 1, credentialIsCurrent: { true })
+        var items = [IngestProtocolV3.SegmentsItem]()
+        for period in periods {
+            let key = String(repeating: "k", count: 3500) + period.periodId
+            let ack = BrowserIngestAck(generation: generation, periodId: period.periodId,
+                sha256: try #require(period.fileSha256), size: UInt64(period.committedLength), metadata: nil,
+                requestedDay: try #require(period.requestedDay), requestedSegment: try #require(period.requestedSegment),
+                canonicalKey: key, status: .collision)
+            try store.publishDeliveryAck(BrowserDeliveryBinding(ack: ack, route: route))
+            items.append(.init(key: key,
+                files: [.init(name: ack.filename, size: ack.size, sha256: ack.sha256, status: .present)],
+                originalKey: ack.requestedSegment, segment: ack.requestedSegment, stream: "browser-stream"))
+        }
+        for period in periods {
+            #expect(FileManager.default.fileExists(atPath: store.periodFileURL(for: period.periodId).path))
+        }
+        let transport = ScriptedBrowserTransport()
+        transport.dayListing = .init(total: items.count, items: items)
+        let routes = BrowserIntakeRouteState()
+        routes.update(route)
+        let planner = BrowserUploadPlanner(store: store, gate: BrowserUploadGate(store: store), client: transport,
+            journalFingerprint: { nil }, reportProvenDelivery: { _ in },
+            serverURLProvider: { route.serverURL }, routeState: routes)
+        await planner.planAndUpload()
+        #expect(transport.prepareCount == 0)
+        for period in periods {
+            #expect(store.getPeriod(periodId: period.periodId)?.state == "delivered")
+        }
+        authority.poll(now: clock.now)
+        #expect(!store.storeIsFailed())
+        #expect(!store.isQuotaFull())
+    }
 
     private func snapshot(generation: String, id: Int, now: UInt64, context: String? = nil, inst: String = String(repeating: "i", count: 128)) throws -> Data {
         try JSONSerialization.data(withJSONObject: [
@@ -2569,6 +2689,7 @@ struct BrowserIntakeAdmissionTests {
 }
 
 private final class ScriptedBrowserTransport: BrowserUploadTransport, @unchecked Sendable {
+    var checkBody: (@Sendable (Data, Int) -> Void)?
     var dayListing = IngestProtocolV3.SegmentsDay(total: 0, items: [])
     var onDayRead: (@Sendable () -> Void)?
     private var storedBeforeDayListingReturns: (@Sendable () async -> Void)?
@@ -2628,6 +2749,9 @@ private final class ScriptedBrowserTransport: BrowserUploadTransport, @unchecked
             let chunk = handle.readData(ofLength: 4096)
             if chunk.isEmpty { break }
             lock.withLock { uploadedByteCount += chunk.count }
+        }
+        if let checkBody {
+            checkBody((try? Data(contentsOf: prepared.bodyURL)) ?? Data(), prepareCount - 1)
         }
         onUpload?()
         guard succeed, let part = prepared.stagedParts.first else {

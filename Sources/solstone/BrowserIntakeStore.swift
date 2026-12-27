@@ -132,10 +132,12 @@ public final class BrowserIntakeStore: @unchecked Sendable {
     let ioInjector: BrowserIntakeIOInjector
     private let metadataPageLimit: Int
     private let metadataPageBytes = 4096
-    // Reserve 256 KiB for each active period's finalization, bounded binding,
-    // receipt and terminal updates, plus 512 KiB for clocks and cleanup.
-    // An empty replacement counts as a prospective active period.
-    private let drainPagesPerActivePeriod = 64
+    // Only the period row grows on delivery. The 4 KiB ACK is stored in a
+    // binding with a loopback URL and digest, and its key is repeated once.
+    // Allow three pages for that row and five for splits and rewrites, even
+    // when every collision is waiting for proof. The shared reserve covers
+    // transient work on the single connection. Count a replacement too.
+    private let drainPagesPerActivePeriod = 8
     private let fixedDrainPages = 128
     /// The newest receipts kept for each browser install, whatever their age, and the most kept for
     /// all installs together. The extension sends one page at a time and offers it again until it
