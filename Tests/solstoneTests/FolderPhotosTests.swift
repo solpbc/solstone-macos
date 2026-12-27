@@ -1555,6 +1555,23 @@ struct FolderPhotosTests {
         ]
         await restartedSource.tick()
         #expect(transport.uploadedPixels.count == 1)
+        // Use a copy so the same wanted photo is present in both modes.
+        let copy = root.appendingPathComponent("snapshot")
+        try FileManager.default.copyItem(at: storeDir, to: copy)
+        let ledger = copy.appendingPathComponent("ledger.json")
+        var raw = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: ledger)) as? [String: Any])
+        var records = try #require(raw["folders"] as? [[String: Any]])
+        for mode in [FolderMode.on, .settingUp] {
+            records[0]["mode"] = mode.rawValue
+            raw["folders"] = records
+            try JSONSerialization.data(withJSONObject: raw).write(to: ledger, options: .atomic)
+            let saved = FolderSourceEngine(directory: copy)
+            await saved.setFolderPhotosCapabilityListed(true)
+            let photos = await saved.readPhotoSyncState(folderID: fid)
+            #expect(photos?.pendingWanted.count == 1)
+            let snap = await saved.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: .distantPast)
+            #expect(snap.sealedWaiting == (mode == .on ? 1 : 0))
+        }
         let fullReadsBeforePause = restartedSource.photoIOCounters.snapshot().fullReads
 
         // H pauses folder -> /wanted returns `paused: true, wanted: []` (status still reports setting_up/on in stub):

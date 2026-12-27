@@ -1244,6 +1244,22 @@ struct SyncStatusUnificationTests {
         let unsupportedSnap = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: true, facets: [], facetsState: .ready, now: closedTime)
         #expect(unsupportedSnap.sealedWaiting == 0)
 
+        // Read the same confirmed change during setup, with and without access.
+        let state = base.appendingPathComponent("state")
+        let ledger = state.appendingPathComponent("ledger.json")
+        var raw = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: ledger)) as? [String: Any])
+        var records = try #require(raw["folders"] as? [[String: Any]])
+        records[0]["mode"] = FolderMode.settingUp.rawValue
+        for fault in [FolderAttention.accessOff, nil] {
+            records[0]["attention"] = fault?.rawValue
+            raw["folders"] = records
+            try JSONSerialization.data(withJSONObject: raw).write(to: ledger, options: .atomic)
+            let returning = FolderSourceEngine(directory: state)
+            let snap = await returning.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: closedTime)
+            #expect(snap.folders.first?.waiting == 1)
+            #expect(snap.sealedWaiting == (fault == nil ? 1 : 0))
+        }
+
         // Individually paused folder -> 0.
         #expect(await engine.pauseFolder(id: id))
         let individuallyPausedSnap = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: closedTime)
