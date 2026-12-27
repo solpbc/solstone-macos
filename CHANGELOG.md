@@ -14,8 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- if your journal had been offline, a chat saved as a text file in a folder you've added could go into your journal as a note, or as a document if it was long. it could happen even with transcripts turned off, and even if you hadn't changed the chat. now each version follows your choice for transcripts.
 - if the app couldn't save your choice when you turned off a folder, your screenshots or Obsidian, it could come back on the next time the app started. now the app tells you it couldn't save, and keeps trying while it's open.
 - if you turned a folder off just as its older files were starting to come in, it could turn itself back on. now it stays off.
+- if you paused a folder after choosing to bring in its older files, confirming turned the folder back on. now it stays paused, and the older files come in when you resume.
+- in a folder you've added, if the solstone app found a file while your journal was offline, sometimes only its details went into your journal and what was in it never followed. now the file comes in whole once your journal is back. if this already happened to a file, your next edit to it brings it in whole.
 - with "choose photos with your journal" on for a folder, a photo could still go into your journal whole if the solstone app couldn't reach your journal when it started. now only its details go, unless your journal asks for the photo.
 - if some of a folder's photos were only in iCloud, or part of the folder couldn't be reached, when you turned on "choose photos with your journal", those older photos could later come into your journal as if they were new. if you turn it on now, they stay as they are until you scan older photos.
 - if the app couldn't read its list of your folders when it started, it could start with an empty list, and you'd have to add your folders again. now your folders come back once the app can read the list. if the list is damaged, you still have to add them again.
