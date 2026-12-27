@@ -3685,14 +3685,14 @@ actor FolderSourceEngine {
             let preview = previews[f.id] ?? FolderPreviewSummary(span: f.span)
             let effectiveHold: FolderCloudHoldReason? = (activeCloudWaiting > 0 && !ownerPaused) ? cloudHoldReason : nil
             let pState = f.photoPathOptedIn ? loadPhotoSyncState(folderID: f.id) : nil
-            let folderDeliverable = f.mode == .on
+            let folderDeliverable = f.canDeliver
                 && f.attention == nil
                 && !journalNeedsUpdate
                 && !reader.isPackageDirectory(path: FolderSourceClassify.canonicalPath(f.path), bookmark: f.bookmark)
             let sealedPending = folderDeliverable
                 ? f.pending.count(where: { $0.windowEndMs <= nowMs })
                 : 0
-            let sealedPhotoWaiting = (folderDeliverable && folderPhotosCapabilityListed == true)
+            let sealedPhotoWaiting = (folderDeliverable && f.mode == .on && folderPhotosCapabilityListed == true)
                 ? (pState?.pendingWanted.count ?? 0)
                 : 0
             return FolderSummary(

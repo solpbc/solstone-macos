@@ -743,12 +743,23 @@ struct FolderSourceTests {
         try writeFile(heldFile, text: "held for pairing", modified: offlineDate)
         await engine.scanAll(now: offlineDate.addingTimeInterval(10))
         await engine.restartFirstSetup()
-        let snapAfterReset = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready)
+        let closed = offlineDate.addingTimeInterval(400)
+        func snapshot() async -> FoldersSnapshot {
+            await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: closed)
+        }
+        let snapAfterReset = await snapshot()
         #expect(snapAfterReset.folders.first?.mode == .settingUp)
-        let held = try #require(await engine.nextDelivery(now: offlineDate.addingTimeInterval(400), ownerPaused: false))
+        #expect(snapAfterReset.sealedWaiting == 1)
+        let held = try #require(await engine.nextDelivery(now: closed, ownerPaused: false))
         #expect(held.items.map(\.path) == ["offline.md"])
-        await engine.recordAnswer(.delivered(), for: held, now: offlineDate.addingTimeInterval(400))
-        #expect(await engine.nextDelivery(now: offlineDate.addingTimeInterval(410), ownerPaused: false) == nil)
+        await engine.recordAnswer(.retry, for: held, now: closed)
+        #expect(await engine.nextDelivery(now: closed, ownerPaused: false) == nil)
+        #expect(await snapshot().sealedWaiting == 1)
+        let later = closed.addingTimeInterval(600)
+        let retry = try #require(await engine.nextDelivery(now: later, ownerPaused: false))
+        await engine.recordAnswer(.delivered(), for: retry, now: later)
+        #expect(await engine.nextDelivery(now: later, ownerPaused: false) == nil)
+        #expect(await snapshot().sealedWaiting == 0)
     }
 
     // MARK: - Declarations & SharedSources capability gate (contract § 9)

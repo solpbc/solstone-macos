@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - if your mac lost power, or the app quit unexpectedly or was force-quit, while it was saving a page from your browser, the app could stop taking in pages from the solstone extension, even after you reopened it. it now recovers when it opens, and pages it had already taken in still go into your journal.
 - when you undid an edit to a note in a folder you've added, put back an older copy, put back a note you had deleted, or edited a note around the time you renamed it, your journal could miss the change. it now gets the text that's in the file. if any of these already happened to a note, your next edit to it brings your journal up to date.
 - in a folder you've added, if you edited a picture again before your last edit had gone into your journal, or cut a long note short, that file and others saved around the same time could get stuck waiting. now they go into your journal as usual.
+- after you paired again, the waiting count could leave out files that were already waiting to sync. the count now includes them while you finish setting up the folder.
 
 ## [2.0.109] - 2026-12-26
 

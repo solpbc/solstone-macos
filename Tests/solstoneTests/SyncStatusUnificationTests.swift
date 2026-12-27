@@ -1233,8 +1233,8 @@ struct SyncStatusUnificationTests {
         let openSnap = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: t0)
         #expect(openSnap.sealedWaiting == 0)
 
-        // Once the window closes (+305s), sealedWaiting == 1 (even when ownerPaused == true).
-        let closedTime = t0.addingTimeInterval(305)
+        // Once the window closes, sealedWaiting == 1 (even when ownerPaused == true).
+        let closedTime = Date(timeIntervalSince1970: (floor(t0.timeIntervalSince1970 / 300) + 1) * 300)
         let closedSnap = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: closedTime)
         #expect(closedSnap.sealedWaiting == 1)
         let ownerPausedSnap = await engine.snapshot(paired: true, ownerPaused: true, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: closedTime)
@@ -1248,6 +1248,9 @@ struct SyncStatusUnificationTests {
         #expect(await engine.pauseFolder(id: id))
         let individuallyPausedSnap = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: closedTime)
         #expect(individuallyPausedSnap.sealedWaiting == 0)
+        await engine.restartFirstSetup()
+        let returning = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: closedTime)
+        #expect(returning.sealedWaiting == 0)
     }
 
     @Test func macPhotosOutboxColdStartLoadsWithoutZeroFlicker() async throws {
