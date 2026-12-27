@@ -2004,7 +2004,7 @@ macos.ui.thatfolderisnt = そのフォルダはObsidianの保管庫（Vault）�
 
 macos.ui.thecheckofyour = ジャーナルのしるしの確認が完了しませんでした。しるしが一致しないという意味ではありません。
 
-macos.ui.thejournalrunningon = このmacで動いているジャーナルは自分のものではないため、solstoneアプリがそれに接続したり、開いたり、しるしを表示したりすることはありません。共有のmacでは、通常はほかの人のジャーナルです。
+macos.ui.thejournalrunningon = これが自分のジャーナルであることを、solstoneアプリは確認できませんでした。
 
 macos.ui.therecordofmoving = solstone for tmuxの移行記録を読み取れません: { $path }。削除せずに、サポートにお問い合わせください。
 

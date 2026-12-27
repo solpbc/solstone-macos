@@ -201073,7 +201073,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm this journal is yours."
+            "value": "これが自分のジャーナルであることを、solstoneアプリは確認できませんでした。"
           }
         },
         "ko": {
