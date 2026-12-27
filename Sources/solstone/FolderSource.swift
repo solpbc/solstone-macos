@@ -40,6 +40,9 @@ final class FolderSource {
     /// No folder content goes out before that: the app's own list, or the one from the journal paired
     /// before, could send it as something the owner doesn't want.
     private var hasJournalList: Bool { listedPairing == pairingGeneration }
+    /// Spaces out requests for the list while the journal answers but can't give it.
+    private var listBackoff = FolderSyncBackoff(initial: 5, limit: 60)
+    private var reconnections = 0
     private var cloudBackoffUntil = Date.distantPast
     private var cloudFileSetAside: [String: [String: Date]] = [:]
     private var photoRetryAfter: [String: Date] = [:]
@@ -146,7 +149,8 @@ final class FolderSource {
     }
 
     private func nextSchedule() -> FolderSyncSchedule {
-        if snapshot.busy {
+        // With no list yet and the last request for it failed, nothing can go, so there is no hurry.
+        if snapshot.busy, hasJournalList || listBackoff.isDue(at: now()) {
             return .after(.seconds(2))
         }
         if hasActiveCloudDownloadsWaiting {
@@ -183,6 +187,13 @@ final class FolderSource {
 
     func nudge() {
         worker.wake()
+    }
+
+    /// The connection to the journal is back, so nothing it couldn't answer before has to wait.
+    func tunnelReconnected() {
+        reconnections += 1
+        listBackoff.reset()
+        nudge()
     }
 
     internal var workerLastScheduleForTesting: FolderSyncSchedule? { worker.lastScheduleForTesting }
@@ -416,6 +427,7 @@ final class FolderSource {
         capability.reset()
         photoCapability.reset()
         backoff.reset()
+        listBackoff.reset()
         cloudBackoffUntil = .distantPast
         cloudFileSetAside.removeAll()
         photoRetryAfter.removeAll()
@@ -527,11 +539,12 @@ final class FolderSource {
         var hasCapability = false
         if let url {
             hasCapability = await ensureCapability(serverURL: url)
-            if hasCapability && currentNow >= supportedRefreshDue {
+            if hasCapability, currentNow >= supportedRefreshDue, listBackoff.isDue(at: currentNow) {
                 await refreshSupported(serverURL: url, generation: generation)
             }
         } else {
             supportedRefreshDue = .distantPast
+            listBackoff.reset()
             if !paired() { facetsState = .unpaired }
         }
 
@@ -869,12 +882,19 @@ final class FolderSource {
 
     /// `generation` is the pairing the address was looked up in.
     private func refreshSupported(serverURL: String, generation: UInt64) async {
-        guard generation == pairingGeneration,
-              let list = try? await transport.fetchSupported(serverURL: serverURL),
-              generation == pairingGeneration else { return }
+        guard generation == pairingGeneration else { return }
+        let connection = reconnections
+        let answer = try? await transport.fetchSupported(serverURL: serverURL)
+        guard generation == pairingGeneration else { return }
+        guard let list = answer else {
+            // A request that failed on the connection before says nothing about this one.
+            if connection == reconnections { listBackoff.deferUntilRetry(from: now()) }
+            return
+        }
         await engine.setSupportedList(list)
         guard generation == pairingGeneration else { return }
         listedPairing = generation
+        listBackoff.reset()
         supportedRefreshDue = now().addingTimeInterval(900)
     }
 

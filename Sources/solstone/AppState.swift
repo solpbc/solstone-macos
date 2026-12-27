@@ -4503,7 +4503,7 @@ public final class AppState {
         if isConnected(newState) && isConnected(previousState) && newState != previousState {
             importSource?.tunnelReconnected()
             refreshDiscoveryCatalog(force: true)
-            folderSource?.nudge()
+            folderSource?.tunnelReconnected()
             photosSource?.nudge()
             terminalSource?.reconcile()
             nudgeSessionWorker()
@@ -4512,7 +4512,7 @@ public final class AppState {
         setupModel.handleTunnelConnected()
         importSource?.tunnelReconnected()
         refreshDiscoveryCatalog(force: true)
-        folderSource?.nudge()
+        folderSource?.tunnelReconnected()
         photosSource?.nudge()
         terminalSource?.reconcile()
         nudgeSessionWorker()

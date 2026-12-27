@@ -1194,11 +1194,11 @@ struct FolderNoteChangesTests {
         return list
     }
 
-    private func openSource(_ f: NoteFolder, _ journal: ScriptedJournal) -> FolderSource {
+    private func openSource(_ f: NoteFolder, _ journal: ScriptedJournal, runsLoop: Bool = false) -> FolderSource {
         FolderSource(
             engine: f.engine, reader: f.reader, transport: journal, ownerPaused: { false },
             paired: { true }, syncPaused: { false }, serverURL: { "http://localhost" },
-            now: { [clock = f.clock] in clock.now }, runsLoop: false
+            now: { [clock = f.clock] in clock.now }, runsLoop: runsLoop
         )
     }
 
@@ -1397,8 +1397,48 @@ struct FolderNoteChangesTests {
         #expect(journal.sentPaths == [])
 
         journal.failsToList = false
+        f.now += 5
         await source.tick()
         #expect(journal.sentPaths == ["b.md"])
+    }
+
+    @Test func aListThatKeepsFailingIsAskedForLessOften() async throws {
+        let f = try await NoteFolder("A")
+        let journal = ScriptedJournal()
+        journal.failsToList = true
+        let source = openSource(f, journal)
+        var asked: [Int] = []
+        for second in 0...40 {
+            let before = journal.listRequests
+            await source.tick()
+            if journal.listRequests > before { asked.append(second) }
+            f.now += 1
+        }
+        #expect(asked == [0, 5, 15, 35])
+
+        // A new connection is asked at once, even when it comes while the one before still fails to
+        // answer. So is a new pairing.
+        source.tunnelReconnected()
+        journal.whileListing = { source.tunnelReconnected() }
+        for _ in 0..<3 { await source.tick() }
+        #expect(journal.listRequests == asked.count + 2)
+        await source.restartFirstSetup()
+        for _ in 0..<2 { await source.tick() }
+        #expect(journal.listRequests == asked.count + 3)
+    }
+
+    @Test func aFolderThatWaitsForTheListIsntLookedAtEveryTwoSeconds() async throws {
+        let f = try await NoteFolder("A")
+        let journal = ScriptedJournal()
+        journal.failsToList = true
+        try await f.save("b.md", "B")
+        let source = openSource(f, journal, runsLoop: true)
+        await source.start()
+        for _ in 0..<500 where source.workerLastScheduleForTesting == nil {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .after(.seconds(15)))
+        await source.shutdown()
     }
 
     @Test(arguments: ["deck.pptx", "data.json"])
@@ -1969,11 +2009,11 @@ private final class ScriptedJournal: FolderSourceTransport {
     func fetchFacets(serverURL: String) async throws -> [FolderFacet] { [] }
     func fetchSupported(serverURL: String) async throws -> FolderSupportedList {
         listRequests += 1
-        if failsToList { throw URLError(.timedOut) }
         if let work = whileListing {
             whileListing = nil
             await work()
         }
+        if failsToList { throw URLError(.timedOut) }
         return supported
     }
     func fetchEstimate(serverURL: String, request: FolderEstimateRequest) async throws -> FolderBackfillEstimate {
