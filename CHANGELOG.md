@@ -14,8 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- if the app couldn't save your choice when you turned off a folder, your screenshots or Obsidian, it could come back on the next time the app started. now the app tells you it couldn't save, and keeps trying while it's open.
+- if you turned a folder off just as its older files were starting to come in, it could turn itself back on. now it stays off.
 - with "choose photos with your journal" on for a folder, a photo could still go into your journal whole if the solstone app couldn't reach your journal when it started. now only its details go, unless your journal asks for the photo.
 - if some of a folder's photos were only in iCloud, or part of the folder couldn't be reached, when you turned on "choose photos with your journal", those older photos could later come into your journal as if they were new. if you turn it on now, they stay as they are until you scan older photos.
+- if the app couldn't read its list of your folders when it started, it could start with an empty list, and you'd have to add your folders again. now your folders come back once the app can read the list. if the list is damaged, you still have to add them again.
+- if the app couldn't open a screenshot in a folder you've added, sometimes only its details went into your journal. now the app tries it again later.
 - when you choose "i already have a journal" on the welcome screen, the solstone app now looks for your journal on this mac. if it finds your journal running here, you can connect without pasting a link.
 - if you allowed websites one at a time in Safari, an open page could still go into your journal after you turned the solstone extension off for that site. the extension now checks that Safari still allows the site first.
 - when you let a site back in through the solstone extension in Safari, another site you'd left out in the solstone app on your mac could come back in too. it now stays out.
