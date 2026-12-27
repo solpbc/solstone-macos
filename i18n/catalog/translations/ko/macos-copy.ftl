@@ -182,6 +182,8 @@ macos.copy.errorloginitem = mac에서 "로그인 시 시작" 설정을 변경하
 
 macos.copy.errorsaveconfig = 변경 사항을 저장하지 못했습니다. 다시 시도하세요.
 
+macos.copy.errorsavesourceretrying = { $source }에 대한 마지막 변경 사항을 저장하지 못했습니다. solstone 앱이 자동으로 계속 시도합니다.
+
 macos.copy.input = 입력 { $number }, { $label }
 
 macos.copy.input2 = 입력 { $number }
@@ -1515,6 +1517,8 @@ macos.settings.history = 기록
 macos.settings.historyisntreadyinthisjournalyet = 이 저널에서는 기록이 아직 준비되지 않았습니다.
 
 macos.settings.iconstates = 아이콘 상태
+
+macos.settings.ifbrowsersareallowedinsystemsettings = 시스템 설정에서 이 브라우저들이 이미 허용되어 있고 다시 열어도 해결되지 않으면, 그 목록에서 solstone을 제거한 다음 이 옵션을 껐다가 다시 켜세요.
 
 macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = iPhone 미러링이 켜져 있으면 macos가 iphone의 알림도 미러링할 수 있습니다.
 

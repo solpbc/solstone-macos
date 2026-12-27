@@ -1858,11 +1858,17 @@ macos.settingsview.silencemusicincomputersound = 컴퓨터 소리에서 음악 �
 
 macos.settingsview.silencesportionsofcomputersoundwheremusicisde = 컴퓨터 소리에서 음악이 감지되고 말소리는 없는 부분을 무음 처리합니다.
 
+macos.settingsview.thisneedsopenssystemsettings = 이 설정을 사용하려면 { $value0 } 권한이 필요합니다. solstone은 이 권한으로 이 브라우저들이 손쉬운 사용 도구에 제공하는 창 제목을 읽고, 접근이 제대로 되는지 확인합니다. 권한을 허용하면 활동도 브라우저 주소를 내 저널에 추가할 수 있으며, 이 동작은 활동에서 끌 수 있습니다. 이 브라우저들이 아직 허용되지 않았으면 이 설정을 켤 때 시스템 설정이 열립니다.
+
 macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = 이 설정을 사용하려면{ $slot0 }{ $value0 } 권한이 필요합니다. solstone은 이 권한으로 이 브라우저들이 손쉬운 사용 도구에 제공하는 창 제목을 읽고, 접근이 제대로 되는지 확인합니다. 권한을 허용하면 활동도 브라우저 주소를 내 저널에 추가할 수 있으며, 이 동작은 활동에서 끌 수 있습니다. 이 설정을 켜면 권한을 요청합니다.
 
 macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = 이 설정을 켜면{ $slot0 }{ $value0 } 권한을 요청합니다. solstone은 이 권한으로 이 브라우저들의 창 제목을 읽고, 접근이 제대로 되는지 확인합니다. 권한을 허용하면 활동도 브라우저 주소를 내 저널에 추가할 수 있으며, 이 동작은 활동에서 끌 수 있습니다.
 
+macos.settingsview.turningthisonneedsopenssystemsettings = 이 설정을 켜려면 { $value0 } 권한이 필요하며, 이 브라우저들이 아직 허용되지 않았으면 시스템 설정이 열립니다. solstone은 이 권한으로 이 브라우저들의 창 제목을 읽고, 접근이 제대로 되는지 확인합니다. 권한을 허용하면 활동도 브라우저 주소를 내 저널에 추가할 수 있으며, 이 동작은 활동에서 끌 수 있습니다.
+
 macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = { $value0 } 권한을{ $slot0 }기다리고 있습니다. 시스템 설정에서 solstone을 허용하세요. 이때 mac 암호를 입력해야 합니다. 그때까지 Safari, Chrome, Edge, Brave의 시크릿 창은 내 저널에 들어갑니다.
+
+macos.settingsview.waitingforbrowsersinsystemsettings = { $value0 } 권한을 기다리고 있습니다. 시스템 설정에서 이 브라우저들에 대해 solstone을 허용하세요. 그때까지 Safari, Chrome, Edge, Brave의 시크릿 창은 내 저널에 들어갑니다.
 
 macos.setupdownloadfooter.cancelled = 취소됨
 

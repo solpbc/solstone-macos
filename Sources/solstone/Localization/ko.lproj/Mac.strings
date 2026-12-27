@@ -321,7 +321,7 @@
 	<key>m6d61636f732e636f70792e6572726f7273617665636f6e666967</key>
 	<string>변경 사항을 저장하지 못했습니다. 다시 시도하세요.</string>
 	<key>m6d61636f732e636f70792e6572726f7273617665736f757263657265747279696e67</key>
-	<string>couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically.</string>
+	<string>⁨%1$@⁩에 대한 마지막 변경 사항을 저장하지 못했습니다. solstone 앱이 자동으로 계속 시도합니다.</string>
 	<key>m6d61636f732e636f70792e696e707574</key>
 	<string>입력 ⁨%1$@⁩, ⁨%2$@⁩</string>
 	<key>m6d61636f732e636f70792e696e70757432</key>
@@ -2717,7 +2717,7 @@
 	<key>m6d61636f732e73657474696e67732e69636f6e737461746573</key>
 	<string>아이콘 상태</string>
 	<key>m6d61636f732e73657474696e67732e696662726f7773657273617265616c6c6f776564696e73797374656d73657474696e6773</key>
-	<string>if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again.</string>
+	<string>시스템 설정에서 이 브라우저들이 이미 허용되어 있고 다시 열어도 해결되지 않으면, 그 목록에서 solstone을 제거한 다음 이 옵션을 껐다가 다시 켜세요.</string>
 	<key>m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65</key>
 	<string>iPhone 미러링이 켜져 있으면 macos가 iphone의 알림도 미러링할 수 있습니다.</string>
 	<key>m6d61636f732e73657474696e67732e69666974636f6e6e65637473616761696e6974636f6d65736261636b</key>
@@ -2954,17 +2954,17 @@ solstone 앱은 공유한 것을 받으며, 그 모두가 내 저널에 들어�
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e636573706f7274696f6e736f66636f6d7075746572736f756e6477686572656d7573696369736465</key>
 	<string>컴퓨터 소리에서 음악이 감지되고 말소리는 없는 부분을 무음 처리합니다.</string>
 	<key>m6d61636f732e73657474696e6773766965772e746869736e656564736f70656e7373797374656d73657474696e6773</key>
-	<string>this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet.</string>
+	<string>이 설정을 사용하려면 ⁨%1$@⁩ 권한이 필요합니다. solstone은 이 권한으로 이 브라우저들이 손쉬운 사용 도구에 제공하는 창 제목을 읽고, 접근이 제대로 되는지 확인합니다. 권한을 허용하면 활동도 브라우저 주소를 내 저널에 추가할 수 있으며, 이 동작은 활동에서 끌 수 있습니다. 이 브라우저들이 아직 허용되지 않았으면 이 설정을 켤 때 시스템 설정이 열립니다.</string>
 	<key>m6d61636f732e73657474696e6773766965772e746869736e65656473736f6c73746f6e65757365736974746f7265616474686577696e646f777469746c657374</key>
 	<string>이 설정을 사용하려면 ⁨%1$@⁩ 권한이 필요합니다. solstone은 이 권한으로 이 브라우저들이 손쉬운 사용 도구에 제공하는 창 제목을 읽고, 접근이 제대로 되는지 확인합니다. 권한을 허용하면 활동도 브라우저 주소를 내 저널에 추가할 수 있으며, 이 동작은 활동에서 끌 수 있습니다. 이 설정을 켜면 권한을 요청합니다.</string>
 	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e61736b73666f72736f6c73746f6e65757365736974746f726561647468657365</key>
 	<string>이 설정을 켜면 ⁨%1$@⁩ 권한을 요청합니다. solstone은 이 권한으로 이 브라우저들의 창 제목을 읽고, 접근이 제대로 되는지 확인합니다. 권한을 허용하면 활동도 브라우저 주소를 내 저널에 추가할 수 있으며, 이 동작은 활동에서 끌 수 있습니다.</string>
 	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e6e656564736f70656e7373797374656d73657474696e6773</key>
-	<string>turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity.</string>
+	<string>이 설정을 켜려면 ⁨%1$@⁩ 권한이 필요하며, 이 브라우저들이 아직 허용되지 않았으면 시스템 설정이 열립니다. solstone은 이 권한으로 이 브라우저들의 창 제목을 읽고, 접근이 제대로 되는지 확인합니다. 권한을 허용하면 활동도 브라우저 주소를 내 저널에 추가할 수 있으며, 이 동작은 활동에서 끌 수 있습니다.</string>
 	<key>m6d61636f732e73657474696e6773766965772e77616974696e67666f72616c6c6f77736f6c73746f6e65696e73797374656d73657474696e6773697461736b73</key>
 	<string>⁨%1$@⁩ 권한을 기다리고 있습니다. 시스템 설정에서 solstone을 허용하세요. 이때 mac 암호를 입력해야 합니다. 그때까지 Safari, Chrome, Edge, Brave의 시크릿 창은 내 저널에 들어갑니다.</string>
 	<key>m6d61636f732e73657474696e6773766965772e77616974696e67666f7262726f7773657273696e73797374656d73657474696e6773</key>
-	<string>waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal.</string>
+	<string>⁨%1$@⁩ 권한을 기다리고 있습니다. 시스템 설정에서 이 브라우저들에 대해 solstone을 허용하세요. 그때까지 Safari, Chrome, Edge, Brave의 시크릿 창은 내 저널에 들어갑니다.</string>
 	<key>m6d61636f732e73657475702e646f776e6c6f61646661696c6564</key>
 	<string>다운로드하지 못했습니다.</string>
 	<key>m6d61636f732e73657475702e646f776e6c6f616470726f677265737369736e74617661696c61626c65</key>

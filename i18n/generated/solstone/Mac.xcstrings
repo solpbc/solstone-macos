@@ -16735,7 +16735,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically."
+            "value": "⁨%1$@⁩에 대한 마지막 변경 사항을 저장하지 못했습니다. solstone 앱이 자동으로 계속 시도합니다."
           }
         },
         "my": {
@@ -172759,7 +172759,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again."
+            "value": "시스템 설정에서 이 브라우저들이 이미 허용되어 있고 다시 열어도 해결되지 않으면, 그 목록에서 solstone을 제거한 다음 이 옵션을 껐다가 다시 켜세요."
           }
         },
         "my": {
@@ -182791,7 +182791,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet."
+            "value": "이 설정을 사용하려면 ⁨%1$@⁩ 권한이 필요합니다. solstone은 이 권한으로 이 브라우저들이 손쉬운 사용 도구에 제공하는 창 제목을 읽고, 접근이 제대로 되는지 확인합니다. 권한을 허용하면 활동도 브라우저 주소를 내 저널에 추가할 수 있으며, 이 동작은 활동에서 끌 수 있습니다. 이 브라우저들이 아직 허용되지 않았으면 이 설정을 켤 때 시스템 설정이 열립니다."
           }
         },
         "my": {
@@ -183055,7 +183055,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity."
+            "value": "이 설정을 켜려면 ⁨%1$@⁩ 권한이 필요하며, 이 브라우저들이 아직 허용되지 않았으면 시스템 설정이 열립니다. solstone은 이 권한으로 이 브라우저들의 창 제목을 읽고, 접근이 제대로 되는지 확인합니다. 권한을 허용하면 활동도 브라우저 주소를 내 저널에 추가할 수 있으며, 이 동작은 활동에서 끌 수 있습니다."
           }
         },
         "my": {
@@ -183231,7 +183231,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal."
+            "value": "⁨%1$@⁩ 권한을 기다리고 있습니다. 시스템 설정에서 이 브라우저들에 대해 solstone을 허용하세요. 그때까지 Safari, Chrome, Edge, Brave의 시크릿 창은 내 저널에 들어갑니다."
           }
         },
         "my": {
