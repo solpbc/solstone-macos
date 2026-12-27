@@ -4172,7 +4172,7 @@ macos.accessibility.deleteitem = elimina { $name }
 
 macos.desktopshellmodel.goodlateafternoon = buon pomeriggio
 
-macos.copy.errorsavesourceretrying = non è stato possibile salvare l'ultima modifica a { $source }. l'app di solstone continuerà a provare automaticamente.
+macos.copy.errorsavesourceretrying = non è stato possibile salvare l'ultima modifica ({ $source }). l'app di solstone continuerà a provare automaticamente.
 
 macos.settings.ifbrowsersareallowedinsystemsettings = se questi browser sono già consentiti nelle Impostazioni di Sistema e riaprire non aiuta, rimuovi solstone da quell'elenco, poi disattiva questa opzione e riattivala.
 

@@ -321,7 +321,7 @@
 	<key>m6d61636f732e636f70792e6572726f7273617665636f6e666967</key>
 	<string>impossible d’enregistrer ce changement. réessaie.</string>
 	<key>m6d61636f732e636f70792e6572726f7273617665736f757263657265747279696e67</key>
-	<string>impossible d’enregistrer ta dernière modification sur ⁨%1$@⁩. l’app solstone va continuer d’essayer automatiquement.</string>
+	<string>impossible d’enregistrer ta dernière modification (⁨%1$@⁩). l’app solstone va continuer d’essayer automatiquement.</string>
 	<key>m6d61636f732e636f70792e696e707574</key>
 	<string>entrée ⁨%1$@⁩, ⁨%2$@⁩</string>
 	<key>m6d61636f732e636f70792e696e70757432</key>

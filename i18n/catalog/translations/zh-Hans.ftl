@@ -3850,8 +3850,8 @@ macos.copy.errorsavesourceretrying = 无法保存你对 { $source } 的上次更
 
 macos.settings.ifbrowsersareallowedinsystemsettings = 如果这些浏览器已在“系统设置”中获得允许，且重新打开仍无帮助，将 solstone 从该列表中移除，然后关闭再重新打开此选项。
 
-macos.settingsview.thisneedsopenssystemsettings = 这需要{ $value0 }。solstone 用它读取这些浏览器提供给辅助功能工具的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。如果这些浏览器尚未获得允许，打开此项会打开“系统设置”。
+macos.settingsview.thisneedsopenssystemsettings = 这需要“{ $value0 }”权限。solstone 用它读取这些浏览器提供给辅助功能工具的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。如果这些浏览器尚未获得允许，打开此项会打开“系统设置”。
 
-macos.settingsview.turningthisonneedsopenssystemsettings = 打开此项需要{ $value0 }，且在这些浏览器尚未获得允许时会打开“系统设置”。solstone 用它读取这些浏览器的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。
+macos.settingsview.turningthisonneedsopenssystemsettings = 打开此项需要“{ $value0 }”权限，且在这些浏览器尚未获得允许时会打开“系统设置”。solstone 用它读取这些浏览器的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。
 
-macos.settingsview.waitingforbrowsersinsystemsettings = 正在等待{ $value0 }。在“系统设置”中为这些浏览器允许 solstone。在此之前，Safari、Chrome、Edge 和 Brave 中的隐私窗口会进入你的 journal。
+macos.settingsview.waitingforbrowsersinsystemsettings = 正在等待“{ $value0 }”权限。在“系统设置”中为这些浏览器允许 solstone。在此之前，Safari、Chrome、Edge 和 Brave 中的隐私窗口会进入你的 journal。

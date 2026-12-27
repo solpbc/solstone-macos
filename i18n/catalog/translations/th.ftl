@@ -2175,7 +2175,7 @@ macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = ตัวเ�
 
 macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = การเปิดตัวเลือกนี้จะขอ{ $slot0 }{ $value0 } solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างของเบราว์เซอร์เหล่านี้และตรวจสอบว่าสิทธิ์ใช้งานได้ การให้สิทธิ์ยังทำให้กิจกรรมบนหน้าจอเพิ่มที่อยู่เบราว์เซอร์ใน journal ของคุณได้ เว้นแต่คุณปิดไว้ใน "กิจกรรมบนหน้าจอ"
 
-macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = กำลังรอ{ $slot0 }{ $value0 } อนุญาต solstone ในการตั้งค่าระบบ ระบบจะขอรหัสผ่านของ mac ระหว่างนี้ หน้าต่างส่วนตัวใน Safari, Chrome, Edge และ Brave จะเข้าสู่ journal ของคุณ
+macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = กำลังรอ{ $slot0 }{ $value0 } อยู่ ให้อนุญาต solstone ในการตั้งค่าระบบ ระบบจะขอรหัสผ่านของ mac ระหว่างนี้ หน้าต่างส่วนตัวใน Safari, Chrome, Edge และ Brave จะเข้าสู่ journal ของคุณ
 
 macos.setup.downloadfailed = ดาวน์โหลดไม่สำเร็จ
 
@@ -3850,8 +3850,8 @@ macos.copy.errorsavesourceretrying = บันทึกการเปลี่�
 
 macos.settings.ifbrowsersareallowedinsystemsettings = หากอนุญาตเบราว์เซอร์เหล่านี้ในการตั้งค่าระบบไว้แล้วและการเปิดใหม่ยังไม่ช่วย ให้นำ solstone ออกจากรายการนั้น แล้วปิดและเปิดตัวเลือกนี้อีกครั้ง
 
-macos.settingsview.thisneedsopenssystemsettings = ตัวเลือกนี้ต้องใช้ { $value0 } solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างที่เบราว์เซอร์เหล่านี้ส่งให้เครื่องมือการช่วยการเข้าถึง และตรวจสอบว่าเข้าถึงได้ การอนุญาตยังทำให้กิจกรรมเพิ่มที่อยู่เบราว์เซอร์เข้า journal ของคุณได้ เว้นแต่คุณจะปิดไว้ในส่วนกิจกรรม หากยังไม่ได้อนุญาตเบราว์เซอร์เหล่านี้ การเปิดจะเปิดการตั้งค่าระบบ
+macos.settingsview.thisneedsopenssystemsettings = ตัวเลือกนี้ต้องใช้ { $value0 } solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างที่เบราว์เซอร์เหล่านี้ส่งให้เครื่องมือการช่วยการเข้าถึง และตรวจสอบว่าเข้าถึงได้ การอนุญาตยังทำให้กิจกรรมบนหน้าจอเพิ่มที่อยู่เบราว์เซอร์เข้า journal ของคุณได้ เว้นแต่คุณจะปิดไว้ใน "กิจกรรมบนหน้าจอ" หากยังไม่ได้อนุญาตเบราว์เซอร์เหล่านี้ การเปิดตัวเลือกนี้จะเปิดการตั้งค่าระบบ
 
-macos.settingsview.turningthisonneedsopenssystemsettings = การเปิดตัวเลือกนี้ต้องใช้ { $value0 } และจะเปิดการตั้งค่าระบบหากยังไม่ได้อนุญาตเบราว์เซอร์เหล่านี้ solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างของเบราว์เซอร์เหล่านี้และตรวจสอบว่าเข้าถึงได้ การอนุญาตยังทำให้กิจกรรมเพิ่มที่อยู่เบราว์เซอร์เข้า journal ของคุณได้ เว้นแต่คุณจะปิดไว้ในส่วนกิจกรรม
+macos.settingsview.turningthisonneedsopenssystemsettings = การเปิดตัวเลือกนี้ต้องใช้ { $value0 } และจะเปิดการตั้งค่าระบบหากยังไม่ได้อนุญาตเบราว์เซอร์เหล่านี้ solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างของเบราว์เซอร์เหล่านี้และตรวจสอบว่าเข้าถึงได้ การอนุญาตยังทำให้กิจกรรมบนหน้าจอเพิ่มที่อยู่เบราว์เซอร์เข้า journal ของคุณได้ เว้นแต่คุณจะปิดไว้ใน "กิจกรรมบนหน้าจอ"
 
-macos.settingsview.waitingforbrowsersinsystemsettings = กำลังรอ { $value0 } อนุญาต solstone สำหรับเบราว์เซอร์เหล่านี้ในการตั้งค่าระบบ ระหว่างนี้ หน้าต่างส่วนตัวใน Safari, Chrome, Edge และ Brave จะส่งถึง journal ของคุณ
+macos.settingsview.waitingforbrowsersinsystemsettings = กำลังรอ { $value0 } อยู่ ให้อนุญาต solstone สำหรับเบราว์เซอร์เหล่านี้ในการตั้งค่าระบบ ระหว่างนี้ หน้าต่างส่วนตัวใน Safari, Chrome, Edge และ Brave จะส่งถึง journal ของคุณ

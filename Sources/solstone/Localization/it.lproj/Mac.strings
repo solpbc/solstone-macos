@@ -321,7 +321,7 @@
 	<key>m6d61636f732e636f70792e6572726f7273617665636f6e666967</key>
 	<string>non è stato possibile salvare quella modifica. riprova.</string>
 	<key>m6d61636f732e636f70792e6572726f7273617665736f757263657265747279696e67</key>
-	<string>non è stato possibile salvare l'ultima modifica a ⁨%1$@⁩. l'app di solstone continuerà a provare automaticamente.</string>
+	<string>non è stato possibile salvare l'ultima modifica (⁨%1$@⁩). l'app di solstone continuerà a provare automaticamente.</string>
 	<key>m6d61636f732e636f70792e696e707574</key>
 	<string>ingresso ⁨%1$@⁩, ⁨%2$@⁩</string>
 	<key>m6d61636f732e636f70792e696e70757432</key>
