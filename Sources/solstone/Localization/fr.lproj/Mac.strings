@@ -321,7 +321,7 @@
 	<key>m6d61636f732e636f70792e6572726f7273617665636f6e666967</key>
 	<string>impossible d’enregistrer ce changement. réessaie.</string>
 	<key>m6d61636f732e636f70792e6572726f7273617665736f757263657265747279696e67</key>
-	<string>couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically.</string>
+	<string>impossible d’enregistrer ta dernière modification sur ⁨%1$@⁩. l’app solstone va continuer d’essayer automatiquement.</string>
 	<key>m6d61636f732e636f70792e696e707574</key>
 	<string>entrée ⁨%1$@⁩, ⁨%2$@⁩</string>
 	<key>m6d61636f732e636f70792e696e70757432</key>
@@ -2717,7 +2717,7 @@
 	<key>m6d61636f732e73657474696e67732e69636f6e737461746573</key>
 	<string>états de l’icône</string>
 	<key>m6d61636f732e73657474696e67732e696662726f7773657273617265616c6c6f776564696e73797374656d73657474696e6773</key>
-	<string>if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again.</string>
+	<string>si ces navigateurs sont déjà autorisés dans Réglages Système et que rouvrir solstone ne suffit pas, retire solstone de cette liste, puis désactive et réactive cette option.</string>
 	<key>m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65</key>
 	<string>si la Recopie de l’iPhone est activée, macos peut aussi afficher les alertes de ton iphone.</string>
 	<key>m6d61636f732e73657474696e67732e69666974636f6e6e65637473616761696e6974636f6d65736261636b</key>
@@ -2954,17 +2954,17 @@ source : https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e636573706f7274696f6e736f66636f6d7075746572736f756e6477686572656d7573696369736465</key>
 	<string>cette option coupe les passages du son de l’ordinateur où de la musique est détectée sans que personne ne parle.</string>
 	<key>m6d61636f732e73657474696e6773766965772e746869736e656564736f70656e7373797374656d73657474696e6773</key>
-	<string>this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet.</string>
+	<string>cette option requiert ⁨%1$@⁩. solstone s’en sert pour lire les titres de fenêtres que ces navigateurs fournissent aux outils d’accessibilité et pour vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité. activer cette option ouvre Réglages Système si ces navigateurs ne sont pas encore autorisés.</string>
 	<key>m6d61636f732e73657474696e6773766965772e746869736e65656473736f6c73746f6e65757365736974746f7265616474686577696e646f777469746c657374</key>
 	<string>cette option requiert ⁨%1$@⁩. solstone s’en sert pour lire les titres de fenêtres que ces navigateurs fournissent aux outils d’accessibilité et vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité. activer cette option déclenche la demande d’autorisation.</string>
 	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e61736b73666f72736f6c73746f6e65757365736974746f726561647468657365</key>
 	<string>activer cette option demande ⁨%1$@⁩. solstone s’en sert pour lire les titres des fenêtres de ces navigateurs et vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité.</string>
 	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e6e656564736f70656e7373797374656d73657474696e6773</key>
-	<string>turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity.</string>
+	<string>activer cette option requiert ⁨%1$@⁩ et ouvre Réglages Système si ces navigateurs ne sont pas encore autorisés. solstone s’en sert pour lire les titres des fenêtres de ces navigateurs et pour vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité.</string>
 	<key>m6d61636f732e73657474696e6773766965772e77616974696e67666f72616c6c6f77736f6c73746f6e65696e73797374656d73657474696e6773697461736b73</key>
 	<string>en attente de l’autorisation suivante : ⁨%1$@⁩. autorise solstone dans Réglages Système. le mot de passe de ton mac est demandé. jusque-là, les fenêtres privées de Safari, Chrome, Edge et Brave parviennent à ton journal.</string>
 	<key>m6d61636f732e73657474696e6773766965772e77616974696e67666f7262726f7773657273696e73797374656d73657474696e6773</key>
-	<string>waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal.</string>
+	<string>en attente de ⁨%1$@⁩. autorise solstone pour ces navigateurs dans Réglages Système. jusque-là, les fenêtres privées dans Safari, Chrome, Edge et Brave parviennent à ton journal.</string>
 	<key>m6d61636f732e73657475702e646f776e6c6f61646661696c6564</key>
 	<string>échec du téléchargement.</string>
 	<key>m6d61636f732e73657475702e646f776e6c6f616470726f677265737369736e74617661696c61626c65</key>
@@ -3242,7 +3242,7 @@ pour les commandes du journal, choisis "ouvrir le terminal d’administration" d
 	<key>m6d61636f732e75692e746865636865636b6f66796f7572</key>
 	<string>la vérification de la marque de ton journal ne s’est pas terminée. cela ne veut pas dire que les marques diffèrent.</string>
 	<key>m6d61636f732e75692e7468656a6f75726e616c72756e6e696e676f6e</key>
-	<string>the solstone app couldn't confirm this journal is yours.</string>
+	<string>l’app solstone n’a pas pu confirmer que ce journal est le tien.</string>
 	<key>m6d61636f732e75692e7468657265636f72646f666d6f76696e67</key>
 	<string>impossible de lire le relevé du transfert de solstone pour tmux : ⁨%1$@⁩. contacte l’assistance et ne le supprime pas.</string>
 	<key>m6d61636f732e75692e746865736f6c73746f6e6561707063616e</key>

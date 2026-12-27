@@ -4164,7 +4164,7 @@ macos.desktopshellmodel.goodlateafternoon = buenas tardes
 
 macos.copy.errorsavesourceretrying = no se pudo guardar tu último cambio en { $source }. la app de solstone seguirá intentando automáticamente.
 
-macos.settings.ifbrowsersareallowedinsystemsettings = si estos navegadores ya están permitidos en Configuración del Sistema y volver a abrirlos no ayuda, quita solstone de esa lista, luego desactiva y vuelve a activar esta opción.
+macos.settings.ifbrowsersareallowedinsystemsettings = si estos navegadores ya están permitidos en Configuración del Sistema y volver a abrir solstone no ayuda, quita solstone de esa lista, luego desactiva y vuelve a activar esta opción.
 
 macos.settingsview.thisneedsopenssystemsettings = esto necesita { $value0 }. solstone lo usa para leer los títulos de ventana que estos navegadores dan a las herramientas de accesibilidad, y para revisar que el acceso funcione. permitirlo también permite que la actividad agregue direcciones del navegador a tu diario, a menos que desactives eso en actividad. activar esto abre Configuración del Sistema si estos navegadores todavía no están permitidos.
 

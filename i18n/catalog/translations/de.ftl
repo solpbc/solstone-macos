@@ -4026,7 +4026,7 @@ macos.copy.errorsavesourceretrying = deine letzte Änderung an { $source } konnt
 
 macos.settings.ifbrowsersareallowedinsystemsettings = wenn diese Browser in den Systemeinstellungen schon erlaubt sind und erneutes Öffnen nicht hilft, entferne solstone aus dieser Liste und schalte diese Option dann aus und wieder ein.
 
-macos.settingsview.thisneedsopenssystemsettings = dafür wird { $value0 } benötigt. solstone nutzt es, um die Fenstertitel zu lesen, die diese Browser Bedienungshilfen bereitstellen, und um zu prüfen, dass der Zugriff funktioniert. wenn du es erlaubst, kann Bildschirmaktivität auch Browseradressen zu deinem Journal hinzufügen, sofern du das nicht unter Bildschirmaktivität ausschaltest. das Einschalten öffnet die Systemeinstellungen, falls diese Browser noch nicht erlaubt sind.
+macos.settingsview.thisneedsopenssystemsettings = dafür wird { $value0 } benötigt. solstone nutzt es, um die Fenstertitel zu lesen, die diese Browser an Bedienungshilfen geben, und um zu prüfen, dass der Zugriff funktioniert. wenn du es erlaubst, kann Bildschirmaktivität auch Browseradressen zu deinem Journal hinzufügen, sofern du das nicht unter Bildschirmaktivität ausschaltest. das Einschalten öffnet die Systemeinstellungen, falls diese Browser noch nicht erlaubt sind.
 
 macos.settingsview.turningthisonneedsopenssystemsettings = zum Einschalten wird { $value0 } benötigt, und die Systemeinstellungen öffnen sich, falls diese Browser noch nicht erlaubt sind. solstone nutzt es, um die Fenstertitel dieser Browser zu lesen und zu prüfen, dass der Zugriff funktioniert. wenn du es erlaubst, kann Bildschirmaktivität auch Browseradressen zu deinem Journal hinzufügen, sofern du das nicht unter Bildschirmaktivität ausschaltest.
 

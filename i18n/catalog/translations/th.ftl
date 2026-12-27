@@ -3846,7 +3846,7 @@ macos.accessibility.deleteitem = ลบ { $name }
 
 macos.desktopshellmodel.goodlateafternoon = สวัสดีตอนบ่าย
 
-macos.copy.errorsavesourceretrying = บันทึกการเปลี่ยนแปลงล่าสุดของคุณใน { $source } ไม่ได้ แอป solstone จะลองอีกครั้งโดยอัตโนมัติ
+macos.copy.errorsavesourceretrying = บันทึกการเปลี่ยนแปลงล่าสุดของคุณใน { $source } ไม่ได้ แอป solstone จะลองบันทึกต่อโดยอัตโนมัติ
 
 macos.settings.ifbrowsersareallowedinsystemsettings = หากอนุญาตเบราว์เซอร์เหล่านี้ในการตั้งค่าระบบไว้แล้วและการเปิดใหม่ยังไม่ช่วย ให้นำ solstone ออกจากรายการนั้น แล้วปิดและเปิดตัวเลือกนี้อีกครั้ง
 

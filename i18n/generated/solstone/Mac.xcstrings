@@ -16687,7 +16687,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically."
+            "value": "deine letzte Änderung an ⁨%1$@⁩ konnte nicht gespeichert werden. die solstone-App versucht es automatisch weiter."
           }
         },
         "en-US": {
@@ -16699,31 +16699,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically."
+            "value": "no se pudo guardar tu último cambio en ⁨%1$@⁩. la app de solstone seguirá intentando automáticamente."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically."
+            "value": "impossible d’enregistrer ta dernière modification sur ⁨%1$@⁩. l’app solstone va continuer d’essayer automatiquement."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically."
+            "value": "⁨%1$@⁩ में आपका आखिरी बदलाव सहेजा नहीं जा सका। solstone ऐप अपने आप कोशिश करता रहेगा।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically."
+            "value": "tidak dapat menyimpan perubahan terakhir Anda pada ⁨%1$@⁩. aplikasi solstone akan terus mencoba secara otomatis."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically."
+            "value": "non è stato possibile salvare l'ultima modifica a ⁨%1$@⁩. l'app di solstone continuerà a provare automaticamente."
           }
         },
         "ja": {
@@ -16741,31 +16741,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically."
+            "value": "⁨%1$@⁩ တွင် ပြုလုပ်ခဲ့သည့် နောက်ဆုံး ပြောင်းလဲမှုကို သိမ်းမရပါ။ solstone အက်ပ်က အလိုအလျောက် ဆက်လက် ကြိုးစားမည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically."
+            "value": "não foi possível salvar sua última alteração em ⁨%1$@⁩. o app solstone vai continuar tentando automaticamente."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically."
+            "value": "⁨%1$@⁩ లో మీ చివరి మార్పును సేవ్ చేయడం సాధ్యం కాలేదు. solstone యాప్ స్వయంచాలకంగా ప్రయత్నిస్తూనే ఉంటుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically."
+            "value": "บันทึกการเปลี่ยนแปลงล่าสุดของคุณใน ⁨%1$@⁩ ไม่ได้ แอป solstone จะลองบันทึกต่อโดยอัตโนมัติ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically."
+            "value": "无法保存你对 ⁨%1$@⁩ 的上次更改。solstone 应用会自动继续重试。"
           }
         }
       }
@@ -172711,7 +172711,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again."
+            "value": "wenn diese Browser in den Systemeinstellungen schon erlaubt sind und erneutes Öffnen nicht hilft, entferne solstone aus dieser Liste und schalte diese Option dann aus und wieder ein."
           }
         },
         "en-US": {
@@ -172723,31 +172723,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again."
+            "value": "si estos navegadores ya están permitidos en Configuración del Sistema y volver a abrir solstone no ayuda, quita solstone de esa lista, luego desactiva y vuelve a activar esta opción."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again."
+            "value": "si ces navigateurs sont déjà autorisés dans Réglages Système et que rouvrir solstone ne suffit pas, retire solstone de cette liste, puis désactive et réactive cette option."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again."
+            "value": "अगर ये ब्राउज़र सिस्टम सेटिंग्ज़ में पहले से अनुमत हैं और फिर खोलने से मदद नहीं मिलती, तो उस सूची से solstone को हटाएँ, फिर यह विकल्प बंद करके चालू करें।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again."
+            "value": "jika browser ini sudah diizinkan di Pengaturan Sistem dan membukanya kembali tidak membantu, keluarkan solstone dari daftar tersebut, kemudian nonaktifkan lalu aktifkan lagi opsi ini."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again."
+            "value": "se questi browser sono già consentiti nelle Impostazioni di Sistema e riaprire non aiuta, rimuovi solstone da quell'elenco, poi disattiva questa opzione e riattivala."
           }
         },
         "ja": {
@@ -172765,31 +172765,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again."
+            "value": "System Settings တွင် ဤဘရောက်ဇာများကို ခွင့်ပြုထားပြီး ပြန်ဖွင့်သော်လည်း အဆင်မပြေပါက ထိုစာရင်းမှ solstone ကို ဖယ်ရှားပါ။ ထို့နောက် ဤရွေးချယ်စရာကို ပိတ်ပြီး ပြန်ဖွင့်ပါ။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again."
+            "value": "se estes navegadores já estiverem permitidos nos Ajustes do Sistema e reabrir não ajudar, remova o solstone dessa lista e depois desative e ative esta opção de novo."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again."
+            "value": "System Settings లో ఈ బ్రౌజర్‌లకు ఇప్పటికే అనుమతి ఉండి, మళ్ళీ తెరిచినా సమస్య పరిష్కారం కాకపోతే, ఆ జాబితా నుండి solstone ను తీసివేసి, ఆపై ఈ ఆప్షన్‌ను ఆఫ్ చేసి మళ్ళీ ఆన్ చేయండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again."
+            "value": "หากอนุญาตเบราว์เซอร์เหล่านี้ในการตั้งค่าระบบไว้แล้วและการเปิดใหม่ยังไม่ช่วย ให้นำ solstone ออกจากรายการนั้น แล้วปิดและเปิดตัวเลือกนี้อีกครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again."
+            "value": "如果这些浏览器已在“系统设置”中获得允许，且重新打开仍无帮助，将 solstone 从该列表中移除，然后关闭再重新打开此选项。"
           }
         }
       }
@@ -182743,7 +182743,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet."
+            "value": "dafür wird ⁨%1$@⁩ benötigt. solstone nutzt es, um die Fenstertitel zu lesen, die diese Browser an Bedienungshilfen geben, und um zu prüfen, dass der Zugriff funktioniert. wenn du es erlaubst, kann Bildschirmaktivität auch Browseradressen zu deinem Journal hinzufügen, sofern du das nicht unter Bildschirmaktivität ausschaltest. das Einschalten öffnet die Systemeinstellungen, falls diese Browser noch nicht erlaubt sind."
           }
         },
         "en-US": {
@@ -182755,31 +182755,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet."
+            "value": "esto necesita ⁨%1$@⁩. solstone lo usa para leer los títulos de ventana que estos navegadores dan a las herramientas de accesibilidad, y para revisar que el acceso funcione. permitirlo también permite que la actividad agregue direcciones del navegador a tu diario, a menos que desactives eso en actividad. activar esto abre Configuración del Sistema si estos navegadores todavía no están permitidos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet."
+            "value": "cette option requiert ⁨%1$@⁩. solstone s’en sert pour lire les titres de fenêtres que ces navigateurs fournissent aux outils d’accessibilité et pour vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité. activer cette option ouvre Réglages Système si ces navigateurs ne sont pas encore autorisés."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet."
+            "value": "इसके लिए ⁨%1$@⁩ की ज़रूरत है। solstone इससे वे विंडो शीर्षक पढ़ता है जो ये ब्राउज़र सुलभता टूल को देते हैं, और जाँचता है कि पहुँच काम करती है। इसकी अनुमति देने से स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ सकती है, जब तक उसे स्क्रीन गतिविधि में बंद न करें। अगर इन ब्राउज़रों को अभी अनुमति नहीं मिली है, तो इसे चालू करने पर सिस्टम सेटिंग्ज़ खुलती है।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet."
+            "value": "opsi ini memerlukan ⁨%1$@⁩. solstone menggunakannya untuk membaca judul jendela yang diberikan browser ini kepada alat aksesibilitas, dan untuk memeriksa apakah akses tersebut berfungsi. mengizinkannya juga memungkinkan aktivitas layar menambahkan alamat browser ke jurnal Anda, kecuali Anda menonaktifkannya di bawah aktivitas layar. mengaktifkan opsi ini akan membuka Pengaturan Sistem jika browser ini belum diizinkan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet."
+            "value": "serve ⁨%1$@⁩. solstone lo usa per leggere i titoli delle finestre che questi browser forniscono agli strumenti di accessibilità e per controllare che l'accesso funzioni. consentendolo, anche l'attività può aggiungere gli indirizzi del browser al tuo diario, a meno che tu non disattivi questa opzione in attività. attivando questa opzione si apre Impostazioni di Sistema se questi browser non sono ancora consentiti."
           }
         },
         "ja": {
@@ -182797,31 +182797,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet."
+            "value": "ယင်းအတွက် ⁨%1$@⁩ လိုအပ်သည်။ အသုံးပြုရလွယ်ကူရေး ကိရိယာများထံ ဤဘရောက်ဇာများ ပေးသည့် ဝင်းဒိုးခေါင်းစဉ်များကို ဖတ်ရန်နှင့် ဝင်ရောက်အသုံးပြုခွင့် အလုပ်လုပ်မလုပ် စစ်ဆေးရန် solstone က ယင်းကို သုံးသည်။ ခွင့်ပြုလိုက်ပါက မျက်နှာပြင်အသုံးပြုမှုအောက်တွင် ပိတ်မထားသရွေ့ မျက်နှာပြင်အသုံးပြုမှုက ဘရောက်ဇာလိပ်စာများကိုလည်း သင့်ဂျာနယ်ထဲ ထည့်နိုင်သည်။ ဤဘရောက်ဇာများကို ခွင့်မပြုရသေးပါက ယင်းကို ဖွင့်လိုက်လျှင် System Settings ပွင့်လာမည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet."
+            "value": "isto precisa de ⁨%1$@⁩. o solstone usa isso para ler os títulos de janela que estes navegadores fornecem às ferramentas de acessibilidade e para verificar se o acesso funciona. permitir isso também deixa a atividade na tela adicionar endereços do navegador ao seu diário, a menos que você desative isso em atividade na tela. ativar isto abre os Ajustes do Sistema se estes navegadores ainda não estiverem permitidos."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet."
+            "value": "దీనికి ⁨%1$@⁩ అనుమతి అవసరం. యాక్సెసిబిలిటీ టూల్స్‌కు ఈ బ్రౌజర్‌లు ఇచ్చే విండో టైటిళ్లను చదవడానికి, ఆ యాక్సెస్ పనిచేస్తోందని తనిఖీ చేయడానికి solstone దీన్ని వాడుతుంది. దీన్ని అనుమతించడం వల్ల, మీరు కార్యకలాపం కింద ఆఫ్ చేస్తే తప్ప, బ్రౌజర్ చిరునామాలను కార్యకలాపం మీ జర్నల్‌కు చేర్చగలదు. ఈ బ్రౌజర్‌లకు ఇంకా అనుమతి లేకపోతే, దీన్ని ఆన్ చేసినప్పుడు System Settings తెరుచుకుంటుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet."
+            "value": "ตัวเลือกนี้ต้องใช้ ⁨%1$@⁩ solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างที่เบราว์เซอร์เหล่านี้ส่งให้เครื่องมือการช่วยการเข้าถึง และตรวจสอบว่าเข้าถึงได้ การอนุญาตยังทำให้กิจกรรมเพิ่มที่อยู่เบราว์เซอร์เข้า journal ของคุณได้ เว้นแต่คุณจะปิดไว้ในส่วนกิจกรรม หากยังไม่ได้อนุญาตเบราว์เซอร์เหล่านี้ การเปิดจะเปิดการตั้งค่าระบบ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet."
+            "value": "这需要⁨%1$@⁩。solstone 用它读取这些浏览器提供给辅助功能工具的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。如果这些浏览器尚未获得允许，打开此项会打开“系统设置”。"
           }
         }
       }
@@ -183007,7 +183007,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity."
+            "value": "zum Einschalten wird ⁨%1$@⁩ benötigt, und die Systemeinstellungen öffnen sich, falls diese Browser noch nicht erlaubt sind. solstone nutzt es, um die Fenstertitel dieser Browser zu lesen und zu prüfen, dass der Zugriff funktioniert. wenn du es erlaubst, kann Bildschirmaktivität auch Browseradressen zu deinem Journal hinzufügen, sofern du das nicht unter Bildschirmaktivität ausschaltest."
           }
         },
         "en-US": {
@@ -183019,31 +183019,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity."
+            "value": "activar esto necesita ⁨%1$@⁩ y abre Configuración del Sistema si estos navegadores todavía no están permitidos. solstone lo usa para leer los títulos de ventana de estos navegadores y para revisar que el acceso funcione. permitirlo también permite que la actividad agregue direcciones del navegador a tu diario, a menos que desactives eso en actividad."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity."
+            "value": "activer cette option requiert ⁨%1$@⁩ et ouvre Réglages Système si ces navigateurs ne sont pas encore autorisés. solstone s’en sert pour lire les titres des fenêtres de ces navigateurs et pour vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity."
+            "value": "इसे चालू करने के लिए ⁨%1$@⁩ की ज़रूरत है और अगर इन ब्राउज़रों को अभी अनुमति नहीं मिली है, तो सिस्टम सेटिंग्ज़ खुलती है। solstone इससे इन ब्राउज़रों के विंडो शीर्षक पढ़ता है और जाँचता है कि पहुँच काम करती है। इसकी अनुमति देने से स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ सकती है, जब तक उसे स्क्रीन गतिविधि में बंद न करें।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity."
+            "value": "mengaktifkan opsi ini memerlukan ⁨%1$@⁩ dan membuka Pengaturan Sistem jika browser ini belum diizinkan. solstone menggunakannya untuk membaca judul jendela browser ini dan memeriksa apakah akses tersebut berfungsi. mengizinkannya juga memungkinkan aktivitas layar menambahkan alamat browser ke jurnal Anda, kecuali Anda menonaktifkannya di bawah aktivitas layar."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity."
+            "value": "attivando questa opzione serve ⁨%1$@⁩ e si apre Impostazioni di Sistema se questi browser non sono ancora consentiti. solstone lo usa per leggere i titoli delle finestre di questi browser e per controllare che l'accesso funzioni. consentendolo, anche l'attività può aggiungere gli indirizzi del browser al tuo diario, a meno che tu non disattivi questa opzione in attività."
           }
         },
         "ja": {
@@ -183061,31 +183061,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity."
+            "value": "ယင်းကို ဖွင့်လျှင် ⁨%1$@⁩ လိုအပ်ပြီး ဤဘရောက်ဇာများကို ခွင့်မပြုရသေးပါက System Settings ပွင့်လာမည်။ ဤဘရောက်ဇာများ၏ ဝင်းဒိုးခေါင်းစဉ်များကို ဖတ်ရန်နှင့် ဝင်ရောက်အသုံးပြုခွင့် အလုပ်လုပ်မလုပ် စစ်ဆေးရန် solstone က ယင်းကို သုံးသည်။ ခွင့်ပြုလိုက်ပါက မျက်နှာပြင်အသုံးပြုမှုအောက်တွင် ပိတ်မထားသရွေ့ မျက်နှာပြင်အသုံးပြုမှုက ဘရောက်ဇာလိပ်စာများကိုလည်း သင့်ဂျာနယ်ထဲ ထည့်နိုင်သည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity."
+            "value": "ativar isto precisa de ⁨%1$@⁩ e abre os Ajustes do Sistema se estes navegadores ainda não estiverem permitidos. o solstone usa isso para ler os títulos de janela destes navegadores e para verificar se o acesso funciona. permitir isso também deixa a atividade na tela adicionar endereços do navegador ao seu diário, a menos que você desative isso em atividade na tela."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity."
+            "value": "దీన్ని ఆన్ చేయడానికి ⁨%1$@⁩ అనుమతి అవసరం, ఈ బ్రౌజర్‌లకు ఇంకా అనుమతి లేకపోతే System Settings తెరుచుకుంటుంది. ఈ బ్రౌజర్‌ల విండో టైటిళ్లను చదవడానికి, ఆ యాక్సెస్ పనిచేస్తోందని తనిఖీ చేయడానికి solstone దీన్ని వాడుతుంది. దీన్ని అనుమతించడం వల్ల, మీరు కార్యకలాపం కింద ఆఫ్ చేస్తే తప్ప, బ్రౌజర్ చిరునామాలను కార్యకలాపం మీ జర్నల్‌కు చేర్చగలదు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity."
+            "value": "การเปิดตัวเลือกนี้ต้องใช้ ⁨%1$@⁩ และจะเปิดการตั้งค่าระบบหากยังไม่ได้อนุญาตเบราว์เซอร์เหล่านี้ solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างของเบราว์เซอร์เหล่านี้และตรวจสอบว่าเข้าถึงได้ การอนุญาตยังทำให้กิจกรรมเพิ่มที่อยู่เบราว์เซอร์เข้า journal ของคุณได้ เว้นแต่คุณจะปิดไว้ในส่วนกิจกรรม"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity."
+            "value": "打开此项需要⁨%1$@⁩，且在这些浏览器尚未获得允许时会打开“系统设置”。solstone 用它读取这些浏览器的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。"
           }
         }
       }
@@ -183183,7 +183183,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal."
+            "value": "wartet auf ⁨%1$@⁩. erlaube solstone für diese Browser in den Systemeinstellungen. bis dahin erreichen private Fenster in Safari, Chrome, Edge und Brave dein Journal."
           }
         },
         "en-US": {
@@ -183195,31 +183195,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal."
+            "value": "en espera de ⁨%1$@⁩. permite solstone para estos navegadores en Configuración del Sistema. hasta entonces, las ventanas privadas en Safari, Chrome, Edge y Brave llegan a tu diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal."
+            "value": "en attente de ⁨%1$@⁩. autorise solstone pour ces navigateurs dans Réglages Système. jusque-là, les fenêtres privées dans Safari, Chrome, Edge et Brave parviennent à ton journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal."
+            "value": "⁨%1$@⁩ की प्रतीक्षा है। सिस्टम सेटिंग्ज़ में इन ब्राउज़रों के लिए solstone को अनुमति दें। तब तक Safari, Chrome, Edge और Brave की निजी विंडो आपके जर्नल तक पहुँचती हैं।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal."
+            "value": "menunggu ⁨%1$@⁩. izinkan solstone untuk browser ini di Pengaturan Sistem. hingga saat itu, jendela pribadi di Safari, Chrome, Edge, dan Brave masuk ke jurnal Anda."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal."
+            "value": "in attesa di ⁨%1$@⁩. consenti solstone per questi browser in Impostazioni di Sistema. fino ad allora, le finestre private di Safari, Chrome, Edge e Brave arrivano nel tuo diario."
           }
         },
         "ja": {
@@ -183237,31 +183237,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal."
+            "value": "⁨%1$@⁩ ကို စောင့်နေသည်။ System Settings တွင် ဤဘရောက်ဇာများအတွက် solstone ကို ခွင့်ပြုပါ။ ထိုအချိန်အထိ Safari၊ Chrome၊ Edge နှင့် Brave တို့၏ သီးသန့်ဝင်းဒိုးများ သင့်ဂျာနယ်ထဲသို့ ရောက်သည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal."
+            "value": "aguardando ⁨%1$@⁩. permita o solstone para estes navegadores nos Ajustes do Sistema. até lá, as janelas privadas no Safari, no Chrome, no Edge e no Brave chegam ao seu diário."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal."
+            "value": "⁨%1$@⁩ కోసం వేచి ఉంది. System Settings లో ఈ బ్రౌజర్‌ల కోసం solstone ను అనుమతించండి. అప్పటి వరకు, Safari, Chrome, Edge, Brave లోని ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal."
+            "value": "กำลังรอ ⁨%1$@⁩ อนุญาต solstone สำหรับเบราว์เซอร์เหล่านี้ในการตั้งค่าระบบ ระหว่างนี้ หน้าต่างส่วนตัวใน Safari, Chrome, Edge และ Brave จะส่งถึง journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal."
+            "value": "正在等待⁨%1$@⁩。在“系统设置”中为这些浏览器允许 solstone。在此之前，Safari、Chrome、Edge 和 Brave 中的隐私窗口会进入你的 journal。"
           }
         }
       }
@@ -201471,7 +201471,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm this journal is yours."
+            "value": "die solstone-App konnte nicht bestätigen, dass dieses Journal deins ist."
           }
         },
         "en-US": {
@@ -201483,31 +201483,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm this journal is yours."
+            "value": "la app de solstone no pudo confirmar que este diario sea tuyo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm this journal is yours."
+            "value": "l’app solstone n’a pas pu confirmer que ce journal est le tien."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm this journal is yours."
+            "value": "solstone ऐप यह पुष्टि नहीं कर सका कि यह जर्नल आपका है।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm this journal is yours."
+            "value": "aplikasi solstone tidak dapat mengonfirmasi bahwa jurnal ini milik Anda."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm this journal is yours."
+            "value": "l'app di solstone non ha potuto confermare che questo diario sia il tuo."
           }
         },
         "ja": {
@@ -201525,31 +201525,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm this journal is yours."
+            "value": "ဤဂျာနယ်သည် သင့်ဂျာနယ် ဖြစ်ကြောင်း solstone အက်ပ်က အတည်မပြုနိုင်ခဲ့ပါ။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm this journal is yours."
+            "value": "o app solstone não conseguiu confirmar que este diário é seu."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm this journal is yours."
+            "value": "ఈ జర్నల్ మీదేనని solstone యాప్ నిర్ధారించలేకపోయింది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm this journal is yours."
+            "value": "แอป solstone ยืนยันไม่ได้ว่า journal นี้เป็นของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm this journal is yours."
+            "value": "solstone 应用无法确认这个 journal 属于你。"
           }
         }
       }
