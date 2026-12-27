@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- in German, Italian, Japanese, Korean, Simplified Chinese and Spanish, the solstone extension's steps for Safari now call its settings by the names Safari shows.
+
 ## [2.0.110] - 2026-12-26
 
 ### Added

@@ -44,7 +44,7 @@ const PortController = globalThis.SolstoneNativePort;
 const Outbox = globalThis.SolstoneNativeOutbox;
 const Status = globalThis.SolstoneStatus;
 
-const VERSION = "0.5.13";
+const VERSION = "0.5.14";
 const ALARM_NAME = "native-port";
 
 const CONTENT_SCRIPT_FILES = [
