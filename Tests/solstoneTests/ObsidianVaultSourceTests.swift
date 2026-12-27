@@ -1993,6 +1993,21 @@ struct ObsidianDeliveryTests {
         #expect(await harness.saved().vaultPath == nil)
     }
 
+    @Test func aDeclineNotSavedYetStillCountsOnceAnotherVaultIsTurnedOn() async throws {
+        let harness = try await makeHarnessAsking()
+        try harness.blockSaving(true)
+        try harness.blockCommits(true)
+        await harness.source.cancelAfterAlreadySynced()
+        #expect(harness.source.offUnsaved)
+        try harness.blockSaving(false)
+        try harness.blockCommits(false)
+        let other = try makeVault(harness.fixture, "Other", note: "second.md", text: "second vault")
+        await harness.source.turnOn(other)
+        #expect(harness.source.unsavedChoice == nil)
+        #expect(await harness.saved().vaultName == "Other")
+        #expect(try harness.fixture.pendingEntryFiles().isEmpty)
+    }
+
     @Test func goingAheadIsSavedOnceItCanBe() async throws {
         let harness = try await makeHarness()
         harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]

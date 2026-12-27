@@ -486,6 +486,8 @@ actor ObsidianEngine {
     @discardableResult
     func adoptVault(root: URL, name: String) -> Bool {
         guard ensureRecovered() else { return false }
+        // A vault that was declined goes first, or what it has waiting would go with this one's.
+        if unsavedChoice == .decline, !discardUnsentVault() { return false }
         let previous = state
         if setAsideCount > 0 {
             returnSetAsideFiles()

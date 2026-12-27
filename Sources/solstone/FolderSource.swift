@@ -418,7 +418,7 @@ final class FolderSource {
         supportedRefreshDue = .distantPast
         facets = []
         facetsState = paired() ? .offline : .unpaired
-        await engine.restartFirstSetup()
+        await engine.look.choose { await engine.restartFirstSetup() }
         await publishSnapshot()
         nudge()
     }
