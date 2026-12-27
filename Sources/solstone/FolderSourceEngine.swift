@@ -83,8 +83,9 @@ actor FolderSourceEngine {
 
         /// Whether this goes in turn with the other changes to its names. The journal ignores a note
         /// change older than the one it holds, but a removal takes away whatever note is there, and a
-        /// rename says which name to remove.
-        var isInOrder: Bool { kind == .notes || verb == .removed || verb == .renamed }
+        /// rename says which name to remove. Text queued as a note keeps its turn whatever it turns out
+        /// to be.
+        var isInOrder: Bool { kind == .notes || inlineNoteText != nil || verb == .removed || verb == .renamed }
 
         /// Whether this reads its file when it goes, so it can only go while the file has the same bytes.
         var needsItsFile: Bool { delivery == .content && inlineNoteText == nil }
@@ -167,6 +168,57 @@ actor FolderSourceEngine {
                 details.contentHash = nil
                 details.inlineNoteText = nil
                 return details
+            }
+        }
+
+        /// Gives text that waits the kind the journal's list says it is, judged by the text itself: its
+        /// file may have changed since. Returns the files it had something for.
+        mutating func sortWaitingText(by supported: FolderSupportedList) -> Set<String> {
+            var sorted: Set<String> = []
+            var waiting: [PendingEvent] = []
+            for var change in pending {
+                guard let text = change.inlineNoteText else {
+                    waiting.append(change)
+                    continue
+                }
+                let bytes = Data(text.utf8)
+                let (kind, delivery) = FolderSourceClassify.classifyFile(
+                    extension: change.fileExtension, sizeBytes: Int64(bytes.count), isScreenshot: false,
+                    noteBytes: bytes, kinds: kinds, supported: supported
+                )
+                guard kind != change.kind, kind != .other else {
+                    waiting.append(change)
+                    continue
+                }
+                let path = change.relPath
+                sorted.insert(path)
+                if files[path]?.contentHash == change.contentHash {
+                    files[path]?.kind = kind
+                    files[path]?.delivery = delivery
+                    if delivery == .ignore { forgetWhatWasDropped(at: path) }
+                }
+                change.kind = kind
+                if delivery != .content {
+                    change.delivery = .metadataOnly
+                    change.contentHash = nil
+                    change.inlineNoteText = nil
+                }
+                // A file that isn't taken in still has the name it was given.
+                if delivery != .ignore || change.verb == .renamed { waiting.append(change) }
+            }
+            pending = waiting
+            return sorted
+        }
+
+        /// Should the owner take in this kind again, the file is still to go.
+        private mutating func forgetWhatWasDropped(at path: String) {
+            let sent = files[path]?.lastSentHash
+            files[path]?.contentHash = sent
+            // A copy the app downloaded keeps its time, or it would be downloaded again.
+            if files[path]?.fetchedFromCloud == true {
+                files[path]?.cloudEvaluatedUnwanted = true
+            } else {
+                files[path]?.modifiedMs = 0
             }
         }
 
@@ -522,7 +574,23 @@ actor FolderSourceEngine {
     }
 
     func setSupportedList(_ list: FolderSupportedList) {
+        guard list != supported else { return }
         supported = list
+        sortWaitingText()
+    }
+
+    /// Text can have been waiting since before the journal said what it takes.
+    private func sortWaitingText() {
+        var isChanged = false
+        var releases: [CloudReleaseTarget] = []
+        for idx in ledger.folders.indices {
+            let sorted = ledger.folders[idx].sortWaitingText(by: supported)
+            if !sorted.isEmpty { isChanged = true }
+            releases += collectReadyCloudReleases(idx: idx, candidates: sorted)
+        }
+        guard isChanged else { return }
+        save()
+        scheduleCloudReleases(releases)
     }
 
     func supportedList() -> FolderSupportedList {
@@ -3021,8 +3089,8 @@ actor FolderSourceEngine {
             $0 != rename && pending[$0].relPath == path && pending[$0].inlineNoteText != nil
         }
         if let rename {
-            // A note's text, even when the file is a document by now.
-            if carriesText { pending[rename].kind = .notes }
+            // The text's own kind, even when the file is a document by now.
+            if carriesText { pending[rename].kind = change.kind }
             pending[rename].delivery = carriesText ? .content : .metadataOnly
             pending[rename].contentHash = carriesText ? change.contentHash : nil
             pending[rename].inlineNoteText = carriesText ? change.inlineNoteText : nil
@@ -3464,7 +3532,7 @@ actor FolderSourceEngine {
                 if let hash = ev.contentHash, !localFallback.contains(ev.relPath) {
                     ledger.folders[idx].files[ev.relPath]?.lastSentHash = hash
                 }
-                if let text = ev.inlineNoteText {
+                if ev.kind == .notes, let text = ev.inlineNoteText {
                     ledger.folders[idx].files[ev.relPath]?.lastNoteText = text
                 } else if ev.delivery == .content {
                     // The journal has it as something other than the note's text now.
@@ -3867,6 +3935,8 @@ actor FolderSourceEngine {
         guard opened.fault != .unreadable else { return false }
         (ledger, listFault, filesToReadAgain) = opened
         folderPhotosCapabilityListed = nil
+        // The app's own list knows fewer kinds than the one this was sorted by.
+        if supported.fromJournal { sortWaitingText() }
         return listFault == nil
     }
 

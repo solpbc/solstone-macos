@@ -60,6 +60,25 @@ struct FolderSavingTests {
         await f.source.shutdown()
     }
 
+    @Test func whatWaitsInAListReadLateFollowsWhatTheJournalTakes() async throws {
+        let f = try await SavedFolder()
+        try f.save("chat.txt", "User: hi\nAssistant: hello\n")
+        f.now += 5
+        await f.engine.scanAll(now: f.now)
+        try f.blockReading(true)
+        f.reopen()
+        var supported = FolderSupportedList.defaults
+        supported.transcriptExtensions.insert("txt")
+        supported.fromJournal = true
+        await f.engine.setSupportedList(supported)
+        try f.blockReading(false)
+        #expect(await f.engine.readListAgain())
+        f.now += 310
+        let upload = try #require(await f.engine.nextDelivery(now: f.now, ownerPaused: false))
+        #expect(upload.items.map(\.path).sorted() == ["a.md", "chat.txt"])
+        #expect(upload.items.first { $0.path == "chat.txt" }?.kindHint == "transcripts")
+    }
+
     @Test(arguments: ["{", #"{"v":99,"folders":[]}"#])
     func aDamagedOrNewerListIsKeptUntilTheOwnerAddsAFolder(text: String) async throws {
         let f = try await SavedFolder()
@@ -481,9 +500,9 @@ private final class SavedFolder {
         source = Self.makeSource(engine, journal, clock, runsLoop: runsLoop)
     }
 
-    func save(_ name: String, in folder: String = "Notes", at time: Date? = nil) throws {
+    func save(_ name: String, _ text: String? = nil, in folder: String = "Notes", at time: Date? = nil) throws {
         let url = base.appendingPathComponent(folder, isDirectory: true).appendingPathComponent(name)
-        try Data(name.utf8).write(to: url)
+        try Data((text ?? name).utf8).write(to: url)
         try FileManager.default.setAttributes([.modificationDate: time ?? now], ofItemAtPath: url.path)
     }
 

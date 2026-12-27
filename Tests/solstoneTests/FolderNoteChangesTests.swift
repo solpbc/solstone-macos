@@ -1173,6 +1173,132 @@ struct FolderNoteChangesTests {
         }
     }
 
+    // MARK: - What the journal takes
+
+    private static let chat = "User: where is the spare key?\nAssistant: under the blue pot.\n"
+
+    /// What a journal takes that knows a chat saved as text.
+    private var withChats: FolderSupportedList {
+        var list = FolderSupportedList.defaults
+        list.transcriptExtensions.insert("txt")
+        list.fromJournal = true
+        return list
+    }
+
+    private func turnTranscripts(_ isOn: Bool, other: Bool? = nil, _ f: NoteFolder) async {
+        var kinds = FolderKinds.allOn
+        (kinds.transcripts, kinds.other) = (isOn, other ?? isOn)
+        _ = await f.engine.updateKinds(id: f.id, kinds: kinds)
+    }
+
+    /// What goes once the current window closes, with the kind it goes as.
+    private func takeKinds(_ f: NoteFolder) async -> [String] {
+        await f.takeUploads().flatMap { upload in
+            zip(upload.items, f.lines(upload)).map { "\($0.kindHint ?? "details"): \($1)" }
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func aChatFoundOfflineGoesAsAChatOrNotAtAll(takesChats: Bool) async throws {
+        let f = try await NoteFolder("A")
+        await turnTranscripts(takesChats, f)
+        let journal = ScriptedJournal()
+        journal.isOffline = true
+        let source = FolderSource(
+            engine: f.engine, reader: f.reader, transport: journal, ownerPaused: { false },
+            paired: { true }, syncPaused: { false }, serverURL: { "http://localhost" },
+            now: { [clock = f.clock] in clock.now }, runsLoop: false
+        )
+        try f.write("chat.txt", Self.chat, at: f.now)
+        f.now += 5
+        await source.tick()
+        #expect(try f.savedKind("chat.txt") == "notes")
+
+        f.nextWindow()
+        (journal.isOffline, journal.supported) = (false, withChats)
+        for _ in 0..<2 {
+            await source.tick()
+            f.nextWindow()
+        }
+        let sent = journal.uploads.flatMap(\.items)
+        #expect(sent.map(\.kindHint) == (takesChats ? ["transcripts"] : []))
+        #expect(sent.map(\.inlineNoteData) == (takesChats ? [Data(Self.chat.utf8)] : []))
+        #expect(try f.savedKind("chat.txt") == "transcripts")
+        guard !takesChats else { return }
+
+        await turnTranscripts(true, f)
+        await f.look()
+        #expect(await takeKinds(f) == ["transcripts: added chat.txt: \(sha256(Self.chat))"])
+    }
+
+    @Test func aChatPreparedAsANoteDoesntLeave() async throws {
+        let f = try await NoteFolder("A")
+        try await f.save("chat.txt", Self.chat)
+        f.nextWindow()
+        let upload = try #require(await f.next())
+        #expect(await f.engine.canSend(upload))
+        await f.engine.setSupportedList(withChats)
+        #expect(await !f.engine.canSend(upload))
+        #expect(await f.engine.dropIfStale(upload))
+        #expect(await takeKinds(f) == ["transcripts: added chat.txt: \(Self.chat)"])
+    }
+
+    @Test func aChatGoesAsDetailsWhenOnlyThoseAreWanted() async throws {
+        let f = try await NoteFolder("A")
+        await turnTranscripts(false, other: true, f)
+        try await f.save("chat.txt", Self.chat)
+        await f.engine.setSupportedList(withChats)
+        #expect(await takeKinds(f) == ["details: added chat.txt"])
+        await f.look()
+        #expect(await takeKinds(f) == [])
+    }
+
+    @Test(arguments: [false, true])
+    func bothWaitingVersionsGoInOrder(isChat: Bool) async throws {
+        let f = try await NoteFolder("A")
+        let texts = isChat ? [Self.chat, Self.chat + "User: thanks\n"] : ["Buy milk", "Buy milk and bread"]
+        for text in texts {
+            f.nextWindow()
+            try await f.save("n.txt", text)
+        }
+        await f.engine.setSupportedList(withChats)
+        let kind = isChat ? "transcripts" : "notes"
+        #expect(await takeKinds(f) == texts.map { "\(kind): added n.txt: \($0)" })
+        await f.look()
+        #expect(await takeKinds(f) == [])
+    }
+
+    @Test(arguments: [true, false])
+    func waitingTextIsJudgedAsItWasWhenItsFileHasChanged(startsAsChat: Bool) async throws {
+        let f = try await NoteFolder("A")
+        await turnTranscripts(false, f)
+        let (first, second) = startsAsChat ? (Self.chat, "Buy milk") : ("Buy milk", Self.chat)
+        try await f.save("n.txt", first)
+        f.nextWindow()
+        try f.write("n.txt", second, at: f.now)
+        await f.engine.setSupportedList(withChats)
+        #expect(await takeKinds(f) == (startsAsChat ? [] : ["notes: added n.txt: Buy milk"]))
+        await f.look()
+        #expect(await takeKinds(f) == (startsAsChat ? ["notes: added n.txt: Buy milk"] : []))
+    }
+
+    @Test(arguments: [true, false])
+    func aRenameWithAChatKeepsItsPlace(takesChats: Bool) async throws {
+        let f = try await NoteFolder("A")
+        try await f.save("old.txt", "Buy milk")
+        await f.take()
+        await turnTranscripts(takesChats, f)
+        f.startWindow()
+        try f.rename("old.txt", "new.txt")
+        try await f.save("new.txt", Self.chat)
+        await f.engine.setSupportedList(withChats)
+        #expect(await takeKinds(f) == [
+            takesChats ? "transcripts: renamed old.txt -> new.txt: \(Self.chat)" : "details: renamed old.txt -> new.txt",
+        ])
+        await f.look()
+        #expect(await takeKinds(f) == [])
+    }
+
     // MARK: - A new pairing
 
     @Test(arguments: [false, true])
@@ -1412,12 +1538,14 @@ private final class NoteFolder {
 
     /// Everything that goes once the current window closes, in order.
     @discardableResult
-    func take() async -> [String] {
+    func take() async -> [String] { await takeUploads().flatMap { lines($0) } }
+
+    func takeUploads() async -> [FolderSegmentUpload] {
         nextWindow()
-        var sent: [String] = []
+        var sent: [FolderSegmentUpload] = []
         while let upload = await next() {
             let answer = await send(upload)
-            if answer == .delivered() { sent += lines(upload) }
+            if answer == .delivered() { sent.append(upload) }
             await engine.recordAnswer(answer, for: upload, now: now)
         }
         return sent
@@ -1521,10 +1649,15 @@ private final class CountingReader: FolderSystemReading, @unchecked Sendable {
 private final class ScriptedJournal: FolderSourceTransport {
     var uploads: [FolderSegmentUpload] = []
     var whileSending: (() async throws -> Void)?
+    var isOffline = false
+    var supported = FolderSupportedList.defaults
 
-    func capabilities(serverURL: String) async throws -> [String] { [FolderSourceWireConstants.capability] }
+    func capabilities(serverURL: String) async throws -> [String] {
+        if isOffline { throw URLError(.notConnectedToInternet) }
+        return [FolderSourceWireConstants.capability]
+    }
     func fetchFacets(serverURL: String) async throws -> [FolderFacet] { [] }
-    func fetchSupported(serverURL: String) async throws -> FolderSupportedList { .defaults }
+    func fetchSupported(serverURL: String) async throws -> FolderSupportedList { supported }
     func fetchEstimate(serverURL: String, request: FolderEstimateRequest) async throws -> FolderBackfillEstimate {
         throw URLError(.unsupportedURL)
     }
