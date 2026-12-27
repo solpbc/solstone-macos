@@ -320,6 +320,8 @@
 	<string>mac ของคุณเปลี่ยน "เริ่มเมื่อลงชื่อเข้าใช้" ไม่ได้ ใช้สวิตช์เพื่อลองอีกครั้ง</string>
 	<key>m6d61636f732e636f70792e6572726f7273617665636f6e666967</key>
 	<string>บันทึกการเปลี่ยนแปลงไม่ได้ ลองอีกครั้ง</string>
+	<key>m6d61636f732e636f70792e6572726f7273617665736f757263657265747279696e67</key>
+	<string>couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically.</string>
 	<key>m6d61636f732e636f70792e696e707574</key>
 	<string>อินพุต ⁨%1$@⁩, ⁨%2$@⁩</string>
 	<key>m6d61636f732e636f70792e696e70757432</key>
@@ -2714,6 +2716,8 @@
 	<string>ประวัติยังไม่พร้อมใน journal นี้</string>
 	<key>m6d61636f732e73657474696e67732e69636f6e737461746573</key>
 	<string>สถานะไอคอน</string>
+	<key>m6d61636f732e73657474696e67732e696662726f7773657273617265616c6c6f776564696e73797374656d73657474696e6773</key>
+	<string>if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again.</string>
 	<key>m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65</key>
 	<string>หากเปิดใช้การสะท้อนหน้าจอ iPhone อยู่ macos อาจสะท้อนการแจ้งเตือนจาก iphone ของคุณด้วย</string>
 	<key>m6d61636f732e73657474696e67732e69666974636f6e6e65637473616761696e6974636f6d65736261636b</key>
@@ -2949,12 +2953,18 @@
 	<string>ปิดเสียงเพลงในเสียงจากคอมพิวเตอร์</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e636573706f7274696f6e736f66636f6d7075746572736f756e6477686572656d7573696369736465</key>
 	<string>ปิดเสียงจากคอมพิวเตอร์ในช่วงที่ตรวจพบเสียงเพลงและไม่มีเสียงพูด</string>
+	<key>m6d61636f732e73657474696e6773766965772e746869736e656564736f70656e7373797374656d73657474696e6773</key>
+	<string>this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet.</string>
 	<key>m6d61636f732e73657474696e6773766965772e746869736e65656473736f6c73746f6e65757365736974746f7265616474686577696e646f777469746c657374</key>
 	<string>ตัวเลือกนี้ต้องใช้ ⁨%1$@⁩ solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างที่เบราว์เซอร์เหล่านี้ส่งให้เครื่องมือช่วยการเข้าถึง และตรวจสอบว่าสิทธิ์ใช้งานได้ การให้สิทธิ์ยังทำให้กิจกรรมบนหน้าจอเพิ่มที่อยู่เบราว์เซอร์ใน journal ของคุณได้ เว้นแต่คุณปิดไว้ใน "กิจกรรมบนหน้าจอ" การเปิดตัวเลือกนี้จะขอสิทธิ์ดังกล่าว</string>
 	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e61736b73666f72736f6c73746f6e65757365736974746f726561647468657365</key>
 	<string>การเปิดตัวเลือกนี้จะขอ ⁨%1$@⁩ solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างของเบราว์เซอร์เหล่านี้และตรวจสอบว่าสิทธิ์ใช้งานได้ การให้สิทธิ์ยังทำให้กิจกรรมบนหน้าจอเพิ่มที่อยู่เบราว์เซอร์ใน journal ของคุณได้ เว้นแต่คุณปิดไว้ใน "กิจกรรมบนหน้าจอ"</string>
+	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e6e656564736f70656e7373797374656d73657474696e6773</key>
+	<string>turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity.</string>
 	<key>m6d61636f732e73657474696e6773766965772e77616974696e67666f72616c6c6f77736f6c73746f6e65696e73797374656d73657474696e6773697461736b73</key>
 	<string>กำลังรอ ⁨%1$@⁩ อนุญาต solstone ในการตั้งค่าระบบ ระบบจะขอรหัสผ่านของ mac ระหว่างนี้ หน้าต่างส่วนตัวใน Safari, Chrome, Edge และ Brave จะเข้าสู่ journal ของคุณ</string>
+	<key>m6d61636f732e73657474696e6773766965772e77616974696e67666f7262726f7773657273696e73797374656d73657474696e6773</key>
+	<string>waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal.</string>
 	<key>m6d61636f732e73657475702e646f776e6c6f61646661696c6564</key>
 	<string>ดาวน์โหลดไม่สำเร็จ</string>
 	<key>m6d61636f732e73657475702e646f776e6c6f616470726f677265737369736e74617661696c61626c65</key>

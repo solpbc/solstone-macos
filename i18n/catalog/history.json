@@ -3587,6 +3587,26 @@
       "selector": null
     },
     {
+      "id": "macos.copy.errorsavesourceretrying",
+      "resource": "m6d61636f732e636f70792e6572726f7273617665736f757263657265747279696e67",
+      "namespace": "macos.copy",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "source",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.copy.errorstartobserving",
       "resource": "m6d61636f732e636f70792e6572726f7273746172746f6273657276696e67",
       "namespace": "macos.copy",
@@ -26547,6 +26567,18 @@
       "selector": null
     },
     {
+      "id": "macos.settings.ifbrowsersareallowedinsystemsettings",
+      "resource": "m6d61636f732e73657474696e67732e696662726f7773657273617265616c6c6f776564696e73797374656d73657474696e6773",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone",
       "resource": "m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65",
       "namespace": "macos.settings",
@@ -28251,6 +28283,26 @@
       "selector": null
     },
     {
+      "id": "macos.settingsview.thisneedsopenssystemsettings",
+      "resource": "m6d61636f732e73657474696e6773766965772e746869736e656564736f70656e7373797374656d73657474696e6773",
+      "namespace": "macos.settingsview",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "value0",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest",
       "resource": "m6d61636f732e73657474696e6773766965772e746869736e65656473736f6c73746f6e65757365736974746f7265616474686577696e646f777469746c657374",
       "namespace": "macos.settingsview",
@@ -28303,6 +28355,26 @@
       "selector": null
     },
     {
+      "id": "macos.settingsview.turningthisonneedsopenssystemsettings",
+      "resource": "m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e6e656564736f70656e7373797374656d73657474696e6773",
+      "namespace": "macos.settingsview",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "value0",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks",
       "resource": "m6d61636f732e73657474696e6773766965772e77616974696e67666f72616c6c6f77736f6c73746f6e65696e73797374656d73657474696e6773697461736b73",
       "namespace": "macos.settingsview",
@@ -28326,6 +28398,26 @@
           "value": " "
         }
       ],
+      "selector": null
+    },
+    {
+      "id": "macos.settingsview.waitingforbrowsersinsystemsettings",
+      "resource": "m6d61636f732e73657474696e6773766965772e77616974696e67666f7262726f7773657273696e73797374656d73657474696e6773",
+      "namespace": "macos.settingsview",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "value0",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
       "selector": null
     },
     {

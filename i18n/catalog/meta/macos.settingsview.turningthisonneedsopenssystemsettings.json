@@ -1,0 +1,21 @@
+{
+  "description": "turning this on needs {value0} and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity.",
+  "context": "Accessibility hint on macOS 27.3 and later for the private windows browser-check toggle. value0 is the localized System Settings list name (System & App Protection Override). Turning this on does not raise a prompt on 27.3+. Shown by Sources/solstone/SettingsView.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "value0",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "4da4f40ee71633de1d1a584c10ceca515de161259f5c3b2a8ae164d572adfc74",
+  "risk": "routine",
+  "auto_merge": true
+}

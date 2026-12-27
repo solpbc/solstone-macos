@@ -40,7 +40,12 @@ struct OwnerChoicesAtQuitTests {
         case .screenshots: await app.screenshots.turnOff()
         case .obsidian: await app.obsidian.turnOff()
         }
-        #expect(app.state.saveErrorLine == UICopy.ERROR_SAVE_CONFIG)
+        let expectedSource: String = switch store {
+        case .folders: FolderSourceCopy.label
+        case .screenshots: ScreenshotCopy.label
+        case .obsidian: MacStrings.macos_ui_obsidian()
+        }
+        #expect(app.state.saveErrorLine == UICopy.unsavedSourceChoice(sources: [expectedSource]))
         try app.blockSaving(false)
         switch store {
         case .folders: await app.folders.tick()

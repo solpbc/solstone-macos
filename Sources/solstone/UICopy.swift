@@ -524,6 +524,10 @@ public enum UICopy {
             case .firefox: return MacStrings.macos_uicopy_firefox()
             }
         }
+        return formattedList(names)
+    }
+
+    private static func formattedList(_ names: [String]) -> String {
         if MacStrings.language != "en-US" {
             let formatter = ListFormatter()
             formatter.locale = Locale(identifier: MacStrings.language)
@@ -537,6 +541,10 @@ public enum UICopy {
             let leading = names.dropLast().joined(separator: ", ")
             return MacStrings.macos_uicopy_and("\(leading)", "\(names.last!)")
         }
+    }
+
+    static func unsavedSourceChoice(sources: [String]) -> String {
+        MacStrings.macos_copy_errorsavesourceretrying(formattedList(sources))
     }
 
     public static func browserKeptOutMenuTitle(browsers: [PrivateBrowser]) -> String {
@@ -757,11 +765,14 @@ public enum UICopy {
             default: MacStrings.macos_ui_accessibility()
             }
         }
+        static func usesPerAppAccessibilityList(macOS: OperatingSystemVersion) -> Bool {
+            (macOS.majorVersion, macOS.minorVersion) >= (27, 3)
+        }
         /// From macOS 27.3 nothing prompts and the list has no switch, so this says what to press,
         /// in Apple's words. It asks for the browsers alone, not the whole mac. `nil` before 27.3.
         /// - Parameter alreadyListed: solstone is in the list, and these browsers still need allowing there.
         static func allowBrowsersHelp(macOS: OperatingSystemVersion, browsers: [PrivateBrowser], alreadyListed: Bool) -> String? {
-            guard (macOS.majorVersion, macOS.minorVersion) >= (27, 3), !browsers.isEmpty else { return nil }
+            guard usesPerAppAccessibilityList(macOS: macOS), !browsers.isEmpty else { return nil }
             let names = UICopy.formattedBrowserList(browsers)
             return alreadyListed ? MacStrings.macos_uicopy_allowmorebrowsershelp(names) : MacStrings.macos_uicopy_allowbrowsershelp(names)
         }

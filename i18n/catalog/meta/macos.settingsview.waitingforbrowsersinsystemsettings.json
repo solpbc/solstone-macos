@@ -1,0 +1,21 @@
+{
+  "description": "waiting for {value0}. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal.",
+  "context": "Shown on macOS 27.3 and later while waiting for per-browser access in System Settings. value0 is the localized System Settings list name (System & App Protection Override). Paired with the click-by-click Choose Apps help below it. Shown by Sources/solstone/SettingsView.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "value0",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "0b056f00e5efff8c6509cc2d394ed8033c999e7ba0a269f012c6df0dae53058d",
+  "risk": "routine",
+  "auto_merge": true
+}

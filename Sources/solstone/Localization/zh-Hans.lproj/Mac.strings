@@ -320,6 +320,8 @@
 	<string>你的 mac 没有更改“登录时启动”。使用开关重试。</string>
 	<key>m6d61636f732e636f70792e6572726f7273617665636f6e666967</key>
 	<string>无法保存这项更改。重试。</string>
+	<key>m6d61636f732e636f70792e6572726f7273617665736f757263657265747279696e67</key>
+	<string>couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically.</string>
 	<key>m6d61636f732e636f70792e696e707574</key>
 	<string>输入 ⁨%1$@⁩，⁨%2$@⁩</string>
 	<key>m6d61636f732e636f70792e696e70757432</key>
@@ -2714,6 +2716,8 @@
 	<string>此 journal 中的历史记录尚未就绪。</string>
 	<key>m6d61636f732e73657474696e67732e69636f6e737461746573</key>
 	<string>图标状态</string>
+	<key>m6d61636f732e73657474696e67732e696662726f7773657273617265616c6c6f776564696e73797374656d73657474696e6773</key>
+	<string>if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again.</string>
 	<key>m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65</key>
 	<string>如果开启了“iPhone 镜像”，macos 也可能镜像来自你 iPhone 的提醒。</string>
 	<key>m6d61636f732e73657474696e67732e69666974636f6e6e65637473616761696e6974636f6d65736261636b</key>
@@ -2949,12 +2953,18 @@ solstone 应用收下你分享给它的内容，全部进入你的 journal。
 	<string>静音电脑声音中的音乐</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e636573706f7274696f6e736f66636f6d7075746572736f756e6477686572656d7573696369736465</key>
 	<string>会把电脑声音中检测到音乐但没有语音的部分静音。</string>
+	<key>m6d61636f732e73657474696e6773766965772e746869736e656564736f70656e7373797374656d73657474696e6773</key>
+	<string>this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet.</string>
 	<key>m6d61636f732e73657474696e6773766965772e746869736e65656473736f6c73746f6e65757365736974746f7265616474686577696e646f777469746c657374</key>
 	<string>这需要 ⁨%1$@⁩。solstone 用它读取这些浏览器提供给辅助功能工具的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。打开此项会请求它。</string>
 	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e61736b73666f72736f6c73746f6e65757365736974746f726561647468657365</key>
 	<string>打开此项会请求 ⁨%1$@⁩。solstone 用它读取这些浏览器的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。</string>
+	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e6e656564736f70656e7373797374656d73657474696e6773</key>
+	<string>turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity.</string>
 	<key>m6d61636f732e73657474696e6773766965772e77616974696e67666f72616c6c6f77736f6c73746f6e65696e73797374656d73657474696e6773697461736b73</key>
 	<string>正在等待 ⁨%1$@⁩权限。到“系统设置”中允许 solstone，系统会要求输入这台 mac 的密码。在此之前，Safari、Chrome、Edge 和 Brave 中的隐私窗口会进入你的 journal。</string>
+	<key>m6d61636f732e73657474696e6773766965772e77616974696e67666f7262726f7773657273696e73797374656d73657474696e6773</key>
+	<string>waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal.</string>
 	<key>m6d61636f732e73657475702e646f776e6c6f61646661696c6564</key>
 	<string>下载失败。</string>
 	<key>m6d61636f732e73657475702e646f776e6c6f616470726f677265737369736e74617661696c61626c65</key>

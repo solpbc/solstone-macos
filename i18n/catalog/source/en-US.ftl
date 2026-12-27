@@ -169,6 +169,8 @@ macos.copy.errorloginitem = your mac wouldn't change "start at login". use the s
 
 macos.copy.errorsaveconfig = couldn't save that change. try it again.
 
+macos.copy.errorsavesourceretrying = couldn't save your last change to { $source }. the solstone app will keep trying automatically.
+
 macos.copy.input = input { $number }, { $label }
 
 macos.copy.input2 = input { $number }
@@ -1382,6 +1384,8 @@ macos.settings.iconstates = icon states
 macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = if iPhone Mirroring is on, macos may also mirror alerts from your iphone.
 macos.settings.ifitconnectsagainitcomesback = if it connects again, it comes back at its default setting. to keep it off, turn it off instead.
 
+macos.settings.ifbrowsersareallowedinsystemsettings = if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again.
+
 macos.settings.ifsolstoneisoninsystemsettings = if solstone is on in System Settings and reopening doesn't help, remove solstone from that list with the minus button, then turn this option off and on again.
 
 macos.settings.keepactivityonwhilepaused = keep activity on while paused
@@ -1590,11 +1594,17 @@ macos.settingsview.silencemusicincomputersound = silence music in computer sound
 
 macos.settingsview.silencesportionsofcomputersoundwheremusicisde = silences portions of computer sound where music is detected but no speech.
 
+macos.settingsview.thisneedsopenssystemsettings = this needs { $value0 }. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet.
+
 macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = this needs{ $slot0 }{ $value0 }. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on asks for it.
 
 macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = turning this on asks for{ $slot0 }{ $value0 }. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity.
 
+macos.settingsview.turningthisonneedsopenssystemsettings = turning this on needs { $value0 } and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity.
+
 macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = waiting for{ $slot0 }{ $value0 }. allow solstone in System Settings; it asks for your mac's password. until then, private windows in Safari, Chrome, Edge and Brave reach your journal.
+
+macos.settingsview.waitingforbrowsersinsystemsettings = waiting for { $value0 }. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal.
 
 macos.setup.downloadfailed = download failed.
 

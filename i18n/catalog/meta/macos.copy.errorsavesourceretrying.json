@@ -1,0 +1,21 @@
+{
+  "description": "couldn't save your last change to {source}. the solstone app will keep trying automatically.",
+  "context": "Shown in the settings shell while a choice for folders, Obsidian, or screenshots hasn't saved yet and background retry is running. source is the localized source name or formatted list of source names. Shown by Sources/solstone/DesktopShellInputs.swift via Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "source",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 400,
+  "source_revision": "561b7ff4340d3a5edb6dea909473311f9b081ae16ff92c1110919f26a915c402",
+  "risk": "routine",
+  "auto_merge": true
+}

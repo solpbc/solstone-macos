@@ -874,6 +874,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_copy_errorsavesourceretrying(_ source: String) -> String {
+        render("m6d61636f732e636f70792e6572726f7273617665736f757263657265747279696e67", [source])
+    }
+
+    @usableFromInline
     static func macos_copy_input(_ number: String, _ label: String) -> String {
         render("m6d61636f732e636f70792e696e707574", [number, label])
     }
@@ -7514,6 +7519,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_settings_ifbrowsersareallowedinsystemsettings() -> String {
+        render("m6d61636f732e73657474696e67732e696662726f7773657273617265616c6c6f776564696e73797374656d73657474696e6773", [])
+    }
+
+    @usableFromInline
     static func macos_settings_ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone() -> String {
         render("m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65", [])
     }
@@ -8079,6 +8089,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_settingsview_thisneedsopenssystemsettings(_ value0: String) -> String {
+        render("m6d61636f732e73657474696e6773766965772e746869736e656564736f70656e7373797374656d73657474696e6773", [value0])
+    }
+
+    @usableFromInline
     static func macos_settingsview_thisneedssolstoneusesittoreadthewindowtitlest(_ value0: String) -> String {
         render("m6d61636f732e73657474696e6773766965772e746869736e65656473736f6c73746f6e65757365736974746f7265616474686577696e646f777469746c657374", [value0])
     }
@@ -8089,8 +8104,18 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_settingsview_turningthisonneedsopenssystemsettings(_ value0: String) -> String {
+        render("m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e6e656564736f70656e7373797374656d73657474696e6773", [value0])
+    }
+
+    @usableFromInline
     static func macos_settingsview_waitingforallowsolstoneinsystemsettingsitasks(_ value0: String) -> String {
         render("m6d61636f732e73657474696e6773766965772e77616974696e67666f72616c6c6f77736f6c73746f6e65696e73797374656d73657474696e6773697461736b73", [value0])
+    }
+
+    @usableFromInline
+    static func macos_settingsview_waitingforbrowsersinsystemsettings(_ value0: String) -> String {
+        render("m6d61636f732e73657474696e6773766965772e77616974696e67666f7262726f7773657273696e73797374656d73657474696e6773", [value0])
     }
 
     @usableFromInline

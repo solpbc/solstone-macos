@@ -3909,7 +3909,7 @@ struct SettingsView: View {
                         .disabled(!appState.config.excludePrivateBrowsing)
                         .focused($privateWindowKeyboardFocused)
                         .accessibilityFocused($privateWindowAccessibilityFocused)
-                        .accessibilityHint(MacStrings.macos_settingsview_turningthisonasksforsolstoneusesittoreadthese("\(UICopy.Websites.accessibilityName(macOS: ProcessInfo.processInfo.operatingSystemVersion))"))
+                        .accessibilityHint(Self.privateWindowAccessibilityHint(macOS: ProcessInfo.processInfo.operatingSystemVersion))
                         .accessibilityIdentifier(AXID.Settings.Privacy.privateBrowsingAccessibility)
                     Text(Self.privateWindowAccessibilityExplanation(macOS: ProcessInfo.processInfo.operatingSystemVersion))
                         .font(.caption)
@@ -3954,8 +3954,31 @@ struct SettingsView: View {
     }
 
 
+    static func privateWindowAccessibilityHint(macOS: OperatingSystemVersion) -> String {
+        let list = UICopy.Websites.accessibilityName(macOS: macOS)
+        return UICopy.Websites.usesPerAppAccessibilityList(macOS: macOS)
+            ? MacStrings.macos_settingsview_turningthisonneedsopenssystemsettings(list)
+            : MacStrings.macos_settingsview_turningthisonasksforsolstoneusesittoreadthese(list)
+    }
+
     static func privateWindowAccessibilityExplanation(macOS: OperatingSystemVersion) -> String {
-        MacStrings.macos_settingsview_thisneedssolstoneusesittoreadthewindowtitlest("\(UICopy.Websites.accessibilityName(macOS: macOS))")
+        let list = UICopy.Websites.accessibilityName(macOS: macOS)
+        return UICopy.Websites.usesPerAppAccessibilityList(macOS: macOS)
+            ? MacStrings.macos_settingsview_thisneedsopenssystemsettings(list)
+            : MacStrings.macos_settingsview_thisneedssolstoneusesittoreadthewindowtitlest(list)
+    }
+
+    static func privateWindowAccessibilityWaitingText(macOS: OperatingSystemVersion) -> String {
+        let list = UICopy.Websites.accessibilityName(macOS: macOS)
+        return UICopy.Websites.usesPerAppAccessibilityList(macOS: macOS)
+            ? MacStrings.macos_settingsview_waitingforbrowsersinsystemsettings(list)
+            : MacStrings.macos_settingsview_waitingforallowsolstoneinsystemsettingsitasks(list)
+    }
+
+    static func privateWindowAccessibilityNotWorkingHelp(macOS: OperatingSystemVersion) -> String {
+        UICopy.Websites.usesPerAppAccessibilityList(macOS: macOS)
+            ? MacStrings.macos_settings_ifbrowsersareallowedinsystemsettings()
+            : MacStrings.macos_settings_ifsolstoneisoninsystemsettings()
     }
 
     static var privateWindowBrowsersToAllow: [PrivateBrowser] {
@@ -4009,7 +4032,7 @@ struct SettingsView: View {
                         .font(.caption)
                 }
                 Label {
-                    Text(MacStrings.macos_settingsview_waitingforallowsolstoneinsystemsettingsitasks("\(UICopy.Websites.accessibilityName(macOS: ProcessInfo.processInfo.operatingSystemVersion))"))
+                    Text(Self.privateWindowAccessibilityWaitingText(macOS: ProcessInfo.processInfo.operatingSystemVersion))
                 } icon: {
                     Image(systemName: "hourglass").foregroundStyle(.secondary)
                 }
@@ -4048,7 +4071,7 @@ struct SettingsView: View {
                         .buttonStyle(.link)
                         .accessibilityIdentifier(AXID.Settings.Privacy.privateBrowsingAccessibilityReopen)
                 }
-                Text(MacStrings.macos_settings_ifsolstoneisoninsystemsettings())
+                Text(Self.privateWindowAccessibilityNotWorkingHelp(macOS: ProcessInfo.processInfo.operatingSystemVersion))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             case .off:

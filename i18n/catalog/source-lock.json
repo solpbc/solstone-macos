@@ -14880,6 +14880,13 @@
       ]
     },
     {
+      "id": "macos.copy.errorsavesourceretrying",
+      "source": "561b7ff4340d3a5edb6dea909473311f9b081ae16ff92c1110919f26a915c402",
+      "contract": "982bd12bcab9721f92cbfaa487f7632556546fe68af54a3abeb068c771ad2e28",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.copy.input",
       "source": "56938fe5db0e1e675610fedb9d23907d8dc4eb3cc45fde994478b239eb0854db",
       "contract": "dde1117d3630070ac4e413c3e261710966da7edd2b0d0676baf2365b9defd5fc",
@@ -132528,6 +132535,13 @@
       ]
     },
     {
+      "id": "macos.settings.ifbrowsersareallowedinsystemsettings",
+      "source": "8532aa8af384d396ca022a8af9e3e6f3108096093ed572851f4e397d99fed482",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone",
       "source": "2c78a053484d03b6d36dd125c0ec9044ccd9aca201bc85ea6e01460911e76f8f",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -142246,6 +142260,13 @@
       ]
     },
     {
+      "id": "macos.settingsview.thisneedsopenssystemsettings",
+      "source": "ba3a92b1fa4c8b8b3065175585704a946339b5457bf64493b2972144d0f1cb26",
+      "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest",
       "source": "f91157a9c45cf0e435fbdcd95dcce784556a37b0b6a367290078ca1ee39c698f",
       "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
@@ -142418,6 +142439,13 @@
       ]
     },
     {
+      "id": "macos.settingsview.turningthisonneedsopenssystemsettings",
+      "source": "4da4f40ee71633de1d1a584c10ceca515de161259f5c3b2a8ae164d572adfc74",
+      "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks",
       "source": "1b0fb75ea53569b1750fe214520040adbf51a1046bd7bbb94b2ddedfab82008e",
       "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
@@ -142502,6 +142530,13 @@
           "protected": "ccf9e50c7c88a6d452e65b0bb51cb95329333dc38e160296a936c677a027d86f"
         }
       ]
+    },
+    {
+      "id": "macos.settingsview.waitingforbrowsersinsystemsettings",
+      "source": "0b056f00e5efff8c6509cc2d394ed8033c999e7ba0a269f012c6df0dae53058d",
+      "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.setup.downloadfailed",

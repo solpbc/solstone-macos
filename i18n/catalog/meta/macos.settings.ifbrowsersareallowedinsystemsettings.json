@@ -1,0 +1,16 @@
+{
+  "description": "if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again.",
+  "context": "Shown on macOS 27.3 and later under private windows status when access is not working. Replaces the pre-27.3 toggle/minus-button wording because System & App Protection Override has no switch. Shown by Sources/solstone/SettingsView.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 400,
+  "source_revision": "8532aa8af384d396ca022a8af9e3e6f3108096093ed572851f4e397d99fed482",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -320,6 +320,8 @@
 	<string>お使いのmacで「ログイン時に開く」を変更できませんでした。スイッチを使って、もう一度お試しください。</string>
 	<key>m6d61636f732e636f70792e6572726f7273617665636f6e666967</key>
 	<string>その変更を保存できませんでした。もう一度お試しください。</string>
+	<key>m6d61636f732e636f70792e6572726f7273617665736f757263657265747279696e67</key>
+	<string>couldn't save your last change to ⁨%1$@⁩. the solstone app will keep trying automatically.</string>
 	<key>m6d61636f732e636f70792e696e707574</key>
 	<string>入力⁨%1$@⁩、⁨%2$@⁩</string>
 	<key>m6d61636f732e636f70792e696e70757432</key>
@@ -2714,6 +2716,8 @@
 	<string>履歴は、このジャーナルではまだ準備ができていません。</string>
 	<key>m6d61636f732e73657474696e67732e69636f6e737461746573</key>
 	<string>アイコンの状態</string>
+	<key>m6d61636f732e73657474696e67732e696662726f7773657273617265616c6c6f776564696e73797374656d73657474696e6773</key>
+	<string>if these browsers are already allowed in System Settings and reopening doesn't help, remove solstone from that list, then turn this option off and on again.</string>
 	<key>m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65</key>
 	<string>iPhoneミラーリングがオンの場合、macosはiphoneからのアラートもミラーリングすることがあります。</string>
 	<key>m6d61636f732e73657474696e67732e69666974636f6e6e65637473616761696e6974636f6d65736261636b</key>
@@ -2949,12 +2953,18 @@ solstoneアプリは共有したものを受け取り、そのすべてがジャ
 	<string>コンピューターの音に含まれる音楽を無音にする</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e636573706f7274696f6e736f66636f6d7075746572736f756e6477686572656d7573696369736465</key>
 	<string>コンピューターの音のうち、音楽が検出され、発話がない部分を無音にします。</string>
+	<key>m6d61636f732e73657474696e6773766965772e746869736e656564736f70656e7373797374656d73657474696e6773</key>
+	<string>this needs ⁨%1$@⁩. solstone uses it to read the window titles these browsers give to accessibility tools, and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity. turning this on opens System Settings if these browsers aren't allowed yet.</string>
 	<key>m6d61636f732e73657474696e6773766965772e746869736e65656473736f6c73746f6e65757365736974746f7265616474686577696e646f777469746c657374</key>
 	<string>これには⁨%1$@⁩が必要です。solstoneはこのアクセス権を使って、これらのブラウザがアクセシビリティのツールに渡すウィンドウのタイトルを読み取り、アクセスが機能していることを確認します。許可すると、アクティビティの設定でオフにしない限り、アクティビティがブラウザのアドレスをジャーナルに追加できるようにもなります。これをオンにすると、許可を求めます。 </string>
 	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e61736b73666f72736f6c73746f6e65757365736974746f726561647468657365</key>
 	<string>これをオンにすると、⁨%1$@⁩の許可を求めます。solstoneはこのアクセス権を使って、これらのブラウザのウィンドウのタイトルを読み取り、アクセスが機能していることを確認します。許可すると、アクティビティの設定でオフにしない限り、アクティビティがブラウザのアドレスをジャーナルに追加できるようにもなります。 </string>
+	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e6e656564736f70656e7373797374656d73657474696e6773</key>
+	<string>turning this on needs ⁨%1$@⁩ and opens System Settings if these browsers aren't allowed yet. solstone uses it to read these browsers' window titles and to check that the access works. allowing it also lets activity add browser addresses to your journal, unless you turn that off under activity.</string>
 	<key>m6d61636f732e73657474696e6773766965772e77616974696e67666f72616c6c6f77736f6c73746f6e65696e73797374656d73657474696e6773697461736b73</key>
 	<string>⁨%1$@⁩の許可を待っています。システム設定でsolstoneを許可してください。macのパスワードの入力を求められます。それまでの間、Safari、Chrome、Edge、Braveのプライベートウィンドウはジャーナルに入ります。 </string>
+	<key>m6d61636f732e73657474696e6773766965772e77616974696e67666f7262726f7773657273696e73797374656d73657474696e6773</key>
+	<string>waiting for ⁨%1$@⁩. allow solstone for these browsers in System Settings. until then, private windows in Safari, Chrome, Edge and Brave reach your journal.</string>
 	<key>m6d61636f732e73657475702e646f776e6c6f61646661696c6564</key>
 	<string>ダウンロードに失敗しました。</string>
 	<key>m6d61636f732e73657475702e646f776e6c6f616470726f677265737369736e74617661696c61626c65</key>

@@ -372,10 +372,13 @@ extension AppState {
 
     /// The line above every page while a change the owner made isn't saved.
     var saveErrorLine: String? {
-        let isSourceChoiceUnsaved = obsidianSource?.unsavedChoice != nil
-            || folderSource?.snapshot.isChoiceUnsaved == true
-            || screenshotSource?.snapshot.isChoiceUnsaved == true
-        return configSaveError ?? (isSourceChoiceUnsaved ? UICopy.ERROR_SAVE_CONFIG : nil)
+        if let configSaveError { return configSaveError }
+        var sources: [String] = []
+        if folderSource?.snapshot.isChoiceUnsaved == true { sources.append(FolderSourceCopy.label) }
+        if obsidianSource?.unsavedChoice != nil { sources.append(MacStrings.macos_ui_obsidian()) }
+        if screenshotSource?.snapshot.isChoiceUnsaved == true { sources.append(ScreenshotCopy.label) }
+        guard !sources.isEmpty else { return nil }
+        return UICopy.unsavedSourceChoice(sources: sources)
     }
 
     var journalPill: JournalPill { deriveJournalPill(journalPillInputs) }
