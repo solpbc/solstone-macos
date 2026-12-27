@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- on mac, after you discarded waiting browser pages, the solstone app could still say pages had been waiting too long.
 - in a folder, renaming an older photo could bring it into your journal even if you chose to leave it out. a new photo with the old name could get skipped.
 - when your mac couldn't reach your journal, some web pages could get skipped.
 - in Safari, the last changes to a page could be missing from your journal if you closed the tab or went to another page.

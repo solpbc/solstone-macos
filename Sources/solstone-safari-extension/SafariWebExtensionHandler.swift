@@ -21,29 +21,49 @@ private final class RelaySockets: @unchecked Sendable {
     static let shared = RelaySockets()
     private let lock = NSLock()
     private var order: [String] = []
-    private var sockets: [String: Int32] = [:]
+    private var sockets: [String: Entry] = [:]
 
-    func withLock<T>(_ body: (RelaySockets) -> T) -> T {
+    final class Entry {
+        let lock = NSLock()
+        var users = 0 // Protected by the table lock, including waiting writers.
+        var fd: Int32?
+
+        func disconnect() {
+            if let fd { close(fd) }
+            fd = nil
+        }
+
+        deinit { disconnect() }
+    }
+
+    func acquire(_ connection: String, create: Bool) -> Entry? {
         lock.lock()
         defer { lock.unlock() }
-        return body(self)
-    }
-
-    func socket(for connection: String) -> Int32? { sockets[connection] }
-
-    func insert(_ fd: Int32, for connection: String) {
-        sockets[connection] = fd
-        order.append(connection)
-        // A connection whose page Safari unloaded never says goodbye.
-        while order.count > maxConnections {
-            let oldest = order.removeFirst()
-            if let stale = sockets.removeValue(forKey: oldest) { close(stale) }
+        if let entry = sockets[connection] {
+            entry.users += 1
+            return entry
         }
+        guard create else { return nil }
+        if order.count == maxConnections {
+            guard let oldest = order.first(where: { sockets[$0]?.users == 0 }) else { return nil }
+            order.removeAll { $0 == oldest }
+            sockets[oldest] = nil
+        }
+        let entry = Entry()
+        entry.users = 1
+        sockets[connection] = entry
+        order.append(connection)
+        return entry
     }
 
-    func remove(_ connection: String) {
-        order.removeAll { $0 == connection }
-        if let fd = sockets.removeValue(forKey: connection) { close(fd) }
+    func release(_ connection: String, entry: Entry) {
+        lock.lock()
+        defer { lock.unlock() }
+        entry.users -= 1
+        if entry.users == 0 && entry.fd == nil {
+            order.removeAll { $0 == connection }
+            sockets[connection] = nil
+        }
     }
 }
 
@@ -65,32 +85,39 @@ final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
     }
 
     private static func handle(_ message: [String: Any], connection: String) -> [String: Any] {
-        RelaySockets.shared.withLock { sockets in
-            if message["close"] as? Bool == true {
-                sockets.remove(connection)
-                return ["c": connection]
-            }
-            guard let text = message["f"] as? String else { return ["c": connection] }
-            let frame = Data(text.utf8)
-            if let fd = sockets.socket(for: connection) {
-                if writeFrame(fd, frame) { return ["c": connection] }
-                sockets.remove(connection)
-                return ["c": connection, "closed": true]
-            }
+        let closing = message["close"] as? Bool == true
+        let text = message["f"] as? String
+        guard closing || text != nil else { return ["c": connection] }
+        let sockets = RelaySockets.shared
+        guard let entry = sockets.acquire(connection, create: !closing) else {
+            return closing ? ["c": connection] : ["c": connection, "closed": true]
+        }
+        entry.lock.lock()
+        defer {
+            sockets.release(connection, entry: entry)
+            entry.lock.unlock()
+        }
+        guard !closing, let text else {
+            entry.disconnect()
+            return ["c": connection]
+        }
+        if entry.fd == nil {
             guard let fd = connectToApp() else {
-                // The app isn't running: answer the hello the way the helper does.
                 logger.notice("connection \(connection.prefix(8), privacy: .public): app unavailable")
                 return ["c": connection, "f": [unavailableHelloAck], "closed": true]
             }
+            entry.fd = fd
             let open = Data("{\"c\":\"\(connection)\",\"type\":\"safari_open\"}".utf8)
-            guard writeFrame(fd, open), writeFrame(fd, frame) else {
-                close(fd)
+            guard writeFrame(fd, open) else {
+                entry.disconnect()
                 return ["c": connection, "closed": true]
             }
-            sockets.insert(fd, for: connection)
-            logger.notice("connection \(connection.prefix(8), privacy: .public): opened")
-            return ["c": connection]
         }
+        guard let fd = entry.fd, writeFrame(fd, Data(text.utf8)) else {
+            entry.disconnect()
+            return ["c": connection, "closed": true]
+        }
+        return ["c": connection]
     }
 
     private static func connectToApp() -> Int32? {

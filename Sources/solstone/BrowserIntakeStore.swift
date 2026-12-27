@@ -1200,7 +1200,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             }
             heldPayloadBytes = payloadBytes
 
-            earliestHeldMs = try query("SELECT MIN(accepted_at_ms) FROM receipts r JOIN periods p ON r.period_id = p.period_id WHERE p.state IN ('open', 'finalized', 'delivered', 'removed') AND p.cleanup_durable = 0 AND r.accepted_at_ms IS NOT NULL") { stmt in
+            earliestHeldMs = try query("SELECT MIN(accepted_at_ms) FROM receipts r JOIN periods p ON r.period_id = p.period_id WHERE p.state IN ('open', 'finalized', 'delivered', 'removed') AND p.cleanup_durable = 0 AND p.committed_length > 0 AND r.size_bytes > 0 AND r.accepted_at_ms IS NOT NULL") { stmt in
                 guard try stepChecked(stmt) == SQLITE_ROW else { throw BrowserIntakeStoreError.localIO }
                 return sqlite3_column_type(stmt, 0) == SQLITE_NULL ? 0 : UInt64(sqlite3_column_int64(stmt, 0))
             }
@@ -1697,6 +1697,12 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             try query("UPDATE periods SET committed_length = 0, size = 0, file_sha256 = NULL WHERE period_id = ? AND state = 'open'") { stmt in
                 try bindTextChecked(stmt, 1, period.periodId)
                 guard try stepChecked(stmt) == SQLITE_DONE, sqlite3_changes(db) == 1 else { throw BrowserIntakeStoreError.localIO }
+            }
+            // Keep the receipt for duplicate replies, but no waiting bytes
+            // remain from it when this open period starts filling again.
+            try query("UPDATE receipts SET size_bytes = 0 WHERE period_id = ?") { stmt in
+                try bindTextChecked(stmt, 1, period.periodId)
+                guard try stepChecked(stmt) == SQLITE_DONE else { throw BrowserIntakeStoreError.localIO }
             }
             try query("DELETE FROM period_contexts WHERE period_id = ?") { stmt in
                 try bindTextChecked(stmt, 1, period.periodId)

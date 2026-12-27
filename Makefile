@@ -209,7 +209,7 @@ ci: check-sparkle check-catalog check-rust-notices
 	@./scripts/run-ci.sh
 
 ci-release: check-sparkle check-catalog check-rust-notices
-	@./scripts/run-ci.sh -c release -Xswiftc -DSOLSTONE_TEST_SUPPORT
+	@./scripts/run-ci.sh -c release -Xswiftc -DSOLSTONE_TEST_SUPPORT -Xswiftc -DSOLSTONE_BROWSER_INTAKE_PREVIEW
 
 .PHONY: ci-release
 

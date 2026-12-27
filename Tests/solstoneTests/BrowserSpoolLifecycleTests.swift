@@ -432,21 +432,43 @@ struct BrowserSpoolLifecycleTests {
         let generation = try #require(fixture.owner.store.getDestinationGeneration())
         let first = try reply(await fixture.owner.accept(bytes: batch(generation, id: "85858585858585858585858585858585", queuedAtMs: 1_700_000_100_000), direction: "extension_to_host"))
         let openID = try #require(first["period_id"] as? String)
+        let originalAge = fixture.owner.store.getEarliestHeldMs()
+        #expect(originalAge > 0)
         let token: BrowserPendingDiscardToken
         if case .present(let captured) = fixture.owner.pendingDiscardInventory() { token = captured }
         else { Issue.record("Open waiting bytes should produce a discard token"); return }
         let originalLength = fixture.owner.store.getPeriod(periodId: openID)?.committedLength ?? 0
         _ = try await fixture.owner.accept(bytes: batch(generation, id: "86868686868686868686868686868686", queuedAtMs: 1_700_000_100_001, text: "appended after confirmation"), direction: "extension_to_host")
         #expect((fixture.owner.store.getPeriod(periodId: openID)?.committedLength ?? 0) > originalLength)
+        fixture.injector.setFailure { point in
+            if point == .sync { throw BrowserIntakeStoreError.localIO }
+        }
+        #expect(!fixture.owner.store.discardPendingPages(token).durablyCompleted)
+        fixture.injector.setFailure(nil)
+        #expect(fixture.owner.store.getEarliestHeldMs() == originalAge)
         let result = fixture.owner.store.discardPendingPages(token)
         #expect(result.durablyCompleted)
         #expect(try Data(contentsOf: fixture.owner.store.periodFileURL(for: openID)).isEmpty)
+        #expect(fixture.owner.store.getEarliestHeldMs() == 0)
+        fixture.clock.advance(seconds: 2)
+        let repeated = try reply(await fixture.owner.accept(bytes: batch(generation, id: "85858585858585858585858585858585", queuedAtMs: 1_700_000_100_000), direction: "extension_to_host"))
+        #expect(repeated["period_id"] as? String == openID)
+        #expect(fixture.owner.store.getEarliestHeldMs() == 0)
         let delta = Data("""
         {"type":"batch","destination_generation":"\(generation)","inst":"instance-one","batch_id":"87878787878787878787878787878787","queued_at_ms":1700000100002,"records":[{"t":"delta","ts":1700000100002,"ctx":"context-one","op":"add","block":{"id":"b","text":"delta"}}]}
         """.utf8)
         #expect(try reply(await fixture.owner.accept(bytes: delta, direction: "extension_to_host"))["reason"] as? String == "snapshot_required")
         let snapshotReply = try reply(await fixture.owner.accept(bytes: batch(generation, id: "88888888888888888888888888888888", queuedAtMs: 1_700_000_100_003), direction: "extension_to_host"))
         #expect(snapshotReply["result"] as? String == "accepted")
+        let replacementAge = fixture.owner.store.getEarliestHeldMs()
+        #expect(replacementAge > originalAge)
+        await fixture.owner.stopAndDrain()
+        let reopened = try self.fixture(date: fixture.clock.wallNow(), syncPaused: { true }, existingRoot: fixture.root)
+        defer { reopened.owner.stop() }
+        await reopened.owner.start()
+        #expect(reopened.owner.store.getEarliestHeldMs() == replacementAge)
+        let custody = try #require(reopened.owner.authority.status()["custody"] as? [String: Bool])
+        #expect(custody["stale"] == false)
     }
 #endif
 
