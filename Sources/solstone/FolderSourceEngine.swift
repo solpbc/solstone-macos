@@ -1590,9 +1590,11 @@ actor FolderSourceEngine {
     }
 
     /// Confirm setup or "bring in older files" for one folder.
-    /// Transitions to `.on`, records baseline for older files, and enqueues eligible files in span.
+    /// Transitions to `.on`, or leaves a paused folder paused, records baseline for older files, and
+    /// enqueues eligible files in span. Does nothing to a folder that is off.
     func confirmFolder(id: String, now: Date) async -> Bool {
         guard let initialIdx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
+        guard ledger.folders[initialIdx].mode != .off else { return false }
         guard ledger.folders[initialIdx].kinds.anySelected else { return false }
         let mode = ledger.folders[initialIdx].mode
         let widening = ledger.folders[initialIdx].widening
@@ -1638,7 +1640,7 @@ actor FolderSourceEngine {
         }
 
         let before = ledger.folders[idx]
-        ledger.folders[idx].mode = before.pausedBeforeSetup == true ? .paused : .on
+        ledger.folders[idx].mode = before.mode == .paused || before.pausedBeforeSetup == true ? .paused : .on
         ledger.folders[idx].pausedBeforeSetup = nil
         ledger.folders[idx].returning = true
         ledger.folders[idx].widening = false

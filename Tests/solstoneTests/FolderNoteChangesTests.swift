@@ -1443,6 +1443,33 @@ struct FolderNoteChangesTests {
         ])
     }
 
+    // MARK: - Bringing in older files
+
+    @Test func bringingInOlderFilesLeavesAPausedFolderPausedAndAnOffOneOff() async throws {
+        let f = try await NoteFolder("A")
+        await f.engine.restartFirstSetup()
+        try f.write("old.md", "Old", at: f.now - 7 * 86_400)
+        await confirmToday(f)
+        #expect(await f.take() == ["added a.md: A"])
+
+        #expect(await f.engine.startWidening(id: f.id))
+        #expect(await f.engine.selectSpan(id: f.id, span: .allOfIt))
+        #expect(await f.engine.pauseFolder(id: f.id))
+        #expect(await f.engine.confirmFolder(id: f.id, now: f.now))
+        for _ in 0..<2 {
+            #expect(try f.saved()["mode"] as? String == "paused")
+            #expect(await f.take() == [])
+            f.reopen()
+        }
+        #expect(await f.engine.resumeFolder(id: f.id))
+        #expect(await f.take() == ["added old.md: Old"])
+
+        #expect(await f.engine.turnOffFolder(id: f.id))
+        #expect(await !f.engine.confirmFolder(id: f.id, now: f.now))
+        #expect(try f.saved()["mode"] as? String == "off")
+        #expect(try (f.saved()["pending"] as? [Any])?.isEmpty == true)
+    }
+
     // MARK: - A new pairing
 
     @Test(arguments: [false, true])
