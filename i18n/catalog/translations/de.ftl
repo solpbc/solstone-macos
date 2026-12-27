@@ -2547,7 +2547,7 @@ macos.ui.thatfolderisnt = dieser Ordner ist kein Obsidian-Vault, also wurde nich
 
 macos.ui.thecheckofyour = Prüfung der mark deines Journals unvollständig. das heißt nicht, dass die marks voneinander abweichen.
 
-macos.ui.thejournalrunningon = das Journal, das auf diesem Mac läuft, ist nicht deins, also verbindet sich die solstone-App nicht damit, öffnet es nicht und zeigt seine mark nicht. auf einem geteilten Mac ist es meist das Journal einer anderen Person.
+macos.ui.thejournalrunningon = die solstone-App konnte nicht bestätigen, dass dieses Journal deins ist.
 
 macos.ui.therecordofmoving = der Datensatz zum Hereinholen von solstone für tmux lässt sich nicht lesen: { $path }. bitte wende dich an den Support und lösche ihn nicht.
 
@@ -4021,3 +4021,13 @@ macos.desktopstatuspane.delete = löschen
 macos.accessibility.deleteitem = { $name } löschen
 
 macos.desktopshellmodel.goodlateafternoon = guten Tag
+
+macos.copy.errorsavesourceretrying = deine letzte Änderung an { $source } konnte nicht gespeichert werden. die solstone-App versucht es automatisch weiter.
+
+macos.settings.ifbrowsersareallowedinsystemsettings = wenn diese Browser in den Systemeinstellungen schon erlaubt sind und erneutes Öffnen nicht hilft, entferne solstone aus dieser Liste und schalte diese Option dann aus und wieder ein.
+
+macos.settingsview.thisneedsopenssystemsettings = dafür wird { $value0 } benötigt. solstone nutzt es, um die Fenstertitel zu lesen, die diese Browser Bedienungshilfen bereitstellen, und um zu prüfen, dass der Zugriff funktioniert. wenn du es erlaubst, kann Bildschirmaktivität auch Browseradressen zu deinem Journal hinzufügen, sofern du das nicht unter Bildschirmaktivität ausschaltest. das Einschalten öffnet die Systemeinstellungen, falls diese Browser noch nicht erlaubt sind.
+
+macos.settingsview.turningthisonneedsopenssystemsettings = zum Einschalten wird { $value0 } benötigt, und die Systemeinstellungen öffnen sich, falls diese Browser noch nicht erlaubt sind. solstone nutzt es, um die Fenstertitel dieser Browser zu lesen und zu prüfen, dass der Zugriff funktioniert. wenn du es erlaubst, kann Bildschirmaktivität auch Browseradressen zu deinem Journal hinzufügen, sofern du das nicht unter Bildschirmaktivität ausschaltest.
+
+macos.settingsview.waitingforbrowsersinsystemsettings = wartet auf { $value0 }. erlaube solstone für diese Browser in den Systemeinstellungen. bis dahin erreichen private Fenster in Safari, Chrome, Edge und Brave dein Journal.

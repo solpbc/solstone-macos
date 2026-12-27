@@ -2463,7 +2463,7 @@ macos.ui.thatfolderisnt = โฟลเดอร์นั้นไม่ใช่
 
 macos.ui.thecheckofyour = ตรวจสอบเครื่องหมายของ journal ของคุณไม่เสร็จ ยังสรุปไม่ได้ว่าเครื่องหมายไม่ตรงกัน
 
-macos.ui.thejournalrunningon = journal ที่ทำงานบน mac เครื่องนี้ไม่ใช่ของคุณ แอป solstone จึงจะไม่เชื่อมต่อ ไม่เปิด และไม่แสดงเครื่องหมายของ journal นั้น หากใช้ mac ร่วมกัน ก็มักเป็น journal ของคนอื่น
+macos.ui.thejournalrunningon = แอป solstone ยืนยันไม่ได้ว่า journal นี้เป็นของคุณ
 
 macos.ui.therecordofmoving = อ่านบันทึกการย้าย solstone สำหรับ tmux ไม่ได้: { $path } ติดต่อฝ่ายช่วยเหลือและเก็บบันทึกนั้นไว้
 
@@ -3845,3 +3845,13 @@ macos.desktopstatuspane.delete = ลบ
 macos.accessibility.deleteitem = ลบ { $name }
 
 macos.desktopshellmodel.goodlateafternoon = สวัสดีตอนบ่าย
+
+macos.copy.errorsavesourceretrying = บันทึกการเปลี่ยนแปลงล่าสุดของคุณใน { $source } ไม่ได้ แอป solstone จะลองอีกครั้งโดยอัตโนมัติ
+
+macos.settings.ifbrowsersareallowedinsystemsettings = หากอนุญาตเบราว์เซอร์เหล่านี้ในการตั้งค่าระบบไว้แล้วและการเปิดใหม่ยังไม่ช่วย ให้นำ solstone ออกจากรายการนั้น แล้วปิดและเปิดตัวเลือกนี้อีกครั้ง
+
+macos.settingsview.thisneedsopenssystemsettings = ตัวเลือกนี้ต้องใช้ { $value0 } solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างที่เบราว์เซอร์เหล่านี้ส่งให้เครื่องมือการช่วยการเข้าถึง และตรวจสอบว่าเข้าถึงได้ การอนุญาตยังทำให้กิจกรรมเพิ่มที่อยู่เบราว์เซอร์เข้า journal ของคุณได้ เว้นแต่คุณจะปิดไว้ในส่วนกิจกรรม หากยังไม่ได้อนุญาตเบราว์เซอร์เหล่านี้ การเปิดจะเปิดการตั้งค่าระบบ
+
+macos.settingsview.turningthisonneedsopenssystemsettings = การเปิดตัวเลือกนี้ต้องใช้ { $value0 } และจะเปิดการตั้งค่าระบบหากยังไม่ได้อนุญาตเบราว์เซอร์เหล่านี้ solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างของเบราว์เซอร์เหล่านี้และตรวจสอบว่าเข้าถึงได้ การอนุญาตยังทำให้กิจกรรมเพิ่มที่อยู่เบราว์เซอร์เข้า journal ของคุณได้ เว้นแต่คุณจะปิดไว้ในส่วนกิจกรรม
+
+macos.settingsview.waitingforbrowsersinsystemsettings = กำลังรอ { $value0 } อนุญาต solstone สำหรับเบราว์เซอร์เหล่านี้ในการตั้งค่าระบบ ระหว่างนี้ หน้าต่างส่วนตัวใน Safari, Chrome, Edge และ Brave จะส่งถึง journal ของคุณ

@@ -2010,7 +2010,7 @@ macos.ui.thatfolderisnt = essa pasta não é um cofre do Obsidian, então nada f
 
 macos.ui.thecheckofyour = a verificação da marca do seu diário não terminou. isso não significa que as marcas sejam diferentes.
 
-macos.ui.thejournalrunningon = o diário em execução neste mac não é o seu, então o app solstone não vai conectar a ele, abri-lo nem mostrar a marca dele. num mac compartilhado, em geral é o diário de outra pessoa.
+macos.ui.thejournalrunningon = o app solstone não conseguiu confirmar que este diário é seu.
 
 macos.ui.therecordofmoving = não é possível ler o registro feito ao trazer para cá o solstone for tmux: { $path }. fale com o suporte e não o exclua.
 
@@ -2253,3 +2253,7 @@ macos.desktopstatuspane.delete = excluir
 macos.accessibility.deleteitem = excluir { $name }
 
 macos.desktopshellmodel.goodlateafternoon = boa tarde
+
+macos.copy.errorsavesourceretrying = não foi possível salvar sua última alteração em { $source }. o app solstone vai continuar tentando automaticamente.
+
+macos.settings.ifbrowsersareallowedinsystemsettings = se estes navegadores já estiverem permitidos nos Ajustes do Sistema e reabrir não ajudar, remova o solstone dessa lista e depois desative e ative esta opção de novo.

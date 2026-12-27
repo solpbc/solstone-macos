@@ -1700,7 +1700,7 @@ macos.ui.thatfolderisnt = ce dossier n’est pas un coffre Obsidian. rien n’a 
 
 macos.ui.thecheckofyour = la vérification de la marque de ton journal ne s’est pas terminée. cela ne veut pas dire que les marques diffèrent.
 
-macos.ui.thejournalrunningon = le journal en cours d’exécution sur ce mac n’est pas le tien. l’app solstone ne s’y connectera pas, ne l’ouvrira pas et n’affichera pas sa marque. sur un mac partagé, c’est généralement le journal de quelqu’un d’autre.
+macos.ui.thejournalrunningon = l’app solstone n’a pas pu confirmer que ce journal est le tien.
 
 macos.ui.therecordofmoving = impossible de lire le relevé du transfert de solstone pour tmux : { $path }. contacte l’assistance et ne le supprime pas.
 
@@ -4169,3 +4169,13 @@ macos.desktopstatuspane.delete = supprimer
 macos.accessibility.deleteitem = supprimer { $name }
 
 macos.desktopshellmodel.goodlateafternoon = bonjour
+
+macos.copy.errorsavesourceretrying = impossible d’enregistrer ta dernière modification sur { $source }. l’app solstone va continuer d’essayer automatiquement.
+
+macos.settings.ifbrowsersareallowedinsystemsettings = si ces navigateurs sont déjà autorisés dans Réglages Système et que les rouvrir ne suffit pas, retire solstone de cette liste, puis désactive et réactive cette option.
+
+macos.settingsview.thisneedsopenssystemsettings = cette option requiert { $value0 }. solstone s’en sert pour lire les titres de fenêtres que ces navigateurs fournissent aux outils d’accessibilité et pour vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité. activer cette option ouvre Réglages Système si ces navigateurs ne sont pas encore autorisés.
+
+macos.settingsview.turningthisonneedsopenssystemsettings = activer cette option requiert { $value0 } et ouvre Réglages Système si ces navigateurs ne sont pas encore autorisés. solstone s’en sert pour lire les titres des fenêtres de ces navigateurs et pour vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité.
+
+macos.settingsview.waitingforbrowsersinsystemsettings = en attente de { $value0 }. autorise solstone pour ces navigateurs dans Réglages Système. jusque-là, les fenêtres privées dans Safari, Chrome, Edge et Brave parviennent à ton journal.

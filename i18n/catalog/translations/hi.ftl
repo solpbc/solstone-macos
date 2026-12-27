@@ -1700,7 +1700,7 @@ macos.ui.thatfolderisnt = वह फ़ोल्डर Obsidian वॉल्ट 
 
 macos.ui.thecheckofyour = आपके जर्नल के निशान की जाँच पूरी नहीं हुई। इसका मतलब यह नहीं कि निशान मेल नहीं खाते।
 
-macos.ui.thejournalrunningon = इस Mac पर चल रहा जर्नल आपका नहीं है। इसलिए solstone ऐप उससे कनेक्ट नहीं होगा, उसे नहीं खोलेगा और उसका निशान नहीं दिखाएगा। साझा Mac पर आम तौर पर यह किसी और का जर्नल होता है।
+macos.ui.thejournalrunningon = solstone ऐप यह पुष्टि नहीं कर सका कि यह जर्नल आपका है।
 
 macos.ui.therecordofmoving = solstone for tmux को यहाँ लाने का रिकॉर्ड नहीं पढ़ा जा सकता: { $path }। सहायता से संपर्क करें और इसे न मिटाएँ।
 
@@ -4004,3 +4004,13 @@ macos.desktopstatuspane.delete = मिटाएँ
 macos.accessibility.deleteitem = { $name } मिटाएँ
 
 macos.desktopshellmodel.goodlateafternoon = शुभ दोपहर
+
+macos.copy.errorsavesourceretrying = { $source } में आपका आखिरी बदलाव सहेजा नहीं जा सका। solstone ऐप अपने आप कोशिश करता रहेगा।
+
+macos.settings.ifbrowsersareallowedinsystemsettings = अगर ये ब्राउज़र सिस्टम सेटिंग्ज़ में पहले से अनुमत हैं और फिर खोलने से मदद नहीं मिलती, तो उस सूची से solstone को हटाएँ, फिर यह विकल्प बंद करके चालू करें।
+
+macos.settingsview.thisneedsopenssystemsettings = इसके लिए { $value0 } की ज़रूरत है। solstone इससे वे विंडो शीर्षक पढ़ता है जो ये ब्राउज़र सुलभता टूल को देते हैं, और जाँचता है कि पहुँच काम करती है। इसकी अनुमति देने से स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ सकती है, जब तक उसे स्क्रीन गतिविधि में बंद न करें। अगर इन ब्राउज़रों को अभी अनुमति नहीं मिली है, तो इसे चालू करने पर सिस्टम सेटिंग्ज़ खुलती है।
+
+macos.settingsview.turningthisonneedsopenssystemsettings = इसे चालू करने के लिए { $value0 } की ज़रूरत है और अगर इन ब्राउज़रों को अभी अनुमति नहीं मिली है, तो सिस्टम सेटिंग्ज़ खुलती है। solstone इससे इन ब्राउज़रों के विंडो शीर्षक पढ़ता है और जाँचता है कि पहुँच काम करती है। इसकी अनुमति देने से स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ सकती है, जब तक उसे स्क्रीन गतिविधि में बंद न करें।
+
+macos.settingsview.waitingforbrowsersinsystemsettings = { $value0 } की प्रतीक्षा है। सिस्टम सेटिंग्ज़ में इन ब्राउज़रों के लिए solstone को अनुमति दें। तब तक Safari, Chrome, Edge और Brave की निजी विंडो आपके जर्नल तक पहुँचती हैं।

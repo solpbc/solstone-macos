@@ -1700,7 +1700,7 @@ macos.ui.thatfolderisnt = ఆ ఫోల్డర్ Obsidian వాల్ట్ 
 
 macos.ui.thecheckofyour = మీ జర్నల్ మార్క్ తనిఖీ పూర్తి కాలేదు. అంతమాత్రాన రెండు మార్క్‌లు సరిపోలడం లేదని కాదు.
 
-macos.ui.thejournalrunningon = ఈ mac లో నడుస్తున్న జర్నల్ మీది కాదు, కాబట్టి solstone యాప్ దానితో కనెక్ట్ కాదు, దాన్ని తెరవదు, దాని మార్క్ చూపించదు. పంచుకున్న mac లో, అది సాధారణంగా మరొకరి జర్నల్.
+macos.ui.thejournalrunningon = ఈ జర్నల్ మీదేనని solstone యాప్ నిర్ధారించలేకపోయింది.
 
 macos.ui.therecordofmoving = solstone for tmux తరలింపు నమోదు చదవలేం: { $path }. దయచేసి సపోర్ట్‌ను సంప్రదించండి, దీన్ని తొలగించవద్దు.
 
@@ -4039,3 +4039,13 @@ macos.desktopstatuspane.delete = తొలగించండి
 macos.accessibility.deleteitem = { $name } తొలగించండి
 
 macos.desktopshellmodel.goodlateafternoon = శుభ మధ్యాహ్నం
+
+macos.copy.errorsavesourceretrying = { $source } లో మీ చివరి మార్పును సేవ్ చేయడం సాధ్యం కాలేదు. solstone యాప్ స్వయంచాలకంగా ప్రయత్నిస్తూనే ఉంటుంది.
+
+macos.settings.ifbrowsersareallowedinsystemsettings = System Settings లో ఈ బ్రౌజర్‌లకు ఇప్పటికే అనుమతి ఉండి, మళ్ళీ తెరిచినా సమస్య పరిష్కారం కాకపోతే, ఆ జాబితా నుండి solstone ను తీసివేసి, ఆపై ఈ ఆప్షన్‌ను ఆఫ్ చేసి మళ్ళీ ఆన్ చేయండి.
+
+macos.settingsview.thisneedsopenssystemsettings = దీనికి { $value0 } అనుమతి అవసరం. యాక్సెసిబిలిటీ టూల్స్‌కు ఈ బ్రౌజర్‌లు ఇచ్చే విండో టైటిళ్లను చదవడానికి, ఆ యాక్సెస్ పనిచేస్తోందని తనిఖీ చేయడానికి solstone దీన్ని వాడుతుంది. దీన్ని అనుమతించడం వల్ల, మీరు కార్యకలాపం కింద ఆఫ్ చేస్తే తప్ప, బ్రౌజర్ చిరునామాలను కార్యకలాపం మీ జర్నల్‌కు చేర్చగలదు. ఈ బ్రౌజర్‌లకు ఇంకా అనుమతి లేకపోతే, దీన్ని ఆన్ చేసినప్పుడు System Settings తెరుచుకుంటుంది.
+
+macos.settingsview.turningthisonneedsopenssystemsettings = దీన్ని ఆన్ చేయడానికి { $value0 } అనుమతి అవసరం, ఈ బ్రౌజర్‌లకు ఇంకా అనుమతి లేకపోతే System Settings తెరుచుకుంటుంది. ఈ బ్రౌజర్‌ల విండో టైటిళ్లను చదవడానికి, ఆ యాక్సెస్ పనిచేస్తోందని తనిఖీ చేయడానికి solstone దీన్ని వాడుతుంది. దీన్ని అనుమతించడం వల్ల, మీరు కార్యకలాపం కింద ఆఫ్ చేస్తే తప్ప, బ్రౌజర్ చిరునామాలను కార్యకలాపం మీ జర్నల్‌కు చేర్చగలదు.
+
+macos.settingsview.waitingforbrowsersinsystemsettings = { $value0 } కోసం వేచి ఉంది. System Settings లో ఈ బ్రౌజర్‌ల కోసం solstone ను అనుమతించండి. అప్పటి వరకు, Safari, Chrome, Edge, Brave లోని ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి.

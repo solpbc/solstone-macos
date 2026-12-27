@@ -2295,3 +2295,9 @@ macos.status.neverwaitingcount = { $count ->
     }
 
 macos.updatescopy.journalunavailablewhileapprestarts = seu diário ficará indisponível enquanto o app { $name } reinicia.
+
+macos.settingsview.thisneedsopenssystemsettings = isto precisa de { $value0 }. o solstone usa isso para ler os títulos de janela que estes navegadores fornecem às ferramentas de acessibilidade e para verificar se o acesso funciona. permitir isso também deixa a atividade na tela adicionar endereços do navegador ao seu diário, a menos que você desative isso em atividade na tela. ativar isto abre os Ajustes do Sistema se estes navegadores ainda não estiverem permitidos.
+
+macos.settingsview.turningthisonneedsopenssystemsettings = ativar isto precisa de { $value0 } e abre os Ajustes do Sistema se estes navegadores ainda não estiverem permitidos. o solstone usa isso para ler os títulos de janela destes navegadores e para verificar se o acesso funciona. permitir isso também deixa a atividade na tela adicionar endereços do navegador ao seu diário, a menos que você desative isso em atividade na tela.
+
+macos.settingsview.waitingforbrowsersinsystemsettings = aguardando { $value0 }. permita o solstone para estes navegadores nos Ajustes do Sistema. até lá, as janelas privadas no Safari, no Chrome, no Edge e no Brave chegam ao seu diário.

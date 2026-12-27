@@ -1700,7 +1700,7 @@ macos.ui.thatfolderisnt = 那个文件夹不是 Obsidian 仓库，所以没有�
 
 macos.ui.thecheckofyour = 你的 journal 的标记没核对完。这不表示两边的标记不一致。
 
-macos.ui.thejournalrunningon = 这台 mac 上正在运行的 journal 不是你的，所以 solstone 应用不会连接它、打开它或显示它的标记。在共享的 mac 上，它通常是别人的 journal。
+macos.ui.thejournalrunningon = solstone 应用无法确认这个 journal 属于你。
 
 macos.ui.therecordofmoving = 无法读取 solstone for tmux 的迁移记录：{ $path }。请联系支持，不要删除该记录。
 
@@ -3845,3 +3845,13 @@ macos.desktopstatuspane.delete = 删除
 macos.accessibility.deleteitem = 删除 { $name }
 
 macos.desktopshellmodel.goodlateafternoon = 下午好
+
+macos.copy.errorsavesourceretrying = 无法保存你对 { $source } 的上次更改。solstone 应用会自动继续重试。
+
+macos.settings.ifbrowsersareallowedinsystemsettings = 如果这些浏览器已在“系统设置”中获得允许，且重新打开仍无帮助，将 solstone 从该列表中移除，然后关闭再重新打开此选项。
+
+macos.settingsview.thisneedsopenssystemsettings = 这需要{ $value0 }。solstone 用它读取这些浏览器提供给辅助功能工具的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。如果这些浏览器尚未获得允许，打开此项会打开“系统设置”。
+
+macos.settingsview.turningthisonneedsopenssystemsettings = 打开此项需要{ $value0 }，且在这些浏览器尚未获得允许时会打开“系统设置”。solstone 用它读取这些浏览器的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。
+
+macos.settingsview.waitingforbrowsersinsystemsettings = 正在等待{ $value0 }。在“系统设置”中为这些浏览器允许 solstone。在此之前，Safari、Chrome、Edge 和 Brave 中的隐私窗口会进入你的 journal。

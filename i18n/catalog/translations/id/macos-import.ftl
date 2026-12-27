@@ -2127,3 +2127,9 @@ macos.version.journalunknown = versi jurnal tidak diketahui
 macos.version.lastknown = { $version } (terakhir diketahui)
 
 macos.version.unknown = tidak diketahui
+
+macos.settingsview.thisneedsopenssystemsettings = opsi ini memerlukan { $value0 }. solstone menggunakannya untuk membaca judul jendela yang diberikan browser ini kepada alat aksesibilitas, dan untuk memeriksa apakah akses tersebut berfungsi. mengizinkannya juga memungkinkan aktivitas layar menambahkan alamat browser ke jurnal Anda, kecuali Anda menonaktifkannya di bawah aktivitas layar. mengaktifkan opsi ini akan membuka Pengaturan Sistem jika browser ini belum diizinkan.
+
+macos.settingsview.turningthisonneedsopenssystemsettings = mengaktifkan opsi ini memerlukan { $value0 } dan membuka Pengaturan Sistem jika browser ini belum diizinkan. solstone menggunakannya untuk membaca judul jendela browser ini dan memeriksa apakah akses tersebut berfungsi. mengizinkannya juga memungkinkan aktivitas layar menambahkan alamat browser ke jurnal Anda, kecuali Anda menonaktifkannya di bawah aktivitas layar.
+
+macos.settingsview.waitingforbrowsersinsystemsettings = menunggu { $value0 }. izinkan solstone untuk browser ini di Pengaturan Sistem. hingga saat itu, jendela pribadi di Safari, Chrome, Edge, dan Brave masuk ke jurnal Anda.

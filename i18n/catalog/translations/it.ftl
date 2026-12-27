@@ -2054,7 +2054,7 @@ macos.ui.thatfolderisnt = quella cartella non è un vault di Obsidian, quindi no
 
 macos.ui.thecheckofyour = il controllo della marca del tuo diario non è terminato. questo non significa che le marche siano diverse.
 
-macos.ui.thejournalrunningon = il diario in esecuzione su questo mac non è il tuo, quindi l'app di solstone non si connetterà a esso, non lo aprirà e non ne mostrerà la marca. su un mac condiviso, di solito è il diario di qualcun altro.
+macos.ui.thejournalrunningon = l'app di solstone non ha potuto confermare che questo diario sia il tuo.
 
 macos.ui.therecordofmoving = non si può leggere il registro dello spostamento di solstone per tmux: { $path }. per favore, contatta il supporto, e non eliminarlo.
 
@@ -4171,3 +4171,13 @@ macos.desktopstatuspane.delete = elimina
 macos.accessibility.deleteitem = elimina { $name }
 
 macos.desktopshellmodel.goodlateafternoon = buon pomeriggio
+
+macos.copy.errorsavesourceretrying = non è stato possibile salvare l'ultima modifica a { $source }. l'app di solstone continuerà a provare automaticamente.
+
+macos.settings.ifbrowsersareallowedinsystemsettings = se questi browser sono già consentiti nelle Impostazioni di Sistema e riaprire non aiuta, rimuovi solstone da quell'elenco, poi disattiva questa opzione e riattivala.
+
+macos.settingsview.thisneedsopenssystemsettings = serve { $value0 }. solstone lo usa per leggere i titoli delle finestre che questi browser forniscono agli strumenti di accessibilità e per controllare che l'accesso funzioni. consentendolo, anche l'attività può aggiungere gli indirizzi del browser al tuo diario, a meno che tu non disattivi questa opzione in attività. attivando questa opzione si apre Impostazioni di Sistema se questi browser non sono ancora consentiti.
+
+macos.settingsview.turningthisonneedsopenssystemsettings = attivando questa opzione serve { $value0 } e si apre Impostazioni di Sistema se questi browser non sono ancora consentiti. solstone lo usa per leggere i titoli delle finestre di questi browser e per controllare che l'accesso funzioni. consentendolo, anche l'attività può aggiungere gli indirizzi del browser al tuo diario, a meno che tu non disattivi questa opzione in attività.
+
+macos.settingsview.waitingforbrowsersinsystemsettings = in attesa di { $value0 }. consenti solstone per questi browser in Impostazioni di Sistema. fino ad allora, le finestre private di Safari, Chrome, Edge e Brave arrivano nel tuo diario.

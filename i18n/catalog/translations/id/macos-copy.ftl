@@ -2006,7 +2006,7 @@ macos.ui.thatfolderisnt = folder itu bukan vault Obsidian, jadi tidak ada yang d
 
 macos.ui.thecheckofyour = pemeriksaan tanda jurnal Anda tidak selesai. itu tidak berarti kedua tanda berbeda.
 
-macos.ui.thejournalrunningon = jurnal yang berjalan di mac ini bukan milik Anda, jadi aplikasi solstone tidak akan terhubung ke sana, membukanya, atau menampilkan tandanya. di mac bersama, biasanya itu adalah jurnal orang lain.
+macos.ui.thejournalrunningon = aplikasi solstone tidak dapat mengonfirmasi bahwa jurnal ini milik Anda.
 
 macos.ui.therecordofmoving = catatan pemindahan solstone for tmux tidak dapat dibaca: { $path }. mohon hubungi dukungan, dan jangan hapus catatan itu.
 
@@ -2105,3 +2105,7 @@ macos.desktopstatuspane.delete = hapus
 macos.accessibility.deleteitem = hapus { $name }
 
 macos.desktopshellmodel.goodlateafternoon = selamat sore
+
+macos.copy.errorsavesourceretrying = tidak dapat menyimpan perubahan terakhir Anda pada { $source }. aplikasi solstone akan terus mencoba secara otomatis.
+
+macos.settings.ifbrowsersareallowedinsystemsettings = jika browser ini sudah diizinkan di Pengaturan Sistem dan membukanya kembali tidak membantu, keluarkan solstone dari daftar tersebut, kemudian nonaktifkan lalu aktifkan lagi opsi ini.

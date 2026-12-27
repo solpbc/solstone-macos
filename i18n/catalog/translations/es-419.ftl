@@ -1700,7 +1700,7 @@ macos.ui.thatfolderisnt = esa carpeta no es una bóveda de Obsidian, así que no
 
 macos.ui.thecheckofyour = la revisión de la marca de tu diario no terminó. eso no significa que las marcas discrepen.
 
-macos.ui.thejournalrunningon = el diario que se ejecuta en esta mac no es tuyo, así que la app de solstone no se conectará a él, no lo abrirá ni mostrará su marca. en una mac compartida, suele ser el diario de otra persona.
+macos.ui.thejournalrunningon = la app de solstone no pudo confirmar que este diario sea tuyo.
 
 macos.ui.therecordofmoving = no se puede leer el registro del traspaso de solstone para tmux: { $path }. por favor, contacta a soporte y no lo elimines.
 
@@ -4161,3 +4161,13 @@ macos.desktopstatuspane.delete = eliminar
 macos.accessibility.deleteitem = eliminar { $name }
 
 macos.desktopshellmodel.goodlateafternoon = buenas tardes
+
+macos.copy.errorsavesourceretrying = no se pudo guardar tu último cambio en { $source }. la app de solstone seguirá intentando automáticamente.
+
+macos.settings.ifbrowsersareallowedinsystemsettings = si estos navegadores ya están permitidos en Configuración del Sistema y volver a abrirlos no ayuda, quita solstone de esa lista, luego desactiva y vuelve a activar esta opción.
+
+macos.settingsview.thisneedsopenssystemsettings = esto necesita { $value0 }. solstone lo usa para leer los títulos de ventana que estos navegadores dan a las herramientas de accesibilidad, y para revisar que el acceso funcione. permitirlo también permite que la actividad agregue direcciones del navegador a tu diario, a menos que desactives eso en actividad. activar esto abre Configuración del Sistema si estos navegadores todavía no están permitidos.
+
+macos.settingsview.turningthisonneedsopenssystemsettings = activar esto necesita { $value0 } y abre Configuración del Sistema si estos navegadores todavía no están permitidos. solstone lo usa para leer los títulos de ventana de estos navegadores y para revisar que el acceso funcione. permitirlo también permite que la actividad agregue direcciones del navegador a tu diario, a menos que desactives eso en actividad.
+
+macos.settingsview.waitingforbrowsersinsystemsettings = en espera de { $value0 }. permite solstone para estos navegadores en Configuración del Sistema. hasta entonces, las ventanas privadas en Safari, Chrome, Edge y Brave llegan a tu diario.
