@@ -79,6 +79,30 @@ struct FolderSavingTests {
         #expect(upload.items.first { $0.path == "chat.txt" }?.kindHint == "transcripts")
     }
 
+    @Test func aChangeConfirmedBeforeAPairingStillGoesWhenTheListIsReadLate() async throws {
+        let f = try await SavedFolder()
+        try f.save("deck.pptx")
+        f.now += 5
+        await f.engine.scanAll(now: f.now)
+        try f.blockReading(true)
+        f.reopen()
+        await f.engine.restartFirstSetup()
+        var supported = FolderSupportedList.defaults
+        supported.documentExtensions.insert("pptx")
+        supported.fromJournal = true
+        await f.engine.setSupportedList(supported)
+        try f.blockReading(false)
+        #expect(await f.engine.readListAgain())
+        await f.engine.saveWhatIsOwed()
+        #expect(await f.modes() == [.settingUp])
+
+        // Setup starts from today, which is after either was saved.
+        f.now += 2 * 86_400
+        #expect(await f.engine.confirmFolder(id: f.id, now: f.now))
+        await f.engine.scanAll(now: f.now)
+        #expect(await f.take().sorted() == ["a.md", "deck.pptx"])
+    }
+
     @Test(arguments: ["{", #"{"v":99,"folders":[]}"#])
     func aDamagedOrNewerListIsKeptUntilTheOwnerAddsAFolder(text: String) async throws {
         let f = try await SavedFolder()

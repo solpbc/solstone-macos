@@ -3992,6 +3992,9 @@ actor FolderSourceEngine {
         guard opened.fault != .unreadable else { return false }
         (ledger, listFault, filesToReadAgain) = opened
         folderPhotosCapabilityListed = nil
+        // Setup for a new pairing comes first. Sorted as if the folders were still on, a change confirmed
+        // before it could be left out by the span chosen in setup.
+        if isSetupOwed, listFault == nil { restartFirstSetup() }
         // The app's own list knows fewer kinds than the one this was sorted by.
         if supported.fromJournal { sortWaitingChanges() }
         return listFault == nil
