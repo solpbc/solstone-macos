@@ -210,27 +210,54 @@ actor FolderSourceEngine {
             return sorted
         }
 
-        /// A file whose type the app's own list doesn't know waits as details, unread. Lets go of those
-        /// that the journal's list takes, so the next look finds the file and reads it. Returns the files.
+        /// Until the journal says what it takes, a file whose type the app's own list doesn't know waits as
+        /// details, unread, and a chat as a document or as a note's details. Lets go of those, so the next
+        /// look reads the files again and goes by the journal's list. Returns the files.
         mutating func findAgain(whatIsTakenBy supported: FolderSupportedList) -> Set<String> {
-            // A folder that is still to be set up gets no look that could find them.
-            guard mode == .on || mode == .paused else { return [] }
-            func isDetails(_ change: PendingEvent) -> Bool {
-                change.kind == .other && (change.verb == .added || change.verb == .edited)
-            }
-            let found = Set(pending.filter { change in
-                guard isDetails(change), let file = files[change.relPath], file.contentHash == nil else { return false }
+            let isSetUp = mode == .on || mode == .paused
+            func mayBeChat(_ file: TrackedFile) -> Bool { supported.transcriptExtensions.contains(file.fileExtension) }
+            let waiting = pending.filter { change in
+                guard change.verb != .renamed, change.verb != .removed, change.inlineNoteText == nil,
+                      let file = files[change.relPath] else { return false }
+                // A document goes again unless it is a chat that isn't wanted, so this lets nothing else in.
+                if change.delivery == .content { return change.kind == .documents && mayBeChat(file) }
+                // A folder that is still to be set up gets no look that could find the others.
+                guard isSetUp else { return false }
                 // Left from before a new pairing, it can be older than what the owner chose to start from.
                 if let spanFromMs, max(file.modifiedMs, change.observedMs) < spanFromMs { return false }
-                return FolderSourceClassify.couldBeContent(
-                    extension: file.fileExtension, sizeBytes: file.sizeBytes, kinds: kinds, supported: supported
-                )
-            }.map(\.relPath))
-            pending.removeAll { isDetails($0) && found.contains($0.relPath) }
+                if change.kind == .other {
+                    return file.contentHash == nil && FolderSourceClassify.couldBeContent(
+                        extension: file.fileExtension, sizeBytes: file.sizeBytes, kinds: kinds, supported: supported
+                    )
+                }
+                return (change.kind == .notes || change.kind == .documents) && kinds.transcripts
+                    && file.refusedContentHash == nil && mayBeChat(file)
+            }
+            // A document edit can also be in its hour, with nothing queued yet.
+            var found = Set(files.filter {
+                $0.value.pendingRevisionSaveMs != nil && $0.value.kind == .documents && mayBeChat($0.value)
+            }.keys)
+            let ids = Set(waiting.map(\.id))
+            pending.removeAll { ids.contains($0.id) }
+            for change in waiting {
+                found.insert(change.relPath)
+                guard change.delivery == .content, files[change.relPath]?.pendingRevisionSaveMs == nil else { continue }
+                // Back in its hour, counted from when it was saved, so no span chosen before the next look
+                // leaves it out.
+                files[change.relPath]?.pendingRevisionSaveMs = change.eventMs
+                files[change.relPath]?.pendingRevisionHash = change.contentHash
+            }
             for path in found {
-                if files[path]?.deliveredToJournal == true {
-                    files[path]?.modifiedMs = 0
-                } else {
+                let sent = files[path]?.lastSentHash
+                files[path]?.contentHash = sent
+                files[path]?.modifiedMs = 0
+                // To the look, a copy the app downloaded has just arrived. It is released if nothing goes.
+                if files[path]?.fetchedFromCloud == true { cloudRequested = (cloudRequested ?? []) + [path] }
+            }
+            // A file the journal hasn't had is simply a new one.
+            for change in waiting where isSetUp && change.verb != .revised {
+                let path = change.relPath
+                if files[path]?.deliveredToJournal == false, !pending.contains(where: { $0.relPath == path && $0.verb == .renamed }) {
                     files[path] = nil
                 }
             }

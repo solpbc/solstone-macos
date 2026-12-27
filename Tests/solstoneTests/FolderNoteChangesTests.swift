@@ -1451,6 +1451,116 @@ struct FolderNoteChangesTests {
         #expect(await takeKinds(f) == [])
     }
 
+    /// Long enough to be taken for a document by an app that doesn't know chats.
+    private var longChat: String { Self.chat + longDocument }
+
+    @Test(arguments: [true, false])
+    func aLongChatFoundOfflineIsReadAgain(takesChats: Bool) async throws {
+        let f = try await NoteFolder("A")
+        await turnTranscripts(takesChats, f)
+        try await f.save("chat.txt", longChat)
+        #expect(try f.savedKind("chat.txt") == "documents")
+        await f.engine.setSupportedList(withChats)
+        #expect(await takeKinds(f) == [], "it doesn't go before it is read again")
+
+        let sent = ["transcripts: added chat.txt: \(sha256(longChat))"]
+        await f.look()
+        #expect(await takeKinds(f) == (takesChats ? sent : []))
+        await turnTranscripts(true, f)
+        await f.look()
+        #expect(await takeKinds(f) == (takesChats ? [] : sent))
+    }
+
+    @Test(arguments: [true, false], [5.0, 70.0])
+    func aLongChatEditedOfflineIsReadAgain(takesChats: Bool, listAfterMinutes minutes: Double) async throws {
+        let f = try await NoteFolder("A")
+        await f.engine.setSupportedList(withChats)
+        try await f.save("chat.txt", longChat)
+        #expect(await takeKinds(f) == ["transcripts: added chat.txt: \(sha256(longChat))"])
+        // As after the app is opened again with no connection.
+        await f.engine.setSupportedList(.defaults)
+        await turnTranscripts(takesChats, f)
+        let saved = f.now
+        try await f.save("chat.txt", longChat + "User: thanks\n")
+        #expect(try f.savedKind("chat.txt") == "documents")
+
+        // By the later time its hour is over, and it is queued to go.
+        f.now = saved + minutes * 60
+        await f.look()
+        await f.engine.setSupportedList(withChats)
+        await f.look()
+        f.now = max(f.now, saved + 3_600)
+        await f.look()
+        #expect(await takeKinds(f) == (takesChats
+            ? ["transcripts: revised chat.txt: \(sha256(longChat + "User: thanks\n"))"] : []))
+        f.now += 7_200
+        await f.look()
+        #expect(await takeKinds(f) == [])
+    }
+
+    @Test(arguments: [true, false])
+    func aLongTextThatIsntAChatStillGoesOnceAsADocument(isNew: Bool) async throws {
+        let f = try await NoteFolder("A")
+        await turnTranscripts(false, f)
+        if !isNew {
+            try await f.save("long.txt", longDocument)
+            #expect(await takeKinds(f) == ["documents: added long.txt: \(sha256(longDocument))"])
+        }
+        let saved = f.now
+        try await f.save("long.txt", longDocument + "The end.\n")
+        await f.engine.setSupportedList(withChats)
+        await f.look()
+        if !isNew {
+            f.now = saved + 3_600
+            await f.look()
+        }
+        #expect(await takeKinds(f) == [
+            "documents: \(isNew ? "added" : "revised") long.txt: \(sha256(longDocument + "The end.\n"))",
+        ])
+        f.now += 7_200
+        await f.look()
+        #expect(await takeKinds(f) == [])
+    }
+
+    @Test(arguments: [true, false])
+    func whatWaitsAsADocumentIsReadAgainAfterANewPairing(listComesDuringSetup: Bool) async throws {
+        let f = try await NoteFolder("A")
+        await turnTranscripts(false, f)
+        try await f.save("chat.txt", longChat)
+        try await f.save("long.txt", longDocument)
+        await f.engine.restartFirstSetup()
+        if listComesDuringSetup {
+            await f.engine.setSupportedList(withChats)
+            #expect(await takeKinds(f) == [], "nothing is read before setup is confirmed")
+        }
+        f.now += 86_400
+        await confirmToday(f)
+        if !listComesDuringSetup { await f.engine.setSupportedList(withChats) }
+        await f.look()
+        let verb = listComesDuringSetup ? "revised" : "added"
+        #expect(await takeKinds(f) == ["documents: \(verb) long.txt: \(sha256(longDocument))"])
+        f.now += 7_200
+        await f.look()
+        #expect(await takeKinds(f) == [])
+    }
+
+    @Test(arguments: [true, false])
+    func aChatWaitingAsDetailsIsReadOnceItsTypeIsKnown(isLong: Bool) async throws {
+        let f = try await NoteFolder("A")
+        var kinds = FolderKinds.allOn
+        (kinds.notes, kinds.documents) = (false, false)
+        #expect(await f.engine.updateKinds(id: f.id, kinds: kinds))
+        let text = isLong ? longChat : Self.chat
+        try await f.save("chat.txt", text)
+        try await f.save("list.txt", "Buy milk")
+        #expect(try f.savedKind("chat.txt") == (isLong ? "documents" : "notes"))
+        await f.engine.setSupportedList(withChats)
+        await f.look()
+        #expect(await takeKinds(f).sorted() == ["details: added list.txt", "transcripts: added chat.txt: \(sha256(text))"])
+        await f.look()
+        #expect(await takeKinds(f) == [])
+    }
+
     @Test func onlyAFileFoundSinceTheChosenStartIsReadOnceItsTypeIsKnown() async throws {
         let f = try await NoteFolder("A")
         let yesterday = f.now

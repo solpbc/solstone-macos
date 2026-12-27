@@ -1562,6 +1562,56 @@ struct FolderSourceTests {
         #expect(reader.fetchedPaths == ["b.md", "a.md"])
     }
 
+    @Test(arguments: [true, false]) @MainActor
+    func aDownloadedLongTextIsReleasedOnceTheJournalSaysWhatItTakes(isChat: Bool) async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let folder = base.appendingPathComponent("Long", isDirectory: true)
+        let clock = TestClock(Date(timeIntervalSince1970: 1_795_800_000))
+        let prose = String(repeating: "This is an ordinary sentence of prose in a long text.\n", count: 600)
+        try writeFile(
+            folder.appendingPathComponent("long.txt"), text: (isChat ? "User: hi\nAssistant: hello\n" : "") + prose,
+            modified: clock.now().addingTimeInterval(-3_600)
+        )
+        let reader = MockCloudReader(rootPath: folder.path, provider: .icloud, placeholderPaths: ["long.txt"])
+        let transport = MockFolderTransport()
+        transport.supported.transcriptExtensions.insert("txt")
+        transport.supported.fromJournal = true
+        let address = MutableBox<String?>(nil)
+        let source = FolderSource(
+            engine: FolderSourceEngine(directory: base.appendingPathComponent("state", isDirectory: true), reader: reader),
+            reader: reader,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { await address.value },
+            now: { clock.now() },
+            runsLoop: false
+        )
+        guard case .added(let id) = await source.pickFolder(url: folder) else {
+            Issue.record("the folder is added")
+            return
+        }
+        await source.setKinds(id: id, kinds: FolderKinds(transcripts: false, other: false))
+        await source.setDownloadsFromCloud(id: id, on: true)
+        await source.confirmFolder(id: id)
+        await source.tick()
+        await source.waitForCloudReleases()
+        #expect(reader.fetchedPaths == ["long.txt"])
+        #expect(reader.releasedCalls.isEmpty, "it is still to go")
+
+        address.value = "http://127.0.0.1:9999"
+        for _ in 0..<2 {
+            clock.advance(by: 15)
+            await source.tick()
+            await source.waitForCloudReleases()
+            #expect(transport.deliveredUploads.flatMap(\.items).map(\.kindHint) == (isChat ? [] : ["documents"]))
+            #expect(reader.releasedCalls.map(\.path) == ["long.txt"])
+        }
+        #expect(reader.fetchedPaths == ["long.txt"], "it isn't downloaded again")
+    }
+
     @Test @MainActor func cloudUnwantedDownloadReleasesWithoutLoopAndBoundedWhenUnpaired() async throws {
         let base = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: base) }
