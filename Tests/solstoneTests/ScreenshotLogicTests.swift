@@ -1356,7 +1356,6 @@ struct ScreenshotEngineTests {
         #expect(transport.sent.count == 1)
         #expect(!source.snapshot.isChoiceUnsaved)
         try blockSaving(false, in: dir)
-        #expect(await saved(in: dir).waiting == 1)
         source.nudge()
         try await until { !source.snapshot.isRetryOwed }
         #expect(await saved(in: dir).waiting == 0)

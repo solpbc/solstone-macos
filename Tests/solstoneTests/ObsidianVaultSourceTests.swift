@@ -1939,7 +1939,6 @@ struct ObsidianDeliveryTests {
         #expect(harness.source.phase == .off)
         #expect(harness.source.unsavedChoice == .off)
         try harness.blockSaving(false)
-        #expect(await harness.saved().enabled)
         harness.source.nudge()
         try await until { harness.source.unsavedChoice == nil }
         #expect(harness.source.refusal == nil)

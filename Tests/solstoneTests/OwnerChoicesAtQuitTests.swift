@@ -13,7 +13,8 @@ struct OwnerChoicesAtQuitTests {
 
     @Test(arguments: Ending.allCases)
     func everySourceSavesAnOffAsTheAppEnds(_ ending: Ending) async throws {
-        let app = try await AppWithSources()
+        // Nothing but the ending may save the choices.
+        let app = try await AppWithSources(runsLoop: false)
         #expect(await app.saved() == [true, true, true])
         #expect(app.state.saveErrorLine == nil)
         try app.blockSaving(true)
@@ -66,7 +67,8 @@ final class AppWithSources {
 
     private func directory(_ store: Store) -> URL { base.appendingPathComponent(store.rawValue, isDirectory: true) }
 
-    init() async throws {
+    /// Screenshots can have their loop running. Folders and the vault never do.
+    init(runsLoop: Bool = true) async throws {
         let files = FileManager.default
         base = files.temporaryDirectory.appendingPathComponent("solstone-quit-\(UUID().uuidString)", isDirectory: true)
         let watched = base.appendingPathComponent("Watched", isDirectory: true)
@@ -85,7 +87,8 @@ final class AppWithSources {
         _ = await shots.allow(now: Date(), pause: .running, paired: true)
         await shots.confirm(now: Date())
         screenshots = ScreenshotSource(
-            engine: shots, pauseFact: { .running }, paired: { true }, syncPaused: { false }, serverURL: { nil }
+            engine: shots, pauseFact: { .running }, paired: { true }, syncPaused: { false }, serverURL: { nil },
+            runsLoop: runsLoop
         )
         obsidian = ObsidianVaultSource(
             engine: ObsidianEngine(directory: base.appendingPathComponent(Store.obsidian.rawValue)), transport: UploadClient(),
