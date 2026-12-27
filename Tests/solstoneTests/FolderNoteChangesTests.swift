@@ -1312,6 +1312,29 @@ struct FolderNoteChangesTests {
         #expect(await takeKinds(f) == [])
     }
 
+    @Test(arguments: [true, false])
+    func aWaitingChatRenamedAfterTheListArrivesStaysAChat(staysOn: Bool) async throws {
+        let f = try await NoteFolder("A")
+        try await f.save("was.txt", "Buy milk")
+        await f.take()
+        f.startWindow()
+        try await f.save("chat.txt", Self.chat)
+        try f.rename("was.txt", "now.txt")
+        try await f.save("now.txt", Self.chat)
+        await f.engine.setSupportedList(withChats)
+
+        // Each rename queues its text again.
+        try f.rename("chat.txt", "talk.txt")
+        try f.rename("now.txt", "end.txt")
+        await f.look()
+        await turnTranscripts(staysOn, other: true, f)
+        #expect(await takeKinds(f).sorted() == (staysOn
+            ? ["transcripts: added talk.txt: \(Self.chat)", "transcripts: renamed was.txt -> end.txt: \(Self.chat)"]
+            : ["details: added talk.txt", "details: renamed was.txt -> end.txt"]))
+        await f.look()
+        #expect(await takeKinds(f) == [])
+    }
+
     @Test func nothingGoesUntilTheJournalHasSaidWhatItTakes() async throws {
         let f = try await NoteFolder("A")
         let journal = ScriptedJournal()
