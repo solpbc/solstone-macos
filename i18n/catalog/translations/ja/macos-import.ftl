@@ -1858,11 +1858,14 @@ macos.settingsview.silencemusicincomputersound = コンピューターの音に�
 
 macos.settingsview.silencesportionsofcomputersoundwheremusicisde = コンピューターの音のうち、音楽が検出され、発話がない部分を無音にします。
 
+macos.settingsview.thisneedsopenssystemsettings = これには{ $value0 }が必要です。solstoneはこのアクセス権を使って、これらのブラウザがアクセシビリティのツールに渡すウィンドウのタイトルを読み取り、アクセスが機能していることを確認します。許可すると、アクティビティの設定でオフにしない限り、アクティビティがブラウザのアドレスをジャーナルに追加できるようにもなります。これをオンにすると、これらのブラウザがまだ許可されていない場合は、システム設定が開きます。
 macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = これには{ $value0 }が必要です。solstoneはこのアクセス権を使って、これらのブラウザがアクセシビリティのツールに渡すウィンドウのタイトルを読み取り、アクセスが機能していることを確認します。許可すると、アクティビティの設定でオフにしない限り、アクティビティがブラウザのアドレスをジャーナルに追加できるようにもなります。これをオンにすると、許可を求めます。{ $slot0 }
 
 macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = これをオンにすると、{ $value0 }の許可を求めます。solstoneはこのアクセス権を使って、これらのブラウザのウィンドウのタイトルを読み取り、アクセスが機能していることを確認します。許可すると、アクティビティの設定でオフにしない限り、アクティビティがブラウザのアドレスをジャーナルに追加できるようにもなります。{ $slot0 }
+macos.settingsview.turningthisonneedsopenssystemsettings = これをオンにするには{ $value0 }が必要です。これらのブラウザがまだ許可されていない場合は、システム設定が開きます。solstoneはこのアクセス権を使って、これらのブラウザのウィンドウのタイトルを読み取り、アクセスが機能していることを確認します。許可すると、アクティビティの設定でオフにしない限り、アクティビティがブラウザのアドレスをジャーナルに追加できるようにもなります。
 
 macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = { $value0 }の許可を待っています。システム設定でsolstoneを許可してください。macのパスワードの入力を求められます。それまでの間、Safari、Chrome、Edge、Braveのプライベートウィンドウはジャーナルに入ります。{ $slot0 }
+macos.settingsview.waitingforbrowsersinsystemsettings = { $value0 }の許可を待っています。システム設定で、これらのブラウザに対してsolstoneを許可してください。それまでの間、Safari、Chrome、Edge、Braveのプライベートウィンドウはジャーナルに入ります。
 
 macos.setupdownloadfooter.cancelled = キャンセル済み
 

@@ -181,6 +181,7 @@ macos.copy.errorlimitreached = 除外できるウェブサイトは200件まで�
 macos.copy.errorloginitem = お使いのmacで「ログイン時に開く」を変更できませんでした。スイッチを使って、もう一度お試しください。
 
 macos.copy.errorsaveconfig = その変更を保存できませんでした。もう一度お試しください。
+macos.copy.errorsavesourceretrying = { $source }の直前の変更を保存できませんでした。solstoneアプリが自動で再試行を続けます。
 
 macos.copy.input = 入力{ $number }、{ $label }
 
@@ -1516,6 +1517,7 @@ macos.settings.historyisntreadyinthisjournalyet = 履歴は、このジャーナ
 
 macos.settings.iconstates = アイコンの状態
 
+macos.settings.ifbrowsersareallowedinsystemsettings = システム設定でこれらのブラウザがすでに許可されていて、開き直しても改善しない場合は、そのリストからsolstoneを外し、このオプションをオフにしてからオンに戻してください。
 macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = iPhoneミラーリングがオンの場合、macosはiphoneからのアラートもミラーリングすることがあります。
 
 macos.settings.ifitconnectsagainitcomesback = もう一度接続されると、デフォルトの設定で戻ります。オフのままにするには、代わりにオフにしてください。
