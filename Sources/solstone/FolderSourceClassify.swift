@@ -6,7 +6,7 @@ import Foundation
 import ImportArchiveBridge
 
 /// Deterministic file classification, partial-download / junk filtering, symlink
-/// confinement, bounded LCS note net-diff detection, and folder overlap checking.
+/// confinement, note line comparison, and folder overlap checking.
 enum FolderSourceClassify {
     private static let partialSuffixes = [
         ".crdownload",
@@ -261,72 +261,8 @@ enum FolderSourceClassify {
         return .other
     }
 
-    /// Compute a compact net line diff between `before` and `after`.
-    /// Returns `nil` when the net line content is unchanged (including revert-to-baseline).
-    static func netLineDiff(before: String, after: String) -> String? {
-        if before == after { return nil }
-        let oldLines = splitLines(before)
-        let newLines = splitLines(after)
-
-        var prefix = 0
-        while prefix < oldLines.count && prefix < newLines.count && oldLines[prefix] == newLines[prefix] {
-            prefix += 1
-        }
-        var oldEnd = oldLines.count
-        var newEnd = newLines.count
-        while oldEnd > prefix && newEnd > prefix && oldLines[oldEnd - 1] == newLines[newEnd - 1] {
-            oldEnd -= 1
-            newEnd -= 1
-        }
-
-        let oldMid = Array(oldLines[prefix..<oldEnd])
-        let newMid = Array(newLines[prefix..<newEnd])
-        var out = ""
-
-        if oldMid.count * newMid.count <= 64_000 {
-            let m = oldMid.count
-            let n = newMid.count
-            var dp = Array(repeating: 0, count: (m + 1) * (n + 1))
-            let idx = { (i: Int, j: Int) in i * (n + 1) + j }
-            if m > 0 && n > 0 {
-                for i in stride(from: m - 1, through: 0, by: -1) {
-                    for j in stride(from: n - 1, through: 0, by: -1) {
-                        if oldMid[i] == newMid[j] {
-                            dp[idx(i, j)] = dp[idx(i + 1, j + 1)] + 1
-                        } else {
-                            dp[idx(i, j)] = max(dp[idx(i + 1, j)], dp[idx(i, j + 1)])
-                        }
-                    }
-                }
-            }
-            var i = 0
-            var j = 0
-            while i < m && j < n {
-                if oldMid[i] == newMid[j] {
-                    i += 1
-                    j += 1
-                } else if dp[idx(i + 1, j)] >= dp[idx(i, j + 1)] {
-                    out += "- \(oldMid[i])\n"
-                    i += 1
-                } else {
-                    out += "+ \(newMid[j])\n"
-                    j += 1
-                }
-            }
-            while i < m {
-                out += "- \(oldMid[i])\n"
-                i += 1
-            }
-            while j < n {
-                out += "+ \(newMid[j])\n"
-                j += 1
-            }
-        } else {
-            for line in oldMid { out += "- \(line)\n" }
-            for line in newMid { out += "+ \(line)\n" }
-        }
-
-        return out.isEmpty ? nil : out
+    static func sameNoteText(_ before: String, _ after: String) -> Bool {
+        before == after || splitLines(before) == splitLines(after)
     }
 
     private static func splitLines(_ text: String) -> [String] {

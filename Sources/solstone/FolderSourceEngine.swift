@@ -3141,7 +3141,7 @@ actor FolderSourceEngine {
         }
         let isUndone: Bool
         if let before = tracked?.lastNoteText, let after = change.inlineNoteText {
-            isUndone = FolderSourceClassify.netLineDiff(before: before, after: after) == nil
+            isUndone = FolderSourceClassify.sameNoteText(before, after)
         } else {
             isUndone = false
         }

@@ -341,6 +341,47 @@ struct FolderNoteChangesTests {
 
     // MARK: - Order and time
 
+    @Test func noteEditsCompareLinesAndKeepTheFullText() async throws {
+        let cases = [
+            ("", "\n", true),
+            ("a", "", true),
+            ("a", "a\n", false),
+            ("a\n", "a\n\n", true),
+            ("a\nb\n", "a\r\nb\r\n", false),
+            ("a\n", "a\r", false),
+            ("café\n", "cafe\u{301}\r\n", false),
+            ("café\n", "cafe\u{301}!\r\n", true),
+            (String(repeating: "x\n", count: 501), String(repeating: "y\n", count: 501), true)
+        ]
+        for (before, after, changed) in cases {
+            let f = try await NoteFolder(before)
+            try await f.save("a.md", after)
+            let items = await f.takeUploads().flatMap(\.items)
+            if changed {
+                #expect(items.count == 1)
+                #expect(items.first?.inlineNoteData == Data(after.utf8))
+            } else {
+                #expect(items.isEmpty)
+            }
+        }
+    }
+
+    @Test func onlyASameWindowUndoCanDropEquivalentLines() async throws {
+        let f = try await NoteFolder("café\n")
+        let restored = "cafe\u{301}\r\n"
+        f.startWindow()
+        try await f.save("a.md", "B")
+        try await f.save("a.md", restored)
+        #expect(await f.take() == [])
+
+        try await f.save("a.md", "B")
+        f.nextWindow()
+        try await f.save("a.md", restored)
+        f.reopen()
+        let items = await f.takeUploads().flatMap(\.items)
+        #expect(items.map(\.inlineNoteData) == [Data("B".utf8), Data(restored.utf8)])
+    }
+
     @Test func anEditUndoneInALaterWindowEndsOnTheRestoredText() async throws {
         let f = try await NoteFolder("A")
         // Undone in the same window: nothing to say.

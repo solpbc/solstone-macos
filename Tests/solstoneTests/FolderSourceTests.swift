@@ -75,7 +75,7 @@ struct FolderSourceTests {
         )
     }
 
-    // MARK: - Classification, partials, junk, symlinks, net diff
+    // MARK: - Classification, partials, junk, symlinks
 
     @Test func classifyMatchesRulesetV8AndSizeFallbacks() {
         let supported = FolderSupportedList.defaults
@@ -153,16 +153,6 @@ struct FolderSourceTests {
         let canonRoot = FolderSourceClassify.canonicalPath(root.path)
         #expect(FolderSourceClassify.symlinkStaysInside(canonicalRoot: canonRoot, entryPath: inLink.path))
         #expect(!FolderSourceClassify.symlinkStaysInside(canonicalRoot: canonRoot, entryPath: escLink.path))
-    }
-
-    @Test func netLineDiffSuppressesRevertsAndCapturesChanges() {
-        #expect(FolderSourceClassify.netLineDiff(before: "a\nb\n", after: "a\nb\n") == nil)
-        let diff = FolderSourceClassify.netLineDiff(before: "one\ntwo\nthree\n", after: "one\ntwo updated\nthree\nfour\n")
-        #expect(diff != nil)
-        #expect(diff?.contains("- two\n") == true)
-        #expect(diff?.contains("+ two updated\n") == true)
-        #expect(diff?.contains("+ four\n") == true)
-        #expect(diff?.contains("one") == false)
     }
 
     @Test func overlapLinesAreChosenByTargetAndCarryItsName() {
