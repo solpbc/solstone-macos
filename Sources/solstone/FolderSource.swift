@@ -35,6 +35,11 @@ final class FolderSource {
     private var facetsState: FolderFacetsState = .unpaired
     private var pairingGeneration: UInt64 = 0
     private var supportedRefreshDue = Date.distantPast
+    /// The last pairing whose journal has said what it takes.
+    private var listedPairing: UInt64?
+    /// No folder content goes out before that: the app's own list, or the one from the journal paired
+    /// before, could send it as something the owner doesn't want.
+    private var hasJournalList: Bool { listedPairing == pairingGeneration }
     private var cloudBackoffUntil = Date.distantPast
     private var cloudFileSetAside: [String: [String: Date]] = [:]
     private var photoRetryAfter: [String: Date] = [:]
@@ -455,8 +460,9 @@ final class FolderSource {
         await engine.setPreviewScanning(id: id)
         await publishSnapshot()
 
+        let generation = pairingGeneration
         if paired(), let url = await serverURL(), await ensureCapability(serverURL: url) {
-            await refreshSupported(serverURL: url)
+            await refreshSupported(serverURL: url, generation: generation)
         }
 
         guard let (_, estimateItems) = await engine.computePreview(id: id, now: now()) else {
@@ -521,7 +527,9 @@ final class FolderSource {
         var hasCapability = false
         if let url {
             hasCapability = await ensureCapability(serverURL: url)
-            if hasCapability && currentNow >= supportedRefreshDue { await refreshSupported(serverURL: url) }
+            if hasCapability && currentNow >= supportedRefreshDue {
+                await refreshSupported(serverURL: url, generation: generation)
+            }
         } else {
             supportedRefreshDue = .distantPast
             if !paired() { facetsState = .unpaired }
@@ -549,7 +557,7 @@ final class FolderSource {
             return
         }
 
-        if backoff.isDue(at: currentNow) {
+        if hasJournalList, backoff.isDue(at: currentNow) {
             let supportedList = await engine.supportedList()
             // Drain ready chunks up to a small per-tick cap so UI stays responsive.
             for _ in 0..<8 {
@@ -588,7 +596,7 @@ final class FolderSource {
         } else {
             hasConnectablePendingPhotoTurnOffs = false
         }
-        if generation == pairingGeneration, photoCapability.supported == true {
+        if generation == pairingGeneration, photoCapability.supported == true, hasJournalList {
             await syncAllFolderPhotos(serverURL: url, generation: generation)
         }
 
@@ -639,7 +647,8 @@ final class FolderSource {
         generation: UInt64
     ) async {
         let folderID = spec.id
-        guard activePhotoSyncTokens[folderID] == nil else { return }
+        if !hasJournalList { await refreshSupported(serverURL: serverURL, generation: generation) }
+        guard hasJournalList, activePhotoSyncTokens[folderID] == nil else { return }
         let currentNow = now()
         if let due = photoRetryAfter[folderID], currentNow < due { return }
 
@@ -858,11 +867,14 @@ final class FolderSource {
         return result
     }
 
-    private func refreshSupported(serverURL: String) async {
-        let generation = pairingGeneration
-        guard let list = try? await transport.fetchSupported(serverURL: serverURL),
+    /// `generation` is the pairing the address was looked up in.
+    private func refreshSupported(serverURL: String, generation: UInt64) async {
+        guard generation == pairingGeneration,
+              let list = try? await transport.fetchSupported(serverURL: serverURL),
               generation == pairingGeneration else { return }
         await engine.setSupportedList(list)
+        guard generation == pairingGeneration else { return }
+        listedPairing = generation
         supportedRefreshDue = now().addingTimeInterval(900)
     }
 

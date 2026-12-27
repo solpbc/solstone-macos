@@ -68,6 +68,23 @@ struct FolderPhotoChoiceTests {
         #expect(f.journal.photos == ["new.jpg"], "its details go for the journal to choose from")
     }
 
+    @Test func photosWaitUntilTheJournalHasSaidWhatItTakes() async throws {
+        let f = try await PhotoFolder(optedIn: true)
+        f.reopen()
+        f.journal.failsToList = true
+        try f.save("new.jpg")
+        await f.tick()
+        await f.tick()
+        await f.source.scanOlderPhotoHistory(id: f.id)
+        #expect(f.journal.photos == [])
+        #expect(f.journal.uploads == [])
+
+        f.journal.failsToList = false
+        await f.tick()
+        await f.tick()
+        #expect(f.journal.photos == ["new.jpg"])
+    }
+
     @Test func turningChoicesOnWhileAnUploadIsPreparedStopsIt() async throws {
         let f = try await PhotoFolder()
         try f.save("new.jpg")
@@ -697,6 +714,7 @@ private final class PhotoJournal: FolderSourceTransport {
     var url: String? = PhotoJournal.address
     var takesFolderPhotos = false
     var failsToAnswer = false
+    var failsToList = false
     var whileAnswering: (() async -> Void)?
     /// Runs once a file for an upload has been read.
     var onceRead: (() async -> Void)?
@@ -749,7 +767,10 @@ private final class PhotoJournal: FolderSourceTransport {
     }
 
     func fetchFacets(serverURL: String) async throws -> [FolderFacet] { [] }
-    func fetchSupported(serverURL: String) async throws -> FolderSupportedList { .defaults }
+    func fetchSupported(serverURL: String) async throws -> FolderSupportedList {
+        if failsToList { throw URLError(.timedOut) }
+        return .defaults
+    }
     func fetchEstimate(serverURL: String, request: FolderEstimateRequest) async throws -> FolderBackfillEstimate {
         throw URLError(.unsupportedURL)
     }

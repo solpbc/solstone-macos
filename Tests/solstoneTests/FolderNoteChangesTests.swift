@@ -1185,6 +1185,23 @@ struct FolderNoteChangesTests {
         return list
     }
 
+    /// What a journal takes that knows slides, and a chat saved as data.
+    private var withSlides: FolderSupportedList {
+        var list = FolderSupportedList.defaults
+        list.documentExtensions.insert("pptx")
+        list.transcriptExtensions.insert("json")
+        list.fromJournal = true
+        return list
+    }
+
+    private func openSource(_ f: NoteFolder, _ journal: ScriptedJournal) -> FolderSource {
+        FolderSource(
+            engine: f.engine, reader: f.reader, transport: journal, ownerPaused: { false },
+            paired: { true }, syncPaused: { false }, serverURL: { "http://localhost" },
+            now: { [clock = f.clock] in clock.now }, runsLoop: false
+        )
+    }
+
     private func turnTranscripts(_ isOn: Bool, other: Bool? = nil, _ f: NoteFolder) async {
         var kinds = FolderKinds.allOn
         (kinds.transcripts, kinds.other) = (isOn, other ?? isOn)
@@ -1204,11 +1221,7 @@ struct FolderNoteChangesTests {
         await turnTranscripts(takesChats, f)
         let journal = ScriptedJournal()
         journal.isOffline = true
-        let source = FolderSource(
-            engine: f.engine, reader: f.reader, transport: journal, ownerPaused: { false },
-            paired: { true }, syncPaused: { false }, serverURL: { "http://localhost" },
-            now: { [clock = f.clock] in clock.now }, runsLoop: false
-        )
+        let source = openSource(f, journal)
         try f.write("chat.txt", Self.chat, at: f.now)
         f.now += 5
         await source.tick()
@@ -1297,6 +1310,137 @@ struct FolderNoteChangesTests {
         ])
         await f.look()
         #expect(await takeKinds(f) == [])
+    }
+
+    @Test func nothingGoesUntilTheJournalHasSaidWhatItTakes() async throws {
+        let f = try await NoteFolder("A")
+        let journal = ScriptedJournal()
+        journal.failsToList = true
+        let source = openSource(f, journal)
+        try f.write("b.md", "B", at: f.now)
+        f.now += 5
+        await source.tick()
+        f.nextWindow()
+        await source.tick()
+        #expect(journal.sentPaths == [])
+        #expect(try f.savedKind("b.md") == "notes", "it is found and queued all the same")
+
+        journal.failsToList = false
+        f.now += 15
+        await source.tick()
+        #expect(journal.sentPaths == ["b.md"], "the next look asks again")
+    }
+
+    @Test func aLaterFailedRequestKeepsTheListAndTheSending() async throws {
+        let f = try await NoteFolder("A")
+        let journal = ScriptedJournal()
+        journal.supported = withChats
+        let source = openSource(f, journal)
+        await source.tick()
+        #expect(journal.listRequests == 1)
+
+        journal.failsToList = true
+        f.now += 1_000
+        try f.write("chat.txt", Self.chat, at: f.now)
+        f.now += 5
+        await source.tick()
+        f.nextWindow()
+        await source.tick()
+        #expect(journal.listRequests == 3)
+        #expect(journal.uploads.flatMap(\.items).map(\.kindHint) == ["transcripts"])
+    }
+
+    @Test(arguments: [false, true])
+    func aNewPairingNeedsItsOwnList(landsWhileTheJournalAnswers: Bool) async throws {
+        let f = try await NoteFolder("A")
+        let journal = ScriptedJournal()
+        journal.supported = withChats
+        let source = openSource(f, journal)
+        try f.write("b.md", "B", at: f.now)
+        if landsWhileTheJournalAnswers {
+            await f.look()
+            f.nextWindow()
+            journal.whileListing = { await source.restartFirstSetup() }
+            await source.tick()
+            #expect(journal.whileListing == nil)
+        } else {
+            f.now += 5
+            await source.tick()
+            f.nextWindow()
+            await source.restartFirstSetup()
+        }
+        journal.failsToList = true
+        await source.tick()
+        #expect(journal.sentPaths == [])
+
+        journal.failsToList = false
+        await source.tick()
+        #expect(journal.sentPaths == ["b.md"])
+    }
+
+    @Test(arguments: ["deck.pptx", "data.json"])
+    func aFileFoundOfflineIsReadOnceItsTypeIsKnown(name: String) async throws {
+        let f = try await NoteFolder("A")
+        let journal = ScriptedJournal()
+        journal.isOffline = true
+        let source = openSource(f, journal)
+        try f.write(name, "{}", at: f.now)
+        f.now += 5
+        await source.tick()
+        #expect(try f.savedKind(name) == "other")
+
+        f.nextWindow()
+        (journal.isOffline, journal.supported) = (false, withSlides)
+        for _ in 0..<2 {
+            await source.tick()
+            f.nextWindow()
+        }
+        // The other one turns out not to be a chat.
+        let isDeck = name == "deck.pptx"
+        #expect(journal.uploads.flatMap { f.lines($0) } == ["added \(name)" + (isDeck ? ": \(sha256("{}"))" : "")])
+        #expect(journal.uploads.flatMap(\.items).map(\.kindHint) == [isDeck ? "documents" : nil])
+    }
+
+    @Test func anOfflineEditGoesWithItsContentAndNoDetails() async throws {
+        let f = try await NoteFolder("A")
+        await f.engine.setSupportedList(withSlides)
+        try await f.save("deck.pptx", "v1")
+        #expect(await takeKinds(f) == ["documents: added deck.pptx: \(sha256("v1"))"])
+        // As after the app is opened again with no connection.
+        await f.engine.setSupportedList(.defaults)
+        try await f.save("deck.pptx", "v2")
+        #expect(try f.savedKind("deck.pptx") == "other")
+
+        await f.engine.setSupportedList(withSlides)
+        await f.look()
+        #expect(await takeKinds(f) == [])
+        f.now += 3_600
+        await f.look()
+        #expect(await takeKinds(f) == ["documents: revised deck.pptx: \(sha256("v2"))"])
+    }
+
+    @Test func aFileWhoseDetailsHaveGoneStaysAsItIs() async throws {
+        let f = try await NoteFolder("A")
+        try await f.save("deck.pptx", "v1")
+        #expect(await takeKinds(f) == ["details: added deck.pptx"])
+        await f.engine.setSupportedList(withSlides)
+        await f.look()
+        #expect(await takeKinds(f) == [])
+    }
+
+    @Test func onlyAFileFoundSinceTheChosenStartIsReadOnceItsTypeIsKnown() async throws {
+        let f = try await NoteFolder("A")
+        let yesterday = f.now
+        try await f.save("before.pptx", "before")
+        await f.engine.restartFirstSetup()
+        f.now += 86_400
+        await confirmToday(f)
+        try await f.save("put in later.pptx", "later", at: yesterday)
+        await f.engine.setSupportedList(withSlides)
+        await f.look()
+        #expect(await takeKinds(f).sorted() == [
+            "details: added before.pptx", "documents: added put in later.pptx: \(sha256("later"))",
+        ])
     }
 
     // MARK: - A new pairing
@@ -1651,13 +1795,27 @@ private final class ScriptedJournal: FolderSourceTransport {
     var whileSending: (() async throws -> Void)?
     var isOffline = false
     var supported = FolderSupportedList.defaults
+    var failsToList = false
+    /// Runs once, while the journal says what it takes.
+    var whileListing: (() async -> Void)?
+    private(set) var listRequests = 0
+
+    var sentPaths: [String] { uploads.flatMap(\.items).map(\.path) }
 
     func capabilities(serverURL: String) async throws -> [String] {
         if isOffline { throw URLError(.notConnectedToInternet) }
         return [FolderSourceWireConstants.capability]
     }
     func fetchFacets(serverURL: String) async throws -> [FolderFacet] { [] }
-    func fetchSupported(serverURL: String) async throws -> FolderSupportedList { supported }
+    func fetchSupported(serverURL: String) async throws -> FolderSupportedList {
+        listRequests += 1
+        if failsToList { throw URLError(.timedOut) }
+        if let work = whileListing {
+            whileListing = nil
+            await work()
+        }
+        return supported
+    }
     func fetchEstimate(serverURL: String, request: FolderEstimateRequest) async throws -> FolderBackfillEstimate {
         throw URLError(.unsupportedURL)
     }

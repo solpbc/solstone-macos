@@ -210,6 +210,33 @@ actor FolderSourceEngine {
             return sorted
         }
 
+        /// A file whose type the app's own list doesn't know waits as details, unread. Lets go of those
+        /// that the journal's list takes, so the next look finds the file and reads it. Returns the files.
+        mutating func findAgain(whatIsTakenBy supported: FolderSupportedList) -> Set<String> {
+            // A folder that is still to be set up gets no look that could find them.
+            guard mode == .on || mode == .paused else { return [] }
+            func isDetails(_ change: PendingEvent) -> Bool {
+                change.kind == .other && (change.verb == .added || change.verb == .edited)
+            }
+            let found = Set(pending.filter { change in
+                guard isDetails(change), let file = files[change.relPath], file.contentHash == nil else { return false }
+                // Left from before a new pairing, it can be older than what the owner chose to start from.
+                if let spanFromMs, max(file.modifiedMs, change.observedMs) < spanFromMs { return false }
+                return FolderSourceClassify.couldBeContent(
+                    extension: file.fileExtension, sizeBytes: file.sizeBytes, kinds: kinds, supported: supported
+                )
+            }.map(\.relPath))
+            pending.removeAll { isDetails($0) && found.contains($0.relPath) }
+            for path in found {
+                if files[path]?.deliveredToJournal == true {
+                    files[path]?.modifiedMs = 0
+                } else {
+                    files[path] = nil
+                }
+            }
+            return found
+        }
+
         /// Should the owner take in this kind again, the file is still to go.
         private mutating func forgetWhatWasDropped(at path: String) {
             let sent = files[path]?.lastSentHash
@@ -576,16 +603,17 @@ actor FolderSourceEngine {
     func setSupportedList(_ list: FolderSupportedList) {
         guard list != supported else { return }
         supported = list
-        sortWaitingText()
+        sortWaitingChanges()
     }
 
-    /// Text can have been waiting since before the journal said what it takes.
-    private func sortWaitingText() {
+    /// Changes can have been waiting since before the journal said what it takes.
+    private func sortWaitingChanges() {
         var isChanged = false
         var releases: [CloudReleaseTarget] = []
         for idx in ledger.folders.indices {
             let sorted = ledger.folders[idx].sortWaitingText(by: supported)
-            if !sorted.isEmpty { isChanged = true }
+            let found = ledger.folders[idx].findAgain(whatIsTakenBy: supported)
+            if !sorted.isEmpty || !found.isEmpty { isChanged = true }
             releases += collectReadyCloudReleases(idx: idx, candidates: sorted)
         }
         guard isChanged else { return }
@@ -3936,7 +3964,7 @@ actor FolderSourceEngine {
         (ledger, listFault, filesToReadAgain) = opened
         folderPhotosCapabilityListed = nil
         // The app's own list knows fewer kinds than the one this was sorted by.
-        if supported.fromJournal { sortWaitingText() }
+        if supported.fromJournal { sortWaitingChanges() }
         return listFault == nil
     }
 
