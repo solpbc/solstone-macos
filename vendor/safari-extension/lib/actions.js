@@ -104,6 +104,10 @@
     }
     if (action.id === "exclude-site" || action.id === "include-site" || action.id === "leave-out") {
       const result = await cmd({ cmd: "setLeftOut", host: action.host || action.origin, out: action.id !== "include-site" });
+      if (result?.error === "superseded") {
+        await refresh();
+        return result;
+      }
       if (result?.error || result?.ok === false) effects.showError(result.error || "storage_error");
       await refresh();
       return true;

@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - when your mac couldn't reach your journal, some web pages could get skipped.
+- in Safari, the last changes to a page could be missing from your journal if you closed the tab or went to another page.
+- in the solstone extension in Safari, long site names now wrap in the note about what you're leaving out and in the question you see after an update.
 - when you bring in older screenshots, the progress count no longer says skipped screenshots are in your journal.
 - in German, Italian, Japanese, Korean, Simplified Chinese and Spanish, the solstone extension's steps for Safari now call its settings by the names Safari shows.
 

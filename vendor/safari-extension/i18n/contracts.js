@@ -1811,6 +1811,23 @@ globalThis.SolstoneI18nContracts = {
     "arguments": [],
     "selector": null
   },
+  "browser.status.fencednotgranted": {
+    "arguments": [
+      {
+        "name": "surface",
+        "type": "string"
+      }
+    ],
+    "selector": {
+      "name": "surface",
+      "type": "string",
+      "enum_values": [
+        "default",
+        "safari-mobile"
+      ],
+      "enum_default": "default"
+    }
+  },
   "browser.status.finishsetup": {
     "arguments": [],
     "selector": null

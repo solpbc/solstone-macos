@@ -335,7 +335,8 @@ function refreshOpenTabs() {
       const liveIds = new Set(tabs.map(tab => String(tab.id)));
       port.pruneTruncationDocuments?.((slot, doc) =>
         generation !== openTabsGeneration || !/^[0-9]+:[0-9]+$/.test(slot) ||
-        knownDocuments.get(slot) !== doc || liveIds.has(slot.split(":")[0]));
+        knownDocuments.get(slot) !== doc || liveIds.has(slot.split(":")[0]) ||
+        Router.pendingSkims(Number(slot.split(":")[0])).length > 0);
       const projected = Status.projectOpenTabs(tabs, port);
       port.openTabs = { generation, ...projected };
     }
@@ -1259,11 +1260,16 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
 chrome.tabs.onRemoved.addListener((tabId) => {
   leaseTabs.delete(tabId);
-  port?.pruneTruncationDocuments?.(slot => slot.split(":")[0] !== String(tabId));
+  // Even after goodbye, an identical final skim needs the previous document
+  // fingerprint so it does not reopen a notice the owner already dismissed.
+  const prune = () => {
+    port?.pruneTruncationDocuments?.(slot => slot.split(":")[0] !== String(tabId));
+    if (typeof SolstoneTabAge !== "undefined") SolstoneTabAge.forget(tabId);
+  };
+  const pending = Router.pendingSkims(tabId);
+  if (pending.length) Promise.allSettled(pending).then(prune);
+  else prune();
   Router.destroyBinding(tabId);
-  if (typeof SolstoneTabAge !== "undefined") {
-    SolstoneTabAge.forget(tabId);
-  }
   refreshOpenTabs();
 });
 chrome.tabs.onCreated?.addListener((tab) => {

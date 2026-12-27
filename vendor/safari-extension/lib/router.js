@@ -11,6 +11,15 @@
   const H = globalThis.SolstoneHosts;
 
   const frameBindings = new Map(); // key -> binding
+  const saves = new Map(); // pending skim -> original binding
+  function pendingSkims(tabId, frameId) {
+    const pending = [];
+    for (const [save, binding] of saves) {
+      if (binding.tabId === tabId && (frameId === undefined || binding.frameId === frameId)) pending.push(save);
+    }
+    return pending;
+  }
+
   const frameChallenges = new Map(); // tabId:frameId -> challenge
   let ctxCounter = 0;
   let grantChain = Promise.resolve();
@@ -44,8 +53,7 @@
     return `${tabId}:${frameId || 0}`;
   }
 
-  // The last page to say hello at the top of a tab. It can be gone by now: a
-  // page back from the browser's cache leaves the second time with no goodbye.
+  // The last page to say hello at the top of a tab, if its goodbye hasn't arrived.
   function topBinding(tabId) {
     const prefix = `${tabId}:0:`;
     for (const [key, binding] of frameBindings) if (key.startsWith(prefix)) return binding;
@@ -113,15 +121,21 @@
     return changed;
   }
 
+  // Stop accepting messages immediately. A skim already here still needs
+  // its cursor until the last transaction finishes, including duplicate reads.
+  function closeBinding(key, binding) {
+    frameBindings.delete(key);
+    binding.closed = true;
+    if (![...saves.values()].includes(binding)) Outbox.pruneCursor?.(binding.inst, binding.ctx).catch(() => {});
+  }
+
   function destroyBinding(tabId, frameId) {
     let changed = false;
     if (tabId !== undefined && frameId !== undefined) {
       const prefix = `${tabId}:${frameId}`;
-      for (const key of frameBindings.keys()) {
+      for (const [key, binding] of frameBindings) {
         if (key === prefix || key.startsWith(prefix + ":")) {
-          const b = frameBindings.get(key);
-          if (b && Outbox.pruneCursor) Outbox.pruneCursor(b.inst, b.ctx).catch(() => {});
-          frameBindings.delete(key);
+          closeBinding(key, binding);
           changed = true;
         }
       }
@@ -130,8 +144,7 @@
     } else if (tabId !== undefined) {
       for (const [key, binding] of frameBindings) {
         if (binding.tabId === tabId) {
-          if (binding && Outbox.pruneCursor) Outbox.pruneCursor(binding.inst, binding.ctx).catch(() => {});
-          frameBindings.delete(key);
+          closeBinding(key, binding);
           changed = true;
         }
       }
@@ -921,198 +934,15 @@
       }
 
       case "skim": {
-        if (!binding) {
-          return { ok: false, error: "challenge_mismatch" };
-        }
-        // In Safari an open page's script outlives the site's permission, and
-        // the grants kept here can be older than that. Ask again before using
-        // anything from the page. With every site allowed, Safari has already
-        // checked this read, and the nonce below is its proof.
-        if (port.brand === "safari" && !H.broadLive(port.livePatterns)) {
-          // A site turned off under a wider allowed one stays in the browser's
-          // list, but Safari blanks the address of a tab showing it. A frame of
-          // an allowed site in a page that isn't allowed sees a blank as well,
-          // so a frame needs more: it saw its own site's address there before,
-          // or its site's top page was turned off. While the tab loads, the
-          // address can be the next page's, so the last answer stands.
-          const top = topBinding(tabId);
-          const topDenied = top?.denied === true && top.origin === senderOrigin;
-          if (sender.tab.status !== "loading") {
-            binding.denied = sender.tab.url === "" && (frameId === 0 || binding.sawOwnSite === true || topDenied);
-            if (sender.tab.url?.startsWith(`${senderOrigin}/`)) binding.sawOwnSite = true;
-          } else if (topDenied) {
-            binding.denied = true;
-          }
-          const denied = binding.denied === true;
-          // Asked even for a denied page: a changed list is what tells it to stop.
-          const inForce = await deps.grantInForce?.();
-          if (inForce !== true || denied) return { ok: false, error: "origin_not_granted" };
-        }
-        if (H.broadLive(port.livePatterns)) {
-          if (!msg.readNonce || binding.readNonce !== msg.readNonce) {
-            return { ok: false, error: "read_not_authorized" };
-          }
-          binding.readNonce = null;
-        }
-        const nowMs = port.now();
-        const codec = globalThis.SolstoneNativeBrowser;
-
-        if (
-          (!Number.isSafeInteger(msg.captureEpoch) || msg.captureEpoch < 0 || msg.captureEpoch !== port.captureEpoch) ||
-          (msg.connectionGeneration !== port.connectionGeneration) ||
-          (msg.destinationGeneration !== port.destinationGeneration) ||
-          (!msg.leaseToken || !port.lease || msg.leaseToken !== port.lease.token)
-        ) {
-          return { ok: false, error: "authority_mismatch" };
-        }
-
-        const meta = msg.meta || {};
-        const title = typeof meta.title === "string" ? meta.title : "";
-        const adapter = typeof meta.adapter === "string" ? meta.adapter : "generic";
-        const blocksList = Array.isArray(msg.blocks) ? msg.blocks : [];
-
-        const admittedEpoch = port.captureEpoch;
-        const authorize = () => {
-          port.syncCaptureAuthority?.();
-          if (port.captureEpoch !== admittedEpoch || msg.captureEpoch !== admittedEpoch) return false;
-          const currentNow = port.now();
-          const decision = Gate.computeDecision({
-            lease: port.lease,
-            paused: port.paused,
-            consentVersion: port.consentVersion,
-            originGranted: originGranted(port, senderOrigin),
-            pressure: port.pressure,
-            hostCapture: port.hostCapture,
-            capturePermitted: port.capturePermitted === true,
-            now: currentNow,
-          });
-          if (!decision.open || frameBindings.get(fKey) !== binding) return false;
-          if (port.connectionGeneration !== msg.connectionGeneration) return false;
-          if (port.destinationGeneration !== msg.destinationGeneration) return false;
-          if (!msg.leaseToken || !port.lease || port.lease.token !== msg.leaseToken) return false;
-          return true;
-        };
-
-        const clips = Array.isArray(msg.clips) ? Array.from(new Set(msg.clips.filter((clip) => ["blocks", "text", "label"].includes(clip)))).sort() : [];
-        let tab = null;
-        let win = null;
+        const save = saveSkim(pendingSkims(tabId, frameId));
+        saves.set(save, binding);
         try {
-          if (typeof chrome !== "undefined" && chrome.tabs?.get && Number.isInteger(tabId)) {
-            const fetchedTab = await chrome.tabs.get(tabId);
-            if (fetchedTab && fetchedTab.windowId != null && chrome.windows?.get) {
-              const fetchedWin = await chrome.windows.get(fetchedTab.windowId);
-              if (fetchedWin) {
-                tab = fetchedTab;
-                win = fetchedWin;
-              }
-            }
+          return await save;
+        } finally {
+          saves.delete(save);
+          if (binding.closed && ![...saves.values()].includes(binding)) {
+            await Outbox.pruneCursor?.(binding.inst, binding.ctx).catch(() => {});
           }
-        } catch (_e) {
-          tab = null;
-          win = null;
-        }
-
-        let ageMs;
-        try {
-          if (globalThis.SolstoneTabAge && typeof globalThis.SolstoneTabAge.ageMs === "function") {
-            ageMs = await globalThis.SolstoneTabAge.ageMs(tabId, port.wallNow());
-          }
-        } catch (_e) {}
-
-        let browser = null;
-        try {
-          if (typeof deps.getBrowserIdentity === "function") {
-            browser = await deps.getBrowserIdentity();
-          } else if (globalThis.SolstonePageFacts?.mapBrowser) {
-            browser = await globalThis.SolstonePageFacts.mapBrowser({});
-          }
-        } catch (_e) {}
-
-        let ext = "";
-        try {
-          if (typeof chrome !== "undefined" && chrome.runtime?.getManifest) {
-            ext = chrome.runtime.getManifest()?.version || "";
-          }
-        } catch (_e) {}
-
-        const solstonePaused = port.appReportedPaused ? port.appReportedPaused() === true : false;
-
-        const pageContext = globalThis.SolstonePageFacts?.assemble ? globalThis.SolstonePageFacts.assemble({
-          tabId,
-          frameId,
-          page: msg.page,
-          tab,
-          window: win,
-          ageMs,
-          browser,
-          ext,
-          solstonePaused,
-        }) : undefined;
-
-        try {
-          const enqueueArgs = {
-            inst: port.inst,
-            ctx: binding.ctx,
-            destinationGeneration: port.destinationGeneration,
-            senderUrl,
-            site: frameSite,
-            title,
-            adapter,
-            blocks: blocksList,
-            pageContext,
-            nowMs: Date.now(),
-            monotonicNow: port.now(),
-            authorize,
-          };
-          const result = await port.enqueueObservedSkim(enqueueArgs, senderOrigin, {
-            clips,
-            slot: `${tabId}:${frameId}`, documentId: binding.documentIdentity, omitted: msg.omitted === true,
-          });
-
-          if (!authorize()) return { ok: false, error: "authority_mismatch" };
-
-          // Errors stay on the covering grant's row origin, where the owner sees its row.
-          const siteKey = siteKeyFor(port, senderOrigin);
-          // A page from this site was just read, so "reload this tab" is over.
-          if (port.registration?.[siteKey] === "reload" && port.clearSiteError) {
-            await port.clearSiteError("registration", siteKey);
-          }
-          if (result && result.enqueued) {
-            if (result.pressure) port.pressure = result.pressure;
-            if (port.clearSiteError) await port.clearSiteError("enqueue", siteKey);
-            port.notify();
-            port.drain();
-          } else if (port.clearSiteError) {
-            await port.clearSiteError("enqueue", siteKey);
-          }
-
-          return {
-            ok: true,
-            result: {
-              enqueued: !!result.enqueued,
-              disposition: result.disposition || null,
-              batchId: result.batchId || null,
-              seq: result.seq || null,
-            },
-          };
-        } catch (err) {
-          // The app renewed its grant while this page was being written. The
-          // next grant brings a fresh read, so this is not the site's fault.
-          if (err?.code === "authorization_failed") return { ok: false, error: "authorization_failed" };
-          let noticeBound = "enqueue_failed";
-          if (err.disposition === "batch-oversize" || err.code === "batch-oversize") noticeBound = "batch-oversize";
-          else if (err.disposition === "schema-refuse" || err.code === "schema-refuse") noticeBound = "schema-refuse";
-          else if (err.disposition === "outbox-full" || err.code === "outbox-full") {
-            noticeBound = "outbox-full";
-            try {
-              const cap = await Outbox.getCapacityStatus();
-              port.pressure = { active: true, blockedAtBytes: cap.totalBytes };
-            } catch (_e) {}
-          }
-          // The owner may have removed or left out the site while this failed.
-          if (port.setEnqueueError && originGranted(port, senderOrigin)) await port.setEnqueueError(siteKeyFor(port, senderOrigin), noticeBound);
-          port.notify();
-          return { ok: false, error: err.code || "enqueue_failed" };
         }
       }
 
@@ -1124,11 +954,208 @@
       default:
         return { ok: false, error: "unknown_message_kind" };
     }
+
+    async function saveSkim(earlier) {
+      // In Safari an open page's script outlives the site's permission, and
+      // the grants kept here can be older than that. Ask again before using
+      // anything from the page. With every site allowed, Safari has already
+      // checked this read, and the nonce below is its proof.
+      if (port.brand === "safari" && !H.broadLive(port.livePatterns)) {
+        // A site turned off under a wider allowed one stays in the browser's
+        // list, but Safari blanks the address of a tab showing it. A frame of
+        // an allowed site in a page that isn't allowed sees a blank as well,
+        // so a frame needs more: it saw its own site's address there before,
+        // or its site's top page was turned off. While the tab loads, the
+        // address can be the next page's, so the last answer stands.
+        const top = topBinding(tabId);
+        const topDenied = top?.denied === true && top.origin === senderOrigin;
+        if (sender.tab.status !== "loading") {
+          binding.denied = sender.tab.url === "" && (frameId === 0 || binding.sawOwnSite === true || topDenied);
+          if (sender.tab.url?.startsWith(`${senderOrigin}/`)) binding.sawOwnSite = true;
+        } else if (topDenied) {
+          binding.denied = true;
+        }
+        const denied = binding.denied === true;
+        // Asked even for a denied page: a changed list is what tells it to stop.
+        const inForce = await deps.grantInForce?.();
+        if (inForce !== true || denied) return { ok: false, error: "origin_not_granted" };
+      }
+      if (H.broadLive(port.livePatterns)) {
+        if (!msg.readNonce || binding.readNonce !== msg.readNonce) {
+          return { ok: false, error: "read_not_authorized" };
+        }
+        binding.readNonce = null;
+      }
+      const nowMs = port.now();
+      const codec = globalThis.SolstoneNativeBrowser;
+
+      if (
+        (!Number.isSafeInteger(msg.captureEpoch) || msg.captureEpoch < 0 || msg.captureEpoch !== port.captureEpoch) ||
+        (msg.connectionGeneration !== port.connectionGeneration) ||
+        (msg.destinationGeneration !== port.destinationGeneration) ||
+        (!msg.leaseToken || !port.lease || msg.leaseToken !== port.lease.token)
+      ) {
+        return { ok: false, error: "authority_mismatch" };
+      }
+
+      const meta = msg.meta || {};
+      const title = typeof meta.title === "string" ? meta.title : "";
+      const adapter = typeof meta.adapter === "string" ? meta.adapter : "generic";
+      const blocksList = Array.isArray(msg.blocks) ? msg.blocks : [];
+
+      const admittedEpoch = port.captureEpoch;
+      const authorize = () => {
+        port.syncCaptureAuthority?.();
+        if (port.captureEpoch !== admittedEpoch || msg.captureEpoch !== admittedEpoch) return false;
+        const currentNow = port.now();
+        const decision = Gate.computeDecision({
+          lease: port.lease,
+          paused: port.paused,
+          consentVersion: port.consentVersion,
+          originGranted: originGranted(port, senderOrigin),
+          pressure: port.pressure,
+          hostCapture: port.hostCapture,
+          capturePermitted: port.capturePermitted === true,
+          now: currentNow,
+        });
+        if (!decision.open || (!binding.closed && frameBindings.get(fKey) !== binding)) return false;
+        if (port.connectionGeneration !== msg.connectionGeneration) return false;
+        if (port.destinationGeneration !== msg.destinationGeneration) return false;
+        if (!msg.leaseToken || !port.lease || port.lease.token !== msg.leaseToken) return false;
+        return true;
+      };
+
+      const clips = Array.isArray(msg.clips) ? Array.from(new Set(msg.clips.filter((clip) => ["blocks", "text", "label"].includes(clip)))).sort() : [];
+      let tab = null;
+      let win = null;
+      try {
+        if (typeof chrome !== "undefined" && chrome.tabs?.get && Number.isInteger(tabId)) {
+          const fetchedTab = await chrome.tabs.get(tabId);
+          if (fetchedTab && fetchedTab.windowId != null && chrome.windows?.get) {
+            const fetchedWin = await chrome.windows.get(fetchedTab.windowId);
+            if (fetchedWin) {
+              tab = fetchedTab;
+              win = fetchedWin;
+            }
+          }
+        }
+      } catch (_e) {
+        tab = null;
+        win = null;
+      }
+
+      let ageMs;
+      try {
+        if (globalThis.SolstoneTabAge && typeof globalThis.SolstoneTabAge.ageMs === "function") {
+          ageMs = await globalThis.SolstoneTabAge.ageMs(tabId, port.wallNow());
+        }
+      } catch (_e) {}
+
+      let browser = null;
+      try {
+        if (typeof deps.getBrowserIdentity === "function") {
+          browser = await deps.getBrowserIdentity();
+        } else if (globalThis.SolstonePageFacts?.mapBrowser) {
+          browser = await globalThis.SolstonePageFacts.mapBrowser({});
+        }
+      } catch (_e) {}
+
+      let ext = "";
+      try {
+        if (typeof chrome !== "undefined" && chrome.runtime?.getManifest) {
+          ext = chrome.runtime.getManifest()?.version || "";
+        }
+      } catch (_e) {}
+
+      const solstonePaused = port.appReportedPaused ? port.appReportedPaused() === true : false;
+
+      const pageContext = globalThis.SolstonePageFacts?.assemble ? globalThis.SolstonePageFacts.assemble({
+        tabId,
+        frameId,
+        page: msg.page,
+        tab,
+        window: win,
+        ageMs,
+        browser,
+        ext,
+        solstonePaused,
+      }) : undefined;
+
+      try {
+        // Metadata can arrive out of order across navigation. The delta cursor
+        // and the frame's dismissed notices must follow the order we read in.
+        if (earlier.length) await Promise.allSettled(earlier);
+        const enqueueArgs = {
+          inst: port.inst,
+          ctx: binding.ctx,
+          destinationGeneration: port.destinationGeneration,
+          senderUrl,
+          site: frameSite,
+          title,
+          adapter,
+          blocks: blocksList,
+          pageContext,
+          nowMs: Date.now(),
+          monotonicNow: port.now(),
+          authorize,
+        };
+        const result = await port.enqueueObservedSkim(enqueueArgs, senderOrigin, {
+          clips,
+          slot: `${tabId}:${frameId}`, documentId: binding.documentIdentity, omitted: msg.omitted === true,
+        });
+
+        if (!authorize()) return { ok: false, error: "authority_mismatch" };
+
+        // Errors stay on the covering grant's row origin, where the owner sees its row.
+        const siteKey = siteKeyFor(port, senderOrigin);
+        // A page from this site was just read, so "reload this tab" is over.
+        if (port.registration?.[siteKey] === "reload" && port.clearSiteError) {
+          await port.clearSiteError("registration", siteKey);
+        }
+        if (result && result.enqueued) {
+          if (result.pressure) port.pressure = result.pressure;
+          if (port.clearSiteError) await port.clearSiteError("enqueue", siteKey);
+          port.notify();
+          port.drain();
+        } else if (port.clearSiteError) {
+          await port.clearSiteError("enqueue", siteKey);
+        }
+
+        return {
+          ok: true,
+          result: {
+            enqueued: !!result.enqueued,
+            disposition: result.disposition || null,
+            batchId: result.batchId || null,
+            seq: result.seq || null,
+          },
+        };
+      } catch (err) {
+        // The app renewed its grant while this page was being written. The
+        // next grant brings a fresh read, so this is not the site's fault.
+        if (err?.code === "authorization_failed") return { ok: false, error: "authorization_failed" };
+        let noticeBound = "enqueue_failed";
+        if (err.disposition === "batch-oversize" || err.code === "batch-oversize") noticeBound = "batch-oversize";
+        else if (err.disposition === "schema-refuse" || err.code === "schema-refuse") noticeBound = "schema-refuse";
+        else if (err.disposition === "outbox-full" || err.code === "outbox-full") {
+          noticeBound = "outbox-full";
+          try {
+            const cap = await Outbox.getCapacityStatus();
+            port.pressure = { active: true, blockedAtBytes: cap.totalBytes };
+          } catch (_e) {}
+        }
+        // The owner may have removed or left out the site while this failed.
+        if (port.setEnqueueError && originGranted(port, senderOrigin)) await port.setEnqueueError(siteKeyFor(port, senderOrigin), noticeBound);
+        port.notify();
+        return { ok: false, error: err.code || "enqueue_failed" };
+      }
+    }
   }
 
   globalThis.SolstoneRouter = {
     route,
     destroyBinding,
+    pendingSkims,
     restoreContexts,
     normalizeOrigin,
     isExtensionPageSender,

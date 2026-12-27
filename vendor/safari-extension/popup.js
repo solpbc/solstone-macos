@@ -102,7 +102,7 @@
   async function runAction(action) {
     if (!action) return;
     showActionMessage("");
-    await Actions.run(action, {
+    return Actions.run(action, {
       cmd, refresh, openSettings,
       openApp: () => chrome.tabs.create({ url: "https://solstone.app" }),
       reload: () => chrome.runtime.reload(),
@@ -199,7 +199,8 @@
       if (page.kind === "private" || page.kind === "restricted" || page.kind === "unknown") return;
       // The site this page belongs to: www.bank.com leaves out all of bank.com.
       const site = action.site || Hosts.siteHostname(page.host);
-      await runAction({ ...action, host: site, origin: page.origin });
+      const outcome = await runAction({ ...action, host: site, origin: page.origin });
+      if (outcome?.error === "superseded") return;
       if (!$("actionMessage").textContent) {
         showActionMessage(action.id === "include-site" ? Copy.includedAnnouncement(site) : Copy.leftOutAnnouncement(site));
       }
@@ -282,7 +283,7 @@
       pauseAction.onclick = async () => {
         showActionMessage("");
         const result = await cmd({ cmd: "setPaused", paused: !state.paused });
-        if (result?.error || result?.ok === false) showActionError(result?.error || "storage_error");
+        if (result?.error !== "superseded" && (result?.error || result?.ok === false)) showActionError(result?.error || "storage_error");
         await refresh();
       };
     }
@@ -342,7 +343,7 @@
   async function resumeFromNotice() {
     showActionMessage("");
     const result = await cmd({ cmd: "setPaused", paused: false });
-    if (result?.error || result?.ok === false) showActionError(result?.error || "storage_error");
+    if (result?.error !== "superseded" && (result?.error || result?.ok === false)) showActionError(result?.error || "storage_error");
     await refresh();
   }
 

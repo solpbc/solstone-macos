@@ -177,7 +177,7 @@
     const showError = effects.showError;
     effects.showError = (error) => { failed = true; showError(error); };
     const outcome = await Actions.run(action, effects);
-    if (failed) return;
+    if (failed || outcome?.error === "superseded") return;
     // Say what the click did; the row it came from is gone now.
     if (action.id === "remove-site") {
       const named = action.label || action.host;
@@ -525,7 +525,7 @@
         resume.addEventListener("click", async () => {
           clearAnnouncement();
           const result = await cmd({ cmd: "setPaused", paused: false });
-          if (result?.error || result?.ok === false) showActionError(result?.error || "storage_error");
+          if (result?.error !== "superseded" && (result?.error || result?.ok === false)) showActionError(result?.error || "storage_error");
           await refresh();
         });
         actions.append(resume);
@@ -938,7 +938,9 @@
               btn.addEventListener("click", async () => {
                 clearAnnouncement();
                 const res = await cmd({ cmd: "setLeftOut", host, out: false });
-                if (res?.error || res?.ok === false) showActionError(res?.error || "storage_error");
+                if (res?.error === "superseded") {
+                  // A newer leave-out took precedence; refresh without an error or false include notice.
+                } else if (res?.error || res?.ok === false) showActionError(res?.error || "storage_error");
                 else announce(Copy.includedAnnouncement(host), "ok");
                 await refresh();
               });
@@ -1004,7 +1006,7 @@
     resume.addEventListener("click", async () => {
       clearAnnouncement();
       const result = await cmd({ cmd: "setPaused", paused: false });
-      if (result?.error || result?.ok === false) showActionError(result?.error || "storage_error");
+      if (result?.error !== "superseded" && (result?.error || result?.ok === false)) showActionError(result?.error || "storage_error");
       await refresh();
     });
     section.append(text, resume);
@@ -1247,7 +1249,7 @@
     $("pauseSwitch").addEventListener("change", async () => {
       clearAnnouncement();
       const result = await cmd({ cmd: "setPaused", paused: $("pauseSwitch").checked });
-      if (result?.error || result?.ok === false) showActionError(result?.error || "storage_error");
+      if (result?.error !== "superseded" && (result?.error || result?.ok === false)) showActionError(result?.error || "storage_error");
       await refresh();
     });
   }

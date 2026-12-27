@@ -533,7 +533,7 @@
     send({ kind: "bye" });
     lease = null;
     stopObserving();
-  }, { once: true });
+  });
 
   if (document.readyState === "complete" || document.readyState === "interactive") boot();
   else window.addEventListener("DOMContentLoaded", boot, { once: true });

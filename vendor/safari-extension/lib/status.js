@@ -248,7 +248,8 @@
       } else if (status.fence && siteCount > 0 && !globalThis.SolstoneHosts.hasLiveBrowserGrant(status)) {
         items.push({ layer: 3, kind: "fenced-not-granted", mark: "paused", badge: "",
           headline: t("browser.popup.nottakenin"), sub: t("browser.status.nothingfrombrowser"),
-          reason: "", action: null, connecting: null });
+          reason: t("browser.status.fencednotgranted", { surface: brand === "safari" && mobile() ? "safari-mobile" : "default" }),
+          action: null, connecting: null });
       } else if (!isEverySite && siteCount === 0) {
         items.push({
           layer: 3,
