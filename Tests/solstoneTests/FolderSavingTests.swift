@@ -540,24 +540,17 @@ private final class SavedFolder {
     func blockReading(_ isBlocked: Bool) throws {
         let files = FileManager.default
         if isBlocked {
-            try files.moveItem(at: list, to: aside)
-            try files.createDirectory(at: list.appendingPathComponent("in-the-way"), withIntermediateDirectories: true)
-        } else {
-            try files.removeItem(at: list)
-            try files.moveItem(at: aside, to: list)
+            try files.createDirectory(at: aside.appendingPathComponent("in-the-way"), withIntermediateDirectories: true)
         }
+        try tradePlaces(aside, list)
+        if !isBlocked { try files.removeItem(at: aside) }
     }
 
     /// A file where the state's folder should be stops every save, whoever asks.
     func blockSaving(_ isBlocked: Bool) throws {
-        let files = FileManager.default
-        if isBlocked {
-            try files.moveItem(at: state, to: stateAside)
-            try Data().write(to: state)
-        } else {
-            try files.removeItem(at: state)
-            try files.moveItem(at: stateAside, to: state)
-        }
+        if isBlocked { try Data().write(to: stateAside) }
+        try tradePlaces(stateAside, state)
+        if !isBlocked { try FileManager.default.removeItem(at: stateAside) }
         isSavingBlocked = isBlocked
     }
 

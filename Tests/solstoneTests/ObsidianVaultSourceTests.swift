@@ -1353,12 +1353,10 @@ struct ObsidianDeliveryTests {
             let state = fixture.store.appendingPathComponent("state.json")
             let aside = fixture.base.appendingPathComponent("state-aside.json")
             if isBlocked {
-                try files.moveItem(at: state, to: aside)
-                try files.createDirectory(at: state.appendingPathComponent("in-the-way"), withIntermediateDirectories: true)
-            } else {
-                try files.removeItem(at: state)
-                try files.moveItem(at: aside, to: state)
+                try files.createDirectory(at: aside.appendingPathComponent("in-the-way"), withIntermediateDirectories: true)
             }
+            try tradePlaces(aside, state)
+            if !isBlocked { try files.removeItem(at: aside) }
         }
 
         /// A file where changes are staged stops every commit, whoever asks.

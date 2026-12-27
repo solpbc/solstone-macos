@@ -108,17 +108,12 @@ final class AppWithSources {
 
     /// A file where each source keeps its choices stops every save, whoever asks.
     func blockSaving(_ isBlocked: Bool) throws {
-        let files = FileManager.default
         for store in Store.allCases {
             let kept = directory(store)
             let aside = kept.appendingPathExtension("aside")
-            if isBlocked {
-                try files.moveItem(at: kept, to: aside)
-                try Data().write(to: kept)
-            } else {
-                try files.removeItem(at: kept)
-                try files.moveItem(at: aside, to: kept)
-            }
+            if isBlocked { try Data().write(to: aside) }
+            try tradePlaces(aside, kept)
+            if !isBlocked { try FileManager.default.removeItem(at: aside) }
         }
     }
 
