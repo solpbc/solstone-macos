@@ -185,17 +185,22 @@ final class FolderSource {
 
     // MARK: - Owner actions
 
+    // Each choice goes through `look.choose`, so it isn't lost behind a long read when the app quits.
+
     func pickFolder(url: URL, allowOverlap: Bool = false) async -> FolderPickOutcome {
         if paired(), photoCapability.supported == nil, let server = await serverURL() {
             _ = await ensureCapability(serverURL: server)
         }
         let bookmark = FolderSourceMacReader.makeBookmark(for: url)
-        let outcome = await engine.checkAndAddFolder(
-            rawPath: url.path,
-            bookmark: bookmark,
-            overlapContext: overlapContext(),
-            allowOverlap: allowOverlap
-        )
+        let overlap = overlapContext()
+        let outcome = await engine.look.choose {
+            await engine.checkAndAddFolder(
+                rawPath: url.path,
+                bookmark: bookmark,
+                overlapContext: overlap,
+                allowOverlap: allowOverlap
+            )
+        }
         await publishSnapshot()
         if case .added(let id) = outcome {
             await refreshFacets()
@@ -207,7 +212,7 @@ final class FolderSource {
 
     func repointFolder(id: String, url: URL) async -> Bool {
         let bookmark = FolderSourceMacReader.makeBookmark(for: url)
-        let ok = await engine.repointFolder(id: id, newPath: url.path, bookmark: bookmark)
+        let ok = await engine.look.choose { await engine.repointFolder(id: id, newPath: url.path, bookmark: bookmark) }
         if ok {
             cloudFileSetAside[id] = nil
             let outcome = await engine.scanAll(now: now())
@@ -251,7 +256,7 @@ final class FolderSource {
     }
 
     func setFacet(id: String, facet: String?) async {
-        let changed = await engine.updateFacet(id: id, facet: facet)
+        let changed = await engine.look.choose { await engine.updateFacet(id: id, facet: facet) }
         await publishSnapshot()
         if changed {
             nudge()
@@ -259,23 +264,24 @@ final class FolderSource {
     }
 
     func selectSpan(id: String, span: FolderSpan) async {
-        _ = await engine.selectSpan(id: id, span: span)
+        _ = await engine.look.choose { await engine.selectSpan(id: id, span: span) }
         await refreshPreview(id: id)
     }
 
     func startWidening(id: String) async {
-        if await engine.startWidening(id: id) {
+        if await engine.look.choose({ await engine.startWidening(id: id) }) {
             await publishSnapshot()
             await refreshPreview(id: id)
         }
     }
 
     func cancelWidening(id: String) async {
-        await engine.cancelWidening(id: id)
+        await engine.look.choose { await engine.cancelWidening(id: id) }
         await publishSnapshot()
     }
 
     func confirmFolder(id: String) async {
+        // This reads files itself, so counting it as a waiting choice would undo it at every quit.
         _ = await engine.confirmFolder(id: id, now: now())
         await publishSnapshot()
         nudge()
@@ -288,7 +294,7 @@ final class FolderSource {
     }
 
     func resumeFolder(id: String) async {
-        _ = await engine.resumeFolder(id: id)
+        _ = await engine.look.choose { await engine.resumeFolder(id: id) }
         await publishSnapshot()
         nudge()
     }
@@ -306,7 +312,7 @@ final class FolderSource {
     }
 
     func turnOnFolder(id: String) async {
-        if await engine.turnOnFolder(id: id) {
+        if await engine.look.choose({ await engine.turnOnFolder(id: id) }) {
             await publishSnapshot()
             await refreshFacets()
             await refreshPreview(id: id)
@@ -352,13 +358,15 @@ final class FolderSource {
     }
 
     func setPhotoInterpretation(id: String, interpretation: FolderPhotoInterpretation) async {
-        guard await engine.setPhotoInterpretation(id: id, interpretation: interpretation) else { return }
+        guard await engine.look.choose({
+            await engine.setPhotoInterpretation(id: id, interpretation: interpretation)
+        }) else { return }
         await publishSnapshot()
         nudge()
     }
 
     func setKeepOriginals(id: String, enabled: Bool) async {
-        guard await engine.setKeepOriginals(id: id, enabled: enabled) else { return }
+        guard await engine.look.choose({ await engine.setKeepOriginals(id: id, enabled: enabled) }) else { return }
         await publishSnapshot()
         nudge()
     }
@@ -366,7 +374,7 @@ final class FolderSource {
     /// Re-scans held-out pre-opt-in photo metadata ONLY while keeping `chosen_range = "none"`.
     /// Never commits a history range or uploads historical photo pixels.
     func scanOlderPhotoHistory(id: String) async {
-        guard await engine.scanOlderPhotoHistory(id: id) else { return }
+        guard await engine.look.choose({ await engine.scanOlderPhotoHistory(id: id) }) else { return }
         photoRetryAfter[id] = nil
         await publishSnapshot()
         let generation = pairingGeneration
@@ -382,7 +390,7 @@ final class FolderSource {
 
     /// Unlocks held-out photo history and queues an explicit `configure(range:)` after owner confirmation.
     func includePhotoHistory(id: String, range: PhotoRangeSpec) async {
-        guard await engine.includePhotoHistory(id: id, range: range) else { return }
+        guard await engine.look.choose({ await engine.includePhotoHistory(id: id, range: range) }) else { return }
         photoRetryAfter[id] = nil
         await publishSnapshot()
         nudge()

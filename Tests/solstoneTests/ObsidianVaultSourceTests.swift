@@ -1361,6 +1361,13 @@ struct ObsidianDeliveryTests {
             }
         }
 
+        /// A file where changes are staged stops every commit, whoever asks.
+        func blockCommits(_ isBlocked: Bool) throws {
+            let staging = fixture.store.appendingPathComponent("commit-staging")
+            try FileManager.default.removeItem(at: staging)
+            if isBlocked { try Data().write(to: staging) }
+        }
+
         func saved() async -> ObsidianSourceState { await fixture.makeEngine().currentState() }
     }
 
@@ -1940,7 +1947,8 @@ struct ObsidianDeliveryTests {
         await harness.source.shutdown()
     }
 
-    @Test func aDeclineThatCantBeSavedKeepsWhatWaitsUntilItIs() async throws {
+    /// A vault with one change waiting, and the question whether to go ahead.
+    private func makeHarnessAsking() async throws -> Harness {
         let harness = try await makeHarness()
         harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
         await harness.source.turnOn(harness.fixture.root)
@@ -1951,8 +1959,24 @@ struct ObsidianDeliveryTests {
         await harness.source.tick()
         #expect(harness.source.alreadySynced != nil)
         #expect(try harness.fixture.pendingEntryFiles().count == 1)
+        return harness
+    }
 
+    @Test func aDeclineStoppedPartWayLeavesNothingToGoLater() async throws {
+        let harness = try await makeHarnessAsking()
+        let change = try #require(try harness.fixture.pendingEntryFiles().first).path
+        try FileManager.default.setAttributes([.immutable: true], ofItemAtPath: change)
+        await harness.source.cancelAfterAlreadySynced()
+        try FileManager.default.setAttributes([.immutable: false], ofItemAtPath: change)
+        // As the next launch finds it.
+        #expect(await harness.saved().vaultPath == nil)
+        #expect(try harness.fixture.pendingEntryFiles().isEmpty)
+    }
+
+    @Test func aDeclineThatCantBeSavedKeepsWhatWaitsUntilItIs() async throws {
+        let harness = try await makeHarnessAsking()
         try harness.blockSaving(true)
+        try harness.blockCommits(true)
         await harness.source.cancelAfterAlreadySynced()
         #expect(harness.source.phase == .off)
         #expect(harness.source.offUnsaved)
@@ -1962,6 +1986,7 @@ struct ObsidianDeliveryTests {
         #expect(harness.source.offUnsaved)
 
         try harness.blockSaving(false)
+        try harness.blockCommits(false)
         await harness.source.tick()
         #expect(!harness.source.offUnsaved)
         #expect(try harness.fixture.pendingEntryFiles().isEmpty)

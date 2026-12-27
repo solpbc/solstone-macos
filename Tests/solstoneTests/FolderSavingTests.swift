@@ -172,6 +172,20 @@ struct FolderSavingTests {
         #expect(await f.engine.readPhotoSyncState(folderID: f.id)?.historyUnlockGeneration == 1)
     }
 
+    @Test func turningAFolderBackOnIsSavedOnceItCanBe() async throws {
+        let f = try await SavedFolder()
+        await f.source.setPhotoPath(id: f.id, enabled: false)
+        await f.source.turnOffFolder(id: f.id)
+        try f.blockSaving(true)
+        await f.source.turnOnFolder(id: f.id)
+        #expect(f.source.snapshot.isChoiceUnsaved)
+        #expect(await f.saved()?.mode == .off)
+        try f.blockSaving(false)
+        await f.source.tick()
+        #expect(!f.source.snapshot.isChoiceUnsaved)
+        #expect(await f.saved()?.mode == .settingUp)
+    }
+
     @Test func aDownloadedCopyStaysUntilTheChoiceThatDropsItIsSaved() async throws {
         let f = try await SavedFolder()
         try f.editList { $0["a.md"]?["fetchedFromCloud"] = true }
@@ -259,17 +273,24 @@ struct FolderSavingTests {
         #expect(f.reader.released == ["cloud.md"])
     }
 
-    @Test func anOffChosenWhileAFolderIsListedForOlderFilesCounts() async throws {
-        let f = try await SavedFolder()
+    @Test(arguments: [false, true])
+    func anOffChosenWhileAFolderIsListedForOlderFilesCounts(isCancel: Bool) async throws {
+        let f = try await SavedFolder(olderNotes: 3)
         await f.source.startWidening(id: f.id)
+        await f.source.selectSpan(id: f.id, span: .allOfIt)
         f.reader.holdsListing = true
         let older = Task { await f.source.confirmFolder(id: f.id) }
         try await f.until { f.reader.isListing }
-        await f.source.turnOffFolder(id: f.id)
+        if isCancel {
+            await f.source.cancelWidening(id: f.id)
+        } else {
+            await f.source.turnOffFolder(id: f.id)
+        }
         f.reader.holdsListing = false
         await older.value
-        #expect(f.source.snapshot.folders.first?.mode == .off)
-        #expect(await f.saved()?.mode == .off)
+        #expect(f.source.snapshot.folders.first?.mode == (isCancel ? .on : .off))
+        #expect(await f.saved()?.mode == (isCancel ? .on : .off))
+        if isCancel { #expect(await f.saved()?.waiting == 1, "no older file came in") }
     }
 
     @Test(arguments: [true, false])
@@ -295,6 +316,63 @@ struct FolderSavingTests {
         await off.value
         await older.value
         #expect(f.reader.reads - before < 60)
+    }
+
+    enum QuickChoice: CaseIterable {
+        case facet, cancel, interpretation, originals
+    }
+
+    @Test(arguments: QuickChoice.allCases)
+    func anyChoiceMadeWhileOlderFilesAreReadIsSavedAtQuit(_ choice: QuickChoice) async throws {
+        let f = try await SavedFolder(olderNotes: 120)
+        await f.source.startWidening(id: f.id)
+        await f.source.selectSpan(id: f.id, span: .allOfIt)
+        let before = f.reader.reads
+        f.reader.secondsPerRead = 0.05
+        let older = Task { await f.source.confirmFolder(id: f.id) }
+        try await f.until { f.reader.reads > before }
+        let chosen = Task {
+            switch choice {
+            case .facet: await f.source.setFacet(id: f.id, facet: "work")
+            case .cancel: await f.source.cancelWidening(id: f.id)
+            case .interpretation: await f.source.setPhotoInterpretation(id: f.id, interpretation: .personalPhotoCollection)
+            case .originals: await f.source.setKeepOriginals(id: f.id, enabled: true)
+            }
+        }
+        await Task.yield()
+        await f.source.shutdown()
+        let saved = await f.saved()
+        switch choice {
+        case .facet: #expect(saved?.facet == "work")
+        case .cancel: #expect(saved?.widening == false)
+        case .interpretation: #expect(saved?.photoInterpretation == .personalPhotoCollection)
+        case .originals: #expect(saved?.keepOriginals == true)
+        }
+        f.reader.secondsPerRead = 0
+        await chosen.value
+        await older.value
+    }
+
+    /// Every folder waits its turn at one engine.
+    @Test func anOffChosenDuringAnotherFoldersFirstSetupIsSavedAtQuit() async throws {
+        let f = try await SavedFolder()
+        guard case .added(let other) = await f.add("Other") else {
+            Issue.record("the folder wasn't added")
+            return
+        }
+        for number in 1...120 { try f.save("\(number).md", in: "Other") }
+        let before = f.reader.reads
+        f.reader.secondsPerRead = 0.05
+        let setup = Task { await f.source.confirmFolder(id: other) }
+        try await f.until { f.reader.reads > before }
+        let off = Task { await f.source.turnOffFolder(id: f.id) }
+        await Task.yield()
+        await f.source.shutdown()
+        #expect(await f.saved()?.mode == .off)
+        f.reader.secondsPerRead = 0
+        await off.value
+        await setup.value
+        #expect(await f.modes() == [.off, .settingUp])
     }
 
     // MARK: - Quitting
@@ -403,8 +481,8 @@ private final class SavedFolder {
         source = Self.makeSource(engine, journal, clock, runsLoop: runsLoop)
     }
 
-    func save(_ name: String, at time: Date? = nil) throws {
-        let url = root.appendingPathComponent(name)
+    func save(_ name: String, in folder: String = "Notes", at time: Date? = nil) throws {
+        let url = base.appendingPathComponent(folder, isDirectory: true).appendingPathComponent(name)
         try Data(name.utf8).write(to: url)
         try FileManager.default.setAttributes([.modificationDate: time ?? now], ofItemAtPath: url.path)
     }

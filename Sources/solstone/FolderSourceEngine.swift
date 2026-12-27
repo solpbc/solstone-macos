@@ -945,7 +945,7 @@ actor FolderSourceEngine {
                 savePhotoChoice(state, folderID: id)
             }
         }
-        save()
+        saveChoice()
         return true
     }
 
@@ -1499,14 +1499,16 @@ actor FolderSourceEngine {
         guard let initialIdx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
         guard ledger.folders[initialIdx].kinds.anySelected else { return false }
         let mode = ledger.folders[initialIdx].mode
+        let widening = ledger.folders[initialIdx].widening
         let rootPath = ledger.folders[initialIdx].path
         let bookmark = ledger.folders[initialIdx].bookmark
 
         let walk = await walkOffActor(rootPath: rootPath, bookmark: bookmark)
-        // An Off or a pause chosen while the folder was being listed is the later choice.
+        // An Off, a pause or a cancel chosen while the folder was being listed is the later choice.
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }),
               ledger.folders[idx].path == rootPath,
               ledger.folders[idx].mode == mode,
+              ledger.folders[idx].widening == widening,
               ledger.folders[idx].kinds.anySelected else { return false }
 
         let tz = timeZone()
@@ -1570,9 +1572,9 @@ actor FolderSourceEngine {
         var cloudWaitingCount = 0
         var cloudWaitingBytes: Int64 = 0
         for file in walk.files {
-            // Older files it hadn't got to would come in later, whatever span was chosen. In a first setup
-            // nothing is saved as on until this is done.
-            if before.mode != .settingUp, look.isChoiceAtRisk {
+            // The choice at risk can be another folder's. This is undone rather than cut short, or older
+            // files it hadn't got to would come in later, whatever span was chosen.
+            if look.isChoiceAtRisk {
                 ledger.folders[idx] = before
                 return false
             }

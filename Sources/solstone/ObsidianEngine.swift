@@ -588,31 +588,42 @@ actor ObsidianEngine {
     func discardUnsentVault() -> Bool {
         unsavedChoice = .decline
         guard ensureRecovered() else { return false }
-        let declined = state
-        state = ObsidianSourceState(knownVaults: state.knownVaults)
-        // Until that is saved, a restart goes back to this vault and what it has waiting.
-        guard saveState() else {
-            state = declined
-            state.enabled = false
-            return false
-        }
-        unsavedChoice = nil
-        let vault = declined.vaultName
+        // Off from now on. Until that is saved, a restart goes back to this vault and what it has waiting.
+        state.enabled = false
+        let next = ObsidianSourceState(knownVaults: state.knownVaults)
+        let vault = state.vaultName
         // Waiting changes carry only the vault's name. A cleared vault of the same name owns
         // them: this one hasn't been read since the last pairing.
-        let anothers = (state.knownVaults ?? [:]).contains { path, memo in
+        let anothers = (next.knownVaults ?? [:]).contains { path, memo in
             memo.firstSendCleared && URL(fileURLWithPath: path).lastPathComponent == vault
         }
+        // Saved together with the choice, so a stop part-way can't leave a change that goes later.
+        var commit = DiskCommit()
         for window in anothers ? [] : directoryNames(pendingRoot) {
             let directory = pendingRoot.appendingPathComponent(window, isDirectory: true)
-            for name in directoryNames(directory) where name.hasSuffix(".json") {
-                let url = directory.appendingPathComponent(name)
-                if case .entry(let entry) = readEntry(url), entry.vault == vault { removeEntry(url) }
+            let unsent = directoryNames(directory).filter { name in
+                guard name.hasSuffix(".json"),
+                      case .entry(let entry) = readEntry(directory.appendingPathComponent(name)) else { return false }
+                return entry.vault == vault
             }
-            if directoryNames(directory).isEmpty { try? fileManager.removeItem(at: directory) }
+            guard !unsent.isEmpty else { continue }
+            commit.deletes += unsent.map { "pending/\(window)/\($0)" }
+            commit.removeEmptyDirs.append("pending/\(window)")
         }
-        table = [:]
-        if let path = declined.vaultPath { try? fileManager.removeItem(at: tableFile(forVaultAt: path)) }
+        if let path = state.vaultPath { commit.deletes.append(relativeTablePath(forVaultAt: path)) }
+        do {
+            let staged = try stageFile(encoder.encode(next))
+            commit.moves.append(DiskCommit.Move(from: staged, to: "state.json", skipIfExists: false))
+            syncDirectory(commitStagingRoot)
+            try writeDurably(encoder.encode(commit), to: commitFileURL, flushDrive: true)
+        } catch {
+            wipeCommitStaging()
+            Logger.upload.error("Obsidian decline not saved: \(error.localizedDescription, privacy: .public)")
+            return false
+        }
+        // Applies it and reads the state and the counts again.
+        guard recoverCommit() else { return false }
+        unsavedChoice = nil
         lastCheckedMs = nil
         vaultUnreadable = false
         partUnreadable = false
@@ -1329,10 +1340,6 @@ actor ObsidianEngine {
         }
         guard let entry = try? decoder.decode(ObsidianPendingEntry.self, from: data) else { return .corrupt }
         return .entry(entry)
-    }
-
-    private func removeEntry(_ url: URL) {
-        if (try? fileManager.removeItem(at: url)) != nil { pendingCount = max(0, pendingCount - 1) }
     }
 
     private struct PendingMeta: Sendable {
