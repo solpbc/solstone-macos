@@ -2433,7 +2433,7 @@ macos.ui.solstonefortmuxis2 = solstone สำหรับ tmux ยังทำ�
 
 macos.ui.solstoneisalreadyrunning = solstone ทำงานอยู่แล้ว ดูได้ที่แถบเมนู
 
-macos.ui.solstoneistheapp = solstone คือแอปในแถบเมนูและไม่มีคำสั่งให้เรียกใช้ที่นี่{ $ws }เปิดแอปด้วย: open -a solstone{ $ws }หากต้องการใช้คำสั่ง journal ให้เลือก "เปิดเทอร์มินัลที่เปิดด้วยสิทธิ์ผู้ดูแลระบบ" ในเมนูแอป journal
+macos.ui.solstoneistheapp = solstone คือแอปในแถบเมนูและไม่มีคำสั่งให้เรียกใช้ที่นี่{ $ws }เปิดแอปด้วย: open -a solstone{ $ws }หากต้องการใช้คำสั่ง journal ให้เลือก "เปิดเทอร์มินัลสำหรับจัดการ journal" ในเมนูแอป journal
 
 macos.ui.somenotescouldnt = โน้ตบางรายการเข้าสู่ journal ของคุณไม่ได้ แอป solstone จะลองอีกครั้งเมื่อเริ่มใหม่ครั้งถัดไป
 
