@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- when you add or remove a site in the solstone extension, long addresses now wrap in the confirmation so you can read the whole address without scrolling sideways.
 - if your journal was offline or the solstone app had just started, a chat saved as a text file in a folder you've added could go into your journal as a note, or as a document if it was long. it could happen even with transcripts turned off, and even if you hadn't changed the chat. now each version follows your choice for transcripts.
 - if the app couldn't save your choice when you turned off a folder, your screenshots or Obsidian, it could come back on the next time the app started. now the app tells you it couldn't save, and keeps trying while it's open.
 - if you turned a folder off just as its older files were starting to come in, it could turn itself back on. now it stays off.
