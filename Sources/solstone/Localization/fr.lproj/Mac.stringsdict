@@ -2424,12 +2424,10 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>many</key>
-			<string>⁨%2$@⁩ sur ⁨%3$@⁩ de captures d’écran dans ton journal</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ sur ⁨%3$@⁩ capture d’écran dans ton journal</string>
+			<string>⁨%2$@⁩ of ⁨%3$@⁩ done</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ sur ⁨%3$@⁩ captures d’écran dans ton journal</string>
+			<string>⁨%2$@⁩ of ⁨%3$@⁩ done</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e73637265656e73686f74636f70792e73637265656e73686f74732e706c7572616c</key>

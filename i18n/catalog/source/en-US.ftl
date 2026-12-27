@@ -1265,11 +1265,11 @@ macos.screenshot.moreaboutthis = more about this
 
 macos.screenshot.nothingfrombeforetoday = nothing from before today
 
-macos.screenshot.ofinyourjournal = { $done } of { $total } in your journal
+macos.screenshot.ofinyourjournal = { $done } of { $total } done
 
 macos.screenshot.pageprogresscount = { $count ->
-    [one] { $done } of { $count } screenshot in your journal
-   *[other] { $done } of { $count } screenshots in your journal
+    [one] { $done } of { $count } done
+   *[other] { $done } of { $count } done
 }
 
 macos.screenshot.onlywhatthesolstone = only what the solstone app can tell is a screenshot comes in.

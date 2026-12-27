@@ -155,8 +155,8 @@ struct ScreenshotLogicTests {
         facts.total = 9
         facts.paired = true
         let bringing = presentScreenshots(facts)
-        #expect(bringing.subline == "2 of 9 in your journal")
-        #expect(bringing.pageNotice == "2 of 9 screenshots in your journal")
+        #expect(bringing.subline == ScreenshotCopy.tileProgress(done: 2, total: 9))
+        #expect(bringing.pageNotice == ScreenshotCopy.pageProgress(done: 2, total: 9))
         #expect(bringing.state == .on)
 
         facts.paired = false

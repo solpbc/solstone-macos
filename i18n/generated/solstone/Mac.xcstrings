@@ -165951,85 +165951,85 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ von ⁨%2$@⁩ in deinem Journal"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ of %2$@ in your journal"
+            "value": "%1$@ of %2$@ done"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ de ⁨%2$@⁩ en tu diario"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ sur ⁨%2$@⁩ dans ton journal"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%2$@⁩ में से ⁨%1$@⁩ आपके जर्नल में"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ dari ⁨%2$@⁩ di jurnal Anda"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ di ⁨%2$@⁩ nel tuo diario"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%2$@⁩枚中⁨%1$@⁩枚がジャーナルにあります"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%2$@⁩장 중 ⁨%1$@⁩장이 내 저널에 있음"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%2$@⁩ အနက် ⁨%1$@⁩ ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ de ⁨%2$@⁩ no seu diário"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ జర్నల్‌లో ⁨%1$@⁩ / ⁨%2$@⁩"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ จาก ⁨%2$@⁩ รายการอยู่ใน journal ของคุณ"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 journal 里已有 ⁨%1$@⁩ / ⁨%2$@⁩"
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
           }
         }
       }
@@ -166402,13 +166402,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ von ⁨%3$@⁩ Bildschirmfoto in deinem Journal"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ von ⁨%3$@⁩ Bildschirmfotos in deinem Journal"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }
@@ -166430,13 +166430,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "%2$@ of %3$@ screenshot in your journal"
+                      "value": "%2$@ of %3$@ done"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "%2$@ of %3$@ screenshots in your journal"
+                      "value": "%2$@ of %3$@ done"
                     }
                   }
                 }
@@ -166455,22 +166455,16 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "many": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ de capturas de pantalla en tu diario"
-                    }
-                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ captura de pantalla en tu diario"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ capturas de pantalla en tu diario"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }
@@ -166489,22 +166483,16 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "many": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ sur ⁨%3$@⁩ de captures d’écran dans ton journal"
-                    }
-                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ sur ⁨%3$@⁩ capture d’écran dans ton journal"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ sur ⁨%3$@⁩ captures d’écran dans ton journal"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }
@@ -166526,13 +166514,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%3$@⁩ में से ⁨%2$@⁩ स्क्रीनशॉट आपके जर्नल में"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%3$@⁩ में से ⁨%2$@⁩ स्क्रीनशॉट आपके जर्नल में"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }
@@ -166551,10 +166539,16 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                    }
+                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ dari ⁨%3$@⁩ tangkapan layar di jurnal Anda"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }
@@ -166573,22 +166567,16 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "many": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ su ⁨%3$@⁩ di screenshot nel tuo diario"
-                    }
-                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ su ⁨%3$@⁩ screenshot nel tuo diario"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ su ⁨%3$@⁩ screenshot nel tuo diario"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }
@@ -166607,10 +166595,16 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                    }
+                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "スクリーンショット⁨%3$@⁩枚中⁨%2$@⁩枚がジャーナルにあります"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }
@@ -166629,10 +166623,16 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                    }
+                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "스크린샷 ⁨%3$@⁩장 중 ⁨%2$@⁩장이 내 저널에 있음"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }
@@ -166651,10 +166651,16 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                    }
+                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "မျက်နှာပြင်ပုံ ⁨%3$@⁩ ပုံအနက် ⁨%2$@⁩ ပုံ သင့်ဂျာနယ်ထဲတွင် ရှိသည်"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }
@@ -166673,22 +166679,16 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "many": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ de capturas de tela no seu diário"
-                    }
-                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ captura de tela no seu diário"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ capturas de tela no seu diário"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }
@@ -166710,13 +166710,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%3$@⁩ స్క్రీన్‌షాట్‌లో ⁨%2$@⁩ మీ జర్నల్‌లో"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%3$@⁩ స్క్రీన్‌షాట్‌లలో ⁨%2$@⁩ మీ జర్నల్‌లో"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }
@@ -166735,10 +166735,16 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                    }
+                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "ภาพหน้าจอ ⁨%2$@⁩ จาก ⁨%3$@⁩ ภาพอยู่ใน journal ของคุณ"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }
@@ -166757,10 +166763,16 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                    }
+                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "你的 journal 中已有 ⁨%2$@⁩/⁨%3$@⁩ 张截图"
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
                     }
                   }
                 }

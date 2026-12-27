@@ -2607,7 +2607,7 @@
 	<key>m6d61636f732e73637265656e73686f742e6e6f7468696e6766726f6d6265666f7265746f646179</key>
 	<string>nada de antes de hoy</string>
 	<key>m6d61636f732e73637265656e73686f742e6f66696e796f75726a6f75726e616c</key>
-	<string>⁨%1$@⁩ de ⁨%2$@⁩ en tu diario</string>
+	<string>⁨%1$@⁩ of ⁨%2$@⁩ done</string>
 	<key>m6d61636f732e73637265656e73686f742e6f6e6c7977686174746865736f6c73746f6e65</key>
 	<string>a tu diario solo va lo que la app de solstone puede reconocer como captura de pantalla.</string>
 	<key>m6d61636f732e73637265656e73686f742e6f70656e73797374656d73657474696e6773</key>
