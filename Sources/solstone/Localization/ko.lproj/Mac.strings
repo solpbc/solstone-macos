@@ -3232,7 +3232,7 @@ solstone 앱은 공유한 것을 받으며, 그 모두가 내 저널에 들어�
 	<key>m6d61636f732e75692e746865636865636b6f66796f7572</key>
 	<string>내 저널의 표식 확인이 끝나지 않았습니다. 표식이 서로 다르다는 뜻은 아닙니다.</string>
 	<key>m6d61636f732e75692e7468656a6f75726e616c72756e6e696e676f6e</key>
-	<string>the solstone app couldn't confirm this journal is yours.</string>
+	<string>solstone 앱은 이 저널이 내 저널인지 확인하지 못했습니다.</string>
 	<key>m6d61636f732e75692e7468657265636f72646f666d6f76696e67</key>
 	<string>solstone for tmux를 옮긴 기록을 읽을 수 없습니다: ⁨%1$@⁩. 지원팀에 문의하고, 그 기록은 삭제하지 마세요.</string>
 	<key>m6d61636f732e75692e746865736f6c73746f6e6561707063616e</key>

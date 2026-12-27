@@ -2004,7 +2004,7 @@ macos.ui.thatfolderisnt = 그 폴더는 Obsidian 보관함이 아니므로 아�
 
 macos.ui.thecheckofyour = 내 저널의 표식 확인이 끝나지 않았습니다. 표식이 서로 다르다는 뜻은 아닙니다.
 
-macos.ui.thejournalrunningon = 이 mac에서 실행 중인 저널은 내 저널이 아니므로, solstone 앱은 그 저널에 연결하거나 저널을 열거나 저널의 표식을 표시하지 않습니다. 여러 사람이 함께 쓰는 mac이라면 대개 다른 사람의 저널입니다.
+macos.ui.thejournalrunningon = solstone 앱은 이 저널이 내 저널인지 확인하지 못했습니다.
 
 macos.ui.therecordofmoving = solstone for tmux를 옮긴 기록을 읽을 수 없습니다: { $path }. 지원팀에 문의하고, 그 기록은 삭제하지 마세요.
 
