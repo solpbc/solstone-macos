@@ -6,6 +6,42 @@ import Foundation
 import os
 import SolstonePhotosCore
 
+/// Only a complete listing can prove absence. The ledger already stores tracked
+/// names, so remember just the exceptions, including whole deferred subtrees.
+struct FolderInventory: Codable, Equatable, Sendable {
+    struct Sight: Codable, Equatable, Sendable {
+        var alreadyThere: Bool?
+        var atMs: Int64
+    }
+
+    var through: Int64?
+    var skipped: Set<String> = []
+    var settling: [String: Sight] = [:]
+
+    func sight(_ path: String, modified: Int64, now: Int64, known: Bool = false) -> Sight {
+        if let first = settling[path] { return first }
+        if known || skipped.contains(path) || skipped.contains("") ||
+            path.indices.contains(where: { path[$0] == "/" && skipped.contains(String(path[..<$0])) }) {
+            return Sight(alreadyThere: true, atMs: min(modified, now))
+        }
+        guard let through else { return Sight(alreadyThere: nil, atMs: min(modified, now)) }
+        return Sight(alreadyThere: false, atMs: modified < through ? now : min(modified, now))
+    }
+
+    func recording<File>(
+        _ paths: Set<String>, deferred: Set<String>, files: [String: File], now: Int64,
+        complete: Bool, waiting: [String: Sight] = [:]
+    ) -> Self {
+        var next = complete ? Self(through: now) : self
+        next.skipped.formUnion(deferred)
+        for path in paths {
+            next.settling[path] = waiting[path]
+            if files[path] == nil && waiting[path] == nil { next.skipped.insert(path) }
+        }
+        return next
+    }
+}
+
 /// Serial engine owning the durable per-folder ledger (`Solstone/folders/ledger.json`),
 /// recursive non-hydrating scans, five-minute windowing, note edit coalescing & revert
 /// suppression, one-hour document/transcript revision cool-down, inode/hash rename
@@ -53,6 +89,7 @@ actor FolderSourceEngine {
         var relPath: String
         var previousPath: String?
         var verb: FolderActivityVerb
+        var alreadyThere: Bool? = nil
         var kind: FolderFileKind
         var delivery: FolderDeliveryMode
         var eventMs: Int64
@@ -258,6 +295,12 @@ actor FolderSourceEngine {
             for change in waiting where isSetUp && change.verb != .revised {
                 let path = change.relPath
                 if files[path]?.deliveredToJournal == false, !pending.contains(where: { $0.relPath == path && $0.verb == .renamed }) {
+                    if inventory == nil { inventory = FolderInventory() }
+                    if change.verb == .added {
+                        inventory?.settling[path] = .init(alreadyThere: change.alreadyThere, atMs: change.eventMs)
+                    } else {
+                        inventory?.skipped.insert(path)
+                    }
                     files[path] = nil
                 }
             }
@@ -318,6 +361,7 @@ actor FolderSourceEngine {
         var span: FolderSpan = .last30Days
         var overlap: FolderOverlapInfo?
         var spanFromMs: Int64?
+        var inventory: FolderInventory?
         var files: [String: TrackedFile] = [:]
         var pending: [PendingEvent] = []
         var backfillDone: Int = 0
@@ -447,7 +491,7 @@ actor FolderSourceEngine {
 
         enum CodingKeys: String, CodingKey {
             case id, path, name, bookmark, mode, pausedBeforeSetup, returning, widening
-            case kinds, facet, span, overlap, spanFromMs, files, pending
+            case kinds, facet, span, overlap, spanFromMs, inventory, files, pending
             case backfillDone, deliveredTotal, lastAddedMs, lastCheckedMs, fallbackToDetails
             case attention, cantRead, downloadsFromCloud, cloudRequested, cloudWaiting, cloudWaitingBytes
             case photoPathOptedIn, photoHistoryOptedIn, keepOriginals, photoInterpretation, photoInventoryOwed, leftNames
@@ -469,6 +513,7 @@ actor FolderSourceEngine {
             span = try c.decodeIfPresent(FolderSpan.self, forKey: .span) ?? .last30Days
             overlap = try c.decodeIfPresent(FolderOverlapInfo.self, forKey: .overlap)
             spanFromMs = try c.decodeIfPresent(Int64.self, forKey: .spanFromMs)
+            inventory = try c.decodeIfPresent(FolderInventory.self, forKey: .inventory)
             files = try c.decodeIfPresent([String: TrackedFile].self, forKey: .files) ?? [:]
             pending = try c.decodeIfPresent([PendingEvent].self, forKey: .pending) ?? []
             backfillDone = try c.decodeIfPresent(Int.self, forKey: .backfillDone) ?? 0
@@ -803,6 +848,7 @@ actor FolderSourceEngine {
             }
         }
 
+        if ledger.folders[idx].path != canonical { ledger.folders[idx].inventory = nil }
         ledger.folders[idx].path = canonical
         ledger.folders[idx].name = name
         ledger.folders[idx].bookmark = bookmark
@@ -839,6 +885,7 @@ actor FolderSourceEngine {
             (!tracked.deliveredToJournal && tracked.cloudEvaluatedUnwanted == true) ? key : nil
         }
         for key in unwantedKeys {
+            ledger.folders[idx].inventory?.skipped.insert(key)
             ledger.folders[idx].files.removeValue(forKey: key)
         }
         let releases = collectReadyCloudReleases(idx: idx, candidates: Set(ledger.folders[idx].files.keys))
@@ -1024,6 +1071,7 @@ actor FolderSourceEngine {
             ))
         }
         ledger.folders[idx].mode = .off
+        ledger.folders[idx].inventory = nil
         ledger.folders[idx].pausedBeforeSetup = nil
         ledger.folders[idx].widening = false
         ledger.folders[idx].pending.removeAll()
@@ -1125,6 +1173,7 @@ actor FolderSourceEngine {
             ledger.folders[idx].backfillDone = 0
             ledger.folders[idx].deliveredTotal = 0
             ledger.folders[idx].spanFromMs = nil
+            ledger.folders[idx].inventory = nil
             ledger.folders[idx].cloudWaiting = nil
             ledger.folders[idx].cloudWaitingBytes = nil
             ledger.folders[idx].photoHistoryOptedIn = false
@@ -1709,6 +1758,10 @@ actor FolderSourceEngine {
                 continue
             }
 
+            let sight = (before.inventory ?? FolderInventory()).sight(
+                file.relativePath, modified: file.modifiedMs, now: nowMs,
+                known: before.mode == .settingUp || before.files[file.relativePath] != nil
+            )
             if let cutoffMs, file.modifiedMs < cutoffMs {
                 // Record as baseline so existing older files aren't ingested unless later edited,
                 // and aren't misreported as removed. Never open cloud-only files here.
@@ -1843,7 +1896,7 @@ actor FolderSourceEngine {
                 : nil
 
             let leftMs = kind == .notes ? ledger.folders[idx].leftNames?[file.relativePath] : nil
-            let evMs = Self.changeMs(file.modifiedMs, sent: leftMs, waiting: nil, nowMs: nowMs)
+            let evMs = Self.changeMs(sight.atMs, sent: leftMs, waiting: nil, nowMs: nowMs)
             let evStamp = ObsidianStamp(milliseconds: evMs, timeZone: tz)
             guard evStamp.isRepresentable else { continue }
             let win = evStamp.window
@@ -1865,6 +1918,7 @@ actor FolderSourceEngine {
                 relPath: file.relativePath,
                 previousPath: nil,
                 verb: .added,
+                alreadyThere: sight.alreadyThere,
                 kind: kind,
                 delivery: delivery,
                 eventMs: evMs,
@@ -1903,6 +1957,10 @@ actor FolderSourceEngine {
             )
         }
 
+        ledger.folders[idx].inventory = (before.inventory ?? FolderInventory()).recording(
+            Set(walk.files.map(\.relativePath)), deferred: walk.deferredPaths.union(walk.skippedPaths).union(walk.unreachablePrefixes).union(walk.packagePrefixes),
+            files: ledger.folders[idx].files, now: nowMs, complete: walk.complete
+        )
         ledger.folders[idx].cloudWaiting = cloudWaitingCount > 0 ? cloudWaitingCount : nil
         ledger.folders[idx].cloudWaitingBytes = cloudWaitingBytes > 0 ? cloudWaitingBytes : nil
         if ledger.folders[idx].photoPathOptedIn, photoStates[id] == nil, case .missing = savedPhotoState(folderID: id) {
@@ -2119,6 +2177,8 @@ actor FolderSourceEngine {
         var readFailedArrivals: Set<String> = []
         var immediateReleases: [CloudReleaseTarget] = []
 
+        let inventory = ledger.folders[idx].inventory ?? FolderInventory()
+        var settling: [String: FolderInventory.Sight] = [:]
         var seenPaths: Set<String> = []
         var walkByRelPath: [String: FolderScannedFile] = [:]
         var cloudCandidates: [FolderScannedFile] = []
@@ -2161,6 +2221,9 @@ actor FolderSourceEngine {
             if file.modifiedMs <= nowMs {
                 let modDate = Date(timeIntervalSince1970: Double(file.modifiedMs) / 1000.0)
                 isWaiting = !FolderSyncFiles.hasSettled(modified: modDate, now: now, delay: FolderSourceWireConstants.settleDelaySeconds)
+            }
+            if isWaiting && !(holdsPhotos && supported.isImageExtension(file.fileExtension)) && ledger.folders[idx].files[file.relativePath] == nil && !file.isPlaceholder {
+                settling[file.relativePath] = inventory.sight(file.relativePath, modified: file.modifiedMs, now: nowMs)
             }
             // So does a new or changed photo until the journal says how it may go.
             if !isWaiting, holdsPhotos, supported.isImageExtension(file.fileExtension) {
@@ -2465,12 +2528,13 @@ actor FolderSourceEngine {
                 ? noteData.flatMap(FolderSourceClassify.decodeText)
                 : nil
 
+            let sight = inventory.sight(file.relativePath, modified: file.modifiedMs, now: nowMs)
             let evMs = kind == .notes
                 ? Self.changeMs(
-                    file.modifiedMs, sent: ledger.folders[idx].leftNames?[file.relativePath],
+                    sight.atMs, sent: ledger.folders[idx].leftNames?[file.relativePath],
                     waiting: lastWaitingByName[file.relativePath], nowMs: nowMs
                 )
-                : min(file.modifiedMs, nowMs)
+                : sight.atMs
             let evStamp = ObsidianStamp(milliseconds: evMs, timeZone: tz)
             guard evStamp.isRepresentable else {
                 if arrivedFromCloud.contains(file.relativePath) {
@@ -2486,6 +2550,7 @@ actor FolderSourceEngine {
                 relPath: file.relativePath,
                 previousPath: nil,
                 verb: .added,
+                alreadyThere: sight.alreadyThere,
                 kind: kind,
                 delivery: delivery,
                 eventMs: evMs,
@@ -2660,6 +2725,7 @@ actor FolderSourceEngine {
             tracked.delivery = delivery
             tracked.excludedBeforeSpan = false
 
+            let original = ledger.folders[idx].pending.last { $0.relPath == file.relativePath && $0.verb == .added }
             // A change that needs other bytes than the file has now can never go, in any window. A note's
             // own change sees to that itself.
             if kind != .notes, let newHash {
@@ -2676,7 +2742,9 @@ actor FolderSourceEngine {
             }
             tracked.contentHash = newHash
 
-            let evMs = min(file.modifiedMs, nowMs)
+            let replacesAddition = delivery == .content && kind != .notes && !tracked.deliveredToJournal
+            let evMs = replacesAddition && original?.alreadyThere == false
+                ? (original?.eventMs ?? nowMs) : min(file.modifiedMs, nowMs)
             let evStamp = ObsidianStamp(milliseconds: evMs, timeZone: tz)
             guard evStamp.isRepresentable else {
                 ledger.folders[idx].files[file.relativePath] = tracked
@@ -2728,6 +2796,7 @@ actor FolderSourceEngine {
                     relPath: file.relativePath,
                     previousPath: nil,
                     verb: .added,
+                    alreadyThere: original.map { $0.alreadyThere } ?? true,
                     kind: kind,
                     delivery: .content,
                     eventMs: evMs,
@@ -2948,6 +3017,14 @@ actor FolderSourceEngine {
             }
         }
 
+        let next = inventory.recording(
+            seenPaths, deferred: walk.deferredPaths.union(walk.skippedPaths).union(walk.unreachablePrefixes).union(walk.packagePrefixes),
+            files: ledger.folders[idx].files, now: nowMs, complete: walk.complete, waiting: settling
+        )
+        if next != ledger.folders[idx].inventory {
+            ledger.folders[idx].inventory = next
+            changed = true
+        }
         return (changed, fetchTargets, immediateReleases, readFailedArrivals.sorted())
     }
 
@@ -3114,6 +3191,10 @@ actor FolderSourceEngine {
         var change = note
         change.previousPath = nil
         change.verb = tracked?.lastNoteText != nil || tracked?.deliveredToJournal == true ? .edited : .added
+        let original = ledger.folders[idx].pending.last { $0.relPath == path && $0.verb == .added }
+        if change.verb == .added, note.verb != .added {
+            change.alreadyThere = original.map { $0.alreadyThere } ?? true
+        }
         change.retryAtMs = nil
         change.setTime(
             Self.changeMs(note.eventMs, sent: sentMs, waiting: lastWaitingMs(idx: idx, naming: path), nowMs: nowMs),
@@ -3366,6 +3447,7 @@ actor FolderSourceEngine {
                         previousPath: ev.previousPath,
                         at: ev.atRFC3339,
                         observedAt: ev.observedRFC3339,
+                        alreadyThere: ev.alreadyThere,
                         fileType: ev.fileExtension,
                         sizeBytes: ev.sizeBytes,
                         createdAt: ev.createdRFC3339,
@@ -3386,6 +3468,7 @@ actor FolderSourceEngine {
                         previousPath: ev.previousPath,
                         at: ev.atRFC3339,
                         observedAt: ev.observedRFC3339,
+                        alreadyThere: ev.alreadyThere,
                         fileType: ev.fileExtension,
                         sizeBytes: ev.sizeBytes,
                         createdAt: ev.createdRFC3339,
@@ -3461,8 +3544,17 @@ actor FolderSourceEngine {
         uploadingFolderID = nil
         guard let idx = ledger.folders.firstIndex(where: { $0.id == upload.folderID }) else { return }
         let nowMs = Self.ms(now)
-        let uploadedIDs = Set(upload.items.map(\.eventID))
-        let uploadedPaths = Set(upload.items.map(\.path))
+        // An unsent addition may have kept its date while its bytes changed.
+        let pending = Dictionary(ledger.folders[idx].pending.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let matching = upload.items.filter { item in
+            guard let event = pending[item.eventID], event.verb == item.verb else { return false }
+            if item.verb == .removed { return true }
+            guard item.carriesContent == (event.delivery == .content) else { return false }
+            return !item.carriesContent || item.expectedSHA256 == event.contentHash
+        }
+        guard !matching.isEmpty else { return }
+        let uploadedIDs = Set(matching.map(\.eventID))
+        let uploadedPaths = Set(matching.map(\.path))
 
         switch answer {
         case .delivered(let localFallback):
@@ -3481,7 +3573,7 @@ actor FolderSourceEngine {
 
         case .allFilesRefused(let refusedPaths):
             let refused = Set(refusedPaths)
-            let targets = refused.isEmpty ? uploadedPaths : refused
+            let targets = refused.isEmpty ? uploadedPaths : refused.intersection(uploadedPaths)
             degradeToDetailsOnly(idx: idx, uploadedIDs: uploadedIDs, refusedPaths: targets)
             let releases = collectReadyCloudReleases(idx: idx, candidates: targets)
             save()

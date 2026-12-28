@@ -32,6 +32,7 @@ struct FolderActivityWireLine: Encodable, Equatable, Sendable {
     let previousPath: String?
     let at: String
     let observedAt: String
+    var alreadyThere: Bool? = nil
     let fileType: String?
     let size: Int64?
     let createdAt: String?
@@ -46,6 +47,7 @@ struct FolderActivityWireLine: Encodable, Equatable, Sendable {
         case previousPath = "previous_path"
         case at
         case observedAt = "observed_at"
+        case alreadyThere = "already_there"
         case fileType = "file_type"
         case size
         case createdAt = "created_at"
@@ -66,6 +68,7 @@ struct FolderActivityWireLine: Encodable, Equatable, Sendable {
         }
         try c.encode(at, forKey: .at)
         try c.encode(observedAt, forKey: .observedAt)
+        if event == "added" { try c.encodeIfPresent(alreadyThere, forKey: .alreadyThere) }
         try c.encodeIfPresent(fileType, forKey: .fileType)
         try c.encodeIfPresent(size, forKey: .size)
         try c.encodeIfPresent(createdAt, forKey: .createdAt)
@@ -90,6 +93,7 @@ struct FolderSegmentUpload: Equatable, Sendable {
         var previousPath: String?
         var at: String
         var observedAt: String
+        var alreadyThere: Bool? = nil
         var fileType: String?
         var sizeBytes: Int64?
         var createdAt: String?
@@ -579,6 +583,7 @@ struct FolderLiveTransport: FolderSourceTransport {
                 previousPath: item.verb == .renamed ? item.previousPath : nil,
                 at: item.at,
                 observedAt: item.observedAt,
+                alreadyThere: item.alreadyThere,
                 fileType: item.fileType,
                 size: effectiveSize,
                 createdAt: item.createdAt,

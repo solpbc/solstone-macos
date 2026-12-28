@@ -44,6 +44,7 @@ struct FolderWalkResult: Equatable, Sendable {
     /// Relative paths of legacy `.icloud` stubs or in-progress downloads.
     /// Tracked entries matching these paths must not be treated as deleted.
     var deferredPaths: Set<String> = []
+    var skippedPaths: Set<String> = []
     var mountedDirectories: [String: UInt64] = [:]
     /// Relative directory prefixes (without trailing slash) that were unreadable or failed to list.
     /// Tracked entries under these prefixes must not be treated as deleted.
@@ -497,6 +498,7 @@ struct FolderSourceMacReader: FolderSystemReading {
 
                 // Skip dotfiles, hidden macOS items, and OS/editor junk.
                 if entry.isHidden || FolderSourceClassify.isJunkEntry(entry.name) {
+                    if entry.isHidden && !entry.name.hasPrefix(".") { result.skippedPaths.insert(relPath) }
                     continue
                 }
 

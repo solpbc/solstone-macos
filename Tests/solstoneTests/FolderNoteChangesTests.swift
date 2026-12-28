@@ -12,6 +12,115 @@ import Testing
 @Suite("Folder note changes")
 struct FolderNoteChangesTests {
 
+    @Test func emptyConfirmationAndSettlingSurviveRestart() async throws {
+        let partial = FolderInventory().recording(["held"], deferred: [], files: [String: Int](), now: 10, complete: false)
+        #expect(partial.sight("unknown", modified: 1, now: 20).alreadyThere == nil)
+        #expect(partial.sight("held", modified: 1, now: 20).alreadyThere == true)
+        let f = try await NoteFolder("", empty: true)
+        f.reopen()
+        let start = f.now
+        try f.write("fresh.md", "fresh", at: start)
+        await f.engine.scanAll(now: start)
+        f.reopen()
+        f.nextWindow()
+        await f.look()
+        let upload = try #require(await f.next())
+        let item = try #require(upload.items.first)
+        #expect(item.alreadyThere == false)
+        #expect(item.at == ObsidianStamp(milliseconds: Int64(start.timeIntervalSince1970 * 1000), timeZone: NoteFolder.zone).rfc3339)
+    }
+
+    @Test func wideningKeepsAnExclusionSeparateFromAnArrival() async throws {
+        let f = try await NoteFolder("", empty: true)
+        let old = f.now.addingTimeInterval(-864000)
+        try f.write("there.md", "before", at: old)
+        #expect(await f.engine.confirmFolder(id: f.id, now: f.now))
+        try f.write("copy.md", "after", at: old)
+        #expect(await f.engine.startWidening(id: f.id))
+        #expect(await f.engine.selectSpan(id: f.id, span: .allOfIt))
+        #expect(await f.engine.confirmFolder(id: f.id, now: f.now))
+        let items = await f.takeUploads().flatMap(\.items)
+        #expect(items.first { $0.path == "there.md" }?.alreadyThere == true)
+        #expect(items.first { $0.path == "copy.md" }?.alreadyThere == false)
+    }
+
+    @Test func aReceiptOnlyAcknowledgesTheBytesThatWent() async throws {
+        let f = try await NoteFolder("one")
+        try f.write("wait.pdf", "%PDF-1.4", at: f.now)
+        try f.write("other.md", "other", at: f.now)
+        await f.look()
+        f.nextWindow()
+        let upload = try #require(await f.next())
+        #expect(upload.items.count == 2)
+        f.reopen()
+        try await f.save("wait.pdf", "%PDF-1.4 changed")
+        await f.engine.recordAnswer(.delivered(), for: upload, now: f.now)
+        await f.engine.recordAnswer(.invalid, for: upload, now: f.now)
+        #expect(await f.takeUploads().flatMap(\.items).map(\.path) == ["wait.pdf"])
+    }
+
+    @Test func arrivalFollowsAWaitingNoteAndDocument() async throws {
+        let f = try await NoteFolder("one")
+        let old = f.now.addingTimeInterval(-864000)
+        try f.write("copy.md", "text", at: old)
+        try f.write("copy.pdf", "%PDF-1.4 one", at: old)
+        await f.look()
+        let first = ObsidianStamp(milliseconds: Int64(f.now.timeIntervalSince1970 * 1000), timeZone: NoteFolder.zone)
+        try f.rename("copy.md", "moved.md")
+        try await f.save("copy.pdf", "%PDF-1.4 second", at: old.addingTimeInterval(5))
+        let items = await f.takeUploads().flatMap(\.items)
+        #expect(items.count == 2)
+        for name in ["moved.md", "copy.pdf"] {
+            let item = try #require(items.first { $0.path == name })
+            #expect(item.alreadyThere == false)
+            #expect(item.at == first.rfc3339)
+        }
+    }
+
+    @Test func onlyFilesAbsentAtAnEarlierLookArrived() async throws {
+        let f = try await NoteFolder("one")
+        let old = f.now.addingTimeInterval(-864000)
+        try f.write(".cloud.md.icloud", "stub", at: old)
+        await f.look()
+        f.reopen()
+        try f.remove(".cloud.md.icloud")
+        try f.write("cloud.md", "cloud", at: old)
+        try f.write("copy.md", "copy", at: old)
+        f.now += 10
+        let fresh = f.now
+        try f.write("fresh.md", "fresh", at: fresh)
+        f.now += 86400
+        await f.look()
+        let seen = f.now
+        f.nextWindow()
+
+        var lines: [String: [String: Any]] = [:]
+        while let upload = await f.next() {
+            for line in try await activityLines(of: upload, from: f) {
+                lines[try #require(line["path"] as? String)] = line
+            }
+            await f.engine.recordAnswer(.delivered(), for: upload, now: f.now)
+        }
+        func stamp(_ date: Date) -> String {
+            ObsidianStamp(milliseconds: Int64(date.timeIntervalSince1970 * 1000), timeZone: NoteFolder.zone).rfc3339
+        }
+        #expect(lines["cloud.md"]?["already_there"] as? Bool == true)
+        #expect(lines["cloud.md"]?["at"] as? String == stamp(old))
+        #expect(lines["copy.md"]?["already_there"] as? Bool == false)
+        #expect(lines["copy.md"]?["at"] as? String == stamp(seen))
+        #expect(lines["copy.md"]?["modified_at"] as? String == stamp(old))
+        #expect(lines["fresh.md"]?["already_there"] as? Bool == false)
+        #expect(lines["fresh.md"]?["at"] as? String == stamp(fresh))
+
+        try f.editList { $0["inventory"] = nil }
+        try await f.save("unknown.md", "unknown", at: old)
+        f.nextWindow()
+        let upload = try #require(await f.next())
+        let line = try #require(try await activityLines(of: upload, from: f).first)
+        #expect(line["already_there"] == nil)
+        #expect(line["at"] as? String == stamp(old))
+    }
+
     // MARK: - Renames
 
     @Test func aNoteRenamedAndEditedBeforeTheNextLookSendsItsNewText() async throws {
@@ -488,9 +597,11 @@ struct FolderNoteChangesTests {
         #expect(await f.next() == nil)
         try f.rename("a.md", "n.md")
         await f.look()
-        #expect(await f.take() == [
-            "added moved.md: new, edited",
+        // The new name and removal are both seen on this look.
+        let received = await f.take()
+        #expect(received == [
             "removed a.md",
+            "added moved.md: new, edited",
             "added n.md: new",
             "added n.md: one",
         ])
@@ -1917,7 +2028,7 @@ private final class NoteFolder {
 
     private var state: URL { base.appendingPathComponent("state", isDirectory: true) }
 
-    init(_ text: String) async throws {
+    init(_ text: String, empty: Bool = false) async throws {
         base = FileManager.default.temporaryDirectory
             .appendingPathComponent("solstone-note-changes-\(UUID().uuidString)", isDirectory: true)
         folder = base.appendingPathComponent("Notes", isDirectory: true)
@@ -1930,7 +2041,12 @@ private final class NoteFolder {
         }
         id = added
         _ = await engine.selectSpan(id: id, span: .fromToday)
+        if empty {
+            _ = await engine.computePreview(id: id, now: now)
+            #expect(try saved()["inventory"] == nil)
+        }
         #expect(await engine.confirmFolder(id: id, now: now))
+        if empty { return }
         try await save("a.md", text)
         #expect(await take() == ["added a.md: \(text)"])
     }

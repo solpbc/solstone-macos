@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- when you copied an old file into a folder you'd already turned on, it could show up years back in your journal.
+
 ### Changed
 
 - if you use the solstone app on your mac in another language, the screenshots progress count on home will use the right singular or plural form once a later update brings its new translations. until then, that line shows in English.
