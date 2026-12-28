@@ -1233,6 +1233,26 @@ macos.folders.repointfailed = त्या फोल्डरवर स्वि
 
 macos.folders.scopenote = आतील फोल्डरही समाविष्ट आहेत. अपूर्ण डाउनलोड पूर्ण होईपर्यंत प्रतीक्षेत राहतात. लपवलेल्या फाइल वगळल्या जातात.
 
+macos.folders.software.confirmaction = ती आणा
+
+macos.folders.software.confirmbody = त्यांमधील जे काही तुम्ही निवडलेले प्रकार आणि कालावधी यांच्याशी जुळेल ते तुमच्या जर्नलमध्ये जाईल. त्या हजारो फाइल असू शकतात आणि तुम्ही नंतर हे बंद केले, तरी त्या तेथेच राहतात.
+
+macos.folders.software.confirmtitle = सॉफ्टवेअर पॅकेज आणायची का?
+
+macos.folders.software.heading = सॉफ्टवेअर पॅकेज
+
+macos.folders.software.leftout = वगळलेली सॉफ्टवेअर पॅकेज
+
+macos.folders.software.offnote = टूलकिट, कोड लायब्ररी आणि बिल्ड आउटपुट हे सहसा तुमचे स्वतःचे काम नसते, त्यामुळे तुम्ही हे चालू करेपर्यंत ते बाहेर राहतात.
+
+macos.folders.software.onnote = टूलकिट, कोड लायब्ररी आणि बिल्ड आउटपुटही येतात, पण फक्त तुम्ही निवडलेले प्रकार आणि कालावधी यांच्याशी जुळणारेच.
+
+macos.folders.software.showall = सर्व { $count } दाखवा
+
+macos.folders.software.staysnote = तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते.
+
+macos.folders.software.toggle = सॉफ्टवेअर पॅकेज आणा
+
 macos.folders.stays = तुम्ही फोल्डरमधून फाइल हटवली, पॉज केले किंवा हे बंद केले, तरी तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते.
 
 macos.folders.tileprogresscount = { $count ->
