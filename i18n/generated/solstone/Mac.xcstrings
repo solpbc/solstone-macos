@@ -165993,7 +165993,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "⁨%2$@⁩枚中⁨%1$@⁩枚が完了"
           }
         },
         "ko": {
@@ -166607,16 +166607,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%3$@⁩枚中⁨%2$@⁩枚が完了"
                     }
                   }
                 }

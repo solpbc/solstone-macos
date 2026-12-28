@@ -1788,7 +1788,7 @@ macos.screenshot.moreaboutthis = これについて詳しく
 
 macos.screenshot.nothingfrombeforetoday = 今日より前はなし
 
-macos.screenshot.ofinyourjournal = { $total }枚中{ $done }枚がジャーナルにあります
+macos.screenshot.ofinyourjournal = { $total }枚中{ $done }枚が完了
 
 macos.screenshot.onlywhatthesolstone = solstoneアプリがスクリーンショットだと判別できるものだけが入ります。
 
@@ -1799,7 +1799,7 @@ macos.screenshot.otherfilesinstay = { $name }内のほかのファイルは、�
 macos.screenshot.otherfilesonyour = { $name }にあるほかのファイルは、今の場所に残ります。
 
 macos.screenshot.pageprogresscount = { $count ->
-   *[other] スクリーンショット{ $count }枚中{ $done }枚がジャーナルにあります
+   *[other] { $count }枚中{ $done }枚が完了
 }
 
 macos.screenshot.screenshots2 = スクリーンショット
