@@ -1869,7 +1869,7 @@ macos.screenshot.moreaboutthis = ข้อมูลเพิ่มเติม
 
 macos.screenshot.nothingfrombeforetoday = ไม่รวมข้อมูลก่อนวันนี้
 
-macos.screenshot.ofinyourjournal = { $done } จาก { $total } รายการอยู่ใน journal ของคุณ
+macos.screenshot.ofinyourjournal = เสร็จแล้ว { $done } จาก { $total }
 
 macos.screenshot.onlywhatthesolstone = แอป solstone จะรับเฉพาะไฟล์ที่ระบุได้ว่าเป็นภาพหน้าจอ
 
@@ -3792,8 +3792,9 @@ macos.photos.tile.progresscount = { $count ->
    *[other] ตรวจสอบแล้ว { $done } จาก { $total } รูป
     }
 
-macos.screenshot.pageprogresscount = { $count ->
-   *[other] ภาพหน้าจอ { $done } จาก { $count } ภาพอยู่ใน journal ของคุณ
+macos.screenshot.pageprogresscount =
+    { $count ->
+   *[other] เสร็จแล้ว { $done } จาก { $count } ภาพ
     }
 
 macos.status.deliveredwaitingcount = { $count ->

@@ -1212,7 +1212,7 @@ macos.screenshot.moreaboutthis = 更多说明
 
 macos.screenshot.nothingfrombeforetoday = 没有今天之前的内容
 
-macos.screenshot.ofinyourjournal = 你的 journal 里已有 { $done } / { $total }
+macos.screenshot.ofinyourjournal = 已完成 { $done }/{ $total }
 
 macos.screenshot.onlywhatthesolstone = 只有 solstone 应用能判断为截图的才会进来。
 
@@ -3792,8 +3792,9 @@ macos.photos.tile.progresscount = { $count ->
    *[other] 已检查 { $done }/{ $total }
     }
 
-macos.screenshot.pageprogresscount = { $count ->
-   *[other] 你的 journal 中已有 { $done }/{ $count } 张截图
+macos.screenshot.pageprogresscount =
+    { $count ->
+   *[other] 已完成 { $done }/{ $count }
     }
 
 macos.status.deliveredwaitingcount = { $count ->

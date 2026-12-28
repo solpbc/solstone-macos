@@ -1212,7 +1212,7 @@ macos.screenshot.moreaboutthis = इसके बारे में और ज�
 
 macos.screenshot.nothingfrombeforetoday = आज से पहले का कुछ नहीं
 
-macos.screenshot.ofinyourjournal = { $total } में से { $done } आपके जर्नल में
+macos.screenshot.ofinyourjournal = पूरे हुए: { $total } में से { $done }
 
 macos.screenshot.onlywhatthesolstone = सिर्फ़ वे फ़ाइलें आती हैं जिन्हें solstone ऐप स्क्रीनशॉट के तौर पर पहचान पाता है।
 
@@ -3943,9 +3943,10 @@ macos.photos.tile.progresscount = { $count ->
    *[other] { $total } में से { $done } की जाँच हुई
     }
 
-macos.screenshot.pageprogresscount = { $count ->
-    [one] { $count } में से { $done } स्क्रीनशॉट आपके जर्नल में
-   *[other] { $count } में से { $done } स्क्रीनशॉट आपके जर्नल में
+macos.screenshot.pageprogresscount =
+    { $count ->
+    [one] पूरे हुए: { $count } में से { $done }
+   *[other] पूरे हुए: { $count } में से { $done }
     }
 
 macos.status.deliveredwaitingcount = { $count ->

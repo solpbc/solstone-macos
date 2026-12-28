@@ -1212,7 +1212,7 @@ macos.screenshot.moreaboutthis = ဤအကြောင်း ပိုသိရ�
 
 macos.screenshot.nothingfrombeforetoday = ယနေ့ မတိုင်မီက မည်သည့်အရာမျှ မရှိပါ
 
-macos.screenshot.ofinyourjournal = { $total } အနက် { $done } ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်
+macos.screenshot.ofinyourjournal = { $total } ပုံအနက် { $done } ပုံ ပြီးပြီ
 
 macos.screenshot.onlywhatthesolstone = solstone အက်ပ်က မျက်နှာပြင်ပုံဟု ခွဲခြားနိုင်သည့် အရာကိုသာ လက်ခံသည်။
 
@@ -3862,8 +3862,9 @@ macos.photos.tile.progresscount = { $count ->
    *[other] ဓာတ်ပုံ { $total } ပုံအနက် { $done } ပုံ စစ်ဆေးပြီး
     }
 
-macos.screenshot.pageprogresscount = { $count ->
-   *[other] မျက်နှာပြင်ပုံ { $count } ပုံအနက် { $done } ပုံ သင့်ဂျာနယ်ထဲတွင် ရှိသည်
+macos.screenshot.pageprogresscount =
+    { $count ->
+   *[other] မျက်နှာပြင်ပုံ { $count } ပုံအနက် { $done } ပုံ ပြီးပြီ
     }
 
 macos.status.deliveredwaitingcount = { $count ->

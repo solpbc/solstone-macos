@@ -1906,7 +1906,7 @@ macos.screenshot.moreaboutthis = mais sobre isto
 
 macos.screenshot.nothingfrombeforetoday = nada de antes de hoje
 
-macos.screenshot.ofinyourjournal = { $done } de { $total } no seu diário
+macos.screenshot.ofinyourjournal = { $done } de { $total } concluídas
 
 macos.screenshot.onlywhatthesolstone = só entra o que o app solstone consegue reconhecer como captura de tela.
 
@@ -2276,10 +2276,11 @@ macos.pause.secondsleft = { $count ->
    *[other] em pausa, { $count } s restantes
     }
 
-macos.screenshot.pageprogresscount = { $count ->
-    [one] { $done } de { $count } captura de tela no seu diário
-    [many] { $done } de { $count } de capturas de tela no seu diário
-   *[other] { $done } de { $count } capturas de tela no seu diário
+macos.screenshot.pageprogresscount =
+    { $count ->
+    [one] { $done } de { $count } concluída
+    [many] { $done } de { $count } concluídas
+   *[other] { $done } de { $count } concluídas
     }
 
 macos.status.deliveredwaitingcount = { $count ->

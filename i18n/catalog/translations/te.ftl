@@ -1212,7 +1212,7 @@ macos.screenshot.moreaboutthis = దీని గురించి మరిం
 
 macos.screenshot.nothingfrombeforetoday = ఈ రోజుకు ముందువి ఏమీ లేవు
 
-macos.screenshot.ofinyourjournal = మీ జర్నల్‌లో { $done } / { $total }
+macos.screenshot.ofinyourjournal = { $total } లో { $done } పూర్తి
 
 macos.screenshot.onlywhatthesolstone = స్క్రీన్‌షాట్‌లుగా గుర్తించిన వాటినే solstone యాప్ స్వీకరిస్తుంది.
 
@@ -3978,9 +3978,10 @@ macos.photos.tile.progresscount = { $count ->
    *[other] { $total } లో { $done } తనిఖీ పూర్తి
     }
 
-macos.screenshot.pageprogresscount = { $count ->
-    [one] { $count } స్క్రీన్‌షాట్‌లో { $done } మీ జర్నల్‌లో
-   *[other] { $count } స్క్రీన్‌షాట్‌లలో { $done } మీ జర్నల్‌లో
+macos.screenshot.pageprogresscount =
+    { $count ->
+    [one] { $count } స్క్రీన్‌షాట్‌లో { $done } పూర్తి
+   *[other] { $count } స్క్రీన్‌షాట్‌లలో { $done } పూర్తి
     }
 
 macos.status.deliveredwaitingcount = { $count ->

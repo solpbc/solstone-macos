@@ -1446,7 +1446,7 @@ macos.screenshot.moreaboutthis = altre informazioni
 
 macos.screenshot.nothingfrombeforetoday = nessuno screenshot precedente a oggi
 
-macos.screenshot.ofinyourjournal = { $done } di { $total } nel tuo diario
+macos.screenshot.ofinyourjournal = { $done } su { $total } completati
 
 macos.screenshot.onlywhatthesolstone = arriva solo ciò che l'app di solstone riconosce come screenshot.
 
@@ -4102,10 +4102,11 @@ macos.photos.tile.progresscount = { $count ->
    *[other] { $done } su { $total } controllate
     }
 
-macos.screenshot.pageprogresscount = { $count ->
-    [one] { $done } su { $count } screenshot nel tuo diario
-    [many] { $done } su { $count } di screenshot nel tuo diario
-   *[other] { $done } su { $count } screenshot nel tuo diario
+macos.screenshot.pageprogresscount =
+    { $count ->
+    [one] { $done } su { $count } completato
+    [many] { $done } su { $count } completati
+   *[other] { $done } su { $count } completati
     }
 
 macos.status.deliveredwaitingcount = { $count ->
