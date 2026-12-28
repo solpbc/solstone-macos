@@ -1,0 +1,16 @@
+{
+  "description": "Body of that confirmation. \"them\" is the software packages in the title; \"they\" is the files.",
+  "context": "Folder source, setup preview and folder page. \"Software packages\" here means folders of code that a tool or another developer made, such as an SDK or node_modules. It does not mean installer files such as .deb, .pkg or .msi.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 300,
+  "source_revision": "1957bbc08736e5aaf0a353cc4e4ff013b0b41d94ae44ccd9ad281b72eb94e101",
+  "risk": "routine",
+  "auto_merge": true
+}

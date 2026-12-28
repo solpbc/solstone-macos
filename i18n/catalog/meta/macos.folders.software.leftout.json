@@ -1,0 +1,16 @@
+{
+  "description": "Heading above a list of folder paths the app is leaving out from now on. Files from them may already be in the journal, so don't translate it as \"not in your journal\".",
+  "context": "Folder source, setup preview and folder page. \"Software packages\" here means folders of code that a tool or another developer made, such as an SDK or node_modules. It does not mean installer files such as .deb, .pkg or .msi.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "cd2c5367883465668b52ddd0fb13c74c1de3c4d39d3b4267615682dc69b9bb1e",
+  "risk": "routine",
+  "auto_merge": true
+}

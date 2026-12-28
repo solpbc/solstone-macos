@@ -414,6 +414,7 @@ struct FolderPreviewSummary: Equatable, Sendable {
     var scanning: Bool = false
     var estimate: FolderBackfillEstimate?
     var estimateState: FolderEstimateState = .idle
+    var excludedPackages: [String] = []
 }
 
 /// Optional platform provenance metadata carried on Protocol v3 folder activity lines.
@@ -537,6 +538,9 @@ struct FolderSummary: Identifiable, Equatable, Sendable {
     var olderPhotoHistoryScanned: Bool = false
     var recognizedExport: RecognizedExportHint? = nil
     var photoStatus: FolderPhotoStatusSummary? = nil
+    var includeSoftwarePackages: Bool = false
+    var excludedPackages: [String] = []
+    var softwarePackagesRechecking: Bool = false
 
     var isBackfilling: Bool {
         guard let total = backfillTotal, total > 0 else { return false }

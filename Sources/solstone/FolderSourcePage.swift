@@ -206,6 +206,8 @@ struct FolderSourcePaneView: View {
     @State private var pickNotice: FolderPickNotice?
     @State private var removingFolder: FolderSummary?
     @State private var confirmingCloudFolder: FolderSummary?
+    @State private var confirmingSoftwareFolder: FolderSummary?
+    @State private var expandedSoftwareFolders: Set<String> = []
     @Environment(\.colorScheme) private var scheme
 
     init(
@@ -488,6 +490,10 @@ struct FolderSourcePaneView: View {
 
             kindsSection(folder)
 
+            if (folder.mode == .on || folder.mode == .paused) && showsSoftwareSection(folder) {
+                softwarePackagesBlock(folder, inSetupPreview: false)
+            }
+
             let photoPresentation = FolderPhotoSectionPresentation(folder: folder, snapshot: snapshot)
             if photoPresentation.isVisible {
                 photoSelectionSection(folder, presentation: photoPresentation)
@@ -560,6 +566,118 @@ struct FolderSourcePaneView: View {
                 ))
             }
         }
+        .background {
+            Color.clear
+                .frame(width: 0, height: 0)
+                .confirmationDialog(
+                    confirmingSoftwareFolder != nil ? FolderSourceCopy.softwareConfirmTitle : "",
+                    isPresented: Binding(
+                        get: { confirmingSoftwareFolder != nil },
+                        set: { if !$0 { confirmingSoftwareFolder = nil } }
+                    ),
+                    titleVisibility: .visible
+                ) {
+                    if let pending = confirmingSoftwareFolder {
+                        Button(FolderSourceCopy.softwareConfirmAction) {
+                            let targetID = pending.id
+                            confirmingSoftwareFolder = nil
+                            Task { await appState.folderSource?.setIncludeSoftwarePackages(id: targetID, on: true) }
+                        }
+                        .accessibilityIdentifier(AXID.Settings.Sources.foldersSoftwareConfirm)
+                        Button(FolderSourceCopy.cancel, role: .cancel) {
+                            confirmingSoftwareFolder = nil
+                        }
+                    }
+                } message: {
+                    if confirmingSoftwareFolder != nil {
+                        Text(FolderSourceCopy.softwareConfirmBody)
+                    }
+                }
+        }
+    }
+
+    private func showsSoftwareSection(_ folder: FolderSummary) -> Bool {
+        folder.mode != .off
+            && (folder.includeSoftwarePackages
+                || !folder.excludedPackages.isEmpty
+                || folder.softwarePackagesRechecking)
+    }
+
+    private func softwarePackagesBlock(_ folder: FolderSummary, inSetupPreview: Bool) -> some View {
+        let packages = folder.excludedPackages
+        let isExpanded = expandedSoftwareFolders.contains(folder.id)
+        let visiblePackages = (packages.count <= 4 || isExpanded) ? packages : Array(packages.prefix(3))
+        let showStaysNote = !folder.includeSoftwarePackages && (folder.returning || !inSetupPreview)
+
+        return VStack(alignment: .leading, spacing: 6) {
+            if !folder.includeSoftwarePackages {
+                Text(FolderSourceCopy.softwareLeftOut)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityAddTraits(.isHeader)
+
+                if !visiblePackages.isEmpty {
+                    VStack(alignment: .leading, spacing: 2) {
+                        ForEach(visiblePackages, id: \.self) { path in
+                            Text(path)
+                                .font(.caption.monospaced())
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        if packages.count >= 5 && !isExpanded {
+                            Button(FolderSourceCopy.softwareShowAll(packages.count)) {
+                                expandedSoftwareFolders.insert(folder.id)
+                            }
+                            .buttonStyle(.borderless)
+                            .font(.caption)
+                            .foregroundStyle(SetupChromeColor.solOrange)
+                            .accessibilityIdentifier(AXID.Settings.Sources.foldersSoftwareShowAll)
+                        }
+                    }
+                }
+            } else if !inSetupPreview {
+                Text(FolderSourceCopy.softwareHeading)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityAddTraits(.isHeader)
+            }
+
+            let activeNote = folder.includeSoftwarePackages ? FolderSourceCopy.softwareOnNote : FolderSourceCopy.softwareOffNote
+            let toggleHint = showStaysNote ? "\(activeNote) \(FolderSourceCopy.softwareStaysNote)" : activeNote
+
+            Toggle(FolderSourceCopy.softwareToggle, isOn: Binding(
+                get: { folder.includeSoftwarePackages },
+                set: { next in
+                    if next {
+                        if inSetupPreview {
+                            Task { await appState.folderSource?.setIncludeSoftwarePackages(id: folder.id, on: true) }
+                        } else {
+                            confirmingSoftwareFolder = folder
+                        }
+                    } else {
+                        Task { await appState.folderSource?.setIncludeSoftwarePackages(id: folder.id, on: false) }
+                    }
+                }
+            ))
+            .toggleStyle(.switch)
+            .tint(SetupChromeColor.solOrange)
+            .disabled((folder.mode == .settingUp || folder.widening) && folder.preview.scanning)
+            .accessibilityHint(toggleHint)
+            .accessibilityIdentifier(AXID.Settings.Sources.foldersSoftwareToggle)
+
+            Text(activeNote)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if showStaysNote {
+                Text(FolderSourceCopy.softwareStaysNote)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityIdentifier(AXID.Settings.Sources.foldersSoftwareSection)
     }
 
     private func showsCloudSection(_ folder: FolderSummary) -> Bool {
@@ -1224,7 +1342,14 @@ struct FolderSourcePaneView: View {
                 if folder.span != .fromToday && preview.totalItems > 0 {
                     estimateBlock(preview)
                 }
+            }
 
+            if folder.mode == .settingUp && !folder.widening && showsSoftwareSection(folder) {
+                Divider()
+                softwarePackagesBlock(folder, inSetupPreview: true)
+            }
+
+            if !preview.scanning && !preview.scanFailed {
                 Text(FolderSourceCopy.scopeNote)
                     .font(.caption)
                     .foregroundStyle(.secondary)

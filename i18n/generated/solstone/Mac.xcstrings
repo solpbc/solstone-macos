@@ -618,6 +618,94 @@
         }
       }
     },
+    "m6d61636f732e6163636573736962696c6974792e64656c6574656974656d": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ löschen"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "delete %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "eliminar ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "supprimer ⁨%1$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ मिटाएँ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hapus ⁨%1$@⁩"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "elimina ⁨%1$@⁩"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩を削除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ 삭제"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ကို ဖျက်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "excluir ⁨%1$@⁩"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ తొలగించండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลบ ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除 ⁨%1$@⁩"
+          }
+        }
+      }
+    },
     "m6d61636f732e6163636573736962696c6974792e7072697661746577696e646f77736b657074": {
       "localizations": {
         "de": {
@@ -790,94 +878,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Safari、Chrome、Edge 和 Brave 的检查不起作用，所以它们的隐私窗口会进入你的 journal"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6163636573736962696c6974792e64656c6574656974656d": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ löschen"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "delete %1$@"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "eliminar ⁨%1$@⁩"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "supprimer ⁨%1$@⁩"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ मिटाएँ"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "hapus ⁨%1$@⁩"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "elimina ⁨%1$@⁩"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩を削除"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ 삭제"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ ကို ဖျက်"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "excluir ⁨%1$@⁩"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ తొలగించండి"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ลบ ⁨%1$@⁩"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "删除 ⁨%1$@⁩"
           }
         }
       }
@@ -110202,94 +110202,6 @@
         }
       }
     },
-    "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646c61746561667465726e6f6f6e": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "guten Tag"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "good afternoon"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "buenas tardes"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "bonjour"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "शुभ दोपहर"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "selamat sore"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "buon pomeriggio"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "こんにちは"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "안녕하세요"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "နေ့လယ်ခင်း မင်္ဂလာပါ"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "boa tarde"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "శుభ మధ్యాహ్నం"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "สวัสดีตอนบ่าย"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下午好"
-          }
-        }
-      }
-    },
     "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646576656e696e67": {
       "localizations": {
         "de": {
@@ -110374,6 +110286,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "晚上好"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646c61746561667465726e6f6f6e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "guten Tag"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "good afternoon"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "buenas tardes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bonjour"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुभ दोपहर"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "selamat sore"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "buon pomeriggio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "こんにちは"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "안녕하세요"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နေ့လယ်ခင်း မင်္ဂလာပါ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "boa tarde"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "శుభ మధ్యాహ్నం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สวัสดีตอนบ่าย"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下午好"
           }
         }
       }
@@ -142146,6 +142146,886 @@
         }
       }
     },
+    "m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d616374696f6e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring them in"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d626f6479": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d7469746c65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages?"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e736f6674776172652e68656164696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e736f6674776172652e6c6566746f7574": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "software packages left out"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e736f6674776172652e6f66666e6f7465": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e736f6674776172652e6f6e6e6f7465": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e736f6674776172652e73686f77616c6c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show all ⁨%1$@⁩"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e736f6674776172652e73746179736e6f7465": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e736f6674776172652e746f67676c65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bring in software packages"
+          }
+        }
+      }
+    },
     "m6d61636f732e666f6c646572732e7374617973": {
       "localizations": {
         "de": {
@@ -149014,6 +149894,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开 journal 应用"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6a6f75726e616c77696e646f772e6578697466756c6c73637265656e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollbildmodus aus"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "exit full screen"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "salir de pantalla completa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quitter le mode plein écran"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ुल स्‍क्रीन से बाहर निकलें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keluar dari layar penuh"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "disattiva modalità a tutto schermo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フルスクリーンを解除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체 화면 종료"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မျက်နှာပြင်အပြည့်မှ ထွက်ရန်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sair da tela cheia"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పూర్తి స్క్రీన్ నుండి నిష్క్రమించండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ออกจากโหมดเต็มหน้าจอ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出全屏幕"
           }
         }
       }
@@ -196342,94 +197310,6 @@
         }
       }
     },
-    "m6d61636f732e75692e73797374656d61707070726f74656374696f6e6f76657272696465": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Umgehen von Schutzfunktionen für System und Apps"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "System & App Protection Override"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "\"Anular protección del sistema y de las apps\""
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "\"Ignorer les protections du système et des apps\""
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सिस्टम और ऐप सुरक्षा ओवरराइड"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pengabaian Perlindungan Sistem & App"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "\"Ignora protezioni di sistema e app\""
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "システムとアプリの保護の上書き"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "시스템 및 앱 보호 기능 오버라이드"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "System & App Protection Override"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "\"Ignorar Proteção do Sistema e dos Apps\""
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "System & App Protection Override"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "การแทนที่การปกป้องของระบบและแอป"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "系统与App保护覆盖"
-          }
-        }
-      }
-    },
     "m6d61636f732e75692e646576696365636f6e74726f6c616e6464617461": {
       "localizations": {
         "de": {
@@ -201070,6 +201950,94 @@
         }
       }
     },
+    "m6d61636f732e75692e73797374656d61707070726f74656374696f6e6f76657272696465": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umgehen von Schutzfunktionen für System und Apps"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System & App Protection Override"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Anular protección del sistema y de las apps\""
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Ignorer les protections du système et des apps\""
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिस्टम और ऐप सुरक्षा ओवरराइड"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengabaian Perlindungan Sistem & App"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Ignora protezioni di sistema e app\""
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムとアプリの保護の上書き"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 및 앱 보호 기능 오버라이드"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System & App Protection Override"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Ignorar Proteção do Sistema e dos Apps\""
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System & App Protection Override"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแทนที่การปกป้องของระบบและแอป"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统与App保护覆盖"
+          }
+        }
+      }
+    },
     "m6d61636f732e75692e74616b6573696e796f7572746d7578": {
       "localizations": {
         "de": {
@@ -204566,6 +205534,94 @@
         }
       }
     },
+    "m6d61636f732e7569636f70792e616c6c6f7762726f777365727368656c70": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "klicke in den Systemeinstellungen auf +, wähle solstone und dann \"Apps\". füge ⁨%1$@⁩ hinzu und wähle \"Immer\" statt \"Erst fragen\"."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in System Settings, click +, choose solstone, then Choose Apps. add %1$@, and choose Always instead of Ask First."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en Configuración del Sistema, haz clic en +, elige solstone y luego \"Elegir apps\". agrega ⁨%1$@⁩ y elige \"Siempre\" en vez de \"Preguntar primero\"."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dans Réglages Système, clique sur +, choisis solstone, puis \"Choisir des apps\". ajoute ⁨%1$@⁩ et choisis \"Toujours\" au lieu de \"Demander d’abord\"."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिस्टम सेटिंग्ज़ में + पर क्लिक करें, solstone चुनें, फिर \"ऐप्स चुनें\" पर क्लिक करें। ⁨%1$@⁩ जोड़ें और \"पहले पूछें\" की जगह \"हमेशा\" चुनें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "di Pengaturan Sistem, klik +, pilih solstone, lalu \"Pilih App\". tambahkan ⁨%1$@⁩, lalu pilih \"Selalu\", bukan \"Tanya Dulu\"."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Impostazioni di Sistema, fai clic su +, scegli solstone, poi \"Scegli app\". aggiungi ⁨%1$@⁩ e scegli \"Sempre\" invece di \"Chiedi prima\"."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム設定で+をクリックし、solstoneを選んでから、「アプリを選択」をクリックしてください。⁨%1$@⁩を追加し、「最初に尋ねる」ではなく「常に許可」を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 설정에서 + 버튼을 클릭하고 solstone을 선택한 다음 \"앱 선택\"을 클릭하세요. ⁨%1$@⁩ 앱을 추가하고, \"먼저 물어보기\" 대신 \"항상\"을 선택하세요."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Settings တွင် + ကို နှိပ်ပါ။ solstone ကို ရွေးပြီး \"Choose Apps\" ကို နှိပ်ပါ။ ⁨%1$@⁩ ကို ထည့်ပြီး \"Ask First\" အစား \"Always\" ကို ရွေးပါ။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nos Ajustes do Sistema, clique em +, escolha o solstone e depois \"Escolher Apps\". adicione ⁨%1$@⁩ e escolha \"Sempre\" em vez de \"Perguntar Primeiro\"."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Settings లో + నొక్కి, solstone‌ను ఎంచుకుని, తర్వాత \"Choose Apps\" నొక్కండి. ⁨%1$@⁩ జోడించి, \"Ask First\" బదులు \"Always\" ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ในการตั้งค่าระบบ ให้คลิก + เลือก solstone แล้วคลิก \"เลือกแอป\" เพิ่ม ⁨%1$@⁩ แล้วเลือก \"ตลอดเวลา\" แทน \"ถามก่อน\""
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“系统设置”中点按 +，选择 solstone，再点按“选取App”。添加 ⁨%1$@⁩，然后选择“始终”，而不是“先请求许可”。"
+          }
+        }
+      }
+    },
     "m6d61636f732e7569636f70792e616c6c6f776669727374736f736f6c73746f6e6563616e74656c6c7768696368776562736974656177696e646f": {
       "localizations": {
         "de": {
@@ -204650,6 +205706,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "先允许 ⁨%1$@⁩ ，solstone 才能判断窗口显示的是哪个网站。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e7569636f70792e616c6c6f776d6f726562726f777365727368656c70": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "klicke in den Systemeinstellungen neben solstone auf ⓘ, füge ⁨%1$@⁩ bei Bedarf hinzu und wähle \"Immer\" statt \"Erst fragen\"."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in System Settings, click ⓘ beside solstone, add %1$@ if missing, and choose Always instead of Ask First."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en Configuración del Sistema, haz clic en ⓘ junto a solstone, agrega ⁨%1$@⁩ si hace falta y elige \"Siempre\" en vez de \"Preguntar primero\"."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dans Réglages Système, clique sur ⓘ à côté de solstone, ajoute ⁨%1$@⁩ si nécessaire et choisis \"Toujours\" au lieu de \"Demander d’abord\"."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिस्टम सेटिंग्ज़ में solstone के बगल में ⓘ पर क्लिक करें, ज़रूरत हो तो ⁨%1$@⁩ जोड़ें और \"पहले पूछें\" की जगह \"हमेशा\" चुनें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "di Pengaturan Sistem, klik ⓘ di samping solstone, tambahkan ⁨%1$@⁩ jika belum ada, lalu pilih \"Selalu\", bukan \"Tanya Dulu\"."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Impostazioni di Sistema, fai clic su ⓘ accanto a solstone, aggiungi ⁨%1$@⁩ se necessario e scegli \"Sempre\" invece di \"Chiedi prima\"."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム設定で、solstoneの横にあるⓘをクリックし、⁨%1$@⁩がない場合は追加して、「最初に尋ねる」ではなく「常に許可」を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 설정에서 solstone 옆의 ⓘ 버튼을 클릭하고, ⁨%1$@⁩ 앱이 없으면 추가한 다음 \"먼저 물어보기\" 대신 \"항상\"을 선택하세요."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Settings တွင် solstone ဘေးရှိ ⓘ ကို နှိပ်ပါ။ လိုအပ်လျှင် ⁨%1$@⁩ ကို ထည့်ပါ။ \"Ask First\" အစား \"Always\" ကို ရွေးပါ။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nos Ajustes do Sistema, clique em ⓘ ao lado do solstone, adicione ⁨%1$@⁩ se necessário e escolha \"Sempre\" em vez de \"Perguntar Primeiro\"."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Settings లో solstone పక్కన ఉన్న ⓘ నొక్కి, అవసరమైతే ⁨%1$@⁩ జోడించి, \"Ask First\" బదులు \"Always\" ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ในการตั้งค่าระบบ ให้คลิก ⓘ ข้าง solstone เพิ่ม ⁨%1$@⁩ หากยังไม่มี แล้วเลือก \"ตลอดเวลา\" แทน \"ถามก่อน\""
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“系统设置”中点按 solstone 旁边的 ⓘ，如未列出则添加 ⁨%1$@⁩，然后选择“始终”，而不是“先请求许可”。"
           }
         }
       }
@@ -205974,6 +207118,94 @@
         }
       }
     },
+    "m6d61636f732e7569636f70792e7072697661746577696e646f7773756e636865636b6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone kann private Fenster in ⁨%1$@⁩ nicht prüfen, deshalb erreichen sie dein Journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone can't check private windows in %1$@, so they reach your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone no puede revisar las ventanas privadas de ⁨%1$@⁩, así que llegan a tu diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ne peut pas vérifier les fenêtres privées dans ⁨%1$@⁩, elles parviennent donc à ton journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ⁨%1$@⁩ की निजी विंडो की जाँच नहीं कर सकता, इसलिए वे आपके जर्नल तक पहुँचती हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone tidak dapat memeriksa jendela pribadi di ⁨%1$@⁩, jadi jendela itu masuk ke jurnal Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone non può controllare le finestre private di ⁨%1$@⁩, quindi arrivano nel tuo diario."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstoneは⁨%1$@⁩のプライベートウィンドウを確認できないため、それらのウィンドウはジャーナルに入ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone이 ⁨%1$@⁩의 시크릿 창을 확인할 수 없으므로, 그 시크릿 창은 내 저널에 들어갑니다."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone က ⁨%1$@⁩ ရှိ သီးသန့်ဝင်းဒိုးများကို မစစ်ဆေးနိုင်သဖြင့် ၎င်းတို့ ဂျာနယ်ထဲ ရောက်သည်။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩: o solstone não consegue verificar as janelas privadas, então elas chegam ao seu diário."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ⁨%1$@⁩ లోని ప్రైవేట్ విండోలను తనిఖీ చేయలేకపోతోంది, కాబట్టి అవి మీ జర్నల్‌కు చేరతాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ตรวจสอบหน้าต่างส่วนตัวใน ⁨%1$@⁩ ไม่ได้ หน้าต่างเหล่านั้นจึงเข้าสู่ journal ของคุณ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 无法检查 ⁨%1$@⁩ 中的隐私窗口，因此它们会进入你的 journal。"
+          }
+        }
+      }
+    },
     "m6d61636f732e7569636f70792e73616661726969736c6566746f75746f6677686174746865736f6c73746f6e6561707074616b6573696e66726f": {
       "localizations": {
         "de": {
@@ -207058,270 +208290,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "为了检查，solstone 会读取每个 Safari、Chrome、Edge、Brave 和 Firefox 窗口所显示页面的地址，借助 ⁨%1$@⁩，并与这台 mac 上的这份列表比对。除非你关闭浏览器地址，否则该地址会进入活动。在 Firefox 中读取这些地址会开启 Firefox 自己的辅助功能支持，这会多用一点内存，并保持开启直到你退出 Firefox。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e7569636f70792e616c6c6f7762726f777365727368656c70": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "klicke in den Systemeinstellungen auf +, wähle solstone und dann \"Apps\". füge ⁨%1$@⁩ hinzu und wähle \"Immer\" statt \"Erst fragen\"."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in System Settings, click +, choose solstone, then Choose Apps. add %1$@, and choose Always instead of Ask First."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "en Configuración del Sistema, haz clic en +, elige solstone y luego \"Elegir apps\". agrega ⁨%1$@⁩ y elige \"Siempre\" en vez de \"Preguntar primero\"."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dans Réglages Système, clique sur +, choisis solstone, puis \"Choisir des apps\". ajoute ⁨%1$@⁩ et choisis \"Toujours\" au lieu de \"Demander d’abord\"."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सिस्टम सेटिंग्ज़ में + पर क्लिक करें, solstone चुनें, फिर \"ऐप्स चुनें\" पर क्लिक करें। ⁨%1$@⁩ जोड़ें और \"पहले पूछें\" की जगह \"हमेशा\" चुनें।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "di Pengaturan Sistem, klik +, pilih solstone, lalu \"Pilih App\". tambahkan ⁨%1$@⁩, lalu pilih \"Selalu\", bukan \"Tanya Dulu\"."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in Impostazioni di Sistema, fai clic su +, scegli solstone, poi \"Scegli app\". aggiungi ⁨%1$@⁩ e scegli \"Sempre\" invece di \"Chiedi prima\"."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "システム設定で+をクリックし、solstoneを選んでから、「アプリを選択」をクリックしてください。⁨%1$@⁩を追加し、「最初に尋ねる」ではなく「常に許可」を選んでください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "시스템 설정에서 + 버튼을 클릭하고 solstone을 선택한 다음 \"앱 선택\"을 클릭하세요. ⁨%1$@⁩ 앱을 추가하고, \"먼저 물어보기\" 대신 \"항상\"을 선택하세요."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "System Settings တွင် + ကို နှိပ်ပါ။ solstone ကို ရွေးပြီး \"Choose Apps\" ကို နှိပ်ပါ။ ⁨%1$@⁩ ကို ထည့်ပြီး \"Ask First\" အစား \"Always\" ကို ရွေးပါ။"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "nos Ajustes do Sistema, clique em +, escolha o solstone e depois \"Escolher Apps\". adicione ⁨%1$@⁩ e escolha \"Sempre\" em vez de \"Perguntar Primeiro\"."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "System Settings లో + నొక్కి, solstone‌ను ఎంచుకుని, తర్వాత \"Choose Apps\" నొక్కండి. ⁨%1$@⁩ జోడించి, \"Ask First\" బదులు \"Always\" ఎంచుకోండి."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ในการตั้งค่าระบบ ให้คลิก + เลือก solstone แล้วคลิก \"เลือกแอป\" เพิ่ม ⁨%1$@⁩ แล้วเลือก \"ตลอดเวลา\" แทน \"ถามก่อน\""
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在“系统设置”中点按 +，选择 solstone，再点按“选取App”。添加 ⁨%1$@⁩，然后选择“始终”，而不是“先请求许可”。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e7569636f70792e616c6c6f776d6f726562726f777365727368656c70": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "klicke in den Systemeinstellungen neben solstone auf ⓘ, füge ⁨%1$@⁩ bei Bedarf hinzu und wähle \"Immer\" statt \"Erst fragen\"."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in System Settings, click ⓘ beside solstone, add %1$@ if missing, and choose Always instead of Ask First."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "en Configuración del Sistema, haz clic en ⓘ junto a solstone, agrega ⁨%1$@⁩ si hace falta y elige \"Siempre\" en vez de \"Preguntar primero\"."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dans Réglages Système, clique sur ⓘ à côté de solstone, ajoute ⁨%1$@⁩ si nécessaire et choisis \"Toujours\" au lieu de \"Demander d’abord\"."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सिस्टम सेटिंग्ज़ में solstone के बगल में ⓘ पर क्लिक करें, ज़रूरत हो तो ⁨%1$@⁩ जोड़ें और \"पहले पूछें\" की जगह \"हमेशा\" चुनें।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "di Pengaturan Sistem, klik ⓘ di samping solstone, tambahkan ⁨%1$@⁩ jika belum ada, lalu pilih \"Selalu\", bukan \"Tanya Dulu\"."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in Impostazioni di Sistema, fai clic su ⓘ accanto a solstone, aggiungi ⁨%1$@⁩ se necessario e scegli \"Sempre\" invece di \"Chiedi prima\"."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "システム設定で、solstoneの横にあるⓘをクリックし、⁨%1$@⁩がない場合は追加して、「最初に尋ねる」ではなく「常に許可」を選んでください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "시스템 설정에서 solstone 옆의 ⓘ 버튼을 클릭하고, ⁨%1$@⁩ 앱이 없으면 추가한 다음 \"먼저 물어보기\" 대신 \"항상\"을 선택하세요."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "System Settings တွင် solstone ဘေးရှိ ⓘ ကို နှိပ်ပါ။ လိုအပ်လျှင် ⁨%1$@⁩ ကို ထည့်ပါ။ \"Ask First\" အစား \"Always\" ကို ရွေးပါ။"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "nos Ajustes do Sistema, clique em ⓘ ao lado do solstone, adicione ⁨%1$@⁩ se necessário e escolha \"Sempre\" em vez de \"Perguntar Primeiro\"."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "System Settings లో solstone పక్కన ఉన్న ⓘ నొక్కి, అవసరమైతే ⁨%1$@⁩ జోడించి, \"Ask First\" బదులు \"Always\" ఎంచుకోండి."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ในการตั้งค่าระบบ ให้คลิก ⓘ ข้าง solstone เพิ่ม ⁨%1$@⁩ หากยังไม่มี แล้วเลือก \"ตลอดเวลา\" แทน \"ถามก่อน\""
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在“系统设置”中点按 solstone 旁边的 ⓘ，如未列出则添加 ⁨%1$@⁩，然后选择“始终”，而不是“先请求许可”。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e7569636f70792e7072697661746577696e646f7773756e636865636b6564": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstone kann private Fenster in ⁨%1$@⁩ nicht prüfen, deshalb erreichen sie dein Journal."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstone can't check private windows in %1$@, so they reach your journal."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstone no puede revisar las ventanas privadas de ⁨%1$@⁩, así que llegan a tu diario."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstone ne peut pas vérifier les fenêtres privées dans ⁨%1$@⁩, elles parviennent donc à ton journal."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstone ⁨%1$@⁩ की निजी विंडो की जाँच नहीं कर सकता, इसलिए वे आपके जर्नल तक पहुँचती हैं।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstone tidak dapat memeriksa jendela pribadi di ⁨%1$@⁩, jadi jendela itu masuk ke jurnal Anda."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstone non può controllare le finestre private di ⁨%1$@⁩, quindi arrivano nel tuo diario."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstoneは⁨%1$@⁩のプライベートウィンドウを確認できないため、それらのウィンドウはジャーナルに入ります。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstone이 ⁨%1$@⁩의 시크릿 창을 확인할 수 없으므로, 그 시크릿 창은 내 저널에 들어갑니다."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstone က ⁨%1$@⁩ ရှိ သီးသန့်ဝင်းဒိုးများကို မစစ်ဆေးနိုင်သဖြင့် ၎င်းတို့ ဂျာနယ်ထဲ ရောက်သည်။"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩: o solstone não consegue verificar as janelas privadas, então elas chegam ao seu diário."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstone ⁨%1$@⁩ లోని ప్రైవేట్ విండోలను తనిఖీ చేయలేకపోతోంది, కాబట్టి అవి మీ జర్నల్‌కు చేరతాయి."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstone ตรวจสอบหน้าต่างส่วนตัวใน ⁨%1$@⁩ ไม่ได้ หน้าต่างเหล่านั้นจึงเข้าสู่ journal ของคุณ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "solstone 无法检查 ⁨%1$@⁩ 中的隐私窗口，因此它们会进入你的 journal。"
           }
         }
       }
@@ -210578,94 +211546,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "目前连不上你的 journal。重新连接即可打开这张卡片。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6a6f75726e616c77696e646f772e6578697466756c6c73637265656e": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vollbildmodus aus"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "exit full screen"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "salir de pantalla completa"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "quitter le mode plein écran"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "फ़ुल स्‍क्रीन से बाहर निकलें"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "keluar dari layar penuh"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "disattiva modalità a tutto schermo"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "フルスクリーンを解除"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "전체 화면 종료"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "မျက်နှာပြင်အပြည့်မှ ထွက်ရန်"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "sair da tela cheia"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "పూర్తి స్క్రీన్ నుండి నిష్క్రమించండి"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ออกจากโหมดเต็มหน้าจอ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "退出全屏幕"
           }
         }
       }

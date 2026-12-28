@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- folders you add now leave software packages (toolkits, code libraries and build output) out by default. the setup preview and each folder's page list what was left out, with a switch to bring them in. on folders you've already turned on, anything in your journal stays there.
 - if you use the solstone app on your mac in another language, the screenshots progress count on home will use the right singular or plural form once a later update brings its new translations. until then, that line shows in English.
 
 ## [2.0.111] - 2026-12-28

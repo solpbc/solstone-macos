@@ -1,0 +1,16 @@
+{
+  "description": "Its own line under the off note, on a folder that may have sent files before. Match the same sentence in the note under \"what comes in\".",
+  "context": "Folder source, setup preview and folder page. \"Software packages\" here means folders of code that a tool or another developer made, such as an SDK or node_modules. It does not mean installer files such as .deb, .pkg or .msi.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 100,
+  "source_revision": "77f51f52cf350c0125f7de532b593ed11daba2f8ec8d3b7bfd757b2186f534ce",
+  "risk": "routine",
+  "auto_merge": true
+}

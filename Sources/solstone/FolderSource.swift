@@ -271,6 +271,24 @@ final class FolderSource {
         }
     }
 
+    func setIncludeSoftwarePackages(id: String, on: Bool) async {
+        let changed = await engine.look.choose { await engine.setIncludeSoftwarePackages(id: id, on: on) }
+        await publishSnapshot()
+        guard changed, let summary = snapshot.folders.first(where: { $0.id == id }) else { return }
+        if summary.mode == .settingUp {
+            await refreshPreview(id: id)
+        } else if summary.mode == .on || summary.mode == .paused {
+            let skip = cloudFileSetAside[id].map { Set($0.keys) } ?? []
+            let outcome = await engine.scanFolder(id: id, now: now(), cloudSkipPaths: skip)
+            recordFailedCloudArrivals(outcome.failedCloudArrivals, at: now())
+            await publishSnapshot()
+            if snapshot.folders.first(where: { $0.id == id })?.widening == true {
+                await refreshPreview(id: id)
+            }
+            nudge()
+        }
+    }
+
     func setFacet(id: String, facet: String?) async {
         let changed = await engine.look.choose { await engine.updateFacet(id: id, facet: facet) }
         await publishSnapshot()
@@ -1020,6 +1038,23 @@ private struct MacFolderPhotoTransportAdapter: FolderPhotoSyncTransport {
     }
 }
 
+private final class PhotoUncoveredPrefixBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value: [String]?
+
+    func set(_ prefixes: [String]) {
+        lock.withLock { value = prefixes }
+    }
+
+    func take() -> [String]? {
+        lock.withLock {
+            let out = value
+            value = nil
+            return out
+        }
+    }
+}
+
 /// Thin macOS host binding bridging `FolderSource` + `FolderSourceEngine` + `FolderSystemReading`
 /// to `FolderPhotoSyncHost` with live epoch/folder checks at every effect and commit.
 private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable {
@@ -1030,6 +1065,7 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
     let spec: FolderSourceEngine.ActivePhotoFolderSpec
     let generation: UInt64
     let counters: FolderPhotoIOCounters
+    let uncoveredBox = PhotoUncoveredPrefixBox()
 
     func livePolicy() async -> FolderPhotoLivePolicy? {
         guard let source else { return nil }
@@ -1053,7 +1089,8 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
             state,
             folderID: spec.id,
             expectedEpoch: spec.stateEpoch,
-            status: status
+            status: status,
+            uncoveredSoftwarePrefixes: uncoveredBox.take()
         )
     }
 
@@ -1061,6 +1098,7 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
         let reader = self.reader
         let supported = self.supported
         let spec = self.spec
+        let uncoveredBox = self.uncoveredBox
         let edge = FolderPhotoEdgeMac(
             reader: reader,
             rootPath: spec.path,
@@ -1068,8 +1106,21 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
             counters: counters
         )
         return await Task.detached(priority: .utility) { () -> FolderPhotoWalkProbeOutcome? in
-            let walk = reader.walk(rootPath: spec.path, bookmark: spec.bookmark)
+            var walk = reader.walk(
+                rootPath: spec.path,
+                bookmark: spec.bookmark,
+                includeSoftwarePackages: spec.includeSoftwarePackages
+            )
             guard walk.status == .ok, !walk.packagePrefixes.contains("") else { return nil }
+            var keptPreserved: [String] = []
+            if !spec.includeSoftwarePackages && !spec.preservedExcludedPackages.isEmpty && !walk.unreachablePrefixes.isEmpty {
+                keptPreserved = spec.preservedExcludedPackages.filter { prefix in
+                    walk.unreachablePrefixes.contains { FolderSoftwarePackages.prefixesOverlapCI(prefix, $0) }
+                }
+                if !keptPreserved.isEmpty {
+                    walk.files.removeAll { FolderSoftwarePackages.pathUnderPrefixesCI($0.relativePath, prefixes: keptPreserved) }
+                }
+            }
             let allWalked = walk.files.map(\.photoListing)
             let photoFiles: [FolderPhotoWalkedFile] = walk.files.compactMap { file -> FolderPhotoWalkedFile? in
                 let ext = file.fileExtension.lowercased()
@@ -1082,7 +1133,52 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
                 return file.photoListing
             }
             var working = state
+            var retiredPhotoStateChanged = false
+            if !spec.includeSoftwarePackages {
+                let photoRetire = FolderSoftwarePackages.mergePackagePrefixesCI(walk.retirePackages + keptPreserved)
+                if FolderSourceEngine.retireSoftwarePhotos(in: &working, prefixes: photoRetire) {
+                    retiredPhotoStateChanged = true
+                }
+            }
             if spec.photoInventoryOwed { working.reconcileHeldOut(walk, inventory: true) }
+
+            let uncovered = spec.photoUncoveredSoftwarePrefixes
+            let pendingHistoricalRange =
+                (working.pendingRange != nil && working.pendingRange != .newOnly)
+                || (working.pendingWidenRange != nil && working.pendingWidenRange != .newOnly)
+            let awaitingInitialSetupScan =
+                !working.scanCompleted && !working.bootstrapZeroScanPending && working.pendingInitialRange == nil
+            let awaitingJournalRangeChoice =
+                spec.photoAwaitingInitialRange
+                || working.lastStatus?.substate == "choose"
+                || working.lastStatus?.substate == "awaiting_range"
+            let hasHistory = working.olderPhotoHistoryScanRequested
+                || spec.photoHistoryOptedIn
+                || (working.lastStatus?.isPhotoHistoryOptedIn ?? false)
+                || pendingHistoricalRange
+                || awaitingInitialSetupScan
+                || awaitingJournalRangeChoice
+            let existingCandidateIDs = Set(working.items.keys)
+            var uncoveredStateChanged = false
+
+            if !uncovered.isEmpty && !hasHistory {
+                let existingItemPaths = Set(working.items.values.map(\.relPath))
+                var existingExcluded = Set(working.preOptInExcluded.map(\.relPath))
+                for file in photoFiles where FolderSoftwarePackages.pathUnderPrefixesCI(file.relativePath, prefixes: uncovered) {
+                    if !existingItemPaths.contains(file.relativePath) && existingExcluded.insert(file.relativePath).inserted {
+                        working.preOptInExcluded.append(FolderPhotoPreOptInEntry(file))
+                        uncoveredStateChanged = true
+                    }
+                }
+                for deferredPath in walk.deferredPaths.sorted()
+                where FolderSoftwarePackages.pathUnderPrefixesCI(deferredPath, prefixes: uncovered) {
+                    if !existingItemPaths.contains(deferredPath) && existingExcluded.insert(deferredPath).inserted {
+                        working.preOptInExcluded.append(FolderPhotoPreOptInEntry(relPath: deferredPath))
+                        uncoveredStateChanged = true
+                    }
+                }
+            }
+
             let probes = working.planMetadataProbes(
                 allWalkedFiles: allWalked,
                 photoFiles: photoFiles,
@@ -1103,14 +1199,90 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
             let downed = walk.unreachablePrefixes + Array(walk.deferredPaths)
             // A folder this app isn't allowed into can't hold up a scan of older photos the owner asked for.
             let isWhole = walk.complete || ((state.olderPhotoHistoryScanRequested || !state.scanCompleted) && walk.isWholeButForDeniedDirs)
-            let changed = working.applyWalkAndProbes(
+            let preExistingExcludedPaths = Set(working.preOptInExcluded.map(\.relPath))
+            var changed = working.applyWalkAndProbes(
                 allWalkedFiles: allWalked,
                 photoFiles: photoFiles,
                 probeResults: results,
                 completeListing: isWhole,
                 downedSubmounts: downed,
                 mountedDirectories: walk.complete ? walk.mountedDirectories : nil
-            ) || working.preOptInExcluded != state.preOptInExcluded
+            ) || working.preOptInExcluded != state.preOptInExcluded || uncoveredStateChanged || retiredPhotoStateChanged
+
+            if !uncovered.isEmpty {
+                let remaining: [String]
+                if !hasHistory {
+                    remaining = uncovered.filter { prefix in
+                        walk.unreachablePrefixes.contains { FolderSoftwarePackages.prefixesOverlapCI(prefix, $0) }
+                    }
+                    if remaining.isEmpty
+                        && (!working.needsFullScan || working.bootstrapZeroScanPending)
+                        && working.needsWalkBeforeFullScan
+                    {
+                        working.needsWalkBeforeFullScan = false
+                        changed = true
+                    }
+                } else {
+                    // When history is opted in (including `olderPhotoHistoryScanRequested`), a transient
+                    // `.unavailable` probe inside an uncovered package must stay retryable instead of being
+                    // moved into `preOptInExcluded` by `applyWalkAndProbes`.
+                    let beforeRestore = working.preOptInExcluded.count
+                    working.preOptInExcluded.removeAll { entry in
+                        !preExistingExcludedPaths.contains(entry.relPath)
+                            && FolderSoftwarePackages.pathUnderPrefixesCI(entry.relPath, prefixes: uncovered)
+                    }
+                    if working.preOptInExcluded.count != beforeRestore {
+                        changed = true
+                    }
+                    let completedProbePaths = Set(results.compactMap { res -> String? in
+                        if case .unavailable = res.outcome { return nil }
+                        return res.relativePath
+                    })
+                    let pendingProbePaths = Set(probes.map(\.relativePath)).subtracting(completedProbePaths)
+                    let anyBlockedOrPending = uncovered.contains { prefix in
+                        walk.unreachablePrefixes.contains { FolderSoftwarePackages.prefixesOverlapCI(prefix, $0) }
+                            || pendingProbePaths.contains { FolderSoftwarePackages.pathInPrefixCI($0, prefix: prefix) }
+                    }
+                    if anyBlockedOrPending {
+                        // Keep the entire uncovered set atomic and defer `needsFullScan = true` until
+                        // every uncovered prefix finishes probing with zero blocked directories. That
+                        // way flipping OFF between passes retires every already-probed prefix cleanly
+                        // and never leaves `needsWalkBeforeFullScan` wedged by a partial `needsFullScan`.
+                        remaining = uncovered
+                        if !working.needsWalkBeforeFullScan {
+                            working.needsWalkBeforeFullScan = true
+                            changed = true
+                        }
+                    } else {
+                        remaining = []
+                        let uncoveredAnyPhoto = working.items.values.contains { item in
+                            FolderSoftwarePackages.pathUnderPrefixesCI(item.relPath, prefixes: uncovered)
+                                && (!existingCandidateIDs.contains(item.candidateID) || item.syncedRevision == nil)
+                        }
+                        if uncoveredAnyPhoto && !working.needsFullScan {
+                            working.needsFullScan = true
+                            changed = true
+                        }
+                        if working.needsWalkBeforeFullScan
+                            && (isWhole
+                                || !state.needsFullScan
+                                || (working.scanCompleted
+                                    && !working.olderPhotoHistoryScanRequested
+                                    && working.pendingRange == nil
+                                    && working.pendingWidenRange == nil
+                                    && !working.pendingActivate))
+                        {
+                            working.needsWalkBeforeFullScan = false
+                            changed = true
+                        }
+                    }
+                }
+                if remaining != uncovered {
+                    uncoveredBox.set(remaining)
+                    changed = true
+                }
+            }
+
             return FolderPhotoWalkProbeOutcome(state: working, completeListing: walk.complete, changed: changed)
         }.value
     }

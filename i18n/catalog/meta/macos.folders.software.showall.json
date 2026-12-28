@@ -1,0 +1,21 @@
+{
+  "description": "Text button that opens the full list of left-out folder paths. count is the total, already formatted, and always 5 or more.",
+  "context": "Folder source, setup preview and folder page. \"Software packages\" here means folders of code that a tool or another developer made, such as an SDK or node_modules. It does not mean installer files such as .deb, .pkg or .msi.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "1409aface503b7152a33e84a4c2a499e28f4e21bebdf672adbe62c0b9b4e6a0f",
+  "risk": "routine",
+  "auto_merge": true
+}

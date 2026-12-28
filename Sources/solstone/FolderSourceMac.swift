@@ -53,6 +53,12 @@ struct FolderWalkResult: Equatable, Sendable {
     /// atomic document/app packages (e.g. `.pages`, `.key`, `.rtfd`). Previously tracked internal
     /// parts under these prefixes are retired locally without emitting journal removals.
     var packagePrefixes: [String] = []
+    /// Owner-visible relative paths of non-empty software packages left out during this walk.
+    var excludedPackages: [String] = []
+    /// Silent software caches (`__pycache__`) and empty excluded packages left out during this walk.
+    var silentExcludedPackages: [String] = []
+    /// Merged union of `excludedPackages` and `silentExcludedPackages` retired without `"removed"`.
+    var retirePackages: [String] = []
     var unreadableDirs: Int = 0
     /// How many of `unreachablePrefixes` this app isn't allowed into.
     var deniedDirs: Int = 0
@@ -98,6 +104,7 @@ protocol FolderSystemReading: Sendable {
     func isPackageDirectory(path: String, bookmark: Data?) -> Bool
     func cloudProvider(for path: String) -> FolderCloudProvider
     func walk(rootPath: String, bookmark: Data?) -> FolderWalkResult
+    func walk(rootPath: String, bookmark: Data?, includeSoftwarePackages: Bool) -> FolderWalkResult
     func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe?
     func readMetadata(path: String, canonicalRoot: String, isImage: Bool) -> (isScreenshot: Bool, platform: FolderPlatformMetadata?)
     func canOpen(path: String, canonicalRoot: String) -> Bool
@@ -154,6 +161,10 @@ extension FolderSystemReading {
 
     func cloudProvider(for path: String) -> FolderCloudProvider {
         isThirdPartyStoragePath(path) ? .thirdPartyStorage : .none
+    }
+
+    func walk(rootPath: String, bookmark: Data?, includeSoftwarePackages: Bool) -> FolderWalkResult {
+        walk(rootPath: rootPath, bookmark: bookmark)
     }
 
     func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe? {
@@ -321,20 +332,39 @@ enum FolderStagedFileResult: Equatable, Sendable {
 
 /// Live macOS filesystem & metadata reader built directly on `FolderSyncFiles`.
 struct FolderSourceMacReader: FolderSystemReading {
+    typealias ClassifyImmediateDir = @Sendable (String, [String], [String], [String], [String]) throws -> FolderImmediateDirClass
+    typealias DetectTreePackages = @Sendable ([String], [String]) throws -> [FolderPackageHit]
+
     var glowPrivacy: GlowPrivacy? = nil
     let markCache: ScreenshotMarkCache
     let now: @Sendable () -> Date
+    let classifyDir: ClassifyImmediateDir
+    let detectTree: DetectTreePackages
     static let whereFromsAttribute = "com.apple.metadata:kMDItemWhereFroms"
     static let quarantineAttribute = "com.apple.quarantine"
 
     init(
         glowPrivacy: GlowPrivacy? = nil,
         markCache: ScreenshotMarkCache = ScreenshotMarkCache(),
-        now: @escaping @Sendable () -> Date = Date.init
+        now: @escaping @Sendable () -> Date = Date.init,
+        classifyDir: @escaping ClassifyImmediateDir = { dirName, childDirs, childFiles, siblingDirs, siblingFiles in
+            try FolderSoftwarePackages.classifyImmediateDir(
+                dirName: dirName,
+                childDirs: childDirs,
+                childFiles: childFiles,
+                siblingDirs: siblingDirs,
+                siblingFiles: siblingFiles
+            )
+        },
+        detectTree: @escaping DetectTreePackages = { filePaths, emptyDirs in
+            try FolderSoftwarePackages.detectTreePackages(filePaths: filePaths, emptyDirs: emptyDirs)
+        }
     ) {
         self.glowPrivacy = glowPrivacy
         self.markCache = markCache
         self.now = now
+        self.classifyDir = classifyDir
+        self.detectTree = detectTree
     }
 
     private struct DirIdentity: Hashable {
@@ -391,11 +421,23 @@ struct FolderSourceMacReader: FolderSystemReading {
     }
 
     func walk(rootPath: String, bookmark: Data?) -> FolderWalkResult {
+        walk(rootPath: rootPath, bookmark: bookmark, includeSoftwarePackages: false)
+    }
+
+    func walk(rootPath: String, bookmark: Data?, includeSoftwarePackages: Bool) -> FolderWalkResult {
         let resolvedURL = Self.resolveAccessURL(path: rootPath, bookmark: bookmark)
         let effectivePath = resolvedURL.path
         return FolderSyncFiles.withAccess(to: resolvedURL) {
             FolderSyncFiles.withoutMaterialization {
-                Self.walkUnlocked(rootPath: effectivePath, privacy: glowPrivacy, markCache: markCache, now: now())
+                Self.walkUnlocked(
+                    rootPath: effectivePath,
+                    privacy: glowPrivacy,
+                    markCache: markCache,
+                    now: now(),
+                    includeSoftwarePackages: includeSoftwarePackages,
+                    classifyDir: classifyDir,
+                    detectTree: detectTree
+                )
             } ?? FolderWalkResult(status: .unreadable, complete: false)
         }
     }
@@ -404,7 +446,10 @@ struct FolderSourceMacReader: FolderSystemReading {
         rootPath: String,
         privacy: GlowPrivacy?,
         markCache: ScreenshotMarkCache,
-        now: Date
+        now: Date,
+        includeSoftwarePackages: Bool,
+        classifyDir: ClassifyImmediateDir,
+        detectTree: DetectTreePackages
     ) -> FolderWalkResult {
         var rootStat = stat()
         guard stat(rootPath, &rootStat) == 0 else {
@@ -442,12 +487,36 @@ struct FolderSourceMacReader: FolderSystemReading {
             return FolderWalkResult(status: .ok, complete: true, files: [], packagePrefixes: [""])
         }
 
+        struct BufferedFile {
+            var file: FolderScannedFile
+            var info: stat
+            var isDataless: Bool
+        }
+        struct ChildDirCandidate {
+            var name: String
+            var relPath: String
+            var dirPath: String
+            var identity: DirIdentity
+        }
+
         var result = FolderWalkResult(status: .ok, complete: true)
         var photoVolumes = FolderPhotoVolumes(rootDevice: canonicalStat.st_dev)
-        var fileStats: [(info: stat, isDataless: Bool)] = []
+        var bufferedFiles: [BufferedFile] = []
+        var emptyDirs: [String] = []
+        var phaseAShown: [String] = []
+        var phaseASilent: [String] = []
+        var detectorFailed = false
         var visitedDirs: Set<DirIdentity> = [DirIdentity(dev: canonicalStat.st_dev, ino: canonicalStat.st_ino)]
 
-        func descend(dirPath: String, relPrefix: String) {
+        // Stage 1: metadata-only directory traversal + Phase A pruning (zero file opens).
+        func descend(
+            dirPath: String,
+            relPrefix: String,
+            dirName: String,
+            siblingDirs: [String],
+            siblingFiles: [String]
+        ) {
+            if detectorFailed { return }
             var children: [FolderSyncFile] = []
             let listing = Self.listDirectory(dirPath) { entry in
                 children.append(entry)
@@ -486,25 +555,36 @@ struct FolderSourceMacReader: FolderSystemReading {
 
             children.sort { $0.name < $1.name }
 
+            var childDirs: [String] = []
+            var childFiles: [String] = []
+            var dirCandidates: [ChildDirCandidate] = []
+            var dirBufferedFiles: [BufferedFile] = []
+            var dirDeferred: [String] = []
+            var dirSkipped: [String] = []
+            var dirPackages: [String] = []
+
             for entry in children {
                 let relPath = relPrefix.isEmpty ? entry.name : "\(relPrefix)/\(entry.name)"
 
                 // Legacy iCloud stub (`.foo.icloud`) stands for `foo` without hydrating it.
                 if let stubTarget = entry.cloudStubTarget {
                     let targetRel = relPrefix.isEmpty ? stubTarget : "\(relPrefix)/\(stubTarget)"
-                    result.deferredPaths.insert(targetRel)
+                    dirDeferred.append(targetRel)
+                    if !FolderSourceClassify.isJunkEntry(stubTarget) {
+                        childFiles.append(stubTarget)
+                    }
                     continue
                 }
 
                 // Skip dotfiles, hidden macOS items, and OS/editor junk.
                 if entry.isHidden || FolderSourceClassify.isJunkEntry(entry.name) {
-                    if entry.isHidden && !entry.name.hasPrefix(".") { result.skippedPaths.insert(relPath) }
+                    if entry.isHidden && !entry.name.hasPrefix(".") { dirSkipped.append(relPath) }
                     continue
                 }
 
                 // In-progress downloads (including Safari `.download` packages) wait until finished.
                 if FolderSourceClassify.isPartialDownload(entry.name) {
-                    result.deferredPaths.insert(relPath)
+                    dirDeferred.append(relPath)
                     continue
                 }
 
@@ -517,70 +597,185 @@ struct FolderSourceMacReader: FolderSystemReading {
                     }
                     var targetInfo = stat()
                     guard lstat(resolved, &targetInfo) == 0 else { continue }
-                    // Check target type before the dataless flag so dataless dirs are walked
-                    // and dataless files are returned as placeholders.
                     let targetMode = targetInfo.st_mode & S_IFMT
                     if targetMode == S_IFDIR {
                         if Self.isPackageDirectory(resolved) {
-                            result.packagePrefixes.append(relPath)
+                            dirPackages.append(relPath)
                             continue
                         }
-                        let identity = DirIdentity(dev: targetInfo.st_dev, ino: targetInfo.st_ino)
-                        if visitedDirs.insert(identity).inserted {
-                            photoVolumes.directory(relPath, device: identity.dev)
-                            descend(dirPath: resolved, relPrefix: relPath)
-                        }
+                        childDirs.append(entry.name)
+                        dirCandidates.append(ChildDirCandidate(
+                            name: entry.name,
+                            relPath: relPath,
+                            dirPath: resolved,
+                            identity: DirIdentity(dev: targetInfo.st_dev, ino: targetInfo.st_ino)
+                        ))
                     } else if targetMode == S_IFREG {
                         guard FolderSourceClassify.isValidRelativePath(relPath) else { continue }
                         let targetDataless = FolderSyncFile.isDataless(flags: targetInfo.st_flags)
-                        result.files.append(makeScannedFile(
-                            relPath: relPath,
-                            absPath: resolved,
+                        childFiles.append(entry.name)
+                        dirBufferedFiles.append(BufferedFile(
+                            file: makeScannedFile(
+                                relPath: relPath,
+                                absPath: resolved,
+                                info: targetInfo,
+                                isSymlink: true,
+                                isPlaceholder: targetDataless
+                            ),
                             info: targetInfo,
-                            isSymlink: true,
-                            isPlaceholder: targetDataless
+                            isDataless: targetDataless
                         ))
-                        fileStats.append((info: targetInfo, isDataless: targetDataless))
                     }
                     continue
                 }
 
                 if entry.isDirectory {
-                    // Packages (Pages, Keynote, Numbers, RTFD, app bundles) are single documents to
-                    // the owner, not folders of parts. Enclosing directories are already verified
-                    // non-packages during recursion, so only the child itself needs checking.
                     if Self.isDirectPackageDirectory(entry.path, name: entry.name) {
-                        result.packagePrefixes.append(relPath)
+                        dirPackages.append(relPath)
                         continue
                     }
-                    // Type before dataless: a cloud subfolder not yet listed on this Mac is dataless
-                    // too, and `listDirectory` lists its names in a scoped materialization window
-                    // without downloading any regular file contents.
-                    let identity = DirIdentity(dev: entry.info.st_dev, ino: entry.info.st_ino)
-                    if visitedDirs.insert(identity).inserted {
-                        photoVolumes.directory(relPath, device: identity.dev)
-                        descend(dirPath: entry.path, relPrefix: relPath)
-                    }
+                    childDirs.append(entry.name)
+                    dirCandidates.append(ChildDirCandidate(
+                        name: entry.name,
+                        relPath: relPath,
+                        dirPath: entry.path,
+                        identity: DirIdentity(dev: entry.info.st_dev, ino: entry.info.st_ino)
+                    ))
                     continue
                 }
 
                 if entry.isRegular {
                     guard FolderSourceClassify.isValidRelativePath(relPath) else { continue }
-                    // Dataless files are returned with their real metadata and never opened here.
-                    result.files.append(makeScannedFile(
-                        relPath: relPath,
-                        absPath: entry.path,
+                    childFiles.append(entry.name)
+                    dirBufferedFiles.append(BufferedFile(
+                        file: makeScannedFile(
+                            relPath: relPath,
+                            absPath: entry.path,
+                            info: entry.info,
+                            isSymlink: false,
+                            isPlaceholder: entry.isDataless
+                        ),
                         info: entry.info,
-                        isSymlink: false,
-                        isPlaceholder: entry.isDataless
+                        isDataless: entry.isDataless
                     ))
-                    fileStats.append((info: entry.info, isDataless: entry.isDataless))
+                }
+            }
+
+            if !includeSoftwarePackages && !relPrefix.isEmpty {
+                do {
+                    let cls = try classifyDir(
+                        dirName,
+                        childDirs,
+                        childFiles,
+                        siblingDirs,
+                        siblingFiles
+                    )
+                    switch cls {
+                    case .keep:
+                        break
+                    case .silentCache, .excludeEmptyPackage:
+                        phaseASilent.append(relPrefix)
+                        return
+                    case .excludePackage:
+                        phaseAShown.append(relPrefix)
+                        return
+                    }
+                } catch {
+                    detectorFailed = true
+                    result.status = .unreadable
+                    result.complete = false
+                    return
+                }
+            }
+
+            result.deferredPaths.formUnion(dirDeferred)
+            result.skippedPaths.formUnion(dirSkipped)
+            result.packagePrefixes.append(contentsOf: dirPackages)
+            bufferedFiles.append(contentsOf: dirBufferedFiles)
+
+            if !relPrefix.isEmpty
+                && childDirs.isEmpty
+                && childFiles.isEmpty
+                && dirDeferred.isEmpty
+                && dirPackages.isEmpty {
+                emptyDirs.append(relPrefix)
+            }
+
+            for child in dirCandidates {
+                if detectorFailed { return }
+                if !includeSoftwarePackages && FolderSoftwarePackages.isSilentCacheDirName(child.name) {
+                    phaseASilent.append(child.relPath)
+                    continue
+                }
+                if visitedDirs.insert(child.identity).inserted {
+                    photoVolumes.directory(child.relPath, device: child.identity.dev)
+                    descend(
+                        dirPath: child.dirPath,
+                        relPrefix: child.relPath,
+                        dirName: child.name,
+                        siblingDirs: childDirs,
+                        siblingFiles: childFiles
+                    )
                 }
             }
         }
 
-        descend(dirPath: canonicalRoot, relPrefix: "")
-        result.mountedDirectories = photoVolumes.mounts
+        descend(dirPath: canonicalRoot, relPrefix: "", dirName: "", siblingDirs: [], siblingFiles: [])
+        if detectorFailed || result.status != .ok {
+            return FolderWalkResult(status: result.status == .ok ? .unreadable : result.status, complete: false)
+        }
+
+        // Stage 2: Phase B tree detection & filtering before any mark/content probe.
+        if !includeSoftwarePackages {
+            let phaseBHits: [FolderPackageHit]
+            do {
+                phaseBHits = try detectTree(
+                    bufferedFiles.map(\.file.relativePath),
+                    emptyDirs
+                )
+            } catch {
+                return FolderWalkResult(status: .unreadable, complete: false)
+            }
+
+            var phaseBShown: [String] = []
+            var phaseBSilent: [String] = []
+            for hit in phaseBHits {
+                if result.unreachablePrefixes.contains(where: { FolderSoftwarePackages.prefixesOverlapCI(hit.relPath, $0) }) {
+                    continue
+                }
+                if hit.silent || hit.empty {
+                    phaseBSilent.append(hit.relPath)
+                } else {
+                    phaseBShown.append(hit.relPath)
+                }
+            }
+
+            let excluded = FolderSoftwarePackages.mergePackagePrefixesCI(phaseAShown + phaseBShown)
+            let silent = FolderSoftwarePackages.mergePackagePrefixesCI(phaseASilent + phaseBSilent)
+                .filter { !FolderSoftwarePackages.pathUnderPrefixesCI($0, prefixes: excluded) }
+            let retire = FolderSoftwarePackages.mergePackagePrefixesCI(excluded + silent)
+            result.excludedPackages = excluded
+            result.silentExcludedPackages = silent
+            result.retirePackages = retire
+
+            if !retire.isEmpty {
+                bufferedFiles.removeAll { FolderSoftwarePackages.pathUnderPrefixesCI($0.file.relativePath, prefixes: retire) }
+                result.deferredPaths = result.deferredPaths.filter { !FolderSoftwarePackages.pathUnderPrefixesCI($0, prefixes: retire) }
+                result.skippedPaths = result.skippedPaths.filter { !FolderSoftwarePackages.pathUnderPrefixesCI($0, prefixes: retire) }
+                result.packagePrefixes.removeAll { !$0.isEmpty && FolderSoftwarePackages.pathUnderPrefixesCI($0, prefixes: retire) }
+            }
+        }
+
+        // Stage 3: post-filter volume attribution and Glow mark probes on surviving non-package files only.
+        if result.retirePackages.isEmpty {
+            result.mountedDirectories = photoVolumes.mounts
+        } else {
+            result.mountedDirectories = photoVolumes.mounts.filter { key, _ in
+                !FolderSoftwarePackages.pathUnderPrefixesCI(key, prefixes: result.retirePackages)
+            }
+        }
+        result.files = bufferedFiles.map(\.file)
+        let fileStats: [(info: stat, isDataless: Bool)] = bufferedFiles.map { ($0.info, $0.isDataless) }
         for idx in result.files.indices {
             let identity = photoVolumes.identify(fileStats[idx].info, path: result.files[idx].absolutePath)
             result.files[idx].photoBirth = identity.birth

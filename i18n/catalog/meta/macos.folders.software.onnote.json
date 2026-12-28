@@ -1,0 +1,16 @@
+{
+  "description": "Note under the switch while it is on. Name the three things the same way as in the off note. \"kinds\" are the file kinds ticked under \"what comes in\"; \"range\" is the choice under \"from before today\". Use the words those already use.",
+  "context": "Folder source, setup preview and folder page. \"Software packages\" here means folders of code that a tool or another developer made, such as an SDK or node_modules. It does not mean installer files such as .deb, .pkg or .msi.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "883262e6b61105b5a035ca2b3b2e7f3289fb89f3caaa896fda7d60249d29d9d4",
+  "risk": "routine",
+  "auto_merge": true
+}

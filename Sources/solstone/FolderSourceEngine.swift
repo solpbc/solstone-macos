@@ -15,17 +15,77 @@ struct FolderInventory: Codable, Equatable, Sendable {
     }
 
     var through: Int64?
-    var skipped: Set<String> = []
+    private(set) var skipped: Set<String> = []
     var settling: [String: Sight] = [:]
+    private var skippedLower: Set<String> = []
+
+    enum CodingKeys: String, CodingKey {
+        case through, skipped, settling
+    }
+
+    init(through: Int64? = nil, skipped: Set<String> = [], settling: [String: Sight] = [:]) {
+        self.through = through
+        self.skipped = skipped
+        self.settling = settling
+        self.skippedLower = Set(skipped.map(FolderSoftwarePackages.asciiLower))
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.through = try c.decodeIfPresent(Int64.self, forKey: .through)
+        let decodedSkipped = try c.decodeIfPresent(Set<String>.self, forKey: .skipped) ?? []
+        self.skipped = decodedSkipped
+        self.settling = try c.decodeIfPresent([String: Sight].self, forKey: .settling) ?? [:]
+        self.skippedLower = Set(decodedSkipped.map(FolderSoftwarePackages.asciiLower))
+    }
+
+    static func == (lhs: FolderInventory, rhs: FolderInventory) -> Bool {
+        lhs.through == rhs.through && lhs.skipped == rhs.skipped && lhs.settling == rhs.settling
+    }
+
+    mutating func addSkipped(_ path: String) {
+        if skipped.insert(path).inserted {
+            skippedLower.insert(FolderSoftwarePackages.asciiLower(path))
+        }
+    }
+
+    mutating func addSkipped<S: Sequence>(_ paths: S) where S.Element == String {
+        for path in paths {
+            addSkipped(path)
+        }
+    }
+
+    private func isSkipped(_ path: String) -> Bool {
+        if skippedLower.isEmpty { return false }
+        if skippedLower.contains("") { return true }
+        let lower = FolderSoftwarePackages.asciiLower(path)
+        if skippedLower.contains(lower) { return true }
+        let utf8 = lower.utf8
+        var i = utf8.endIndex
+        while i > utf8.startIndex {
+            i = utf8.index(before: i)
+            if utf8[i] == 0x2F, i > utf8.startIndex {
+                if skippedLower.contains(String(decoding: utf8[..<i], as: UTF8.self)) {
+                    return true
+                }
+            }
+        }
+        return false
+    }
 
     func sight(_ path: String, modified: Int64, now: Int64, known: Bool = false) -> Sight {
         if let first = settling[path] { return first }
-        if known || skipped.contains(path) || skipped.contains("") ||
-            path.indices.contains(where: { path[$0] == "/" && skipped.contains(String(path[..<$0])) }) {
+        if known || isSkipped(path) {
             return Sight(alreadyThere: true, atMs: min(modified, now))
         }
         guard let through else { return Sight(alreadyThere: nil, atMs: min(modified, now)) }
         return Sight(alreadyThere: false, atMs: modified < through ? now : min(modified, now))
+    }
+
+    mutating func coverPrefix(_ prefix: String) {
+        let target = FolderSoftwarePackages.asciiLower(prefix)
+        skipped = skipped.filter { FolderSoftwarePackages.asciiLower($0) != target }
+        skippedLower.remove(target)
     }
 
     func recording<File>(
@@ -33,10 +93,10 @@ struct FolderInventory: Codable, Equatable, Sendable {
         complete: Bool, waiting: [String: Sight] = [:]
     ) -> Self {
         var next = complete ? Self(through: now) : self
-        next.skipped.formUnion(deferred)
+        next.addSkipped(deferred)
         for path in paths {
             next.settling[path] = waiting[path]
-            if files[path] == nil && waiting[path] == nil { next.skipped.insert(path) }
+            if files[path] == nil && waiting[path] == nil { next.addSkipped(path) }
         }
         return next
     }
@@ -179,6 +239,11 @@ actor FolderSourceEngine {
         /// True when a cloud-only file was downloaded, evaluated as `.ignore` under the current kinds,
         /// and released so it does not re-download in a loop unless modified or kinds change.
         var cloudEvaluatedUnwanted: Bool?
+        /// True when a previously delivered file fell under a retired software-package prefix.
+        /// Omitted from disk when false/nil.
+        var excludedSoftwarePackage: Bool? = nil
+
+        var isExcludedSoftwarePackage: Bool { excludedSoftwarePackage == true }
     }
 
     struct FolderRecord: Codable, Equatable, Sendable {
@@ -299,7 +364,7 @@ actor FolderSourceEngine {
                     if change.verb == .added {
                         inventory?.settling[path] = .init(alreadyThere: change.alreadyThere, atMs: change.eventMs)
                     } else {
-                        inventory?.skipped.insert(path)
+                        inventory?.addSkipped(path)
                     }
                     files[path] = nil
                 }
@@ -383,6 +448,9 @@ actor FolderSourceEngine {
         var photoPathOptedIn: Bool = false
         /// True once a historical photo range wider than `"none"` has been confirmed on the journal.
         var photoHistoryOptedIn: Bool = false
+        /// True while the journal is awaiting the owner's initial photo range choice (`choose` / `awaiting_range`).
+        /// Omitted from disk when nil/false.
+        var photoAwaitingInitialRange: Bool? = nil
         /// Forward-only opt-in to keep supported original photo files (up to 64 MiB); default `false`.
         var keepOriginals: Bool = false
         /// Safe default `.mixed`; owner may choose `.personalPhotoCollection`.
@@ -396,6 +464,22 @@ actor FolderSourceEngine {
         /// True once the files that were waiting when an earlier version saved this folder have been read
         /// again. `nil` until then.
         var waitingFilesReadAgain: Bool?
+        /// Owner opt-in to include software packages for this folder. Default off (`nil`).
+        var includeSoftwarePackages: Bool?
+        /// Sorted relative paths of non-empty software packages left out while the switch is off.
+        var excludedPackages: [String]?
+        /// Silent software caches (`__pycache__`) and empty excluded packages left out while off.
+        var silentExcludedPackages: [String]?
+        /// Previously excluded prefixes awaiting span/arrival coverage after flipping ON.
+        var softwareSpanPrefixes: [String]?
+        /// Photo-side copy of newly uncovered software prefixes decoupled from folder-side scans.
+        var photoUncoveredSoftwarePrefixes: [String]?
+
+        var includesSoftwarePackages: Bool { includeSoftwarePackages == true }
+        var excludedPackagesList: [String] { excludedPackages ?? [] }
+        var silentExcludedPackagesList: [String] { silentExcludedPackages ?? [] }
+        var softwareSpanPrefixSet: Set<String> { Set(softwareSpanPrefixes ?? []) }
+        var photoUncoveredSoftwarePrefixList: [String] { photoUncoveredSoftwarePrefixes ?? [] }
 
         /// Take in a change the journal has.
         mutating func rememberNames(of change: PendingEvent, noteExtensions: Set<String>) {
@@ -494,8 +578,10 @@ actor FolderSourceEngine {
             case kinds, facet, span, overlap, spanFromMs, inventory, files, pending
             case backfillDone, deliveredTotal, lastAddedMs, lastCheckedMs, fallbackToDetails
             case attention, cantRead, downloadsFromCloud, cloudRequested, cloudWaiting, cloudWaitingBytes
-            case photoPathOptedIn, photoHistoryOptedIn, keepOriginals, photoInterpretation, photoInventoryOwed, leftNames
+            case photoPathOptedIn, photoHistoryOptedIn, photoAwaitingInitialRange, keepOriginals, photoInterpretation, photoInventoryOwed, leftNames
             case waitingFilesReadAgain
+            case includeSoftwarePackages, excludedPackages, silentExcludedPackages
+            case softwareSpanPrefixes, photoUncoveredSoftwarePrefixes
         }
 
         init(from decoder: Decoder) throws {
@@ -530,11 +616,17 @@ actor FolderSourceEngine {
             // Backwards-compatible defaults for pre-upgrade ledger.json files:
             photoPathOptedIn = try c.decodeIfPresent(Bool.self, forKey: .photoPathOptedIn) ?? false
             photoHistoryOptedIn = try c.decodeIfPresent(Bool.self, forKey: .photoHistoryOptedIn) ?? false
+            photoAwaitingInitialRange = try c.decodeIfPresent(Bool.self, forKey: .photoAwaitingInitialRange)
             keepOriginals = try c.decodeIfPresent(Bool.self, forKey: .keepOriginals) ?? false
             photoInterpretation = try c.decodeIfPresent(FolderPhotoInterpretation.self, forKey: .photoInterpretation) ?? .mixed
             photoInventoryOwed = try c.decodeIfPresent(Bool.self, forKey: .photoInventoryOwed)
             leftNames = try c.decodeIfPresent([String: Int64].self, forKey: .leftNames)
             waitingFilesReadAgain = try c.decodeIfPresent(Bool.self, forKey: .waitingFilesReadAgain)
+            includeSoftwarePackages = try c.decodeIfPresent(Bool.self, forKey: .includeSoftwarePackages)
+            excludedPackages = try c.decodeIfPresent([String].self, forKey: .excludedPackages)
+            silentExcludedPackages = try c.decodeIfPresent([String].self, forKey: .silentExcludedPackages)
+            softwareSpanPrefixes = try c.decodeIfPresent([String].self, forKey: .softwareSpanPrefixes)
+            photoUncoveredSoftwarePrefixes = try c.decodeIfPresent([String].self, forKey: .photoUncoveredSoftwarePrefixes)
         }
     }
 
@@ -611,10 +703,16 @@ actor FolderSourceEngine {
     private var photosWaitingForAnswer: [String: Int] = [:]
     private var photoStateEpoch: [String: UInt64] = [:]
     private var photoConfigGen: [String: UInt64] = [:]
+    private var softwarePackagesRechecking: Set<String> = []
+    private var softwareChoiceEpoch: [String: UInt64] = [:]
     let photoIOCounters = FolderPhotoIOCounters()
 
     private func bumpPhotoStateEpoch(for folderID: String) {
         photoStateEpoch[folderID, default: 0] &+= 1
+    }
+
+    private func bumpSoftwareChoiceEpoch(for folderID: String) {
+        softwareChoiceEpoch[folderID, default: 0] &+= 1
     }
 
     private func bumpPhotoConfigGen(for folderID: String) {
@@ -706,14 +804,22 @@ actor FolderSourceEngine {
         }.value
     }
 
-    private func walkOffActor(rootPath: String, bookmark: Data?) async -> FolderWalkResult {
+    private func walkOffActor(
+        rootPath: String,
+        bookmark: Data?,
+        includeSoftwarePackages: Bool
+    ) async -> FolderWalkResult {
         let reader = self.reader
         return await Task.detached(priority: .utility) {
             let canonical = FolderSourceClassify.canonicalPath(rootPath)
             if reader.isPackageDirectory(path: canonical, bookmark: bookmark) {
                 return FolderWalkResult(status: .ok, complete: true, files: [], packagePrefixes: [""])
             }
-            return reader.walk(rootPath: rootPath, bookmark: bookmark)
+            return reader.walk(
+                rootPath: rootPath,
+                bookmark: bookmark,
+                includeSoftwarePackages: includeSoftwarePackages
+            )
         }.value
     }
 
@@ -845,7 +951,14 @@ actor FolderSourceEngine {
                     savePhotoChoice(state, folderID: id)
                 }
                 ledger.folders[idx].photoHistoryOptedIn = false
+                ledger.folders[idx].photoAwaitingInitialRange = nil
             }
+            ledger.folders[idx].excludedPackages = nil
+            ledger.folders[idx].silentExcludedPackages = nil
+            ledger.folders[idx].softwareSpanPrefixes = nil
+            ledger.folders[idx].photoUncoveredSoftwarePrefixes = nil
+            softwarePackagesRechecking.remove(id)
+            softwareChoiceEpoch[id] = (softwareChoiceEpoch[id] ?? 0) &+ 1
         }
 
         if ledger.folders[idx].path != canonical { ledger.folders[idx].inventory = nil }
@@ -871,10 +984,14 @@ actor FolderSourceEngine {
         if wasSharedActive && !nowSharedActive {
             bumpPhotoStateEpoch(for: id)
             ledger.pendingPhotoTurnOffs.insert(id)
+            ledger.folders[idx].photoUncoveredSoftwarePrefixes = nil
+            ledger.folders[idx].photoAwaitingInitialRange = nil
             photoStates[id]?.lastStatus = nil
         } else if !wasSharedActive && nowSharedActive {
             bumpPhotoStateEpoch(for: id)
             ledger.pendingPhotoTurnOffs.remove(id)
+            ledger.folders[idx].photoUncoveredSoftwarePrefixes = nil
+            ledger.folders[idx].photoAwaitingInitialRange = nil
             if var state = loadPhotoSyncState(folderID: id) {
                 state.requestExplicitReenable()
                 photoStates[id] = state
@@ -885,7 +1002,7 @@ actor FolderSourceEngine {
             (!tracked.deliveredToJournal && tracked.cloudEvaluatedUnwanted == true) ? key : nil
         }
         for key in unwantedKeys {
-            ledger.folders[idx].inventory?.skipped.insert(key)
+            ledger.folders[idx].inventory?.addSkipped(key)
             ledger.folders[idx].files.removeValue(forKey: key)
         }
         let releases = collectReadyCloudReleases(idx: idx, candidates: Set(ledger.folders[idx].files.keys))
@@ -903,6 +1020,90 @@ actor FolderSourceEngine {
         // already downloaded still finish delivering and get released once the journal has them.
         saveChoice()
         return true
+    }
+
+    func setIncludeSoftwarePackages(id: String, on: Bool) -> Bool {
+        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
+        guard ledger.folders[idx].includesSoftwarePackages != on else { return false }
+
+        bumpSoftwareChoiceEpoch(for: id)
+        bumpPhotoStateEpoch(for: id)
+
+        if on {
+            ledger.folders[idx].includeSoftwarePackages = true
+            softwarePackagesRechecking.remove(id)
+            if ledger.folders[idx].mode == .on || ledger.folders[idx].mode == .paused {
+                let uncovered = FolderSoftwarePackages.mergePackagePrefixesCI(
+                    ledger.folders[idx].excludedPackagesList + ledger.folders[idx].silentExcludedPackagesList
+                )
+                if !uncovered.isEmpty {
+                    let mergedSpan = FolderSoftwarePackages.mergePackagePrefixesCI(
+                        (ledger.folders[idx].softwareSpanPrefixes ?? []) + uncovered
+                    )
+                    ledger.folders[idx].softwareSpanPrefixes = mergedSpan.isEmpty ? nil : mergedSpan
+                    var inv = ledger.folders[idx].inventory ?? FolderInventory()
+                    inv.addSkipped(uncovered)
+                    ledger.folders[idx].inventory = inv
+
+                    if ledger.folders[idx].sharedPhotoPathActive {
+                        let mergedPhoto = FolderSoftwarePackages.mergePackagePrefixesCI(
+                            ledger.folders[idx].photoUncoveredSoftwarePrefixList + uncovered
+                        )
+                        ledger.folders[idx].photoUncoveredSoftwarePrefixes = mergedPhoto.isEmpty ? nil : mergedPhoto
+                        if var pState = loadPhotoSyncState(folderID: id) {
+                            pState.needsWalkBeforeFullScan = true
+                            photoStates[id] = pState
+                            savePhotoChoice(pState, folderID: id)
+                        }
+                    }
+                }
+            }
+            ledger.folders[idx].excludedPackages = nil
+            ledger.folders[idx].silentExcludedPackages = nil
+        } else {
+            ledger.folders[idx].includeSoftwarePackages = nil
+            let carriedPending = FolderSoftwarePackages.mergePackagePrefixesCI(
+                ledger.folders[idx].silentExcludedPackagesList
+                    + (ledger.folders[idx].softwareSpanPrefixes ?? [])
+                    + ledger.folders[idx].photoUncoveredSoftwarePrefixList
+            )
+            ledger.folders[idx].silentExcludedPackages = carriedPending.isEmpty ? nil : carriedPending
+            ledger.folders[idx].softwareSpanPrefixes = nil
+            let hadPhotoUncovered = !(ledger.folders[idx].photoUncoveredSoftwarePrefixList.isEmpty)
+            ledger.folders[idx].photoUncoveredSoftwarePrefixes = nil
+            softwarePackagesRechecking.insert(id)
+            if ledger.folders[idx].sharedPhotoPathActive,
+               var pState = loadPhotoSyncState(folderID: id) {
+                var photoChanged = Self.retireSoftwarePhotos(in: &pState, prefixes: carriedPending)
+                if hadPhotoUncovered && (!pState.needsFullScan || pState.bootstrapZeroScanPending) && pState.needsWalkBeforeFullScan {
+                    pState.needsWalkBeforeFullScan = false
+                    photoChanged = true
+                }
+                if photoChanged {
+                    photoStates[id] = pState
+                    savePhotoChoice(pState, folderID: id)
+                }
+            }
+        }
+        saveChoice()
+        return true
+    }
+
+    static func retireSoftwarePhotos(
+        in state: inout FolderPhotoSyncState,
+        prefixes: [String]
+    ) -> Bool {
+        guard !prefixes.isEmpty else { return false }
+        var changed = false
+        for (cid, item) in state.items where FolderSoftwarePackages.pathUnderPrefixesCI(item.relPath, prefixes: prefixes) {
+            state.items.removeValue(forKey: cid)
+            state.pendingWanted.removeValue(forKey: cid)
+            if item.syncedRevision != nil || item.syncedRelPath != nil {
+                state.pendingRemovedIDs.insert(cid)
+            }
+            changed = true
+        }
+        return changed
     }
 
     func isCloudDownloadActive(folderID: String) -> Bool {
@@ -1080,6 +1281,9 @@ actor FolderSourceEngine {
         ledger.folders[idx].cloudRequested = nil
         ledger.folders[idx].cloudWaiting = nil
         ledger.folders[idx].cloudWaitingBytes = nil
+        ledger.folders[idx].softwareSpanPrefixes = nil
+        ledger.folders[idx].photoUncoveredSoftwarePrefixes = nil
+        softwarePackagesRechecking.remove(id)
         for key in ledger.folders[idx].files.keys {
             ledger.folders[idx].files[key]?.fetchedFromCloud = nil
             if ledger.folders[idx].files[key]?.deliveredToJournal == false {
@@ -1137,6 +1341,8 @@ actor FolderSourceEngine {
         let before = ledger.folders.count
         ledger.folders.removeAll { $0.id == id }
         previews[id] = nil
+        softwarePackagesRechecking.remove(id)
+        softwareChoiceEpoch.removeValue(forKey: id)
         bumpPhotoStateEpoch(for: id)
         letGoOfPhotoState(folderID: id)
         let removed = ledger.folders.count != before
@@ -1177,7 +1383,10 @@ actor FolderSourceEngine {
             ledger.folders[idx].cloudWaiting = nil
             ledger.folders[idx].cloudWaitingBytes = nil
             ledger.folders[idx].photoHistoryOptedIn = false
+            ledger.folders[idx].photoAwaitingInitialRange = nil
             ledger.folders[idx].leftNames = nil
+            ledger.folders[idx].softwareSpanPrefixes = nil
+            ledger.folders[idx].photoUncoveredSoftwarePrefixes = nil
             for key in ledger.folders[idx].files.keys {
                 ledger.folders[idx].files[key]?.deliveredToJournal = false
                 ledger.folders[idx].files[key]?.contentHash = nil
@@ -1191,6 +1400,7 @@ actor FolderSourceEngine {
                 }
                 ledger.folders[idx].files[key]?.refusedContentHash = nil
                 ledger.folders[idx].files[key]?.cloudEvaluatedUnwanted = nil
+                ledger.folders[idx].files[key]?.excludedSoftwarePackage = nil
             }
             let fid = ledger.folders[idx].id
             bumpPhotoStateEpoch(for: fid)
@@ -1203,6 +1413,7 @@ actor FolderSourceEngine {
         ledger.pendingPhotoTurnOffs.removeAll()
         folderPhotosCapabilityListed = nil
         previews.removeAll()
+        softwarePackagesRechecking.removeAll()
         if !save() { markSetupOwed() }
     }
 
@@ -1248,6 +1459,8 @@ actor FolderSourceEngine {
                 ledger.folders[idx].photoInventoryOwed = nil
             }
             ledger.folders[idx].photoHistoryOptedIn = false
+            ledger.folders[idx].photoAwaitingInitialRange = nil
+            ledger.folders[idx].photoUncoveredSoftwarePrefixes = nil
             photoStates[id] = state
             let isStateSaved = savePhotoChoice(state, folderID: id)
             previews[id] = nil
@@ -1255,7 +1468,9 @@ actor FolderSourceEngine {
         } else {
             ledger.folders[idx].photoPathOptedIn = false
             ledger.folders[idx].photoHistoryOptedIn = false
+            ledger.folders[idx].photoAwaitingInitialRange = nil
             ledger.folders[idx].photoInventoryOwed = nil
+            ledger.folders[idx].photoUncoveredSoftwarePrefixes = nil
             ledger.pendingPhotoTurnOffs.insert(id)
             letGoOfPhotoState(folderID: id)
             previews[id] = nil
@@ -1334,9 +1549,13 @@ actor FolderSourceEngine {
         let id = ledger.folders[idx].id
         photoStates[id] = state
         savePhotoChoice(state, folderID: id)
-        if ledger.folders[idx].photoInventoryOwed != nil {
+        if ledger.folders[idx].photoInventoryOwed != nil
+            || ledger.folders[idx].photoUncoveredSoftwarePrefixes != nil
+            || ledger.folders[idx].photoAwaitingInitialRange != nil {
             bumpPhotoStateEpoch(for: id)
             ledger.folders[idx].photoInventoryOwed = nil
+            ledger.folders[idx].photoUncoveredSoftwarePrefixes = nil
+            ledger.folders[idx].photoAwaitingInitialRange = nil
             saveChoice()
         }
     }
@@ -1368,6 +1587,11 @@ actor FolderSourceEngine {
         var bookmark: Data?
         var stateEpoch: UInt64
         var photoInventoryOwed: Bool
+        var includeSoftwarePackages: Bool
+        var photoHistoryOptedIn: Bool
+        var photoAwaitingInitialRange: Bool
+        var photoUncoveredSoftwarePrefixes: [String]
+        var preservedExcludedPackages: [String]
     }
 
     func activePhotoFolders() -> [ActivePhotoFolderSpec] {
@@ -1379,12 +1603,20 @@ actor FolderSourceEngine {
             if reader.isPackageDirectory(path: FolderSourceClassify.canonicalPath(f.path), bookmark: f.bookmark) {
                 return nil
             }
+            let preserved = f.includesSoftwarePackages
+                ? []
+                : FolderSoftwarePackages.mergePackagePrefixesCI(f.excludedPackagesList + f.silentExcludedPackagesList)
             return ActivePhotoFolderSpec(
                 id: f.id,
                 path: f.path,
                 bookmark: f.bookmark,
                 stateEpoch: photoStateEpoch[f.id] ?? 0,
-                photoInventoryOwed: f.photoInventoryOwed == true
+                photoInventoryOwed: f.photoInventoryOwed == true,
+                includeSoftwarePackages: f.includesSoftwarePackages,
+                photoHistoryOptedIn: f.photoHistoryOptedIn,
+                photoAwaitingInitialRange: f.photoAwaitingInitialRange == true,
+                photoUncoveredSoftwarePrefixes: f.photoUncoveredSoftwarePrefixList,
+                preservedExcludedPackages: preserved
             )
         }
     }
@@ -1451,7 +1683,8 @@ actor FolderSourceEngine {
         _ state: FolderPhotoSyncState,
         folderID: String,
         expectedEpoch: UInt64,
-        status: PhotoCollectionStatus? = nil
+        status: PhotoCollectionStatus? = nil,
+        uncoveredSoftwarePrefixes: [String]? = nil
     ) -> Bool {
         guard (photoStateEpoch[folderID] ?? 0) == expectedEpoch,
               let idx = ledger.folders.firstIndex(where: { $0.id == folderID }),
@@ -1468,12 +1701,30 @@ actor FolderSourceEngine {
             return false
         }
         photoStates[folderID] = next
+        var ledgerDirty = false
         if let status {
             let opted = status.isPhotoHistoryOptedIn
             if ledger.folders[idx].photoHistoryOptedIn != opted {
                 ledger.folders[idx].photoHistoryOptedIn = opted
-                save()
+                ledgerDirty = true
             }
+            let awaiting: Bool? = (status.substate == "choose" || status.substate == "awaiting_range") ? true : nil
+            if ledger.folders[idx].photoAwaitingInitialRange != awaiting {
+                ledger.folders[idx].photoAwaitingInitialRange = awaiting
+                ledgerDirty = true
+            }
+        }
+        if let uncoveredSoftwarePrefixes {
+            let normalized: [String]? = uncoveredSoftwarePrefixes.isEmpty
+                ? nil
+                : FolderSoftwarePackages.mergePackagePrefixesCI(uncoveredSoftwarePrefixes)
+            if ledger.folders[idx].photoUncoveredSoftwarePrefixes != normalized {
+                ledger.folders[idx].photoUncoveredSoftwarePrefixes = normalized
+                ledgerDirty = true
+            }
+        }
+        if ledgerDirty {
+            save()
         }
         return true
     }
@@ -1507,26 +1758,77 @@ actor FolderSourceEngine {
         guard let initialIdx = ledger.folders.firstIndex(where: { $0.id == id }) else { return nil }
         let walkPath = ledger.folders[initialIdx].path
         let walkBookmark = ledger.folders[initialIdx].bookmark
-        let walk = await walkOffActor(rootPath: walkPath, bookmark: walkBookmark)
+        let includeSoftware = ledger.folders[initialIdx].includesSoftwarePackages
+        let choiceEpoch = softwareChoiceEpoch[id] ?? 0
+        var walk = await walkOffActor(
+            rootPath: walkPath,
+            bookmark: walkBookmark,
+            includeSoftwarePackages: includeSoftware
+        )
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }),
-              ledger.folders[idx].path == walkPath else { return nil }
-        let folder = ledger.folders[idx]
+              ledger.folders[idx].path == walkPath,
+              (softwareChoiceEpoch[id] ?? 0) == choiceEpoch else { return nil }
         let tz = timeZone()
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = tz
         let nowMs = Self.ms(now)
-        let cutoffMs = folder.span.cutoffMilliseconds(now: now, calendar: calendar)
+        let cutoffMs = ledger.folders[idx].span.cutoffMilliseconds(now: now, calendar: calendar)
 
+        let isSettingUp = ledger.folders[idx].mode == .settingUp
         if walk.status != .ok {
-            var failed = FolderPreviewSummary(span: folder.span, scanFailed: true, scanning: false)
+            if isSettingUp {
+                softwarePackagesRechecking.remove(id)
+            }
+            var failed = FolderPreviewSummary(span: ledger.folders[idx].span, scanFailed: true, scanning: false)
             failed.estimateState = .idle
             previews[id] = failed
             return (failed, [])
         }
 
+        if isSettingUp {
+            softwarePackagesRechecking.remove(id)
+        }
+        let previewExcluded: [String]
+        if !includeSoftware {
+            let (mergedExcluded, mergedSilent, effectiveRetire) = Self.reconcileExcludedPackages(
+                folder: ledger.folders[idx],
+                walk: walk
+            )
+            if !effectiveRetire.isEmpty {
+                walk.files.removeAll { FolderSoftwarePackages.pathUnderPrefixesCI($0.relativePath, prefixes: effectiveRetire) }
+            }
+            if isSettingUp {
+                let nextExcluded: [String]? = mergedExcluded.isEmpty ? nil : mergedExcluded
+                let nextSilent: [String]? = mergedSilent.isEmpty ? nil : mergedSilent
+                if ledger.folders[idx].excludedPackages != nextExcluded
+                    || ledger.folders[idx].silentExcludedPackages != nextSilent {
+                    ledger.folders[idx].excludedPackages = nextExcluded
+                    ledger.folders[idx].silentExcludedPackages = nextSilent
+                    save()
+                }
+            }
+            previewExcluded = mergedExcluded
+        } else {
+            if isSettingUp
+                && (ledger.folders[idx].excludedPackages != nil
+                    || ledger.folders[idx].silentExcludedPackages != nil) {
+                ledger.folders[idx].excludedPackages = nil
+                ledger.folders[idx].silentExcludedPackages = nil
+                save()
+            }
+            previewExcluded = []
+        }
+
+        let folder = ledger.folders[idx]
         let canonicalRoot = FolderSourceClassify.canonicalPath(folder.path)
         let sharedPhotoPath = folder.sharedPhotoPathActive && folderPhotosCapabilityListed == true
-        var summary = FolderPreviewSummary(span: folder.span, unreadable: walk.unreadableDirs, scanFailed: false, scanning: false)
+        var summary = FolderPreviewSummary(
+            span: folder.span,
+            unreadable: walk.unreadableDirs,
+            scanFailed: false,
+            scanning: false,
+            excludedPackages: previewExcluded
+        )
         summary.earliestMs = cutoffMs
         summary.latestMs = cutoffMs == nil ? nil : nowMs
         var estimateItems: [FolderEstimateItem] = []
@@ -1675,13 +1977,20 @@ actor FolderSourceEngine {
         let widening = ledger.folders[initialIdx].widening
         let rootPath = ledger.folders[initialIdx].path
         let bookmark = ledger.folders[initialIdx].bookmark
+        let includeSoftware = ledger.folders[initialIdx].includesSoftwarePackages
+        let choiceEpoch = softwareChoiceEpoch[id] ?? 0
 
-        let walk = await walkOffActor(rootPath: rootPath, bookmark: bookmark)
-        // An Off, a pause or a cancel chosen while the folder was being listed is the later choice.
+        var walk = await walkOffActor(
+            rootPath: rootPath,
+            bookmark: bookmark,
+            includeSoftwarePackages: includeSoftware
+        )
+        // An Off, a pause, a software-package toggle, or a cancel chosen while listing is the later choice.
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }),
               ledger.folders[idx].path == rootPath,
               ledger.folders[idx].mode == mode,
               ledger.folders[idx].widening == widening,
+              (softwareChoiceEpoch[id] ?? 0) == choiceEpoch,
               ledger.folders[idx].kinds.anySelected else { return false }
 
         let tz = timeZone()
@@ -1701,19 +2010,23 @@ actor FolderSourceEngine {
         case .ok:
             break
         case .missing:
+            softwarePackagesRechecking.remove(id)
             ledger.folders[idx].attention = .missing
             save()
             return false
         case .accessOff:
+            softwarePackagesRechecking.remove(id)
             ledger.folders[idx].attention = .accessOff
             save()
             return false
         case .unreadable:
+            softwarePackagesRechecking.remove(id)
             ledger.folders[idx].attention = .unreadable
             save()
             return false
         }
 
+        softwarePackagesRechecking.remove(id)
         let before = ledger.folders[idx]
         ledger.folders[idx].mode = before.mode == .paused || before.pausedBeforeSetup == true ? .paused : .on
         ledger.folders[idx].pausedBeforeSetup = nil
@@ -1723,6 +2036,27 @@ actor FolderSourceEngine {
         ledger.folders[idx].lastCheckedMs = nowMs
         ledger.folders[idx].cantRead = walk.unreadableDirs
         _ = retirePackageParts(idx: idx, packagePrefixes: walk.packagePrefixes)
+
+        let effectiveRetirePackages: [String]
+        let confirmRetireReleases: [CloudReleaseTarget]
+        if !includeSoftware {
+            let (mergedExcluded, mergedSilent, effectiveRetire) = Self.reconcileExcludedPackages(
+                folder: ledger.folders[idx],
+                walk: walk
+            )
+            if !effectiveRetire.isEmpty {
+                walk.files.removeAll { FolderSoftwarePackages.pathUnderPrefixesCI($0.relativePath, prefixes: effectiveRetire) }
+            }
+            ledger.folders[idx].excludedPackages = mergedExcluded.isEmpty ? nil : mergedExcluded
+            ledger.folders[idx].silentExcludedPackages = mergedSilent.isEmpty ? nil : mergedSilent
+            confirmRetireReleases = retireSoftwarePackages(idx: idx, retirePrefixes: effectiveRetire).releases
+            effectiveRetirePackages = effectiveRetire
+        } else {
+            ledger.folders[idx].excludedPackages = nil
+            ledger.folders[idx].silentExcludedPackages = nil
+            confirmRetireReleases = []
+            effectiveRetirePackages = []
+        }
         if let cutoffMs {
             if let existing = ledger.folders[idx].spanFromMs {
                 ledger.folders[idx].spanFromMs = min(existing, cutoffMs)
@@ -1755,6 +2089,9 @@ actor FolderSourceEngine {
             // A document edit that waits its hour goes as a revision, whatever span is chosen now.
             if let existing = ledger.folders[idx].files[file.relativePath],
                existing.deliveredToJournal || existing.pendingRevisionSaveMs != nil {
+                if includeSoftware && existing.isExcludedSoftwarePackage {
+                    ledger.folders[idx].files[file.relativePath]?.excludedSoftwarePackage = nil
+                }
                 continue
             }
 
@@ -1957,10 +2294,74 @@ actor FolderSourceEngine {
             )
         }
 
-        ledger.folders[idx].inventory = (before.inventory ?? FolderInventory()).recording(
-            Set(walk.files.map(\.relativePath)), deferred: walk.deferredPaths.union(walk.skippedPaths).union(walk.unreachablePrefixes).union(walk.packagePrefixes),
-            files: ledger.folders[idx].files, now: nowMs, complete: walk.complete
+        let walkedPaths = Set(walk.files.map(\.relativePath))
+        var confirmDeferred = walk.deferredPaths
+            .union(walk.skippedPaths)
+            .union(walk.unreachablePrefixes)
+            .union(walk.packagePrefixes)
+        var confirmClearableSpan: [String] = []
+        if !includeSoftware {
+            confirmDeferred.formUnion(effectiveRetirePackages)
+        } else {
+            let spanPrefixes = ledger.folders[idx].softwareSpanPrefixSet
+            var keptSpan: Set<String> = []
+            for prefix in spanPrefixes {
+                let blocked = walk.unreachablePrefixes.contains { FolderSoftwarePackages.prefixesOverlapCI(prefix, $0) }
+                if blocked {
+                    keptSpan.insert(prefix)
+                } else {
+                    confirmClearableSpan.append(prefix)
+                }
+            }
+            confirmDeferred.formUnion(keptSpan)
+        }
+
+        var nextConfirmInventory = (before.inventory ?? FolderInventory()).recording(
+            walkedPaths,
+            deferred: confirmDeferred,
+            files: ledger.folders[idx].files,
+            now: nowMs,
+            complete: walk.complete
         )
+        if includeSoftware && !confirmClearableSpan.isEmpty {
+            let dropKeys = ledger.folders[idx].files.compactMap { key, tracked -> String? in
+                guard tracked.isExcludedSoftwarePackage,
+                      !walkedPaths.contains(key),
+                      !walk.deferredPaths.contains(key),
+                      FolderSoftwarePackages.pathUnderPrefixesCI(key, prefixes: confirmClearableSpan)
+                else { return nil }
+                return key
+            }
+            for key in dropKeys {
+                ledger.folders[idx].files.removeValue(forKey: key)
+            }
+            for key in Array(ledger.folders[idx].files.keys)
+            where ledger.folders[idx].files[key]?.isExcludedSoftwarePackage == true
+                && walk.deferredPaths.contains(key)
+                && FolderSoftwarePackages.pathUnderPrefixesCI(key, prefixes: confirmClearableSpan) {
+                ledger.folders[idx].files[key]?.excludedSoftwarePackage = nil
+            }
+            var remainingSpan = ledger.folders[idx].softwareSpanPrefixSet
+            for prefix in confirmClearableSpan {
+                remainingSpan.remove(prefix)
+                nextConfirmInventory.coverPrefix(prefix)
+            }
+            ledger.folders[idx].softwareSpanPrefixes = remainingSpan.isEmpty ? nil : remainingSpan.sorted()
+        }
+        if includeSoftware && walk.complete {
+            let staleRetired = ledger.folders[idx].files.compactMap { key, tracked -> String? in
+                guard tracked.isExcludedSoftwarePackage,
+                      !walkedPaths.contains(key),
+                      !walk.deferredPaths.contains(key),
+                      !walk.unreachablePrefixes.contains(where: { FolderSoftwarePackages.pathInPrefixCI(key, prefix: $0) })
+                else { return nil }
+                return key
+            }
+            for key in staleRetired {
+                ledger.folders[idx].files.removeValue(forKey: key)
+            }
+        }
+        ledger.folders[idx].inventory = nextConfirmInventory
         ledger.folders[idx].cloudWaiting = cloudWaitingCount > 0 ? cloudWaitingCount : nil
         ledger.folders[idx].cloudWaitingBytes = cloudWaitingBytes > 0 ? cloudWaitingBytes : nil
         if ledger.folders[idx].photoPathOptedIn, photoStates[id] == nil, case .missing = savedPhotoState(folderID: id) {
@@ -1971,6 +2372,7 @@ actor FolderSourceEngine {
         }
         previews[id] = nil
         saveChoice()
+        scheduleCloudReleases(confirmRetireReleases)
         return true
     }
 
@@ -1979,9 +2381,9 @@ actor FolderSourceEngine {
     @discardableResult
     func scanAll(now: Date, cloudSkipPaths: [String: Set<String>] = [:]) async -> ScanOutcome {
         let nowMs = Self.ms(now)
-        let targets: [(id: String, path: String, bookmark: Data?)] = ledger.folders.compactMap { f in
+        let targets: [(id: String, path: String, bookmark: Data?, includeSoftware: Bool, choiceEpoch: UInt64)] = ledger.folders.compactMap { f in
             guard f.mode == .on || f.mode == .paused || f.hasCarriedRevision else { return nil }
-            return (f.id, f.path, f.bookmark)
+            return (f.id, f.path, f.bookmark, f.includesSoftwarePackages, softwareChoiceEpoch[f.id] ?? 0)
         }
         var dirty = false
         var allFetchTargets: [CloudFetchTarget] = []
@@ -1990,9 +2392,14 @@ actor FolderSourceEngine {
         for target in targets {
             let photoEpoch = photoStateEpoch[target.id]
             let held = photoStates[target.id]?.preOptInExcluded
-            let walk = await walkOffActor(rootPath: target.path, bookmark: target.bookmark)
+            let walk = await walkOffActor(
+                rootPath: target.path,
+                bookmark: target.bookmark,
+                includeSoftwarePackages: target.includeSoftware
+            )
             guard let idx = ledger.folders.firstIndex(where: { $0.id == target.id }),
                   ledger.folders[idx].path == target.path,
+                  (softwareChoiceEpoch[target.id] ?? 0) == target.choiceEpoch,
                   target.id != uploadingFolderID else {
                 continue
             }
@@ -2030,11 +2437,18 @@ actor FolderSourceEngine {
         guard initialMode == .on || initialMode == .paused else { return ScanOutcome() }
         let targetPath = ledger.folders[initialIdx].path
         let targetBookmark = ledger.folders[initialIdx].bookmark
+        let includeSoftware = ledger.folders[initialIdx].includesSoftwarePackages
+        let choiceEpoch = softwareChoiceEpoch[id] ?? 0
         let photoEpoch = photoStateEpoch[id]
         let held = photoStates[id]?.preOptInExcluded
-        let walk = await walkOffActor(rootPath: targetPath, bookmark: targetBookmark)
+        let walk = await walkOffActor(
+            rootPath: targetPath,
+            bookmark: targetBookmark,
+            includeSoftwarePackages: includeSoftware
+        )
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }),
               ledger.folders[idx].path == targetPath,
+              (softwareChoiceEpoch[id] ?? 0) == choiceEpoch,
               id != uploadingFolderID,
               ledger.folders[idx].mode == .on || ledger.folders[idx].mode == .paused else {
             return ScanOutcome()
@@ -2091,14 +2505,104 @@ actor FolderSourceEngine {
         return removedAny
     }
 
+    private static func reconcileExcludedPackages(
+        folder: FolderRecord,
+        walk: FolderWalkResult
+    ) -> (excluded: [String], silent: [String], retire: [String]) {
+        let blocked = walk.unreachablePrefixes
+        let keptExcluded = folder.excludedPackagesList.filter { prefix in
+            blocked.contains { FolderSoftwarePackages.prefixesOverlapCI(prefix, $0) }
+        }
+        let keptSilent = folder.silentExcludedPackagesList.filter { prefix in
+            blocked.contains { FolderSoftwarePackages.prefixesOverlapCI(prefix, $0) }
+        }
+        let mergedExcluded = FolderSoftwarePackages.mergePackagePrefixesCI(walk.excludedPackages + keptExcluded)
+        let mergedSilent = FolderSoftwarePackages.mergePackagePrefixesCI(walk.silentExcludedPackages + keptSilent)
+            .filter { !FolderSoftwarePackages.pathUnderPrefixesCI($0, prefixes: mergedExcluded) }
+        let retire = FolderSoftwarePackages.mergePackagePrefixesCI(mergedExcluded + mergedSilent)
+        return (mergedExcluded, mergedSilent, retire)
+    }
+
+    @discardableResult
+    private func retireSoftwarePackages(
+        idx: Int,
+        retirePrefixes: [String]
+    ) -> (changed: Bool, releases: [CloudReleaseTarget]) {
+        guard !retirePrefixes.isEmpty else { return (false, []) }
+        let folderID = ledger.folders[idx].id
+        let rootPath = ledger.folders[idx].path
+        let bookmark = ledger.folders[idx].bookmark
+        let matches: (String) -> Bool = { rel in
+            FolderSoftwarePackages.pathUnderPrefixesCI(rel, prefixes: retirePrefixes)
+        }
+        var changed = false
+        var releases: [CloudReleaseTarget] = []
+
+        let beforePending = ledger.folders[idx].pending.count
+        ledger.folders[idx].pending.removeAll { matches($0.relPath) }
+        if ledger.folders[idx].pending.count != beforePending {
+            changed = true
+        }
+
+        for key in Array(ledger.folders[idx].files.keys) where matches(key) {
+            guard var tracked = ledger.folders[idx].files[key] else { continue }
+            if tracked.fetchedFromCloud == true {
+                releases.append(CloudReleaseTarget(
+                    rootPath: rootPath,
+                    bookmark: bookmark,
+                    absPath: (rootPath as NSString).appendingPathComponent(key),
+                    sizeBytes: tracked.sizeBytes,
+                    modifiedMs: tracked.modifiedMs
+                ))
+            }
+            if !tracked.deliveredToJournal {
+                ledger.folders[idx].files.removeValue(forKey: key)
+                changed = true
+            } else {
+                let wasMarked = tracked.isExcludedSoftwarePackage
+                    && tracked.pendingRevisionSaveMs == nil
+                    && tracked.pendingRevisionHash == nil
+                    && tracked.fetchedFromCloud == nil
+                    && tracked.cloudEvaluatedUnwanted == nil
+                if !wasMarked {
+                    tracked.excludedSoftwarePackage = true
+                    tracked.pendingRevisionSaveMs = nil
+                    tracked.pendingRevisionHash = nil
+                    tracked.fetchedFromCloud = nil
+                    tracked.cloudEvaluatedUnwanted = nil
+                    ledger.folders[idx].files[key] = tracked
+                    changed = true
+                }
+            }
+        }
+
+        if var requested = ledger.folders[idx].cloudRequested {
+            let beforeReq = requested.count
+            requested.removeAll(where: matches)
+            if requested.count != beforeReq {
+                ledger.folders[idx].cloudRequested = requested.isEmpty ? nil : requested
+                changed = true
+            }
+        }
+        if var retrySet = filesToReadAgain[folderID] {
+            let before = retrySet.count
+            retrySet = retrySet.filter { !matches($0) }
+            if retrySet.count != before {
+                filesToReadAgain[folderID] = retrySet
+            }
+        }
+        return (changed, releases)
+    }
+
     private func scanOne(
         idx: Int,
-        walk: FolderWalkResult,
+        walk initialWalk: FolderWalkResult,
         now: Date,
         nowMs: Int64,
         cloudSkipPaths: Set<String>,
         isPhotoChoiceCurrent: Bool
     ) -> (changed: Bool, fetchTargets: [CloudFetchTarget], immediateReleases: [CloudReleaseTarget], failedArrivals: [String]) {
+        var walk = initialWalk
         let tz = timeZone()
         let nowStamp = ObsidianStamp(milliseconds: nowMs, timeZone: tz)
         let folderID = ledger.folders[idx].id
@@ -2118,21 +2622,59 @@ actor FolderSourceEngine {
                 ledger.folders[idx].attention = nil
             }
             ledger.folders[idx].cantRead = walk.unreadableDirs
+            softwarePackagesRechecking.remove(folderID)
         case .missing:
+            softwarePackagesRechecking.remove(folderID)
             let changed = ledger.folders[idx].attention != .missing
             ledger.folders[idx].attention = .missing
             return (changed, [], [], [])
         case .accessOff:
+            softwarePackagesRechecking.remove(folderID)
             let changed = ledger.folders[idx].attention != .accessOff
             ledger.folders[idx].attention = .accessOff
             return (changed, [], [], [])
         case .unreadable:
+            softwarePackagesRechecking.remove(folderID)
             let changed = ledger.folders[idx].attention != .unreadable
             ledger.folders[idx].attention = .unreadable
             return (changed, [], [], [])
         }
 
         var changed = retirePackageParts(idx: idx, packagePrefixes: walk.packagePrefixes)
+        let includeSoftware = ledger.folders[idx].includesSoftwarePackages
+        let effectiveRetirePackages: [String]
+        var immediateReleases: [CloudReleaseTarget] = []
+        if !includeSoftware {
+            let (mergedExcluded, mergedSilent, retire) = Self.reconcileExcludedPackages(
+                folder: ledger.folders[idx],
+                walk: walk
+            )
+            if !retire.isEmpty {
+                walk.files.removeAll { FolderSoftwarePackages.pathUnderPrefixesCI($0.relativePath, prefixes: retire) }
+            }
+            let nextExcluded: [String]? = mergedExcluded.isEmpty ? nil : mergedExcluded
+            let nextSilent: [String]? = mergedSilent.isEmpty ? nil : mergedSilent
+            if ledger.folders[idx].excludedPackages != nextExcluded
+                || ledger.folders[idx].silentExcludedPackages != nextSilent {
+                ledger.folders[idx].excludedPackages = nextExcluded
+                ledger.folders[idx].silentExcludedPackages = nextSilent
+                changed = true
+            }
+            let retired = retireSoftwarePackages(idx: idx, retirePrefixes: retire)
+            if retired.changed {
+                changed = true
+            }
+            immediateReleases.append(contentsOf: retired.releases)
+            effectiveRetirePackages = retire
+        } else {
+            if ledger.folders[idx].excludedPackages != nil || ledger.folders[idx].silentExcludedPackages != nil {
+                ledger.folders[idx].excludedPackages = nil
+                ledger.folders[idx].silentExcludedPackages = nil
+                changed = true
+            }
+            effectiveRetirePackages = []
+        }
+        let spanPrefixes = includeSoftware ? ledger.folders[idx].softwareSpanPrefixSet : []
         if keepOlderPhotosOut(idx: idx, walk: walk, isCurrent: isPhotoChoiceCurrent) { changed = true }
         // Earlier versions left a renamed note's waiting changes under a name it no longer has, where
         // they can never go. A note's changes go in order now, so they would hold every later one.
@@ -2175,7 +2717,6 @@ actor FolderSourceEngine {
         var stillUnsettledRequested: Set<String> = []
         var arrivedFromCloud: Set<String> = []
         var readFailedArrivals: Set<String> = []
-        var immediateReleases: [CloudReleaseTarget] = []
 
         let inventory = ledger.folders[idx].inventory ?? FolderInventory()
         var settling: [String: FolderInventory.Sight] = [:]
@@ -2185,6 +2726,8 @@ actor FolderSourceEngine {
         var newCandidates: [FolderScannedFile] = []
         var modifiedCandidates: [FolderScannedFile] = []
         var unsettledNew: [FolderScannedFile] = []
+        var unsettledPaths: Set<String> = []
+        var yieldedEarly = false
         var photosWaiting = 0
 
         for file in walk.files {
@@ -2197,6 +2740,36 @@ actor FolderSourceEngine {
                 if ledger.folders[idx].files[file.relativePath]?.fetchedFromCloud == true {
                     ledger.folders[idx].files[file.relativePath]?.fetchedFromCloud = nil
                     changed = true
+                }
+                if includeSoftware,
+                   ledger.folders[idx].files[file.relativePath]?.isExcludedSoftwarePackage == true {
+                    ledger.folders[idx].files[file.relativePath]?.excludedSoftwarePackage = nil
+                    changed = true
+                }
+                // Pre-span cloud placeholders newly uncovered under `softwareSpanPrefixes` must be
+                // recorded as `excludedBeforeSpan` without opening them, matching `confirmFolder`,
+                // so later hydration never bypasses `spanFromMs` once the prefix clears.
+                if ledger.folders[idx].files[file.relativePath] == nil,
+                   !spanPrefixes.isEmpty,
+                   FolderSoftwarePackages.pathUnderPrefixesCI(file.relativePath, prefixes: spanPrefixes),
+                   let spanFrom = ledger.folders[idx].spanFromMs,
+                   file.modifiedMs < spanFrom {
+                    ledger.folders[idx].files[file.relativePath] = TrackedFile(
+                        relPath: file.relativePath,
+                        device: file.device,
+                        inode: file.inode,
+                        sizeBytes: file.sizeBytes,
+                        modifiedMs: file.modifiedMs,
+                        createdMs: file.createdMs,
+                        fileExtension: file.fileExtension,
+                        kind: .other,
+                        delivery: .ignore,
+                        contentHash: nil,
+                        deliveredToJournal: false,
+                        excludedBeforeSpan: true
+                    )
+                    changed = true
+                    continue
                 }
                 let isProvenScreenshot = leavesPhotos
                     && supported.isImageExtension(file.fileExtension)
@@ -2236,6 +2809,7 @@ actor FolderSourceEngine {
                 }
             }
             if isWaiting {
+                unsettledPaths.insert(file.relativePath)
                 if !file.isPlaceholder && previouslyRequested.contains(file.relativePath) {
                     stillUnsettledRequested.insert(file.relativePath)
                 }
@@ -2248,6 +2822,10 @@ actor FolderSourceEngine {
             }
 
             if let tracked = ledger.folders[idx].files[file.relativePath] {
+                if includeSoftware && tracked.isExcludedSoftwarePackage {
+                    ledger.folders[idx].files[file.relativePath]?.excludedSoftwarePackage = nil
+                    changed = true
+                }
                 if tracked.sizeBytes != file.sizeBytes || tracked.modifiedMs != file.modifiedMs
                     || (readsAgain(file.relativePath, idx: idx)
                         && !(holdsPhotos && supported.isImageExtension(file.fileExtension))) {
@@ -2267,14 +2845,30 @@ actor FolderSourceEngine {
         photosWaitingForAnswer[folderID] = photosWaiting
 
         // Only a complete walk may treat disappeared paths as renames or removals, and
-        // evicted iCloud files / stubs / partial downloads / unreachable dirs are protected.
+        // evicted iCloud files / stubs / partial downloads / unreachable dirs / retired software
+        // packages are protected.
         let disappearedPaths: [String]
         if walk.complete {
+            let reclaimable = ledger.folders[idx].files.compactMap { rel, tracked -> String? in
+                guard tracked.isExcludedSoftwarePackage else { return nil }
+                if seenPaths.contains(rel) { return nil }
+                if FolderSoftwarePackages.pathUnderPrefixesCI(rel, prefixes: effectiveRetirePackages) { return nil }
+                if FolderSoftwarePackages.pathUnderPrefixesCI(rel, prefixes: spanPrefixes) { return nil }
+                if walk.deferredPaths.contains(rel) { return nil }
+                if walk.unreachablePrefixes.contains(where: { FolderSoftwarePackages.pathInPrefixCI(rel, prefix: $0) }) { return nil }
+                return rel
+            }
+            for rel in reclaimable {
+                ledger.folders[idx].files.removeValue(forKey: rel)
+                changed = true
+            }
             disappearedPaths = ledger.folders[idx].files.keys
                 .filter { rel in
                     if seenPaths.contains(rel) { return false }
+                    if ledger.folders[idx].files[rel]?.isExcludedSoftwarePackage == true { return false }
+                    if FolderSoftwarePackages.pathUnderPrefixesCI(rel, prefixes: effectiveRetirePackages) { return false }
                     if walk.deferredPaths.contains(rel) { return false }
-                    if walk.unreachablePrefixes.contains(where: { rel == $0 || rel.hasPrefix($0 + "/") }) { return false }
+                    if walk.unreachablePrefixes.contains(where: { FolderSoftwarePackages.pathInPrefixCI(rel, prefix: $0) }) { return false }
                     // Renamed, and still being written or a photo that waits: a later look can tell what became of it.
                     if let old = ledger.folders[idx].files[rel],
                        unsettledNew.contains(where: { $0.inode != 0 && $0.inode == old.inode && $0.device == old.device }) {
@@ -2431,7 +3025,44 @@ actor FolderSourceEngine {
         for file in remainingNew {
             // Something is waiting for the engine, so a file that would be read is left for the next look.
             if !file.isPlaceholder, look.isEnded {
+                yieldedEarly = true
                 if arrivedFromCloud.remove(file.relativePath) != nil { stillUnsettledRequested.insert(file.relativePath) }
+                continue
+            }
+            let inSpanPrefix = !spanPrefixes.isEmpty
+                && FolderSoftwarePackages.pathUnderPrefixesCI(file.relativePath, prefixes: spanPrefixes)
+            if inSpanPrefix, let spanFrom = ledger.folders[idx].spanFromMs, file.modifiedMs < spanFrom {
+                var baselineHash: String?
+                var baselineText: String?
+                if !file.isPlaceholder && supported.noteExtensions.contains(file.fileExtension) && file.sizeBytes <= supported.maxNoteBytes {
+                    if let read = reader.readAndHash(
+                        path: file.absolutePath,
+                        canonicalRoot: canonicalRoot,
+                        expectedDevice: file.device,
+                        expectedInode: file.inode,
+                        maxInlineBytes: Int(supported.maxNoteBytes)
+                    ) {
+                        baselineHash = read.sha256
+                        baselineText = read.inlineData.flatMap(FolderSourceClassify.decodeText)
+                    }
+                }
+                ledger.folders[idx].files[file.relativePath] = TrackedFile(
+                    relPath: file.relativePath,
+                    device: file.device,
+                    inode: file.inode,
+                    sizeBytes: file.sizeBytes,
+                    modifiedMs: file.modifiedMs,
+                    createdMs: file.createdMs,
+                    fileExtension: file.fileExtension,
+                    kind: .other,
+                    delivery: .ignore,
+                    contentHash: baselineHash,
+                    deliveredToJournal: false,
+                    excludedBeforeSpan: true,
+                    lastSentHash: nil,
+                    lastNoteText: baselineText
+                )
+                changed = true
                 continue
             }
             let isImage = supported.isImageExtension(file.fileExtension)
@@ -2565,7 +3196,8 @@ actor FolderSourceEngine {
                 windowEndMs: winEndMs,
                 contentHash: delivery == .content ? hash : nil,
                 inlineNoteText: noteText,
-                platform: platform
+                platform: platform,
+                backfill: inSpanPrefix && winEndMs <= nowMs
             ))
             ledger.folders[idx].files[file.relativePath] = TrackedFile(
                 relPath: file.relativePath,
@@ -2591,6 +3223,7 @@ actor FolderSourceEngine {
         for file in modifiedCandidates {
             // Something is waiting for the engine, so a file that would be read is left for the next look.
             if !file.isPlaceholder, look.isEnded {
+                yieldedEarly = true
                 if arrivedFromCloud.remove(file.relativePath) != nil { stillUnsettledRequested.insert(file.relativePath) }
                 continue
             }
@@ -3017,10 +3650,63 @@ actor FolderSourceEngine {
             }
         }
 
-        let next = inventory.recording(
-            seenPaths, deferred: walk.deferredPaths.union(walk.skippedPaths).union(walk.unreachablePrefixes).union(walk.packagePrefixes),
+        var scanDeferred = walk.deferredPaths
+            .union(walk.skippedPaths)
+            .union(walk.unreachablePrefixes)
+            .union(walk.packagePrefixes)
+        var clearableSpanPrefixes: [String] = []
+        if !includeSoftware {
+            scanDeferred.formUnion(effectiveRetirePackages)
+        } else if !spanPrefixes.isEmpty {
+            var keptSpan: Set<String> = []
+            for prefix in spanPrefixes {
+                let blocked = yieldedEarly
+                    || walk.unreachablePrefixes.contains { FolderSoftwarePackages.prefixesOverlapCI(prefix, $0) }
+                    || unsettledPaths.contains { FolderSoftwarePackages.pathInPrefixCI($0, prefix: prefix) }
+                if blocked {
+                    keptSpan.insert(prefix)
+                } else {
+                    clearableSpanPrefixes.append(prefix)
+                }
+            }
+            scanDeferred.formUnion(keptSpan)
+        }
+
+        var next = inventory.recording(
+            seenPaths, deferred: scanDeferred,
             files: ledger.folders[idx].files, now: nowMs, complete: walk.complete, waiting: settling
         )
+        if includeSoftware && !clearableSpanPrefixes.isEmpty {
+            let dropKeys = ledger.folders[idx].files.compactMap { key, tracked -> String? in
+                guard tracked.isExcludedSoftwarePackage,
+                      !seenPaths.contains(key),
+                      !walk.deferredPaths.contains(key),
+                      FolderSoftwarePackages.pathUnderPrefixesCI(key, prefixes: clearableSpanPrefixes)
+                else { return nil }
+                return key
+            }
+            for key in dropKeys {
+                ledger.folders[idx].files.removeValue(forKey: key)
+                changed = true
+            }
+            for key in Array(ledger.folders[idx].files.keys)
+            where ledger.folders[idx].files[key]?.isExcludedSoftwarePackage == true
+                && walk.deferredPaths.contains(key)
+                && FolderSoftwarePackages.pathUnderPrefixesCI(key, prefixes: clearableSpanPrefixes) {
+                ledger.folders[idx].files[key]?.excludedSoftwarePackage = nil
+                changed = true
+            }
+            var remainingSpan = ledger.folders[idx].softwareSpanPrefixSet
+            for prefix in clearableSpanPrefixes {
+                remainingSpan.remove(prefix)
+                next.coverPrefix(prefix)
+            }
+            let encodedSpan: [String]? = remainingSpan.isEmpty ? nil : remainingSpan.sorted()
+            if ledger.folders[idx].softwareSpanPrefixes != encodedSpan {
+                ledger.folders[idx].softwareSpanPrefixes = encodedSpan
+                changed = true
+            }
+        }
         if next != ledger.folders[idx].inventory {
             ledger.folders[idx].inventory = next
             changed = true
@@ -3365,7 +4051,7 @@ actor FolderSourceEngine {
         var readyByFolder: [Int: [PendingEvent]] = [:]
         for idx in ledger.folders.indices {
             let folder = ledger.folders[idx]
-            guard folder.canDeliver, folder.attention == nil else { continue }
+            guard folder.canDeliver, folder.attention == nil, !softwarePackagesRechecking.contains(folder.id) else { continue }
             if reader.isPackageDirectory(path: FolderSourceClassify.canonicalPath(folder.path), bookmark: folder.bookmark) {
                 if retirePackageParts(idx: idx, packagePrefixes: [""]) {
                     retiredPackageRoot = true
@@ -3505,7 +4191,8 @@ actor FolderSourceEngine {
 
     func canSend(_ upload: FolderSegmentUpload) -> Bool {
         guard let folder = ledger.folders.first(where: { $0.id == upload.folderID }),
-              folder.canDeliver, folder.attention == nil, folder.path == upload.rootPath,
+              folder.canDeliver, folder.attention == nil, !softwarePackagesRechecking.contains(folder.id),
+              folder.path == upload.rootPath,
               folder.kinds == upload.kinds, folder.facet == upload.facet else { return false }
         return stillWaits(upload, in: folder) && upload.items.allSatisfy { item in
             if item.verb == .removed { return true }
@@ -3518,6 +4205,7 @@ actor FolderSourceEngine {
     /// Whether each change in an upload still waits as it was when the upload was prepared: the same
     /// one can since have become details only, or another kind.
     private func stillWaits(_ upload: FolderSegmentUpload, in folder: FolderRecord) -> Bool {
+        guard !softwarePackagesRechecking.contains(folder.id) else { return false }
         let waiting = Dictionary(folder.pending.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         return upload.items.allSatisfy { item in
             guard let ev = waiting[item.eventID], ev.verb == item.verb else { return false }
@@ -3825,7 +4513,10 @@ actor FolderSourceEngine {
                 hasHeldOutPhotoHistory: pState?.hasHeldOutPhotoHistory == true || f.photoInventoryOwed == true,
                 olderPhotoHistoryScanned: pState?.olderPhotoHistoryScanned ?? false,
                 recognizedExport: pState?.lastStatus?.recognizedExport ?? pState?.recognizedExport,
-                photoStatus: pState?.lastStatus.map(FolderPhotoStatusSummary.init(status:))
+                photoStatus: pState?.lastStatus.map(FolderPhotoStatusSummary.init(status:)),
+                includeSoftwarePackages: f.includesSoftwarePackages,
+                excludedPackages: f.excludedPackagesList,
+                softwarePackagesRechecking: softwarePackagesRechecking.contains(f.id)
             )
         }
         let busy = ledger.folders.contains { f in

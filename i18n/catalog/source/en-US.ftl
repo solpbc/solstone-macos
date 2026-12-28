@@ -4159,3 +4159,14 @@ macos.desktopstatuspane.delete = delete
 macos.accessibility.deleteitem = delete { $name }
 
 macos.desktopshellmodel.goodlateafternoon = good afternoon
+
+macos.folders.software.leftout = software packages left out
+macos.folders.software.heading = software packages
+macos.folders.software.toggle = bring in software packages
+macos.folders.software.showall = show all { $count }
+macos.folders.software.offnote = toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on.
+macos.folders.software.onnote = toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose.
+macos.folders.software.staysnote = what's already in your journal stays.
+macos.folders.software.confirmtitle = bring in software packages?
+macos.folders.software.confirmbody = anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later.
+macos.folders.software.confirmaction = bring them in

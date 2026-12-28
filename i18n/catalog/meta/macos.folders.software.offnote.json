@@ -1,0 +1,16 @@
+{
+  "description": "Note under the switch while it is off: what these are and why they stay out. \"build output\" is what a compiler or build tool generates.",
+  "context": "Folder source, setup preview and folder page. \"Software packages\" here means folders of code that a tool or another developer made, such as an SDK or node_modules. It does not mean installer files such as .deb, .pkg or .msi.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "f26670ee75acf0c661f51950a9b6a4164088e33b52ed837cbe10ea3b061060a1",
+  "risk": "routine",
+  "auto_merge": true
+}

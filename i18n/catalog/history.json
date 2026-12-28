@@ -21253,6 +21253,134 @@
       "selector": null
     },
     {
+      "id": "macos.folders.software.confirmaction",
+      "resource": "m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d616374696f6e",
+      "namespace": "macos.folders.software",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.software.confirmbody",
+      "resource": "m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d626f6479",
+      "namespace": "macos.folders.software",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.software.confirmtitle",
+      "resource": "m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d7469746c65",
+      "namespace": "macos.folders.software",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.software.heading",
+      "resource": "m6d61636f732e666f6c646572732e736f6674776172652e68656164696e67",
+      "namespace": "macos.folders.software",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.software.leftout",
+      "resource": "m6d61636f732e666f6c646572732e736f6674776172652e6c6566746f7574",
+      "namespace": "macos.folders.software",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.software.offnote",
+      "resource": "m6d61636f732e666f6c646572732e736f6674776172652e6f66666e6f7465",
+      "namespace": "macos.folders.software",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.software.onnote",
+      "resource": "m6d61636f732e666f6c646572732e736f6674776172652e6f6e6e6f7465",
+      "namespace": "macos.folders.software",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.software.showall",
+      "resource": "m6d61636f732e666f6c646572732e736f6674776172652e73686f77616c6c",
+      "namespace": "macos.folders.software",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.software.staysnote",
+      "resource": "m6d61636f732e666f6c646572732e736f6674776172652e73746179736e6f7465",
+      "namespace": "macos.folders.software",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.software.toggle",
+      "resource": "m6d61636f732e666f6c646572732e736f6674776172652e746f67676c65",
+      "namespace": "macos.folders.software",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.folders.split",
       "resource": "m6d61636f732e666f6c646572732e73706c6974",
       "namespace": "macos.folders",

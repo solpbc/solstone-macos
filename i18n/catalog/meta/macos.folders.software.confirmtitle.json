@@ -1,0 +1,16 @@
+{
+  "description": "Title of the confirmation shown when the switch is turned on for a folder that is on or paused.",
+  "context": "Folder source, setup preview and folder page. \"Software packages\" here means folders of code that a tool or another developer made, such as an SDK or node_modules. It does not mean installer files such as .deb, .pkg or .msi.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "c1b7095f7ea2112a441d882e64422a5e97faa2239decb0e59254e4871b661803",
+  "risk": "routine",
+  "auto_merge": true
+}

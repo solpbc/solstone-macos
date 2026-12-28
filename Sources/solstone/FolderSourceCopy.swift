@@ -269,6 +269,20 @@ enum FolderSourceCopy {
         MacStrings.macos_folders_photos_statusundated(count, grouped(count))
     }
 
+    // Software packages
+    static var softwareLeftOut: String { MacStrings.macos_folders_software_leftout() }
+    static var softwareHeading: String { MacStrings.macos_folders_software_heading() }
+    static var softwareToggle: String { MacStrings.macos_folders_software_toggle() }
+    static func softwareShowAll(_ count: Int) -> String {
+        MacStrings.macos_folders_software_showall(grouped(count))
+    }
+    static var softwareOffNote: String { MacStrings.macos_folders_software_offnote() }
+    static var softwareOnNote: String { MacStrings.macos_folders_software_onnote() }
+    static var softwareStaysNote: String { MacStrings.macos_folders_software_staysnote() }
+    static var softwareConfirmTitle: String { MacStrings.macos_folders_software_confirmtitle() }
+    static var softwareConfirmBody: String { MacStrings.macos_folders_software_confirmbody() }
+    static var softwareConfirmAction: String { MacStrings.macos_folders_software_confirmaction() }
+
     private static func grouped(_ value: Int) -> String {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal

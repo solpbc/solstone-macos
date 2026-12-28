@@ -79,6 +79,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_accessibility_deleteitem(_ name: String) -> String {
+        render("m6d61636f732e6163636573736962696c6974792e64656c6574656974656d", [name])
+    }
+
+    @usableFromInline
     static func macos_accessibility_privatewindowskept() -> String {
         render("m6d61636f732e6163636573736962696c6974792e7072697661746577696e646f77736b657074", [])
     }
@@ -86,11 +91,6 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_accessibility_privatewindowsnotworking() -> String {
         render("m6d61636f732e6163636573736962696c6974792e7072697661746577696e646f77736e6f74776f726b696e67", [])
-    }
-
-    @usableFromInline
-    static func macos_accessibility_deleteitem(_ name: String) -> String {
-        render("m6d61636f732e6163636573736962696c6974792e64656c6574656974656d", [name])
     }
 
     @usableFromInline
@@ -5044,13 +5044,13 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_desktopshellmodel_goodlateafternoon() -> String {
-        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646c61746561667465726e6f6f6e", [])
+    static func macos_desktopshellmodel_goodevening() -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646576656e696e67", [])
     }
 
     @usableFromInline
-    static func macos_desktopshellmodel_goodevening() -> String {
-        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646576656e696e67", [])
+    static func macos_desktopshellmodel_goodlateafternoon() -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646c61746561667465726e6f6f6e", [])
     }
 
     @usableFromInline
@@ -6119,6 +6119,56 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_folders_software_confirmaction() -> String {
+        render("m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d616374696f6e", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_software_confirmbody() -> String {
+        render("m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d626f6479", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_software_confirmtitle() -> String {
+        render("m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_software_heading() -> String {
+        render("m6d61636f732e666f6c646572732e736f6674776172652e68656164696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_software_leftout() -> String {
+        render("m6d61636f732e666f6c646572732e736f6674776172652e6c6566746f7574", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_software_offnote() -> String {
+        render("m6d61636f732e666f6c646572732e736f6674776172652e6f66666e6f7465", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_software_onnote() -> String {
+        render("m6d61636f732e666f6c646572732e736f6674776172652e6f6e6e6f7465", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_software_showall(_ count: String) -> String {
+        render("m6d61636f732e666f6c646572732e736f6674776172652e73686f77616c6c", [count])
+    }
+
+    @usableFromInline
+    static func macos_folders_software_staysnote() -> String {
+        render("m6d61636f732e666f6c646572732e736f6674776172652e73746179736e6f7465", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_software_toggle() -> String {
+        render("m6d61636f732e666f6c646572732e736f6674776172652e746f67676c65", [])
+    }
+
+    @usableFromInline
     static func macos_folders_stays() -> String {
         render("m6d61636f732e666f6c646572732e7374617973", [])
     }
@@ -6456,6 +6506,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_journalupdatedestinationview_openjournalapp() -> String {
         render("m6d61636f732e6a6f75726e616c75706461746564657374696e6174696f6e766965772e6f70656e6a6f75726e616c617070", [])
+    }
+
+    @usableFromInline
+    static func macos_journalwindow_exitfullscreen() -> String {
+        render("m6d61636f732e6a6f75726e616c77696e646f772e6578697466756c6c73637265656e", [])
     }
 
     @usableFromInline
@@ -8609,11 +8664,6 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_ui_systemappprotectionoverride() -> String {
-        render("m6d61636f732e75692e73797374656d61707070726f74656374696f6e6f76657272696465", [])
-    }
-
-    @usableFromInline
     static func macos_ui_devicecontrolanddata() -> String {
         render("m6d61636f732e75692e646576696365636f6e74726f6c616e6464617461", [])
     }
@@ -8844,6 +8894,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_ui_systemappprotectionoverride() -> String {
+        render("m6d61636f732e75692e73797374656d61707070726f74656374696f6e6f76657272696465", [])
+    }
+
+    @usableFromInline
     static func macos_ui_takesinyourtmux() -> String {
         render("m6d61636f732e75692e74616b6573696e796f7572746d7578", [])
     }
@@ -9009,8 +9064,18 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_uicopy_allowbrowsershelp(_ value0: String) -> String {
+        render("m6d61636f732e7569636f70792e616c6c6f7762726f777365727368656c70", [value0])
+    }
+
+    @usableFromInline
     static func macos_uicopy_allowfirstsosolstonecantellwhichwebsiteawindo(_ value0: String) -> String {
         render("m6d61636f732e7569636f70792e616c6c6f776669727374736f736f6c73746f6e6563616e74656c6c7768696368776562736974656177696e646f", [value0])
+    }
+
+    @usableFromInline
+    static func macos_uicopy_allowmorebrowsershelp(_ value0: String) -> String {
+        render("m6d61636f732e7569636f70792e616c6c6f776d6f726562726f777365727368656c70", [value0])
     }
 
     @usableFromInline
@@ -9089,6 +9154,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_uicopy_privatewindowsunchecked(_ value0: String) -> String {
+        render("m6d61636f732e7569636f70792e7072697661746577696e646f7773756e636865636b6564", [value0])
+    }
+
+    @usableFromInline
     static func macos_uicopy_safariisleftoutofwhatthesolstoneapptakesinfro() -> String {
         render("m6d61636f732e7569636f70792e73616661726969736c6566746f75746f6677686174746865736f6c73746f6e6561707074616b6573696e66726f", [])
     }
@@ -9131,21 +9201,6 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_uicopy_tochecksolstonereadstheaddressofthepageeachsa(_ value0: String) -> String {
         render("m6d61636f732e7569636f70792e746f636865636b736f6c73746f6e657265616473746865616464726573736f6674686570616765656163687361", [value0])
-    }
-
-    @usableFromInline
-    static func macos_uicopy_allowbrowsershelp(_ value0: String) -> String {
-        render("m6d61636f732e7569636f70792e616c6c6f7762726f777365727368656c70", [value0])
-    }
-
-    @usableFromInline
-    static func macos_uicopy_allowmorebrowsershelp(_ value0: String) -> String {
-        render("m6d61636f732e7569636f70792e616c6c6f776d6f726562726f777365727368656c70", [value0])
-    }
-
-    @usableFromInline
-    static func macos_uicopy_privatewindowsunchecked(_ value0: String) -> String {
-        render("m6d61636f732e7569636f70792e7072697661746577696e646f7773756e636865636b6564", [value0])
     }
 
     @usableFromInline
@@ -9331,10 +9386,5 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_webtile_offline() -> String {
         render("m6d61636f732e77656274696c652e6f66666c696e65", [])
-    }
-
-    @usableFromInline
-    static func macos_journalwindow_exitfullscreen() -> String {
-        render("m6d61636f732e6a6f75726e616c77696e646f772e6578697466756c6c73637265656e", [])
     }
 }
