@@ -652,7 +652,7 @@ macos.desktopimportpage.discovery.deferunsupported = येथे सपोर�
 
 macos.desktopimportpage.discovery.detailsb1 = तुम्ही निवडलेल्या फोल्डरमधील थेट फाइल आणि कोणत्याही अनपॅक केलेल्या Apple Journal एक्सपोर्ट फोल्डरकडे (AppleJournalEntries), तसेच तिथल्या लोकल ZIP फाइलमधील सूचीकडेच पाहते.
 
-macos.desktopimportpage.discovery.detailsb2 = नोंदींमधील मजकूर कधीही वाचत नाही, आर्काइव्ह उघडून काढत नाही, किंवा फाइलची नावे, पाथ अथवा जुळण्या या कॉम्प्युटरच्या बाहेर पाठवत नाही.
+macos.desktopimportpage.discovery.detailsb2 = नोंदींमधील मजकूर कधीही वाचत नाही, आर्काइव्ह कधीही उघडून काढत नाही, किंवा फाइलची नावे, पाथ अथवा जुळण्या या कॉम्प्युटरच्या बाहेर कधीही पाठवत नाही.
 
 macos.desktopimportpage.discovery.detailsb3 = फक्त क्लाउडवर असलेल्या फाइल, सुरू असलेले डाउनलोड, लपवलेल्या फाइल, लिंक आणि एन्क्रिप्टेड किंवा न वाचता येणारे आर्काइव्ह वगळते.
 
@@ -1274,7 +1274,7 @@ macos.desktopimportpage.takeoutphotos.how.b5 = ही आवृत्ती JPEG
 
 macos.desktopimportpage.takeoutphotos.how.b6 = तुम्ही पुष्टी केल्यावर निवडलेल्या फोटोसाठी TGZ आर्काइव्ह लोकल पातळीवर दुसऱ्यांदा वाचावा लागतो.
 
-macos.desktopimportpage.takeoutphotos.how.b7 = फक्त क्लाउडवर असलेल्या फाइल डाउनलोड केल्या जात नाहीत, आणि हे कधीही Google मध्ये साइन इन करत नाही किंवा स्वतःहून तुमचा एक्सपोर्ट तपासत राहत नाही.
+macos.desktopimportpage.takeoutphotos.how.b7 = फक्त क्लाउडवर असलेल्या फाइल डाउनलोड केल्या जात नाहीत, आणि हे कधीही Google मध्ये साइन इन करत नाही किंवा स्वतःहून तुमचा एक्सपोर्ट कधीही तपासत राहत नाही.
 
 macos.desktopimportpage.takeoutphotos.how.trigger = स्कॅनिंग कसे काम करते
 
