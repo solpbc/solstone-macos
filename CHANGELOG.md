@@ -7,14 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.111] - 2026-12-28
+
 ### Fixed
 
-- on mac, after you discarded waiting browser pages, the solstone app could still say pages had been waiting too long.
-- in a folder, renaming an older photo could bring it into your journal even if you chose to leave it out. a new photo with the old name could get skipped.
-- when your mac couldn't reach your journal, some web pages could get skipped.
-- in Safari, the last changes to a page could be missing from your journal if you closed the tab or went to another page.
+- with "choose photos with your journal" on for a folder, renaming an older photo could bring it into your journal even if you'd left older photos out. on your mac's own disk, a new photo with the old name could also get skipped.
+- after you discarded waiting browser pages, the solstone app could still say pages had been waiting too long.
+- when your mac couldn't reach your journal, web pages could start getting skipped after only a few hours of browsing. far more pages can now wait on your mac.
+- in Safari, what the solstone extension had just taken in from a page could be missing from your journal if you closed the tab or went to another page.
 - in the solstone extension in Safari, long site names now wrap in the note about what you're leaving out and in the question you see after an update.
 - when you bring in older screenshots, the progress count no longer says skipped screenshots are in your journal.
+- on macos 27.3 and later, the private browsing settings could describe steps that System Settings doesn't show. they now say to allow solstone for your browsers there.
 - in German, Italian, Japanese, Korean, Simplified Chinese and Spanish, the solstone extension's steps for Safari now call its settings by the names Safari shows.
 
 ## [2.0.110] - 2026-12-26
