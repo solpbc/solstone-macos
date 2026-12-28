@@ -1265,7 +1265,10 @@ macos.screenshot.moreaboutthis = more about this
 
 macos.screenshot.nothingfrombeforetoday = nothing from before today
 
-macos.screenshot.ofinyourjournal = { $done } of { $total } done
+macos.screenshot.tileprogress = { $count ->
+    [one] { $done } of { $total } done
+   *[other] { $done } of { $total } done
+}
 
 macos.screenshot.pageprogresscount = { $count ->
     [one] { $done } of { $count } done

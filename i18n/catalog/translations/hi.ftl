@@ -1212,8 +1212,6 @@ macos.screenshot.moreaboutthis = इसके बारे में और ज�
 
 macos.screenshot.nothingfrombeforetoday = आज से पहले का कुछ नहीं
 
-macos.screenshot.ofinyourjournal = पूरे हुए: { $total } में से { $done }
-
 macos.screenshot.onlywhatthesolstone = सिर्फ़ वे फ़ाइलें आती हैं जिन्हें solstone ऐप स्क्रीनशॉट के तौर पर पहचान पाता है।
 
 macos.screenshot.opensystemsettings = सिस्टम सेटिंग्ज़ खोलें

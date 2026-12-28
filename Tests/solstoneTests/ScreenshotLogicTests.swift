@@ -159,6 +159,16 @@ struct ScreenshotLogicTests {
         #expect(bringing.pageNotice == ScreenshotCopy.pageProgress(done: 2, total: 9))
         #expect(bringing.state == .on)
 
+        facts.done = 0
+        facts.total = 1
+        let single = presentScreenshots(facts)
+        #expect(single.subline == ScreenshotCopy.tileProgress(done: 0, total: 1))
+        #expect(single.pageNotice == ScreenshotCopy.pageProgress(done: 0, total: 1))
+        #expect(single.state == .on)
+
+        facts.done = 2
+        facts.total = 9
+
         facts.paired = false
         let unpaired = presentScreenshots(facts)
         #expect(unpaired.subline == "from Desktop")

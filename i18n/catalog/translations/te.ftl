@@ -1212,8 +1212,6 @@ macos.screenshot.moreaboutthis = దీని గురించి మరిం
 
 macos.screenshot.nothingfrombeforetoday = ఈ రోజుకు ముందువి ఏమీ లేవు
 
-macos.screenshot.ofinyourjournal = { $total } లో { $done } పూర్తి
-
 macos.screenshot.onlywhatthesolstone = స్క్రీన్‌షాట్‌లుగా గుర్తించిన వాటినే solstone యాప్ స్వీకరిస్తుంది.
 
 macos.screenshot.opensystemsettings = System Settings తెరవండి

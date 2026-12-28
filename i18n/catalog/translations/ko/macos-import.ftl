@@ -1788,8 +1788,6 @@ macos.screenshot.moreaboutthis = 자세한 내용
 
 macos.screenshot.nothingfrombeforetoday = 오늘 이전 항목 가져오지 않음
 
-macos.screenshot.ofinyourjournal = { $total }장 중 { $done }장 처리 완료
-
 macos.screenshot.onlywhatthesolstone = solstone 앱이 스크린샷으로 알아볼 수 있는 것만 들어옵니다.
 
 macos.screenshot.opensystemsettings = 시스템 설정 열기

@@ -1788,8 +1788,6 @@ macos.screenshot.moreaboutthis = これについて詳しく
 
 macos.screenshot.nothingfrombeforetoday = 今日より前はなし
 
-macos.screenshot.ofinyourjournal = { $total }枚中{ $done }枚が完了
-
 macos.screenshot.onlywhatthesolstone = solstoneアプリがスクリーンショットだと判別できるものだけが入ります。
 
 macos.screenshot.opensystemsettings = システム設定を開く

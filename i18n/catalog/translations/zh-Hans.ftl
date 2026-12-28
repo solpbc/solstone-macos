@@ -1212,8 +1212,6 @@ macos.screenshot.moreaboutthis = 更多说明
 
 macos.screenshot.nothingfrombeforetoday = 没有今天之前的内容
 
-macos.screenshot.ofinyourjournal = 已完成 { $done }/{ $total }
-
 macos.screenshot.onlywhatthesolstone = 只有 solstone 应用能判断为截图的才会进来。
 
 macos.screenshot.opensystemsettings = 打开系统设置

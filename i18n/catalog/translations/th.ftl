@@ -1869,8 +1869,6 @@ macos.screenshot.moreaboutthis = ข้อมูลเพิ่มเติม
 
 macos.screenshot.nothingfrombeforetoday = ไม่รวมข้อมูลก่อนวันนี้
 
-macos.screenshot.ofinyourjournal = เสร็จแล้ว { $done } จาก { $total }
-
 macos.screenshot.onlywhatthesolstone = แอป solstone จะรับเฉพาะไฟล์ที่ระบุได้ว่าเป็นภาพหน้าจอ
 
 macos.screenshot.opensystemsettings = เปิดการตั้งค่าระบบ

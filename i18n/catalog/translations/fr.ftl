@@ -1212,8 +1212,6 @@ macos.screenshot.moreaboutthis = en savoir plus
 
 macos.screenshot.nothingfrombeforetoday = rien d’avant aujourd’hui
 
-macos.screenshot.ofinyourjournal = { $done } sur { $total } terminées
-
 macos.screenshot.onlywhatthesolstone = l’app solstone ne reçoit que ce qu’elle reconnaît comme une capture d’écran.
 
 macos.screenshot.opensystemsettings = ouvrir Réglages Système

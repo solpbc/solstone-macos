@@ -7219,11 +7219,6 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_screenshot_ofinyourjournal(_ done: String, _ total: String) -> String {
-        render("m6d61636f732e73637265656e73686f742e6f66696e796f75726a6f75726e616c", [done, total])
-    }
-
-    @usableFromInline
     static func macos_screenshot_onlywhatthesolstone() -> String {
         render("m6d61636f732e73637265656e73686f742e6f6e6c7977686174746865736f6c73746f6e65", [])
     }
@@ -7291,6 +7286,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_screenshot_thelastyear() -> String {
         render("m6d61636f732e73637265656e73686f742e7468656c61737479656172", [])
+    }
+
+    @usableFromInline
+    static func macos_screenshot_tileprogress(_ count: Int, _ done: String, _ total: String) -> String {
+        render("m6d61636f732e73637265656e73686f742e74696c6570726f6772657373", [Int64(count), done, total, String(count)])
     }
 
     @usableFromInline

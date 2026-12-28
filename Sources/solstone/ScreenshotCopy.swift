@@ -40,7 +40,7 @@ enum ScreenshotCopy {
     static func fromFolder(_ line: String) -> String { MacStrings.macos_screenshot_from("\(line)") } // S4
 
     static func tileProgress(done: Int, total: Int) -> String {
-        MacStrings.macos_screenshot_ofinyourjournal("\(done)", MacStrings.number(total)) // S5
+        MacStrings.macos_screenshot_tileprogress(total, MacStrings.number(done), MacStrings.number(total)) // S5
     }
 
     static func pageProgress(done: Int, total: Int) -> String {

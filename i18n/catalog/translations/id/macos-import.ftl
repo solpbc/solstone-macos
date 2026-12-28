@@ -1786,8 +1786,6 @@ macos.screenshot.moreaboutthis = selengkapnya tentang ini
 
 macos.screenshot.nothingfrombeforetoday = tidak ada dari sebelum hari ini
 
-macos.screenshot.ofinyourjournal = { $done } dari { $total } selesai
-
 macos.screenshot.onlywhatthesolstone = hanya yang dapat dikenali aplikasi solstone sebagai tangkapan layar yang masuk.
 
 macos.screenshot.opensystemsettings = buka pengaturan sistem

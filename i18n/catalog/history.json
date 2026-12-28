@@ -25463,8 +25463,8 @@
       "resource": "m6d61636f732e73637265656e73686f742e6f66696e796f75726a6f75726e616c",
       "namespace": "macos.screenshot",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.screenshot.tileprogress",
       "format_intent": "text",
       "arguments": [
         {
@@ -25802,6 +25802,45 @@
       "arguments": [],
       "protected_slots": [],
       "selector": null
+    },
+    {
+      "id": "macos.screenshot.tileprogress",
+      "resource": "m6d61636f732e73637265656e73686f742e74696c6570726f6772657373",
+      "namespace": "macos.screenshot",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "done",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "total",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
     },
     {
       "id": "macos.screenshot.waitingforajournal",

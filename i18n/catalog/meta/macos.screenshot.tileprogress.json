@@ -1,0 +1,35 @@
+{
+  "description": "Progress through older screenshots on the home tile. Done includes delivered, refused, unreadable and deleted screenshots. It does not mean all reached the journal. The count is the total, printed as total.",
+  "context": "the solstone app on macOS, Screenshots home tile. iPhone counterpart: ios.screenshots.tileprogress. Keep translations consistent. source: Sources/solstone/ScreenshotCopy.swift.",
+  "surfaces": [
+    "screenshots"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    },
+    {
+      "name": "done",
+      "type": "string"
+    },
+    {
+      "name": "total",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 33,
+  "source_revision": "e19f232c9e51250db0401f18b45f6fb76f98dd3f8bdfc4bf28eec709b3e0f176",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

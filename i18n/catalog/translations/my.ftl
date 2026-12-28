@@ -1212,8 +1212,6 @@ macos.screenshot.moreaboutthis = ဤအကြောင်း ပိုသိရ�
 
 macos.screenshot.nothingfrombeforetoday = ယနေ့ မတိုင်မီက မည်သည့်အရာမျှ မရှိပါ
 
-macos.screenshot.ofinyourjournal = { $total } ပုံအနက် { $done } ပုံ ပြီးပြီ
-
 macos.screenshot.onlywhatthesolstone = solstone အက်ပ်က မျက်နှာပြင်ပုံဟု ခွဲခြားနိုင်သည့် အရာကိုသာ လက်ခံသည်။
 
 macos.screenshot.opensystemsettings = System Settings ဖွင့်
