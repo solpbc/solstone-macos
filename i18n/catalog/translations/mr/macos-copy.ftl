@@ -12,7 +12,7 @@ macos.accessibility.removeitem = { $name } काढून टाका
 
 macos.addmore.import.browseall = तुमच्या जर्नलमधील सर्व इंपोर्टर पहा
 
-macos.addmore.import.browseall.sub = जर्नल, नोट्स, AI चॅट, ब्लॉग, वर्कआउट आणि शरीर, कॅलेंडर आणि ऑडिओ
+macos.addmore.import.browseall.sub = डायरी ॲप्स, नोट्स, AI चॅट, ब्लॉग, वर्कआउट आणि शरीर, कॅलेंडर आणि ऑडिओ
 
 macos.addmore.import.fallback = इतर ॲप्ससाठी टप्प्याटप्प्याने मदत करणारे इंपोर्टर पाहण्यासाठी तुमचे जर्नल उघडा.
 
@@ -80,15 +80,15 @@ macos.addmore.setup = सेट अप करा
 
 macos.appplacementrepair.installandreopen = इंस्टॉल करून पुन्हा उघडा
 
-macos.appplacementrepair.installsolstoneinapplications = solstone Applications मध्ये इंस्टॉल करा
+macos.appplacementrepair.installsolstoneinapplications = Applications मध्ये solstone इंस्टॉल करा
 
-macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = Finder मध्ये solstone.app Applications मध्ये हलवा, मग ते तेथून उघडा.
+macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = Finder मध्ये solstone.app हे Applications मध्ये हलवा, मग ते तेथून उघडा.
 
 macos.appplacementrepair.openapplications = Applications उघडा
 
 macos.appplacementrepair.solstonecouldntmoveitself = solstone ला स्वतःची जागा बदलता आली नाही
 
-macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone अशा ठिकाणाहून चालत आहे जे पुढच्या वेळी उघडताना कदाचित सापडणार नाही, त्यामुळे macOS ला त्याची स्क्रीन रेकॉर्डिंगची परवानगी कदाचित लक्षात राहणार नाही. solstone Applications या भरवशाच्या ठिकाणी इंस्टॉल करा, मग ते पुन्हा उघडेल.
+macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone अशा ठिकाणाहून चालत आहे जे पुढच्या वेळी उघडताना कदाचित सापडणार नाही, त्यामुळे macOS ला त्याची स्क्रीन रेकॉर्डिंगची परवानगी कदाचित लक्षात राहणार नाही. Applications या भरवशाच्या ठिकाणी solstone इंस्टॉल करा, मग ते पुन्हा उघडेल.
 
 macos.audio.recovered = { $count ->
     [one] { $names }: आधी खंड पडला होता, आता पुन्हा सुरू आहे. या भागातील काही वेळ गहाळ असू शकते.
@@ -108,8 +108,8 @@ macos.browser.hoursago = { $count ->
 }
 
 macos.browser.leftoutspoken = { $count ->
-    [one] solstone ॲप तुमच्या स्क्रीनवरून जे घेते त्यातून { $names } वगळले आहे
-   *[other] solstone ॲप तुमच्या स्क्रीनवरून जे घेते त्यातून { $names } वगळले आहेत
+    [one] solstone ॲप तुमच्या स्क्रीनवरून { $names } घेत नाही
+   *[other] solstone ॲप तुमच्या स्क्रीनवरून { $names } घेत नाही
 }
 
 macos.browser.yesterday = काल
@@ -640,7 +640,7 @@ macos.copy.sourcessegmentsexplainer = तुम्ही येथे चाल�
 
 macos.copy.sourcesunavailable = तुम्ही चालू केलेला स्रोत सुरू झाला नाही
 
-macos.copy.sourcesunavailablereason = डिव्हाइस कदाचित दुसरे ॲप वापरत असेल किंवा ते काढलेले असेल.
+macos.copy.sourcesunavailablereason = डिव्हाइस कदाचित दुसऱ्या ॲपमध्ये वापरात असेल किंवा काढलेले असेल.
 
 macos.copy.stepof = { $m } पैकी पायरी { $n }
 
@@ -798,7 +798,7 @@ macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = हे �
 
 macos.desktopshellmodel.withcomputersound = कॉम्प्युटरच्या आवाजासह
 
-macos.desktopshellmodel.withcomputersoundandactivity = कॉम्प्युटरचा आवाज आणि ॲक्टिव्हिटीसह
+macos.desktopshellmodel.withcomputersoundandactivity = कॉम्प्युटरचा आवाज आणि ॲक्टिव्हिटी यांसह
 
 macos.desktopshellmodel.yesterday = काल
 
@@ -882,7 +882,7 @@ macos.folders.choosefolder = फोल्डर निवडा
 
 macos.folders.cloud.confirmbody.icloud = हे चालू केल्यावर, ज्यांचा कंटेंट जर्नलमध्ये येऊ शकतो अशाच फाइल डाउनलोड होतात. जे जुळते ते तुमच्या जर्नलमध्ये जाते आणि त्यानंतर डाउनलोड केलेली प्रत्येक कॉपी या mac वरून काढून टाकली जाते. तुमच्या फाइल iCloud मध्ये जशाच्या तशा राहतात. लो पॉवर मोड किंवा स्लीप सुरू असताना, तसेच मीटर केलेल्या किंवा लो डेटा कनेक्शनवर डाउनलोड प्रतीक्षेत राहतात.
 
-macos.folders.cloud.confirmbody.storage = हे चालू केल्यावर, ज्यांचा कंटेंट जर्नलमध्ये येऊ शकतो अशाच फाइल डाउनलोड होतात. जे जुळते ते तुमच्या जर्नलमध्ये जाते आणि डाउनलोड केलेली कॉपी तुमचे स्टोरेज ॲप ती काढून जागा मोकळी करेपर्यंत या mac वर राहते. तुमच्या फाइल क्लाउड स्टोरेजमध्ये जशाच्या तशा राहतात. लो पॉवर मोड किंवा स्लीप सुरू असताना, तसेच मीटर केलेल्या किंवा लो डेटा कनेक्शनवर डाउनलोड प्रतीक्षेत राहतात.
+macos.folders.cloud.confirmbody.storage = हे चालू केल्यावर, ज्यांचा कंटेंट जर्नलमध्ये येऊ शकतो अशाच फाइल डाउनलोड होतात. जे जुळते ते तुमच्या जर्नलमध्ये जाते आणि तुमचे स्टोरेज ॲप डाउनलोड केलेली कॉपी काढून जागा मोकळी करेपर्यंत ती या mac वर राहते. तुमच्या फाइल क्लाउड स्टोरेजमध्ये जशाच्या तशा राहतात. लो पॉवर मोड किंवा स्लीप सुरू असताना, तसेच मीटर केलेल्या किंवा लो डेटा कनेक्शनवर डाउनलोड प्रतीक्षेत राहतात.
 
 macos.folders.cloud.confirmsize = सुमारे { $size } डाउनलोड होईल.
 
@@ -930,7 +930,7 @@ macos.folders.cloud.offnote.storage = फक्त क्लाउड स्ट�
 
 macos.folders.cloud.onnote.icloud = ज्यांचा कंटेंट जर्नलमध्ये येऊ शकतो अशाच फाइल डाउनलोड होतात. जे जुळते ते तुमच्या जर्नलमध्ये जाते आणि त्यानंतर डाउनलोड केलेली प्रत्येक कॉपी या mac वरून काढून टाकली जाते.
 
-macos.folders.cloud.onnote.storage = ज्यांचा कंटेंट जर्नलमध्ये येऊ शकतो अशाच फाइल डाउनलोड होतात. जे जुळते ते तुमच्या जर्नलमध्ये जाते आणि डाउनलोड केलेली कॉपी तुमचे स्टोरेज ॲप ती काढून जागा मोकळी करेपर्यंत या mac वर राहते.
+macos.folders.cloud.onnote.storage = ज्यांचा कंटेंट जर्नलमध्ये येऊ शकतो अशाच फाइल डाउनलोड होतात. जे जुळते ते तुमच्या जर्नलमध्ये जाते आणि तुमचे स्टोरेज ॲप डाउनलोड केलेली कॉपी काढून जागा मोकळी करेपर्यंत ती या mac वर राहते.
 
 macos.folders.cloud.previewoff.icloud = { $count ->
     [one] आणखी 1 फक्त iCloud मध्ये आहे ({ $size })
@@ -1392,7 +1392,7 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = पेअरिंग
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = ही लिंक दुसऱ्या जर्नलसाठी आहे. तुम्हाला हव्या असलेल्या जर्नलमधून नवीन लिंक घ्या.
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = ही पेअरिंगची वेळ बंद झाली किंवा संपली आहे. तुमच्या जर्नलच्या नेटवर्क व्ह्यूमधून नवीन लिंक घ्या आणि पुन्हा प्रयत्न करा.
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = ही पेअरिंगची वेळ संपली आहे. तुमच्या जर्नलच्या नेटवर्क व्ह्यूमधून नवीन लिंक घ्या आणि पुन्हा प्रयत्न करा.
 
 macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = तुमच्या जर्नलने ही पेअरिंग लिंक स्वीकारली नाही. त्याच्या नेटवर्क व्ह्यूमधून नवीन लिंक घ्या आणि पुन्हा प्रयत्न करा.
 
@@ -1408,7 +1408,7 @@ macos.photos.action.turnoff = फोटो बंद करा
 
 macos.photos.action.turnon = फोटो चालू करा
 
-macos.photos.fact.keepswhatsin = तुम्ही पॉज केले किंवा हे बंद केले, तरी तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते.
+macos.photos.fact.keepswhatsin = तुम्ही हे पॉज केले किंवा बंद केले, तरी तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते.
 
 macos.photos.fact.staysifdeleted = तुमच्या जर्नलमध्ये आधीच असलेला फोटो तुम्ही Photos मधून हटवला, तरी तो तेथेच राहतो.
 
@@ -1444,7 +1444,7 @@ macos.photos.page.steady.widen = अद्ययावत आहे. काल�
 
 macos.photos.page.systemlibrary = तुमच्याकडे एकापेक्षा जास्त फोटो लायब्ररी असतील, तर फक्त तुमची System Photo Library येते.
 
-macos.photos.page.whatittakesin = हे चालू असताना, solstone ॲप तुमच्या लायब्ररीतील फोटोंचे तपशील वाचते, म्हणजे कोणते फोटो तुमच्या दिवसांचा भाग आहेत ते तुमचे जर्नल निवडू शकते. मग ते फक्त त्याच फोटोंच्या छोट्या कॉपी घेते आणि त्या तुमच्या जर्नलमध्ये जोडते. मूळ फोटो तुमच्या लायब्ररीतच राहतात, लपवलेले फोटो कधीही वाचले जात नाहीत आणि तुमच्या लायब्ररीतील काहीही बदलले जात नाही.
+macos.photos.page.whatittakesin = हे चालू असताना, solstone ॲप तुमच्या लायब्ररीतील फोटोंचे तपशील वाचते, म्हणजे कोणते फोटो तुमच्या दिवसांचा भाग आहेत ते तुमचे जर्नल निवडू शकते. मग ॲप फक्त त्याच फोटोंच्या छोट्या कॉपी घेते आणि त्या तुमच्या जर्नलमध्ये जोडते. मूळ फोटो तुमच्या लायब्ररीतच राहतात, लपवलेले फोटो कधीही वाचले जात नाहीत आणि तुमच्या लायब्ररीतील काहीही बदलले जात नाही.
 
 macos.photos.reason.albumcheck = कोणते फोटो तुम्ही काढले याची पुष्टी तुमच्या जर्नलला करता आली नाही, त्यामुळे तुमचे फोटो सुटू नयेत म्हणून फोटो सिंक थांबले. solstone चे अपडेट आहे का ते तपासा.
 
@@ -1462,7 +1462,7 @@ macos.photos.reason.restricted = या mac वरील निर्बंध�
 
 macos.photos.reason.scanfailed = solstone ॲपला तुमची लायब्ररी स्कॅन करणे पूर्ण करता आले नाही. ते पुढच्या तपासणीच्या वेळी पुन्हा प्रयत्न करेल.
 
-macos.photos.reason.unavailable = solstone ॲप तुमची फोटो लायब्ररी उघडू शकत नाही, त्यामुळे या mac वरून नवीन काहीही येत नाही. तुमची System Photo Library Photos मध्ये उघडल्यावर ते पुन्हा सुरू होते.
+macos.photos.reason.unavailable = solstone ॲप तुमची फोटो लायब्ररी उघडू शकत नाही, त्यामुळे या mac वरून नवीन काहीही येत नाही. तुमची System Photo Library Photos मध्ये उघडल्यावर फोटो पुन्हा येऊ लागतात.
 
 macos.photos.reason.unpaired = तुमची लायब्ररी स्कॅन करण्यासाठी आणि कोणते फोटो यावेत ते निवडण्यासाठी आधी तुमचे जर्नल कनेक्ट करा.
 
@@ -1520,7 +1520,7 @@ macos.settings.activityfollowsyourexclusionsitcontinueswhile = तुम्ह�
 
 macos.settings.address = पत्ता
 
-macos.settings.addressesincludethesiteandpathwithout = पत्त्यांमध्ये साइट आणि पाथ असतो, पण क्वेरी स्ट्रिंग किंवा फ्रॅगमेंट नसतात.
+macos.settings.addressesincludethesiteandpathwithout = पत्त्यांमध्ये साइट आणि पाथ असतात, पण क्वेरी स्ट्रिंग किंवा फ्रॅगमेंट नसतात.
 
 macos.settings.advanced = प्रगत
 
@@ -1590,7 +1590,7 @@ macos.settings.ifbrowsersareallowedinsystemsettings = System Settings मध्�
 
 macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = iPhone Mirroring चालू असेल, तर macos तुमच्या iphone वरील अलर्टही येथे दाखवू शकते.
 
-macos.settings.ifitconnectsagainitcomesback = ते पुन्हा कनेक्ट झाले, तर त्याच्या डीफॉल्ट सेटिंगसह परत येते. ते बंदच ठेवायचे असेल, तर काढून टाकण्याऐवजी बंद करा.
+macos.settings.ifitconnectsagainitcomesback = तो पुन्हा कनेक्ट झाला, तर त्याच्या डीफॉल्ट सेटिंगसह परत येतो. तो बंदच ठेवायचा असेल, तर काढून टाकण्याऐवजी बंद करा.
 
 macos.settings.ifsolstoneisoninsystemsettings = System Settings मध्ये solstone चालू असेल आणि पुन्हा उघडूनही उपयोग होत नसेल, तर वजा चिन्हाच्या बटणाने त्या सूचीतून solstone काढून टाका, मग हा पर्याय बंद करून पुन्हा चालू करा.
 
@@ -1656,7 +1656,7 @@ macos.settings.notificationsonthismac = या mac वरील नोटिफ�
 
 macos.settings.nowebsitesleftout = एकही वेबसाइट वगळलेली नाही
 
-macos.settings.onsolstonecanreadthesebrowserswindow = चालू: solstone या ब्राउझरच्या विंडोंची शीर्षके वाचू शकते, त्यामुळे त्यांच्या खाजगी विंडो तुमच्या जर्नलबाहेर ठेवल्या जातात.
+macos.settings.onsolstonecanreadthesebrowserswindow = चालू: solstone या ब्राउझरांच्या विंडोंची शीर्षके वाचू शकते, त्यामुळे त्यांच्या खाजगी विंडो तुमच्या जर्नलबाहेर ठेवल्या जातात.
 
 macos.settings.openinfinder = Finder मध्ये उघडा
 
@@ -1786,7 +1786,7 @@ macos.settings.youcanrevieworrevoketheseanytime = तुम्ही या प�
 
 macos.settings.yourjournalisgettingitsownapp = तुमच्या जर्नलला स्वतःचे ॲप मिळत आहे
 
-macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = आत्ता तुमच्या जर्नलशी संपर्क होत नाही. तुमचे अलर्टचे खालचे प्राधान्य अजूनही सेव्ह आहे.
+macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = आत्ता तुमच्या जर्नलशी संपर्क होत नाही. खाली दिलेले या mac वरील तुमचे अलर्टचे प्राधान्य अजूनही सेव्ह आहे.
 
 macos.settings.yourmemoriesaresentonlytoyour = तुमच्या आठवणी फक्त तुम्ही सेट केलेल्या जर्नलमध्येच पाठवल्या जातात. दुसरे काहीही नाही, दुसरीकडे कुठेही नाही.
 
@@ -1858,13 +1858,13 @@ macos.statushealthsummary.morewaitingcount = { $count ->
    *[other] आणखी { $count } प्रतीक्षेत
 }
 
-macos.statushealthsummary.nothingislostsyncresumeswhenitsback = काहीही हरवलेले नाही · परत आल्यावर सिंक पुन्हा सुरू होते
+macos.statushealthsummary.nothingislostsyncresumeswhenitsback = काहीही हरवलेले नाही · जर्नल परत आल्यावर सिंक पुन्हा सुरू होते
 
 macos.statushealthsummary.nothingisreachingyourjournalyet = तुमच्या जर्नलपर्यंत अजून काहीही पोहोचत नाही
 
 macos.statushealthsummary.paused = पॉज केले ·{ $slot0 }{ $value0 }
 
-macos.statushealthsummary.retryingthelastupload = शेवटचे अपलोड पुन्हा पाठवण्याचा प्रयत्न करत आहे
+macos.statushealthsummary.retryingthelastupload = शेवटचे अपलोड पुन्हा करण्याचा प्रयत्न करत आहे
 
 macos.statushealthsummary.segmentwaiting.plural = { $count ->
     [one] { $count } भाग प्रतीक्षेत
@@ -1882,8 +1882,8 @@ macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural =
 }
 
 macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural = { $count ->
-    [one] { $count } भाग येथे प्रतीक्षेत · काहीही हरवलेले नाही, परत आल्यावर सिंक पुन्हा सुरू होते
-   *[other] { $count } भाग येथे प्रतीक्षेत · काहीही हरवलेले नाही, परत आल्यावर सिंक पुन्हा सुरू होते
+    [one] { $count } भाग येथे प्रतीक्षेत · काहीही हरवलेले नाही, जर्नल परत आल्यावर सिंक पुन्हा सुरू होते
+   *[other] { $count } भाग येथे प्रतीक्षेत · काहीही हरवलेले नाही, जर्नल परत आल्यावर सिंक पुन्हा सुरू होते
 }
 
 macos.statushealthsummary.syncedto = सिंक झाले:{ $slot0 }{ $value0 }
@@ -1958,7 +1958,7 @@ macos.ui.checking = तपासत आहे
 
 macos.ui.choose = निवडा
 
-macos.ui.chooseyourobsidianvault = तुमचे Obsidian vault निवडा
+macos.ui.chooseyourobsidianvault = तुमचा Obsidian vault निवडा
 
 macos.ui.claimednotverified = स्वतः सांगितलेली, पडताळलेली नाही
 
