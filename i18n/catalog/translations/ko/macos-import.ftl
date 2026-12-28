@@ -1788,7 +1788,7 @@ macos.screenshot.moreaboutthis = 자세한 내용
 
 macos.screenshot.nothingfrombeforetoday = 오늘 이전 항목 가져오지 않음
 
-macos.screenshot.ofinyourjournal = { $total }장 중 { $done }장이 내 저널에 있음
+macos.screenshot.ofinyourjournal = { $total }장 중 { $done }장 처리 완료
 
 macos.screenshot.onlywhatthesolstone = solstone 앱이 스크린샷으로 알아볼 수 있는 것만 들어옵니다.
 
@@ -1799,7 +1799,7 @@ macos.screenshot.otherfilesinstay = { $name } 폴더에 있는 다른 파일은 
 macos.screenshot.otherfilesonyour = { $name }에 있는 다른 파일은 원래 위치에 그대로 있습니다.
 
 macos.screenshot.pageprogresscount = { $count ->
-   *[other] 스크린샷 { $count }장 중 { $done }장이 내 저널에 있음
+   *[other] { $count }장 중 { $done }장 처리 완료
 }
 
 macos.screenshot.screenshots2 = 스크린샷

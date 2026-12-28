@@ -1888,10 +1888,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ done</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ done</string>
+			<string>⁨%3$@⁩장 중 ⁨%2$@⁩장 처리 완료</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e73637265656e73686f74636f70792e73637265656e73686f74732e706c7572616c</key>

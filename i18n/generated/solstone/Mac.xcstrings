@@ -165999,7 +165999,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "⁨%2$@⁩장 중 ⁨%1$@⁩장 처리 완료"
           }
         },
         "my": {
@@ -166635,16 +166635,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%3$@⁩장 중 ⁨%2$@⁩장 처리 완료"
                     }
                   }
                 }
