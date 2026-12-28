@@ -2424,10 +2424,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ completati</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ done</string>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ completato</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ done</string>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ completati</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e73637265656e73686f74636f70792e73637265656e73686f74732e706c7572616c</key>

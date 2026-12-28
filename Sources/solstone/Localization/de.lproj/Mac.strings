@@ -2607,7 +2607,7 @@
 	<key>m6d61636f732e73637265656e73686f742e6e6f7468696e6766726f6d6265666f7265746f646179</key>
 	<string>nichts von vor heute</string>
 	<key>m6d61636f732e73637265656e73686f742e6f66696e796f75726a6f75726e616c</key>
-	<string>⁨%1$@⁩ of ⁨%2$@⁩ done</string>
+	<string>⁨%1$@⁩ von ⁨%2$@⁩ fertig</string>
 	<key>m6d61636f732e73637265656e73686f742e6f6e6c7977686174746865736f6c73746f6e65</key>
 	<string>es kommt nur herein, was die solstone-App als Bildschirmfoto erkennt.</string>
 	<key>m6d61636f732e73637265656e73686f742e6f70656e73797374656d73657474696e6773</key>

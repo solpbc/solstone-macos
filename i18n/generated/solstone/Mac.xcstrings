@@ -165951,7 +165951,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "⁨%1$@⁩ von ⁨%2$@⁩ fertig"
           }
         },
         "en-US": {
@@ -165963,31 +165963,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "⁨%1$@⁩ de ⁨%2$@⁩ completadas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "⁨%1$@⁩ sur ⁨%2$@⁩ terminées"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "पूरे हुए: ⁨%2$@⁩ में से ⁨%1$@⁩"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "⁨%1$@⁩ dari ⁨%2$@⁩ selesai"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "⁨%1$@⁩ su ⁨%2$@⁩ completati"
           }
         },
         "ja": {
@@ -166005,31 +166005,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "⁨%2$@⁩ ပုံအနက် ⁨%1$@⁩ ပုံ ပြီးပြီ"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "⁨%1$@⁩ de ⁨%2$@⁩ concluídas"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "⁨%2$@⁩ లో ⁨%1$@⁩ పూర్తి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "เสร็จแล้ว ⁨%1$@⁩ จาก ⁨%2$@⁩"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ done"
+            "value": "已完成 ⁨%1$@⁩/⁨%2$@⁩"
           }
         }
       }
@@ -166402,13 +166402,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ von ⁨%3$@⁩ fertig"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ von ⁨%3$@⁩ fertig"
                     }
                   }
                 }
@@ -166455,16 +166455,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ completadas"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ completada"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ completadas"
                     }
                   }
                 }
@@ -166483,16 +166489,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ sur ⁨%3$@⁩ terminées"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ sur ⁨%3$@⁩ terminée"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ sur ⁨%3$@⁩ terminées"
                     }
                   }
                 }
@@ -166514,13 +166526,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "पूरे हुए: ⁨%3$@⁩ में से ⁨%2$@⁩"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "पूरे हुए: ⁨%3$@⁩ में से ⁨%2$@⁩"
                     }
                   }
                 }
@@ -166539,16 +166551,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ dari ⁨%3$@⁩ selesai"
                     }
                   }
                 }
@@ -166567,16 +166573,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ su ⁨%3$@⁩ completati"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ su ⁨%3$@⁩ completato"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ su ⁨%3$@⁩ completati"
                     }
                   }
                 }
@@ -166651,16 +166663,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "မျက်နှာပြင်ပုံ ⁨%3$@⁩ ပုံအနက် ⁨%2$@⁩ ပုံ ပြီးပြီ"
                     }
                   }
                 }
@@ -166679,16 +166685,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ concluídas"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ concluída"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ concluídas"
                     }
                   }
                 }
@@ -166710,13 +166722,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%3$@⁩ స్క్రీన్‌షాట్‌లో ⁨%2$@⁩ పూర్తి"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%3$@⁩ స్క్రీన్‌షాట్‌లలో ⁨%2$@⁩ పూర్తి"
                     }
                   }
                 }
@@ -166735,16 +166747,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "เสร็จแล้ว ⁨%2$@⁩ จาก ⁨%3$@⁩ ภาพ"
                     }
                   }
                 }
@@ -166763,16 +166769,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "已完成 ⁨%2$@⁩/⁨%3$@⁩"
                     }
                   }
                 }
