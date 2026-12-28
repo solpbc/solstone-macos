@@ -48,7 +48,7 @@ macos.agents.staysinjournal = तुम्ही हे बंद केले �
 
 macos.agents.syncpausedsubline = सिंक पॉज केले
 
-macos.agents.trouble = तुमच्या { $agent } सेशनमध्ये समस्या आली आहे. तुमच्या { $agent } सेशनचे लॉग वाचता येतात का आणि तुमच्या जर्नलशी संपर्क होतो का व ते अद्ययावत आहे का ते तपासा, नंतर पुन्हा प्रयत्न करा.
+macos.agents.trouble = तुमच्या { $agent } सेशनमध्ये समस्या आली आहे. तुमच्या { $agent } सेशनचे लॉग वाचता येतात का, तुमच्या जर्नलशी संपर्क होतो का आणि ते अद्ययावत आहे का ते तपासा, नंतर पुन्हा प्रयत्न करा.
 
 macos.agents.troublesub = पूर्ण करता आले नाही
 
@@ -59,7 +59,7 @@ macos.agents.waiting = { $count ->
    *[other] { $display } सिंक होण्याच्या प्रतीक्षेत
 }
 
-macos.app.allgoodonsyncedto = सर्व व्यवस्थित · चालू, { $journalslot } शी सिंक केले
+macos.app.allgoodonsyncedto = सर्व व्यवस्थित · चालू, { $journalslot } शी सिंक झाले
 
 macos.app.cantreachyourjournalrightnow = आत्ता तुमच्या जर्नलशी संपर्क होत नाही
 
@@ -70,9 +70,9 @@ macos.app.catchingupcount = { $count ->
    *[other] राहिलेले काम पूर्ण होत आहे · { $count } भागांपैकी { $checked }
 }
 
-macos.app.catchingupretryinganupload = राहिलेले काम पूर्ण होत आहे · अपलोड पुन्हा प्रयत्न करत आहे
+macos.app.catchingupretryinganupload = राहिलेले काम पूर्ण होत आहे · अपलोडचा पुन्हा प्रयत्न करत आहे
 
-macos.app.catchingupsendingthelatest = राहिलेले काम पूर्ण होत आहे · ताजे पाठवत आहे
+macos.app.catchingupsendingthelatest = राहिलेले काम पूर्ण होत आहे · सर्वात नवीन पाठवत आहे
 
 macos.app.connectionunavailable = कनेक्शन उपलब्ध नाही
 
@@ -82,13 +82,13 @@ macos.app.couldntsetup = { $value }: सेट अप करता आले न
 
 macos.app.couldntunderstandyourjournal = तुमच्या जर्नलचा प्रतिसाद समजला नाही
 
-macos.app.dago = { $value } दिवसांपूर्वी
+macos.app.dago = { $value } दिवस आधी
 
 macos.app.finishsettingupinthejournalapp = journal ॲपमध्ये सेटअप पूर्ण करा. तुमचे जर्नल तयार झाल्यावर येथे दिसेल
 
-macos.app.firstlastrepeat = { $value } · पहिले { $value2 } · शेवटचे { $value3 } · पुन्हा { $value4 }
+macos.app.firstlastrepeat = { $value } · पहिले { $value2 } · शेवटचे { $value3 } · पुनरावृत्ती { $value4 }
 
-macos.app.hago = { $value } तासांपूर्वी
+macos.app.hago = { $value } ता पूर्वी
 
 macos.app.invalidjournaladdress = अवैध जर्नल पत्ता
 
@@ -98,9 +98,9 @@ macos.app.journalconnectionerror = जर्नल कनेक्शन त्�
 
 macos.app.journalhealthyonthismac = या mac वरील जर्नल व्यवस्थित आहे
 
-macos.app.mago = { $value } मिनिटांपूर्वी
+macos.app.mago = { $value } मि पूर्वी
 
-macos.app.minago.native = { $value0 }{ $slot0 }मिनिटांपूर्वी
+macos.app.minago.native = { $value0 }{ $slot0 }मि पूर्वी
 
 macos.app.noacquireravailable = कॉपी आणणारा प्रोग्राम उपलब्ध नाही
 
@@ -112,7 +112,7 @@ macos.app.openyourjournalpaneltoconnectthis = हा mac पुन्हा क�
 
 macos.app.pageshuman = solstone पॉज केले
 
-macos.app.pairedbutthelocalconnectioncouldnt = पेअर झाले, पण लोकल कनेक्शन सुरू होता आले नाही
+macos.app.pairedbutthelocalconnectioncouldnt = पेअर झाले, पण लोकल कनेक्शन सुरू होऊ शकले नाही
 
 macos.app.pairedbutthismaccouldntread = पेअर झाले, पण या mac ला पेअरिंग वाचता आले नाही
 
@@ -120,7 +120,7 @@ macos.app.pairinglinkismalformed = पेअरिंग लिंक चुक�
 
 macos.app.pairingmismatch = हे तुम्ही पेअर केलेल्या जर्नलशी जुळत नाही
 
-macos.app.pairingwasrevokedpairagaintoreconnect = पेअरिंगचा ॲक्सेस काढून घेतला होता. पुन्हा कनेक्ट करण्यासाठी पुन्हा पेअर करा.
+macos.app.pairingwasrevokedpairagaintoreconnect = पेअरिंगचा ॲक्सेस काढून घेतला आहे. पुन्हा कनेक्ट करण्यासाठी पुन्हा पेअर करा.
 
 macos.app.ready = { $value }: तयार
 
@@ -175,7 +175,7 @@ macos.app.yourjournalneedsanewlink = तुमच्या जर्नलला
 
 macos.app.yourjournalrefusedthissync = तुमच्या जर्नलने हे सिंक नाकारले.
 
-macos.dashboardlock.browser = तुम्ही जर्नल PIN सेट केला तरच ब्राउझरमध्ये उघडलेली पेज लॉक होतात.
+macos.dashboardlock.browser = तुम्ही जर्नल PIN देखील सेट केला तरच ब्राउझरमध्ये उघडलेली पेज लॉक होतात.
 
 macos.dashboardlock.disable = या mac वर डॅशबोर्ड लॉक बंद करा
 
@@ -185,13 +185,13 @@ macos.dashboardlock.heading = डॅशबोर्ड लॉक
 
 macos.dashboardlock.locked = तुमच्या जर्नलचा डॅशबोर्ड लॉक आहे
 
-macos.dashboardlock.note = या mac वरील solstone ॲपमधील जर्नल विंडोसाठी चालू आहे. Touch ID, apple watch किंवा तुमचा mac पासवर्ड वापरते. तुम्ही जर्नल PIN सेट केला तरच ब्राउझरमध्ये उघडलेली पेज लॉक होतात.
+macos.dashboardlock.note = या mac वरील solstone ॲपमधील जर्नल विंडोसाठी चालू आहे. Touch ID, apple watch किंवा तुमचा mac पासवर्ड वापरते. तुम्ही जर्नल PIN देखील सेट केला तरच ब्राउझरमध्ये उघडलेली पेज लॉक होतात.
 
-macos.dashboardlock.note.notouchid = या mac वरील solstone ॲपमधील जर्नल विंडोसाठी चालू आहे. तुमचा mac पासवर्ड वापरते. तुम्ही जर्नल PIN सेट केला तरच ब्राउझरमध्ये उघडलेली पेज लॉक होतात.
+macos.dashboardlock.note.notouchid = या mac वरील solstone ॲपमधील जर्नल विंडोसाठी चालू आहे. तुमचा mac पासवर्ड वापरते. तुम्ही जर्नल PIN देखील सेट केला तरच ब्राउझरमध्ये उघडलेली पेज लॉक होतात.
 
 macos.dashboardlock.password = mac पासवर्डने अनलॉक करा
 
-macos.dashboardlock.paused = डॅशबोर्ड लॉक चालू आहे, पण या mac ला आत्ता लॉग-इन पासवर्ड नाही, त्यामुळे हे ॲप तुमचा डॅशबोर्ड लॉक करू शकत नाही. तुम्ही जर्नल PIN सेट केला असल्यास तो अजूनही काम करतो. System Settings मध्ये पासवर्ड सेट अप करा, किंवा येथे डॅशबोर्ड लॉक बंद करा.
+macos.dashboardlock.paused = डॅशबोर्ड लॉक चालू आहे, पण या mac ला आत्ता लॉग-इन पासवर्ड नाही, त्यामुळे हे ॲप तुमचा डॅशबोर्ड लॉक करू शकत नाही. तुम्ही जर्नल PIN सेट केला असल्यास तो अजूनही डॅशबोर्ड लॉक करतो. System Settings मध्ये पासवर्ड सेट अप करा, किंवा येथे डॅशबोर्ड लॉक बंद करा.
 
 macos.dashboardlock.retry = अनलॉक पूर्ण झाले नाही. पुन्हा प्रयत्न करा.
 
@@ -230,7 +230,7 @@ macos.deck.quiet.a11y.expand.background = पार्श्वभूमीत�
 
 macos.deck.quiet.heading = { $count ->
     [one] पार्श्वभूमीत सुरू आहे (1)
-   *[other] पार्श्वभूमीत सुरू आहे ({ $count })
+   *[other] पार्श्वभूमीत सुरू आहेत ({ $count })
 }
 
 macos.deck.quiet.heading.background = { $count ->
@@ -242,7 +242,7 @@ macos.deck.tile.a11y.hint = ही टाइल उघडते
 
 macos.deck.tile.a11y.kind = टाइल
 
-macos.deck.tile.a11y.moved = { $count } पैकी { $position } व्या जागी हलवले
+macos.deck.tile.a11y.moved = { $count } पैकी { $position } क्रमांकावर हलवले
 
 macos.deck.tile.menu.earlier = आधी हलवा
 
@@ -264,7 +264,7 @@ macos.deck.unpinfailed = ही टाइल काढून टाकता आ
 
 macos.desktop.shared.about.opensourcelocalfirst = ओपन सोर्स, लोकल-फर्स्ट.
 
-macos.desktop.shared.about.pendingsettingstab = journal
+macos.desktop.shared.about.pendingsettingstab = जर्नल
 
 macos.desktop.shared.about.setupwelcomebody1 = तुम्ही solstone ॲपसोबत जे शेअर करता ते हे ॲप घेते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते.
 
@@ -512,7 +512,7 @@ macos.desktopimportpage.checkingcompletefile = पूर्ण फाइल त�
 
 macos.desktopimportpage.checkingfile = फाइल तपासत आहे
 
-macos.desktopimportpage.checkingyourjournal = तुमचे जर्नल तपासत आहे
+macos.desktopimportpage.checkingyourjournal = तुमचे जर्नल तपासत आहे.
 
 macos.desktopimportpage.choosefiles = फाइल निवडा…
 
@@ -568,7 +568,7 @@ macos.desktopimportpage.discovery.actionreveal = Finder मध्ये दा�
 
 macos.desktopimportpage.discovery.actionshowagain = पुन्हा दाखवा
 
-macos.desktopimportpage.discovery.actionswitchrepeat = नियमित तपासणी { $folder } वर बदला
+macos.desktopimportpage.discovery.actionswitchrepeat = नियमित तपासणी { $folder } वर हलवा
 
 macos.desktopimportpage.discovery.actiontryagain = पुन्हा प्रयत्न करा
 
@@ -596,23 +596,23 @@ macos.desktopimportpage.discovery.confirmbtnsendentire = पूर्ण फा�
 
 macos.desktopimportpage.discovery.confirmdestination = कुठे जाणार
 
-macos.desktopimportpage.discovery.confirmhealthsized = ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुम्ही प्रीव्ह्यू पाहून काहीही जोडण्यापूर्वी पुष्टी करू शकाल यासाठी तुमचे जर्नल ती एक तास ठेवते, आणि फेरी संपल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmhealthsized = ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. काहीही जोडण्यापूर्वी तुम्हाला प्रीव्ह्यू पाहून पुष्टी करता यावी म्हणून तुमचे जर्नल ती एक तास ठेवते, आणि फेरी संपल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmhealthunsized = ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुम्ही प्रीव्ह्यू पाहून काहीही जोडण्यापूर्वी पुष्टी करू शकाल यासाठी तुमचे जर्नल ती एक तास ठेवते, आणि फेरी संपल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmhealthunsized = ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. काहीही जोडण्यापूर्वी तुम्हाला प्रीव्ह्यू पाहून पुष्टी करता यावी म्हणून तुमचे जर्नल ती एक तास ठेवते, आणि फेरी संपल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = हा mac या फोल्डरमधील नोंदी, फोटो आणि ऑडिओ एका एक्सपोर्टमध्ये पॅकेज करून इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलकडे पाठवतो, आणि गरज असल्यास फोटो रूपांतरित करतो. तुमचे जर्नल त्याची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = हा mac या { $size } फाइलमधील नोंदी, फोटो आणि ऑडिओ एका एक्सपोर्टमध्ये पॅकेज करून इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलकडे पाठवतो, आणि गरज असल्यास फोटो रूपांतरित करतो. ही Apple Journal एक्सपोर्ट नसेल किंवा तिचे पॅकेज बनवता आले नाही तर तुमच्या जर्नलमध्ये काहीही जात नाही. तुमचे जर्नल एक्सपोर्टची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = हा mac या { $size } फाइलमधील नोंदी, फोटो आणि ऑडिओ एका एक्सपोर्टमध्ये पॅकेज करून इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलकडे पाठवतो, आणि गरज असल्यास फोटो रूपांतरित करतो. ही फाइल Apple Journal एक्सपोर्ट नसेल किंवा तिचे पॅकेज बनवता आले नाही, तर तुमच्या जर्नलमध्ये काहीही जात नाही. तुमचे जर्नल एक्सपोर्टची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = हा mac या फाइलमधील नोंदी, फोटो आणि ऑडिओ एका एक्सपोर्टमध्ये पॅकेज करून इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलकडे पाठवतो, आणि गरज असल्यास फोटो रूपांतरित करतो. ही Apple Journal एक्सपोर्ट नसेल किंवा तिचे पॅकेज बनवता आले नाही तर तुमच्या जर्नलमध्ये काहीही जात नाही. तुमचे जर्नल एक्सपोर्टची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = हा mac या फाइलमधील नोंदी, फोटो आणि ऑडिओ एका एक्सपोर्टमध्ये पॅकेज करून इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलकडे पाठवतो, आणि गरज असल्यास फोटो रूपांतरित करतो. ही फाइल Apple Journal एक्सपोर्ट नसेल किंवा तिचे पॅकेज बनवता आले नाही, तर तुमच्या जर्नलमध्ये काहीही जात नाही. तुमचे जर्नल एक्सपोर्टची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = हा इंपोर्ट फक्त Blogger आणत असला तरी ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
 macos.desktopimportpage.discovery.confirmmixedbloggerunsized = हा इंपोर्ट फक्त Blogger आणत असला तरी ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmmixedgeminisized = हा इंपोर्ट फक्त Gemini ॲक्टिव्हिटी आणत असला तरी ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमच्या जर्नलमध्ये Gemini साठी मूळ फाइल ठेवा चालू नसेल, तर इंपोर्ट पूर्ण झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmmixedgeminisized = हा इंपोर्ट फक्त Gemini ॲक्टिव्हिटी आणत असला तरी ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते. तुमच्या जर्नलमध्ये Gemini साठी "मूळ फाइल ठेवा" चालू नसेल, तर इंपोर्ट पूर्ण झाल्यावर ते अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmmixedgeminiunsized = हा इंपोर्ट फक्त Gemini ॲक्टिव्हिटी आणत असला तरी ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमच्या जर्नलमध्ये Gemini साठी मूळ फाइल ठेवा चालू नसेल, तर इंपोर्ट पूर्ण झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmmixedgeminiunsized = हा इंपोर्ट फक्त Gemini ॲक्टिव्हिटी आणत असला तरी ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते. तुमच्या जर्नलमध्ये Gemini साठी "मूळ फाइल ठेवा" चालू नसेल, तर इंपोर्ट पूर्ण झाल्यावर ते अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
 macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = हा इंपोर्ट फक्त Google Keep आणि Blogger आणत असला तरी ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
@@ -626,9 +626,9 @@ macos.desktopimportpage.discovery.confirmregularautoremovesized = ही { $size
 
 macos.desktopimportpage.discovery.confirmregularautoremoveunsized = ही फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmregularkeepablesized = ही { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमच्या जर्नलमध्ये या फॉरमॅटसाठी मूळ फाइल ठेवा चालू नसेल, तर इंपोर्ट पूर्ण झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmregularkeepablesized = ही { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते. तुमच्या जर्नलमध्ये या फॉरमॅटसाठी "मूळ फाइल ठेवा" चालू नसेल, तर इंपोर्ट पूर्ण झाल्यावर ते अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmregularkeepableunsized = ही फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमच्या जर्नलमध्ये या फॉरमॅटसाठी मूळ फाइल ठेवा चालू नसेल, तर इंपोर्ट पूर्ण झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmregularkeepableunsized = ही फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते. तुमच्या जर्नलमध्ये या फॉरमॅटसाठी "मूळ फाइल ठेवा" चालू नसेल, तर इंपोर्ट पूर्ण झाल्यावर ते अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
 macos.desktopimportpage.discovery.confirmwithphotosbloggersized = Google Photos सह ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Blogger आणतो, Google Photos नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
@@ -642,7 +642,7 @@ macos.desktopimportpage.discovery.confirmwithphotoskeepsized = Google Photos स
 
 macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = Google Photos सह ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणतो, Google Photos नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.defermark = एक्सपोर्ट तपासण्यापूर्वी तुमच्या जर्नलची खूण पुष्टी करा. तुम्ही अजूनही फाइल स्वतः निवडू शकता.
+macos.desktopimportpage.discovery.defermark = एक्सपोर्ट तपासण्यापूर्वी तुमच्या जर्नलच्या खुणेची पुष्टी करा. तुम्ही अजूनही फाइल स्वतः निवडू शकता.
 
 macos.desktopimportpage.discovery.deferoffline = तुमच्या जर्नलशी आत्ता संपर्क होत नाही, त्यामुळे ते कोणत्या एक्सपोर्ट फॉरमॅटला सपोर्ट करते याची पुष्टी हे ॲप करू शकत नाही. फाइल स्वतः निवडा, किंवा कनेक्ट झाल्यावर पुन्हा प्रयत्न करा.
 
@@ -650,9 +650,9 @@ macos.desktopimportpage.discovery.deferunpaired = येथे एक्सप�
 
 macos.desktopimportpage.discovery.deferunsupported = येथे सपोर्ट असलेले एक्सपोर्ट शोधण्यासाठी तुमचे जर्नल अपडेट करा. तुम्ही अजूनही फाइल स्वतः निवडू शकता.
 
-macos.desktopimportpage.discovery.detailsb1 = तुम्ही निवडलेल्या फोल्डरमधील थेट फाइल आणि कोणत्याही अनपॅक केलेल्या Apple Journal एक्सपोर्ट फोल्डरकडे (AppleJournalEntries), तसेच तिथल्या लोकल ZIP फाइलमधील सूचीकडेच पाहते.
+macos.desktopimportpage.discovery.detailsb1 = तुम्ही निवडलेल्या फोल्डरमध्ये थेट असलेल्या फाइल आणि कोणतेही अनपॅक केलेले Apple Journal एक्सपोर्ट फोल्डर (AppleJournalEntries), तसेच तिथल्या लोकल ZIP फाइलमधील सूची, एवढेच पाहते.
 
-macos.desktopimportpage.discovery.detailsb2 = नोंदींमधील मजकूर कधीही वाचत नाही, आर्काइव्ह कधीही उघडून काढत नाही, किंवा फाइलची नावे, पाथ अथवा जुळण्या या कॉम्प्युटरच्या बाहेर कधीही पाठवत नाही.
+macos.desktopimportpage.discovery.detailsb2 = नोंदींमधील मजकूर कधीही वाचत नाही, आर्काइव्ह कधीही अनपॅक करत नाही, आणि फाइलची नावे, पाथ किंवा जुळण्या या कॉम्प्युटरच्या बाहेर कधीही पाठवत नाही.
 
 macos.desktopimportpage.discovery.detailsb3 = फक्त क्लाउडवर असलेल्या फाइल, सुरू असलेले डाउनलोड, लपवलेल्या फाइल, लिंक आणि एन्क्रिप्टेड किंवा न वाचता येणारे आर्काइव्ह वगळते.
 
@@ -700,13 +700,13 @@ macos.desktopimportpage.discovery.metasized = { $folder } · { $size } · { $dat
 
 macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 
-macos.desktopimportpage.discovery.mixedcaveatgemini = मिश्र ZIP · हे निवडल्यास संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये येते; Gemini साठी मूळ फाइल ठेवा चालू नसेल तर काम पूर्ण झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
+macos.desktopimportpage.discovery.mixedcaveatgemini = मिश्र ZIP · हे निवडल्यास संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये येते; Gemini साठी "मूळ फाइल ठेवा" चालू नसेल तर काम पूर्ण झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = फोटो स्कॅन करणे संपूर्ण फाइल कॉपी न करता आहे तिथेच होते आणि फक्त आठवणीतले फोटोच आत येतात. Blogger इंपोर्ट करण्यासाठी Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते आणि फक्त Blogger च आत येते.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = फोटोंचे स्कॅनिंग संपूर्ण फाइल कॉपी न करता ती आहे तिथेच होते, आणि फक्त आठवणीतले फोटोच आत येतात. Blogger इंपोर्ट करण्यासाठी Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते आणि फक्त Blogger च आत येते.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = फोटो स्कॅन करणे संपूर्ण फाइल कॉपी न करता आहे तिथेच होते आणि फक्त आठवणीतले फोटोच आत येतात. Google Keep इंपोर्ट करण्यासाठी Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते आणि फक्त Google Keep च आत येते.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = फोटोंचे स्कॅनिंग संपूर्ण फाइल कॉपी न करता ती आहे तिथेच होते, आणि फक्त आठवणीतले फोटोच आत येतात. Google Keep इंपोर्ट करण्यासाठी Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते आणि फक्त Google Keep च आत येते.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = फोटो स्कॅन करणे संपूर्ण फाइल कॉपी न करता आहे तिथेच होते आणि फक्त आठवणीतले फोटोच आत येतात. Google Keep आणि Blogger इंपोर्ट करण्यासाठी Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते आणि फक्त Google Keep आणि Blogger च आत येतात.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = फोटोंचे स्कॅनिंग संपूर्ण फाइल कॉपी न करता ती आहे तिथेच होते, आणि फक्त आठवणीतले फोटोच आत येतात. Google Keep आणि Blogger इंपोर्ट करण्यासाठी Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते आणि फक्त Google Keep आणि Blogger च आत येतात.
 
 macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = मिश्र ZIP · हे निवडल्यास Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Blogger आणतो, Google Photos नाही, आणि काम पूर्ण झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
 
@@ -784,19 +784,19 @@ macos.desktopimportpage.discovery.repeatmeta = शेवटचे तपास�
 
 macos.desktopimportpage.discovery.repeatmetapartial = शेवटचे तपासले { $when } · काही आयटम वगळले
 
-macos.desktopimportpage.discovery.repeatoptinempty = तुम्ही मागवलेला एक्सपोर्ट अजून आला नसेल, तर solstone ॲप सुरू झाल्यावर, हा mac स्लीपमधून उठल्यावर, तुम्ही इंपोर्ट उघडल्यावर आणि ॲप चालू असताना सुमारे दर 15 मिनिटांनी { $folder } पुन्हा तपासू शकते. नियमित तपासणी इथल्या लोकल ZIP फाइलमधील सूची आणि कोणत्याही अनपॅक केलेल्या Apple Journal एक्सपोर्ट फोल्डरकडेही पाहते, आणि नवीन एक्सपोर्ट आल्यावर इंपोर्टवर संख्या दाखवते.
+macos.desktopimportpage.discovery.repeatoptinempty = तुम्ही मागवलेला एक्सपोर्ट अजून आला नसेल, तर solstone ॲप { $folder } पुन्हा तपासू शकते: ॲप सुरू झाल्यावर, हा mac स्लीपमधून उठल्यावर, तुम्ही इंपोर्ट उघडल्यावर आणि ॲप चालू असताना सुमारे दर 15 मिनिटांनी. नियमित तपासणी इथल्या लोकल ZIP फाइलमधील सूची आणि कोणत्याही अनपॅक केलेल्या Apple Journal एक्सपोर्ट फोल्डरकडेही पाहते, आणि नवीन एक्सपोर्ट आल्यावर इंपोर्टवर संख्या दाखवते.
 
-macos.desktopimportpage.discovery.repeatoptinenable = { $folder } तपासत रहा
+macos.desktopimportpage.discovery.repeatoptinenable = { $folder } तपासत राहा
 
 macos.desktopimportpage.discovery.repeatoptinheading = { $folder } तपासत राहायचे का?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = solstone ॲप सुरू झाल्यावर, हा mac स्लीपमधून उठल्यावर, तुम्ही इंपोर्ट उघडल्यावर आणि ॲप चालू असताना सुमारे दर 15 मिनिटांनी { $folder } पुन्हा तपासू शकते. नियमित तपासणी इथल्या लोकल ZIP फाइलमधील सूची आणि कोणत्याही अनपॅक केलेल्या Apple Journal एक्सपोर्ट फोल्डरकडेही पाहते. या तपासणीचे निकाल आहेत तसेच राहतात; फक्त नंतर येणारे नवीन एक्सपोर्ट इंपोर्टवर संख्या दाखवतात.
+macos.desktopimportpage.discovery.repeatoptinmatches = solstone ॲप { $folder } पुन्हा तपासू शकते: ॲप सुरू झाल्यावर, हा mac स्लीपमधून उठल्यावर, तुम्ही इंपोर्ट उघडल्यावर आणि ॲप चालू असताना सुमारे दर 15 मिनिटांनी. नियमित तपासणी इथल्या लोकल ZIP फाइलमधील सूची आणि कोणत्याही अनपॅक केलेल्या Apple Journal एक्सपोर्ट फोल्डरकडेही पाहते. या तपासणीचे निकाल आहेत तसेच राहतात; फक्त नंतर येणारे नवीन एक्सपोर्ट इंपोर्टवर संख्या दाखवतात.
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = आत्ता नको
 
-macos.desktopimportpage.discovery.scopedefault = तुमचे जर्नल इंपोर्ट करू शकेल असे एक्सपोर्ट शोधण्यासाठी { $folder } तपासा. तपासणीत फाइलची नावे आणि संबंधित नसलेल्या ZIP फाइलसह तिथल्या लोकल ZIP फाइलमधील सूची व अनपॅक केलेल्या Apple Journal एक्सपोर्ट फोल्डरकडे पाहिले जाते; नोंदींमधील मजकूर बंदच राहतो आणि तुम्ही आयटम निवडल्याशिवाय तुमच्या जर्नलमध्ये काहीही जात नाही.
+macos.desktopimportpage.discovery.scopedefault = तुमचे जर्नल इंपोर्ट करू शकेल असे एक्सपोर्ट शोधण्यासाठी { $folder } तपासा. तपासणी फाइलची नावे, तिथल्या लोकल ZIP फाइलमधील सूची (संबंधित नसलेल्या ZIP फाइलसह) आणि कोणतेही अनपॅक केलेले Apple Journal एक्सपोर्ट फोल्डर वाचते; नोंदींमधील मजकूर बंदच राहतो आणि तुम्ही आयटम निवडल्याशिवाय तुमच्या जर्नलमध्ये काहीही जात नाही.
 
-macos.desktopimportpage.discovery.scopemanual = तुमचे जर्नल इंपोर्ट करू शकेल असे एक्सपोर्ट शोधण्यासाठी लोकल फोल्डर निवडा. तपासणीत फाइलची नावे आणि संबंधित नसलेल्या ZIP फाइलसह तिथल्या लोकल ZIP फाइलमधील सूची व अनपॅक केलेल्या Apple Journal एक्सपोर्ट फोल्डरकडे पाहिले जाते; नोंदींमधील मजकूर बंदच राहतो आणि तुम्ही आयटम निवडल्याशिवाय तुमच्या जर्नलमध्ये काहीही जात नाही.
+macos.desktopimportpage.discovery.scopemanual = तुमचे जर्नल इंपोर्ट करू शकेल असे एक्सपोर्ट शोधण्यासाठी लोकल फोल्डर निवडा. तपासणी फाइलची नावे, तिथल्या लोकल ZIP फाइलमधील सूची (संबंधित नसलेल्या ZIP फाइलसह) आणि कोणतेही अनपॅक केलेले Apple Journal एक्सपोर्ट फोल्डर वाचते; नोंदींमधील मजकूर बंदच राहतो आणि तुम्ही आयटम निवडल्याशिवाय तुमच्या जर्नलमध्ये काहीही जात नाही.
 
 macos.desktopimportpage.discovery.skippedbody = solstone ॲप स्वतःहून काहीही डाउनलोड होऊ नये म्हणून फक्त क्लाउडवर असलेल्या फाइल वगळते, तसेच सुरू असलेले डाउनलोड, लिंक, लपवलेले आयटम, एन्क्रिप्टेड किंवा न वाचता येणाऱ्या ZIP फाइल, सूची मर्यादेबाहेरील आर्काइव्ह आणि खूप मोठ्या फोल्डरमध्ये तपासणी मर्यादा गाठल्यास उरलेले आयटमही वगळते.
 
@@ -826,15 +826,15 @@ macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
    *[other] फक्त भाग { $parts } येथे आहेत, आणि एकूण किती भाग आहेत हे माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.
 }
 
-macos.desktopimportpage.discovery.stopped = { $folder } तपासणे थांबवले आणि त्याच्या सेव्ह केलेल्या सुचवलेल्या गोष्टी व डिसमिस केलेल्या नोंदी काढून टाकल्या. तुम्ही आधी निवडलेल्या इंपोर्टवर परिणाम होत नाही.
+macos.desktopimportpage.discovery.stopped = { $folder } तपासणे थांबवले आणि त्याच्या सेव्ह केलेल्या सुचवलेल्या गोष्टी आणि डिसमिस केलेल्या नोंदी काढून टाकल्या. तुम्ही आधी निवडलेल्या इंपोर्टवर परिणाम होत नाही.
 
-macos.desktopimportpage.discovery.stoppedmacnote = हे System Settings मधील Files & Folders न बदलता solstone ॲपमधून फोल्डर विसरते.
+macos.desktopimportpage.discovery.stoppedmacnote = यामुळे solstone ॲप हे फोल्डर विसरते, पण System Settings मधील Files & Folders बदलत नाही.
 
 macos.desktopimportpage.discovery.switchbody = { $oldfolder } तपासणे थांबेल आणि त्याच्या सेव्ह केलेल्या डिसमिस केलेल्या नोंदी काढून टाकल्या जातील. तुम्ही आधी निवडलेल्या इंपोर्टवर परिणाम होत नाही.
 
 macos.desktopimportpage.discovery.switchconfirm = फोल्डर बदला
 
-macos.desktopimportpage.discovery.switchheading = नियमित तपासणी { $newfolder } वर बदलायची का?
+macos.desktopimportpage.discovery.switchheading = नियमित तपासणी { $newfolder } वर हलवायची का?
 
 macos.desktopimportpage.discovery.switchkeep = { $oldfolder } ठेवा
 
@@ -846,11 +846,11 @@ macos.desktopimportpage.files = फाइल
 
 macos.desktopimportpage.import = इंपोर्ट
 
-macos.desktopimportpage.importsneedyou = इंपोर्टकडे तुमचे लक्ष आवश्यक आहे
+macos.desktopimportpage.importsneedyou = इंपोर्टकडे लक्ष देण्याची गरज आहे
 
 macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = तुम्ही जर्नल कनेक्ट करेपर्यंत इंपोर्ट या डिव्हाइसवर प्रतीक्षेत राहतात.
 
-macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = तुम्ही तुमच्या जर्नलची खूण पुष्टी करेपर्यंत इंपोर्ट प्रतीक्षेत राहतात.
+macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = तुम्ही तुमच्या जर्नलच्या खुणेची पुष्टी करेपर्यंत इंपोर्ट प्रतीक्षेत राहतात.
 
 macos.desktopimportpage.importswaituntilyourjournalisupdated = तुमचे जर्नल अपडेट होईपर्यंत इंपोर्ट प्रतीक्षेत राहतात.
 
@@ -875,7 +875,7 @@ macos.desktopimportpage.journalreview.days.plural = { $count ->
    *[other] { $count } दिवस
 }
 
-macos.desktopimportpage.journalreview.detail = तुमच्या जर्नलमध्ये तपासणीच्या प्रतीक्षेत आहे.
+macos.desktopimportpage.journalreview.detail = तुमच्या जर्नलमध्ये तुमच्या तपासणीच्या प्रतीक्षेत आहे.
 
 macos.desktopimportpage.journalreview.summary = { $days } · { $thoughts }
 
@@ -919,11 +919,11 @@ macos.desktopimportpage.readytoreview = तपासण्यासाठी त
 
 macos.desktopimportpage.recent = अलीकडचे
 
-macos.desktopimportpage.recentcomplete = इंपोर्ट पूर्ण झाले · { $relative }
+macos.desktopimportpage.recentcomplete = इंपोर्ट पूर्ण झाला · { $relative }
 
-macos.desktopimportpage.recentcompletea11y = { $name }, इंपोर्ट पूर्ण झाले, { $relative }. तुमच्या जर्नलमध्ये उघडा.
+macos.desktopimportpage.recentcompletea11y = { $name }, इंपोर्ट पूर्ण झाला, { $relative }. तुमच्या जर्नलमध्ये उघडा.
 
-macos.desktopimportpage.recentcompleteplaina11y = { $name }, इंपोर्ट पूर्ण झाले, { $relative }.
+macos.desktopimportpage.recentcompleteplaina11y = { $name }, इंपोर्ट पूर्ण झाला, { $relative }.
 
 macos.desktopimportpage.recentfailed = इंपोर्ट अयशस्वी · { $relative }
 
@@ -967,7 +967,7 @@ macos.desktopimportpage.senditemagaintoreview = { $name } पुन्हा त
 
 macos.desktopimportpage.setupscreenshots = स्क्रीनशॉट सेट अप करा
 
-macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = तुम्ही जोडत असलेली कोणतीतरी गोष्ट सेव्ह होणे पूर्ण झाले नाही. ती पुन्हा जोडा.
+macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = तुम्ही जोडत असलेली कोणतीतरी गोष्ट पूर्णपणे सेव्ह झाली नाही. ती पुन्हा जोडा.
 
 macos.desktopimportpage.stateannouncement = { $name }, { $state }
 
@@ -1030,7 +1030,7 @@ macos.desktopimportpage.takeoutphotos.action.viewinjournal = तुमच्य�
 
 macos.desktopimportpage.takeoutphotos.availability.featuredisabled = Google Takeout फोटो स्कॅनिंग या बिल्डमध्ये अजून तयार नाही. तुमचा एक्सपोर्ट आहे तिथेच राहतो आणि कॉपी केला जात नाही.
 
-macos.desktopimportpage.takeoutphotos.availability.markunconfirmed = Google Takeout एक्सपोर्ट स्कॅन करण्यापूर्वी तुमच्या जर्नलची खूण पुष्टी करा. तुम्ही पुष्टी करेपर्यंत तुमच्या जर्नलमध्ये काहीही जात नाही.
+macos.desktopimportpage.takeoutphotos.availability.markunconfirmed = Google Takeout एक्सपोर्ट स्कॅन करण्यापूर्वी तुमच्या जर्नलच्या खुणेची पुष्टी करा. तुम्ही पुष्टी करेपर्यंत तुमच्या जर्नलमध्ये काहीही जात नाही.
 
 macos.desktopimportpage.takeoutphotos.availability.offline = तुमच्या जर्नलशी आत्ता संपर्क होत नाही. कोणते आठवणीतले फोटो आत आणायचे हे निवडण्यासाठी solstone ॲपला तुमच्या जर्नलची गरज आहे. कनेक्ट झाल्यावर पुन्हा प्रयत्न करा.
 
@@ -1048,8 +1048,8 @@ macos.desktopimportpage.takeoutphotos.cancelconfirm.matched = { $count ->
 }
 
 macos.desktopimportpage.takeoutphotos.cancelconfirm.received = { $count ->
-    [one] 1 फोटो आधीच तुमच्या जर्नलमध्ये आला आहे आणि तिथेच राहतो; तुम्ही हा इंपोर्ट तपासू शकता किंवा तुमच्या जर्नलमधील वेगवेगळे फोटो हटवू शकता.
-   *[other] { $display } फोटो आधीच तुमच्या जर्नलमध्ये आले आहेत आणि तिथेच राहतात; तुम्ही हा इंपोर्ट तपासू शकता किंवा तुमच्या जर्नलमधील वेगवेगळे फोटो हटवू शकता.
+    [one] 1 फोटो आधीच तुमच्या जर्नलमध्ये आला आहे आणि तिथेच राहतो; तुम्ही हा इंपोर्ट तपासू शकता किंवा तुमच्या जर्नलमधील एकेक फोटो हटवू शकता.
+   *[other] { $display } फोटो आधीच तुमच्या जर्नलमध्ये आले आहेत आणि तिथेच राहतात; तुम्ही हा इंपोर्ट तपासू शकता किंवा तुमच्या जर्नलमधील एकेक फोटो हटवू शकता.
 }
 
 macos.desktopimportpage.takeoutphotos.cancelconfirm.remaining = { $count ->
@@ -1075,7 +1075,7 @@ macos.desktopimportpage.takeoutphotos.cancelled.received = { $count ->
 macos.desktopimportpage.takeoutphotos.cancelled.stoppedheading = इंपोर्ट थांबला
 
 macos.desktopimportpage.takeoutphotos.completed.availability = { $count ->
-    [one] तुमचे जर्नल तो फोटो ठेवल्यास, जर्नलने त्याचे वर्णन केल्यावर तो त्याच्या दिवशी दिसेल.
+    [one] तुमच्या जर्नलने तो फोटो ठेवल्यास, जर्नलने त्याचे वर्णन केल्यावर तो त्याच्या दिवशी दिसेल.
    *[other] तुमचे जर्नल जे फोटो ठेवते ते, जर्नलने त्यांचे वर्णन केल्यावर त्यांच्या दिवशी दिसतील.
 }
 
@@ -1086,7 +1086,7 @@ macos.desktopimportpage.takeoutphotos.completed.localdups = { $count ->
 
 macos.desktopimportpage.takeoutphotos.completed.maincopyplain = तुमचा एक्सपोर्ट तुमची मुख्य कॉपी म्हणून आहे तिथेच राहतो.
 
-macos.desktopimportpage.takeoutphotos.completed.maincopyreceived = तुमचा एक्सपोर्ट तुमची मुख्य कॉपी म्हणून आहे तिथेच राहतो. तुम्ही हा इंपोर्ट तपासू शकता किंवा तुमच्या जर्नलमधील वेगवेगळे फोटो हटवू शकता.
+macos.desktopimportpage.takeoutphotos.completed.maincopyreceived = तुमचा एक्सपोर्ट तुमची मुख्य कॉपी म्हणून आहे तिथेच राहतो. तुम्ही हा इंपोर्ट तपासू शकता किंवा तुमच्या जर्नलमधील एकेक फोटो हटवू शकता.
 
 macos.desktopimportpage.takeoutphotos.completed.matched.allbody = { $count ->
     [one] निवडलेला 1 फोटो आधीच तुमच्या जर्नलमध्ये असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.
@@ -1149,7 +1149,7 @@ macos.desktopimportpage.takeoutphotos.details.leftoutreceipt = { $count ->
 }
 
 macos.desktopimportpage.takeoutphotos.details.linked = { $count ->
-    [one] तुमच्या जर्नलमध्ये आधीच असलेल्याशी 1 जुळला (लिंक केले)
+    [one] तुमच्या जर्नलमध्ये आधीच असलेल्याशी 1 जुळला (लिंक केला)
    *[other] तुमच्या जर्नलमध्ये आधीच असलेल्यांशी { $display } जुळले (लिंक केले)
 }
 
@@ -1270,7 +1270,7 @@ macos.desktopimportpage.takeoutphotos.how.b3 = तुम्ही पुष्�
 
 macos.desktopimportpage.takeoutphotos.how.b4 = तुम्ही आवडते म्हणून मार्क केलेले नसतील तर शेअर केलेले फोटो वगळले जातात.
 
-macos.desktopimportpage.takeoutphotos.how.b5 = ही आवृत्ती JPEG आणि PNG फोटो वाचते; व्हिडिओ वगळले जातात आणि HEIC सारखे इतर फोटो फॉरमॅट वगळून मोजले जातात.
+macos.desktopimportpage.takeoutphotos.how.b5 = ही आवृत्ती JPEG आणि PNG फोटो वाचते; व्हिडिओ वगळले जातात आणि HEIC सारखे इतर फोटो फॉरमॅट वगळले जातात आणि मोजले जातात.
 
 macos.desktopimportpage.takeoutphotos.how.b6 = तुम्ही पुष्टी केल्यावर निवडलेल्या फोटोसाठी TGZ आर्काइव्ह लोकल पातळीवर दुसऱ्यांदा वाचावा लागतो.
 
@@ -1319,11 +1319,11 @@ macos.desktopimportpage.takeoutphotos.interrupted.restartbodyrechoose = { $count
 macos.desktopimportpage.takeoutphotos.interrupted.restartbodyunknown = तुमचा आधीचा इंपोर्ट पूर्ण झाला नाही. उरलेले कोणतेही फोटो पुन्हा स्कॅन करून आणण्याची पुष्टी करण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा निवडा.
 
 macos.desktopimportpage.takeoutphotos.interrupted.restartheadingcounts = { $count ->
-    [one] निवडलेल्या 1 फोटोमधून { $doneDisplay } वर इंपोर्ट पॉज केले
-   *[other] निवडलेल्या { $totalDisplay } फोटोमधून { $doneDisplay } वर इंपोर्ट पॉज केले
+    [one] निवडलेल्या 1 फोटोमधून { $doneDisplay } वर इंपोर्ट पॉज केला
+   *[other] निवडलेल्या { $totalDisplay } फोटोमधून { $doneDisplay } वर इंपोर्ट पॉज केला
 }
 
-macos.desktopimportpage.takeoutphotos.interrupted.restartheadingplain = इंपोर्ट पॉज केले
+macos.desktopimportpage.takeoutphotos.interrupted.restartheadingplain = इंपोर्ट पॉज केला
 
 macos.desktopimportpage.takeoutphotos.interrupted.scanbody = तुमच्या जर्नलमध्ये काहीही गेले नाही. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
@@ -1336,9 +1336,9 @@ macos.desktopimportpage.takeoutphotos.issue.cloud.heading = { $count ->
    *[other] { $display } फाइल या mac वर डाउनलोड केलेल्या नाहीत
 }
 
-macos.desktopimportpage.takeoutphotos.issue.gap.bodyplural = Google Takeout फोटो एका भागात आणि त्याची तारीख फाइल दुसऱ्या भागात ठेवू शकते. फोटो त्यांच्या तारीख फाइलशी जुळावेत म्हणून स्कॅन करण्यापूर्वी { $missing } हे भाग जोडा.
+macos.desktopimportpage.takeoutphotos.issue.gap.bodyplural = Google Takeout फोटो एका भागात आणि त्याची तारखेची फाइल दुसऱ्या भागात ठेवू शकते. फोटो त्यांच्या तारखेच्या फाइलशी जुळावेत म्हणून स्कॅन करण्यापूर्वी { $missing } हे भाग जोडा.
 
-macos.desktopimportpage.takeoutphotos.issue.gap.bodysingular = Google Takeout फोटो एका भागात आणि त्याची तारीख फाइल दुसऱ्या भागात ठेवू शकते. फोटो त्यांच्या तारीख फाइलशी जुळावेत म्हणून स्कॅन करण्यापूर्वी भाग { $missing } जोडा.
+macos.desktopimportpage.takeoutphotos.issue.gap.bodysingular = Google Takeout फोटो एका भागात आणि त्याची तारखेची फाइल दुसऱ्या भागात ठेवू शकते. फोटो त्यांच्या तारखेच्या फाइलशी जुळावेत म्हणून स्कॅन करण्यापूर्वी भाग { $missing } जोडा.
 
 macos.desktopimportpage.takeoutphotos.issue.gap.headingplural = भाग { $missing } गहाळ आहेत
 
@@ -1358,7 +1358,7 @@ macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = हे Goo
 
 macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = येथे Google Photos आढळले नाहीत
 
-macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = तुम्ही एका वेळी जास्तीत जास्त 128 आर्काइव्हचे भाग निवडू शकता, त्यामुळे आधी निवडलेल्या भागांसह ही निवड साफ केली गेली. एकच स्कॅन सुरू करण्यापूर्वी "आणखी भाग जोडा…" वापरून जास्तीत जास्त 128 च्या गटांमध्ये सर्व भाग पुन्हा निवडा. या मर्यादेचा अर्थ नवीन एक्सपोर्टची गरज आहे असा नाही, आणि आधीचे इंपोर्ट व कोणताही पॉज केलेला इंपोर्ट तसेच राहतात.
+macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = तुम्ही एका वेळी जास्तीत जास्त 128 आर्काइव्हचे भाग निवडू शकता, त्यामुळे आधी निवडलेल्या भागांसह ही निवड साफ केली गेली. एकच स्कॅन सुरू करण्यापूर्वी "आणखी भाग जोडा…" वापरून जास्तीत जास्त 128 च्या गटांमध्ये सर्व भाग पुन्हा निवडा. या मर्यादेचा अर्थ नवीन एक्सपोर्टची गरज आहे असा नाही, आणि आधीचे इंपोर्ट आणि कोणताही पॉज केलेला इंपोर्ट तसेच राहतात.
 
 macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading = एकाच वेळी खूप जास्त आर्काइव्हचे भाग निवडले
 
@@ -1624,7 +1624,7 @@ macos.glow.guide.tile.open.caption.mac = ॲपमध्ये ⌘G · मेन
 
 macos.glow.guide.tile.open.title = ग्लो उघडा
 
-macos.glow.guide.tile.type.caption.desktop = मध्ये क्लिक करा किंवा टाइप करायला सुरुवात करा
+macos.glow.guide.tile.type.caption.desktop = मध्यभागी क्लिक करा किंवा टाइप करायला सुरुवात करा
 
 macos.glow.guide.tile.type.title = त्याऐवजी टाइप करा
 
@@ -1682,7 +1682,7 @@ macos.glow.settings.title = ग्लो
 
 macos.glow.state.micdenied.desktop = मायक्रोफोन बंद आहे · फक्त टाइपिंग
 
-macos.glow.state.miclost = मायक्रोफोन डिस्कनेक्ट झाला · टाइपिंगवर बदलले
+macos.glow.state.miclost = मायक्रोफोन डिस्कनेक्ट झाला · टाइपिंगवर स्विच झाले
 
 macos.glow.state.micmissing = कोणताही मायक्रोफोन आढळला नाही · फक्त टाइपिंग
 
@@ -1706,7 +1706,7 @@ macos.info.cfbundledisplayname = solstone
 
 macos.info.cfbundlename = solstone
 
-macos.info.nsappleeventsusagedescription = तुम्ही तुमच्या mac वरील Apple Notes मधून नोट्स इंपोर्ट करता तेव्हा solstone ॲप त्या वाचते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते.
+macos.info.nsappleeventsusagedescription = तुम्ही या mac वरील Apple Notes मधून नोट्स इंपोर्ट करता तेव्हा solstone ॲप त्या वाचते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते.
 
 macos.info.nsdesktopfolderusagedescription = तुम्ही स्क्रीनशॉट चालू करता तेव्हा Desktop वरील स्क्रीनशॉट, किंवा तुम्ही निवडलेल्या फोल्डरमधील नोट्स आणि फाइल solstone ॲप घेते, किंवा तुम्ही सांगितल्यावर एक्सपोर्टसाठी Desktop तपासते, आणि फक्त तुम्ही निवडलेलेच तुमच्या जर्नलमध्ये जाते.
 
@@ -1746,7 +1746,7 @@ macos.logs.exportfailed = या mac वरील अलीकडचे लॉ�
 
 macos.logs.previewsubset = एकूण { $total } नोंदींपैकी सर्वात नवीन { $shown } दाखवत आहे. सेव्ह केल्याने सर्व नोंदी लिहिल्या जातात.
 
-macos.migration.checkingforthejournalapp = journal ॲप तपासत आहे
+macos.migration.checkingforthejournalapp = journal ॲप शोधत आहे
 
 macos.migration.checkingthejournalapp = journal ॲप तपासत आहे
 
@@ -1760,7 +1760,7 @@ macos.migration.gettingthejournalapp = journal ॲप मिळवत आहे
 
 macos.migration.installingthejournalapp = journal ॲप इंस्टॉल करत आहे
 
-macos.migration.journaldidntfinishsetupintime = journal चे सेटअप वेळेत पूर्ण झाले नाही. solstone ने तुमची जर्नल लिंक बदलली नाही.
+macos.migration.journaldidntfinishsetupintime = journal चा सेटअप वेळेत पूर्ण झाला नाही. solstone ने तुमची जर्नल लिंक बदलली नाही.
 
 macos.migration.journalhandoffcouldntfinishsolstonedid = journal चे सोपवणे पूर्ण करता आले नाही. solstone ने तुमची जर्नल लिंक बदलली नाही.
 
@@ -1784,7 +1784,7 @@ macos.migration.thejournalappisntavailableyet = journal ॲप अजून उ�
 
 macos.migration.thisjournaldidntacceptsolstones = या जर्नलने solstone ची सेव्ह केलेली की स्वीकारली नाही. solstone ने तुमची लिंक बदलली नाही.
 
-macos.migration.waitingforjournaltofinishsetup = journal चे सेटअप पूर्ण होण्याच्या प्रतीक्षेत
+macos.migration.waitingforjournaltofinishsetup = journal चा सेटअप पूर्ण होण्याच्या प्रतीक्षेत
 
 macos.migration.yourjournalappisready = तुमचे journal ॲप तयार आहे
 
@@ -1905,7 +1905,7 @@ macos.screenshot.waitingtogoto = तुमच्या जर्नलमध्�
 
 macos.screenshot.whatsalreadyin = तुम्ही हे पॉज केले किंवा बंद केले तरी तुमच्या जर्नलमध्ये आधीपासून असलेले तसेच राहते.
 
-macos.screenshot.whilethisison = हे चालू असताना तुम्ही या mac वर घेतलेले स्क्रीनशॉट solstone ॲप घेते, आणि तुम्ही ते घेतलेल्या मिनिटावर तुमचे जर्नल प्रत्येक स्क्रीनशॉट ठेवते.
+macos.screenshot.whilethisison = हे चालू असताना तुम्ही या mac वर घेतलेले स्क्रीनशॉट solstone ॲप घेते, आणि तुमचे जर्नल प्रत्येक स्क्रीनशॉट तुम्ही तो घेतला त्या मिनिटावर ठेवते.
 
 macos.screenshot.youllseehow = कोणतेही स्क्रीनशॉट आत येण्यापूर्वी ते किती आहेत ते तुम्हाला दिसेल.
 
@@ -1914,7 +1914,7 @@ macos.screenshotcopy.screenshots.plural = { $count ->
    *[other] { $display } स्क्रीनशॉट
 }
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = तुम्ही पॉज केल्यावर, आणि स्क्रीन व कॉम्प्युटरचा आवाज बंद असतानाही ॲक्टिव्हिटी सुरू राहते.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = तुम्ही पॉज केल्यावरही, तसेच स्क्रीन आणि कॉम्प्युटरचा आवाज बंद असतानाही ॲक्टिव्हिटी सुरू राहते.
 
 macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = तुमच्या जर्नलमध्ये ॲप्सची नावे, विंडोची शीर्षके आणि वापरलेला किंवा वापरात नसलेला वेळ जोडते, आणि तुम्ही{ $slot0 }{ $value0 } ला अनुमती दिल्यास ब्राउझरचे पत्तेही जोडते. हे स्क्रीन आणि कॉम्प्युटरच्या आवाजासोबत सुरू होते आणि पॉज होते.
 
@@ -1926,7 +1926,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = टाइप 
 
 macos.settingsview.calculating = मोजत आहे
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = इंग्रजीमध्ये सेट केलेल्या Safari 27, Chrome 154, Edge 154 आणि Brave 1.96 वर तपासले; ब्राउझर अपडेट किंवा दुसऱ्या भाषेमुळे शीर्षक बदलू शकते आणि मग तिथली खाजगी विंडो तुमच्या जर्नलमध्ये जाऊ शकते. या ब्राउझरमधील नवीन विंडो तपासत असताना थोडा वेळ तुमच्या जर्नलपासून बाहेर ठेवली जाते. हे बंद केल्याने वाचणे थांबते; ॲक्सेसही काढून टाकण्यासाठी System Settings मध्ये Privacy & Security अंतर्गत{ $slot0 }{ $value0 } मधून solstone काढून टाका.
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = इंग्रजीमध्ये सेट केलेल्या Safari 27, Chrome 154, Edge 154 आणि Brave 1.96 वर तपासले; ब्राउझर अपडेट किंवा दुसऱ्या भाषेमुळे शीर्षक बदलू शकते आणि मग तिथली खाजगी विंडो तुमच्या जर्नलमध्ये जाऊ शकते. या ब्राउझरमधील नवीन विंडो तपासत असताना थोडा वेळ तुमच्या जर्नलच्या बाहेर ठेवली जाते. हे बंद केल्याने वाचणे थांबते; ॲक्सेसही काढून टाकण्यासाठी System Settings मध्ये Privacy & Security अंतर्गत{ $slot0 }{ $value0 } मधून solstone काढून टाका.
 
 macos.settingsview.disablemicrophone = मायक्रोफोन बंद करा
 
@@ -1938,13 +1938,13 @@ macos.settingsview.silencemusicincomputersound = कॉम्प्युटर�
 
 macos.settingsview.silencesportionsofcomputersoundwheremusicisde = कॉम्प्युटरच्या आवाजातील ज्या भागात बोलणे नसून संगीत आढळते तो भाग शांत करते.
 
-macos.settingsview.thisneedsopenssystemsettings = यासाठी { $value0 } आवश्यक आहे. हे ब्राउझर ॲक्सेसिबिलिटी टूल्सना जी विंडोची शीर्षके देतात ती वाचण्यासाठी आणि ॲक्सेस काम करतो का हे तपासण्यासाठी solstone ते वापरते. याला अनुमती दिल्याने, तुम्ही ॲक्टिव्हिटीखाली ते बंद करेपर्यंत ॲक्टिव्हिटीला तुमच्या जर्नलमध्ये ब्राउझरचे पत्ते जोडण्याचीही परवानगी मिळते. या ब्राउझरना अजून अनुमती दिलेली नसल्यास हे चालू केल्यावर System Settings उघडते.
+macos.settingsview.thisneedsopenssystemsettings = यासाठी { $value0 } आवश्यक आहे. हे ब्राउझर ॲक्सेसिबिलिटी टूल्सना जी विंडोची शीर्षके देतात ती वाचण्यासाठी आणि ॲक्सेस काम करतो का हे तपासण्यासाठी solstone ते वापरते. याला अनुमती दिल्याने, तुम्ही ॲक्टिव्हिटीखाली ते बंद केले नाही तर ॲक्टिव्हिटीला तुमच्या जर्नलमध्ये ब्राउझरचे पत्ते जोडण्याचीही परवानगी मिळते. या ब्राउझरना अजून अनुमती दिलेली नसल्यास हे चालू केल्यावर System Settings उघडते.
 
-macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = यासाठी{ $slot0 }{ $value0 } आवश्यक आहे. हे ब्राउझर ॲक्सेसिबिलिटी टूल्सना जी विंडोची शीर्षके देतात ती वाचण्यासाठी आणि ॲक्सेस काम करतो का हे तपासण्यासाठी solstone ते वापरते. याला अनुमती दिल्याने, तुम्ही ॲक्टिव्हिटीखाली ते बंद करेपर्यंत ॲक्टिव्हिटीला तुमच्या जर्नलमध्ये ब्राउझरचे पत्ते जोडण्याचीही परवानगी मिळते. हे चालू केल्यावर त्यासाठी विचारले जाते.
+macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = यासाठी{ $slot0 }{ $value0 } आवश्यक आहे. हे ब्राउझर ॲक्सेसिबिलिटी टूल्सना जी विंडोची शीर्षके देतात ती वाचण्यासाठी आणि ॲक्सेस काम करतो का हे तपासण्यासाठी solstone ते वापरते. याला अनुमती दिल्याने, तुम्ही ॲक्टिव्हिटीखाली ते बंद केले नाही तर ॲक्टिव्हिटीला तुमच्या जर्नलमध्ये ब्राउझरचे पत्ते जोडण्याचीही परवानगी मिळते. हे चालू केल्यावर त्यासाठी विचारले जाते.
 
-macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = हे चालू केल्यावर{ $slot0 }{ $value0 } मागितले जाते. या ब्राउझरची विंडोची शीर्षके वाचण्यासाठी आणि ॲक्सेस काम करतो का हे तपासण्यासाठी solstone ते वापरते. याला अनुमती दिल्याने, तुम्ही ॲक्टिव्हिटीखाली ते बंद करेपर्यंत ॲक्टिव्हिटीला तुमच्या जर्नलमध्ये ब्राउझरचे पत्ते जोडण्याचीही परवानगी मिळते.
+macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = हे चालू केल्यावर{ $slot0 }{ $value0 } मागितले जाते. या ब्राउझरांच्या विंडोंची शीर्षके वाचण्यासाठी आणि ॲक्सेस काम करतो का हे तपासण्यासाठी solstone ते वापरते. याला अनुमती दिल्याने, तुम्ही ॲक्टिव्हिटीखाली ते बंद केले नाही तर ॲक्टिव्हिटीला तुमच्या जर्नलमध्ये ब्राउझरचे पत्ते जोडण्याचीही परवानगी मिळते.
 
-macos.settingsview.turningthisonneedsopenssystemsettings = हे चालू करण्यासाठी { $value0 } आवश्यक आहे आणि या ब्राउझरना अजून अनुमती दिलेली नसल्यास System Settings उघडते. या ब्राउझरची विंडोची शीर्षके वाचण्यासाठी आणि ॲक्सेस काम करतो का हे तपासण्यासाठी solstone ते वापरते. याला अनुमती दिल्याने, तुम्ही ॲक्टिव्हिटीखाली ते बंद करेपर्यंत ॲक्टिव्हिटीला तुमच्या जर्नलमध्ये ब्राउझरचे पत्ते जोडण्याचीही परवानगी मिळते.
+macos.settingsview.turningthisonneedsopenssystemsettings = हे चालू करण्यासाठी { $value0 } आवश्यक आहे आणि या ब्राउझरना अजून अनुमती दिलेली नसल्यास System Settings उघडते. या ब्राउझरांच्या विंडोंची शीर्षके वाचण्यासाठी आणि ॲक्सेस काम करतो का हे तपासण्यासाठी solstone ते वापरते. याला अनुमती दिल्याने, तुम्ही ॲक्टिव्हिटीखाली ते बंद केले नाही तर ॲक्टिव्हिटीला तुमच्या जर्नलमध्ये ब्राउझरचे पत्ते जोडण्याचीही परवानगी मिळते.
 
 macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = { $value0 } च्या प्रतीक्षेत{ $slot0 }आहे. System Settings मध्ये solstone ला अनुमती द्या; त्यासाठी तुमच्या mac चा पासवर्ड विचारला जातो. तोपर्यंत Safari, Chrome, Edge आणि Brave मधील खाजगी विंडो तुमच्या जर्नलमध्ये जातात.
 
@@ -2026,7 +2026,7 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = solstone ॲप आढळले नाही
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = Safari, Chrome, Edge आणि Brave मध्ये, तसेच आवृत्ती 162 पासून Firefox आणि Firefox Beta मध्ये तपासले जाते. Firefox च्या जुन्या आवृत्त्या, Firefox Developer Edition आणि Nightly, Firefox वर आधारित Zen किंवा LibreWolf सारखे ब्राउझर, इतर ब्राउझर, Chrome, Edge व Brave च्या बीटा आणि प्रीव्ह्यू आवृत्त्या, आणि Safari मधून Dock मध्ये जोडलेली वेब ॲप्स तपासली जात नाहीत; त्यापैकी एखादे बाहेर ठेवण्यासाठी ते वगळलेल्या ॲप्समध्ये जोडा. तुम्ही टॅब किंवा पेज बदलता तेव्हा तपासणी करताना solstone ॲप थोडा वेळ तुमची स्क्रीन घेणे थांबवते, आणि पेज तुम्ही वगळलेल्यांपैकी असेल तेव्हा काही सेकंद थांबते. Chrome, Edge, Brave किंवा Firefox विंडोमध्ये दोन पेज शेजारी शेजारी दिसत असताना कोणत्या वेबसाइट दिसत आहेत हे solstone सांगू शकत नाही, त्यामुळे थोड्या वेळाने विंडो पुन्हा एकच पेज दाखवेपर्यंत तो ब्राउझर solstone ॲप स्क्रीनवरून जे घेते त्यातून बाहेर राहतो. Firefox चा मुख्य मेनू, Firefox पॅनेल, टॅब प्रीव्ह्यू, Firefox लायब्ररी किंवा त्याचा AI चॅटबॉट साइडबार उघडा असतानाही Firefox solstone ॲप स्क्रीनवरून जे घेते त्यातून बाहेर राहतो. दुसऱ्या वेबसाइटच्या पेजमध्ये दाखवलेली वेबसाइट ओळखली जात नाही. Chrome, Edge किंवा Brave च्या साइड पॅनेल अथवा साइडबारमध्ये, किंवा Firefox मधील एक्सटेंशनच्या साइडबारमध्ये उघडलेली वेबसाइटही ओळखली जात नाही. वगळलेल्या वेबसाइटच्या टॅबचे शीर्षक ब्राउझरच्या टॅब बारमध्ये अजूनही दिसू शकते. मिनिमाइज केलेल्या ब्राउझर विंडोचे Dock मधील चित्र अजूनही दिसू शकते. विंडोचे शीर्षक न बदलता बदलणारे पेज, किंवा अर्ध्या सेकंदापेक्षा कमी काळ उघडे असलेले पेज सुटू शकते, आणि Chrome, Edge किंवा Brave मध्ये तुम्ही ते सोडल्यानंतर काही सेकंद त्याचे चित्र स्क्रीनवर राहून तुमच्या जर्नलमध्ये जाऊ शकते. solstone एक्सटेंशनही हीच सूची वापरते: या ॲपसोबत येणाऱ्या Safari मध्ये, आणि आवृत्ती 0.5.0 पासून इतर ब्राउझरमध्ये. तुम्ही एक्सटेंशनमध्ये वगळलेली वेबसाइट येथे दिसते, आणि तिथे वगळण्याचे बंद केलेली वेबसाइट या सूचीतून निघून जाते, त्यामुळे ती दाखवणाऱ्या Safari, Chrome, Edge, Brave आणि Firefox विंडो तुमच्या स्क्रीनवर आणि ॲक्टिव्हिटीमध्ये पुन्हा तुमच्या जर्नलमध्ये जातात. जुन्या एक्सटेंशनमध्ये ती साइट एक्सटेंशनमध्येही वगळा. कोणतीही वेबसाइट वगळलेली असताना Safari मधील आणि macOS चा स्वतःचा प्लेअर वापरणाऱ्या इतर ॲप्समधील पिक्चर इन पिक्चर solstone ॲप स्क्रीनवरून जे घेते त्यातून बाहेर राहते. Chrome, Edge किंवा Brave मधील पिक्चर इन पिक्चर त्या ब्राउझरचीच विंडो मानले जाते: त्यात तुम्ही वगळलेल्या वेबसाइटवरील काहीही दिसत असताना तो ब्राउझर solstone ॲप स्क्रीनवरून जे घेते त्यातून बाहेर राहतो. Firefox मधील पिक्चर इन पिक्चर उघडे असताना त्यात काहीही दिसत असले तरी Firefox solstone ॲप स्क्रीनवरून जे घेते त्यातून बाहेर राहतो.
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = Safari, Chrome, Edge आणि Brave मध्ये, तसेच आवृत्ती 162 पासून Firefox आणि Firefox Beta मध्ये तपासले जाते. Firefox च्या जुन्या आवृत्त्या, Firefox Developer Edition आणि Nightly, Firefox वर आधारित Zen किंवा LibreWolf सारखे ब्राउझर, इतर ब्राउझर, Chrome, Edge आणि Brave च्या बीटा आणि प्रीव्ह्यू आवृत्त्या, आणि Safari मधून Dock मध्ये जोडलेली वेब ॲप्स तपासली जात नाहीत; त्यापैकी एखादे बाहेर ठेवण्यासाठी ते वगळलेल्या ॲप्समध्ये जोडा. तुम्ही टॅब किंवा पेज बदलता तेव्हा तपासणी करताना solstone ॲप थोडा वेळ तुमची स्क्रीन घेणे थांबवते, आणि पेज तुम्ही वगळलेल्यांपैकी असेल तेव्हा काही सेकंद थांबते. Chrome, Edge, Brave किंवा Firefox विंडोमध्ये दोन पेज शेजारी शेजारी दिसत असताना कोणत्या वेबसाइट दिसत आहेत हे solstone सांगू शकत नाही, त्यामुळे थोड्या वेळाने विंडो पुन्हा एकच पेज दाखवेपर्यंत तो ब्राउझर solstone ॲप स्क्रीनवरून जे घेते त्यातून बाहेर राहतो. Firefox चा मुख्य मेनू, Firefox पॅनेल, टॅब प्रीव्ह्यू, Firefox लायब्ररी किंवा त्याचा AI चॅटबॉट साइडबार उघडा असतानाही Firefox solstone ॲप स्क्रीनवरून जे घेते त्यातून बाहेर राहतो. दुसऱ्या वेबसाइटच्या पेजमध्ये दाखवलेली वेबसाइट ओळखली जात नाही. Chrome, Edge किंवा Brave च्या साइड पॅनेल अथवा साइडबारमध्ये, किंवा Firefox मधील एक्सटेंशनच्या साइडबारमध्ये उघडलेली वेबसाइटही ओळखली जात नाही. वगळलेल्या वेबसाइटच्या टॅबचे शीर्षक ब्राउझरच्या टॅब बारमध्ये अजूनही दिसू शकते. मिनिमाइज केलेल्या ब्राउझर विंडोचे Dock मधील चित्र अजूनही दिसू शकते. विंडोचे शीर्षक न बदलता बदलणारे पेज, किंवा अर्ध्या सेकंदापेक्षा कमी काळ उघडे असलेले पेज सुटू शकते, आणि Chrome, Edge किंवा Brave मध्ये तुम्ही ते सोडल्यानंतर काही सेकंद त्याचे चित्र स्क्रीनवर राहून तुमच्या जर्नलमध्ये जाऊ शकते. solstone एक्सटेंशनही हीच सूची वापरते: या ॲपसोबत येणाऱ्या Safari मध्ये, आणि आवृत्ती 0.5.0 पासून इतर ब्राउझरमध्ये. तुम्ही एक्सटेंशनमध्ये वगळलेली वेबसाइट येथे दिसते, आणि तिथे वगळण्याचे बंद केलेली वेबसाइट या सूचीतून निघून जाते, त्यामुळे ती दाखवणाऱ्या Safari, Chrome, Edge, Brave आणि Firefox विंडो तुमच्या स्क्रीनवर आणि ॲक्टिव्हिटीमध्ये पुन्हा तुमच्या जर्नलमध्ये जातात. एक्सटेंशन जुने असल्यास, ती साइट एक्सटेंशनमध्येही वगळा. कोणतीही वेबसाइट वगळलेली असताना Safari मधील आणि macOS चा स्वतःचा प्लेअर वापरणाऱ्या इतर ॲप्समधील पिक्चर इन पिक्चर solstone ॲप स्क्रीनवरून जे घेते त्यातून बाहेर राहते. Chrome, Edge किंवा Brave मधील पिक्चर इन पिक्चर त्या ब्राउझरचीच विंडो मानले जाते: त्यात तुम्ही वगळलेल्या वेबसाइटवरील काहीही दिसत असताना तो ब्राउझर solstone ॲप स्क्रीनवरून जे घेते त्यातून बाहेर राहतो. Firefox मधील पिक्चर इन पिक्चर उघडे असताना त्यात काहीही दिसत असले तरी Firefox solstone ॲप स्क्रीनवरून जे घेते त्यातून बाहेर राहतो.
 
 macos.uicopy.checkingfor = { $value0 }{ $slot0 }तपासत आहे…
 
@@ -2042,7 +2042,7 @@ macos.uicopy.firefox = Firefox
 
 macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }स्क्रीनमधून वगळले →
 
-macos.uicopy.microphonepermissionnotgrantedscreenandcomput = मायक्रोफोनची परवानगी दिलेली नाही. स्क्रीन आणि कॉम्प्युटरचा आवाज स्वतःहून चालू शकतात.
+macos.uicopy.microphonepermissionnotgrantedscreenandcomput = मायक्रोफोनची परवानगी दिलेली नाही. स्क्रीन आणि कॉम्प्युटरचा आवाज स्वतंत्रपणे चालू शकतात.
 
 macos.uicopy.microphonescreenandcomputersound = मायक्रोफोन, स्क्रीन आणि कॉम्प्युटरचा आवाज
 
@@ -2056,7 +2056,7 @@ macos.uicopy.safariisleftoutofwhatthesolstoneapptakesinfro = solstone ॲप त
 
 macos.uicopy.safarileftoutofscreen = Safari स्क्रीनमधून वगळले →
 
-macos.uicopy.screenandaudiocouldntstartcheckpermissionsins = स्क्रीन आणि ऑडिओ सुरू होता आले नाहीत. सेटिंग्जमध्ये परवानग्या तपासा, नंतर पुन्हा प्रयत्न करा.
+macos.uicopy.screenandaudiocouldntstartcheckpermissionsins = स्क्रीन आणि ऑडिओ सुरू होऊ शकले नाहीत. सेटिंग्जमध्ये परवानग्या तपासा, नंतर पुन्हा प्रयत्न करा.
 
 macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = स्क्रीन आणि ऑडिओ थांबले आणि स्वतःहून पुन्हा सुरू होऊ शकले नाहीत.
 
@@ -2073,7 +2073,7 @@ macos.uicopy.thisjournallinkisntvalid = ही जर्नल लिंक व�
 
 macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = तपासण्यासाठी solstone प्रत्येक Safari, Chrome, Edge, Brave आणि Firefox विंडोमध्ये दिसणाऱ्या पेजचा पत्ता{ $slot0 }{ $value0 } वापरून वाचते आणि या mac वरील या सूचीशी ताडून पाहते. तुम्ही ब्राउझरचे पत्ते बंद केले नाहीत तर तो पत्ता ॲक्टिव्हिटीमध्ये जातो. Firefox मधील ते पत्ते वाचल्याने Firefox चा स्वतःचा ॲक्सेसिबिलिटी सपोर्ट चालू होतो, जो थोडी अधिक मेमरी वापरतो आणि तुम्ही Firefox बंद करेपर्यंत चालू राहतो.
 
-macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = वेबसाइट वगळण्यासाठी solstone ला{ $slot0 }{ $value0 } आवश्यक आहे, जेणेकरून प्रत्येक Safari, Chrome, Edge, Brave आणि Firefox विंडोमध्ये कोणती वेबसाइट दिसत आहे ते त्याला वाचता येईल. एकदा त्याला अनुमती दिली की, तुम्ही वगळलेल्या वेबसाइट सोडून इतर ब्राउझरचे पत्तेही ॲक्टिव्हिटी तुमच्या जर्नलमध्ये जोडते. तुम्ही ॲक्टिव्हिटीखाली पत्ते बंद करू शकता.
+macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = वेबसाइट वगळण्यासाठी solstone ला{ $slot0 }{ $value0 } आवश्यक आहे, जेणेकरून प्रत्येक Safari, Chrome, Edge, Brave आणि Firefox विंडोमध्ये कोणती वेबसाइट दिसत आहे ते त्याला वाचता येईल. एकदा त्याला अनुमती दिली की, ॲक्टिव्हिटी तुमच्या जर्नलमध्ये ब्राउझरचे पत्तेही जोडते, पण तुम्ही वगळलेल्या वेबसाइटचे नाहीत. तुम्ही ॲक्टिव्हिटीखाली पत्ते बंद करू शकता.
 
 macos.uicopy.turnedoffinsafari = Safari मध्ये बंद आहे
 
@@ -2081,9 +2081,9 @@ macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = अनुमती 
 
 macos.uicopy.websitesunchecked = तुम्ही वगळलेल्या वेबसाइटसाठी solstone ला { $value0 } तपासता येत नाही, त्यामुळे तिथे उघडलेल्या कोणत्याही वेबसाइट तुमच्या जर्नलमध्ये जातात.
 
-macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = तुम्ही वगळलेली वेबसाइट तुमच्या स्क्रीनवरील कोणत्याही Safari, Chrome, Edge, Brave किंवा Firefox विंडोमध्ये (आवृत्ती 162 पासून Firefox) दिसत असताना, ती विंडो इतर विंडोमागे असली तरी, तो ब्राउझर solstone ॲप स्क्रीनवरून जे घेते त्यातून बाहेर राहतो आणि त्या वेबसाइटचे शीर्षक व पत्ता ॲक्टिव्हिटीमधून बाहेर राहतात. तुमच्या स्क्रीनचा उर्वरित भाग तुमच्या जर्नलमध्ये जात राहतो. bank.com वगळल्याने login.bank.com ही वगळले जाते.
+macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = तुम्ही वगळलेली वेबसाइट तुमच्या स्क्रीनवरील कोणत्याही Safari, Chrome, Edge, Brave किंवा Firefox विंडोमध्ये (आवृत्ती 162 पासून Firefox) दिसत असताना, ती विंडो इतर विंडोमागे असली तरी, तो ब्राउझर solstone ॲप स्क्रीनवरून जे घेते त्यातून बाहेर राहतो आणि त्या वेबसाइटचे शीर्षक आणि पत्ता ॲक्टिव्हिटीमधून बाहेर राहतात. तुमच्या स्क्रीनचा उर्वरित भाग तुमच्या जर्नलमध्ये जात राहतो. bank.com वगळल्याने login.bank.com ही वगळले जाते.
 
-macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = { $value0 } सह,{ $slot0 }हे सेटिंग चालू असो वा बंद, ॲक्टिव्हिटी तुमच्या जर्नलमध्ये ब्राउझरचे पत्ते जोडू शकते आणि स्क्रीन रेकॉर्डिंग उपलब्ध नसताना विंडोची शीर्षके जोडू शकते. तुम्ही वगळलेल्या वेबसाइटसाठी ब्राउझर तपासणे हाच ॲक्सेस वापरते.
+macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = { $value0 } सह,{ $slot0 }ॲक्टिव्हिटी तुमच्या जर्नलमध्ये ब्राउझरचे पत्ते जोडू शकते, तसेच स्क्रीन रेकॉर्डिंग उपलब्ध नसताना विंडोची शीर्षकेही जोडू शकते. हे सेटिंग चालू असो वा बंद, तुम्ही वगळलेल्या वेबसाइटसाठी ब्राउझर तपासताना हाच ॲक्सेस वापरला जातो.
 
 macos.unknownjournalnotice.relink = पुन्हा पेअर करा
 
@@ -2105,7 +2105,7 @@ macos.updates.checkingforupdates = अपडेट तपासत आहे
 
 macos.updates.chooseupdatesinthejournalapps = journal ॲपच्या साइडबारमध्ये अपडेट निवडा.
 
-macos.updates.debugreleasenotes130 = ### नवीन जोडलेले{ $ws }- तुम्ही आता स्क्रीनवरील तपासणी पूर्णपणे तुमच्या स्वतःच्या Apple Silicon Mac वर चालवू शकता. सेटिंग्जमध्ये डिव्हाइसवरील पर्याय निवडा, आणि ते काम लोकल पातळीवर चालते व त्या फ्रेमबद्दल काहीही क्लाउड प्रदात्याकडे जात नाही. हे ऐच्छिक आहे, आत्ता फक्त इमेज ओळखण्यापुरते मर्यादित आहे आणि यासाठी किमान 16 GB मेमरी असलेला Mac आवश्यक आहे. ते पहिल्यांदा चालू करताना एकदाच मॉडेल डाउनलोड होते.{ $ws }- तुमच्या जर्नलकडे लक्ष देण्याची गरज असल्यावर आता मेनू बार तुम्हाला सांगतो आणि रीस्टार्ट किंवा सेटअपसाठी सेटिंग्ज उघडतो.{ $ws }- तुम्ही आता वेगळे काहीही इंस्टॉल न करता तुमच्या Anthropic किंवा OpenAI खात्याने solstone चालवू शकता. सेटिंग्जमध्ये प्रदाता चालू करा आणि तुमची की पेस्ट करा, म्हणजे solstone स्वतःला जे हवे ते इंस्टॉल करते.{ $ws2 }### बदललेले{ $ws }- टाइमलाइन व्ह्यू पुन्हा तयार केला आहे. तो कोणत्याही विंडोच्या रुंदीत बसतो, त्या दिवसाच्या लिंकसह प्रत्येक नोंद कुठून आली ते दाखवतो आणि नवीन दिवस तयार होताच आहे तिथेच रिफ्रेश होतो.{ $ws }- मोठ्या कामांच्या सूची आता जलद लोड होतात. संपूर्ण सूची एकाच वेळी दाखवण्याऐवजी solstone आता "आणखी दाखवा" नियंत्रणासह पहिली सोपी स्क्रीन दाखवते.{ $ws }- फोन पेअर करणे आता अधिक विश्वासार्ह आहे, आणि मेनूमधील पॉज केलेली स्थिती आता "पॉज केले, 8 मि बाकी" अशी वाचता येते, जेणेकरून solstone पुन्हा सुरू होण्यासाठी उरलेला पॉजचा वेळ स्पष्ट दिसतो.{ $ws2 }### दुरुस्त केलेले{ $ws }- तुमच्या जर्नलमधील जे व्हिडिओ आणि ऑडिओ प्ले होत नव्हते ते आता नीट प्ले होतात, आणि जी एखादी दुर्मीळ फाइल अजूनही प्ले होऊ शकत नाही त्यावर अधिक स्पष्ट मेसेज दिसतो.{ $ws }- ट्रान्सक्रिप्शनमध्ये बोलण्याचा दाट भाग आल्यावर ते पूर्णपणे अयशस्वी होऊ शकत होते; ते आता स्वतःहून सावरते आणि अयशस्वी झालेले भाग गुपचूप गायब होण्याऐवजी समोर दाखवले जातात.{ $ws }- कधीकधी सुरुवातीला पेज लोड होताना अडकून पडायची, आणि 1.2.1 मध्ये पॉज केलेले व त्रुटीचे मेनू बार आयकन त्यांचा सूर्य गमावून बसले होते. या दोन्ही समस्या, तसेच अंतर्गत स्थिरतेतील सुधारणा पूर्ण केल्या आहेत.
+macos.updates.debugreleasenotes130 = ### नवीन जोडलेले{ $ws }- तुम्ही आता स्क्रीनवरील तपासणी पूर्णपणे तुमच्या स्वतःच्या Apple Silicon Mac वर चालवू शकता. सेटिंग्जमध्ये डिव्हाइसवरील पर्याय निवडा, आणि ते काम लोकल पातळीवर चालते आणि त्या फ्रेमबद्दल काहीही क्लाउड प्रदात्याकडे जात नाही. हे ऐच्छिक आहे, आत्ता फक्त इमेज ओळखण्यापुरते मर्यादित आहे आणि यासाठी किमान 16 GB मेमरी असलेला Mac आवश्यक आहे. ते पहिल्यांदा चालू करताना एकदाच मॉडेल डाउनलोड होते.{ $ws }- तुमच्या जर्नलकडे लक्ष देण्याची गरज असते तेव्हा आता मेनू बार तुम्हाला सांगतो आणि रीस्टार्ट किंवा सेटअपसाठी सेटिंग्ज उघडतो.{ $ws }- तुम्ही आता वेगळे काहीही इंस्टॉल न करता तुमच्या Anthropic किंवा OpenAI खात्याने solstone चालवू शकता. सेटिंग्जमध्ये प्रदाता चालू करा आणि तुमची की पेस्ट करा, म्हणजे solstone स्वतःला जे हवे ते इंस्टॉल करते.{ $ws2 }### बदललेले{ $ws }- टाइमलाइन व्ह्यू पुन्हा तयार केला आहे. तो कोणत्याही विंडोच्या रुंदीत बसतो, त्या दिवसाच्या लिंकसह प्रत्येक नोंद कुठून आली ते दाखवतो आणि नवीन दिवस तयार होताच आहे तिथेच रिफ्रेश होतो.{ $ws }- मोठ्या कामांच्या सूची आता जलद लोड होतात. संपूर्ण सूची एकाच वेळी दाखवण्याऐवजी solstone आता "आणखी दाखवा" नियंत्रणासह पहिली सोपी स्क्रीन दाखवते.{ $ws }- फोन पेअर करणे आता अधिक विश्वासार्ह आहे, आणि मेनूमधील पॉज केलेली स्थिती आता "पॉज केले, 8 मि बाकी" अशी वाचता येते, जेणेकरून solstone पुन्हा सुरू होण्यासाठी उरलेला पॉजचा वेळ स्पष्ट दिसतो.{ $ws2 }### दुरुस्त केलेले{ $ws }- तुमच्या जर्नलमधील जे व्हिडिओ आणि ऑडिओ प्ले होत नव्हते ते आता नीट प्ले होतात, आणि जी एखादी दुर्मीळ फाइल अजूनही प्ले होऊ शकत नाही त्यावर अधिक स्पष्ट मेसेज दिसतो.{ $ws }- ट्रान्सक्रिप्शनमध्ये बोलण्याचा दाट भाग आल्यावर ते पूर्णपणे अयशस्वी होऊ शकत होते; ते आता स्वतःहून सावरते आणि अयशस्वी झालेले भाग गुपचूप गायब होण्याऐवजी समोर दाखवले जातात.{ $ws }- कधीकधी सुरुवातीला पेज लोड होताना अडकून पडायची, आणि 1.2.1 मध्ये पॉज केलेले आणि त्रुटीचे मेनू बार आयकन त्यांचा सूर्य गमावून बसले होते. या दोन्ही समस्या, तसेच अंतर्गत स्थिरतेतील सुधारणा पूर्ण केल्या आहेत.
 
 macos.updates.debugstate = डीबग स्थिती
 
@@ -2139,7 +2139,7 @@ macos.updates.ishandingofftotheinstaller = { $value } इंस्टॉलर�
 
 macos.updates.isreadytodownload = { $value } { $version } डाउनलोडसाठी तयार आहे.
 
-macos.updates.isreadywhenyouare = { $value } { $version } तयार आहे
+macos.updates.isreadywhenyouare = { $value } { $version } तयार आहे, तुमच्या सोयीने
 
 macos.updates.itllbeappliedthenexttime = पुढच्या वेळी तुम्ही { $value } बंद करून पुन्हा उघडल्यावर ते लागू होईल.
 
@@ -2155,9 +2155,9 @@ macos.updates.lastcheckedversionfound = शेवटचे तपासले { 
 
 macos.updates.lastcheckedversionreadytoinstall = शेवटचे तपासले { $relative } · आवृत्ती { $version } इंस्टॉल करण्यासाठी तयार
 
-macos.updates.launcherror = या जर्नलसाठी journal ॲप उघडता आले नाही. journal अपडेट मदतीचे पालन करा.
+macos.updates.launcherror = या जर्नलसाठी journal ॲप उघडता आले नाही. journal अपडेट मदतीतील सूचना पाळा.
 
-macos.updates.launcherror2 = journal ॲप उघडता आले नाही. journal अपडेट मदतीचे पालन करा.
+macos.updates.launcherror2 = journal ॲप उघडता आले नाही. journal अपडेट मदतीतील सूचना पाळा.
 
 macos.updates.lookingforthelatestversionnow = आत्ता सर्वात नवीन आवृत्ती शोधत आहे.
 
@@ -2179,7 +2179,7 @@ macos.updates.retrying = पुन्हा प्रयत्न करत आ�
 
 macos.updates.solstoneandyourjournalupdateseparatelytheir = solstone आणि तुमचे जर्नल स्वतंत्रपणे अपडेट होतात. त्यांचे आवृत्ती क्रमांक वेगळे असू शकतात.
 
-macos.updates.theupdateisdownloadedandreadywhen = अपडेट डाउनलोड झाले आहे आणि तुम्ही तयार असाल तेव्हा तयार आहे. { $restartexplanation }
+macos.updates.theupdateisdownloadedandreadywhen = अपडेट डाउनलोड झाले आहे आणि तुमच्या सोयीने इंस्टॉल करता येईल. { $restartexplanation }
 
 macos.updates.theupdateisdownloadedandwillinstall = अपडेट डाउनलोड झाले आहे आणि { $value } पुन्हा उघडल्यावर ते इंस्टॉल होईल. { $restartexplanation }
 
@@ -2195,7 +2195,7 @@ macos.updates.updateyourjournalonthecomputerthat = ज्या कॉम्प�
 
 macos.updates.versionisavailable = आवृत्ती { $version } उपलब्ध आहे
 
-macos.updates.waitingfortheupdatertofinish = अपडेटर पूर्ण होण्याच्या प्रतीक्षेत
+macos.updates.waitingfortheupdatertofinish = अपडेटरचे काम संपण्याच्या प्रतीक्षेत
 
 macos.updates.wecouldntcheckrightnow = आत्ता तपासता आले नाही.
 
@@ -2203,7 +2203,7 @@ macos.updates.wecouldntcheckrightnowversion = आत्ता तपासता
 
 macos.updates.willletyouknowwhentheupdate = अपडेट इंस्टॉल करण्यासाठी तयार झाल्यावर { $value } तुम्हाला कळवेल.
 
-macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = एक अपडेट काही दिवसांपासून तयार आहे. ते इंस्टॉल करण्यासाठी आता{ $slot0 }{ $value0 }{ $slot1 }ॲप रीस्टार्ट करा, किंवा नंतर निवडा.{ $slot2 }{ $value1 }
+macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = एक अपडेट काही दिवसांपासून तयार आहे. ते इंस्टॉल करण्यासाठी आता{ $slot0 }{ $value0 }{ $slot1 }ॲप रीस्टार्ट करा, किंवा "नंतर" निवडा.{ $slot2 }{ $value1 }
 
 macos.updatescopy.deferredupdate = पुढे ढकललेले अपडेट
 
