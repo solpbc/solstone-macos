@@ -2130,3 +2130,7 @@ macos.version.journalunknown = ジャーナルのバージョン不明
 macos.version.lastknown = { $version }（最後に確認できたもの）
 
 macos.version.unknown = 不明
+
+macos.screenshot.tileprogress = { $count ->
+   *[other] { $total }枚中{ $done }枚が完了
+}

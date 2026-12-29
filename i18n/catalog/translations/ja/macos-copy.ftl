@@ -2103,3 +2103,23 @@ macos.desktopstatuspane.delete = 削除
 macos.accessibility.deleteitem = { $name }を削除
 
 macos.desktopshellmodel.goodlateafternoon = こんにちは
+
+macos.folders.software.confirmaction = 取り込む
+
+macos.folders.software.confirmbody = ソフトウェアパッケージの中にあるもののうち、選んだ種類と期間に合うものがジャーナルに入ります。数千個のファイルになることもあり、あとでこれをオフにしても、ジャーナルに残ります。
+
+macos.folders.software.confirmtitle = ソフトウェアパッケージを取り込みますか？
+
+macos.folders.software.heading = ソフトウェアパッケージ
+
+macos.folders.software.leftout = 除外中のソフトウェアパッケージ
+
+macos.folders.software.offnote = ツールキット、コードライブラリ、ビルドの生成物は、通常は自分で作ったものではないため、これをオンにしない限り除外されます。
+
+macos.folders.software.onnote = ツールキット、コードライブラリ、ビルドの生成物も入りますが、選んだ種類と期間に合うものだけです。
+
+macos.folders.software.showall = { $count }個をすべて表示
+
+macos.folders.software.staysnote = すでにジャーナルにあるものは残ります。
+
+macos.folders.software.toggle = ソフトウェアパッケージを取り込む
