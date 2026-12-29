@@ -2133,3 +2133,7 @@ macos.version.journalunknown = 저널 버전을 알 수 없음
 macos.version.lastknown = { $version }(마지막으로 확인됨)
 
 macos.version.unknown = 알 수 없음
+
+macos.screenshot.tileprogress = { $count ->
+   *[other] { $total }장 중 { $done }장 처리 완료
+}

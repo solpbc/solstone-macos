@@ -152107,7 +152107,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring them in"
+            "value": "가져오기"
           }
         },
         "mr": {
@@ -152201,7 +152201,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+            "value": "패키지 안에서 선택한 종류와 범위에 맞는 것은 모두 내 저널로 들어갑니다. 파일이 수천 개에 이를 수 있으며, 나중에 이 옵션을 꺼도 그 파일들은 내 저널에 그대로 남습니다."
           }
         },
         "mr": {
@@ -152295,7 +152295,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages?"
+            "value": "소프트웨어 패키지를 가져오시겠습니까?"
           }
         },
         "mr": {
@@ -152389,7 +152389,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages"
+            "value": "소프트웨어 패키지"
           }
         },
         "mr": {
@@ -152483,7 +152483,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages left out"
+            "value": "제외된 소프트웨어 패키지"
           }
         },
         "mr": {
@@ -152577,7 +152577,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+            "value": "툴킷, 코드 라이브러리, 빌드 결과물은 대개 직접 만든 것이 아니므로, 이 옵션을 켜지 않으면 들어오지 않습니다."
           }
         },
         "mr": {
@@ -152671,7 +152671,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+            "value": "툴킷, 코드 라이브러리, 빌드 결과물도 들어오지만, 선택한 종류와 범위에 맞는 것만 들어옵니다."
           }
         },
         "mr": {
@@ -152765,7 +152765,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "show all ⁨%1$@⁩"
+            "value": "⁨%1$@⁩개 모두 보기"
           }
         },
         "mr": {
@@ -152859,7 +152859,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays."
+            "value": "이미 내 저널에 있는 것은 그대로 남습니다."
           }
         },
         "mr": {
@@ -152953,7 +152953,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages"
+            "value": "소프트웨어 패키지 가져오기"
           }
         },
         "mr": {
@@ -180421,16 +180421,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%3$@⁩장 중 ⁨%2$@⁩장 처리 완료"
                     }
                   }
                 }

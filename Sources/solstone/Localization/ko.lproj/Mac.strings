@@ -2195,25 +2195,25 @@
 	<key>m6d61636f732e666f6c646572732e73636f70656e6f7465</key>
 	<string>하위 폴더를 포함합니다. 완료되지 않은 다운로드는 완료될 때까지 대기하고, 숨겨진 파일은 건너뜁니다.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d616374696f6e</key>
-	<string>bring them in</string>
+	<string>가져오기</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d626f6479</key>
-	<string>anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later.</string>
+	<string>패키지 안에서 선택한 종류와 범위에 맞는 것은 모두 내 저널로 들어갑니다. 파일이 수천 개에 이를 수 있으며, 나중에 이 옵션을 꺼도 그 파일들은 내 저널에 그대로 남습니다.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d7469746c65</key>
-	<string>bring in software packages?</string>
+	<string>소프트웨어 패키지를 가져오시겠습니까?</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e68656164696e67</key>
-	<string>software packages</string>
+	<string>소프트웨어 패키지</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e6c6566746f7574</key>
-	<string>software packages left out</string>
+	<string>제외된 소프트웨어 패키지</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e6f66666e6f7465</key>
-	<string>toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on.</string>
+	<string>툴킷, 코드 라이브러리, 빌드 결과물은 대개 직접 만든 것이 아니므로, 이 옵션을 켜지 않으면 들어오지 않습니다.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e6f6e6e6f7465</key>
-	<string>toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose.</string>
+	<string>툴킷, 코드 라이브러리, 빌드 결과물도 들어오지만, 선택한 종류와 범위에 맞는 것만 들어옵니다.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e73686f77616c6c</key>
-	<string>show all ⁨%1$@⁩</string>
+	<string>⁨%1$@⁩개 모두 보기</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e73746179736e6f7465</key>
-	<string>what's already in your journal stays.</string>
+	<string>이미 내 저널에 있는 것은 그대로 남습니다.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e746f67676c65</key>
-	<string>bring in software packages</string>
+	<string>소프트웨어 패키지 가져오기</string>
 	<key>m6d61636f732e666f6c646572732e7374617973</key>
 	<string>폴더에서 파일을 삭제하거나, 폴더를 일시 중지하거나 꺼도 이미 내 저널에 있는 것은 그대로 남습니다.</string>
 	<key>m6d61636f732e666f6c646572732e74776f</key>
