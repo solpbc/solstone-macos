@@ -889,6 +889,88 @@ struct SyncStatusUnificationTests {
 
     // MARK: - UploadCoordinator Startup, Journal Switch & SyncService Multi-Pass Invariants
 
+    @Test @MainActor func failedUpdateRestoresCompletionBeforeAutomaticCapture() async throws {
+        try await checkUpdateDelivery(paused: false)
+        try await checkUpdateDelivery(paused: true)
+    }
+
+    @MainActor func checkUpdateDelivery(
+        paused: Bool,
+        configure: (AppState) async -> Void = { _ in },
+        prepared: () -> Void = {},
+        recovered: () -> Void = {}
+    ) async throws {
+        let temp = try makeTempDir("resume")
+        defer { try? FileManager.default.removeItem(at: temp) }
+        let root = temp.appendingPathComponent("segments", isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let storage = StorageManager(baseDirectory: root)
+        let pairing = TunnelPairingIdentity(instanceID: "test", fingerprint: String(repeating: "a", count: 64))
+        let fingerprint = tunnelJournalConnectionFingerprint(for: pairing)
+        let routes = ObserverURLProtocolStore()
+        let upload = UploadCoordinator(
+            storageManager: storage,
+            config: AppConfig(syncPaused: paused, preserveSyncedSegments: true),
+            client: UploadClient(sessionConfiguration: observerURLProtocolConfiguration(store: routes)),
+            resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24682") },
+            pairedIngestIdentity: pairing,
+            lastContactStore: InMemoryLastSuccessfulJournalContactStore(),
+            lastDeliveryStore: InMemoryLastJournalDeliveryStore(),
+            journalIdentityProvider: { .identified(fingerprint) }
+        )
+        await upload.waitForPendingConfiguration()
+        let capture = RecoveryCapture()
+        let state = capture.makeState(upload: upload, syncPaused: paused)
+        await configure(state)
+        let coordinator = state.appQuitCoordinator!
+        let drainer = capture.drainer
+        await coordinator.prepareForUpdaterInstall()
+        prepared()
+        #expect(state.isTerminating)
+        #expect(drainer.clears == 1)
+        await capture.poll?()
+        #expect(capture.starts == 0)
+        drainer.beforeInstall = {
+            await state.recoverAfterFailedUpdaterInstall()
+            await capture.poll?()
+            #expect(capture.starts == 0)
+        }
+        await state.recoverAfterFailedUpdaterInstall()
+        await state.recoverAfterFailedUpdaterInstall()
+        recovered()
+        #expect(!state.isTerminating)
+        #expect(drainer.installs == 1)
+        await capture.poll?()
+        #expect(capture.starts == 1)
+        let complete = try #require(drainer.callback)
+        let bytes = Data("audio".utf8)
+        let name = "120000_300_audio.m4a"
+        let directory = try makeSegmentDir(root: root, day: "2026-12-13", segment: "120000_300", files: [name: bytes])
+        routes.registerRoute(matching: { $0.httpMethod == "GET" }, statusCode: 200,
+                             body: #"{"protocol_version":3,"total":0,"items":[]}"#)
+        routes.registerRoute(path: IngestProtocolV3.uploadPath, statusCode: 200,
+            body: completeUploadResponseJSON(descriptors: [(name, name, UInt64(bytes.count), sha256Hex(bytes), "written")]))
+        await complete(directory, .recovered(1))
+        #expect(state.audioReconciledCount == 1)
+        if paused {
+            await upload.waitForPendingConfiguration()
+            #expect(upload.pendingCount == 1)
+            #expect(routes.snapshotRequests().isEmpty)
+        } else {
+            let preserved = SyncService.preservedSegmentsDirectory(for: storage)
+                .appendingPathComponent("2026-12-13/120000_300", isDirectory: true)
+            let ack = IngestAcknowledgmentStore.acknowledgmentURL(segmentDirectory: preserved, segment: "120000_300")
+            try await waitUntil { FileManager.default.fileExists(atPath: ack.path) }
+            #expect(IngestAcknowledgmentStore.read(from: ack)?.journalFingerprint == fingerprint.value)
+            #expect(routes.snapshotRequests().filter { $0.httpMethod == "POST" }.count == 1)
+        }
+        coordinator.requestAppOwnedQuit()
+        try await waitUntil { coordinator.isPrepared }
+        await state.recoverAfterFailedUpdaterInstall()
+        #expect(state.isTerminating)
+        #expect(drainer.callback == nil)
+    }
+
     @Test @MainActor func localSegmentCompletionPublishesWithoutAnUpload() async throws {
         let root = try makeTempDir("coordinator-local")
         defer { try? FileManager.default.removeItem(at: root) }

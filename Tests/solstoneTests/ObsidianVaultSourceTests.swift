@@ -1927,6 +1927,44 @@ struct ObsidianDeliveryTests {
         Issue.record("it never happened")
     }
 
+    @Test func failedUpdateReflectsAnOffSavedDuringPreparation() async throws {
+        let harness = try await makeHarness(runsLoop: false)
+        let state = AppState.forSnapshot()
+        state.terminationDrainer = RecoveryDrainer()
+        state.obsidianSource = harness.source
+        await harness.source.turnOn(harness.fixture.root)
+        try harness.blockSaving(true)
+        await harness.source.turnOff()
+        #expect(harness.source.offUnsaved)
+        try harness.blockSaving(false)
+        await state.appQuitCoordinator.prepareForUpdaterInstall()
+        #expect(await harness.saved().enabled == false)
+        await state.recoverAfterFailedUpdaterInstall()
+        #expect(!harness.source.isOn)
+        #expect(!harness.source.offUnsaved)
+        #expect(harness.source.refusal == nil)
+    }
+
+    @Test func failedUpdateRestartsSavingAnOffWithoutTurningTheVaultOn() async throws {
+        let harness = try await makeHarness(runsLoop: true)
+        let state = AppState.forSnapshot()
+        state.terminationDrainer = RecoveryDrainer()
+        state.obsidianSource = harness.source
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        await harness.source.turnOn(harness.fixture.root)
+        try await until { harness.source.phase == .on }
+        try harness.blockSaving(true)
+        await harness.source.turnOff()
+        await state.appQuitCoordinator.prepareForUpdaterInstall()
+        #expect(harness.source.unsavedChoice == .off)
+        try harness.blockSaving(false)
+        await state.recoverAfterFailedUpdaterInstall()
+        try await until { harness.source.unsavedChoice == nil }
+        #expect(!harness.source.isOn)
+        #expect(await harness.saved().enabled == false)
+        await harness.source.shutdown()
+    }
+
     @Test func theLoopSavesAnOffLaterWithNoVaultLeftOn() async throws {
         let harness = try await makeHarness(runsLoop: true)
         harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]

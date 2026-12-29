@@ -383,6 +383,11 @@ final class ObsidianVaultSource {
         await engine.look.quit { [engine] in await engine.saveWhatIsOwed(flushLastScan: true) }
     }
 
+    func resumeAfterFailedUpdate(isCurrent: @MainActor () -> Bool) async {
+        await showUnsavedChoice()
+        if isCurrent(), active || offUnsaved { startLoop() }
+    }
+
     /// Runs one pass soon, without waiting for the next tick.
     func nudge() {
         let currentlyHeld = isHeld()

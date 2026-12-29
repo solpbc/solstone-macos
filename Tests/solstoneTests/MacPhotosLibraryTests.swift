@@ -2417,6 +2417,15 @@ struct MacPhotosLibraryTests {
             try await Task.sleep(for: .milliseconds(10))
         }
         #expect(source.workerLastScheduleForTesting == .park)
+
+        let beforeUpdate = source.workerTurnCountForTesting
+        let app = AppState.forSnapshot()
+        app.terminationDrainer = RecoveryDrainer()
+        app.photosSource = source
+        await app.appQuitCoordinator.prepareForUpdaterInstall()
+        await app.recoverAfterFailedUpdaterInstall()
+        try await waitUntil { source.workerTurnCountForTesting > beforeUpdate }
+        #expect(source.workerLastScheduleForTesting == .park)
         let turnsAfterSettle = source.workerTurnCountForTesting
 
         // Pausing + nudging (matching pauseManager.onPauseIntake) must NOT leave explicitRefreshPending stuck active.

@@ -158,7 +158,7 @@ struct DiagnosticEvidenceWireUpTests {
         #expect(wireUpContains(productionUpload, "logAdapter: logAdapter"))
 
         let productionQuit = try #require(constructionSlice(
-            startingAt: "        appQuitCoordinator = makeAppQuitCoordinator(\n            setCommitted: { [weak self] committed in",
+            startingAt: "        appQuitCoordinator = makeAppQuitCoordinator(\n            terminate: {\n                terminateFromMainRunLoop()",
             endingBefore: "        captureTarget.state = self"
         ))
         #expect(wireUpContains(productionQuit, "recorder: recorder,"))
@@ -172,7 +172,7 @@ struct DiagnosticEvidenceWireUpTests {
         #expect(wireUpContains(snapshotUpload, "logAdapter: logAdapter"))
 
         let snapshotQuit = try #require(constructionSlice(
-            startingAt: "        appQuitCoordinator = makeAppQuitCoordinator(\n            setCommitted: { _ in },",
+            startingAt: "        appQuitCoordinator = makeAppQuitCoordinator(\n            terminate: {},",
             endingBefore: "        visitedSettingsTabs ="
         ))
         #expect(wireUpContains(snapshotQuit, "recorder: recorder,"))

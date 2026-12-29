@@ -78,6 +78,27 @@ private func planner(root: URL, transport: FakeTransport, held: Bool = false, ur
 
 @Suite("Terminal source")
 struct TerminalSourceTests {
+    @Test @MainActor func failedUpdateRearmsTerminalDeliveryWithoutTurningItOn() async throws {
+        let root = try tempRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let transport = FakeTransport()
+        let source = TerminalSource(
+            helperURL: root, spool: root, planner: planner(root: root, transport: transport),
+            isEnabled: { false }, isPaused: { false }, oldAppInstalled: { false }
+        )
+        let state = AppState.forSnapshot()
+        state.terminationDrainer = RecoveryDrainer()
+        state.terminalSource = source
+        source.start()
+        try await waitUntil { source.workerLastScheduleForTesting == .park }
+        await state.appQuitCoordinator.prepareForUpdaterInstall()
+        try writeSegment(root: root)
+        await state.recoverAfterFailedUpdaterInstall()
+        try await waitUntil { transport.lock.withLock { transport.uploads == 1 } }
+        #expect(source.state == .off)
+        await source.shutdown()
+    }
+
     @Test func terminalIsOffUntilTheOwnerTurnsItOn() {
         var config = AppConfig()
         #expect(config.isTerminalEnabled == false)

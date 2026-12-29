@@ -12,6 +12,7 @@ private final class FakeAppleNotesBackend: AppleNotesBackend, @unchecked Sendabl
     var bodies: [String: Result<AppleNotesBodyFetch, Error>]
     private(set) var fetchedIDs: [String] = []
     private(set) var launchCount = 0
+    var sweepGate: DispatchSemaphore?
 
     init(
         permissionSequence: [AppleNotesPermissionState] = [.granted],
@@ -43,7 +44,8 @@ private final class FakeAppleNotesBackend: AppleNotesBackend, @unchecked Sendabl
     }
 
     func sweepMetadata() throws -> AppleNotesSweep {
-        try lock.withLock { try sweepResult.get() }
+        _ = sweepGate?.wait(timeout: .now() + 10)
+        return try lock.withLock { try sweepResult.get() }
     }
 
     func fetchBody(noteID: String) throws -> AppleNotesBodyFetch {
@@ -215,6 +217,37 @@ struct AppleNotesImporterTests {
         #expect(countB == 1)
     }
 
+    @Test @MainActor func failedUpdateClearsCancelledNotesWithoutStartingAnotherExport() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let gate = DispatchSemaphore(value: 0)
+        let backend = FakeAppleNotesBackend()
+        backend.sweepGate = gate
+        let source = ImportSource(
+            engine: ImportEngine(directory: dir, transport: RecordingAppleNotesTransport()),
+            facts: { ImportFacts(paired: true, markConfirmed: true, syncPaused: true, pairingRefused: false,
+                                 instance: "journal-A", version: "2.0.97") },
+            serverURL: { nil }, runsLoop: false, workspaceCenter: NotificationCenter(),
+            appleNotesBackend: backend, appleNotesDirectory: dir
+        )
+        defer { source.shutdown() }
+        let state = AppState.forSnapshot()
+        state.terminationDrainer = RecoveryDrainer()
+        state.importSource = source
+        await source.start()
+        let reading = Task { await source.importAppleNotes() }
+        try await waitUntil { source.appleNotesState == .reading(done: 0, total: 0) }
+        await state.appQuitCoordinator.prepareForUpdaterInstall()
+        await state.recoverAfterFailedUpdaterInstall()
+        #expect(source.appleNotesState == .idle)
+        gate.signal()
+        await reading.value
+        #expect(source.appleNotesState == .idle)
+        backend.sweepGate = nil
+        await source.importAppleNotes()
+        #expect(source.appleNotesState == .empty(lockedSkipped: 0))
+    }
+
     @Test("ImportSource queues Apple Notes ZIP into ImportCustodyStore with apple_notes handoff and delivers across pairing")
     @MainActor
     func importSourceQueuesAndDeliversAppleNotesArchive() async throws {
@@ -278,6 +311,12 @@ struct AppleNotesImporterTests {
         // Re-pair to a second journal: cursor starts fresh.
         currentInstance = "journal-B"
         await source.importAppleNotes()
+        #expect(source.appleNotesState == .queued(noteCount: 1, lockedSkipped: 0, degradedCount: 0))
+        let state = AppState.forSnapshot()
+        state.terminationDrainer = RecoveryDrainer()
+        state.importSource = source
+        await state.appQuitCoordinator.prepareForUpdaterInstall()
+        await state.recoverAfterFailedUpdaterInstall()
         #expect(source.appleNotesState == .queued(noteCount: 1, lockedSkipped: 0, degradedCount: 0))
 
         source.shutdown()

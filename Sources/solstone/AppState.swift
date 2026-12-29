@@ -1259,7 +1259,6 @@ public final class AppState {
     }
 
     private func makeAppQuitCoordinator(
-        setCommitted: @escaping @MainActor (Bool) -> Void,
         terminate: @escaping @MainActor () -> Void,
         launchReplacement: @escaping @MainActor () -> Void,
         recorder: DiagnosticEvidenceRecorder,
@@ -1267,9 +1266,12 @@ public final class AppState {
     ) -> AppQuitCoordinator {
         AppQuitCoordinator(
             dependencies: AppQuitCoordinator.Dependencies(
-                setCommitted: setCommitted,
-                writeMarker: { reason in
-                    ExpectedExitMarker.markExpectedExit(reason: reason.markerString)
+                setCommitted: { [weak self] committed in
+                    self?.isTerminating = committed
+                    if committed { self?.activitySource?.invalidate() }
+                },
+                writeMarker: { [isSnapshot] reason in
+                    isSnapshot || ExpectedExitMarker.markExpectedExit(reason: reason.markerString)
                 },
                 closeBrowserHost: { [weak self] reason, generation in
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
@@ -1277,8 +1279,8 @@ public final class AppState {
                     self?.browserHostListener?.commitClose(reason: reason, generation: generation)
 #endif
                 },
-                invalidateMarker: {
-                    ExpectedExitMarker.invalidate()
+                invalidateMarker: { [isSnapshot] in
+                    if !isSnapshot { ExpectedExitMarker.invalidate() }
                 },
                 prepareForQuit: { [weak self] in
                     await self?.performQuitPreparation()
@@ -1438,6 +1440,21 @@ public final class AppState {
         async let screenshots: Void? = screenshotSource?.shutdown()
         async let folders: Void? = folderSource?.shutdown()
         _ = await (obsidian, screenshots, folders)
+    }
+
+    private func connectSegmentCompletion() async {
+        await terminationDrainer.setOnSegmentComplete { [weak self] directory, reconciliation in
+            await MainActor.run {
+                guard let self else { return }
+                applySegmentReconciliation(
+                    reconciliation,
+                    setLiveError: { self.errorMessage = $0 },
+                    recordSetAside: { self.recordSegmentSetAside($0) },
+                    triggerSync: { self.uploadCoordinator.segmentCompleted(at: directory) },
+                    incrementReconciled: { self.audioReconciledCount += $0 }
+                )
+            }
+        }
     }
 
     private func drainRemixQueueForTermination() async {
@@ -3458,10 +3475,6 @@ public final class AppState {
             logAdapter: logAdapter
         )
         appQuitCoordinator = makeAppQuitCoordinator(
-            setCommitted: { [weak self] committed in
-                self?.isTerminating = committed
-                if committed { self?.activitySource?.invalidate() }
-            },
             terminate: {
                 terminateFromMainRunLoop()
             },
@@ -3480,21 +3493,7 @@ public final class AppState {
         shortcutController.apply(chord: config.pauseShortcut)
 
         if automaticObservationPipelineEnabled {
-            // Single segment-completion nudge for rotation, recovery, stop/pause, sleep, and lock.
-            Task {
-                await RemixQueue.shared.setOnSegmentComplete { [weak self] directory, reconciliation in
-                    await MainActor.run {
-                        guard let self else { return }
-                        applySegmentReconciliation(
-                            reconciliation,
-                            setLiveError: { self.errorMessage = $0 },
-                            recordSetAside: { self.recordSegmentSetAside($0) },
-                            triggerSync: { self.uploadCoordinator.segmentCompleted(at: directory) },
-                            incrementReconciled: { self.audioReconciledCount += $0 }
-                        )
-                    }
-                }
-            }
+            Task { [weak self] in await self?.connectSegmentCompletion() }
         }
 
         let connectedOptInOnlyUIDs = Set(audioDeviceMonitor.availableDevices
@@ -3630,6 +3629,7 @@ public final class AppState {
     /// All managers are initialized but no hardware, network, or keychain activity is triggered.
     /// `AppState.shared` is NOT set.
     static func forSnapshot(
+        uploadCoordinator: UploadCoordinator? = nil,
         config: AppConfig = AppConfig(),
         notificationStatus: UNAuthorizationStatus = .authorized,
         notifier: (any UserNotifying)? = nil,
@@ -3700,6 +3700,7 @@ public final class AppState {
             journalWebDataStore: journalWebDataStore,
             dashboardLock: dashboardLock
         )
+        if let uploadCoordinator { state.uploadCoordinator = uploadCoordinator }
         state.shortcutController.seedSnapshotState(shortcutState)
         if let screenFailure {
             state.capture.setSnapshotScreenFailure(screenFailure)
@@ -4025,7 +4026,6 @@ public final class AppState {
             logAdapter: logAdapter
         )
         appQuitCoordinator = makeAppQuitCoordinator(
-            setCommitted: { _ in },
             terminate: {},
             launchReplacement: {},
             recorder: recorder,
@@ -5891,10 +5891,54 @@ public final class AppState {
     }
 #endif
 
+    @ObservationIgnored private var reconnectingCompletion = false
+
     internal func recoverAfterFailedUpdaterInstall() async {
+        guard appQuitCoordinator.canRecoverUpdaterInstall, !reconnectingCompletion else { return }
+        let prepared = appQuitCoordinator.preparationGeneration
+        // Idle permission polling can start capture as soon as termination clears.
+        if automaticObservationPipelineEnabled {
+            reconnectingCompletion = true
+            await connectSegmentCompletion()
+            reconnectingCompletion = false
+            guard appQuitCoordinator.preparationGeneration == prepared,
+                  appQuitCoordinator.canRecoverUpdaterInstall else {
+                await terminationDrainer.setOnSegmentComplete(nil)
+                return
+            }
+        }
+
         appQuitCoordinator.resetAfterFailedUpdaterInstall()
+        let generation = prepared &+ 1
+        guard recoveryIsCurrent(generation) else { return }
+        if folderSourceClient != nil { startSessionWorker() }
+        terminalSource?.start()
+        async let obsidian: Void = restartSource(generation) {
+            await self.obsidianSource?.resumeAfterFailedUpdate { self.recoveryIsCurrent(generation) }
+        }
+        async let folders: Void = restartSource(generation) { await self.folderSource?.start() }
+        async let screenshots: Void = restartSource(generation) { await self.screenshotSource?.start() }
+        async let photos: Void = restartSource(generation) { await self.photosSource?.start() }
+        async let imports: Void = restartSource(generation) {
+            await self.importSource?.resumeAfterFailedUpdate { self.recoveryIsCurrent(generation) }
+        }
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        let recoveryGeneration = appQuitCoordinator.preparationGeneration
+        await recoverBrowserIntake(generation)
+#endif
+        _ = await (obsidian, folders, screenshots, photos, imports)
+    }
+
+    private func recoveryIsCurrent(_ generation: Int) -> Bool {
+        !isTerminating && appQuitCoordinator.preparationGeneration == generation
+    }
+
+    private func restartSource(_ generation: Int, start: @MainActor () async -> Void) async {
+        guard recoveryIsCurrent(generation) else { return }
+        await start()
+    }
+
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+    private func recoverBrowserIntake(_ recoveryGeneration: Int) async {
         browserRepair.lifecycleGeneration += 1
         let revision = browserRepairValidity.value
         let validity = browserRepairValidity
@@ -5904,14 +5948,13 @@ public final class AppState {
             let pairing = try credentials.load()
             await owner.resumeAfterFailedUpdate(
                 credentialSnapshot: BrowserCredentialSnapshot(identityToken: pairing.map { PairingCredentialStore.identityToken(for: $0) }),
-                paused: pauseManager.isPaused
+                isCurrent: current
             )
-            guard !isTerminating, appQuitCoordinator.preparationGeneration == recoveryGeneration, current() else { return }
+            guard recoveryIsCurrent(recoveryGeneration), current() else { return }
             await browserHostListener?.resumeAfterFailedUpdaterInstall(generation: recoveryGeneration, isCurrent: current)
         } catch {
             Logger.storage.error("Browser intake update recovery failed: \(error.localizedDescription, privacy: .public)")
         }
-#endif
     }
-
+#endif
 }

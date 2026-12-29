@@ -1234,6 +1234,15 @@ struct ScreenshotEngineTests {
         }
         #expect(source.workerLastScheduleForTesting == .park)
 
+        let beforeUpdate = source.workerTurnCountForTesting
+        let app = AppState.forSnapshot()
+        app.terminationDrainer = RecoveryDrainer()
+        app.screenshotSource = source
+        await app.appQuitCoordinator.prepareForUpdaterInstall()
+        await app.recoverAfterFailedUpdaterInstall()
+        try await waitUntil { source.workerTurnCountForTesting > beforeUpdate }
+        #expect(source.workerLastScheduleForTesting == .park)
+
         let invalidations = OSAllocatedUnfairLock(initialState: 0)
         withObservationTracking {
             _ = source.snapshot

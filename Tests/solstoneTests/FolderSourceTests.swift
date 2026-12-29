@@ -2335,6 +2335,15 @@ struct FolderSourceTests {
         }
         #expect(emptySource.workerLastScheduleForTesting == .park)
 
+        let beforeUpdate = emptySource.workerTurnCountForTesting
+        let app = AppState.forSnapshot()
+        app.terminationDrainer = RecoveryDrainer()
+        app.folderSource = emptySource
+        await app.appQuitCoordinator.prepareForUpdaterInstall()
+        await app.recoverAfterFailedUpdaterInstall()
+        try await waitUntil { emptySource.workerTurnCountForTesting > beforeUpdate }
+        #expect(emptySource.workerLastScheduleForTesting == .park)
+
         let invalidations = OSAllocatedUnfairLock(initialState: 0)
         withObservationTracking {
             _ = emptySource.snapshot

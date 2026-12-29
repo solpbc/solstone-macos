@@ -3204,6 +3204,60 @@ struct ImportEngineTests {
         source.shutdown()
     }
 
+    @Test @MainActor func failedUpdateDoesNotReopenImportsAfterANewerQuit() async throws {
+        let dir = try tempDir("resume-quit")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let source = ImportSource(
+            engine: makeEngine(dir, FakeImportTransport()),
+            facts: { self.facts }, serverURL: { nil }, workspaceCenter: NotificationCenter()
+        )
+        let state = AppState.forSnapshot()
+        state.terminationDrainer = RecoveryDrainer()
+        state.importSource = source
+        let coordinator = state.appQuitCoordinator!
+        await coordinator.prepareForUpdaterInstall()
+        await source.resumeAfterFailedUpdate(isCurrent: { false })
+        #expect(source.stoppedForTesting)
+        source.afterShutdownForTesting = { [weak coordinator] in
+            coordinator?.requestAppOwnedQuit()
+        }
+        await state.recoverAfterFailedUpdaterInstall()
+        #expect(state.isTerminating)
+        #expect(source.stoppedForTesting)
+        #expect(source.workerTurnCountForTesting == 0)
+        try await waitUntil { coordinator.isPrepared }
+    }
+
+    @Test @MainActor func failedUpdateRestartsImportsWithoutSweepingLiveStaging() async throws {
+        let dir = try tempDir("resume")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let transport = FakeImportTransport()
+        let source = ImportSource(
+            engine: makeEngine(dir.appendingPathComponent("store"), transport),
+            facts: { self.facts }, serverURL: { "http://127.0.0.1:1" },
+            workspaceCenter: NotificationCenter(), appleNotesDirectory: dir
+        )
+        defer { source.shutdown() }
+        let state = AppState.forSnapshot()
+        state.terminationDrainer = RecoveryDrainer()
+        state.importSource = source
+        await source.start()
+        try await waitUntil { source.workerLastScheduleForTesting == .park }
+        let staging = dir.appendingPathComponent("staging")
+        try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: true)
+        let live = try file(staging, "current.zip")
+        let intake = dir.appendingPathComponent("intake")
+        try FileManager.default.createDirectory(at: intake, withIntermediateDirectories: true)
+        let handoff = try file(intake, "pending.zip")
+        source.setDiscoveryForTesting(ImportDiscoveryState(), directory: dir)
+        await state.appQuitCoordinator.prepareForUpdaterInstall()
+        await state.recoverAfterFailedUpdaterInstall()
+        #expect(FileManager.default.fileExists(atPath: live.path))
+        #expect(FileManager.default.fileExists(atPath: handoff.path))
+        _ = await source.add([try file(dir, "next.txt")])
+        try await waitUntil { !transport.startCalls.isEmpty }
+    }
+
     @Test @MainActor func importSourceParksWhenIdleSkipsServerURLAndDeliversGoingAgainAndCrossInstanceReview() async throws {
         let dir = try tempDir("source-park")
         let root = dir.appendingPathComponent("store")

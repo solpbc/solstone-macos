@@ -829,7 +829,7 @@ struct BrowserHostListenerRestartTests {
             #expect(try await physicalMessage("bye", from: original)["reason"] as? String == "update")
             await coordinator.resetAfterFailedUpdaterInstall()
             await owner.resumeAfterFailedUpdate(
-                credentialSnapshot: BrowserCredentialSnapshot(identityToken: "physical-test-identity"), paused: false)
+                credentialSnapshot: BrowserCredentialSnapshot(identityToken: "physical-test-identity"), isCurrent: { true })
             fixture.generation = 2
             await fixture.listener.resumeAfterFailedUpdaterInstall(generation: 2)
             await fixture.listener.resumeAfterFailedUpdaterInstall(generation: 2)

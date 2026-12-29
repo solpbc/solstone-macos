@@ -951,6 +951,47 @@ struct BrowserSpoolLifecycleTests {
         #expect(FileManager.default.fileExists(atPath: payload.path))
     }
 
+    @Test @MainActor func failedUpdateRecoversCaptureIndependentlyOfBrowserCredentials() async throws {
+        for fails in [true, false] {
+            let paired = pairing(instanceID: "resume")
+            let store = PairingStore(pairing: paired, loadError: fails ? LifecycleInjectedFailure.injected : nil)
+            let credentials = PairingCredentialStore(store: store)
+            let fixture = try fixture(token: PairingCredentialStore.identityToken(for: paired))
+            defer { fixture.owner.stop(); try? FileManager.default.removeItem(at: fixture.root) }
+            var loads = 0
+            try await SyncStatusUnificationTests().checkUpdateDelivery(paused: false) { state in
+                await state.configureBrowserIntake(owner: fixture.owner, credentialStore: credentials)
+                await fixture.owner.start()
+            } prepared: {
+                #expect(!fixture.owner.authority.isAdmissionOpen())
+                loads = store.loadCount
+            } recovered: {
+                #expect(store.loadCount > loads)
+                #expect(fixture.owner.authority.isAdmissionOpen() == !fails)
+            }
+        }
+    }
+
+    @Test @MainActor func failedUpdateKeepsTheLatestBrowserPause() async throws {
+        let fixture = try fixture()
+        defer { fixture.owner.stop(); try? FileManager.default.removeItem(at: fixture.root) }
+        let owner = fixture.owner
+        let snapshot = BrowserCredentialSnapshot(identityToken: "lifecycle-pairing")
+        await owner.start()
+        for paused in [true, false] {
+            await owner.stopAndDrain()
+            await owner.resumeAfterFailedUpdate(credentialSnapshot: snapshot, isCurrent: { false })
+            #expect(!owner.authority.isAdmissionOpen())
+            await owner.resumeAfterFailedUpdate(credentialSnapshot: snapshot) {
+                owner.authority.setPaused(paused)
+                return true
+            }
+            #expect(owner.authority.isAdmissionOpen())
+            #expect(owner.authority.isPaused == paused)
+            #expect(owner.store.isPaused == paused)
+        }
+    }
+
     @Test @MainActor func failedUpdateDrainsLateReaderBeforeResumingTheSameOwner() async throws {
         let paired = pairing(instanceID: "browser-update-test")
         let credentials = PairingCredentialStore(store: PairingStore(pairing: paired))
@@ -975,7 +1016,12 @@ struct BrowserSpoolLifecycleTests {
         let stoppedBytes = transport.bytesSent
         let resumedZone = TimeZone(secondsFromGMT: -6 * 3600)!
         fixture.clock.setTimeZone(resumedZone)
-        let recovery = Task { await state.recoverAfterFailedUpdaterInstall() }
+        let recovery = Task {
+            await fixture.owner.resumeAfterFailedUpdate(
+                credentialSnapshot: BrowserCredentialSnapshot(identityToken: PairingCredentialStore.identityToken(for: paired)),
+                isCurrent: { true }
+            )
+        }
         await Task.yield()
         #expect(!fixture.owner.authority.isAdmissionOpen())
         #expect(fixture.owner.store.getPeriod(periodId: periodId)?.state == "finalized")

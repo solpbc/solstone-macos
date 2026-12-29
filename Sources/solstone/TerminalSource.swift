@@ -104,6 +104,7 @@ final class TerminalSource {
     }
 
     func start() {
+        shuttingDown = false
         Task { await planner.refreshWaitingCount() }
         worker.start { [weak self] () -> FolderSyncSchedule in
             guard let self, !self.shuttingDown else { return .stop }

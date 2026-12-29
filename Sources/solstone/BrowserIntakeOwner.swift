@@ -564,29 +564,36 @@ public actor BrowserIntakeOwner {
         await stopController.drain()
     }
 
-    public func resumeAfterFailedUpdate(credentialSnapshot: BrowserCredentialSnapshot, paused: Bool) async {
+    public func resumeAfterFailedUpdate(
+        credentialSnapshot: BrowserCredentialSnapshot,
+        isCurrent: @Sendable () -> Bool
+    ) async {
         guard stopController.isStopped() else { return }
         await stopController.drain()
-        guard stopController.isStopped(), !store.storeIsFailed() else { return }
-        store.resumeDeliveryAfterDrain()
-        authority.resumeAfterDrain()
-        do {
-            let currentZone = clock.timeZone()
-            try authority.setTimeZone(currentZone)
-            timeZone = currentZone
-            try authority.reconcileIdentity(credentialSnapshot.identityToken, mode: .reload)
-            authority.setPaused(paused)
-            guard stopController.resumeAfterDrain() else { return }
-            deliveryRunning = false
-            deliveryPending = false
-            started = false
-            gate.resumeReaders()
-            await start()
-        } catch {
-            store.stopDeliveryProofs()
-            authority.closeAdmission()
-            Logger.storage.error("Browser intake update recovery failed: \(error.localizedDescription, privacy: .public)")
+        let resumed = stopController.credentialMutationLock.withLock {
+            guard isCurrent(), stopController.isStopped(), !store.storeIsFailed() else { return false }
+            store.resumeDeliveryAfterDrain()
+            authority.resumeAfterDrain()
+            do {
+                let currentZone = clock.timeZone()
+                try authority.setTimeZone(currentZone)
+                timeZone = currentZone
+                try authority.reconcileIdentity(credentialSnapshot.identityToken, mode: .reload)
+                guard stopController.resumeAfterDrain() else { return false }
+                gate.resumeReaders()
+                return true
+            } catch {
+                store.stopDeliveryProofs()
+                authority.closeAdmission()
+                Logger.storage.error("Browser intake update recovery failed: \(error.localizedDescription, privacy: .public)")
+                return false
+            }
         }
+        guard resumed else { return }
+        deliveryRunning = false
+        deliveryPending = false
+        started = false
+        await start()
     }
 
     private func runDelivery(epoch runEpoch: UInt64) async {

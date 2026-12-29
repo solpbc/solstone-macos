@@ -74,6 +74,7 @@ final class ImportSource {
     private var sleepTransitionTask: Task<Void, Never>?
     private var progressRefreshTask: Task<Void, Never>?
     private var progressRefreshDirty = false
+    @ObservationIgnored private var shutdownTask: Task<Void, Never>?
     private var isShutDown = false
 
     static let idlePollInterval: TimeInterval = 15
@@ -138,7 +139,7 @@ final class ImportSource {
     }
 
     func start() async {
-        isShutDown = false
+        guard !isShutDown else { return }
         // Sweep orphaned temporary Apple Notes staging archives from any interrupted prior run.
         if appleNotesTask == nil,
            let leftovers = try? FileManager.default.contentsOfDirectory(
@@ -149,16 +150,38 @@ final class ImportSource {
                 try? FileManager.default.removeItem(at: item)
             }
         }
+        await startWorkers(launch: true, isCurrent: { true })
+    }
+
+    func resumeAfterFailedUpdate(isCurrent: @MainActor () -> Bool) async {
+        guard let stopping = shutdownTask else { return }
+        await stopping.value
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        afterShutdownForTesting?()
+#endif
+        guard shutdownTask == stopping, isCurrent() else { return }
+        shutdownTask = nil
+        switch appleNotesState {
+        case .reading, .packaging: appleNotesState = .idle
+        default: break
+        }
+        isShutDown = false
+        await startWorkers(launch: false, isCurrent: isCurrent)
+    }
+
+    private func startWorkers(launch: Bool, isCurrent: @MainActor () -> Bool) async {
         installSleepObservers()
-        startDiscovery()
+        startDiscovery(launch: launch)
         await engine.setProgressHandler { [weak self] in
             Task { @MainActor [weak self] in
                 self?.scheduleProgressRefresh()
             }
         }
+        guard !isShutDown, isCurrent() else { return }
         await refresh(sending: false)
+        guard !isShutDown, isCurrent() else { return }
         await reconcileNow()
-        guard runsLoop else { return }
+        guard runsLoop, !isShutDown, isCurrent() else { return }
         worker.start { [weak self] () -> FolderSyncSchedule in
             guard let self, !self.isShutDown else { return .stop }
             let isBusy = await self.isDeliveryBusy()
@@ -224,11 +247,11 @@ final class ImportSource {
     }
 
     private func startDeliveryIfNeededOrRefresh() async {
-        guard !isShutDown else { return }
+        guard !Task.isCancelled, !isShutDown else { return }
         let probe = facts()
         syncDiscoveryPairIfNeeded()
         let eligible = await engine.hasEligibleDeliveryItems(for: probe)
-        guard !isShutDown else { return }
+        guard !Task.isCancelled, !isShutDown else { return }
         guard eligible else {
             await refresh(sending: false)
             return
@@ -250,7 +273,7 @@ final class ImportSource {
             return
         }
         let resolved = await resolveLiveFacts(requireUnpausedForDelivery: true)
-        guard !isShutDown else { return }
+        guard !Task.isCancelled, !isShutDown else { return }
         if resolved.changedDuringAwait {
             let next = await engine.snapshot(resolved.facts, serverURLResolved: false)
             if snapshot != next {
@@ -285,7 +308,7 @@ final class ImportSource {
     }
 
     private func runDelivery(with initialFacts: ImportFacts) async {
-        guard !isShutDown else { return }
+        guard !Task.isCancelled, !isShutDown else { return }
         let live = facts()
         guard live.paired == initialFacts.paired,
               live.markConfirmed == initialFacts.markConfirmed,
@@ -301,10 +324,10 @@ final class ImportSource {
         retryWakeTask?.cancel()
         retryWakeTask = nil
         let next = await engine.tick(initialFacts, liveFacts: facts)
+        guard !Task.isCancelled, !isShutDown else { return }
         if snapshot != next {
             snapshot = next
         }
-        guard !isShutDown else { return }
         let postProbe = facts()
         if postProbe.paired && postProbe.markConfirmed && !postProbe.pairingRefused && !postProbe.syncPaused {
             if await engine.hasPendingDeliveryItems(for: postProbe) {
@@ -324,6 +347,9 @@ final class ImportSource {
     internal func synchronizePairForTesting() { synchronizePair() }
 
 #if DEBUG || SOLSTONE_TEST_SUPPORT
+    @ObservationIgnored var afterShutdownForTesting: (() -> Void)?
+    var stoppedForTesting: Bool { isShutDown }
+
     /// For renders: show this snapshot instead of the engine's.
     func showForSnapshot(_ snapshot: ImportSnapshot) { self.snapshot = snapshot }
 #endif
@@ -341,8 +367,8 @@ final class ImportSource {
         appleNotesTask?.cancel()
         appleNotesTask = nil
         worker.stop()
+        // The cancelled delivery keeps its slot until its own completion wakes the worker.
         deliveryTask?.cancel()
-        deliveryTask = nil
         retryWakeTask?.cancel()
         retryWakeTask = nil
         sleepTransitionTask?.cancel()
@@ -352,7 +378,7 @@ final class ImportSource {
         progressRefreshDirty = false
         removeSleepObservers()
         let engine = self.engine
-        Task { await engine.shutdown() }
+        shutdownTask = Task { await engine.shutdown() }
     }
 
     private func scheduleProgressRefresh() {
@@ -940,7 +966,7 @@ extension ImportSource {
         return reply
     }
 
-    private func startDiscovery() {
+    private func startDiscovery(launch: Bool) {
         guard let directory = discoveryDirectory, runsLoop else { return }
         let fm = FileManager.default
         do {
@@ -950,12 +976,14 @@ extension ImportSource {
             values.isExcludedFromBackup = true
             try dir.setResourceValues(values)
         } catch { discovery.issue = .failed; return }
-        let staging = directory.appendingPathComponent("intake", isDirectory: true)
-        if fm.fileExists(atPath: staging.path) { try? fm.removeItem(at: staging) }
         Self.liveDiscovery = self
-        var setup: [String: Any] = ["home": fm.homeDirectoryForCurrentUser.path, "small_mixed_notes": true]
-        setup["downloads"] = fm.urls(for: .downloadsDirectory, in: .userDomainMask).first?.path
-        _ = Self.invoke(message("setup", setup))
+        if launch {
+            let staging = directory.appendingPathComponent("intake", isDirectory: true)
+            if fm.fileExists(atPath: staging.path) { try? fm.removeItem(at: staging) }
+            var setup: [String: Any] = ["home": fm.homeDirectoryForCurrentUser.path, "small_mixed_notes": true]
+            setup["downloads"] = fm.urls(for: .downloadsDirectory, in: .userDomainMask).first?.path
+            _ = Self.invoke(message("setup", setup))
+        }
         let distributed = DistributedNotificationCenter.default() as NotificationCenter
         for (center, name, locked) in [
             (workspaceCenter, NSWorkspace.sessionDidResignActiveNotification, true),
