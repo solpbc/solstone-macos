@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
 import Foundation
 import SQLite3
 import Testing
@@ -309,3 +310,4 @@ struct BrowserReceiptBoundTests {
         #expect(!reopened.storeIsFailed())
     }
 }
+#endif

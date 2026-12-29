@@ -92,7 +92,6 @@ struct AXIDTests {
 
     @Test func enumTokensAreExactAndMatchTokenGrammar() {
         expectTokens(uploadStatusRepresentatives.map(\.axToken), UploadCoordinator.Status.axTokens)
-        expectTokens(connectionTestStateRepresentatives.map(\.axToken), ConnectionTestState.axTokens)
         expectTokens(pairingFlowStateRepresentatives.map(\.axToken), PairingFlowState.axTokens)
         expectTokens(pairingFailureRepresentatives.map(\.axToken), PairingFailure.axTokens)
         expectTokens(updateActivityRepresentatives.map(\.axToken), UpdateActivity.axTokens)
@@ -261,15 +260,6 @@ struct AXIDTests {
             .awaitingTunnel,
             .offline("offline"),
             .blocked("blocked")
-        ]
-    }
-
-    private var connectionTestStateRepresentatives: [ConnectionTestState] {
-        [
-            .idle,
-            .testing,
-            .success,
-            .failure("boom")
         ]
     }
 

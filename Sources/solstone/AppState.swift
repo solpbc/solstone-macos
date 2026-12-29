@@ -440,7 +440,6 @@ public final class AppState {
     internal private(set) var journalOpenIntent: JournalOpenIntent?
     internal var pendingJournalWindowOpen = false
     internal private(set) var journalHomeBaseChangeToken: UInt64 = 0
-    public internal(set) var connectionTestState: ConnectionTestState = .idle
     public internal(set) var journalHandoffActive = false
     internal private(set) var confirmedMark: JournalMark?
     public var notificationAuthorizationStatus: UNAuthorizationStatus {

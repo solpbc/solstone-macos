@@ -294,13 +294,7 @@
       "settings.privacy.websites.field.error",
       "settings.privacy.websites.limits",
       "settings.privacy.websites.list",
-      "settings.service.external.address",
-      "settings.service.external.connect",
-      "settings.service.external.connectionTest.state",
-      "settings.service.external.key",
       "settings.service.external.setupGuide",
-      "settings.service.external.testConnection",
-      "settings.service.external.viewStatus",
       "settings.service.journal.connection.state",
       "settings.service.journal.create.state",
       "settings.service.journal.createThisMac",
@@ -470,7 +464,6 @@
       "settings.sources.terminal.enabled",
       "settings.sources.terminal.status",
       "settings.status.debug.oneMinuteSegments",
-      "settings.status.health.summary.action",
       "settings.status.health.summary.state",
       "settings.status.observing.nextSegment.state",
       "settings.status.observing.state",
@@ -482,15 +475,12 @@
       "settings.status.setup.journalLink.state",
       "settings.status.setup.lastDelivery.state",
       "settings.status.setup.lastDelivery.timestamp.state",
-      "settings.status.setup.manageJournal",
       "settings.status.setup.microphone.action",
       "settings.status.setup.microphone.state",
       "settings.status.setup.screenRecording.action",
       "settings.status.setup.screenRecording.state",
       "settings.status.setup.solApp.action",
       "settings.status.setup.solApp.state",
-      "settings.status.setup.verdict.state",
-      "settings.status.storage.settings",
       "settings.status.tryAgain",
       "settings.status.upload.checked.state",
       "settings.status.upload.journal.state",
@@ -655,10 +645,6 @@
       "kind" : "enum",
       "vocabulary" : "PrivateWindowAccessibilityState"
     },
-    "settings.service.external.connectionTest.state" : {
-      "kind" : "enum",
-      "vocabulary" : "ConnectionTestState"
-    },
     "settings.service.journal.connection.state" : {
       "kind" : "enum",
       "vocabulary" : "PairingConnectionAXState"
@@ -788,10 +774,6 @@
       "kind" : "enum",
       "vocabulary" : "SetupCheckRowAXState"
     },
-    "settings.status.setup.verdict.state" : {
-      "kind" : "enum",
-      "vocabulary" : "SetupGroupVerdictAXState"
-    },
     "settings.status.upload.checked.state" : {
       "kind" : "numeric"
     },
@@ -898,12 +880,6 @@
       "disabled",
       "opened",
       "failed"
-    ],
-    "ConnectionTestState" : [
-      "idle",
-      "testing",
-      "success",
-      "failure"
     ],
     "DeckStateWord" : [
       "off",
@@ -1127,11 +1103,6 @@
       "not_required",
       "checking",
       "unavailable"
-    ],
-    "SetupGroupVerdictAXState" : [
-      "ready",
-      "needs_attention",
-      "some_unavailable"
     ],
     "SetupPhase" : [
       "journal",

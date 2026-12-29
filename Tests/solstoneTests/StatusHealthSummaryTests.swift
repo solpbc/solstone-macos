@@ -94,7 +94,7 @@ struct StatusHealthSummaryTests {
                 #expect(summary.axValue == "external_not_linked")
                 #expect(summary.severity == .attention)
                 let action = try! #require(summary.action)
-                #expect(healthActionEffect(action).tab == .service)
+                #expect(action.settingsTab == "service")
                 #expect(!action.reasksJournalMark)
             }
         }
@@ -469,22 +469,11 @@ struct StatusHealthSummaryTests {
         #expect(captureErrorHeld == captureErrorUnheld)
     }
 
-    @Test func healthActionEffectRoutesHeldActionToServiceAndTriggersReask() {
-        let sourcesAction = StatusHealthAction(label: UICopy.SOURCES_OPEN_ACTION, settingsTab: "sources", reasksJournalMark: false)
-        let sourcesEffect = healthActionEffect(sourcesAction)
-        #expect(sourcesEffect.tab == .sources)
-        #expect(sourcesEffect.postsReask == false)
-
-        let permissionsAction = StatusHealthAction(label: UICopy.PERMISSIONS_OPEN_ACTION, settingsTab: "permissions", reasksJournalMark: false)
-        let permissionsEffect = healthActionEffect(permissionsAction)
-        #expect(permissionsEffect.tab == .permissions)
-        #expect(permissionsEffect.postsReask == false)
-
+    @Test func heldActionRoutesToServiceAndReasks() throws {
         let heldCard = makeSummary(isRecording: true, isPaused: false, held: true)
-        let heldAction = try! #require(heldCard.action)
-        let heldEffect = healthActionEffect(heldAction)
-        #expect(heldEffect.tab == .service)
-        #expect(heldEffect.postsReask == true)
+        let action = try #require(heldCard.action)
+        #expect(action.settingsTab == "service")
+        #expect(action.reasksJournalMark)
     }
 
     private func makeSummary(

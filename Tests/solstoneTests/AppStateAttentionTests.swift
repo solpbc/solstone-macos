@@ -258,37 +258,6 @@ struct AppStateAttentionTests {
         #expect(!state.serviceIsDone)
     }
 
-    @Test func externalConnectionTestStateNoLongerDrivesServiceAttention() {
-        for connectionTestState in [ConnectionTestState.idle, .testing, .failure("offline"), .success] {
-            let state = makeState(config: configuredExternal())
-            state.connectionTestState = connectionTestState
-
-            #expect(!state.serviceNeedsAttention)
-            #expect(state.serviceIsDone)
-        }
-    }
-
-    @Test func connectButtonDisabledUntilConnectionTestSucceeds() {
-        #expect(isConnectButtonDisabled(observerURL: "", observerKey: "key", connectionTestState: .success))
-        #expect(isConnectButtonDisabled(observerURL: "http://localhost:5015", observerKey: "", connectionTestState: .success))
-        #expect(isConnectButtonDisabled(observerURL: "http://localhost:5015", observerKey: "key", connectionTestState: .idle))
-        #expect(!isConnectButtonDisabled(observerURL: "http://localhost:5015", observerKey: "key", connectionTestState: .success))
-    }
-
-    @Test func inFlightConnectionTestResultIgnoredAfterFieldEdit() {
-        let generation = UUID()
-        var inFlightTestID: UUID? = generation
-        var state = ConnectionTestState.testing
-
-        inFlightTestID = nil
-        state = .idle
-        if shouldApplyConnectionTestCompletion(inFlightTestID: inFlightTestID, testGeneration: generation) {
-            state = .success
-        }
-
-        #expect(state == .idle)
-    }
-
     @Test func resolvedServiceModeDefaultsToExternalWhenConfigModeUnset() {
         #expect(resolvedServiceMode(for: AppConfig(serviceMode: nil)) == .external)
     }

@@ -25,11 +25,11 @@ make run
 
 macos may show permission prompts for the solstone app. Allow the permissions for material you choose to share; that material goes into your journal.
 
-Launch the app and select **connect your journal →** in its settings. This connection setup registers the installation with the local journal at `http://localhost:5015`; material then goes into your journal, with no key to copy or paste.
+Open **your journal** in the solstone app's settings. If your journal runs on this mac, follow the prompts to connect. If it runs on another computer, get a pairing link from your journal's network view and paste it in the app. Compare the marks before you confirm.
 
 ## A journal on your network
 
-If you point the solstone app at a journal on your LAN using a `.local` name, a private IP address, or a local IPv6 address, macos may ask for Local Network access. If uploads fail and the app says `Can't reach local network. Open System Settings → Privacy & Security → Local Network and allow solstone.`, open that settings page and enable `solstone`. `http://localhost:5015` does not need Local Network permission, so a standard local install usually will not show this prompt. If you denied the prompt earlier, toggle it there and run the connection test again.
+macos may ask for Local Network access when you pair with a journal on another computer. If you denied access, open **System Settings → Privacy & Security → Local Network**, turn on **solstone** and try pairing again.
 
 The solstone app includes an App Transport Security exception (`NSAllowsArbitraryLoads`). This permits access to journal endpoints over `http://` on local networks and Tailscale CGNAT IPs (`100.64.0.0/10`), which ATS does not cover via `NSAllowsLocalNetworking` alone.
 

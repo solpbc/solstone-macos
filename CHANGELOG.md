@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - after the solstone app quit unexpectedly, it could say "all caught up" while part of what you shared hadn't reached your journal yet. now it just says "connected" while that part is unfinished.
+- the address and key fields in settings couldn't connect your journal. we've removed them. you can still connect on this mac or paste a pairing link from another device.
+- after you finished setting up your journal on this mac, settings could show your journal's mark and still say setup was in progress. that message now clears when the mark appears.
+- while this mac was reconnecting to your journal, "open journal settings" could do nothing. it now opens settings.
+- when you were choosing whether to replace a device, "technical details" could open a blank report. it now loads the report each time you open it.
+- if your browser couldn't open for sign-in, the journal window could leave you waiting. it now reports the failure right away.
 - if an update failed just as the solstone app was about to quit, some sources on your mac could stop sending to your journal. active sources now resume. anything you paused stays paused.
 - if you discarded waiting browser pages and the solstone app couldn't finish cleaning up, the discarded pages could come back and go into your journal in place of newer ones. now the newer pages are kept.
 - if you discarded waiting browser pages while others were going into your journal, the solstone app could stop taking in browser pages, and none reached your journal, until you reopened it. now it skips the discarded ones and carries on.

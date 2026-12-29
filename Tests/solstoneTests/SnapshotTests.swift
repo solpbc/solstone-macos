@@ -1128,7 +1128,7 @@ struct SnapshotTests {
     }
 
     // Intentionally no settings-status-error-inflight.png snapshot: tryAgainInFlight
-    // is view-local SettingsView @State with no init hook, and statusTab is private.
+    // is view-local SettingsView @State with no init hook, and changes only during a retry.
     // Exercising it would require a production seam; this task only permits the
     // tunnel pairing injection seam above.
 

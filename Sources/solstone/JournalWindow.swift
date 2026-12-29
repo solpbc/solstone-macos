@@ -9,7 +9,7 @@ import SolstoneCore
 import SwiftUI
 import WebKit
 
-internal typealias JournalWindowExternalURLOpener = @MainActor @Sendable (URL) -> Void
+internal typealias JournalWindowExternalURLOpener = JournalAuthURLOpener
 internal typealias JournalWindowWebsiteDataStoreProvider = @MainActor @Sendable () -> WKWebsiteDataStore
 
 private func logJournalWindowLoad(_ url: URL) {
@@ -763,17 +763,17 @@ private struct JournalWindowView: View {
                 .accessibilityIdentifier(AXID.Journal.Browser.retry)
             case .openSettings:
                 Button(overlayButtonTitle ?? UICopy.SETTINGS_SETUP_JOURNAL_APP_ACTION) {
-                    session.performHonestyRoute()
+                    session.performHonestyRoute(routeRevoked: routeRevoked)
                 }
                 .accessibilityIdentifier(AXID.Journal.Browser.openSettings)
             case .connectJournal:
                 Button(overlayButtonTitle ?? UICopy.SETTINGS_SETUP_JOURNAL_LINK_ACTION) {
-                    session.performHonestyRoute()
+                    session.performHonestyRoute(routeRevoked: routeRevoked)
                 }
                 .accessibilityIdentifier(AXID.Journal.Browser.connectJournal)
             case .confirmMark:
                 Button(overlayButtonTitle ?? MacStrings.macos_desktopstatuspane_confirmthemark()) {
-                    session.performHonestyRoute()
+                    session.performHonestyRoute(routeRevoked: routeRevoked)
                 }
                 .accessibilityIdentifier(AXID.Journal.Browser.confirmMark)
             case .none:
@@ -1108,6 +1108,7 @@ struct JournalWebView: NSViewRepresentable {
             transportKind: @escaping @MainActor () -> String? = { nil },
             importContract: JournalImportContract? = JournalImportContract.packaged(),
             authContract: JournalAuthContract? = JournalAuthContract.packaged(),
+            authListener: @escaping LoopbackListenerFactory = LoopbackOAuthListener.init(host:path:port:),
             exportContract: JournalExportContract? = JournalExportContract.packaged(),
             downloadSavePanel: @escaping JournalWindowDownloads.SavePanelPresenter = JournalWindowDownloads.defaultSavePanelPresenter,
             onDownloadCompletion: (@MainActor (JournalWindowDownloads.CompletionEvent) -> Void)? = nil
@@ -1120,10 +1121,7 @@ struct JournalWebView: NSViewRepresentable {
                 onCompletion: onDownloadCompletion
             )
             let authHost = authContract.map { contract in
-                JournalAuthHost(contract: contract, openExternalURL: { url in
-                    openExternalURL(url)
-                    return true
-                })
+                JournalAuthHost(contract: contract, openExternalURL: openExternalURL, listenerFactory: authListener)
             }
             let exportHost = exportContract.flatMap { contract in
                 exportTransferManager.map { manager in

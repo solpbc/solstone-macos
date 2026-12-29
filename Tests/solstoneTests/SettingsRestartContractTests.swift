@@ -52,21 +52,6 @@ struct SettingsRestartContractTests {
         #expect(!appStateSource.contains("restartRequiredBannerVisible"))
     }
 
-    @Test func saveServiceImmediateSyncNoLongerWaitsForBundledReadinessGate() throws {
-        let source = try readSource("Sources/solstone/SettingsView.swift")
-        let body = try extract(
-            from: source,
-            start: "func saveService(url: String, key: String, mode: ServiceMode)",
-            end: "    // MARK: - Microphone Tab"
-        )
-
-        #expect(body.contains("syncOnStartup()"))
-        #expect(body.contains("appState.clearLastSuccessfulJournalContact()"))
-        #expect(body.range(of: "appState.clearLastSuccessfulJournalContact()")!.lowerBound < body.range(of: "appState.updateConfig(config)")!.lowerBound)
-        #expect(!body.contains("journalDependentServicesReady"))
-        #expect(!body.contains("mode != .bundled"))
-    }
-
     @Test func externalDefaultsReloadIncludesJournalModeKeys() throws {
         let source = try readSource("Sources/solstone/AppState.swift")
         let body = try extract(

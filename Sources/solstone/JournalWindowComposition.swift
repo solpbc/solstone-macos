@@ -1368,8 +1368,8 @@ internal final class JournalWindowSession {
         await recover(action)
     }
 
-    func performHonestyRoute() {
-        switch overlayAction {
+    func performHonestyRoute(routeRevoked: Bool) {
+        switch overlayAction(routeRevoked: routeRevoked) {
         case .openSettings, .connectJournal:
             openSettings()
         case .confirmMark:
@@ -1616,7 +1616,7 @@ internal final class JournalWindowWebViewSeam {
             }
             return .cancel
         case .cancelAndOpenExternal(let url):
-            openExternalURL(url)
+            _ = openExternalURL(url)
             return .cancel
         case .cancelAndLoadInWindow(let url):
             return beginLoadInCurrentWindow(url)
@@ -1650,7 +1650,7 @@ internal final class JournalWindowWebViewSeam {
             }
             return .cancel
         case .cancelAndOpenExternal(let url):
-            openExternalURL(url)
+            _ = openExternalURL(url)
             return .cancel
         case .cancelAndLoadInWindow(let url):
             return beginLoadInCurrentWindow(url)

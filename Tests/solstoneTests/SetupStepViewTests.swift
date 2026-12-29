@@ -273,6 +273,166 @@ struct SetupStepViewTests {
         #expect(app.pairingCoordinator.state == .idle)
     }
 
+#if DEBUG
+    @Test(arguments: [false, true])
+    func freshMarkSupersedesIncompleteDiscovery(delayed: Bool) async throws {
+        let app = AppState.forSnapshot()
+        let updates = UpdateController(feedURL: nil, publicKey: nil, log: .setup,
+                                       errorDomain: "test", defaults: .standard) { _, _ in nil }
+        let flow = FreshJournalFlow(dependencies: .inert(fetchIdentity: { _ in
+            .mark(.uiTestSample, instanceID: "fixture")
+        }))
+        var pending: CheckedContinuation<JournalIdentityResolution, Never>?
+        var mounted: SettingsView?
+        var view = SettingsView(
+            appState: app, updateController: updates, selectedTab: .service, initialStorageUsedMB: 0,
+            freshFlow: flow, localIdentityFetch: { _ in
+                if delayed { return await withCheckedContinuation { pending = $0 } }
+                return .uncommitted(instanceID: "fixture")
+            }, onDiskJournalDiscovery: { .none }
+        )
+        view.onSettingsAppear = { mounted = $0 }
+        let host = hostInWindow(view)
+        defer {
+            pending?.resume(returning: .absent)
+            mounted = nil
+            host.window.close()
+        }
+        try await waitUntil { mounted != nil && (delayed ? pending != nil : mounted?.localDiscoveryCompleted == true) }
+        let settings = try #require(mounted)
+        let lookup = settings.localDiscoveryTask
+        if delayed {
+            settings.localLinkNotice = "other notice"
+        } else {
+            #expect(settings.localJournalDiscoveryPanelModel == .uncommitted)
+        }
+        try await flow.launchTrustedJournal(at: URL(fileURLWithPath: "/fixture"))
+        try await waitUntil { settings.localJournalDiscoveryPanelModel == .foundRunning(.uiTestSample) }
+        pending?.resume(returning: .uncommitted(instanceID: "fixture"))
+        pending = nil
+        await lookup?.value
+        #expect(settings.localJournalDiscoveryPanelModel == .foundRunning(.uiTestSample))
+        #expect(settings.localLinkNotice == (delayed ? "other notice" : nil))
+        #expect(!settings.localDiscoveryInFlight)
+        #expect(!app.tunnelLifecycleOwner.hasPersistedPairing)
+    }
+
+    @Test(.enabled(if: NativeJournalFixture.isEnabled))
+    func settingsReturnAfterNativeIntegrationSetup() async throws {
+        let fixture = try await NativeJournalFixture.start()
+        do {
+            try await exerciseSettingsReturn(base: fixture.ready.conveyBaseURL)
+        } catch {
+            _ = try? await fixture.stop()
+            throw error
+        }
+        let stopped = try await fixture.stop()
+        #expect(stopped.allAdmittedProcessesGone)
+        #expect(stopped.forbiddenHomeArtifacts.isEmpty)
+        #expect(stopped.fixtureTreeRemoved)
+    }
+
+    private func exerciseSettingsReturn(base: String) async throws {
+        let app = AppState.forSnapshot()
+        let updates = UpdateController(feedURL: nil, publicKey: nil, log: .setup,
+                                       errorDomain: "test", defaults: .standard) { _, _ in nil }
+        var mounted: SettingsView?
+        var expected: String?
+        var view = SettingsView(
+            appState: app, updateController: updates, selectedTab: .service, initialStorageUsedMB: 0,
+            freshFlow: FreshJournalFlow(dependencies: .inert()),
+            localIdentityFetch: { _ in
+                await JournalIdentityFetcher().resolveIdentity(baseURL: base, expectedInstanceID: expected)
+            }, onDiskJournalDiscovery: { .none }
+        )
+        view.onSettingsAppear = { mounted = $0 }
+        let host = hostInWindow(view)
+        defer { mounted = nil; host.window.close() }
+        try await waitUntil { mounted?.localDiscoveryCompleted == true }
+        let settings = try #require(mounted)
+        #expect(settings.localJournalDiscoveryPanelModel == .uncommitted)
+        #expect(settings.localLinkNotice == nil)
+        let client = JournalInitClient(baseURL: base)
+        let finalized = try await establishNativeJournalSession(client: client)
+        try #require(finalized.success)
+        guard case .mark(let mark, _) = await JournalIdentityFetcher().resolveIdentity(baseURL: base) else {
+            Issue.record("the finalized journal has no mark")
+            return
+        }
+
+        // Return to the already open pane, first with the wrong journal, then the right one.
+        for instance in ["different-journal", nil] {
+            expected = instance
+            settings.lastProbeFinishedAt = nil
+            NotificationCenter.default.post(name: NSApplication.didBecomeActiveNotification, object: nil)
+            try await waitUntil {
+                settings.lastProbeFinishedAt != nil && !settings.localDiscoveryInFlight
+            }
+            let result: LocalJournalDiscoveryPanelModel = instance == nil ? .foundRunning(mark) : .notOwnJournal
+            #expect(settings.localJournalDiscoveryPanelModel == result)
+            #expect(settings.localLinkNotice == nil)
+            #expect(!app.tunnelLifecycleOwner.hasPersistedPairing)
+        }
+    }
+
+    @Test func migrationDetailsRefreshWithoutCopyingOrPublishingStaleRows() async throws {
+        let updates = UpdateController(feedURL: nil, publicKey: nil, log: .setup,
+                                       errorDomain: "test", defaults: .standard) { _, _ in nil }
+        var mounted: SettingsView?
+        var copies = 0
+        var reads: [CheckedContinuation<DiagnosticReport, Never>] = []
+        var view = SettingsView(
+            appState: AppState.forSnapshot(), updateController: updates, initialStorageUsedMB: 0,
+            freshFlow: FreshJournalFlow(dependencies: .inert()),
+            localIdentityFetch: { _ in .absent }, onDiskJournalDiscovery: { .none },
+            diagnosticClipboardWrite: { _ in copies += 1; return true }
+        )
+        func report(_ version: String) -> DiagnosticReport {
+            buildDiagnosticReport(DiagnosticReportInput(
+                appVersion: version, screenRecording: .granted, microphone: .notGranted,
+                isRecording: false, isPaused: false, hasError: false,
+                lastDelivery: .delivered(.distantPast), lastJournalContact: .synced(.distantPast),
+                evidence: .available(DiagnosticEvidenceEnvelope(
+                    schemaVersion: DiagnosticEvidenceEnvelope.currentSchemaVersion, entries: []
+                )), ingestReason: nil, ingestRoute: nil, now: Date(timeIntervalSince1970: 1000)
+            ))
+        }
+        let original = report("old")
+        view.readReportOverride = { await withCheckedContinuation { reads.append($0) } }
+        view.onSettingsAppear = { mounted = $0 }
+        let host = hostInWindow(view)
+        defer {
+            for read in reads { read.resume(returning: original) }
+            mounted = nil
+            host.window.close()
+        }
+        try await waitUntil { mounted != nil }
+        let settings = try #require(mounted)
+        let first = settings.openMigrationTechnicalDetails()
+        #expect(settings.shelf == .help)
+        try #require(settings.diagnosticsExpanded && settings.diagnosticsLoading)
+        try await waitUntil { reads.count == 1 }
+        let second = settings.openMigrationTechnicalDetails()
+        try await waitUntil { reads.count == 2 }
+        let newer = report("new")
+        reads.removeLast().resume(returning: newer)
+        await second?.value
+        #expect(!settings.diagnosticsLoading)
+        #expect(settings.diagnosticReport?.rows == newer.rows)
+        reads.removeLast().resume(returning: original)
+        await first?.value
+        #expect(settings.diagnosticReport == newer)
+        let closing = settings.openMigrationTechnicalDetails()
+        try await waitUntil { reads.count == 1 }
+        settings.toggleDiagnostics()
+        reads.removeLast().resume(returning: newer)
+        await closing?.value
+        #expect(!settings.diagnosticsExpanded)
+        #expect(settings.diagnosticReport == nil)
+        #expect(copies == 0)
+    }
+#endif
+
     // 4. Hosted reveal test
     @Test func hostedCreateCardRevealMaintainsOnePairingField() async throws {
         let dir = try makeTempDir()

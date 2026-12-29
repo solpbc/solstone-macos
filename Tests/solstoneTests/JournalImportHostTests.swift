@@ -327,7 +327,7 @@ struct JournalImportHostTests {
     @Test func theJournalWindowShowsJournalPagesOnly() async {
         var opened: [URL] = []
         let session = JournalWindowSession(resolveHomeBase: { .url("http://127.0.0.1:52123") })
-        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { opened.append($0) })
+        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { opened.append($0); return true })
         _ = await session.open(destination: .root)
         let services = URL(string: "https://services.solstone.app/")!
         let help = URL(string: "https://solstone.app/help/import")!

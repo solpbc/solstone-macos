@@ -666,7 +666,7 @@ struct JournalWindowCompositionTests {
     @Test func seamDirectLoadInCurrentWindowRegistersGenerationForSwiftUIDedupe() async {
         let session = JournalWindowSession(resolveHomeBase: { .url("https://journal.example/root") })
         var opened: [URL] = []
-        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { opened.append($0) })
+        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { opened.append($0); return true })
         _ = await session.open(destination: .root)!
 
         let result = seam.decideNewWindowNavigationAction(
@@ -693,7 +693,7 @@ struct JournalWindowCompositionTests {
     @Test func offOriginNavigationOpensExternallyWithoutChangingLoadedSession() async {
         var opened: [URL] = []
         let session = JournalWindowSession(resolveHomeBase: { .url("https://journal.example") })
-        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { opened.append($0) })
+        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { opened.append($0); return true })
         let command = await session.open(destination: .root)!
         completeJournalWindowLoad(command, seam: seam)
 
@@ -1740,6 +1740,31 @@ struct JournalWindowHonestyTests {
         #expect(gap.overlayButtonTitle == nil)
     }
 
+    @Test func revokedTransientRouteOpensSettingsUnlessTheMarkIsHeld() async {
+        for verdict in [journalWindowConnectingVerdict(), journalWindowConnectedVerdict()] {
+            var settings = 0
+            var confirmations = 0
+            var held = false
+            let session = JournalWindowSession(
+                resolveHomeBase: { .held },
+                connectionVerdict: { verdict },
+                openSettings: { settings += 1 },
+                markHeld: { held },
+                confirmMark: { confirmations += 1 }
+            )
+            session.performHonestyRoute(routeRevoked: false)
+            #expect(settings == 0)
+            #expect(session.overlayAction(routeRevoked: true) == .openSettings)
+            session.performHonestyRoute(routeRevoked: true)
+            #expect(settings == 1)
+            held = true
+            #expect(session.overlayAction(routeRevoked: true) == .confirmMark)
+            session.performHonestyRoute(routeRevoked: true)
+            #expect(confirmations == 1)
+            #expect(settings == 1)
+        }
+    }
+
     @Test func markHeldOverlayOffersConfirmMarkEvenWhenConnectionIsConnected() {
         var confirmed = 0
         let session = JournalWindowSession(
@@ -1752,7 +1777,7 @@ struct JournalWindowHonestyTests {
         #expect(session.caption == MacStrings.macos_copy_journalmarkheldcaption())
         #expect(session.overlayAction == .confirmMark)
         #expect(session.overlayButtonTitle == MacStrings.macos_desktopstatuspane_confirmthemark())
-        session.performHonestyRoute()
+        session.performHonestyRoute(routeRevoked: false)
         #expect(confirmed == 1)
     }
 
@@ -1895,7 +1920,7 @@ struct JournalWindowHonestyTests {
                 openSettings: { routed += 1 }
             )
             await session.performHonestyRetry()
-            session.performHonestyRoute()
+            session.performHonestyRoute(routeRevoked: false)
             #expect(recorded.isEmpty)
             #expect(routed == 1)
         }
@@ -1909,18 +1934,22 @@ struct JournalWindowHonestyTests {
             openSettings: { routed += 1 }
         )
         await disconnected.performHonestyRetry()
-        disconnected.performHonestyRoute()
+        disconnected.performHonestyRoute(routeRevoked: false)
         #expect(recorded.isEmpty)
         #expect(routed == 1)
     }
 
-    @Test func retryDisabledWhilePairingCoordinatorBusy() {
+    @Test func retryDisabledWhilePairingCoordinatorBusy() async {
+        var recoveries = 0
         var busy = true
         let session = JournalWindowSession(
             resolveHomeBase: { .held },
             connectionVerdict: { journalWindowUnreachableVerdict() },
-            pairingBusy: { busy }
+            pairingBusy: { busy },
+            recover: { _ in recoveries += 1 }
         )
+        await session.performHonestyRetry()
+        #expect(recoveries == 0)
         #expect(session.isPairingBusy)
         #expect(!session.retryEnabled)
         busy = false
@@ -2176,7 +2205,7 @@ struct JournalWindowHonestyTests {
                 if case .coalescedReconnect = action { wakes += 1 }
             }
         )
-        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { _ in })
+        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { _ in true })
         let command = await session.open(destination: .root)!
         completeJournalWindowLoad(command, seam: seam)
         let address = URL(string: "http://127.0.0.1:41000/app/home#today")!
@@ -2208,7 +2237,7 @@ struct JournalWindowHonestyTests {
             resolveHomeBase: { resolved },
             connectionVerdict: { journalWindowUnreachableVerdict() }
         )
-        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { opened.append($0) })
+        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { opened.append($0); return true })
         let command = await session.open(destination: .root)!
         completeJournalWindowLoad(command, seam: seam)
         resolved = .held
@@ -2860,7 +2889,7 @@ struct JournalWindowHonestyTests {
         let session = JournalWindowSession(resolveHomeBase: { .url("http://127.0.0.1:41000") })
         let coordinator = JournalWebView.Coordinator(
             session: session,
-            openExternalURL: { _ in },
+            openExternalURL: { _ in true },
             exportTransferManager: manager,
             importContract: importContract,
             authContract: nil,
@@ -3083,7 +3112,7 @@ private struct PanelPage {
     static func open() async throws -> PanelPage {
         let coordinator = JournalWebView.Coordinator(
             session: JournalWindowSession(resolveHomeBase: { .held }),
-            openExternalURL: { _ in }
+            openExternalURL: { _ in true }
         )
         let frame = NSRect(x: 0, y: 0, width: 480, height: 360)
         let webView = WKWebView(frame: frame)
@@ -3127,7 +3156,7 @@ private enum PanelPageError: Error {
 
 @MainActor
 private func makeJournalWindowSeam(session: JournalWindowSession) -> JournalWindowWebViewSeam {
-    JournalWindowWebViewSeam(session: session, openExternalURL: { _ in })
+    JournalWindowWebViewSeam(session: session, openExternalURL: { _ in true })
 }
 
 @MainActor

@@ -155,7 +155,7 @@ struct JournalWindowDownloadsPolicyTests {
         var opened: [URL] = []
         let base = "http://127.0.0.1:54321"
         let session = JournalWindowSession(resolveHomeBase: { .url(base) })
-        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { opened.append($0) })
+        let seam = JournalWindowWebViewSeam(session: session, openExternalURL: { opened.append($0); return true })
         let health = JournalWindowDestination(path: "/app/health")!
         let command = await session.open(destination: health)!
         let nav = NSObject()
@@ -233,7 +233,7 @@ struct JournalWindowDownloadsWebKitTests {
         let session = JournalWindowSession(resolveHomeBase: { .url(journalServer.baseURL.absoluteString) })
         let coordinator = JournalWebView.Coordinator(
             session: session,
-            openExternalURL: { url in state.openedExternal.append(url) },
+            openExternalURL: { url in state.openedExternal.append(url); return true },
             downloadSavePanel: { suggested, _, _ in
                 state.suggestedNames.append(suggested)
                 if state.panelDelayMilliseconds > 0 {
@@ -400,7 +400,7 @@ struct JournalWindowDownloadsWebKitTests {
         let session = JournalWindowSession(resolveHomeBase: { .url(server.baseURL.absoluteString) })
         let coordinator = JournalWebView.Coordinator(
             session: session,
-            openExternalURL: { _ in },
+            openExternalURL: { _ in true },
             downloadSavePanel: { suggested, _, _ in
                 await gate.awaitDecision(suggested: suggested)
             }
@@ -456,7 +456,7 @@ struct JournalWindowDownloadsWebKitTests {
         let session = JournalWindowSession(resolveHomeBase: { .url(server.baseURL.absoluteString) })
         let coordinator = JournalWebView.Coordinator(
             session: session,
-            openExternalURL: { _ in },
+            openExternalURL: { _ in true },
             downloadSavePanel: { suggested, _, _ in
                 await gate.awaitDecision(suggested: suggested)
             },

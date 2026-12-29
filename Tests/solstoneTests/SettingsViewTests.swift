@@ -61,7 +61,7 @@ struct SettingsViewTests {
     @Test func aConfirmedPairingsMarkComesFromItsStoredCA() throws {
         let source = try readWireUpSource("Sources/solstone/SettingsView.swift")
         let start = try #require(source.range(of: "func startJournalMarkRederiveIfNeeded()"))
-        let end = try #require(source[start.lowerBound...].range(of: "func sidebarPlainLabel"))
+        let end = try #require(source[start.lowerBound...].range(of: "func setCaptureSource"))
         let rederive = source[start.lowerBound..<end.lowerBound]
         #expect(rederive.contains("deriveConfirmedMark"))
         #expect(!rederive.contains("resolveHomeBase"))

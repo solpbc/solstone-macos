@@ -33,7 +33,7 @@ struct JournalWindowChromeTests {
         let base = self.base
         let session = JournalWindowSession(resolveHomeBase: { .url(base.absoluteString) })
         await session.open(destination: .root)
-        let coordinator = JournalWebView.Coordinator(session: session, openExternalURL: { _ in }, importContract: contract)
+        let coordinator = JournalWebView.Coordinator(session: session, openExternalURL: { _ in true }, importContract: contract)
         let host = try #require(coordinator.importHost)
         let lock = DashboardDeviceLock(enabled: false, save: { _ in }, capability: { (true, false) }, verify: { _, _ in true })
         host.dashboardLock = lock

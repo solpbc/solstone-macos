@@ -192,14 +192,6 @@ enum AXID {
         }
 
         enum Sidebar {
-            static func tab(_ tab: SettingsView.Tab) -> String {
-                "settings.sidebar.tab.\(tab.rawValue)"
-            }
-
-            static func tabState(_ tab: SettingsView.Tab) -> String {
-                "settings.sidebar.tab.\(tab.rawValue).state"
-            }
-
             static func row(_ row: ShelfRow) -> String {
                 "settings.sidebar.tab.\(row.rawValue)"
             }
@@ -379,12 +371,6 @@ enum AXID {
             static let journalHandoffStart = "settings.service.journal.handoff.start"
             static let journalHandoffState = "settings.service.journal.handoff.state"
             static let externalSetupGuide = "settings.service.external.setupGuide"
-            static let externalAddress = "settings.service.external.address"
-            static let externalKey = "settings.service.external.key"
-            static let externalTestConnection = "settings.service.external.testConnection"
-            static let externalConnect = "settings.service.external.connect"
-            static let externalConnectionTestState = "settings.service.external.connectionTest.state"
-            static let externalViewStatus = "settings.service.external.viewStatus"
             static let pairingLink = "settings.service.pairing.link"
             static let pairingConnect = "settings.service.pairing.connect"
             static let pairingUnpair = "settings.service.pairing.unpair"
@@ -534,12 +520,10 @@ enum AXID {
 
         enum Status {
             static let healthSummary = "settings.status.health.summary.state"
-            static let healthSummaryAction = "settings.status.health.summary.action"
             static let screenIntake = "settings.status.screen.intake"
             static let observingState = "settings.status.observing.state"
             static let nextSegmentSeconds = "settings.status.observing.nextSegment.state"
             static let tryAgain = "settings.status.tryAgain"
-            static let setupVerdictState = "settings.status.setup.verdict.state"
             static let setupSolAppState = "settings.status.setup.solApp.state"
             static let setupSolAppAction = "settings.status.setup.solApp.action"
             static let setupJournalAppState = "settings.status.setup.journalApp.state"
@@ -552,7 +536,6 @@ enum AXID {
             static let setupMicrophoneAction = "settings.status.setup.microphone.action"
             static let setupLastDeliveryState = "settings.status.setup.lastDelivery.state"
             static let setupLastDeliveryTimestamp = "settings.status.setup.lastDelivery.timestamp.state"
-            static let setupManageJournal = "settings.status.setup.manageJournal"
             static let setupAboutState = "settings.status.setup.about.state"
             static let uploadJournalState = "settings.status.upload.journal.state"
             static let uploadState = "settings.status.upload.state"
@@ -564,7 +547,6 @@ enum AXID {
             static let lastDeliveryTimestamp = "settings.status.upload.lastDelivery.timestamp.state"
             static let lastErrorState = "settings.status.upload.lastError.state"
             static let resyncAll = "settings.status.upload.resyncAll"
-            static let storageSettings = "settings.status.storage.settings"
             static let debugOneMinuteSegments = "settings.status.debug.oneMinuteSegments"
         }
 

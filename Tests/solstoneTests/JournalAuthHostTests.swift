@@ -129,6 +129,54 @@ struct JournalAuthHostTests {
         #expect(script.source.contains("auth.cancel"))
     }
 
+    @Test func windowReportsBrowserFailureAndAllowsAnotherAttempt() async throws {
+        let base = self.base
+        let session = JournalWindowSession(resolveHomeBase: { .url(base.absoluteString) })
+        await session.open(destination: .root)
+        // Queue even a late callback after a failed launch. It must not settle that
+        // request a second time or get delivered to the next attempt.
+        final class Listener: LoopbackAuthListening {
+            let boundPort: UInt16 = 51234
+            func arm(expectedState: String, onCallback: @escaping @Sendable (String) -> Void) {
+                onCallback("http://127.0.0.1:51234/cb?code=\(expectedState)&state=\(expectedState)")
+            }
+            func stop() {}
+        }
+        var attempts = 0
+        let coordinator = JournalWebView.Coordinator(
+            session: session,
+            openExternalURL: { _ in attempts += 1; return attempts > 1 },
+            importContract: try importContract(),
+            authContract: try authContract(),
+            authListener: { _, _, _ in Listener() }
+        )
+        defer { coordinator.tearDown() }
+        let host = try #require(coordinator.importHost)
+        for attempt in 1...2 {
+            let prep = try decode(await host.handle(body: json([
+                "type": "auth.prepare", "id": "prep",
+                "preferences": [["mode": "loopback", "host": "127.0.0.1", "path": "/cb"]],
+            ]), from: top))
+            let sessionID = try #require(prep["session_id"] as? String)
+            let id = "open-\(attempt)"
+            let request = json([
+                "type": "auth.authorize", "id": id, "session_id": sessionID,
+                "authorize_url": "https://provider.example/auth", "expected_state": id,
+                "timeout_seconds": attempt == 1 ? 1 : 30,
+            ])
+            let result = try decode(await host.handle(body: request, from: top))
+            #expect(result["id"] as? String == id)
+            #expect(attempts == attempt)
+            if attempt == 1 {
+                #expect(result["outcome"] as? String == "error")
+                #expect(result["reason"] as? String == "browser_open_failed")
+            } else {
+                #expect(result["outcome"] as? String == "callback")
+                #expect(result["callback_url"] as? String == "http://127.0.0.1:51234/cb?code=open-2&state=open-2")
+            }
+        }
+    }
+
     @Test func happyPathLoopbackPrepareAuthorizeAndCallback() async throws {
         var openedURLs: [URL] = []
         let (host, _) = try makeHost(openURL: { url in

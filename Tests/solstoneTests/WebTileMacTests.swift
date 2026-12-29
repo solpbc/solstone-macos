@@ -363,7 +363,7 @@ struct WebTileMacTests {
 
     @Test func spaTilesRouteVisitTriggersRecheckOnlyWhenNeeded() async throws {
         let session = JournalWindowSession(resolveHomeBase: { .url("http://127.0.0.1:52123") })
-        let coordinator = JournalWebView.Coordinator(session: session, openExternalURL: { _ in })
+        let coordinator = JournalWebView.Coordinator(session: session, openExternalURL: { _ in true })
         var visits = 0
         coordinator.needsTilesRecheck = true
         coordinator.onTilesRouteVisit = { visits += 1 }

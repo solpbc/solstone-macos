@@ -313,28 +313,6 @@ extension UploadCoordinator.Status {
     }
 }
 
-extension ConnectionTestState {
-    public static let axTokens = [
-        "idle",
-        "testing",
-        "success",
-        "failure"
-    ]
-
-    var axToken: String {
-        switch self {
-        case .idle:
-            return "idle"
-        case .testing:
-            return "testing"
-        case .success:
-            return "success"
-        case .failure:
-            return "failure"
-        }
-    }
-}
-
 extension PairingFlowState {
     static let axTokens = [
         "idle",

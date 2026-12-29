@@ -51,14 +51,6 @@ struct MicrophoneDisplayEntry: Identifiable {
     var showsCallModeNote: Bool { offersFollowing && mode == .always }
 }
 
-func isConnectButtonDisabled(observerURL: String, observerKey: String, connectionTestState: ConnectionTestState) -> Bool {
-    observerURL.isEmpty || observerKey.isEmpty || connectionTestState != .success
-}
-
-func shouldApplyConnectionTestCompletion(inFlightTestID: UUID?, testGeneration: UUID) -> Bool {
-    inFlightTestID == testGeneration
-}
-
 func isSameMacJournalDoor(
     sameMachineStoredPairingState: SameMachineStoredPairingState,
     serverURL: String?
@@ -162,10 +154,6 @@ struct SettingsPaneScrollEdgeModifier: ViewModifier {
     }
 }
 
-func healthActionEffect(_ action: StatusHealthAction) -> (tab: SettingsView.Tab, postsReask: Bool) {
-    (SettingsView.Tab(rawValue: action.settingsTab) ?? .status, action.reasksJournalMark)
-}
-
 /// Settings window for configuring server upload
 struct SettingsView: View {
     /// The window's places, by their legacy names: routes, visited marks and tests use these.
@@ -235,10 +223,7 @@ struct SettingsView: View {
     @State var privateWindowAnnouncements = PrivateWindowAccessibilityAnnouncementPolicy()
 
     // Service tab state
-    @State var observerURL = ""
-    @State var observerKey = ""
     @State var pairingLink = ""
-    @State var inFlightTestID: UUID?
     @State var disconnectConfirmPending = false
     @State var focusDashboardLock = false
     @State var journalMarkDriver = JournalMarkConfirmationDriver()
@@ -250,8 +235,11 @@ struct SettingsView: View {
     @State var journalMarkRederiveStarted = false
     @State var journalMarkRederiveTask: Task<Void, Never>?
     var initialSetupConnectRevealed = false
-    @State var localJournalMark: JournalMark?
-    @State var localOnDiskDiscoveryPath: String?
+#if DEBUG
+    var onSettingsAppear: ((SettingsView) -> Void)?
+    var readReportOverride: (@MainActor () async -> DiagnosticReport)?
+#endif
+    @State var localJournalDiscoveryPanelModel: LocalJournalDiscoveryPanelModel
     @State var localOnDiskAdoptionAction: OnDiskJournalAdoptionAction = .install
     @State var localDiscoveryCompleted = false
     @State var localDiscoveryTask: Task<Void, Never>?
@@ -260,7 +248,6 @@ struct SettingsView: View {
     @State var localLinkInProgress = false
     @State var localLinkError: String?
     @State var localLinkNotice: String?
-    @State var localJournalIsNotYours = false
     /// Re-link found this Mac set to send somewhere a same-machine link can't reach.
     @State var relinkNeedsPairingLink = false
     @State var showPairingFlow = false
@@ -347,8 +334,11 @@ struct SettingsView: View {
         self._journalHandoffOrchestrator = State(initialValue: journalHandoffOrchestrator)
         self._freshFlow = State(initialValue: freshFlow)
         self._onDiskJournalAdoptionFlow = State(initialValue: onDiskJournalAdoptionFlow)
-        self._localJournalMark = State(initialValue: initialLocalJournalMark)
-        self._localOnDiskDiscoveryPath = State(initialValue: initialLocalOnDiskDiscoveryPath)
+        self._localJournalDiscoveryPanelModel = State(initialValue:
+            initialLocalJournalMark.map(LocalJournalDiscoveryPanelModel.foundRunning)
+                ?? initialLocalOnDiskDiscoveryPath.map { .foundOnDisk(path: $0) }
+                ?? .none
+        )
         self._localDiscoveryCompleted = State(initialValue: initialLocalDiscoveryCompleted)
         self._showPairingFlow = State(initialValue: initialShowPairingFlow)
         self._pairingMismatch = State(initialValue: initialPairingMismatch)
@@ -367,6 +357,9 @@ struct SettingsView: View {
 
     var body: some View {
         settingsContent
+#if DEBUG
+        .onAppear { onSettingsAppear?(self) }
+#endif
         // A file dropped anywhere on the window opens import and is added at once, like a pick.
         .dropDestination(for: URL.self) { urls, _ in
             let files = urls.filter(\.isFileURL)
@@ -595,7 +588,11 @@ struct SettingsView: View {
             freshFlow.cancelWaitingProbe()
             return
         }
-        localJournalMark = mark
+        // A lookup begun before setup finished must not replace this mark.
+        localDiscoveryTask?.cancel()
+        localDiscoveryTask = nil
+        localDiscoveryInFlight = false
+        localJournalDiscoveryPanelModel = .foundRunning(mark)
         localDiscoveryCompleted = true
         if shelf == .home {
             navigate(.service)
@@ -740,72 +737,6 @@ struct SettingsView: View {
         }
     }
 
-    @ViewBuilder
-    func sidebarPlainLabel(_ title: String, tab: Tab, systemImage: String) -> some View {
-        Label(title, systemImage: systemImage)
-            .accessibilityIdentifier(AXID.Settings.Sidebar.tab(tab))
-            .overlay(alignment: .topLeading) {
-                AXStateCompanion(
-                    id: AXID.Settings.Sidebar.tabState(tab),
-                    value: SidebarBadgeState.blank.axToken
-                )
-            }
-    }
-
-    @ViewBuilder
-    func sidebarLabel(
-        _ title: String,
-        tab: Tab,
-        systemImage: String,
-        badge: SidebarBadgeState,
-        doneAccessibilityLabel: String = UICopy.SETTINGS_TAB_DONE_A11Y
-    ) -> some View {
-        let label = Label(title, systemImage: systemImage)
-        switch badge {
-        case .blank:
-            label
-                .accessibilityIdentifier(AXID.Settings.Sidebar.tab(tab))
-                .overlay(alignment: .topLeading) {
-                    sidebarBadgeStateCompanion(tab: tab, badge: badge)
-                }
-        case .attention:
-            HStack {
-                label
-                Spacer()
-                Image(systemName: "exclamationmark.circle.fill")
-                    .foregroundStyle(SolstoneColors.solOrange)
-                    .accessibilityHidden(true)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("\(title), \(UICopy.SETTINGS_TAB_ATTENTION_A11Y)")
-            .accessibilityIdentifier(AXID.Settings.Sidebar.tab(tab))
-            .overlay(alignment: .topLeading) {
-                sidebarBadgeStateCompanion(tab: tab, badge: badge)
-            }
-        case .done:
-            HStack {
-                label
-                Spacer()
-                Image(systemName: "checkmark.circle.fill")
-                    .foregroundStyle(.secondary)
-                    .accessibilityLabel(doneAccessibilityLabel)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("\(title), \(doneAccessibilityLabel)")
-            .accessibilityIdentifier(AXID.Settings.Sidebar.tab(tab))
-            .overlay(alignment: .topLeading) {
-                sidebarBadgeStateCompanion(tab: tab, badge: badge)
-            }
-        }
-    }
-
-    func sidebarBadgeStateCompanion(tab: Tab, badge: SidebarBadgeState) -> some View {
-        AXStateCompanion(
-            id: AXID.Settings.Sidebar.tabState(tab),
-            value: badge.axToken
-        )
-    }
-
     // MARK: - Sources Tab
 
     func setCaptureSource(_ source: CaptureSources, enabled: Bool) {
@@ -898,16 +829,6 @@ struct SettingsView: View {
 
 
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-    var sourcesLead: BrowserOwnerStatusLead {
-        browserOwnerStatusLead(
-            mediaSourcesEmpty: appState.config.selectedSources.isEmpty,
-            mediaRecording: appState.isRecording,
-            mediaPaused: appState.isPaused,
-            snapshot: appState.browserHostSnapshot.value,
-            now: Date()
-        )
-    }
-
     /// The store buttons, as one row under their one line, while no browser is connected: the
     /// browsers page's one action.
     @ViewBuilder
@@ -1683,17 +1604,13 @@ struct SettingsView: View {
             }
         }
         .onAppear {
-            if observerURL.isEmpty { observerURL = appState.config.serverURL ?? "" }
-            if observerKey.isEmpty { observerKey = appState.config.serverKey ?? "" }
             refreshLocalJournalDiscoveryIfNeeded()
         }
         .background(localJournalReturnObserver)
         .onChange(of: appState.config.serverURL) { _, _ in
-            observerURL = appState.config.serverURL ?? ""
             refreshLocalJournalDiscoveryIfNeeded()
         }
         .onChange(of: appState.config.serverKey) { _, _ in
-            observerKey = appState.config.serverKey ?? ""
             refreshLocalJournalDiscoveryIfNeeded()
         }
         .onChange(of: appState.tunnelLifecycleOwner.isTunnelManaged) { _, _ in
@@ -1735,7 +1652,7 @@ struct SettingsView: View {
                 hasPersistedPairing: appState.tunnelLifecycleOwner.hasPersistedPairing,
                 isNeverPairedLocalOnly: appState.isNeverPairedLocalOnly
             ) {
-                healthSummaryCard(showsAction: false)
+                healthSummaryCard()
             }
 
             if Self.showsDashboardLockSettings(
@@ -1909,9 +1826,7 @@ struct SettingsView: View {
         }
 
         if !appState.tunnelLifecycleOwner.hasPersistedPairing {
-            DisclosureGroup(MacStrings.macos_settings_advanced()) {
-                externalServiceSection
-            }
+            journalSetupGuide
         }
 
         externalJournalSyncSection
@@ -1977,9 +1892,7 @@ struct SettingsView: View {
             localJournalDiscoveryPanel
         }
 
-        DisclosureGroup(MacStrings.macos_settings_advanced()) {
-            externalServiceSection
-        }
+        journalSetupGuide
     }
 
     @ViewBuilder
@@ -2057,7 +1970,7 @@ struct SettingsView: View {
     }
 
     // Setup already has the link field and the other two choices. Share only the
-    // lookup and its result, never the Settings fallback or advanced controls.
+    // lookup and its result, never the Settings fallback or setup guide.
     private var setupLocalJournalOffer: some View {
         VStack(spacing: 4) {
             localJournalDetails(inSetup: true)
@@ -2073,9 +1986,7 @@ struct SettingsView: View {
             localDiscoveryTask?.cancel()
             localDiscoveryInFlight = false
             localDiscoveryCompleted = false
-            localJournalMark = nil
-            localOnDiskDiscoveryPath = nil
-            localJournalIsNotYours = false
+            localJournalDiscoveryPanelModel = .none
             localLinkNotice = nil
             localLinkError = nil
         }
@@ -2090,8 +2001,7 @@ struct SettingsView: View {
             let outcome = await appState.setupModel.connectDiscoveredJournal(driver: journalMarkDriver)
             guard appState.setupModel.canDiscoverJournal else { return }
             if outcome?.evidence == .pairingSameMachineNotOwnJournal {
-                localJournalMark = nil
-                localJournalIsNotYours = true
+                localJournalDiscoveryPanelModel = .notOwnJournal
             } else {
                 localLinkError = outcome?.message
             }
@@ -2223,22 +2133,6 @@ struct SettingsView: View {
                 EmptyView()
             }
         }
-    }
-
-    var localJournalDiscoveryPanelModel: LocalJournalDiscoveryPanelModel {
-        if let localJournalMark {
-            return .foundRunning(localJournalMark)
-        }
-        if let localOnDiskDiscoveryPath {
-            return .foundOnDisk(path: localOnDiskDiscoveryPath)
-        }
-        if localLinkNotice == UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP {
-            return .uncommitted
-        }
-        if localJournalIsNotYours {
-            return .notOwnJournal
-        }
-        return .none
     }
 
     var localJournalPairButton: some View {
@@ -2726,9 +2620,10 @@ struct SettingsView: View {
         return UICopy.Migration.replaceConfirmTitle(label)
     }
 
-    func openMigrationTechnicalDetails() {
+    @discardableResult
+    func openMigrationTechnicalDetails() -> Task<Void, Never>? {
         navigate(.help)
-        diagnosticsExpanded = true
+        return setDiagnosticsExpanded(true)
     }
 
     @ViewBuilder
@@ -3036,129 +2931,10 @@ struct SettingsView: View {
         }
     }
 
-    @ViewBuilder
-    var externalServiceSection: some View {
-        GroupBox(MacStrings.macos_desktopstatuspane_connection()) {
-            VStack(alignment: .leading, spacing: 12) {
-                Link(MacStrings.macos_settings_setupguidesolstoneappinstall(), destination: URL(string: "https://solstone.app/install")!)
-                    .font(.callout)
-                    .accessibilityIdentifier(AXID.Settings.Service.externalSetupGuide)
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(MacStrings.macos_settings_address()).font(.caption).foregroundStyle(.secondary)
-                    TextField(MacStrings.macos_settings_localaddressnameportorhttps(), text: $observerURL)
-                        .textFieldStyle(.roundedBorder)
-                        .accessibilityIdentifier(AXID.Settings.Service.externalAddress)
-                }
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(MacStrings.macos_settings_key()).font(.caption).foregroundStyle(.secondary)
-                    TextField(MacStrings.macos_settings_pastekeyfromyourjournal(), text: $observerKey)
-                        .textFieldStyle(.roundedBorder)
-                        .accessibilityIdentifier(AXID.Settings.Service.externalKey)
-                }
-
-                HStack {
-                    Button(MacStrings.macos_settings_testconnection()) {
-                        testServiceConnection()
-                    }
-                    .disabled(!appState.isPairedIngestReady || appState.connectionTestState == .testing)
-                    .accessibilityIdentifier(AXID.Settings.Service.externalTestConnection)
-
-                    Button(MacStrings.macos_settings_connect()) {
-                        let url = normalizeServerURL(observerURL)
-                        saveService(url: url, key: observerKey, mode: .external)
-                    }
-                    .disabled(isConnectButtonDisabled(
-                        observerURL: observerURL,
-                        observerKey: observerKey,
-                        connectionTestState: appState.connectionTestState
-                    ))
-                    .accessibilityIdentifier(AXID.Settings.Service.externalConnect)
-
-                    if appState.connectionTestState == .testing {
-                        ProgressView()
-                            .scaleEffect(0.5)
-                    } else {
-                        connectionTestIcon
-                    }
-
-                    AXStateCompanion(
-                        id: AXID.Settings.Service.externalConnectionTestState,
-                        value: appState.connectionTestState.axToken
-                    )
-                }
-
-                if appState.connectionTestState == .success {
-                    Button(MacStrings.macos_settings_viewstatus()) {
-                        navigate(.status)
-                    }
-                    .font(.caption)
-                    .buttonStyle(.link)
-                    .accessibilityIdentifier(AXID.Settings.Service.externalViewStatus)
-                }
-            }
-            .padding(.vertical, 4)
-        }
-        Text(MacStrings.macos_settings_yourmemoriesaresentonlytoyour())
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .padding(.top, 4)
-            .onChange(of: observerURL) { _, _ in invalidateConnectionTestState() }
-            .onChange(of: observerKey) { _, _ in invalidateConnectionTestState() }
-    }
-
-    /// Normalizes flexible journal address input to a full URL.
-    /// Accepts: local names, name:port pairs, https:// addresses, and full URLs.
-    func normalizeServerURL(_ input: String) -> String {
-        let trimmed = input.trimmingCharacters(in: .whitespaces)
-        if trimmed.hasPrefix("http://") || trimmed.hasPrefix("https://") {
-            return trimmed
-        }
-        return "http://\(trimmed.contains(":") ? trimmed : "\(trimmed):5015")"
-    }
-
-    // MARK: - Service Connection Logic
-
-    func testServiceConnection() {
-        let testGeneration = UUID()
-        inFlightTestID = testGeneration
-        appState.connectionTestState = .testing
-        Task {
-            let error = await appState.uploadCoordinator.testPairedIngestConnection()
-            await MainActor.run {
-                guard shouldApplyConnectionTestCompletion(
-                    inFlightTestID: inFlightTestID,
-                    testGeneration: testGeneration
-                ) else {
-                    return
-                }
-                inFlightTestID = nil
-                if let error {
-                    appState.connectionTestState = .failure(error)
-                } else {
-                    appState.connectionTestState = .success
-                }
-            }
-        }
-    }
-
-    func invalidateConnectionTestState() {
-        inFlightTestID = nil
-        appState.connectionTestState = .idle
-    }
-
-    func saveService(url: String, key: String, mode: ServiceMode) {
-        var config = appState.config
-        config.serverURL = url
-        config.serverKey = key
-        config.serviceMode = mode
-        appState.clearLastSuccessfulJournalContact()
-        appState.updateConfig(config)
-        Task {
-            await appState.capture.checkPermissionsAndAutoStart()
-            Task.detached { await appState.uploadCoordinator?.syncOnStartup() }
-        }
+    var journalSetupGuide: some View {
+        Link(MacStrings.macos_settings_setupguidesolstoneappinstall(), destination: URL(string: "https://solstone.app/install")!)
+            .font(.callout)
+            .accessibilityIdentifier(AXID.Settings.Service.externalSetupGuide)
     }
 
     func refreshLocalJournalDiscoveryIfNeeded() {
@@ -3172,57 +2948,23 @@ struct SettingsView: View {
                 localDiscoveryTask?.cancel()
                 localDiscoveryTask = nil
                 localDiscoveryInFlight = false
-                localJournalMark = nil
-                localOnDiskDiscoveryPath = nil
+                localJournalDiscoveryPanelModel = .none
                 localOnDiskAdoptionAction = .install
                 localDiscoveryCompleted = false
             }
             return
         }
-        localDiscoveryTask?.cancel()
-        localDiscoveryCompleted = false
-        localJournalMark = nil
-        localOnDiskDiscoveryPath = nil
-        localOnDiskAdoptionAction = .install
+        localJournalDiscoveryPanelModel = .none
         localLinkError = nil
-        localJournalIsNotYours = false
-        localDiscoveryInFlight = true
-        localDiscoveryTask = Task { @MainActor in
-            let model = await discoverLocalJournalPanelModel(
-                fetchIdentity: localIdentityFetch,
-                onDiskDiscovery: onDiskJournalDiscovery
-            )
-            guard !Task.isCancelled else { return }
-            switch model {
-            case .foundRunning(let mark):
-                localJournalMark = mark
-            case .uncommitted:
-                localLinkNotice = UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP
-                localJournalMark = nil
-                localOnDiskDiscoveryPath = nil
-            case .notOwnJournal:
-                localJournalIsNotYours = true
-                localJournalMark = nil
-                localOnDiskDiscoveryPath = nil
-            case .foundOnDisk(let path):
-                let action = await onDiskJournalAdoptionFlow.resolveOfferAction()
-                guard !Task.isCancelled else { return }
-                localOnDiskDiscoveryPath = path
-                localOnDiskAdoptionAction = action
-            case .none:
-                break
-            }
-            localDiscoveryCompleted = true
-            localDiscoveryInFlight = false
-            lastProbeFinishedAt = Date()
-        }
+        probeLocalJournal(onReturn: false)
     }
 
     func reprobeLocalJournalOnReturn() {
+        let runningJournalFound = if case .foundRunning = localJournalDiscoveryPanelModel { true } else { false }
         guard shouldReprobeLocalJournalOnReturn(
             showsConfiguredJournal: appState.showsConfiguredJournal,
             hasPersistedPairing: appState.tunnelLifecycleOwner.hasPersistedPairing,
-            runningJournalFound: localJournalMark != nil,
+            runningJournalFound: runningJournalFound,
             localLinkInProgress: localLinkInProgress,
             freshJournalWaiting: freshFlow.state == .waitingForJournal,
             discoveryInFlight: localDiscoveryInFlight,
@@ -3232,6 +2974,10 @@ struct SettingsView: View {
             return
         }
 
+        probeLocalJournal(onReturn: true)
+    }
+
+    private func probeLocalJournal(onReturn: Bool) {
         localDiscoveryTask?.cancel()
         localDiscoveryInFlight = true
         localDiscoveryTask = Task { @MainActor in
@@ -3241,39 +2987,18 @@ struct SettingsView: View {
             )
             guard !Task.isCancelled else { return }
 
-            let nextModel = reprobedLocalJournalPanelModel(
-                current: localJournalDiscoveryPanelModel,
-                probeResult: probeResult
-            )
-            localJournalIsNotYours = false
-            if localLinkNotice == UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP {
-                localLinkNotice = nil
-            }
-            switch nextModel {
-            case .foundRunning(let mark):
-                localJournalMark = mark
-                localOnDiskDiscoveryPath = nil
-                localOnDiskAdoptionAction = .install
-            case .uncommitted:
-                localLinkNotice = UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP
-                localJournalMark = nil
-                localOnDiskDiscoveryPath = nil
-            case .notOwnJournal:
-                localJournalIsNotYours = true
-                localJournalMark = nil
-                localOnDiskDiscoveryPath = nil
-            case .foundOnDisk(let path):
+            let nextModel = onReturn
+                ? reprobedLocalJournalPanelModel(current: localJournalDiscoveryPanelModel, probeResult: probeResult)
+                : probeResult
+            if case .foundOnDisk = nextModel {
                 let action = await onDiskJournalAdoptionFlow.resolveOfferAction()
                 guard !Task.isCancelled else { return }
-                if localOnDiskDiscoveryPath != path {
-                    localOnDiskDiscoveryPath = path
-                }
-                if localOnDiskAdoptionAction != action {
-                    localOnDiskAdoptionAction = action
-                }
-            case .none:
-                localJournalIsNotYours = false
+                localOnDiskAdoptionAction = action
+            } else {
+                localOnDiskAdoptionAction = .install
             }
+            localJournalDiscoveryPanelModel = nextModel
+            localDiscoveryCompleted = true
             localDiscoveryInFlight = false
             lastProbeFinishedAt = Date()
         }
@@ -4195,33 +3920,8 @@ struct SettingsView: View {
 
     // MARK: - Status Tab
 
-    /// True when the health card above has already claimed the source state as its verdict and
-    /// this group would render an empty box under its own heading.
-    var statusGroupIsFullyClaimedByVerdict: Bool {
-        guard !appState.isRecording, !appState.isPaused, appState.config.selectedSources.isEmpty,
-              appState.obsidianSource?.isOn != true else {
-            return false
-        }
-        return observationRecoveryPresentation(
-            observationRowState: appState.observationRowState,
-            errorMessage: appState.errorMessage,
-            tryAgainInFlight: tryAgainInFlight,
-            uploadStatus: appState.uploadCoordinator.status
-        ) == nil
-    }
-
     var renderedObservationAXState: SettingsObservationAXState {
         SettingsObservationAXState(appState.observationRowState)
-    }
-
-    var renderedObservationText: String {
-        if renderedObservationAXState == .protectedVideo {
-            return UICopy.SETTINGS_OBSERVATION_PROTECTED_VIDEO
-        }
-        if appState.isRecording || appState.isPaused || appState.errorMessage == nil {
-            return appState.captureSourcesStatusText
-        }
-        return renderedObservationAXState.headline
     }
 
     var storageGlanceText: String {
@@ -4229,14 +3929,6 @@ struct SettingsView: View {
             return MacStrings.macos_settings_mb2("\(storageUsedMB)")
         }
         return MacStrings.macos_settingsview_calculating()
-    }
-
-    var statusFooterText: String {
-#if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        sourcesFooter(media: appState.captureSourcesStatusText, lead: sourcesLead)
-#else
-        appState.captureSourcesStatusText
-#endif
     }
 
     var setupTopology: SetupTopology {
@@ -4336,7 +4028,7 @@ struct SettingsView: View {
     }
 
     @ViewBuilder
-    func healthSummaryCard(showsAction: Bool = true) -> some View {
+    func healthSummaryCard() -> some View {
         let summary = statusHealthSummary
         HStack(alignment: .top, spacing: 8) {
             Circle()
@@ -4350,18 +4042,6 @@ struct SettingsView: View {
                     Text(subtitle)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                }
-                if showsAction, let action = summary.action {
-                    Button(action.label) {
-                        let effect = healthActionEffect(action)
-                        navigate(effect.tab)
-                        if effect.postsReask {
-                            NotificationCenter.default.post(name: .reaskJournalMark, object: nil)
-                        }
-                    }
-                    .buttonStyle(.link)
-                    .font(.caption)
-                    .accessibilityIdentifier(AXID.Settings.Status.healthSummaryAction)
                 }
             }
             Spacer(minLength: 0)
@@ -4382,51 +4062,6 @@ struct SettingsView: View {
 
     var aboutBlock: String {
         AboutPresentation.captureBlock(journal: appState.tunnelLifecycleOwner.journalVersion)
-    }
-
-    var setupGroup: some View {
-        let presentation = setupSnapshotPresentation
-        let displayedAbout = aboutBlock
-        return GroupBox(UICopy.SETTINGS_SETUP_GROUP_TITLE) {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 8) {
-                    Image(systemName: setupVerdictSystemImage(presentation.verdict))
-                        .foregroundStyle(setupVerdictColor(presentation.verdict))
-                    Text(presentation.verdict.text)
-                        .font(.callout)
-                    Spacer(minLength: 0)
-                }
-                AXStateCompanion(
-                    id: AXID.Settings.Status.setupVerdictState,
-                    value: presentation.verdict.axState.axToken
-                )
-
-                VStack(alignment: .leading, spacing: 4) {
-                    ForEach(presentation.rows) { row in
-                        setupCheckRow(row)
-                    }
-                }
-
-                Divider()
-
-                HStack(alignment: .top) {
-                    Text(displayedAbout)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .textSelection(.enabled)
-                        .accessibilityIdentifier(AXID.Settings.Status.setupAboutState)
-                        .accessibilityValue(displayedAbout)
-                    Spacer(minLength: 8)
-                    Button(UICopy.SETTINGS_SETUP_JOURNAL_APP_ACTION) {
-                        navigate(.service)
-                    }
-                    .font(.caption)
-                    .buttonStyle(.link)
-                    .accessibilityIdentifier(AXID.Settings.Status.setupManageJournal)
-                }
-            }
-            .padding(.vertical, 4)
-        }
     }
 
     func setupCheckRow(_ row: SetupCheckRow) -> some View {
@@ -4546,119 +4181,6 @@ struct SettingsView: View {
         }
     }
 
-    func setupVerdictColor(_ verdict: SetupGroupVerdict) -> Color {
-        verdict.severity.color
-    }
-
-    func setupVerdictSystemImage(_ verdict: SetupGroupVerdict) -> String {
-        switch verdict {
-        case .ready:
-            return "checkmark.circle.fill"
-        case .needsAttention:
-            return "exclamationmark.triangle.fill"
-        case .someUnavailable:
-            return "questionmark.circle.fill"
-        }
-    }
-
-    var statusTab: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            healthSummaryCard()
-
-            setupGroup
-
-            // Promoting a state into the verdict card REMOVES it from here rather than showing
-            // it twice. When the owner has turned every source off, the card above says so and
-            // carries the way back, and this group has nothing left of its own to say.
-            if !statusGroupIsFullyClaimedByVerdict {
-            GroupBox(MacStrings.macos_about_solstone()) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(renderedObservationText)
-                        .font(.title2)
-                        .accessibilityIdentifier(AXID.Settings.Status.observingState)
-                        .accessibilityValue(renderedObservationAXState.axToken)
-
-                    if appState.isRecording && !appState.isPaused {
-                        // TimelineView only updates when visible, avoiding background timer
-                        TimelineView(.periodic(from: .now, by: 1.0)) { _ in
-                            let remaining = appState.captureManager.segmentTimeRemaining
-                            let mins = Int(remaining) / 60
-                            let secs = Int(remaining) % 60
-                            Text(MacStrings.macos_storage_nextsave(MacStrings.number(mins), String(format: "%02d", secs)))
-                                .foregroundStyle(.secondary)
-                            AXStateCompanion(
-                                id: AXID.Settings.Status.nextSegmentSeconds,
-                                value: axIntegerString(Int(remaining))
-                            )
-                        }
-                    }
-
-                    if let recovery = observationRecoveryPresentation(
-                        observationRowState: appState.observationRowState,
-                        errorMessage: appState.errorMessage,
-                        tryAgainInFlight: tryAgainInFlight,
-                        uploadStatus: appState.uploadCoordinator.status
-                    ) {
-                        Text(recovery.reason)
-                            .font(.caption)
-                            .foregroundStyle(.red)
-
-                        Button(recovery.buttonLabel) {
-                            tryAgainInFlight = true
-                            Task {
-                                await appState.startRecording(reason: .user)
-                                tryAgainInFlight = false
-                            }
-                        }
-                        .disabled(recovery.buttonDisabled)
-                        .accessibilityIdentifier(AXID.Settings.Status.tryAgain)
-                    }
-                }
-                .padding(.vertical, 4)
-            }
-            }
-
-            if resolvedServiceMode(for: appState.config) == .external {
-                GroupBox(MacStrings.macos_settings_keptonthismac()) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(storageGlanceText)
-                        Text(MacStrings.macos_settings_unsyncedsegmentsareneverdeleted())
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        Button(MacStrings.macos_settings_storagesettings()) {
-                            navigate(.service)
-                        }
-                        .font(.caption)
-                        .buttonStyle(.link)
-                        .accessibilityIdentifier(AXID.Settings.Status.storageSettings)
-                    }
-                    .padding(.vertical, 4)
-                }
-            }
-
-            // Same rule as the group above: the verdict card owns this state, so the quiet
-            // footer does not restate it a third time.
-            if !statusGroupIsFullyClaimedByVerdict {
-                Text(statusFooterText)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            #if DEBUG
-            GroupBox(MacStrings.macos_settings_debug()) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Toggle(MacStrings.macos_settings_n1minutesegments(), isOn: debugSegmentsBinding)
-                        .help(MacStrings.macos_settings_use1minutesegmentsinsteadof5())
-                        .accessibilityIdentifier(AXID.Settings.Status.debugOneMinuteSegments)
-                }
-                .padding(.vertical, 4)
-            }
-            #endif
-
-            Spacer()
-        }
-    }
-
     #if DEBUG
     var debugSegmentsBinding: Binding<Bool> {
         Binding(
@@ -4754,27 +4276,6 @@ struct SettingsView: View {
         }
     }
 
-
-    // MARK: - Connection Test
-
-    @ViewBuilder
-    var connectionTestIcon: some View {
-        switch appState.connectionTestState {
-        case .idle, .testing:
-            EmptyView()
-        case .success:
-            Image(systemName: "checkmark.circle.fill")
-                .foregroundStyle(.green)
-        case .failure(let message):
-            HStack(spacing: 4) {
-                Image(systemName: "xmark.circle.fill")
-                    .foregroundStyle(.red)
-                Text(message)
-                    .font(.caption)
-                    .foregroundStyle(.red)
-            }
-        }
-    }
 
     // MARK: - Help Tab
 
@@ -4955,19 +4456,20 @@ struct SettingsView: View {
     }
 
     func toggleDiagnostics() {
+        setDiagnosticsExpanded(!diagnosticsExpanded)
+    }
+
+    @discardableResult
+    private func setDiagnosticsExpanded(_ expanded: Bool) -> Task<Void, Never>? {
         diagnosticLoadGeneration &+= 1
         let loadGeneration = diagnosticLoadGeneration
         diagnosticCopyFeedback = nil
-        if diagnosticsExpanded {
-            diagnosticsExpanded = false
-            diagnosticsLoading = false
-            diagnosticReport = nil
-            return
-        }
+        diagnosticsExpanded = expanded
+        diagnosticsLoading = expanded
+        diagnosticReport = nil
+        guard expanded else { return nil }
 
-        diagnosticsExpanded = true
-        diagnosticsLoading = true
-        Task { @MainActor in
+        return Task { @MainActor in
             let report = await readDiagnosticReport()
             guard shouldPublishDiagnosticLoad(
                 loadGeneration,
@@ -4982,6 +4484,9 @@ struct SettingsView: View {
     /// Reads everything the report shows, now. Copy reads again rather than reusing what the
     /// panel showed when it opened, so a copy taken after a re-link carries what happened.
     func readDiagnosticReport() async -> DiagnosticReport {
+#if DEBUG
+        if let readReportOverride { return await readReportOverride() }
+#endif
         let evidence = await appState.readDiagnosticEvidence()
         let backlog = await appState.uploadCoordinator.readDiagnosticBacklog()
         var reportInput = DiagnosticReportInput(
