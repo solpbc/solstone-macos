@@ -2688,7 +2688,7 @@ struct BrowserIntakeAdmissionTests {
     }
 }
 
-private final class ScriptedBrowserTransport: BrowserUploadTransport, @unchecked Sendable {
+final class ScriptedBrowserTransport: BrowserUploadTransport, @unchecked Sendable {
     var checkBody: (@Sendable (Data, Int) -> Void)?
     var dayListing = IngestProtocolV3.SegmentsDay(total: 0, items: [])
     var onDayRead: (@Sendable () -> Void)?

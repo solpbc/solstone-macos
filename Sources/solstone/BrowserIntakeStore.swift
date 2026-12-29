@@ -300,10 +300,14 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         }
     }
 
-    func registerStagingDirectory(_ url: URL, reservedBytes: Int, periodId: String) throws {
+    /// Reserves the period for one upload, which holds off a discard until the reservation is
+    /// released. Returns false, and reserves nothing, once the period has nothing left to send.
+    @discardableResult
+    func registerStagingDirectory(_ url: URL, reservedBytes: Int, periodId: String) throws -> Bool {
         lock.lock()
         defer { lock.unlock() }
         guard !deliveryStopped, !isStoreFailed else { throw BrowserIntakeStoreError.localIO }
+        guard try !hasNothingToSendLocked(periodId) else { return false }
         try Self.assertNoSymlinkAncestors(url)
         stagingDirectories.append(url)
         stagingReservations[url] = max(0, reservedBytes)
@@ -324,6 +328,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             stagingPeriodIDs.removeValue(forKey: url)
             throw error
         }
+        return true
     }
 
     func releaseStagingDirectory(_ url: URL) throws {
@@ -1266,15 +1271,32 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         }
     }
 
-    func validateFinalizedPayload(_ period: BrowserStoredPeriod) throws {
+    /// Whether the period was discarded or released, whatever an earlier listing said. Both mark its
+    /// row, and a released row can be gone. A row that can't be read says neither, so that throws.
+    private func hasNothingToSendLocked(_ periodId: String) throws -> Bool {
+        try query("SELECT cleanup_durable FROM periods WHERE period_id = ?") { stmt in
+            try bindTextChecked(stmt, 1, periodId)
+            let rc = try stepChecked(stmt)
+            if rc == SQLITE_DONE { return true }
+            guard rc == SQLITE_ROW else { throw BrowserIntakeStoreError.localIO }
+            return sqlite3_column_int(stmt, 0) != 0
+        }
+    }
+
+    /// Checks a listed period's file against what was accepted. Returns false when the period has
+    /// nothing left to send. A period still waiting must have its exact bytes, or the store fails.
+    @discardableResult
+    func validateFinalizedPayload(_ period: BrowserStoredPeriod) throws -> Bool {
         try lock.withLock {
             do {
-                guard !isStoreFailed,
-                      period.state == "finalized" || ((period.state == "delivered" || period.state == "removed") && !period.cleanupDurable),
+                guard !isStoreFailed else { throw BrowserIntakeStoreError.localIO }
+                guard try !hasNothingToSendLocked(period.periodId) else { return false }
+                guard period.state == "finalized" || ((period.state == "delivered" || period.state == "removed") && !period.cleanupDurable),
                       let digest = period.fileSha256 else {
                     throw BrowserIntakeStoreError.localIO
                 }
                 try validatePayloadLocked(periodFileURL(for: period.periodId), length: period.committedLength, sha256: digest)
+                return true
             } catch {
                 isStoreFailed = true
                 throw error

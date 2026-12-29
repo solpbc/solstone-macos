@@ -187,7 +187,10 @@ public final class BrowserUploadPlanner: @unchecked Sendable {
 
         var binding: BrowserDeliveryBinding?
         do {
-            try store.validateFinalizedPayload(period)
+            guard try store.validateFinalizedPayload(period) else {
+                Logger.upload.notice("Browser period \(period.periodId, privacy: .public) has nothing left to send")
+                return
+            }
             binding = try store.storedDeliveryBinding(periodId: period.periodId)
         } catch {
             failStorage(period: period, error: error, capture: capture, lease: lease)
@@ -216,7 +219,10 @@ public final class BrowserUploadPlanner: @unchecked Sendable {
             .appendingPathComponent("browser-upload-\(UUID().uuidString)", isDirectory: true)
         let reservation = sourceSize + 64 * 1024
         do {
-            try store.registerStagingDirectory(stagingDirectory, reservedBytes: reservation, periodId: period.periodId)
+            guard try store.registerStagingDirectory(stagingDirectory, reservedBytes: reservation, periodId: period.periodId) else {
+                Logger.upload.notice("Browser period \(period.periodId, privacy: .public) has nothing left to send")
+                return
+            }
         } catch let error as BrowserIntakeStoreError {
             Logger.storage.error("Browser staging reservation failed: \(error.localizedDescription, privacy: .public)")
             recordDeliveryFailure(error == .resourceExhausted ? "resource_exhausted" : "local_io", period: period, capture: capture, lease: lease)
