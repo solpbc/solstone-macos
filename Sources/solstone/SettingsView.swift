@@ -4432,21 +4432,22 @@ struct SettingsView: View {
     func setupCheckRow(_ row: SetupCheckRow) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             LabeledContent {
-                HStack(spacing: 8) {
-                    Image(systemName: row.systemImage)
-                        .foregroundStyle(setupRowColor(row.state))
-                    Text(row.value)
-                        .foregroundStyle(.secondary)
-                    if let action = row.action,
-                       let actionLabel = row.actionLabel,
-                       let actionID = setupActionAXID(for: row.id) {
-                        Button(actionLabel) {
-                            performSetupAction(action)
+                if let action = row.action,
+                   let actionLabel = row.actionLabel,
+                   let actionID = setupActionAXID(for: row.id) {
+                    // A longer translation moves the button under the status instead of cutting it off.
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) {
+                            setupRowStatus(row)
+                            setupRowAction(action, label: actionLabel, id: actionID)
                         }
-                        .controlSize(.regular)
-                        .frame(minHeight: 44)
-                        .accessibilityIdentifier(actionID)
+                        VStack(alignment: .leading, spacing: 0) {
+                            HStack(spacing: 8) { setupRowStatus(row) }
+                            setupRowAction(action, label: actionLabel, id: actionID)
+                        }
                     }
+                } else {
+                    HStack(spacing: 8) { setupRowStatus(row) }
                 }
             } label: {
                 Text(row.label)
@@ -4470,6 +4471,23 @@ struct SettingsView: View {
                 )
             }
         }
+    }
+
+    @ViewBuilder
+    private func setupRowStatus(_ row: SetupCheckRow) -> some View {
+        Image(systemName: row.systemImage)
+            .foregroundStyle(setupRowColor(row.state))
+        Text(row.value)
+            .foregroundStyle(.secondary)
+    }
+
+    private func setupRowAction(_ action: SetupCheckAction, label: String, id: String) -> some View {
+        Button(label) {
+            performSetupAction(action)
+        }
+        .controlSize(.regular)
+        .frame(minHeight: 44)
+        .accessibilityIdentifier(id)
     }
 
     func setupStateAXID(for rowID: SetupCheckRowID) -> String {
