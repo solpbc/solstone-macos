@@ -300,7 +300,7 @@ final class ImportSource {
         }
         retryWakeTask?.cancel()
         retryWakeTask = nil
-        let next = await engine.tick(initialFacts, serverURLResolved: true)
+        let next = await engine.tick(initialFacts, liveFacts: facts)
         if snapshot != next {
             snapshot = next
         }
@@ -773,7 +773,7 @@ final class ImportSource {
         if sending {
             retryWakeTask?.cancel()
             retryWakeTask = nil
-            let next = await engine.tick(effectiveFacts, serverURLResolved: serverURLResolved)
+            let next = await engine.tick(effectiveFacts, serverURLResolved: serverURLResolved, liveFacts: facts)
             if snapshot != next {
                 snapshot = next
             }

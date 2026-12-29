@@ -87,6 +87,7 @@ func deliverImports(
     journalVersion: String,
     gate: ImportVersionGate,
     stillCurrent: @Sendable () async -> Bool,
+    canSave: (@Sendable (String) async -> Bool)? = nil,
     isSleeping: @Sendable () async -> Bool = { false },
     isCancelledForItem: @Sendable (String) async -> Bool = { _ in false },
     cachedCapabilities: @Sendable () async -> ImportCachedResumableCapability? = { nil },
@@ -128,6 +129,10 @@ func deliverImports(
             instance: instance,
             journalVersion: journalVersion,
             stillCurrent: stillCurrent,
+            canSave: { url in
+                if let canSave { return await canSave(url) }
+                return await stillCurrent()
+            },
             isSleeping: isSleeping,
             isCancelledForItem: isCancelledForItem,
             cachedCapabilities: cachedCapabilities,
@@ -214,6 +219,7 @@ private func deliverOne(
     instance: String,
     journalVersion: String,
     stillCurrent: @Sendable () async -> Bool,
+    canSave: @Sendable (String) async -> Bool,
     isSleeping: @Sendable () async -> Bool,
     isCancelledForItem: @Sendable (String) async -> Bool,
     cachedCapabilities: @Sendable () async -> ImportCachedResumableCapability?,
@@ -278,6 +284,10 @@ private func deliverOne(
     if progress == nil {
         guard let descriptor = store.item(id) else { return .done }
         let url = await resolveServerURL()
+        if await isCancelledForItem(id) { return .cancelled }
+        if await shouldPauseForSleep(isSleeping) { return .pausedForSleep }
+        guard await canSave(url) else { return .pairingLeft }
+        if Task.isCancelled { return .pausedForSleep }
         let outcome = await transport.save(descriptor, serverURL: url)
         if case .saved(let path, let timestamp) = outcome {
             guard await stillCurrent() else { return .pairingLeft }

@@ -134,6 +134,10 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
     private var holdChunkCancellableFlag = false
     private var onCommitEnter: (@Sendable () -> Void)?
 
+    var beforeProbeReply: (@Sendable () async -> Void)?
+    var beforeUnsupportedCreate: (@Sendable () async -> Void)?
+    private(set) var saveURLs: [String] = []
+    private(set) var startURLs: [String] = []
     var defaultProbe: ImportCapabilityProbeOutcome = .unsupported
     private(set) var saveCalls: [String] = []
     private(set) var startCalls: [String] = []
@@ -210,6 +214,7 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
     func save(_ item: ImportItemDescriptor, serverURL: String) async -> ImportOutcome {
         let (shouldHold, cancellable, hook): (Bool, Bool, (@Sendable () -> Void)?) = lock.withLock {
             saveCalls.append(item.id)
+            saveURLs.append(serverURL)
             let h = holdNext
             let c = holdNextCancellableFlag
             holdNext = false
@@ -272,6 +277,7 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
     func start(path: String, timestamp: String, serverURL: String) async -> ImportOutcome {
         lock.withLock {
             startCalls.append(path)
+            startURLs.append(serverURL)
             return starts.isEmpty ? defaultStart : starts.removeFirst()
         }
     }
@@ -331,7 +337,8 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
     }
 
     func probeResumableCapabilities(serverURL: String) async -> ImportCapabilityProbeOutcome {
-        lock.withLock {
+        await beforeProbeReply?()
+        return lock.withLock {
             probeCalls.append(serverURL)
             if !probeQueue.isEmpty { return probeQueue.removeFirst() }
             return defaultProbe
@@ -339,7 +346,7 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
     }
 
     func createUpload(_ request: ImportUploadCreateRequest, serverURL: String) async -> ImportUploadCreateOutcome {
-        lock.withLock {
+        let answer: ImportUploadCreateOutcome = lock.withLock {
             createCalls.append((request, serverURL))
             if !createQueue.isEmpty { return createQueue.removeFirst() }
             if let existing = sessions.values.first(where: { $0.clientItemID == request.clientItemID }) {
@@ -376,6 +383,8 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
                 expiresAt: "2026-12-02T00:00:00Z"
             )
         }
+        if case .unsupported = answer { await beforeUnsupportedCreate?() }
+        return answer
     }
 
     func putUploadChunk(uploadID: String, offset: Int64, data: Data, chunkSHA256: String, serverURL: String) async -> ImportUploadChunkOutcome {
@@ -660,6 +669,152 @@ struct ImportEngineTests {
     }
 
     // MARK: - custody
+
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true])
+    @MainActor func wholeFileWaitsForLiveAdmissionWhileRefreshResolvesAddress(switchJournal: Bool) async throws {
+        let dir = try tempDir("live-admission")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let root = dir.appendingPathComponent("store")
+        let transport = FakeImportTransport()
+        let probing = LatchedEvent(), refreshing = LatchedEvent(), release = LatchedEvent()
+        let finished = LatchedEvent(), delivered = LatchedEvent()
+        let engine = ImportEngine(
+            directory: root, transport: transport, freeSpace: { 1 << 30 }, storeFsync: { _ in },
+            onDelivered: { _ in delivered.signal() }, beginActivity: { _ in { finished.signal() } }
+        )
+        let original = try file(dir, "note.txt")
+        let id = try addedID(await engine.add([original]))
+        try FileManager.default.removeItem(at: original)
+        var initial = facts
+        initial.serverURL = nil
+        let live = OSAllocatedUnfairLock(initialState: initial)
+        let first = "http://127.0.0.1:1", second = "http://127.0.0.1:2"
+        transport.beforeProbeReply = {
+            probing.signal()
+            await refreshing.wait()
+        }
+        let source = ImportSource(engine: engine, facts: { live.withLock { $0 } }, serverURL: {
+            let current = live.withLock { $0 }
+            if current.syncPaused || current.instance != "journal-a" {
+                refreshing.signal()
+                await release.wait()
+            }
+            return current.instance == "journal-a" ? first : second
+        })
+        defer { release.signal(); source.shutdown() }
+        await source.start()
+        await probing.wait()
+        live.withLock {
+            if switchJournal { $0.instance = "journal-b" } else { $0.syncPaused = true }
+        }
+        source.nudge()
+        await finished.wait()
+        #expect(transport.calls == 0)
+        let copy = try #require(ImportCustodyStore(root: root, fsync: { _ in }).item(id))
+        #expect(try Data(contentsOf: copy.payloadURL) == Data("some bytes".utf8))
+
+        live.withLock { $0.syncPaused = false }
+        release.signal()
+        source.nudge()
+        await delivered.wait()
+        let destination = switchJournal ? second : first
+        #expect(transport.saveURLs == [destination])
+        #expect(transport.startURLs == [destination])
+        let store = ImportCustodyStore(root: root, fsync: { _ in })
+        let journal = switchJournal ? "journal-b" : "journal-a"
+        #expect(store.recentReceipts(forInstance: journal).map(\.id) == [id])
+        if switchJournal { #expect(store.recentReceipts(forInstance: "journal-a").isEmpty) }
+        #expect(!FileManager.default.fileExists(atPath: copy.payloadURL.path))
+    }
+
+    @Test(arguments: ["small", "unsupported", "create", "lost", "revoked", "uninterrupted"])
+    func wholeFileAdmissionAtEachFallback(_ scenario: String) async throws {
+        let dir = try tempDir(scenario)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let root = dir.appendingPathComponent("store")
+        let transport = FakeImportTransport()
+        let engine = makeEngine(root, transport)
+        let lost = scenario == "lost"
+        let creating = lost || scenario == "create"
+        let file = try deterministicFile(dir, "file.zip", byteCount: creating ? 8192 : 100)
+        let id = try addedID(await engine.add([file.url]))
+        try FileManager.default.removeItem(at: file.url)
+        if creating || scenario == "small" { transport.enableResumable() }
+        var changed = facts
+        if scenario == "revoked" { changed.pairingRefused = true }
+        else { changed.syncPaused = true }
+        let held = changed
+        if creating {
+            if lost {
+                transport.answerCommit(.uploadNotFound)
+                transport.setOnCommitEnter { [weak transport] in transport?.answerCreate(.unsupported) }
+            } else {
+                transport.answerCreate(.unsupported)
+            }
+            transport.beforeUnsupportedCreate = { [weak engine] in
+                if lost {
+                    let item = ImportCustodyStore(root: root, fsync: { _ in }).item(id)
+                    #expect(item?.uploadID != nil)
+                    #expect(item?.uploadOffset == 8192)
+                }
+                _ = await engine?.snapshot(held)
+            }
+        } else if scenario != "uninterrupted" {
+            transport.beforeProbeReply = { [weak engine] in _ = await engine?.snapshot(held) }
+        }
+        if scenario != "uninterrupted" {
+            let waiting = await engine.tick(facts)
+            #expect(waiting.rows.map(\.kind) == [.waiting])
+            #expect(transport.calls == 0)
+            let item = try #require(ImportCustodyStore(root: root, fsync: { _ in }).item(id))
+            #expect(try Data(contentsOf: item.payloadURL) == file.data)
+            #expect(item.uploadID == nil && item.uploadOffset == nil)
+            if creating { #expect(item.sha256 == file.sha256) }
+        }
+        let done = await engine.tick(facts)
+        #expect(done.deliveredToCurrentJournal && done.rows.isEmpty)
+        _ = await engine.tick(facts)
+        #expect(transport.createCalls.count == (lost ? 2 : creating ? 1 : 0))
+        #expect(transport.commitCalls.count == (lost ? 1 : 0))
+        #expect(transport.saveCalls == [id])
+        #expect(transport.startCalls.count == 1)
+        #expect(!FileManager.default.fileExists(atPath: root.appendingPathComponent(id).path))
+    }
+
+    @Test(arguments: ["stale", "sleep", "item", "task"])
+    func wholeFileChecksAfterAddressLookup(_ scenario: String) async throws {
+        let dir = try tempDir(scenario)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = ImportCustodyStore(root: dir, fsync: { _ in })
+        let id = try #require(store.begin())
+        try Data([42]).write(to: store.stagingPayloadURL(id))
+        try #require(store.publish(id, displayName: "note.txt", mime: "text/plain", size: 1))
+        let transport = FakeImportTransport()
+        let resolved = OSAllocatedUnfairLock(initialState: false)
+        let run = await Task {
+            await deliverImports(
+                transport: transport, store: store, serverURL: "http://127.0.0.1:1",
+                resolveServerURL: {
+                    if !transport.probeCalls.isEmpty { resolved.withLock { $0 = true } }
+                    return nil
+                },
+                instance: "journal-a", journalVersion: "2.0.75", gate: .supported,
+                stillCurrent: {
+                    guard resolved.withLock({ $0 }) else { return true }
+                    if scenario == "task" { withUnsafeCurrentTask { $0?.cancel() } }
+                    return scenario != "stale"
+                },
+                isSleeping: { scenario == "sleep" && resolved.withLock { $0 } },
+                isCancelledForItem: { _ in scenario == "item" && resolved.withLock { $0 } },
+                now: { Date() }
+            )
+        }.value
+        #expect(resolved.withLock { $0 })
+        #expect(run == (scenario == "stale" ? .pairingLeft : scenario == "item" ? .clean : .pausedForSleep))
+        #expect(transport.calls == 0)
+        #expect(!store.isInFlight(id))
+        #expect(store.eligible(instance: "journal-a", journalVersion: "2.0.75", now: Date()).map(\.id) == [id])
+    }
 
     @Test func aSaveThenStartDeliversAndRemovesTheCopy() async throws {
         let dir = try tempDir("deliver")

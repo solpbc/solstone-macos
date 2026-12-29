@@ -262,6 +262,15 @@ actor ImportEngine {
         return latest.serverURL
     }
 
+    private func canSave(to url: String, instance: String, live: ImportFacts?) -> Bool {
+        guard !url.isEmpty, let open = pairingGateOpen(latest),
+              open.instance == instance, open.serverURL == url else { return false }
+        // The source can change while its refresh is still resolving the address.
+        guard var live else { return true }
+        live.serverURL = url
+        return pairingGateOpen(live)?.instance == instance
+    }
+
     private var isSleeping: Bool { sleeping }
 
     private func isCancelledForItem(_ id: String) -> Bool {
@@ -280,7 +289,11 @@ actor ImportEngine {
     }
 
     /// Runs one delivery pass when the gate is open and none is running.
-    func tick(_ facts: ImportFacts, serverURLResolved: Bool = true) async -> ImportSnapshot {
+    func tick(
+        _ facts: ImportFacts,
+        serverURLResolved: Bool = true,
+        liveFacts: (@MainActor @Sendable () -> ImportFacts)? = nil
+    ) async -> ImportSnapshot {
         ensureStarted()
         noteFacts(facts, preserveServerURLIfNil: !serverURLResolved)
         guard !running, !store.unreadable, let open = gateOpen(facts) else { return snapshot(facts, serverURLResolved: serverURLResolved) }
@@ -322,6 +335,10 @@ actor ImportEngine {
                 journalVersion: open.version,
                 gate: .supported,
                 stillCurrent: stillCurrent,
+                canSave: { [weak self] url in
+                    let live = await liveFacts?()
+                    return await self?.canSave(to: url, instance: open.instance, live: live) ?? false
+                },
                 isSleeping: isSleepingCheck,
                 isCancelledForItem: isCancelledCheck,
                 cachedCapabilities: readCaps,

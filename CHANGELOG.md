@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- if you paused sync just as the solstone app on your mac was getting a file ready for import, the file could still start syncing. it now waits until you resume sync.
 - if you start a new export while the first save dialog is still open, the solstone app on your mac now ignores your choice in the older dialog.
 - when the settings or setup window is open at night, the night-sky background now uses less CPU when it updates each minute.
 - the solstone app no longer keeps checking browser access in System Settings while its settings window is closed, the solstone extension isn't connected, and no feature that needs it is on.
