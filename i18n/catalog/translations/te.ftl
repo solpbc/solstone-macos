@@ -4046,3 +4046,28 @@ macos.settingsview.thisneedsopenssystemsettings = దీనికి { $value0 }
 macos.settingsview.turningthisonneedsopenssystemsettings = దీన్ని ఆన్ చేయడానికి { $value0 } అనుమతి అవసరం, ఈ బ్రౌజర్‌లకు ఇంకా అనుమతి లేకపోతే System Settings తెరుచుకుంటుంది. ఈ బ్రౌజర్‌ల విండో టైటిళ్లను చదవడానికి, ఆ యాక్సెస్ పనిచేస్తోందని తనిఖీ చేయడానికి solstone దీన్ని వాడుతుంది. దీన్ని అనుమతించడం వల్ల, మీరు స్క్రీన్ కార్యకలాపం కింద ఆఫ్ చేస్తే తప్ప, బ్రౌజర్ చిరునామాలను స్క్రీన్ కార్యకలాపం మీ జర్నల్‌కు చేర్చగలదు.
 
 macos.settingsview.waitingforbrowsersinsystemsettings = { $value0 } కోసం వేచి ఉంది. System Settings లో ఈ బ్రౌజర్‌ల కోసం solstone ను అనుమతించండి. అప్పటి వరకు, Safari, Chrome, Edge, Brave లోని ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి.
+
+macos.folders.software.confirmaction = వాటిని తీసుకురండి
+
+macos.folders.software.confirmbody = వాటిలో మీరు ఎంచుకున్న రకాలకు, పరిధికి సరిపోయేవి ఏవైనా మీ జర్నల్‌లోకి వెళ్తాయి. అవి వేల కొద్దీ ఫైళ్లు కావచ్చు; తర్వాత దీన్ని ఆఫ్ చేసినా అవి అక్కడే ఉంటాయి.
+
+macos.folders.software.confirmtitle = సాఫ్ట్‌వేర్ ప్యాకేజీలను తీసుకురావాలా?
+
+macos.folders.software.heading = సాఫ్ట్‌వేర్ ప్యాకేజీలు
+
+macos.folders.software.leftout = మినహాయించిన సాఫ్ట్‌వేర్ ప్యాకేజీలు
+
+macos.folders.software.offnote = టూల్‌కిట్‌లు, కోడ్ లైబ్రరీలు, బిల్డ్ అవుట్‌పుట్ సాధారణంగా మీ సొంత పని కాదు, కాబట్టి మీరు దీన్ని ఆన్ చేసే వరకు అవి బయటే ఉంటాయి.
+
+macos.folders.software.onnote = టూల్‌కిట్‌లు, కోడ్ లైబ్రరీలు, బిల్డ్ అవుట్‌పుట్ కూడా వస్తాయి, కానీ మీరు ఎంచుకున్న రకాలకు, పరిధికి సరిపోయేవి మాత్రమే.
+
+macos.folders.software.showall = అన్నీ చూపండి ({ $count })
+
+macos.folders.software.staysnote = ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అక్కడే ఉంటుంది.
+
+macos.folders.software.toggle = సాఫ్ట్‌వేర్ ప్యాకేజీలను తీసుకురండి
+
+macos.screenshot.tileprogress = { $count ->
+    [one] { $total } స్క్రీన్‌షాట్‌లో { $done } పూర్తి
+   *[other] { $total } స్క్రీన్‌షాట్‌లలో { $done } పూర్తి
+}

@@ -4028,3 +4028,28 @@ macos.settingsview.thisneedsopenssystemsettings = dafür wird { $value0 } benöt
 macos.settingsview.turningthisonneedsopenssystemsettings = zum Einschalten wird { $value0 } benötigt, und die Systemeinstellungen öffnen sich, falls diese Browser noch nicht erlaubt sind. solstone nutzt es, um die Fenstertitel dieser Browser zu lesen und zu prüfen, dass der Zugriff funktioniert. wenn du es erlaubst, kann Bildschirmaktivität auch Browseradressen zu deinem Journal hinzufügen, sofern du das nicht unter Bildschirmaktivität ausschaltest.
 
 macos.settingsview.waitingforbrowsersinsystemsettings = wartet auf { $value0 }. erlaube solstone für diese Browser in den Systemeinstellungen. bis dahin erreichen private Fenster in Safari, Chrome, Edge und Brave dein Journal.
+
+macos.folders.software.confirmaction = übernehmen
+
+macos.folders.software.confirmbody = alles darin, was den gewählten Typen und dem Zeitraum entspricht, wird in dein Journal übernommen. das können tausende Dateien sein, und sie bleiben dort, wenn du das später ausschaltest.
+
+macos.folders.software.confirmtitle = Softwarepakete übernehmen?
+
+macos.folders.software.heading = Softwarepakete
+
+macos.folders.software.leftout = ausgelassene Softwarepakete
+
+macos.folders.software.offnote = Toolkits, Code-Bibliotheken und Build-Ausgaben sind meist nicht deine eigene Arbeit und bleiben daher ausgelassen, sofern du das nicht einschaltest.
+
+macos.folders.software.onnote = Toolkits, Code-Bibliotheken und Build-Ausgaben werden ebenfalls übernommen, aber nur, was den gewählten Typen und dem Zeitraum entspricht.
+
+macos.folders.software.showall = alle { $count } anzeigen
+
+macos.folders.software.staysnote = was schon in deinem Journal ist, bleibt dort.
+
+macos.folders.software.toggle = Softwarepakete übernehmen
+
+macos.screenshot.tileprogress = { $count ->
+    [one] { $done } von { $total } fertig
+   *[other] { $done } von { $total } fertig
+}

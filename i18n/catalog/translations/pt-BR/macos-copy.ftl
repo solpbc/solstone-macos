@@ -2255,3 +2255,23 @@ macos.desktopshellmodel.goodlateafternoon = boa tarde
 macos.copy.errorsavesourceretrying = não foi possível salvar sua última alteração em { $source }. o app solstone vai continuar tentando automaticamente.
 
 macos.settings.ifbrowsersareallowedinsystemsettings = se estes navegadores já estiverem permitidos nos Ajustes do Sistema e reabrir não ajudar, remova o solstone dessa lista e depois desative e ative esta opção de novo.
+
+macos.folders.software.confirmaction = importá-los
+
+macos.folders.software.confirmbody = tudo o que estiver dentro deles e corresponder aos tipos e ao intervalo que você escolheu vai para o seu diário. podem ser milhares de arquivos, e eles continuam lá se você desativar isto depois.
+
+macos.folders.software.confirmtitle = importar pacotes de software?
+
+macos.folders.software.heading = pacotes de software
+
+macos.folders.software.leftout = pacotes de software deixados de fora
+
+macos.folders.software.offnote = kits de ferramentas, bibliotecas de código e saída de compilação geralmente não são trabalho seu, então ficam de fora, a menos que você ative isto.
+
+macos.folders.software.onnote = kits de ferramentas, bibliotecas de código e saída de compilação também entram, mas só o que corresponde aos tipos e ao intervalo que você escolheu.
+
+macos.folders.software.showall = mostrar todos os { $count }
+
+macos.folders.software.staysnote = o que já está no seu diário continua lá.
+
+macos.folders.software.toggle = importar pacotes de software

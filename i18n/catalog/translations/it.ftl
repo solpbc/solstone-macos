@@ -4178,3 +4178,29 @@ macos.settingsview.thisneedsopenssystemsettings = serve { $value0 }. solstone lo
 macos.settingsview.turningthisonneedsopenssystemsettings = attivando questa opzione serve { $value0 } e si apre Impostazioni di Sistema se questi browser non sono ancora consentiti. solstone lo usa per leggere i titoli delle finestre di questi browser e per controllare che l'accesso funzioni. consentendolo, anche l'attività può aggiungere gli indirizzi del browser al tuo diario, a meno che tu non disattivi questa opzione in attività.
 
 macos.settingsview.waitingforbrowsersinsystemsettings = in attesa di { $value0 }. consenti solstone per questi browser in Impostazioni di Sistema. fino ad allora, le finestre private di Safari, Chrome, Edge e Brave arrivano nel tuo diario.
+
+macos.folders.software.confirmaction = importali
+
+macos.folders.software.confirmbody = tutto ciò che contengono e che corrisponde ai tipi e all'intervallo che hai scelto andrà nel tuo diario. possono essere migliaia di file e resteranno lì se in seguito disattivi questa opzione.
+
+macos.folders.software.confirmtitle = importare i pacchetti software?
+
+macos.folders.software.heading = pacchetti software
+
+macos.folders.software.leftout = pacchetti software esclusi
+
+macos.folders.software.offnote = toolkit, librerie di codice e output di compilazione di solito non sono un tuo lavoro, quindi restano esclusi a meno che tu non attivi questa opzione.
+
+macos.folders.software.onnote = arrivano anche toolkit, librerie di codice e output di compilazione, ma solo ciò che corrisponde ai tipi e all'intervallo che hai scelto.
+
+macos.folders.software.showall = mostra tutti ({ $count })
+
+macos.folders.software.staysnote = quello che è già nel tuo diario resta.
+
+macos.folders.software.toggle = importa pacchetti software
+
+macos.screenshot.tileprogress = { $count ->
+    [one] { $done } su { $total } completato
+    [many] { $done } su { $total } completati
+   *[other] { $done } su { $total } completati
+}

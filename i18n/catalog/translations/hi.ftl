@@ -4011,3 +4011,28 @@ macos.settingsview.thisneedsopenssystemsettings = इसके लिए { $valu
 macos.settingsview.turningthisonneedsopenssystemsettings = इसे चालू करने के लिए { $value0 } की ज़रूरत है और अगर इन ब्राउज़रों को अभी अनुमति नहीं मिली है, तो सिस्टम सेटिंग्ज़ खुलती है। solstone इससे इन ब्राउज़रों के विंडो शीर्षक पढ़ता है और जाँचता है कि पहुँच काम करती है। इसकी अनुमति देने से स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ सकती है, जब तक उसे स्क्रीन गतिविधि में बंद न करें।
 
 macos.settingsview.waitingforbrowsersinsystemsettings = { $value0 } की प्रतीक्षा है। सिस्टम सेटिंग्ज़ में इन ब्राउज़रों के लिए solstone को अनुमति दें। तब तक Safari, Chrome, Edge और Brave की निजी विंडो आपके जर्नल तक पहुँचती हैं।
+
+macos.folders.software.confirmaction = इन्हें जोड़ें
+
+macos.folders.software.confirmbody = इनके अंदर जो कुछ भी आपके चुने हुए प्रकार और दायरे से मेल खाता है, वह आपके जर्नल में जाएगा। ये हज़ारों फ़ाइलें हो सकती हैं, और बाद में इसे बंद करने पर भी वे वहीं रहती हैं।
+
+macos.folders.software.confirmtitle = सॉफ़्टवेयर पैकेज जोड़ें?
+
+macos.folders.software.heading = सॉफ़्टवेयर पैकेज
+
+macos.folders.software.leftout = शामिल न किए गए सॉफ़्टवेयर पैकेज
+
+macos.folders.software.offnote = टूलकिट, कोड लाइब्रेरी और बिल्ड आउटपुट आमतौर पर आपका अपना काम नहीं होते, इसलिए जब तक आप इसे चालू न करें, ये शामिल नहीं रहते।
+
+macos.folders.software.onnote = टूलकिट, कोड लाइब्रेरी और बिल्ड आउटपुट भी आते हैं, लेकिन सिर्फ़ वही जो आपके चुने हुए प्रकार और दायरे से मेल खाता है।
+
+macos.folders.software.showall = सभी { $count } दिखाएँ
+
+macos.folders.software.staysnote = आपके जर्नल में पहले से मौजूद डेटा वहीं रहता है।
+
+macos.folders.software.toggle = सॉफ़्टवेयर पैकेज जोड़ें
+
+macos.screenshot.tileprogress = { $count ->
+    [one] पूरे हुए: { $total } में से { $done }
+   *[other] पूरे हुए: { $total } में से { $done }
+}

@@ -2132,3 +2132,7 @@ macos.settingsview.thisneedsopenssystemsettings = opsi ini memerlukan { $value0 
 macos.settingsview.turningthisonneedsopenssystemsettings = mengaktifkan opsi ini memerlukan { $value0 } dan membuka Pengaturan Sistem jika browser ini belum diizinkan. solstone menggunakannya untuk membaca judul jendela browser ini dan memeriksa apakah akses tersebut berfungsi. mengizinkannya juga memungkinkan aktivitas layar menambahkan alamat browser ke jurnal Anda, kecuali Anda menonaktifkannya di bawah aktivitas layar.
 
 macos.settingsview.waitingforbrowsersinsystemsettings = menunggu { $value0 }. izinkan solstone untuk browser ini di Pengaturan Sistem. hingga saat itu, jendela pribadi di Safari, Chrome, Edge, dan Brave masuk ke jurnal Anda.
+
+macos.screenshot.tileprogress = { $count ->
+   *[other] { $done } dari { $total } selesai
+}

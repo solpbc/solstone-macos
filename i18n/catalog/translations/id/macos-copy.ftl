@@ -2107,3 +2107,23 @@ macos.desktopshellmodel.goodlateafternoon = selamat sore
 macos.copy.errorsavesourceretrying = tidak dapat menyimpan perubahan terakhir Anda pada { $source }. aplikasi solstone akan terus mencoba secara otomatis.
 
 macos.settings.ifbrowsersareallowedinsystemsettings = jika browser ini sudah diizinkan di Pengaturan Sistem dan membukanya kembali tidak membantu, keluarkan solstone dari daftar tersebut, kemudian nonaktifkan lalu aktifkan lagi opsi ini.
+
+macos.folders.software.confirmaction = masukkan paket tersebut
+
+macos.folders.software.confirmbody = apa pun di dalamnya yang cocok dengan jenis dan rentang pilihan Anda akan masuk ke jurnal Anda. jumlahnya dapat mencapai ribuan file, dan file tersebut tetap ada di sana jika Anda menonaktifkan opsi ini nanti.
+
+macos.folders.software.confirmtitle = masukkan paket perangkat lunak?
+
+macos.folders.software.heading = paket perangkat lunak
+
+macos.folders.software.leftout = paket perangkat lunak yang tidak disertakan
+
+macos.folders.software.offnote = toolkit, pustaka kode, dan hasil build biasanya bukan hasil kerja Anda sendiri, jadi semuanya tidak disertakan kecuali Anda mengaktifkan opsi ini.
+
+macos.folders.software.onnote = toolkit, pustaka kode, dan hasil build juga masuk, tetapi hanya yang cocok dengan jenis dan rentang pilihan Anda.
+
+macos.folders.software.showall = tampilkan semua ({ $count })
+
+macos.folders.software.staysnote = yang sudah ada di jurnal Anda tetap ada.
+
+macos.folders.software.toggle = masukkan paket perangkat lunak

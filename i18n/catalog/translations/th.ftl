@@ -3852,3 +3852,27 @@ macos.settingsview.thisneedsopenssystemsettings = ตัวเลือกนี
 macos.settingsview.turningthisonneedsopenssystemsettings = การเปิดตัวเลือกนี้ต้องใช้ { $value0 } และจะเปิดการตั้งค่าระบบหากยังไม่ได้อนุญาตเบราว์เซอร์เหล่านี้ solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างของเบราว์เซอร์เหล่านี้และตรวจสอบว่าเข้าถึงได้ การอนุญาตยังทำให้กิจกรรมบนหน้าจอเพิ่มที่อยู่เบราว์เซอร์เข้า journal ของคุณได้ เว้นแต่คุณจะปิดไว้ใน "กิจกรรมบนหน้าจอ"
 
 macos.settingsview.waitingforbrowsersinsystemsettings = กำลังรอ { $value0 } อยู่ ให้อนุญาต solstone สำหรับเบราว์เซอร์เหล่านี้ในการตั้งค่าระบบ ระหว่างนี้ หน้าต่างส่วนตัวใน Safari, Chrome, Edge และ Brave จะส่งถึง journal ของคุณ
+
+macos.folders.software.confirmaction = นำเข้าแพ็กเกจเหล่านี้
+
+macos.folders.software.confirmbody = ไฟล์ใดก็ตามข้างในที่ตรงกับประเภทไฟล์และช่วงเวลาที่คุณเลือกจะเข้า journal ของคุณ ซึ่งอาจมีหลายพันไฟล์ และไฟล์เหล่านั้นจะยังอยู่หากคุณปิดตัวเลือกนี้ภายหลัง
+
+macos.folders.software.confirmtitle = นำเข้าแพ็กเกจซอฟต์แวร์ไหม?
+
+macos.folders.software.heading = แพ็กเกจซอฟต์แวร์
+
+macos.folders.software.leftout = แพ็กเกจซอฟต์แวร์ที่เว้นไว้
+
+macos.folders.software.offnote = ชุดเครื่องมือ ไลบรารีโค้ด และผลลัพธ์จากการบิลด์มักไม่ใช่งานของคุณเอง จึงจะเว้นไว้หากคุณไม่เปิดตัวเลือกนี้
+
+macos.folders.software.onnote = ชุดเครื่องมือ ไลบรารีโค้ด และผลลัพธ์จากการบิลด์จะเข้ามาด้วย แต่เฉพาะที่ตรงกับประเภทไฟล์และช่วงเวลาที่คุณเลือก
+
+macos.folders.software.showall = แสดงทั้งหมด { $count } รายการ
+
+macos.folders.software.staysnote = สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่
+
+macos.folders.software.toggle = นำเข้าแพ็กเกจซอฟต์แวร์
+
+macos.screenshot.tileprogress = { $count ->
+   *[other] เสร็จแล้ว { $done } จาก { $total } ภาพ
+}

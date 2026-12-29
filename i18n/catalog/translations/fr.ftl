@@ -4176,3 +4176,29 @@ macos.settingsview.thisneedsopenssystemsettings = cette option requiert { $value
 macos.settingsview.turningthisonneedsopenssystemsettings = activer cette option requiert { $value0 } et ouvre Réglages Système si ces navigateurs ne sont pas encore autorisés. solstone s’en sert pour lire les titres des fenêtres de ces navigateurs et pour vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité.
 
 macos.settingsview.waitingforbrowsersinsystemsettings = en attente de { $value0 }. autorise solstone pour ces navigateurs dans Réglages Système. jusque-là, les fenêtres privées dans Safari, Chrome, Edge et Brave parviennent à ton journal.
+
+macos.folders.software.confirmaction = les importer
+
+macos.folders.software.confirmbody = tout ce qu’ils contiennent et qui correspond aux types et à la période que tu as choisis ira dans ton journal. cela peut représenter des milliers de fichiers, et ils y restent si tu désactives cette option plus tard.
+
+macos.folders.software.confirmtitle = importer les paquets logiciels ?
+
+macos.folders.software.heading = paquets logiciels
+
+macos.folders.software.leftout = paquets logiciels exclus
+
+macos.folders.software.offnote = les kits de développement, les bibliothèques de code et les fichiers générés par la compilation ne sont généralement pas ton propre travail ; ils restent donc exclus sauf si tu actives cette option.
+
+macos.folders.software.onnote = les kits de développement, les bibliothèques de code et les fichiers générés par la compilation sont aussi importés, mais uniquement ce qui correspond aux types et à la période que tu as choisis.
+
+macos.folders.software.showall = tout afficher ({ $count })
+
+macos.folders.software.staysnote = ce qui est déjà dans ton journal y reste.
+
+macos.folders.software.toggle = importer les paquets logiciels
+
+macos.screenshot.tileprogress = { $count ->
+    [one] { $done } sur { $total } terminée
+    [many] { $done } sur { $total } terminées
+   *[other] { $done } sur { $total } terminées
+}

@@ -3852,3 +3852,27 @@ macos.settingsview.thisneedsopenssystemsettings = 这需要“{ $value0 }”权�
 macos.settingsview.turningthisonneedsopenssystemsettings = 打开此项需要“{ $value0 }”权限，且在这些浏览器尚未获得允许时会打开“系统设置”。solstone 用它读取这些浏览器的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。
 
 macos.settingsview.waitingforbrowsersinsystemsettings = 正在等待“{ $value0 }”权限。在“系统设置”中为这些浏览器允许 solstone。在此之前，Safari、Chrome、Edge 和 Brave 中的隐私窗口会进入你的 journal。
+
+macos.folders.software.confirmaction = 导入它们
+
+macos.folders.software.confirmbody = 其中符合你选择的种类和范围的内容都会进入你的 journal。这可能包含数千个文件。如果之后关闭此项，这些文件仍会留在你的 journal 里。
+
+macos.folders.software.confirmtitle = 导入软件包？
+
+macos.folders.software.heading = 软件包
+
+macos.folders.software.leftout = 已排除的软件包
+
+macos.folders.software.offnote = 工具包、代码库和构建输出通常不是你自己的作品，除非打开此项，否则不会导入。
+
+macos.folders.software.onnote = 工具包、代码库和构建输出也会导入，但只限于符合你选择的种类和范围的内容。
+
+macos.folders.software.showall = 显示全部 { $count } 个
+
+macos.folders.software.staysnote = 已经在你的 journal 里的内容会留着。
+
+macos.folders.software.toggle = 导入软件包
+
+macos.screenshot.tileprogress = { $count ->
+    *[other] 已完成 { $done }/{ $total }
+}
