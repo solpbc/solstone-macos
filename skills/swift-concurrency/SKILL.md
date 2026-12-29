@@ -20,7 +20,7 @@ Packages: `SolstoneCapture` (executable), `SolstoneCaptureCore` (library). macOS
 
 ### actor — sequential background work
 
-`RemixQueue` is the sole `actor`. Serializes CPU-heavy remix jobs via internal task queue. Its `RemixJob` is a `Sendable` struct (all value types). Use `actor` for sequential async state from multiple callers — not for UI state (`@MainActor`) or synchronous hot paths (`NSLock`).
+`RemixQueue` serializes CPU-heavy remix jobs via internal task queue. Use `actor` for sequential async state from multiple callers — not for UI state (`@MainActor`) or synchronous hot paths (`NSLock`).
 
 ### @unchecked Sendable — framework callback bridging
 
