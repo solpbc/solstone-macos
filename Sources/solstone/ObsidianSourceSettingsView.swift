@@ -100,7 +100,7 @@ struct ObsidianSourceSettingsView: View {
 
             if let lastChecked = source.snapshot.lastCheckedMs {
                 let date = Date(timeIntervalSince1970: TimeInterval(lastChecked) / 1000)
-                Text(UICopy.Obsidian.lastChecked(date.formatted(date: .omitted, time: .shortened)))
+                Text(UICopy.Obsidian.lastChecked(date.formatted(date: .omitted, time: .shortened).latinDigits))
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier(AXID.Settings.Sources.obsidianLastChecked)
             }
@@ -167,7 +167,7 @@ struct ObsidianSourceSettingsView: View {
     private func lastSyncedDate(_ value: String?) -> String? {
         guard let value else { return nil }
         guard let date = try? Date(value, strategy: .iso8601) else { return nil }
-        return date.formatted(date: .abbreviated, time: .omitted)
+        return date.formatted(date: .abbreviated, time: .omitted).latinDigits
     }
 
     private func chooseFolder() {

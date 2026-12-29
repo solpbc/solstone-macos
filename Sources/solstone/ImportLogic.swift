@@ -6,6 +6,7 @@ import CryptoKit
 import Darwin
 import Foundation
 import ImportArchiveBridge
+import SolstoneCore
 import UniformTypeIdentifiers
 
 // Import: the owner picks or drops a file, a copy is kept on this Mac, and it goes into the
@@ -287,7 +288,7 @@ func finderNameOfHomeFolder(_ path: String) -> String? {
 
 /// A size's number, with the decimal mark of the language on screen.
 func sizeNumber(_ value: Double, places: Int) -> String {
-    String(format: "%.\(places)f", locale: Locale(identifier: MacStrings.language), value)
+    String(format: "%.\(places)f", locale: Locale(identifier: MacStrings.language), value).latinDigits
 }
 
 /// Formats byte sizes on the same binary scale as the journal's live transfer strip (`0 B`, `4.0 MB`, `4.0 GB`).

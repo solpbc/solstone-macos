@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import SolstoneCore
 
 /// Owner-visible copy for the folders source, backed by `i18n/catalog/source/en-US.ftl`.
 enum FolderSourceCopy {
@@ -287,6 +288,6 @@ enum FolderSourceCopy {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal
         formatter.usesGroupingSeparator = true
-        return formatter.string(from: NSNumber(value: value)) ?? String(value)
+        return formatter.string(from: NSNumber(value: value))?.latinDigits ?? String(value)
     }
 }

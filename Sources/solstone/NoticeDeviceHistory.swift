@@ -5,6 +5,7 @@ import Darwin
 import Foundation
 import Observation
 import os
+import SolstoneCore
 
 enum DeviceHistoryPairingState: Equatable, Sendable {
     case verified(String)
@@ -86,7 +87,7 @@ struct PendingDeviceNotice: Codable, Equatable, Sendable, Identifiable {
                 calendar: locale.calendar,
                 timeZone: timeZone
             )
-        )
+        ).latinDigits
     }
 
     var isValid: Bool {

@@ -5,6 +5,7 @@ import AppKit
 import Foundation
 import JournalMarkKit
 import SetupChrome
+import SolstoneCore
 import SwiftUI
 
 let defaultImportDiscoveryTransferLimitBytes: Int64 = 4 * 1024 * 1024 * 1024
@@ -521,7 +522,7 @@ enum ImportDiscoveryLogic {
     }
 
     static func formatDate(_ epochSecs: Int64) -> String {
-        Date(timeIntervalSince1970: TimeInterval(epochSecs)).formatted(date: .abbreviated, time: .omitted)
+        Date(timeIntervalSince1970: TimeInterval(epochSecs)).formatted(date: .abbreviated, time: .omitted).latinDigits
     }
 
     static func formatRelative(_ epochSecs: Int64, now: Date = Date()) -> String {

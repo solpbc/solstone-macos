@@ -21,7 +21,7 @@ struct GlowSettings: View {
     private var orangeInk: Color { GlowPalette.orangeInk(dark: dark) }
     private var danger: Color { GlowPalette.danger(dark: dark) }
     private var sensitivityLabel: String {
-        controller.sensitivity.formatted(.number.precision(.fractionLength(0...1))) + "×"
+        controller.sensitivity.formatted(.number.precision(.fractionLength(0...1))).latinDigits + "×"
     }
 
     var body: some View {

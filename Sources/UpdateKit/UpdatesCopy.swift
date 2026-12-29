@@ -1,5 +1,6 @@
 import Foundation
 import os
+import SolstoneCore
 
 public struct UpdatesCopyProvider: Sendable {
     public let appDisplayName: String
@@ -164,7 +165,7 @@ public struct UpdatesCopy: Sendable {
                 state.formatter = created
                 formatter = created
             }
-            return formatter.localizedString(for: checkedAt, relativeTo: now)
+            return formatter.localizedString(for: checkedAt, relativeTo: now).latinDigits
         }
     }
 
@@ -286,8 +287,8 @@ public struct UpdatesCopy: Sendable {
 
     public func byteProgress(receivedBytes: UInt64, totalBytes: UInt64?) -> String {
         let (received, total) = Self.byteProgressFormatterLock.withLock { box -> (String, String?) in
-            let r = box.formatter.string(fromByteCount: Int64(receivedBytes))
-            let t = totalBytes.map { box.formatter.string(fromByteCount: Int64($0)) }
+            let r = box.formatter.string(fromByteCount: Int64(receivedBytes)).latinDigits
+            let t = totalBytes.map { box.formatter.string(fromByteCount: Int64($0)).latinDigits }
             return (r, t)
         }
         guard let total else {

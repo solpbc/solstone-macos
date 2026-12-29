@@ -4,6 +4,7 @@
 import CoreGraphics
 import Foundation
 import os
+import SolstoneCore
 import UpdateKit
 
 // The window, the menu bar panel and the native menu all draw the same five sources from
@@ -1385,7 +1386,7 @@ private final class DecimalGroupingFormatterCache: @unchecked Sendable {
             formatters[key] = created
             formatter = created
         }
-        return formatter.string(from: NSNumber(value: value)) ?? String(value)
+        return formatter.string(from: NSNumber(value: value))?.latinDigits ?? String(value)
     }
 }
 
@@ -1432,7 +1433,7 @@ private final class MonthDayFormatterCache: @unchecked Sendable {
             formatters[key] = created
             formatter = created
         }
-        return lowercaseVoiceDate(formatter.string(from: date), locale: locale)
+        return lowercaseVoiceDate(formatter.string(from: date).latinDigits, locale: locale)
     }
 }
 

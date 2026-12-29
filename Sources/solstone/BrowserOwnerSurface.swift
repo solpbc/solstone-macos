@@ -489,7 +489,7 @@ public func formatRelativeBucket(_ bucket: BrowserRelativeTimeBucket) -> String 
     case .date(let d):
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
-        return formatter.string(from: d)
+        return formatter.string(from: d).latinDigits
     }
 }
 

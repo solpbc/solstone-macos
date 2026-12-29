@@ -146,7 +146,8 @@ nonisolated enum MacStrings {
 
     @usableFromInline
     static func number(_ value: Int) -> String {
-        if language == "en-US" { return String(value) }
+        // Burmese is written with 0-9; Foundation would write Myanmar digits.
+        if language == "en-US" || language == "my" { return String(value) }
         return value.formatted(.number.grouping(.never))
     }
 
@@ -158,7 +159,8 @@ nonisolated enum MacStrings {
         let format = bundle.localizedString(forKey: key, value: nil, table: "Mac")
         let language = bundle.preferredLocalizations.first ?? "en-US"
         if language != "en-US" {
-            return String(format: format, locale: Locale(identifier: language), arguments: arguments)
+            let formatLocale = Locale(identifier: language == "my" ? "my-u-nu-latn" : language)
+            return String(format: format, locale: formatLocale, arguments: arguments)
         }
         // Foundation adds bidi marks to RTL %@ arguments even when the template has none.
         // Format neutral markers, then insert the original strings once at fixed ranges.

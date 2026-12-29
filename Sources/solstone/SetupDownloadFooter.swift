@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import SolstoneCore
 import SwiftUI
 
 struct SetupDownloadFooter: View {
@@ -73,9 +74,9 @@ struct SetupDownloadFooter: View {
     }
 
     private func byteText(_ job: SetupDownloadJob) -> String {
-        let done = ByteCountFormatter.string(fromByteCount: Int64(clamping: job.bytesDone), countStyle: .file)
+        let done = ByteCountFormatter.string(fromByteCount: Int64(clamping: job.bytesDone), countStyle: .file).latinDigits
         guard let total = job.bytesTotal, total > 0 else { return done }
-        let totalText = ByteCountFormatter.string(fromByteCount: Int64(clamping: total), countStyle: .file)
+        let totalText = ByteCountFormatter.string(fromByteCount: Int64(clamping: total), countStyle: .file).latinDigits
         return "\(done) / \(totalText)"
     }
 }

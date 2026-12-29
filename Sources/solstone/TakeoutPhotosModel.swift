@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import SolstoneCore
 
 /// Pure state model, wire decoder, guards, and tile rollup for one-time
 /// in-place Google Takeout Photos imports in macOS desktop Import.
@@ -341,7 +342,7 @@ public struct TakeoutPhotosStrings: Sendable {
         formatCount: @escaping @Sendable (_ value: Int) -> String = { value in
             let formatter = NumberFormatter()
             formatter.numberStyle = .decimal
-            return formatter.string(from: NSNumber(value: value)) ?? String(value)
+            return formatter.string(from: NSNumber(value: value))?.latinDigits ?? String(value)
         }
     ) {
         self.resolve = resolve

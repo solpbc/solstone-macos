@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import SolstoneCore
 import SolstonePhotosCore
 
 /// Owner copy for the Mac Photo Library source.
@@ -66,7 +67,7 @@ enum MacPhotosCopy {
         formatter.locale = locale
         formatter.numberStyle = .decimal
         formatter.usesGroupingSeparator = true
-        return formatter.string(from: NSNumber(value: value)) ?? String(value)
+        return formatter.string(from: NSNumber(value: value))?.latinDigits ?? String(value)
     }
 
     static func scanningProgress(checked: Int, total: Int, locale: Locale = .current) -> String {

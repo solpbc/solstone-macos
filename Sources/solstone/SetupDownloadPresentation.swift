@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import SolstoneCore
 
 enum SetupDownloadPresentation {
     struct Row: Equatable {
@@ -41,9 +42,9 @@ enum SetupDownloadPresentation {
 
         switch job.state {
         case .downloading:
-            let done = ByteCountFormatter.string(fromByteCount: Int64(clamping: job.bytesDone), countStyle: .file)
+            let done = ByteCountFormatter.string(fromByteCount: Int64(clamping: job.bytesDone), countStyle: .file).latinDigits
             if let total = job.bytesTotal, total > 0 {
-                let totalStr = ByteCountFormatter.string(fromByteCount: Int64(clamping: total), countStyle: .file)
+                let totalStr = ByteCountFormatter.string(fromByteCount: Int64(clamping: total), countStyle: .file).latinDigits
                 return Row(
                     name: name,
                     detail: MacStrings.macos_setup_of("\(done)", "\(totalStr)"),

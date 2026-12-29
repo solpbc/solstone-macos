@@ -1346,7 +1346,7 @@ struct DesktopImportPage: View {
 
             if let added = row.createdAt, !showProgressBar {
                 HStack {
-                    Text(MacStrings.macos_local_added(added.formatted(date: .abbreviated, time: .shortened)))
+                    Text(MacStrings.macos_local_added(added.formatted(date: .abbreviated, time: .shortened).latinDigits))
                     Text(importFormatBytes(row.byteSize))
                 }
                 .font(.caption)

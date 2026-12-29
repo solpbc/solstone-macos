@@ -574,7 +574,7 @@ private final class UnwrittenSegmentFormatterCache: @unchecked Sendable {
             formatters[key] = created
             formatter = created
         }
-        return lowercaseVoiceDate(formatter.string(from: date), locale: locale)
+        return lowercaseVoiceDate(formatter.string(from: date).latinDigits, locale: locale)
     }
 }
 
