@@ -4819,6 +4819,7 @@ struct SyncServiceTests {
 
         // The ack is not the linked journal's, so the next pass uploads to it before removing.
         await service.sync()
+        await collector.waitForUploadSucceeded(journalFingerprint: fingerprint.value)
         listen.cancel()
         #expect(store.snapshotRequests().filter { $0.url?.path == IngestProtocolV3.uploadPath }.count == 2)
         #expect(collector.uploadSucceededFingerprints.last == fingerprint.value)
@@ -5689,6 +5690,13 @@ private final class ProgressCollector: @unchecked Sendable {
         let deadline = ContinuousClock.now.advanced(by: timeout)
         while ContinuousClock.now < deadline {
             if containsUploadSucceeded { return }
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+    }
+
+    func waitForUploadSucceeded(journalFingerprint: String, timeout: Duration = .seconds(5)) async {
+        let deadline = ContinuousClock.now.advanced(by: timeout)
+        while !uploadSucceededFingerprints.contains(journalFingerprint), ContinuousClock.now < deadline {
             try? await Task.sleep(for: .milliseconds(10))
         }
     }
