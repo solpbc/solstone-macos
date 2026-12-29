@@ -44,7 +44,7 @@ macos.addmore.local.folders = tài liệu, ghi chú, bản chép lời và hình
 
 macos.addmore.local.obsidian = ghi chú markdown từ vault trên máy Mac này
 
-macos.addmore.local.photos = ảnh nhật ký của bạn chọn từ thư viện Ảnh
+macos.addmore.local.photos = ảnh mà nhật ký của bạn chọn từ thư viện Ảnh
 
 macos.addmore.local.screen = nội dung trên màn hình, âm thanh máy tính và hoạt động
 
@@ -128,11 +128,11 @@ macos.capture.notinitialized = trình quản lý tiếp nhận chưa được kh
 
 macos.capture.resume = không tiếp tục được sau { $trigger }: { $error }
 
-macos.capture.resumepausedeadline = hết thời gian tạm dừng
+macos.capture.resumepausedeadline = khi hết thời gian tạm dừng
 
-macos.capture.resumeprotectedvideocleared = video được bảo vệ đã tắt
+macos.capture.resumeprotectedvideocleared = khi video được bảo vệ đã tắt
 
-macos.capture.resumerecovery = khôi phục
+macos.capture.resumerecovery = khi khôi phục
 
 macos.capture.resumeunlock = khi mở khóa
 
@@ -158,7 +158,7 @@ macos.copy.audiosourcemicrophone = một micrô
 
 macos.copy.browsers = trình duyệt · { $brands }
 
-macos.copy.connectednowlastpage = đang kết nối · trang gần nhất { $relative }
+macos.copy.connectednowlastpage = hiện đã kết nối · trang gần nhất { $relative }
 
 macos.copy.connectedto = đã kết nối với { $mark }
 
@@ -202,11 +202,11 @@ macos.copy.journalmarkconfirmaction = xác nhận dấu nhận biết của nh�
 
 macos.copy.journalmarkconfirmedline = đây là nhật ký của bạn
 
-macos.copy.journalmarkconfirmsubtext = nhật ký của bạn hiện cùng dấu nhận biết này trong màn hình mạng. hai dấu cần khớp chính xác.
+macos.copy.journalmarkconfirmsubtext = nhật ký của bạn cũng hiện dấu nhận biết này trong màn hình mạng. hai dấu cần khớp chính xác.
 
 macos.copy.journalmarkheld = đang chờ bạn xác nhận dấu nhận biết của nhật ký
 
-macos.copy.journalmarkheldcaption = không có mục nào đang chờ đi vào nhật ký cho đến khi bạn xác nhận.
+macos.copy.journalmarkheldcaption = những gì đang chờ sẽ không đi vào nhật ký cho đến khi bạn xác nhận.
 
 macos.copy.journalmarkmismatchbody = bật micrô
 
@@ -276,7 +276,7 @@ macos.copy.menubarsourcesoffopensettings2 = cả hai nguồn đang tắt · mở
 
 macos.copy.menubarsyncpaused = đang bật, đã tạm dừng đồng bộ
 
-macos.copy.microphonealwayscallmode = khi đặt thành luôn bật, tai nghe này luôn ở chế độ cuộc gọi nên mọi âm thanh bạn nghe qua tai nghe nghe giống như gọi điện thoại.
+macos.copy.microphonealwayscallmode = khi đặt thành luôn bật, tai nghe này luôn ở chế độ cuộc gọi nên mọi âm thanh qua tai nghe đều nghe như cuộc gọi điện thoại.
 
 macos.copy.microphoneinputschanged = đầu vào của thiết bị âm thanh này đã thay đổi. chọn một đầu vào cho nhật ký của bạn.
 
@@ -366,7 +366,7 @@ macos.copy.settingsdiagnosticslastjournalconnection = kết nối gần nhất v
 
 macos.copy.settingsdiagnosticsnoconnection = chưa có kết nối
 
-macos.copy.settingsdiagnosticsnolinkrefusals = không có mục nào bị từ chối hay dừng sớm
+macos.copy.settingsdiagnosticsnolinkrefusals = không có yêu cầu nào bị từ chối hay kết thúc sớm
 
 macos.copy.settingsdiagnosticsnorecentcodes = chưa có mã trạng thái gần đây
 
@@ -414,7 +414,7 @@ macos.copy.settingsobservationnojournal = đang bật · chưa có nhật ký
 
 macos.copy.settingsobservationnotreaching = đang bật · không kết nối được tới nhật ký của bạn
 
-macos.copy.settingsobservationobserving = đang bật · đang kết nối tới nhật ký của bạn
+macos.copy.settingsobservationobserving = đang bật · kết nối được tới nhật ký của bạn
 
 macos.copy.settingsobservationprotectedvideo = đã tạm dừng vì video được bảo vệ
 
@@ -570,7 +570,7 @@ macos.copy.sourcesbrowserdeliveryfailed = đang giữ trên máy Mac này, hiệ
 
 macos.copy.sourcesbrowserdiscardfailed = chưa bỏ hết được. phần còn lại vẫn ở trên máy Mac này.
 
-macos.copy.sourcesbrowserdraining = trang trình duyệt đang tắt. không nhận thêm gì mới từ trình duyệt; tắt không chặn những gì đang giữ trên máy Mac này.
+macos.copy.sourcesbrowserdraining = trang trình duyệt đang tắt. không nhận thêm gì mới từ trình duyệt; tắt không ngăn những gì đang giữ trên máy Mac này đi vào nhật ký.
 
 macos.copy.sourcesbrowserfull = chỗ chứa trên máy Mac này cho những gì bạn chia sẻ từ trình duyệt đã đầy.
 
@@ -588,17 +588,17 @@ macos.copy.sourcesbrowserneedsextupdate = cần cập nhật tiện ích mở r�
 
 macos.copy.sourcesbrowsernewerextension = tiện ích mở rộng solstone trong trình duyệt cần ứng dụng solstone mới hơn. xem mục cập nhật.
 
-macos.copy.sourcesbrowserpaused = đã tạm dừng cùng phần còn lại của ứng dụng solstone, trừ khi tiện ích mở rộng solstone được đặt tiếp tục chạy. tạm dừng không chặn những gì đã nhận.
+macos.copy.sourcesbrowserpaused = đã tạm dừng cùng phần còn lại của ứng dụng solstone, trừ khi tiện ích mở rộng solstone được đặt tiếp tục chạy. tạm dừng không ngăn những gì đã nhận đi vào nhật ký.
 
 macos.copy.sourcesbrowserregistrationbroken = trình duyệt không tìm thấy ứng dụng solstone trên máy Mac này.
 
-macos.copy.sourcesbrowsersafarioff = đang tắt trong Safari. tìm solstone trong mục tiện ích mở rộng để bật.
+macos.copy.sourcesbrowsersafarioff = đang tắt trong Safari. đánh dấu chọn solstone trong Phần mở rộng để bật.
 
 macos.copy.sourcesbrowsersafarion = đang bật trong Safari
 
 macos.copy.sourcesbrowsersafarisettingsaction = mở cài đặt Safari
 
-macos.copy.sourcesbrowsersafarisettingsfailed = không mở được cài đặt Safari. trong Safari, mở cài đặt rồi chọn tiện ích mở rộng.
+macos.copy.sourcesbrowsersafarisettingsfailed = không mở được cài đặt Safari. trong Safari, mở cài đặt rồi chọn Phần mở rộng.
 
 macos.copy.sourcesbrowsersafariunavailable = không kiểm tra được tiện ích mở rộng solstone trong Safari
 
@@ -618,7 +618,7 @@ macos.copy.sourcesnone2 = cả hai nguồn đang tắt
 
 macos.copy.sourcesnonegranted = những gì bạn bật chưa được cấp quyền
 
-macos.copy.sourcesnonereason = không nhận thêm gì mới cho đến khi bạn bật lại một nguồn. tắt nguồn không chặn những gì đang giữ trên máy Mac này.
+macos.copy.sourcesnonereason = không nhận thêm gì mới cho đến khi bạn bật lại một nguồn. tắt nguồn không ngăn những gì đang giữ trên máy Mac này đi vào nhật ký.
 
 macos.copy.sourcesnonereason2 = không có gì đi vào nhật ký của bạn cho đến khi bạn bật lại một nguồn.
 
@@ -630,7 +630,7 @@ macos.copy.sourcesrestartready = đã cấp quyền. solstone cần khởi độ
 
 macos.copy.sourcesscreendenied = chưa cấp quyền màn hình. micrô vẫn chạy riêng được.
 
-macos.copy.sourcessegmentsexplainer = màn hình và âm thanh bạn bật ở đây đi vào nhật ký theo từng đoạn 5 phút. cho đến khi nhật ký xác nhận đã nhận, các đoạn đó chờ trên máy Mac này. mặc định, bản sao trên máy đã xác nhận sẽ được gỡ.
+macos.copy.sourcessegmentsexplainer = màn hình và âm thanh bạn bật ở đây đi vào nhật ký theo từng đoạn 5 phút. cho đến khi nhật ký xác nhận đã nhận, các đoạn đó chờ trên máy Mac này. mặc định, sau khi xác nhận, bản sao trên máy sẽ được gỡ.
 
 macos.copy.sourcesunavailable = nguồn bạn bật chưa khởi động được
 
@@ -648,7 +648,7 @@ macos.copy.thebrowsersetupcouldntbechanged = không thay đổi được thiết
 
 macos.copy.thesetupcouldntbechecked = không kiểm tra được thiết lập
 
-macos.copy.thismacissetupfora = máy Mac này được thiết lập cho nhật ký tại { $address }, nên liên kết lại cần liên kết ghép nối từ nhật ký đó. lấy từ màn hình mạng của nhật ký rồi dán vào bên dưới.
+macos.copy.thismacissetupfora = máy Mac này được thiết lập cho nhật ký tại { $address }, nên muốn liên kết lại, bạn cần liên kết ghép nối từ nhật ký đó. lấy từ màn hình mạng của nhật ký rồi dán vào bên dưới.
 
 macos.copy.tried = đã thử { $last }
 
@@ -786,7 +786,7 @@ macos.desktopshellmodel.yesterday = hôm qua
 
 macos.desktopshellviews.addmore = thêm nguồn
 
-macos.desktopshellviews.addmoresources = thêm nguồn, nguồn
+macos.desktopshellviews.addmoresources = thêm nguồn
 
 macos.desktopshellviews.alreadyonhome = đang ở trang chính
 
@@ -968,7 +968,7 @@ macos.folders.facetjournalupdate = cập nhật nhật ký của bạn để ch�
 
 macos.folders.facetnone = không có
 
-macos.folders.facetoffline = chưa có khía cạnh khi nhật ký của bạn ngoại tuyến.
+macos.folders.facetoffline = khía cạnh không có sẵn khi nhật ký của bạn ngoại tuyến.
 
 macos.folders.facetunpaired = kết nối nhật ký để chọn khía cạnh.
 
@@ -1142,7 +1142,7 @@ macos.folders.photos.useselection = chọn ảnh cùng nhật ký của bạn
 
 macos.folders.photos.useselectionoff = ảnh đã có vẫn giữ nguyên. bật mục này chỉ áp dụng cho ảnh mới thêm từ giờ trở đi.
 
-macos.folders.photos.useselectionon = ứng dụng solstone đọc chi tiết ảnh để nhật ký của bạn chọn ảnh cần đưa vào trước khi đọc tệp đầy đủ.
+macos.folders.photos.useselectionon = ứng dụng solstone đọc chi tiết ảnh để nhật ký của bạn chọn ảnh cần đưa vào trước khi ứng dụng đọc tệp đầy đủ.
 
 macos.folders.preview = xem trước
 
@@ -1166,7 +1166,7 @@ macos.folders.previewspan = { $count ->
    *[other] { $count } mục · { $start } đến { $end }
 }
 
-macos.folders.previewzero = đã chọn 0 mục có sẵn
+macos.folders.previewzero = đã chọn 0 mục hiện có
 
 macos.folders.refused = ứng dụng solstone không mở được thư mục này. chọn thư mục khác.
 
@@ -1184,7 +1184,7 @@ macos.folders.scopenote = bao gồm cả thư mục con. tệp đang tải xuố
 
 macos.folders.software.confirmaction = đưa vào
 
-macos.folders.software.confirmbody = mọi thứ bên trong sẽ đi vào nhật ký nếu khớp với loại và phạm vi bạn chọn. có thể có hàng nghìn tệp, và các các tệp đó vẫn ở lại nếu bạn tắt mục này sau.
+macos.folders.software.confirmbody = mọi thứ bên trong sẽ đi vào nhật ký nếu khớp với loại và phạm vi bạn chọn. có thể có hàng nghìn tệp, và các tệp đó vẫn ở lại nếu bạn tắt mục này sau.
 
 macos.folders.software.confirmtitle = đưa gói phần mềm vào?
 
@@ -1354,7 +1354,7 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = phiên bản liên k�
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = liên kết này dành cho một nhật ký khác. lấy liên kết mới từ nhật ký bạn muốn.
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = thời gian ghép nối này đã đóng hoặc hết hạn. lấy liên kết mới từ màn hình mạng của nhật ký rồi thử lại.
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = đã hết thời gian ghép nối. lấy liên kết mới từ màn hình mạng của nhật ký rồi thử lại.
 
 macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = nhật ký của bạn không chấp nhận liên kết ghép nối này. lấy liên kết mới từ màn hình mạng của nhật ký rồi thử lại.
 
@@ -1484,7 +1484,7 @@ macos.settings.agentinstructions = chỉ dẫn cho tác nhân
 
 macos.settings.alertsareoffhistorystayshere = cảnh báo đang tắt. lịch sử vẫn ở đây.
 
-macos.settings.alertsfornewnotes = cảnh báo thông báo mới
+macos.settings.alertsfornewnotes = cảnh báo khi có thông báo mới
 
 macos.settings.alreadyallowedreopensolstone = đã cho phép rồi? mở lại solstone
 
@@ -1502,7 +1502,7 @@ macos.settings.browseraddresses = địa chỉ trình duyệt
 
 macos.settings.browseraddressesareunavailable = địa chỉ trình duyệt không có sẵn
 
-macos.settings.checkedonfirefox157settoenglish = đã kiểm tra trên Firefox 157 dùng tiếng Anh; bản cập nhật trình duyệt hoặc ngôn ngữ khác có thể làm đổi tiêu đề, và khi đó cửa sổ riêng tư có thể đi vào nhật ký của bạn. một trang web có thể đặt phần cuối tiêu đề giống cách Firefox đánh dấu cửa sổ riêng tư, khiến cửa sổ Firefox bình thường mở trang đó cũng không được đưa vào. Safari, Chrome, Edge và Brave không hiện chế độ riêng tư trong tiêu đề đó; tùy chọn bên dưới kiểm tra theo cách khác. trình duyệt khác không được khớp nên cửa sổ riêng tư vẫn đi vào nhật ký của bạn. để giữ mọi cửa sổ của một trình duyệt ngoài nhật ký, thêm trình duyệt đó vào danh sách ứng dụng bỏ qua ở trên.
+macos.settings.checkedonfirefox157settoenglish = đã kiểm tra trên Firefox 157 dùng tiếng Anh; bản cập nhật trình duyệt hoặc ngôn ngữ khác có thể làm đổi tiêu đề, và khi đó cửa sổ riêng tư có thể đi vào nhật ký của bạn. một trang web có thể đặt phần cuối tiêu đề giống cách Firefox đánh dấu cửa sổ riêng tư, khiến cửa sổ Firefox bình thường mở trang đó cũng không được đưa vào. Safari, Chrome, Edge và Brave không hiện chế độ riêng tư trong tiêu đề đó; tùy chọn bên dưới kiểm tra theo cách khác. không đối chiếu trình duyệt khác nên cửa sổ riêng tư của các trình duyệt đó vẫn đi vào nhật ký của bạn. để giữ mọi cửa sổ của một trình duyệt ngoài nhật ký, thêm trình duyệt đó vào danh sách ứng dụng bỏ qua ở trên.
 
 macos.settings.chooseanopenapp = chọn ứng dụng đang mở…
 
@@ -1546,7 +1546,7 @@ macos.settings.ifbrowsersareallowedinsystemsettings = nếu những trình duy�
 
 macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = nếu Phản chiếu iPhone đang bật, macOS cũng có thể phản chiếu cảnh báo từ iPhone của bạn.
 
-macos.settings.ifitconnectsagainitcomesback = nếu thiết bị kết nối lại, thiết bị sẽ trở về cài đặt mặc định. để giữ tắt, hãy tắt thay vì gỡ.
+macos.settings.ifitconnectsagainitcomesback = nếu thiết bị kết nối lại, thiết bị sẽ trở về cài đặt mặc định. để thiết bị luôn tắt, hãy tắt thay vì gỡ.
 
 macos.settings.ifsolstoneisoninsystemsettings = nếu solstone đã bật trong Cài đặt hệ thống mà mở lại vẫn không được, gỡ solstone khỏi danh sách đó bằng nút dấu trừ rồi tắt và bật lại tùy chọn này.
 
@@ -1584,7 +1584,7 @@ macos.settings.mubi = mubi
 
 macos.settings.n1minutesegments = đoạn 1 phút
 
-macos.settings.needahandreach = cần hỗ trợ? liên hệ chúng tôi. rất sẵn lòng giúp bạn.
+macos.settings.needahandreach = cần hỗ trợ? hãy liên hệ. rất sẵn lòng giúp bạn.
 
 macos.settings.noappsexcluded = chưa bỏ qua ứng dụng nào
 
@@ -1648,7 +1648,7 @@ macos.settings.privatebrowsing = duyệt web riêng tư
 
 macos.settings.protectedvideo = video được bảo vệ
 
-macos.settings.readsthewindowtitleandmatchesprivate = đọc tiêu đề cửa sổ và khớp cửa sổ riêng tư trong Firefox dùng tiếng Anh. Safari, Chrome, Edge và Brave không hiện chế độ riêng tư trong tiêu đề đó; tùy chọn bên dưới kiểm tra theo cách khác. trình duyệt khác không được khớp nên cửa sổ riêng tư vẫn đi vào nhật ký của bạn. để giữ mọi cửa sổ của một trình duyệt ngoài nhật ký, thêm trình duyệt đó vào danh sách ứng dụng bỏ qua.
+macos.settings.readsthewindowtitleandmatchesprivate = đọc tiêu đề cửa sổ và nhận ra cửa sổ riêng tư trong Firefox dùng tiếng Anh. Safari, Chrome, Edge và Brave không hiện chế độ riêng tư trong tiêu đề đó; tùy chọn bên dưới kiểm tra theo cách khác. không đối chiếu trình duyệt khác nên cửa sổ riêng tư của các trình duyệt đó vẫn đi vào nhật ký của bạn. để giữ mọi cửa sổ của một trình duyệt ngoài nhật ký, thêm trình duyệt đó vào danh sách ứng dụng bỏ qua.
 
 macos.settings.recheckalldaysincludingpreviouslysynced = kiểm tra lại mọi ngày, kể cả những ngày đã đồng bộ trước đó
 
@@ -1730,7 +1730,7 @@ macos.settings.whenonsegmentsyourjournalhasconfirmed = khi bật, các đoạn n
 
 macos.settings.where = nơi lưu
 
-macos.settings.windowsfromtheseappsarealwaysexcluded = cửa sổ từ các ứng dụng này luôn không được đưa vào.
+macos.settings.windowsfromtheseappsarealwaysexcluded = cửa sổ của các ứng dụng này không bao giờ được đưa vào.
 
 macos.settings.windowtitlesareunavailable = tiêu đề cửa sổ không có sẵn
 
@@ -1742,7 +1742,7 @@ macos.settings.youcanrevieworrevoketheseanytime = bạn có thể xem lại ho�
 
 macos.settings.yourjournalisgettingitsownapp = nhật ký của bạn sắp có ứng dụng riêng
 
-macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = hiện chưa kết nối được tới nhật ký của bạn. tùy chọn cảnh báo trên máy bên dưới vẫn đã được lưu.
+macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = hiện chưa kết nối được tới nhật ký của bạn. tùy chọn cảnh báo trên máy bên dưới vẫn được lưu.
 
 macos.settings.yourmemoriesaresentonlytoyour = ký ức của bạn chỉ được gửi tới nhật ký đã cấu hình. không gì khác, không đi đâu khác.
 
@@ -1818,7 +1818,7 @@ macos.statushealthsummary.nothingisreachingyourjournalyet = chưa có gì đi t�
 
 macos.statushealthsummary.paused = đã tạm dừng ·{ $slot0 }{ $value0 }
 
-macos.statushealthsummary.retryingthelastupload = đang thử tải lên lại lần cuối
+macos.statushealthsummary.retryingthelastupload = đang thử lại lượt tải lên gần nhất
 
 macos.statushealthsummary.segmentwaiting.plural = { $count ->
    *[other] { $count } đoạn đang chờ
@@ -1878,7 +1878,7 @@ macos.terminal.reason.replayforbidden = đã dùng rồi
 
 macos.terminal.reason.requestinvalid = yêu cầu không được chấp nhận
 
-macos.terminal.reason.selfreplacement = cùng ghép nối
+macos.terminal.reason.selfreplacement = cùng một ghép nối
 
 macos.terminal.reason.targetconflict = đã thay thế
 
@@ -1958,7 +1958,7 @@ macos.ui.notesprogresscount = { $count ->
    *[other] { $done } / { $count } ghi chú trong nhật ký của bạn
 }
 
-macos.ui.nothingthismachas = không có gì máy Mac này giữ đi tới nhật ký đó qua liên kết này. có thể bạn đã dán nhầm liên kết hoặc có lỗi nào đó. thử lại, hoặc liên hệ chúng tôi để được trợ giúp.
+macos.ui.nothingthismachas = những gì máy Mac này đã giữ chưa hề đi tới nhật ký đó qua liên kết này. có thể bạn đã dán nhầm liên kết hoặc có lỗi nào đó. thử lại, hoặc liên hệ để được trợ giúp.
 
 macos.ui.notonthismaccount = { $count ->
    *[other] { $count } mục chưa có trên máy Mac này
@@ -1992,7 +1992,7 @@ macos.ui.repair = sửa
 
 macos.ui.repaired = đã sửa
 
-macos.ui.screenpausedforwebsites = màn hình đã tạm dừng cho trang web bạn bỏ qua
+macos.ui.screenpausedforwebsites = màn hình đã tạm dừng vì trang web bạn bỏ qua
 
 macos.ui.solstonefortmuxis = solstone cho tmux vẫn đang được cài trên máy Mac này nên phần terminal tạm thời vẫn tắt.
 
@@ -2000,7 +2000,7 @@ macos.ui.solstonefortmuxis2 = solstone cho tmux vẫn đang chạy.
 
 macos.ui.solstoneisalreadyrunning = solstone đang chạy rồi. tìm biểu tượng trên thanh menu.
 
-macos.ui.solstoneistheapp = solstone là ứng dụng trên thanh menu và không có lệnh nào để chạy ở đây.{ $ws }để mở ứng dụng: open -a solstone{ $ws }để dùng lệnh nhật ký, chọn "open admin terminal" trong menu của ứng dụng journal.
+macos.ui.solstoneistheapp = solstone là ứng dụng trên thanh menu và không có lệnh nào để chạy ở đây.{ $ws }để mở ứng dụng: open -a solstone{ $ws }để dùng lệnh nhật ký, chọn "mở terminal quyền quản trị" trong menu của ứng dụng journal.
 
 macos.ui.somenotescouldnt = một số ghi chú chưa vào được nhật ký của bạn. ứng dụng solstone sẽ thử lại vào lần khởi động lại tới.
 
@@ -2042,7 +2042,7 @@ macos.ui.thesolstoneappcouldn = ứng dụng solstone không đọc được th�
 
 macos.ui.thesolstoneapptakes = ứng dụng solstone nhận ghi chú trong một vault trên máy Mac này. tất cả đi vào nhật ký của bạn, rồi từng ghi chú khi bạn sửa. vault của bạn vẫn giữ nguyên.
 
-macos.ui.thesolstoneextensionshows = tiện ích mở rộng solstone hiện cùng các biểu tượng đó trên thanh công cụ trình duyệt, cho những gì bạn chia sẻ từ trình duyệt đó.
+macos.ui.thesolstoneextensionshows = tiện ích mở rộng solstone cũng hiện các biểu tượng đó trên thanh công cụ trình duyệt, cho những gì bạn chia sẻ từ trình duyệt đó.
 
 macos.ui.thesolstoneextensionworks = tiện ích mở rộng solstone chạy trên Chrome, Edge, Firefox và Safari.
 
@@ -2082,7 +2082,7 @@ macos.ui.waitingtosynccount = { $count ->
 
 macos.ui.whatanswered = nơi đã phản hồi
 
-macos.ui.yourcurrentpairingstays = ghép nối hiện tại vẫn được giữ nguyên. không có gì máy Mac này giữ đi tới nhật ký đó qua liên kết này.
+macos.ui.yourcurrentpairingstays = ghép nối hiện tại vẫn được giữ nguyên. những gì máy Mac này đã giữ chưa hề đi tới nhật ký đó qua liên kết này.
 
 macos.ui.yourjournalalreadyhas = nhật ký của bạn đã có một vault tên { $vault } { $from }{ $when }. nếu tiếp tục, thay đổi từ cả hai thiết bị đều đi vào nhật ký của bạn.
 
