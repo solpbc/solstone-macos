@@ -127,25 +127,47 @@ struct WaitingUpdateTests {
         #expect(choice.current == SPUUserUpdateChoice.dismiss.rawValue)
     }
 
-    @Test func installNowDuringTheFeedReadIsTheOwnersAnswer() async throws {
+    private final class Recheck: Sendable {}
+    @TaskLocal private static var recheck: Recheck?
+
+    @Test(arguments: [false, true])
+    func installNowDuringTheFeedReadIsTheOwnersAnswer(deferred: Bool) async throws {
         let gate = LoaderGate()
-        let harness = try makeHarness(feed: try capturedFeed(), gate: gate)
+        let signal = ExclusiveSignal()
+        let harness = try WaitingHarness(feedURL: feedURL, publicKey: publicKey, defaults: isolatedDefaults.defaults,
+                                         feed: capturedFeed(), gate: gate, exclusivity: { signal.value })
         let staged = try appcastItem(version: "2.0.73", build: "125")
         stage(staged, in: harness)
 
         let choices = LockedValue<[Int]>()
         choices.set([])
-        harness.userDriver.showUpdateFound(with: staged, state: try state(.installing, userInitiated: false)) { choice in
-            choices.set((choices.current ?? []) + [choice.rawValue])
+        // The feed task inherits this value and releases it when it has handled the result.
+        weak var pending: Recheck?
+        try Self.$recheck.withValue(Recheck()) {
+            pending = Self.recheck
+            harness.userDriver.showUpdateFound(with: staged, state: try state(.installing, userInitiated: false)) { choice in
+                choices.set((choices.current ?? []) + [choice.rawValue])
+            }
         }
         try await waitUntil(timeout: .seconds(5)) { gate.waiting }
+        #expect(pending != nil)
 
+        if deferred {
+            signal.value = true
+            try await waitUntil(timeout: .seconds(5)) { await harness.controller.exclusiveOperationInProgress }
+        }
         harness.controller.installStagedUpdate()
+        if deferred {
+            #expect(choices.current == [])
+            signal.value = false
+        }
         try await waitUntil(timeout: .seconds(5)) { choices.current == [SPUUserUpdateChoice.install.rawValue] }
         gate.release()
-        try await Task.sleep(for: .milliseconds(200))
+        try await waitUntil(timeout: .seconds(5)) { @MainActor in pending == nil }
 
+        harness.runScheduled()
         #expect(choices.current == [SPUUserUpdateChoice.install.rawValue])
+        #expect(harness.controller.reconciledStatus.replacedForBuild == nil)
         #expect(harness.spy.checkForUpdatesInBackgroundCallCount == 0)
     }
 
@@ -393,7 +415,8 @@ private final class WaitingHarness {
     let delegate: any SPUUpdaterDelegate
     let sparkleUpdater: SPUUpdater
 
-    init(feedURL: String, publicKey: String, defaults: UserDefaults, feed: Data?, gate: LoaderGate?) throws {
+    init(feedURL: String, publicKey: String, defaults: UserDefaults, feed: Data?, gate: LoaderGate?,
+         exclusivity: UpdateController.ExclusivityProvider? = nil) throws {
         var capturedUserDriver: SparkleUserDriver?
         var capturedDelegate: (any SPUUpdaterDelegate)?
         let spy = SpyUpdater(automaticallyDownloadsUpdates: true)
@@ -412,6 +435,7 @@ private final class WaitingHarness {
             runningVersion: { "2.0.59" },
             log: updateKitTestLog,
             errorDomain: updateKitTestErrorDomain,
+            exclusivity: exclusivity,
             restartPrompt: { version, respond in promptSink?(Prompt(version: version, respond: respond)) },
             defaults: defaults,
             feedLoader: { request in

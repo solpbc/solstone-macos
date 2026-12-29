@@ -152,6 +152,38 @@ struct SparkleDeferralTests {
         #expect(recoveryCalls == 0)
     }
 
+    @Test(arguments: [false, true])
+    func downloadReplyIsConsumedBeforeReentryAndKeepsCancellation(deferred: Bool) async throws {
+        let signal = ExclusiveSignal()
+        let controller = makeController(exclusivity: signal)
+        var checks = 0
+        controller.checkForUpdatesInterceptor = { checks += 1 }
+        controller.install()
+        #expect(checks == 0)
+
+        var cancellations = 0
+        controller.beginUserInitiatedCheck { cancellations += 1 }
+        var replies: [SPUUserUpdateChoice] = []
+        controller.presentUpdateFound(
+            version: "1.3.9", releaseNotes: nil, state: try userUpdateState(stage: .notDownloaded)
+        ) { choice in
+            replies.append(choice)
+            #expect(!controller.hasLiveUpdateReply)
+            if replies.count == 1 { controller.install() }
+        }
+        if deferred { await setExclusive(signal, to: true, controller: controller) }
+        controller.install()
+        if deferred {
+            #expect(replies.isEmpty)
+            await setExclusive(signal, to: false, controller: controller)
+        }
+        #expect(replies == [.install])
+        #expect(checks == 0)
+        #expect(cancellations == 0)
+        controller.cancel()
+        #expect(cancellations == 1)
+    }
+
     @Test func notDownloadedDownloadCanCancelWithoutRecoveryOrFinalizer() async throws {
         let signal = ExclusiveSignal()
         var finalizerInvocations = 0
@@ -1301,7 +1333,7 @@ private func count(_ events: [String], _ event: String) -> Int {
 
 @MainActor
 @Observable
-private final class ExclusiveSignal {
+final class ExclusiveSignal {
     var value = false
 }
 

@@ -400,12 +400,7 @@ public final class UpdateController {
             return
         }
 
-        guard let reply = pendingChoiceReply else { return }
-        let requiresFinalization = pendingReplyRequiresFinalization
-        pendingChoiceReply = nil
-        pendingReplyRequiresFinalization = false
-        waitingRecheck = nil
-        fireInstallReply(reply, requiresFinalization: requiresFinalization)
+        consumePendingInstallReply()
     }
 
     /// The owner's install-now for whatever update is waiting: a staged one installs and
@@ -931,13 +926,7 @@ public final class UpdateController {
     private func handleExclusiveOperationCleared() {
         if deferredInstallIntent != nil {
             deferredInstallIntent = nil
-            if let reply = pendingChoiceReply {
-                let requiresFinalization = pendingReplyRequiresFinalization
-                pendingChoiceReply = nil
-                pendingReplyRequiresFinalization = false
-                waitingRecheck = nil
-                fireInstallReply(reply, requiresFinalization: requiresFinalization)
-            } else {
+            if !consumePendingInstallReply() {
                 checkForUpdates()
             }
             blockedAutomaticCheckDuringExclusive = false
@@ -972,10 +961,14 @@ public final class UpdateController {
         }
     }
 
-    private func fireInstallReply(
-        _ reply: @escaping (SPUUserUpdateChoice) -> Void,
-        requiresFinalization: Bool
-    ) {
+    @discardableResult
+    private func consumePendingInstallReply() -> Bool {
+        guard let reply = pendingChoiceReply else { return false }
+        let requiresFinalization = pendingReplyRequiresFinalization
+        pendingChoiceReply = nil
+        pendingReplyRequiresFinalization = false
+        waitingRecheck = nil
+
         if suppressNextInstallChoiceRecord {
             suppressNextInstallChoiceRecord = false
         } else {
@@ -985,7 +978,7 @@ public final class UpdateController {
 
         guard requiresFinalization else {
             reply(.install)
-            return
+            return true
         }
 
         installFinalizationInFlight = true
@@ -998,6 +991,7 @@ public final class UpdateController {
             reply(.install)
             installFinalizationInFlight = false
         }
+        return true
     }
 
     private func resumeStagedInstall(attempt: Int = 1) {
