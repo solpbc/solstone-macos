@@ -962,6 +962,24 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         return UUID(uuidString: uuid) != nil
     }
 
+    private enum DiscardCopyUse { case drop, restore, leave }
+
+    /// What a discard copy is for, beside a period that still holds pages. The file stands whenever
+    /// it has the bytes its row names. The copy comes back only for a file that lost them to a
+    /// discard that never committed. When neither one fits, both stay as they are.
+    private func discardCopyUse(state: String?, committed: Int, sha256: String?, payload: URL, copy: URL) throws -> DiscardCopyUse {
+        if state == "open" || state == "finalizing" {
+            let held = try Self.fileByteCount(payload) ?? 0
+            if held >= committed { return .drop }
+            // A discard empties the file only while the period is open.
+            return try state == "open" && held == 0 && Self.fileByteCount(copy) == committed ? .restore : .leave
+        }
+        guard let sha256 else { return .leave }
+        func matches(_ url: URL) -> Bool { (try? validatePayloadLocked(url, length: committed, sha256: sha256)) != nil }
+        if matches(payload) { return .drop }
+        return matches(copy) ? .restore : .leave
+    }
+
     private func recoverDiscardArtifacts() throws {
         let periodsRoot = rootURL.appendingPathComponent("periods", isDirectory: true)
         for directory in try FileManager.default.contentsOfDirectory(at: periodsRoot, includingPropertiesForKeys: nil) {
@@ -976,14 +994,14 @@ public final class BrowserIntakeStore: @unchecked Sendable {
                 changed = true
             }
             if FileManager.default.fileExists(atPath: backup.path) {
-                let state = try query("SELECT state, committed_length, cleanup_durable FROM periods WHERE period_id = ?") { stmt -> (String?, Int, Bool)? in
+                let row = try query("SELECT state, committed_length, cleanup_durable, file_sha256 FROM periods WHERE period_id = ?") { stmt -> (String?, Int, Bool, String?)? in
                     try bindTextChecked(stmt, 1, periodId)
                     let rc = try stepChecked(stmt)
                     if rc == SQLITE_DONE { return nil }
                     guard rc == SQLITE_ROW else { throw BrowserIntakeStoreError.localIO }
-                    return (Self.readText(stmt, 0), Int(sqlite3_column_int64(stmt, 1)), sqlite3_column_int(stmt, 2) != 0)
+                    return (Self.readText(stmt, 0), Int(sqlite3_column_int64(stmt, 1)), sqlite3_column_int(stmt, 2) != 0, Self.readText(stmt, 3))
                 }
-                if let (state, committed, cleanupDurable) = state,
+                if let (state, committed, cleanupDurable, _) = row,
                    state == "discarded" || cleanupDurable || (state == "open" && committed == 0) {
                     if state == "discarded" || cleanupDurable {
                         if FileManager.default.fileExists(atPath: payload.path) {
@@ -994,10 +1012,21 @@ public final class BrowserIntakeStore: @unchecked Sendable {
                     }
                     try FileManager.default.removeItem(at: backup)
                     changed = true
-                } else {
-                    try restoreDiscardBackupLocked(backup, to: payload)
-                    changed = true
+                } else if let (state, committed, _, sha256) = row {
+                    switch try discardCopyUse(state: state, committed: committed, sha256: sha256, payload: payload, copy: backup) {
+                    case .drop:
+                        try FileManager.default.removeItem(at: backup)
+                        changed = true
+                    case .restore:
+                        try restoreDiscardBackupLocked(backup, to: payload)
+                        changed = true
+                    case .leave:
+                        // The checks that follow judge the file on its own. A period already proven
+                        // delivered or removed needs no bytes, so its cleanup still finishes.
+                        break
+                    }
                 }
+                // Without a row nothing says whose bytes these are, so nothing moves.
             }
             if changed { try fsyncParentChecked(of: payload) }
         }
@@ -1668,11 +1697,13 @@ public final class BrowserIntakeStore: @unchecked Sendable {
 
     private func makeDiscardBackupLocked(for payloadURL: URL) throws -> URL {
         let backup = discardBackupURL(for: payloadURL)
-        guard FileManager.default.fileExists(atPath: payloadURL.path),
-              !FileManager.default.fileExists(atPath: backup.path) else { throw BrowserIntakeStoreError.localIO }
+        guard FileManager.default.fileExists(atPath: payloadURL.path) else { throw BrowserIntakeStoreError.localIO }
         try Self.assertRegularFile(payloadURL)
+        // A copy an earlier attempt left as this same file already holds its exact bytes.
+        let isLinked = Self.isSameFile(payloadURL, backup)
+        guard isLinked || !FileManager.default.fileExists(atPath: backup.path) else { throw BrowserIntakeStoreError.localIO }
         try ioInjector.check(.write)
-        guard Darwin.link(payloadURL.path, backup.path) == 0 else { throw BrowserIntakeStoreError.localIO }
+        guard isLinked || Darwin.link(payloadURL.path, backup.path) == 0 else { throw BrowserIntakeStoreError.localIO }
         do {
             try fsyncParentChecked(of: backup)
             return backup
@@ -1692,13 +1723,22 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         try fsyncParentChecked(of: payloadURL)
     }
 
+    private static func isSameFile(_ first: URL, _ second: URL) -> Bool {
+        var one = stat(), other = stat()
+        return lstat(first.path, &one) == 0 && lstat(second.path, &other) == 0
+            && one.st_dev == other.st_dev && one.st_ino == other.st_ino
+    }
+
+    private func removeDiscardBackupLocked(_ backup: URL) throws {
+        guard FileManager.default.fileExists(atPath: backup.path) else { return }
+        try ioInjector.check(.write)
+        try FileManager.default.removeItem(at: backup)
+        try fsyncParentChecked(of: backup)
+    }
+
     private func removeDiscardBackupBestEffort(_ backup: URL) {
         do {
-            if FileManager.default.fileExists(atPath: backup.path) {
-                try ioInjector.check(.write)
-                try FileManager.default.removeItem(at: backup)
-                try fsyncParentChecked(of: backup)
-            }
+            try removeDiscardBackupLocked(backup)
         } catch {
             Logger.storage.error("Browser discard backup cleanup failed: \(error.localizedDescription, privacy: .public)")
         }
@@ -1706,6 +1746,8 @@ public final class BrowserIntakeStore: @unchecked Sendable {
 
     private func emptyOpenPeriodForDiscardLocked(_ period: BrowserStoredPeriod) throws {
         let payload = periodFileURL(for: period.periodId)
+        // With nothing committed, any copy here is from a discard that finished.
+        if period.committedLength == 0 { try removeDiscardBackupLocked(discardBackupURL(for: payload)) }
         let backup = try makeDiscardBackupLocked(for: payload)
         let temp = payload.deletingLastPathComponent().appendingPathComponent(".browser_pages.jsonl.\(UUID().uuidString).discard.tmp")
         do {
@@ -2120,6 +2162,17 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             try fsyncParentChecked(of: finalFileURL)
         } else {
             try Self.assertRegularFile(finalFileURL)
+        }
+
+        // With nothing committed, any copy here is from a discard that finished. It goes before the
+        // file takes new bytes, and the page is offered again if it can't.
+        if currentCommittedLen == 0 {
+            do {
+                try removeDiscardBackupLocked(discardBackupURL(for: finalFileURL))
+            } catch {
+                Logger.storage.error("Browser page waits for period \(pid, privacy: .public): an earlier discard's copy could not be cleared: \(error.localizedDescription, privacy: .public)")
+                throw BrowserIntakeStoreError.localIO
+            }
         }
 
         try Self.assertNoSymlinkAncestors(finalFileURL)

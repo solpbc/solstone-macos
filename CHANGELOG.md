@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- if you discarded waiting browser pages and the solstone app couldn't finish cleaning up, the discarded pages could come back and go into your journal in place of newer ones. now the newer pages are kept.
 - if you discarded waiting browser pages while others were going into your journal, the solstone app could stop taking in browser pages, and none reached your journal, until you reopened it. now it skips the discarded ones and carries on.
 - if the app quit unexpectedly or was force-quit just as browser pages reached your journal, it could later stop taking in browser pages, even after you reopened it. now it starts taking in pages again when you open the updated app.
 - if you paused at certain moments, such as just as intake was starting, a few seconds of screen, sound or microphone from after the pause could still go into your journal. now none of that is kept.
