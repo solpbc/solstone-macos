@@ -21,7 +21,6 @@ final class DesktopActivitySource {
     private let foreground: @MainActor () -> DesktopActivityApp?
     private let reader: @Sendable (DesktopActivityApp, DesktopActivitySettings, DesktopActivityReadPermit, ChromiumActivitySnapshot) -> DesktopActivityObservation
     private let now: @MainActor () -> Date
-    private let onSealed: @MainActor () -> Void
     private let chromiumSnapshot: @MainActor () -> ChromiumActivitySnapshot
     /// Waits, bounded, for the website sampler's first reading after it starts, so a browser's
     /// address read right after unlock or resume has a fresh reading to stand on.
@@ -30,7 +29,6 @@ final class DesktopActivitySource {
     private let onCollectingChanged: @MainActor (Bool) -> Void
     private var collecting = false
     private var generation: UInt64 = 0
-    private var notifiedPublication = 0
     private var worker: Task<Void, Never>?
     private var started = false
     private var readPermit: DesktopActivityReadPermit?
@@ -56,14 +54,14 @@ final class DesktopActivitySource {
          chromiumSnapshot: @escaping @MainActor () -> ChromiumActivitySnapshot = { ChromiumActivitySnapshot() },
          reader: @escaping @Sendable (DesktopActivityApp, DesktopActivitySettings, DesktopActivityReadPermit, ChromiumActivitySnapshot) -> DesktopActivityObservation = { DesktopActivityReader(permit: $2).read(app: $0, settings: $1, snapshot: $3) },
          now: @escaping @MainActor () -> Date = Date.init,
-         onSealed: @escaping @MainActor () -> Void = {},
+         onSealed: @escaping @MainActor (URL) -> Void = { _ in },
          siteReading: @escaping @MainActor () async -> Void = {},
          onCollectingChanged: @escaping @MainActor (Bool) -> Void = { _ in },
          notificationCenter: NotificationCenter = NSWorkspace.shared.notificationCenter) {
-        store = DesktopActivityStore(storage: storage)
+        store = DesktopActivityStore(storage: storage, onSealed: { onSealed($0) })
         self.eligibility = eligibility; self.locked = locked; self.captureOpen = captureOpen; self.foreground = foreground
         self.chromiumSnapshot = chromiumSnapshot
-        self.reader = reader; self.now = now; self.onSealed = onSealed
+        self.reader = reader; self.now = now
         self.siteReading = siteReading; self.onCollectingChanged = onCollectingChanged
         self.notificationCenter = notificationCenter
     }
@@ -83,7 +81,7 @@ final class DesktopActivitySource {
          chromiumSnapshot: @escaping @MainActor () -> ChromiumActivitySnapshot = { ChromiumActivitySnapshot() },
          reader: @escaping @Sendable (DesktopActivityApp, DesktopActivitySettings, DesktopActivityReadPermit) -> DesktopActivityObservation,
          now: @escaping @MainActor () -> Date = Date.init,
-         onSealed: @escaping @MainActor () -> Void = {}) {
+         onSealed: @escaping @MainActor (URL) -> Void = { _ in }) {
         self.init(
             storage: storage,
             eligibility: eligibility,
@@ -98,7 +96,7 @@ final class DesktopActivitySource {
     }
 
     func start(config: AppConfig) {
-        do { try store.recover(); notifyPublication() } catch { fail() }
+        do { try store.recover() } catch { fail() }
         started = true
         configure(config)
         updateCollecting()
@@ -150,7 +148,7 @@ final class DesktopActivitySource {
         updateTimer()
         // A new explicit setting action can retry failed storage, preserving its old checkpoint.
         if failed {
-            do { try store.recover(); failed = false; notifyPublication() } catch { fail(); return }
+            do { try store.recover(); failed = false } catch { fail(); return }
         }
         updateCollecting()
         sample()
@@ -162,7 +160,6 @@ final class DesktopActivitySource {
         do {
             try store.recover()
             failed = false
-            notifyPublication()
         } catch {
             fail()
             return
@@ -180,7 +177,6 @@ final class DesktopActivitySource {
         // A cancelled detached read is still bounded; do not start a second one until it returns.
         do {
             if failed { try store.seal() } else { try store.end(at: milliseconds, captureOpen: captureOpen()) }
-            notifyPublication()
         } catch { fail() }
         let nextPaused = !eligibility()
         if paused != nextPaused { paused = nextPaused }
@@ -222,7 +218,7 @@ final class DesktopActivitySource {
         }
         guard worker == nil else { return worker }
         guard let app = foreground(), !settings.excludes(app) else {
-            do { try store.end(at: milliseconds, captureOpen: captureOpen()); notifyPublication() } catch { fail() }
+            do { try store.end(at: milliseconds, captureOpen: captureOpen()) } catch { fail() }
             return nil
         }
         let revision = generation, selected = settings, read = reader
@@ -252,17 +248,9 @@ final class DesktopActivitySource {
                 if self.urlUnavailable != result.urlUnavailable {
                     self.urlUnavailable = result.urlUnavailable
                 }
-                self.notifyPublication()
             } catch { self.fail() }
         }
         return worker
-    }
-
-    private func notifyPublication() {
-        if store.publicationCount != notifiedPublication {
-            notifiedPublication = store.publicationCount
-            onSealed()
-        }
     }
 
     private func fail() {

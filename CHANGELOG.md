@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - when the settings or setup window is open at night, the night-sky background now uses less CPU when it updates each minute.
 - the solstone app no longer keeps checking browser access in System Settings while its settings window is closed, the solstone extension isn't connected, and no feature that needs it is on.
 - when nothing is waiting in import and photos is turned off, the solstone app does less background work while idle or showing settings or the journal window.
+- when sync is paused or your mac isn't paired with a journal, the solstone app now includes newly saved desktop activity in the count of what's waiting to sync.
 - the solstone app does less work when you turn on a large folder, when you rename or remove many files in one, or when you turn on screenshots with a long history.
 - the solstone app writes to disk less often while checking your folders and Obsidian vault, and spaces out background retries when your journal can't be reached.
 - in Burmese, numbers, dates, times and file sizes in the solstone app could show Myanmar digits instead of the 0-9 digits used in the surrounding text. they now use 0-9 digits.

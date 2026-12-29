@@ -271,7 +271,8 @@ public final class UploadCoordinator {
         let previousFingerprint = pushedJournalFingerprint
         let fingerprint = journalIdentityProvider().fingerprint
         pushedJournalFingerprint = fingerprint
-        let shouldRescan = previousFingerprint != fingerprint || preserveChanged
+        // Entering pause can leave a newly finished folder between a sync request and its pass.
+        let shouldRescan = previousFingerprint != fingerprint || preserveChanged || (!wasPaused && newConfig.syncPaused)
         scheduleConfigureAndScan(
             pairingIdentity: pairedIngestIdentity,
             journalFingerprint: fingerprint,
@@ -308,6 +309,7 @@ public final class UploadCoordinator {
     }
 
     private var isActivelySyncing: Bool {
+        guard !syncPaused, isPairedIngestReady else { return false }
         switch status {
         case .syncing, .uploading, .retrying:
             return true
@@ -374,6 +376,7 @@ public final class UploadCoordinator {
             triggerSync()
             return
         }
+        offlineRetries = 0
         let previousTask = configurationTask
         let generation = configGeneration
         let service = syncService
@@ -389,10 +392,13 @@ public final class UploadCoordinator {
         }
     }
 
+    func waitForPendingConfiguration() async {
+        await configurationTask?.value
+    }
+
     func refreshWaitingSnapshotFromDisk() async {
         let generation = configGeneration
-        let pendingConfig = configurationTask
-        await pendingConfig?.value
+        await waitForPendingConfiguration()
         let snapshot = await syncService.scanWaitingSnapshot()
         guard generation == configGeneration, !isActivelySyncing else { return }
         waitingUnavailable = snapshot.unavailable
@@ -454,7 +460,7 @@ public final class UploadCoordinator {
             return
         }
 
-        await configurationTask?.value
+        await waitForPendingConfiguration()
         await syncService.sync()
     }
 
@@ -504,7 +510,7 @@ public final class UploadCoordinator {
         guard let pairedIngestIdentity else {
             throw UploadError.invalidResponse
         }
-        await configurationTask?.value
+        await waitForPendingConfiguration()
         await syncService.configure(
             pairingIdentity: pairedIngestIdentity,
             journalFingerprint: journalIdentityProvider().fingerprint,
@@ -551,6 +557,8 @@ public final class UploadCoordinator {
             status = .syncing(checked: checked, total: total)
 
         case .waitingSnapshot(let waiting):
+            // While paused, disk discovery and local completions own the count.
+            guard !syncPaused else { return }
             configGeneration &+= 1
             waitingUnavailable = waiting.unavailable
             pendingCount = waiting.total
@@ -591,12 +599,14 @@ public final class UploadCoordinator {
 
         case .syncComplete(let context, let remaining, let unwritten):
             guard ordinaryProgressIsCurrent(context) else { return }
-            configGeneration &+= 1
             offlineRetries = 0
             status = .synced
-            pendingCount = remaining
-            if remaining == 0 {
-                waitingPrimaryCounts = [:]
+            if !syncPaused {
+                configGeneration &+= 1
+                pendingCount = remaining
+                if remaining == 0 {
+                    waitingPrimaryCounts = [:]
+                }
             }
             unwrittenSegments = unwritten
             recentErrorCount = 0

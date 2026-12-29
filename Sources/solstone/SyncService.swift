@@ -253,8 +253,6 @@ public actor SyncService {
 
     // MARK: - Event Stream
 
-    private let progressContinuation: AsyncStream<ProgressEvent>.Continuation
-    public let progressStream: AsyncStream<ProgressEvent>
     private let progressEnvelopeContinuation: AsyncStream<ProgressEnvelope>.Continuation
     let progressEnvelopeStream: AsyncStream<ProgressEnvelope>
 
@@ -326,12 +324,7 @@ public actor SyncService {
         self.classifyEntry = classifyEntry
         self.pairingCredentialStore = pairingCredentialStore
 
-        var continuation: AsyncStream<ProgressEvent>.Continuation!
-        self.progressStream = AsyncStream { continuation = $0 }
-        self.progressContinuation = continuation
-        var envelopeContinuation: AsyncStream<ProgressEnvelope>.Continuation!
-        self.progressEnvelopeStream = AsyncStream { envelopeContinuation = $0 }
-        self.progressEnvelopeContinuation = envelopeContinuation
+        (progressEnvelopeStream, progressEnvelopeContinuation) = AsyncStream<ProgressEnvelope>.makeStream()
     }
 
     // MARK: - Configuration
@@ -376,7 +369,6 @@ public actor SyncService {
     }
 
     private func emitProgress(_ event: ProgressEvent) {
-        progressContinuation.yield(event)
         progressEnvelopeContinuation.yield(ProgressEnvelope(
             event: event,
             context: activeProgressContext ?? journalContext,

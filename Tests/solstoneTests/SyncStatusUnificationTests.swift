@@ -463,8 +463,8 @@ struct SyncStatusUnificationTests {
 
         let events = OSAllocatedUnfairLock(initialState: [SyncService.ProgressEvent]())
         let listen = Task {
-            for await event in await service.progressStream {
-                events.withLock { $0.append(event) }
+            for await envelope in await service.progressEnvelopeStream {
+                events.withLock { $0.append(envelope.event) }
             }
         }
         defer { listen.cancel() }

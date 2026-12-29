@@ -53,13 +53,16 @@ final class DesktopActivityStore {
     let storage: StorageManager
     let pendingURL: URL
     private(set) var checkpoint = Checkpoint()
-    private(set) var publicationCount = 0
+    private let onSealed: (URL) -> Void
     static let unchangedSaveIntervalMs: Int64 = 60_000
     /// When an observation was last saved as it went on, on the observation clock.
     private var extensionSavedAt: Int64?
     private let write: (Data, URL) throws -> Void
 
-    init(storage: StorageManager, write: @escaping (Data, URL) throws -> Void = DesktopActivityStore.durableWrite) {
+    init(storage: StorageManager,
+         write: @escaping (Data, URL) throws -> Void = DesktopActivityStore.durableWrite,
+         onSealed: @escaping (URL) -> Void = { _ in }) {
+        self.onSealed = onSealed
         self.storage = storage
         pendingURL = storage.baseDirectory.deletingLastPathComponent()
             .appendingPathComponent("activity-pending/checkpoint.json")
@@ -251,7 +254,7 @@ final class DesktopActivityStore {
         // Durably clear before sync can remove the published artifact; a deleted checkpoint
         // could otherwise reappear after a crash and duplicate an acknowledged interval.
         try save(Checkpoint())
-        publicationCount += 1
+        onSealed(completed)
     }
 }
 

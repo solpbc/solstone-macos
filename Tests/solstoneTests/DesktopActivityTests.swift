@@ -6,6 +6,7 @@ import Foundation
 import CoreGraphics
 import Observation
 import os
+import SolstoneCore
 import Testing
 @testable import solstone
 
@@ -243,7 +244,8 @@ struct DesktopActivityTests {
     @Test func captureSegmentTakesItsRowsAtTheCutAndLaterRowsContinue() throws {
         let root = try root(); defer { try? FileManager.default.removeItem(at: root) }
         let storage = StorageManager(baseDirectory: root.appendingPathComponent("captures"))
-        let store = DesktopActivityStore(storage: storage)
+        var publications: [URL] = []
+        let store = DesktopActivityStore(storage: storage, onSealed: { publications.append($0) })
         let start: Int64 = 1_800_000_001_000, cut = start + 301_000
         let (capture, prefix) = try storage.createSegmentDirectory(
             segmentStartTime: Date(timeIntervalSince1970: Double(start) / 1000), timeZone: .current)
@@ -257,6 +259,7 @@ struct DesktopActivityTests {
         #expect(artifacts(root).isEmpty)
 
         try store.place(into: capture, at: cut)
+        #expect(publications.isEmpty)
         let inside = artifacts(root).filter { $0.deletingLastPathComponent().lastPathComponent == capture.lastPathComponent }
         #expect(artifacts(root).count == 1 && inside.count == 1)
         #expect(inside.first?.lastPathComponent.hasPrefix("\(prefix)_") == true)
@@ -268,6 +271,7 @@ struct DesktopActivityTests {
 
         // Without capture, the row still in front goes on from the cut into a segment of its own.
         try store.end(at: cut + 5_000)
+        #expect(publications.count == 1)
         result = try rows(root)
         #expect(artifacts(root).count == 2 && result.count == 4)
         #expect(result[3].app == "B" && result[3].ts == cut && result[3].end_ts == cut + 5_000)
@@ -407,6 +411,189 @@ struct DesktopActivityTests {
         var now = Date(timeIntervalSince1970: 1_800_000_001)
     }
 
+    @MainActor private func localCoordinator(_ storage: StorageManager) -> UploadCoordinator {
+        UploadCoordinator(
+            storageManager: storage, config: AppConfig(), resolver: HomeBaseURLResolver { .held },
+            lastContactStore: InMemoryLastSuccessfulJournalContactStore(),
+            lastDeliveryStore: InMemoryLastJournalDeliveryStore()
+        )
+    }
+
+    @Test @MainActor func lockedTickCountsEachFolderLocallyAndWhilePaused() async throws {
+        let root = try root(); defer { try? FileManager.default.removeItem(at: root) }
+        let storage = StorageManager(baseDirectory: root.appendingPathComponent("captures"))
+        let state = State()
+        var config = AppConfig()
+        config.activityContinuesThroughPause = true
+        let pairing = TunnelPairingIdentity(instanceID: "fixture", fingerprint: "fixture")
+        let fingerprint = tunnelJournalConnectionFingerprint(for: pairing)
+        let identity = OSAllocatedUnfairLock(initialState: JournalIdentityRead.absent)
+        let attempts = OSAllocatedUnfairLock(initialState: 0)
+        let coordinator = UploadCoordinator(
+            storageManager: storage, config: config,
+            resolver: HomeBaseURLResolver { attempts.withLock { $0 += 1 }; return .held },
+            lastContactStore: InMemoryLastSuccessfulJournalContactStore(),
+            lastDeliveryStore: InMemoryLastJournalDeliveryStore(),
+            journalIdentityProvider: { identity.withLock { $0 } }
+        )
+        let disk = SyncService(storageManager: storage, client: UploadClient(), resolver: HomeBaseURLResolver { .held })
+        let source = DesktopActivitySource(
+            storage: storage, eligibility: { false }, locked: { true }, now: { state.now },
+            onSealed: { coordinator.segmentCompleted(at: $0) }, notificationCenter: NotificationCenter()
+        )
+        await coordinator.waitForPendingConfiguration()
+        source.configure(config)
+        state.now.addTimeInterval(600)
+        source.sample()
+        await coordinator.waitForPendingConfiguration()
+        #expect(coordinator.pendingCount == 2)
+        #expect(coordinator.waitingPrimaryCounts == [.screen: 2])
+        #expect(!coordinator.waitingUnavailable)
+        #expect(await disk.scanWaitingSnapshot() == SegmentWaitingSnapshot(total: 2, primaryCounts: [.screen: 2]))
+        var pill = JournalPillInputs()
+        pill.hasJournal = false
+        pill.pending = coordinator.pendingCount
+        #expect(deriveJournalPill(pill) == .localWaiting(2))
+
+        identity.withLock { $0 = .identified(fingerprint) }
+        coordinator.updatePairedIngestIdentity(pairing)
+        await coordinator.waitForPendingConfiguration()
+        coordinator.handleProgressEvent(.syncStarted)
+        // The app closes the open interval before it applies the pause.
+        source.invalidate()
+        config.syncPaused = true
+        coordinator.updateConfig(config)
+        await coordinator.waitForPendingConfiguration()
+        #expect(coordinator.pendingCount == 3)
+        let context = try #require(JournalUploadContext(pairing: pairing, suppliedFingerprint: fingerprint))
+        for _ in 0..<3 {
+            coordinator.handleProgressEvent(.offline(error: "offline", healthReason: .urlErrorCode(-1009), requestedPath: ""))
+        }
+        #expect(coordinator.offlineRetriesForTesting == 3)
+        source.sample()
+        state.now.addTimeInterval(300)
+        source.sample()
+        #expect(coordinator.offlineRetriesForTesting == 0)
+        coordinator.handleProgressEnvelope(.init(event: .waitingSnapshot(.init()), context: context, epoch: 0))
+        await coordinator.waitForPendingConfiguration()
+        coordinator.handleProgressEnvelope(.init(event: .syncComplete(context: context, remaining: 0), context: context, epoch: 0))
+        await disk.configure(pairingIdentity: pairing, journalFingerprint: fingerprint, syncPaused: true)
+        #expect(await disk.scanWaitingSnapshot() == SegmentWaitingSnapshot(total: 4, primaryCounts: [.screen: 4]))
+        #expect(coordinator.pendingCount == 4)
+        #expect(coordinator.waitingPrimaryCounts == [.screen: 4])
+        #expect(!coordinator.waitingUnavailable)
+        pill.hasJournal = true
+        pill.syncPaused = true
+        pill.pending = coordinator.pendingCount
+        #expect(deriveJournalPill(pill) == .syncPaused(waiting: 4))
+        #expect(attempts.withLock { $0 } == 0)
+
+        config.syncPaused = false
+        coordinator.updateConfig(config)
+        await coordinator.waitForPendingConfiguration()
+        for _ in 0..<500 where coordinator.status != .awaitingTunnel {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(coordinator.status == .awaitingTunnel)
+        #expect(attempts.withLock { $0 } == 1)
+        coordinator.handleProgressEvent(.offline(error: "offline", healthReason: .urlErrorCode(-1009), requestedPath: ""))
+        #expect(coordinator.offlineRetriesForTesting == 1)
+        source.invalidate()
+        #expect(coordinator.offlineRetriesForTesting == 0)
+        for _ in 0..<500 where coordinator.status != .awaitingTunnel {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(attempts.withLock { $0 } == 2)
+        #expect(coordinator.status == .awaitingTunnel)
+        #expect(coordinator.pendingCount == 5)
+
+        source.sample()
+        state.now.addTimeInterval(5)
+        coordinator.handleProgressEvent(.syncStarted)
+        source.invalidate()
+        identity.withLock { $0 = .absent }
+        coordinator.updatePairedIngestIdentity(nil)
+        let last = try #require(artifacts(root).last)
+        coordinator.segmentCompleted(at: last.deletingLastPathComponent())
+        await coordinator.waitForPendingConfiguration()
+        #expect(!coordinator.waitingUnavailable)
+        #expect(coordinator.pendingCount == 6)
+        #expect(coordinator.waitingPrimaryCounts == [.screen: 6])
+        let day = last.deletingLastPathComponent().deletingLastPathComponent()
+        coordinator.segmentCompleted(at: day.appendingPathComponent("235959_300"))
+        await coordinator.waitForPendingConfiguration()
+        #expect(coordinator.waitingUnavailable)
+        #expect(coordinator.pendingCount == 6)
+    }
+
+    @Test @MainActor func delayedTickPublishesBeforeSecondWriteFailsAndRecoversOnce() async throws {
+        let root = try root(); defer { try? FileManager.default.removeItem(at: root) }
+        let storage = StorageManager(baseDirectory: root.appendingPathComponent("captures"))
+        let coordinator = localCoordinator(storage)
+        await coordinator.waitForPendingConfiguration()
+        var reports: [URL] = []
+        var writes = 0
+        let store = DesktopActivityStore(storage: storage, write: { data, url in
+            if url.pathExtension == "jsonl" {
+                writes += 1
+                if writes == 2 {
+                    #expect(reports.count == 1)
+                    throw CocoaError(.fileWriteOutOfSpace)
+                }
+            }
+            try DesktopActivityStore.durableWrite(data, url)
+        }, onSealed: { directory in
+            let checkpoint = root.appendingPathComponent("activity-pending/checkpoint.json")
+            let saved = try? JSONDecoder().decode(DesktopActivityStore.Checkpoint.self, from: Data(contentsOf: checkpoint))
+            #expect(saved?.open.isEmpty == true && saved?.closed.isEmpty == true)
+            #expect((try? self.rows(directory).count) == 1)
+            reports.append(directory)
+            coordinator.segmentCompleted(at: directory)
+        })
+        let row = DesktopActivityRow(kind: "activity", method: "quartz", state: "idle")
+        try store.observe([row], at: 1_800_000_001_000)
+        #expect(throws: CocoaError.self) { try store.observe([row], at: 1_800_000_601_000) }
+        await coordinator.waitForPendingConfiguration()
+        #expect(coordinator.pendingCount == 1)
+        try store.recover()
+        try store.recover()
+        await coordinator.waitForPendingConfiguration()
+        #expect(reports.count == 2 && Set(reports).count == 2)
+        #expect(coordinator.pendingCount == 2)
+        #expect(coordinator.waitingPrimaryCounts == [.screen: 2])
+    }
+
+    @Test @MainActor func recoveryAfterClearFailureSharesStartupCount() async throws {
+        let root = try root(); defer { try? FileManager.default.removeItem(at: root) }
+        let storage = StorageManager(baseDirectory: root.appendingPathComponent("captures"))
+        var reports = 0
+        let interrupted = DesktopActivityStore(storage: storage, write: { data, url in
+            if url.pathExtension == "json",
+               try JSONDecoder().decode(DesktopActivityStore.Checkpoint.self, from: data).open.isEmpty {
+                throw CocoaError(.fileWriteOutOfSpace)
+            }
+            try DesktopActivityStore.durableWrite(data, url)
+        }, onSealed: { _ in reports += 1 })
+        try interrupted.observe([DesktopActivityRow(kind: "activity", method: "quartz", state: "idle")], at: 1_800_000_001_000)
+        #expect(throws: CocoaError.self) { try interrupted.seal() }
+        #expect(reports == 0 && artifacts(root).count == 1)
+        let coordinator = localCoordinator(storage)
+        let source = DesktopActivitySource(
+            storage: storage, eligibility: { false }, locked: { false },
+            onSealed: { reports += 1; coordinator.segmentCompleted(at: $0) },
+            notificationCenter: NotificationCenter()
+        )
+        var config = AppConfig()
+        config.isActivityEnabled = false
+        source.start(config: config)
+        source.stop()
+        try DesktopActivityStore(storage: storage, onSealed: { _ in reports += 1 }).recover()
+        await coordinator.waitForPendingConfiguration()
+        #expect(reports == 1)
+        #expect(coordinator.pendingCount == 1)
+        #expect(coordinator.waitingPrimaryCounts == [.screen: 1])
+    }
+
     @Test @MainActor func sourceOnlyPauseClosesAtBoundaryAndResumeStartsFresh() async throws {
         let root = try root(); defer { try? FileManager.default.removeItem(at: root) }
         let state = State()
@@ -470,7 +657,7 @@ struct DesktopActivityTests {
             locked: { false },
             foreground: { app },
             reader: { _, _, _ in DesktopActivityObservation(rows: [DesktopActivityRow(kind: "foreground", method: "nsworkspace", app: "Fixture")]) },
-            onSealed: { sealedCount += 1 }
+            onSealed: { _ in sealedCount += 1 }
         )
         var config = AppConfig(); config.isActivityEnabled = true
         source.start(config: config)

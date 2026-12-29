@@ -26,6 +26,35 @@ struct SyncServiceTests {
 
     private let store = ObserverURLProtocolStore()
 
+    @Test(.timeLimit(.minutes(1))) func queuedProgressKeepsPassOrderAndIdentityAcrossRevocation() async throws {
+        let root = try makeTempDirectory("sync-queued-progress")
+        defer { try? FileManager.default.removeItem(at: root) }
+        _ = try makeSegment(root: root)
+        let service = makeService(root: root, resolver: HomeBaseURLResolver { .held })
+        await configure(service)
+        await service.sync()
+        let epoch = await service.revokeOrdinaryTraffic()
+        await configureB(service)
+        await service.sync()
+
+        var events: [SyncService.ProgressEnvelope] = []
+        for await envelope in await service.progressEnvelopeStream.prefix(6) {
+            events.append(envelope)
+        }
+        try #require(events.count == 6)
+        for (offset, pairing) in [(0, pairingA), (3, pairingB)] {
+            let pass = events[offset..<(offset + 3)]
+            #expect(pass.allSatisfy { $0.context?.pairing == pairing && $0.epoch == (offset == 0 ? 0 : epoch) })
+            guard case .syncStarted = events[offset].event,
+                  case .waitingSnapshot(let snapshot) = events[offset + 1].event,
+                  case .awaitingTunnel = events[offset + 2].event else {
+                Issue.record("Expected a start, waiting count and tunnel wait in order")
+                return
+            }
+            #expect(snapshot == SegmentWaitingSnapshot(total: 1, primaryCounts: [.audio: 1]))
+        }
+    }
+
     @Test func oversizedCaptureRemainsBlockedAfterIndependentDelivery() async throws {
         store.reset()
         let root = try makeTempDirectory("sync-over-limit")
@@ -44,7 +73,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24680") })
         await configure(service)
         let progress = ProgressCollector()
-        let listen = Task { for await event in await service.progressStream { progress.append(event) } }
+        let listen = progress.listen(to: service)
         defer { listen.cancel() }
         await service.sync()
         await progress.waitForSyncComplete()
@@ -71,9 +100,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24680") })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -97,9 +124,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24679") })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -127,9 +152,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24681") })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -154,9 +177,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24682") })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -176,9 +197,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24683") })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -202,9 +221,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24690") })
         await configurePreserving(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -229,9 +246,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24691") })
         await configurePreserving(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -255,9 +270,7 @@ struct SyncServiceTests {
             renameItem: { _, _ in throw NSError(domain: NSPOSIXErrorDomain, code: Int(EIO)) }
         )
         await configurePreserving(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -340,9 +353,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24684") })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -580,11 +591,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let events = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                events.append(event)
-            }
-        }
+        let listen = events.listen(to: service)
         await service.sync()
         await events.waitForOffline()
         listen.cancel()
@@ -600,11 +607,7 @@ struct SyncServiceTests {
         )
         await configure(idleService)
         let idleEvents = ProgressCollector()
-        let idleListen = Task {
-            for await event in await idleService.progressStream {
-                idleEvents.append(event)
-            }
-        }
+        let idleListen = idleEvents.listen(to: idleService)
         await idleService.sync()
         await idleEvents.waitForOffline()
         idleListen.cancel()
@@ -622,11 +625,7 @@ struct SyncServiceTests {
         await configure(service)
 
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
 
         await service.sync()
         await collector.waitForSegmentUnprovable()
@@ -677,11 +676,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24740") })
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForSyncComplete()
         listen.cancel()
@@ -711,11 +706,7 @@ struct SyncServiceTests {
         )
         await configure(serviceUnlistable)
         let collector2 = ProgressCollector()
-        let listen2 = Task {
-            for await event in await serviceUnlistable.progressStream {
-                collector2.append(event)
-            }
-        }
+        let listen2 = collector2.listen(to: serviceUnlistable)
         await serviceUnlistable.sync()
         await collector2.waitForOffline()
         listen2.cancel()
@@ -748,11 +739,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -775,11 +762,7 @@ struct SyncServiceTests {
         let service2 = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24741") })
         await configure(service2)
         let collector2 = ProgressCollector()
-        let listen2 = Task {
-            for await event in await service2.progressStream {
-                collector2.append(event)
-            }
-        }
+        let listen2 = collector2.listen(to: service2)
         await service2.sync()
         await collector2.waitForSyncComplete()
         listen2.cancel()
@@ -801,11 +784,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24740") })
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
 
         let deadline = ContinuousClock.now.advanced(by: .seconds(2))
@@ -845,11 +824,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -872,11 +847,7 @@ struct SyncServiceTests {
         let service2 = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24742") })
         await configure(service2)
         let collector2 = ProgressCollector()
-        let listen2 = Task {
-            for await event in await service2.progressStream {
-                collector2.append(event)
-            }
-        }
+        let listen2 = collector2.listen(to: service2)
         await service2.sync()
         await collector2.waitForSyncComplete()
         listen2.cancel()
@@ -908,11 +879,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -935,11 +902,7 @@ struct SyncServiceTests {
         let service2 = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24743") })
         await configure(service2)
         let collector2 = ProgressCollector()
-        let listen2 = Task {
-            for await event in await service2.progressStream {
-                collector2.append(event)
-            }
-        }
+        let listen2 = collector2.listen(to: service2)
         await service2.sync()
         await collector2.waitForSyncComplete()
         listen2.cancel()
@@ -977,11 +940,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -1004,11 +963,7 @@ struct SyncServiceTests {
         let service2 = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24744") })
         await configure(service2)
         let collector2 = ProgressCollector()
-        let listen2 = Task {
-            for await event in await service2.progressStream {
-                collector2.append(event)
-            }
-        }
+        let listen2 = collector2.listen(to: service2)
         await service2.sync()
         await collector2.waitForSyncComplete()
         listen2.cancel()
@@ -1045,11 +1000,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -1073,11 +1024,7 @@ struct SyncServiceTests {
         let service2 = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24745") })
         await configure(service2)
         let collector2 = ProgressCollector()
-        let listen2 = Task {
-            for await event in await service2.progressStream {
-                collector2.append(event)
-            }
-        }
+        let listen2 = collector2.listen(to: service2)
         await service2.sync()
         await collector2.waitForSyncComplete()
         listen2.cancel()
@@ -1113,11 +1060,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -1139,11 +1082,7 @@ struct SyncServiceTests {
         let service2 = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24764") })
         await configure(service2)
         let collector2 = ProgressCollector()
-        let listen2 = Task {
-            for await event in await service2.progressStream {
-                collector2.append(event)
-            }
-        }
+        let listen2 = collector2.listen(to: service2)
         await service2.sync()
         await collector2.waitForSyncComplete()
         listen2.cancel()
@@ -1189,11 +1128,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -1214,11 +1149,7 @@ struct SyncServiceTests {
         let service2 = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24748") })
         await configure(service2)
         let collector2 = ProgressCollector()
-        let listen2 = Task {
-            for await event in await service2.progressStream {
-                collector2.append(event)
-            }
-        }
+        let listen2 = collector2.listen(to: service2)
         await service2.sync()
         await collector2.waitForSyncComplete()
         listen2.cancel()
@@ -1242,11 +1173,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24751") })
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForSyncComplete()
         listen.cancel()
@@ -1283,11 +1210,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -1307,11 +1230,7 @@ struct SyncServiceTests {
         let service2 = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24746") })
         await configure(service2)
         let collector2 = ProgressCollector()
-        let listen2 = Task {
-            for await event in await service2.progressStream {
-                collector2.append(event)
-            }
-        }
+        let listen2 = collector2.listen(to: service2)
         await service2.sync()
         await collector2.waitForSyncComplete()
         listen2.cancel()
@@ -1351,11 +1270,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -1376,11 +1291,7 @@ struct SyncServiceTests {
         let service2 = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24749") })
         await configure(service2)
         let collector2 = ProgressCollector()
-        let listen2 = Task {
-            for await event in await service2.progressStream {
-                collector2.append(event)
-            }
-        }
+        let listen2 = collector2.listen(to: service2)
         await service2.sync()
         await collector2.waitForSyncComplete()
         listen2.cancel()
@@ -1405,11 +1316,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24752") })
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForSyncComplete()
         listen.cancel()
@@ -1436,11 +1343,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24753") })
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForSyncComplete()
         listen.cancel()
@@ -1475,11 +1378,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -1501,11 +1400,7 @@ struct SyncServiceTests {
         let service2 = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24747") })
         await configure(service2)
         let collector2 = ProgressCollector()
-        let listen2 = Task {
-            for await event in await service2.progressStream {
-                collector2.append(event)
-            }
-        }
+        let listen2 = collector2.listen(to: service2)
         await service2.sync()
         await collector2.waitForSyncComplete()
         listen2.cancel()
@@ -1545,11 +1440,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -1581,11 +1472,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24755") })
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForSyncComplete()
         listen.cancel()
@@ -1702,11 +1589,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -1902,11 +1785,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24759") })
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForSyncComplete()
         listen.cancel()
@@ -1982,11 +1861,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24760") })
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForSyncComplete()
         listen.cancel()
@@ -2057,11 +1932,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24761") })
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForSyncComplete()
         listen.cancel()
@@ -2100,11 +1971,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -2143,11 +2010,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -2222,9 +2085,7 @@ struct SyncServiceTests {
         holdingStore.registerRoute(path: IngestProtocolV3.segmentsDayPath(today), body: segmentsDayJSON(entries: []))
 
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream { collector.append(event) }
-        }
+        let listen = collector.listen(to: service)
         defer { listen.cancel() }
         let firstPass = Task { await service.sync() }
         await holdingStore.waitForRequestCount(1)
@@ -2287,11 +2148,7 @@ struct SyncServiceTests {
         await configure(service)
 
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         let syncTask = Task { await service.sync() }
         await resolver.waitUntilParked()
         #expect(store.snapshotRequests().contains { $0.url?.path == IngestProtocolV3.uploadPath } == false)
@@ -2339,11 +2196,7 @@ struct SyncServiceTests {
         ))
 
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         let syncTask = Task { await service.sync() }
         await holdingStore.waitForRequestCount(1)
         #expect(SyncServiceHoldingURLProtocol.hold.waitUntilWaiting())
@@ -2517,11 +2370,7 @@ struct SyncServiceTests {
         await configure(service)
 
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForSyncComplete()
         listen.cancel()
@@ -2538,11 +2387,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24704") })
         await configureIncoherent(combo, on: service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForUploadSucceeded(timeout: .milliseconds(25))
         listen.cancel()
@@ -2572,11 +2417,7 @@ struct SyncServiceTests {
             size: 5
         ))
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForUploadSucceeded()
         listen.cancel()
@@ -2636,11 +2477,7 @@ struct SyncServiceTests {
         await configure(service)
 
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForSyncComplete()
         listen.cancel()
@@ -2681,11 +2518,7 @@ struct SyncServiceTests {
         await configure(service)
 
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         await collector.waitForOffline()
         listen.cancel()
@@ -2735,11 +2568,7 @@ struct SyncServiceTests {
         await configure(service)
 
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
 
         await service.sync()
         await collector.waitForOffline()
@@ -2993,11 +2822,7 @@ struct SyncServiceTests {
         await configure(service)
 
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
 
         await service.sync()
         listen.cancel()
@@ -3020,9 +2845,7 @@ struct SyncServiceTests {
         await configure(service)
         let preservedBefore = await service.discover().preservedFailureFolders
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream { collector.append(event) }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         listen.cancel()
 
@@ -3092,11 +2915,7 @@ struct SyncServiceTests {
         await configure(service)
 
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream {
-                collector.append(event)
-            }
-        }
+        let listen = collector.listen(to: service)
 
         await service.sync()
         await collector.waitForSyncComplete()
@@ -3288,9 +3107,7 @@ struct SyncServiceTests {
         let clock = SyncTestClock()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24763") }, now: { clock.now() })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -3367,7 +3184,7 @@ struct SyncServiceTests {
         let clock = SyncTestClock()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24801") }, now: { clock.now() })
         await configure(service)
-        let listen = Task { for await event in await service.progressStream { progress.append(event) } }
+        let listen = progress.listen(to: service)
         await syncAndWait(service, progress, passes: 1)
         let first = try #require(lastSyncComplete(progress))
         #expect(first.remaining == 1)
@@ -3402,7 +3219,7 @@ struct SyncServiceTests {
         let clock = SyncTestClock()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24802") }, now: { clock.now() })
         await configure(service)
-        let listen = Task { for await event in await service.progressStream { progress.append(event) } }
+        let listen = progress.listen(to: service)
         await syncAndWait(service, progress, passes: 1)
         #expect(lastSyncComplete(progress)?.unwritten.count == 1)
 
@@ -3443,7 +3260,7 @@ struct SyncServiceTests {
         let clock = SyncTestClock()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24803") }, now: { clock.now() })
         await configure(service)
-        let listen = Task { for await event in await service.progressStream { progress.append(event) } }
+        let listen = progress.listen(to: service)
         await syncAndWait(service, progress, passes: 1)
         #expect(lastSyncComplete(progress)?.unwritten.count == 2)
 
@@ -3485,7 +3302,7 @@ struct SyncServiceTests {
         let clock = SyncTestClock()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24804") }, now: { clock.now() })
         await configure(service)
-        let listen = Task { for await event in await service.progressStream { progress.append(event) } }
+        let listen = progress.listen(to: service)
         await service.sync()
         _ = try makeSegment(root: root, segmentName: "100000_300")
         await syncAndWait(service, progress, passes: 1)
@@ -3508,7 +3325,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24805") })
         await configure(service)
-        let listen = Task { for await event in await service.progressStream { progress.append(event) } }
+        let listen = progress.listen(to: service)
         await syncAndWait(service, progress, passes: 1)
         listen.cancel()
         let day = dayKey(declined.url)
@@ -3547,7 +3364,7 @@ struct SyncServiceTests {
             }
         )
         await configure(service)
-        let listen = Task { for await event in await service.progressStream { progress.append(event) } }
+        let listen = progress.listen(to: service)
         await syncAndWait(service, progress, passes: 1)
         listen.cancel()
         failRenames.value = true
@@ -3577,7 +3394,7 @@ struct SyncServiceTests {
             }
         )
         await configure(service)
-        let listen = Task { for await event in await service.progressStream { progress.append(event) } }
+        let listen = progress.listen(to: service)
         await syncAndWait(service, progress, passes: 1)
         failDeletes.value = true
         let dayFolder = declined.url.deletingLastPathComponent()
@@ -3681,9 +3498,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24766") }, now: { clock.now() })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForOffline()
         listen.cancel()
@@ -3794,9 +3609,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24768") })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForOffline()
         listen.cancel()
@@ -3819,9 +3632,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24769") })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForOffline()
         listen.cancel()
@@ -3907,9 +3718,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24771") })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -3928,9 +3737,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24772") })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForOffline()
         listen.cancel()
@@ -4308,9 +4115,7 @@ struct SyncServiceTests {
         let next = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24792") })
         await configure(next)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await next.progressStream { collector.append(event) }
-        }
+        let listen = collector.listen(to: next)
         await next.sync()
         await collector.waitForSyncComplete()
         listen.cancel()
@@ -4630,9 +4435,7 @@ struct SyncServiceTests {
         await service.sync()  // 403: the device-quiet window starts
 
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream { collector.append(event) }
-        }
+        let listen = collector.listen(to: service)
         defer { listen.cancel() }
         await service.sync()  // inside the window: today's probe only, no upload
 
@@ -4652,9 +4455,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24803") })
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream { collector.append(event) }
-        }
+        let listen = collector.listen(to: service)
         defer { listen.cancel() }
         await service.sync()
 
@@ -4807,9 +4608,7 @@ struct SyncServiceTests {
         serviceHolder.withLock { $0 = service }
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream { collector.append(event) }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
 
         // The switch stopped the removal: the segment and the first journal's ack remain.
@@ -4897,9 +4696,7 @@ struct SyncServiceTests {
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24888") })
         await configure(service)
         let progress = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -5000,9 +4797,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24889") })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -5066,9 +4861,7 @@ struct SyncServiceTests {
         )
         await configure(service)
         let collector = ProgressCollector()
-        let listen = Task {
-            for await event in await service.progressStream { collector.append(event) }
-        }
+        let listen = collector.listen(to: service)
         await service.sync()
         listen.cancel()
 
@@ -5150,9 +4943,7 @@ struct SyncServiceTests {
         let progress = ProgressCollector()
         let service = makeService(root: root, resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24890") })
         await configure(service)
-        let listen = Task {
-            for await event in await service.progressStream { progress.append(event) }
-        }
+        let listen = progress.listen(to: service)
         await service.sync()
         await progress.waitForSyncComplete()
         listen.cancel()
@@ -5565,6 +5356,14 @@ private func waitForSyncCompleteRemaining(_ collector: ProgressCollector) async 
 private final class ProgressCollector: @unchecked Sendable {
     private let lock = NSLock()
     private var events: [SyncService.ProgressEvent] = []
+    func listen(to service: SyncService) -> Task<Void, Never> {
+        Task {
+            for await envelope in await service.progressEnvelopeStream {
+                append(envelope.event)
+            }
+        }
+    }
+
     func append(_ event: SyncService.ProgressEvent) {
         lock.withLock { events.append(event) }
     }
