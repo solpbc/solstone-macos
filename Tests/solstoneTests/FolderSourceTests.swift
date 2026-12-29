@@ -2528,4 +2528,564 @@ struct FolderSourceTests {
         await turnOffSource.tick()
         #expect(turnOffURLCalls.withLock { $0 } == 1)
     }
+
+    // MARK: - Bulk scan and queue parity tests
+
+    private final class SyntheticFolderReader: FolderSystemReading, @unchecked Sendable {
+        private let lock = NSLock()
+        private let base = FolderSourceMacReader()
+        var walksByRoot: [String: FolderWalkResult] = [:]
+        var readHandlers: [String: FolderFileReadResult?] = [:]
+        var probeHandlers: [String: FolderFileProbe?] = [:]
+        var defaultProbe: FolderFileProbe = FolderFileProbe(isRegular: true, isSymlink: false, isDataless: false)
+        var readAndHashCounts: [String: Int] = [:]
+        var onReadAndHash: (@Sendable (String) -> Void)?
+
+        func homePath() -> String { base.homePath() }
+        func checkFolderAccess(path: String) -> FolderWalkResult.RootStatus { .ok }
+        func isThirdPartyStoragePath(_ path: String) -> Bool { false }
+        func isPackageDirectory(_ path: String) -> Bool { false }
+        func isPackageDirectory(path: String, bookmark: Data?) -> Bool { false }
+        func cloudProvider(for path: String) -> FolderCloudProvider { .none }
+        func walk(rootPath: String, bookmark: Data?) -> FolderWalkResult {
+            lock.withLock { walksByRoot[rootPath] ?? FolderWalkResult() }
+        }
+        func walk(rootPath: String, bookmark: Data?, includeSoftwarePackages: Bool) -> FolderWalkResult {
+            walk(rootPath: rootPath, bookmark: bookmark)
+        }
+        func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe? {
+            lock.withLock {
+                if let explicit = probeHandlers[path] { return explicit }
+                return defaultProbe
+            }
+        }
+        func readMetadata(path: String, canonicalRoot: String, isImage: Bool) -> (isScreenshot: Bool, platform: FolderPlatformMetadata?) {
+            (false, nil)
+        }
+        func canOpen(path: String, canonicalRoot: String) -> Bool { true }
+        func readAndHash(
+            path: String,
+            canonicalRoot: String,
+            expectedDevice: UInt64?,
+            expectedInode: UInt64?,
+            maxInlineBytes: Int?
+        ) -> FolderFileReadResult? {
+            let (hook, result): ((@Sendable (String) -> Void)?, FolderFileReadResult?) = lock.withLock {
+                readAndHashCounts[path, default: 0] += 1
+                let h = onReadAndHash
+                if let explicit = readHandlers[path] { return (h, explicit) }
+                let bytes = Data("body-\(path)".utf8)
+                return (h, FolderFileReadResult(
+                    sha256: "hash-\(path)",
+                    sizeBytes: Int64(bytes.count),
+                    inlineData: maxInlineBytes != nil ? bytes : nil
+                ))
+            }
+            hook?(path)
+            return result
+        }
+
+        func readCount(for path: String) -> Int {
+            lock.withLock { readAndHashCounts[path, default: 0] }
+        }
+        func stageFile(
+            sourcePath: String, canonicalRoot: String, destinationURL: URL,
+            expectedSHA256: String?, imageConversion: FolderImageConversion, maxImagePixels: Int64, maxBytes: Int64
+        ) -> FolderStagedFileResult {
+            .ready(sha256: expectedSHA256 ?? "staged-sha", sizeBytes: 32, finalExtension: (sourcePath as NSString).pathExtension)
+        }
+    }
+
+    private struct DecodedFolderLedger: Codable {
+        var v: Int
+        var folders: [FolderSourceEngine.FolderRecord]
+    }
+
+    private func makeSyntheticPending(
+        folderID: String = "f1",
+        relPath: String,
+        previousPath: String? = nil,
+        verb: FolderActivityVerb,
+        kind: FolderFileKind = .notes,
+        delivery: FolderDeliveryMode = .metadataOnly,
+        eventMs: Int64,
+        inlineNoteText: String? = nil,
+        contentHash: String? = nil,
+        fileExtension: String? = "md",
+        sizeBytes: Int64? = 32
+    ) -> FolderSourceEngine.PendingEvent {
+        let tz = TimeZone(identifier: "UTC")!
+        let stamp = ObsidianStamp(milliseconds: eventMs, timeZone: tz)
+        let windowSecs = FolderSourceWireConstants.windowSeconds
+        let localWallSec = stamp.epochSeconds + Int64(stamp.offsetSeconds)
+        let rem = ((localWallSec % windowSecs) + windowSecs) % windowSecs
+        let winEnd = (stamp.epochSeconds + (windowSecs - rem)) * 1000
+        return FolderSourceEngine.PendingEvent(
+            id: "\(folderID)|\(relPath)|\(verb.rawValue)|\(eventMs)",
+            relPath: relPath,
+            previousPath: previousPath,
+            verb: verb,
+            kind: kind,
+            delivery: delivery,
+            eventMs: eventMs,
+            observedMs: eventMs,
+            atRFC3339: stamp.rfc3339,
+            observedRFC3339: stamp.rfc3339,
+            createdRFC3339: nil,
+            modifiedRFC3339: stamp.rfc3339,
+            fileExtension: fileExtension,
+            sizeBytes: sizeBytes,
+            window: stamp.window,
+            windowEndMs: winEnd,
+            contentHash: contentHash,
+            inlineNoteText: inlineNoteText,
+            platform: nil
+        )
+    }
+
+    @Test func confirmFolderPendingInvariantsAndScaleParity() async throws {
+        let stateDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("folder-confirm-invariants-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: stateDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: stateDir) }
+
+        let root = "/synthetic/confirm-root"
+        let nowDate = Date(timeIntervalSince1970: 1_798_500_000)
+        let nowMs = Int64(nowDate.timeIntervalSince1970 * 1000)
+        let recentMs = nowMs - 60_000
+        let preSpanMs = nowMs - (60 * 86_400 * 1000) // 60 days old (< 30 day cutoff)
+
+        let prePending: [FolderSourceEngine.PendingEvent] = [
+            makeSyntheticPending(relPath: "replace-removed.md", verb: .removed, eventMs: recentMs - 5_000),
+            makeSyntheticPending(relPath: "replace-plain-rename.md", previousPath: "old-a.md", verb: .renamed, delivery: .metadataOnly, eventMs: recentMs - 5_000),
+            makeSyntheticPending(relPath: "keep-content-rename.md", previousPath: "old-b.md", verb: .renamed, delivery: .content, eventMs: recentMs - 5_000, inlineNoteText: "kept text", contentHash: "h-keep"),
+            makeSyntheticPending(relPath: "keep-waiting-added.md", verb: .added, delivery: .content, eventMs: recentMs - 5_000, inlineNoteText: "waiting text", contentHash: "h-wait"),
+            makeSyntheticPending(relPath: "unreadable-keep.md", verb: .removed, eventMs: recentMs - 5_000),
+            makeSyntheticPending(relPath: "ignored-keep.xyz", verb: .removed, kind: .documents, eventMs: recentMs - 5_000, fileExtension: "xyz"),
+            makeSyntheticPending(relPath: "prespan-keep.md", verb: .removed, eventMs: recentMs - 5_000),
+            makeSyntheticPending(relPath: "photo.jpg", previousPath: "old-photo.jpg", verb: .renamed, kind: .photos, delivery: .metadataOnly, eventMs: recentMs - 5_000, fileExtension: "jpg"),
+            makeSyntheticPending(relPath: "photo.jpg", verb: .removed, kind: .photos, delivery: .metadataOnly, eventMs: recentMs - 4_000, fileExtension: "jpg"),
+        ]
+        var kinds = FolderKinds.allOn
+        kinds.other = false
+        let folder = FolderSourceEngine.FolderRecord(
+            id: "f1",
+            path: root,
+            name: "ConfirmTest",
+            mode: .settingUp,
+            kinds: kinds,
+            span: .last30Days,
+            pending: prePending,
+            photoPathOptedIn: true
+        )
+        try JSONEncoder().encode(DecodedFolderLedger(v: 1, folders: [folder]))
+            .write(to: stateDir.appendingPathComponent("ledger.json"))
+
+        let reader = SyntheticFolderReader()
+        func scanned(_ rel: String, ext: String, modMs: Int64 = recentMs, inode: UInt64) -> FolderScannedFile {
+            FolderScannedFile(
+                relativePath: rel, absolutePath: "\(root)/\(rel)", fileExtension: ext,
+                sizeBytes: 64, modifiedMs: modMs, createdMs: modMs, device: 1, inode: inode, isSymlink: false
+            )
+        }
+        var walkFiles: [FolderScannedFile] = [
+            scanned("replace-removed.md", ext: "md", inode: 1),
+            scanned("replace-plain-rename.md", ext: "md", inode: 2),
+            scanned("keep-content-rename.md", ext: "md", inode: 3),
+            scanned("keep-waiting-added.md", ext: "md", inode: 4),
+            scanned("unreadable-keep.md", ext: "md", inode: 5),
+            scanned("ignored-keep.xyz", ext: "xyz", inode: 6),
+            scanned("prespan-keep.md", ext: "md", modMs: preSpanMs, inode: 7),
+            scanned("photo.jpg", ext: "jpg", inode: 8),
+        ]
+        for i in 0..<1_500 {
+            let ext = i % 2 == 0 ? "md" : "pdf"
+            walkFiles.append(scanned("scale-\(String(format: "%04d", i)).\(ext)", ext: ext, inode: UInt64(100 + i)))
+        }
+        reader.walksByRoot[root] = FolderWalkResult(status: .ok, complete: true, files: walkFiles)
+        reader.readHandlers["\(root)/unreadable-keep.md"] = .some(nil)
+
+        let engine = FolderSourceEngine(directory: stateDir, reader: reader, timeZone: { TimeZone(identifier: "UTC")! })
+        // Leave folderPhotosCapabilityListed == nil so holdsPhotos == true for photos!
+        let confirmed = await engine.confirmFolder(id: "f1", now: nowDate)
+        #expect(confirmed)
+
+        let saved = try JSONDecoder().decode(
+            DecodedFolderLedger.self,
+            from: Data(contentsOf: stateDir.appendingPathComponent("ledger.json"))
+        )
+        let savedFolder = try #require(saved.folders.first)
+        let pendingByPath = Dictionary(grouping: savedFolder.pending, by: \.relPath)
+
+        // Replaced pre-existing .removed and plain .renamed with confirmed .added.
+        #expect(pendingByPath["replace-removed.md"]?.map(\.verb) == [.added])
+        #expect(pendingByPath["replace-plain-rename.md"]?.map(\.verb) == [.added])
+        // waitingPaths (content-carrying .renamed and .added) stayed untouched in place.
+        #expect(pendingByPath["keep-content-rename.md"]?.map(\.verb) == [.renamed])
+        #expect(pendingByPath["keep-content-rename.md"]?.first?.inlineNoteText == "kept text")
+        #expect(pendingByPath["keep-waiting-added.md"]?.map(\.verb) == [.added])
+        #expect(pendingByPath["keep-waiting-added.md"]?.first?.inlineNoteText == "waiting text")
+        // Early-skip / failure branches left pre-existing pending untouched.
+        #expect(pendingByPath["unreadable-keep.md"]?.map(\.verb) == [.removed])
+        #expect(pendingByPath["ignored-keep.xyz"]?.map(\.verb) == [.removed])
+        #expect(pendingByPath["prespan-keep.md"]?.map(\.verb) == [.removed])
+        // holdsPhotos dropped .renamed while retaining .removed.
+        #expect(pendingByPath["photo.jpg"]?.map(\.verb) == [.removed])
+        // All 1,500 scale files appended in exact order, with exact total pending count and ordering.
+        let scalePending = savedFolder.pending.filter { $0.relPath.hasPrefix("scale-") }
+        #expect(scalePending.count == 1_500)
+        #expect(scalePending.map(\.relPath) == (0..<1_500).map { i in
+            "scale-\(String(format: "%04d", i)).\(i % 2 == 0 ? "md" : "pdf")"
+        })
+        #expect(savedFolder.pending.count == 1_508)
+        #expect(savedFolder.files.count == 1_503) // 1500 scale + replace-removed + replace-plain-rename + prespan-keep
+
+        // Mid-walk `look.isChoiceAtRisk` abort restores `before` (including `before.pending` verbatim)
+        // even after earlier files have accumulated deferred removals/appends.
+        let abortDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("folder-confirm-abort-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: abortDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: abortDir) }
+        try JSONEncoder().encode(DecodedFolderLedger(v: 1, folders: [folder]))
+            .write(to: abortDir.appendingPathComponent("ledger.json"))
+        let abortReader = SyntheticFolderReader()
+        abortReader.walksByRoot[root] = FolderWalkResult(status: .ok, complete: true, files: [
+            scanned("replace-removed.md", ext: "md", inode: 1),
+            scanned("photo.jpg", ext: "jpg", inode: 8),
+            scanned("scale-0000.md", ext: "md", inode: 100),
+            scanned("scale-0001.pdf", ext: "pdf", inode: 101),
+        ])
+        let abortEngine = FolderSourceEngine(directory: abortDir, reader: abortReader, timeZone: { TimeZone(identifier: "UTC")! })
+        let riskEntered = DispatchSemaphore(value: 0)
+        let (riskStream, riskContinuation) = AsyncStream<Void>.makeStream()
+        let riskTaskLock = OSAllocatedUnfairLock<Task<Void, Never>?>(initialState: nil)
+        let riskWaitResult = OSAllocatedUnfairLock<DispatchTimeoutResult?>(initialState: nil)
+        abortReader.onReadAndHash = { path in
+            guard path.hasSuffix("/scale-0000.md") else { return }
+            let task = Task.detached {
+                await abortEngine.look.quit(within: 5) {
+                    await abortEngine.look.choose {
+                        riskEntered.signal()
+                        for await _ in riskStream {}
+                    }
+                }
+            }
+            riskTaskLock.withLock { $0 = task }
+            let waitOutcome = riskEntered.wait(timeout: .now() + 5)
+            riskWaitResult.withLock { $0 = waitOutcome }
+        }
+        let abortedConfirm = await abortEngine.confirmFolder(id: "f1", now: nowDate)
+        riskContinuation.finish()
+        if let task = riskTaskLock.withLock({ $0 }) {
+            await task.value
+        }
+        #expect(riskWaitResult.withLock { $0 } == .success)
+        #expect(!abortedConfirm)
+        // Flush live in-memory ledger via a no-op choice update to inspect exact restored `before.pending`.
+        _ = await abortEngine.selectSpan(id: "f1", span: .last30Days)
+        let afterAbort = try JSONDecoder().decode(
+            DecodedFolderLedger.self,
+            from: Data(contentsOf: abortDir.appendingPathComponent("ledger.json"))
+        )
+        let abortedFolder = try #require(afterAbort.folders.first)
+        #expect(abortedFolder.mode == .settingUp)
+        #expect(abortedFolder.pending == prePending)
+        #expect(abortedFolder.files.isEmpty)
+    }
+
+    @Test func scanOneStep1RenameNegativeTwinsAndStep2LastWaitingMsParity() async throws {
+        let stateDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("folder-scan-twins-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: stateDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: stateDir) }
+
+        let root = "/synthetic/scan-root"
+        let nowDate = Date(timeIntervalSince1970: 1_798_500_000)
+        let nowMs = Int64(nowDate.timeIntervalSince1970 * 1000)
+        let oldMs = nowMs - 600_000
+
+        func tracked(
+            _ rel: String, ext: String = "pdf", dev: UInt64 = 1, ino: UInt64, size: Int64 = 50,
+            hash: String? = nil, kind: FolderFileKind = .documents,
+            delivered: Bool = true, excludedBeforeSpan: Bool = false
+        ) -> FolderSourceEngine.TrackedFile {
+            FolderSourceEngine.TrackedFile(
+                relPath: rel, device: dev, inode: ino, sizeBytes: size, modifiedMs: oldMs,
+                createdMs: oldMs, fileExtension: ext, kind: kind, delivery: .content,
+                contentHash: hash, deliveredToJournal: delivered, excludedBeforeSpan: excludedBeforeSpan
+            )
+        }
+
+        let files: [String: FolderSourceEngine.TrackedFile] = [
+            // Negative twin (a): inode == 0 files on same device with distinct sizes/hashes must NOT match.
+            "zero-old-1.pdf": tracked("zero-old-1.pdf", ino: 0, size: 101, hash: "h-z1"),
+            "zero-old-2.pdf": tracked("zero-old-2.pdf", ino: 0, size: 102, hash: "h-z2"),
+            // Negative twin (b): two identical (size, sha256) disappeared files with distinct inodes 101 & 102.
+            "dup-a.pdf": tracked("dup-a.pdf", ino: 101, size: 200, hash: "h-dup"),
+            "dup-b.pdf": tracked("dup-b.pdf", ino: 102, size: 200, hash: "h-dup"),
+            // Negative twin (c): readAndHash == nil leaves bucket unconsumed for next candidate.
+            "unreadable-target.pdf": tracked("unreadable-target.pdf", ino: 201, size: 300, hash: "h-300"),
+            // Negative twin (d): hash fallback with newer modifiedMs keeps isEdited == false (both delivered
+            // and pre-span undelivered files — setting isEdited = true would double readAndHash AND wrongly
+            // clear excludedBeforeSpan / enqueue .added on the pre-span file).
+            "hash-mtime.pdf": tracked("hash-mtime.pdf", ino: 301, size: 400, hash: "h-400"),
+            "hash-prespan.pdf": tracked("hash-prespan.pdf", ino: 302, size: 405, hash: "h-405", delivered: false, excludedBeforeSpan: true),
+            // Step 2 (a): non-note doc B with pending .renamed A -> B at rename.eventMs == nowMs -> tombstoned -> evMs == nowMs.
+            "step2-nonnote-b.pdf": tracked("step2-nonnote-b.pdf", ino: 401, size: 500, hash: "h-500"),
+            // Step 2 (b): earlier-sorted "step2-chain-a.pdf" emits .removed at nowMs, then "step2-chain-b.pdf"
+            // (with .renamed "step2-chain-a.pdf" -> "step2-chain-b.pdf" at nowMs - 10_000) resolves knownAs == "step2-chain-a.pdf"
+            // and bumps its .removed eventMs to nowMs + 1.
+            "step2-chain-a.pdf": tracked("step2-chain-a.pdf", ino: 501, size: 501, hash: "h-501"),
+            "step2-chain-b.pdf": tracked("step2-chain-b.pdf", ino: 502, size: 502, hash: "h-502"),
+        ]
+        let pending: [FolderSourceEngine.PendingEvent] = [
+            makeSyntheticPending(
+                relPath: "step2-nonnote-b.pdf", previousPath: "step2-nonnote-a.pdf",
+                verb: .renamed, kind: .documents, delivery: .metadataOnly, eventMs: nowMs, fileExtension: "pdf"
+            ),
+            makeSyntheticPending(
+                relPath: "step2-chain-b.pdf", previousPath: "step2-chain-a.pdf",
+                verb: .renamed, kind: .documents, delivery: .metadataOnly, eventMs: nowMs - 10_000, fileExtension: "pdf"
+            ),
+        ]
+        let folder = FolderSourceEngine.FolderRecord(
+            id: "f1", path: root, name: "ScanTwins", mode: .on, files: files, pending: pending
+        )
+        try JSONEncoder().encode(DecodedFolderLedger(v: 1, folders: [folder]))
+            .write(to: stateDir.appendingPathComponent("ledger.json"))
+
+        let reader = SyntheticFolderReader()
+        let settledModMs = nowMs - 60_000
+        func cand(_ rel: String, ino: UInt64, size: Int64, modMs: Int64 = oldMs) -> FolderScannedFile {
+            FolderScannedFile(
+                relativePath: rel, absolutePath: "\(root)/\(rel)", fileExtension: "pdf",
+                sizeBytes: size, modifiedMs: modMs, createdMs: modMs, device: 1, inode: ino, isSymlink: false
+            )
+        }
+        reader.walksByRoot[root] = FolderWalkResult(status: .ok, complete: true, files: [
+            cand("zero-new-1.pdf", ino: 0, size: 111),
+            cand("zero-new-2.pdf", ino: 0, size: 112),
+            cand("moved-dup-a.pdf", ino: 101, size: 200),
+            cand("moved-dup-b-hash.pdf", ino: 999, size: 200),
+            cand("fail-read-300.pdf", ino: 888, size: 300),
+            cand("good-read-300.pdf", ino: 889, size: 300),
+            cand("moved-hash-mtime.pdf", ino: 777, size: 400, modMs: settledModMs),
+            cand("moved-hash-prespan.pdf", ino: 778, size: 405, modMs: settledModMs),
+        ])
+        reader.readHandlers["\(root)/zero-new-1.pdf"] = FolderFileReadResult(sha256: "h-n1", sizeBytes: 111, inlineData: nil)
+        reader.readHandlers["\(root)/zero-new-2.pdf"] = FolderFileReadResult(sha256: "h-n2", sizeBytes: 112, inlineData: nil)
+        reader.readHandlers["\(root)/moved-dup-b-hash.pdf"] = FolderFileReadResult(sha256: "h-dup", sizeBytes: 200, inlineData: nil)
+        reader.readHandlers["\(root)/fail-read-300.pdf"] = .some(nil)
+        reader.readHandlers["\(root)/good-read-300.pdf"] = FolderFileReadResult(sha256: "h-300", sizeBytes: 300, inlineData: nil)
+        reader.readHandlers["\(root)/moved-hash-mtime.pdf"] = FolderFileReadResult(sha256: "h-400", sizeBytes: 400, inlineData: nil)
+        reader.readHandlers["\(root)/moved-hash-prespan.pdf"] = FolderFileReadResult(sha256: "h-405", sizeBytes: 405, inlineData: nil)
+
+        let engine = FolderSourceEngine(directory: stateDir, reader: reader, timeZone: { TimeZone(identifier: "UTC")! })
+        _ = await engine.scanFolder(id: "f1", now: nowDate)
+
+        let saved = try JSONDecoder().decode(
+            DecodedFolderLedger.self,
+            from: Data(contentsOf: stateDir.appendingPathComponent("ledger.json"))
+        )
+        let savedFolder = try #require(saved.folders.first)
+        let renames = savedFolder.pending.filter { $0.verb == .renamed }
+        let removals = savedFolder.pending.filter { $0.verb == .removed }
+
+        // (a) inode == 0 files did NOT rename-match; both emitted .removed.
+        #expect(!renames.contains { $0.previousPath == "zero-old-1.pdf" || $0.previousPath == "zero-old-2.pdf" })
+        #expect(removals.contains { $0.relPath == "zero-old-1.pdf" })
+        #expect(removals.contains { $0.relPath == "zero-old-2.pdf" })
+
+        // (b) dup-a matched by inode; dup-b matched by hash fallback.
+        #expect(renames.contains { $0.previousPath == "dup-a.pdf" && $0.relPath == "moved-dup-a.pdf" })
+        #expect(renames.contains { $0.previousPath == "dup-b.pdf" && $0.relPath == "moved-dup-b-hash.pdf" })
+
+        // (c) fail-read-300 left bucket unconsumed -> good-read-300 matched unreadable-target.pdf,
+        // and fail-read-300 routed to remainingNew where its unreadable read bumped cantRead without tracking/pending.
+        #expect(renames.contains { $0.previousPath == "unreadable-target.pdf" && $0.relPath == "good-read-300.pdf" })
+        #expect(savedFolder.cantRead == 1)
+        #expect(savedFolder.files["fail-read-300.pdf"] == nil)
+        #expect(!savedFolder.pending.contains { $0.relPath == "fail-read-300.pdf" })
+
+        // (d) hash-fallback match with newer modifiedMs kept isEdited == false:
+        // hashed exactly ONCE (not re-hashed in Step 4), updated modifiedMs, and preserved excludedBeforeSpan == true
+        // with zero .added/.edited/.renamed events on the pre-span file.
+        #expect(renames.contains { $0.previousPath == "hash-mtime.pdf" && $0.relPath == "moved-hash-mtime.pdf" })
+        #expect(savedFolder.files["moved-hash-mtime.pdf"]?.modifiedMs == settledModMs)
+        #expect(reader.readCount(for: "\(root)/moved-hash-mtime.pdf") == 1)
+        #expect(!savedFolder.pending.contains { $0.relPath == "moved-hash-mtime.pdf" && $0.verb != .renamed })
+        #expect(reader.readCount(for: "\(root)/moved-hash-prespan.pdf") == 1)
+        #expect(savedFolder.files["moved-hash-prespan.pdf"]?.excludedBeforeSpan == true)
+        #expect(savedFolder.files["moved-hash-prespan.pdf"]?.modifiedMs == settledModMs)
+        #expect(!savedFolder.pending.contains { $0.relPath == "moved-hash-prespan.pdf" })
+
+        // Step 2 (a): tombstoned rename at nowMs excluded from lastWaitingMs -> .removed has eventMs == nowMs.
+        let nonNoteRemoval = try #require(removals.first { $0.relPath == "step2-nonnote-a.pdf" })
+        #expect(nonNoteRemoval.eventMs == nowMs)
+
+        // Step 2 (b): two chained removals targeting "step2-chain-a.pdf" get nowMs and nowMs + 1.
+        let chainRemovals = removals.filter { $0.relPath == "step2-chain-a.pdf" }.map(\.eventMs).sorted()
+        #expect(chainRemovals == [nowMs, nowMs + 1])
+    }
+
+    @Test func scanOneBulkDirectoryRenameAndBulkRemovalParity() async throws {
+        let stateDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("folder-bulk-rename-remove-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: stateDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: stateDir) }
+
+        let root = "/synthetic/bulk-root"
+        let nowDate = Date(timeIntervalSince1970: 1_798_500_000)
+        let nowMs = Int64(nowDate.timeIntervalSince1970 * 1000)
+        let oldMs = nowMs - 600_000
+        let count = 1_000
+
+        var files: [String: FolderSourceEngine.TrackedFile] = [:]
+        var pending: [FolderSourceEngine.PendingEvent] = []
+        var movedWalk: [FolderScannedFile] = []
+        for i in 0..<count {
+            let isNote = i % 2 == 0
+            let ext = isNote ? "md" : "pdf"
+            let oldRel = "dir-a/item-\(String(format: "%04d", i)).\(ext)"
+            let newRel = "dir-b/item-\(String(format: "%04d", i)).\(ext)"
+            files[oldRel] = FolderSourceEngine.TrackedFile(
+                relPath: oldRel, device: 1, inode: UInt64(10_000 + i), sizeBytes: 64,
+                modifiedMs: oldMs, createdMs: oldMs, fileExtension: ext,
+                kind: isNote ? .notes : .documents, delivery: .content,
+                contentHash: "h-\(i)", deliveredToJournal: true
+            )
+            if i < 50 {
+                // Pre-existing rename chain + pending note text on first 50 items.
+                pending.append(makeSyntheticPending(
+                    relPath: oldRel, previousPath: "dir-0/item-\(String(format: "%04d", i)).\(ext)",
+                    verb: .renamed, kind: isNote ? .notes : .documents, delivery: .metadataOnly,
+                    eventMs: oldMs, fileExtension: ext
+                ))
+                if isNote {
+                    pending.append(makeSyntheticPending(
+                        relPath: oldRel, verb: .edited, kind: .notes, delivery: .content,
+                        eventMs: oldMs + 100, inlineNoteText: "note-body-\(i)",
+                        contentHash: "h-\(i)", fileExtension: "md"
+                    ))
+                }
+            }
+            movedWalk.append(FolderScannedFile(
+                relativePath: newRel, absolutePath: "\(root)/\(newRel)", fileExtension: ext,
+                sizeBytes: 64, modifiedMs: oldMs, createdMs: oldMs,
+                device: 1, inode: UInt64(10_000 + i), isSymlink: false
+            ))
+        }
+        let folder = FolderSourceEngine.FolderRecord(
+            id: "f1", path: root, name: "Bulk", mode: .on, files: files, pending: pending
+        )
+        try JSONEncoder().encode(DecodedFolderLedger(v: 1, folders: [folder]))
+            .write(to: stateDir.appendingPathComponent("ledger.json"))
+
+        let reader = SyntheticFolderReader()
+        reader.walksByRoot[root] = FolderWalkResult(status: .ok, complete: true, files: movedWalk)
+        let engine = FolderSourceEngine(directory: stateDir, reader: reader, timeZone: { TimeZone(identifier: "UTC")! })
+        _ = await engine.scanFolder(id: "f1", now: nowDate)
+
+        let afterRename = try JSONDecoder().decode(
+            DecodedFolderLedger.self,
+            from: Data(contentsOf: stateDir.appendingPathComponent("ledger.json"))
+        )
+        let renamedFolder = try #require(afterRename.folders.first)
+        let renamedEvents = renamedFolder.pending.filter { $0.verb == .renamed }
+        #expect(renamedEvents.count == count)
+        #expect(renamedFolder.pending.filter { $0.verb == .removed }.isEmpty)
+        // First 50 preserved original dir-0 previousPath and original rename eventMs (oldMs),
+        // while unchained renames stamp nowMs; notes kept inline text.
+        let chained0 = try #require(renamedEvents.first { $0.relPath == "dir-b/item-0000.md" })
+        #expect(chained0.previousPath == "dir-0/item-0000.md")
+        #expect(chained0.eventMs == oldMs)
+        let unchained999 = try #require(renamedEvents.first { $0.relPath == "dir-b/item-0999.pdf" })
+        #expect(unchained999.previousPath == "dir-a/item-0999.pdf")
+        #expect(unchained999.eventMs == nowMs)
+        #expect(renamedFolder.pending.contains { $0.relPath == "dir-b/item-0000.md" && $0.inlineNoteText == "note-body-0" })
+
+        // Now remove all 1,000 files in one scan -> 1,000 .removed events with exact knownAs paths and timestamps.
+        let removeDate = nowDate.addingTimeInterval(60)
+        let removeMs = Int64(removeDate.timeIntervalSince1970 * 1000)
+        reader.walksByRoot[root] = FolderWalkResult(status: .ok, complete: true, files: [])
+        _ = await engine.scanFolder(id: "f1", now: removeDate)
+        let afterRemove = try JSONDecoder().decode(
+            DecodedFolderLedger.self,
+            from: Data(contentsOf: stateDir.appendingPathComponent("ledger.json"))
+        )
+        let removedFolder = try #require(afterRemove.folders.first)
+        let removalEvents = removedFolder.pending.filter { $0.verb == .removed }
+        #expect(removalEvents.count == count)
+        // Note removal with pending rename uses leftMs (rename.eventMs == oldMs); document removal uses removeMs.
+        let noteRemoval = try #require(removalEvents.first { $0.relPath == "dir-0/item-0000.md" })
+        #expect(noteRemoval.eventMs == oldMs)
+        let docRemoval = try #require(removalEvents.first { $0.relPath == "dir-a/item-0999.pdf" })
+        #expect(docRemoval.eventMs == removeMs)
+    }
+
+    @Test func nextDeliverySkipsBlockedWindowsAndPreservesFolderTieAndOrder() async throws {
+        let stateDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("folder-nextdelivery-skip-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: stateDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: stateDir) }
+
+        let root1 = "/synthetic/nd-f1"
+        let root2 = "/synthetic/nd-f2"
+        let baseMs: Int64 = 1_798_000_000_000 // aligned well before now
+        let nowDate = Date(timeIntervalSince1970: Double(baseMs) / 1000.0 + 60_000)
+
+        var f1Pending: [FolderSourceEngine.PendingEvent] = []
+        var f1Files: [String: FolderSourceEngine.TrackedFile] = [:]
+        func trackedDoc(_ rel: String, hash: String, ino: UInt64) -> FolderSourceEngine.TrackedFile {
+            FolderSourceEngine.TrackedFile(
+                relPath: rel, device: 1, inode: ino, sizeBytes: 32, modifiedMs: oldestMs, createdMs: oldestMs,
+                fileExtension: "pdf", kind: .documents, delivery: .content, contentHash: hash,
+                deliveredToJournal: false, excludedBeforeSpan: false, lastSentHash: nil, lastNoteText: nil
+            )
+        }
+        let reader = SyntheticFolderReader()
+        // Window 0 (oldest): two deliverable events in f1, plus one in f2 (tie).
+        let oldestMs = baseMs
+        f1Pending.append(makeSyntheticPending(
+            folderID: "f1", relPath: "deliver-first.pdf", verb: .added, kind: .documents,
+            delivery: .content, eventMs: oldestMs + 1_000, contentHash: "h-1", fileExtension: "pdf"
+        ))
+        f1Files["deliver-first.pdf"] = trackedDoc("deliver-first.pdf", hash: "h-1", ino: 1)
+        f1Pending.append(makeSyntheticPending(
+            folderID: "f1", relPath: "deliver-second.pdf", verb: .added, kind: .documents,
+            delivery: .content, eventMs: oldestMs + 2_000, contentHash: "h-2", fileExtension: "pdf"
+        ))
+        f1Files["deliver-second.pdf"] = trackedDoc("deliver-second.pdf", hash: "h-2", ino: 2)
+        // Windows 1..99 (newer): dataless content files in f1 that must be skipped.
+        for w in 1...99 {
+            let rel = "blocked-\(w).pdf"
+            f1Pending.append(makeSyntheticPending(
+                folderID: "f1", relPath: rel, verb: .added, kind: .documents,
+                delivery: .content, eventMs: oldestMs + Int64(w) * 300_000, contentHash: "hb-\(w)", fileExtension: "pdf"
+            ))
+            f1Files[rel] = trackedDoc(rel, hash: "hb-\(w)", ino: UInt64(10 + w))
+            reader.probeHandlers["\(root1)/\(rel)"] = FolderFileProbe(isRegular: true, isSymlink: false, isDataless: true)
+        }
+        let f2Pending: [FolderSourceEngine.PendingEvent] = [
+            makeSyntheticPending(
+                folderID: "f2", relPath: "f2-doc.pdf", verb: .added, kind: .documents,
+                delivery: .content, eventMs: oldestMs + 500, contentHash: "h-f2", fileExtension: "pdf"
+            )
+        ]
+        let f2Files: [String: FolderSourceEngine.TrackedFile] = [
+            "f2-doc.pdf": trackedDoc("f2-doc.pdf", hash: "h-f2", ino: 200)
+        ]
+
+        let f1 = FolderSourceEngine.FolderRecord(id: "f1", path: root1, name: "F1", mode: .on, files: f1Files, pending: f1Pending)
+        let f2 = FolderSourceEngine.FolderRecord(id: "f2", path: root2, name: "F2", mode: .on, files: f2Files, pending: f2Pending)
+        try JSONEncoder().encode(DecodedFolderLedger(v: 1, folders: [f1, f2]))
+            .write(to: stateDir.appendingPathComponent("ledger.json"))
+
+        let engine = FolderSourceEngine(directory: stateDir, reader: reader, timeZone: { TimeZone(identifier: "UTC")! })
+        let upload = try #require(await engine.nextDelivery(now: nowDate, ownerPaused: false))
+        // Folder 1 (idx == 0) wins window tie over Folder 2 after skipping all 99 blocked windows,
+        // and preserves oldest-first event order within window 0.
+        #expect(upload.folderID == "f1")
+        #expect(upload.items.map(\.path) == ["deliver-first.pdf", "deliver-second.pdf"])
+    }
 }

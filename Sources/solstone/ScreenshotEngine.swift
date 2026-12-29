@@ -278,17 +278,25 @@ actor ScreenshotEngine {
     func confirm(now: Date) {
         guard ledger.consented, ledger.enabled, ledger.access == .ok, !countFailed else { return }
         let start = ledger.span.start(now: now, timeZone: timeZone())
-        let delivered = deliveredHashes
+        let delivered = deliveredLookup
         ledger.items.removeAll { $0.inFrozen && ($0.outcome == .pending || $0.outcome == .held) }
         // This backfill is the count the owner just saw, so an earlier one stops counting toward
         // `{d} of {N}`, and a screenshot the ledger already knows joins this one.
-        for index in ledger.items.indices { ledger.items[index].inFrozen = false }
+        var indexByID: [String: Int] = Dictionary(minimumCapacity: ledger.items.count)
+        for index in ledger.items.indices {
+            ledger.items[index].inFrozen = false
+            let id = ledger.items[index].id
+            if indexByID[id] == nil {
+                indexByID[id] = index
+            }
+        }
         var seen = Set<String>()
         for file in ledger.seenCandidates.map(\.candidate) {
-            if alreadyDelivered(file, hashes: delivered) { continue }
-            guard let item = makeItem(file, spanStart: start, delivered: delivered, frozen: true) else { continue }
+            if alreadyDelivered(file, delivered: delivered) { continue }
+            guard let item = makeItem(file, spanStart: start, delivered: delivered.hashes, frozen: true) else { continue }
             guard seen.insert(file.countIdentity).inserted else { continue }
-            guard let index = ledger.items.firstIndex(where: { $0.id == item.id }) else {
+            guard let index = indexByID[item.id] else {
+                indexByID[item.id] = ledger.items.count
                 ledger.items.append(item)
                 continue
             }
@@ -691,17 +699,30 @@ actor ScreenshotEngine {
         }
     }
 
+    private struct DeliveredLookup {
+        let hashes: Set<String>
+        let byPath: [String: [ScreenshotStoredItem]]
+    }
+
     /// What has gone to the journal. A new pairing's restart clears it.
     private var deliveredHashes: Set<String> {
         Set(ledger.items.lazy.filter { $0.outcome == .delivered }.compactMap(\.hash))
     }
 
-    private func alreadyDelivered(_ file: ScreenshotCandidate, hashes: Set<String>) -> Bool {
-        if let hash = file.sha256 { return hashes.contains(hash) }
-        guard file.cloudOnly else { return false }
-        return ledger.items.contains {
-            $0.outcome == .delivered && $0.matchesMetadata(of: file)
+    private var deliveredLookup: DeliveredLookup {
+        var hashes: Set<String> = []
+        var byPath: [String: [ScreenshotStoredItem]] = [:]
+        for item in ledger.items where item.outcome == .delivered {
+            if let hash = item.hash { hashes.insert(hash) }
+            byPath[item.path, default: []].append(item)
         }
+        return DeliveredLookup(hashes: hashes, byPath: byPath)
+    }
+
+    private func alreadyDelivered(_ file: ScreenshotCandidate, delivered: DeliveredLookup) -> Bool {
+        if let hash = file.sha256 { return delivered.hashes.contains(hash) }
+        guard file.cloudOnly, let matches = delivered.byPath[file.path] else { return false }
+        return matches.contains { $0.matchesMetadata(of: file) }
     }
 
     // MARK: - facts
@@ -721,10 +742,10 @@ actor ScreenshotEngine {
                 count = .failed
             } else {
                 let start = ledger.span.start(now: now, timeZone: timeZone())
-                let delivered = deliveredHashes
+                let delivered = deliveredLookup
                 let included = ledger.seenCandidates.map(\.candidate).filter { file in
                     guard file.marked, file.stable else { return false }
-                    if alreadyDelivered(file, hashes: delivered) { return false }
+                    if alreadyDelivered(file, delivered: delivered) { return false }
                     if let when = file.when, when < start { return false }
                     return true
                 }

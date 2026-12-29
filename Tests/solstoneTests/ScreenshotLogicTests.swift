@@ -1464,6 +1464,180 @@ struct ScreenshotEngineTests {
         await source.retryCount()
         #expect(urlCalls.withLock { $0 } == callsAfterDeliver)
     }
+
+    @Test func confirmAndFactsDeliveredLookupAndIndexByIDParity() async throws {
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let t0 = now()
+        let taken = t0.addingTimeInterval(-600)
+
+        func cloudShot(path: String, bytes: Int, when: Date) -> ScreenshotCandidate {
+            ScreenshotCandidate(
+                path: path,
+                marked: true,
+                platformDate: when,
+                fileDate: when,
+                byteCount: bytes,
+                stable: true,
+                header: Data(),
+                sha256: nil,
+                pixelCount: nil,
+                unreadable: false,
+                fileExtension: "png",
+                cloudOnly: true
+            )
+        }
+
+        let matchedCloud = cloudShot(path: "/Users/a/Desktop/shared-cloud.png", bytes: 200, when: taken)
+        let negativeTwinCloud = cloudShot(
+            path: "/Users/a/Desktop/shared-cloud.png",
+            bytes: 999,
+            when: taken.addingTimeInterval(10)
+        )
+        let unreadableCandidate = ScreenshotCandidate(
+            path: "/Users/a/Desktop/bad.png",
+            marked: true,
+            platformDate: taken,
+            fileDate: taken,
+            byteCount: 77,
+            stable: true,
+            header: Data(),
+            sha256: nil,
+            pixelCount: nil,
+            unreadable: true,
+            fileExtension: "png"
+        )
+
+        var seed = ScreenshotLedger()
+        seed.consented = true
+        seed.enabled = true
+        seed.confirmed = false
+        seed.path = "/Users/a/Desktop"
+        seed.folderName = "Desktop"
+        seed.isDesktop = true
+        seed.systemPathAtConsent = "/Users/a/Desktop"
+        seed.access = .ok
+        seed.accessHeld = true
+        seed.movedName = "Desktop"
+        seed.span = .last30Days
+        seed.items = [
+            ScreenshotStoredItem(
+                id: "delivered-local", path: "/Users/a/Desktop/delivered-local.png", outcome: .delivered,
+                capturedAt: taken, takenFrom: "platform", byteCount: 32, fileName: "a.png",
+                inFrozen: true, fileExtension: "png"
+            ),
+            // Two delivered rows sharing the same path; matchedCloud matches the SECOND row.
+            ScreenshotStoredItem(
+                id: "other-cloud-hash-1", path: "/Users/a/Desktop/shared-cloud.png", outcome: .delivered,
+                capturedAt: taken, takenFrom: "platform", byteCount: 100, fileName: "c1.png",
+                inFrozen: true, fileExtension: "png"
+            ),
+            ScreenshotStoredItem(
+                id: "other-cloud-hash-2", path: "/Users/a/Desktop/shared-cloud.png", outcome: .delivered,
+                capturedAt: taken, takenFrom: "platform", byteCount: 200, fileName: "c2.png",
+                inFrozen: true, fileExtension: "png"
+            ),
+            ScreenshotStoredItem(
+                id: "refused-hash", path: "/Users/a/Desktop/refused.png", outcome: .refused,
+                capturedAt: taken, takenFrom: "platform", byteCount: 32, fileName: "r.png",
+                inFrozen: false, fileExtension: "png"
+            ),
+            ScreenshotStoredItem(
+                id: "deleted-hash", path: "/Users/a/Desktop/old-path.png", outcome: .deleted,
+                capturedAt: taken, takenFrom: "platform", byteCount: 32, fileName: "d.png",
+                inFrozen: false, fileExtension: "png"
+            ),
+            ScreenshotStoredItem(
+                id: "path:/Users/a/Desktop/bad.png", path: "/Users/a/Desktop/bad.png", outcome: .unreadable,
+                capturedAt: taken.addingTimeInterval(-5), takenFrom: nil, byteCount: 10, fileName: nil,
+                inFrozen: false, fileExtension: "png"
+            ),
+            // Duplicate-id rows: confirm(now:) must update ONLY the first occurrence.
+            ScreenshotStoredItem(
+                id: "dup-id", path: "/Users/a/Desktop/dup.png", outcome: .refused,
+                capturedAt: taken, takenFrom: "platform", byteCount: 32, fileName: "dup1.png",
+                inFrozen: false, fileExtension: "png"
+            ),
+            ScreenshotStoredItem(
+                id: "dup-id", path: "/Users/a/Desktop/dup.png", outcome: .refused,
+                capturedAt: taken, takenFrom: "platform", byteCount: 32, fileName: "dup2.png",
+                inFrozen: false, fileExtension: "png"
+            ),
+        ]
+
+        var files: [ScreenshotCandidate] = [
+            shot(path: "/Users/a/Desktop/delivered-local.png", hash: "delivered-local", when: taken),
+            matchedCloud,
+            negativeTwinCloud,
+            shot(path: "/Users/a/Desktop/refused.png", hash: "refused-hash", when: taken),
+            shot(path: "/Users/a/Desktop/back-path.png", hash: "deleted-hash", when: taken),
+            unreadableCandidate,
+            shot(path: "/Users/a/Desktop/dup.png", hash: "dup-id", when: taken),
+        ]
+        let freshCount = 1_000
+        for i in 0..<freshCount {
+            files.append(shot(
+                path: "/Users/a/Desktop/fresh-\(String(format: "%04d", i)).png",
+                hash: "fresh-hash-\(i)",
+                when: taken.addingTimeInterval(Double(i % 60))
+            ))
+        }
+        seed.seenCandidates = files.map(ScreenshotCandidateRecord.init)
+        try JSONEncoder().encode(seed).write(to: dir.appendingPathComponent("ledger.json"))
+
+        let reader = FakeShots()
+        reader.files = files
+        let engine = ScreenshotEngine(directory: dir, reader: reader, transport: FakeShotTransport(), timeZone: { self.denver })
+
+        // Before confirm(now:): snapshot() exercises facts(now:pause:paired:) -> DeliveredLookup skips
+        // delivered-local and matchedCloud (second multi-row entry), while counting negativeTwinCloud +
+        // refused + deleted + unreadable + dup + 1000 fresh = 1005.
+        let preConfirm = await engine.snapshot(now: t0, pause: .running, paired: true)
+        #expect(preConfirm.confirmTitle == ScreenshotCopy.confirmTitle(spanFromToday: false, count: freshCount + 5))
+
+        await engine.confirm(now: t0)
+        let saved = try JSONDecoder().decode(
+            ScreenshotLedger.self,
+            from: Data(contentsOf: dir.appendingPathComponent("ledger.json"))
+        )
+
+        // Delivered rows stayed inFrozen == false.
+        let deliveredRows = saved.items.filter { $0.outcome == .delivered }
+        #expect(deliveredRows.count == 3)
+        #expect(deliveredRows.allSatisfy { !$0.inFrozen })
+
+        // Negative-twin cloud candidate queued as .pending (inFrozen == true).
+        let negRow = try #require(saved.items.first { $0.id == negativeTwinCloud.cloudIdentity })
+        #expect(negRow.outcome == .pending)
+        #expect(negRow.inFrozen)
+
+        // Refused row joined frozen while staying .refused.
+        let refusedRow = try #require(saved.items.first { $0.id == "refused-hash" })
+        #expect(refusedRow.outcome == .refused)
+        #expect(refusedRow.inFrozen)
+
+        // Deleted row became .pending with updated path.
+        let deletedRow = try #require(saved.items.first { $0.id == "deleted-hash" })
+        #expect(deletedRow.outcome == .pending)
+        #expect(deletedRow.inFrozen)
+        #expect(deletedRow.path == "/Users/a/Desktop/back-path.png")
+
+        // Unreadable row replaced in place with updated byteCount.
+        let badRow = try #require(saved.items.first { $0.id == "path:/Users/a/Desktop/bad.png" })
+        #expect(badRow.outcome == .unreadable)
+        #expect(badRow.byteCount == 77)
+        #expect(badRow.inFrozen)
+
+        // Duplicate-id rows updated ONLY the first occurrence.
+        let dupRows = saved.items.filter { $0.id == "dup-id" }
+        #expect(dupRows.count == 2)
+        #expect(dupRows[0].inFrozen == true)
+        #expect(dupRows[1].inFrozen == false)
+
+        // All 1,000 fresh items appended in exact order.
+        let freshIDs = saved.items.filter { $0.id.hasPrefix("fresh-hash-") }.map(\.id)
+        #expect(freshIDs == (0..<freshCount).map { "fresh-hash-\($0)" })
+    }
 }
 
 private actor DeliveryReports {

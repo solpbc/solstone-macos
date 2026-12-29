@@ -2078,6 +2078,10 @@ actor FolderSourceEngine {
         }
         var cloudWaitingCount = 0
         var cloudWaitingBytes: Int64 = 0
+        var removeAllPendingPaths: Set<String> = []
+        var removeRenamedPendingPaths: Set<String> = []
+        var appendedPending: [PendingEvent?] = []
+        var appendedIndexByRelPath: [String: Int] = [:]
         for file in walk.files {
             // The choice at risk can be another folder's. This is undone rather than cut short, or older
             // files it hadn't got to would come in later, whatever span was chosen.
@@ -2205,7 +2209,7 @@ actor FolderSourceEngine {
             // Left unread and out of the list, so the look after the journal's answer finds it new.
             if holdsPhotos && kind == .photos {
                 ledger.folders[idx].files[file.relativePath] = nil
-                ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath && $0.verb == .renamed }
+                removeRenamedPendingPaths.insert(file.relativePath)
                 continue
             }
             if delivery != .content, isImage, isUnopened(file, isScreenshot: isScreenshot, canonicalRoot: canonicalRoot) {
@@ -2249,8 +2253,12 @@ actor FolderSourceEngine {
             }()
 
             let evID = Self.eventID(folderID: id, relPath: file.relativePath, verb: .added, ms: evMs)
-            ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath }
-            ledger.folders[idx].pending.append(PendingEvent(
+            removeAllPendingPaths.insert(file.relativePath)
+            if let prior = appendedIndexByRelPath[file.relativePath] {
+                appendedPending[prior] = nil
+            }
+            appendedIndexByRelPath[file.relativePath] = appendedPending.count
+            appendedPending.append(PendingEvent(
                 id: evID,
                 relPath: file.relativePath,
                 previousPath: nil,
@@ -2292,6 +2300,16 @@ actor FolderSourceEngine {
                 lastSentHash: nil,
                 lastNoteText: nil
             )
+        }
+
+        if !removeAllPendingPaths.isEmpty || !removeRenamedPendingPaths.isEmpty {
+            ledger.folders[idx].pending.removeAll { ev in
+                removeAllPendingPaths.contains(ev.relPath)
+                    || (ev.verb == .renamed && removeRenamedPendingPaths.contains(ev.relPath))
+            }
+        }
+        if !appendedPending.isEmpty {
+            ledger.folders[idx].pending.append(contentsOf: appendedPending.compactMap { $0 })
         }
 
         let walkedPaths = Set(walk.files.map(\.relativePath))
@@ -2844,6 +2862,15 @@ actor FolderSourceEngine {
 
         photosWaitingForAnswer[folderID] = photosWaiting
 
+        struct DeviceInode: Hashable {
+            let device: UInt64
+            let inode: UInt64
+        }
+        struct SizeHashKey: Hashable {
+            let size: Int64
+            let hash: String
+        }
+
         // Only a complete walk may treat disappeared paths as renames or removals, and
         // evicted iCloud files / stubs / partial downloads / unreachable dirs / retired software
         // packages are protected.
@@ -2862,6 +2889,11 @@ actor FolderSourceEngine {
                 ledger.folders[idx].files.removeValue(forKey: rel)
                 changed = true
             }
+            var unsettledDevInodes: Set<DeviceInode> = []
+            unsettledDevInodes.reserveCapacity(unsettledNew.count)
+            for file in unsettledNew where file.inode != 0 {
+                unsettledDevInodes.insert(DeviceInode(device: file.device, inode: file.inode))
+            }
             disappearedPaths = ledger.folders[idx].files.keys
                 .filter { rel in
                     if seenPaths.contains(rel) { return false }
@@ -2871,7 +2903,8 @@ actor FolderSourceEngine {
                     if walk.unreachablePrefixes.contains(where: { FolderSoftwarePackages.pathInPrefixCI(rel, prefix: $0) }) { return false }
                     // Renamed, and still being written or a photo that waits: a later look can tell what became of it.
                     if let old = ledger.folders[idx].files[rel],
-                       unsettledNew.contains(where: { $0.inode != 0 && $0.inode == old.inode && $0.device == old.device }) {
+                       old.inode != 0,
+                       unsettledDevInodes.contains(DeviceInode(device: old.device, inode: old.inode)) {
                         return false
                     }
                     return true
@@ -2882,133 +2915,185 @@ actor FolderSourceEngine {
         }
 
         // 1. Match renames first: same (device, inode), or same (sizeBytes, sha256).
-        var matchedDisappeared: Set<String> = []
+        // 2. Delete-before-send & `removed` events (only when walk.complete == true).
         var remainingNew: [FolderScannedFile] = []
-        let disappearedSizes: Set<Int64> = Set(disappearedPaths.compactMap { ledger.folders[idx].files[$0]?.sizeBytes })
-
-        for cand in newCandidates {
-            var matchedOld: String?
-            var isEdited = false
-            // Inode match
-            for oldRel in disappearedPaths where !matchedDisappeared.contains(oldRel) {
-                if let old = ledger.folders[idx].files[oldRel],
-                   old.device == cand.device && old.inode == cand.inode && cand.inode != 0 {
-                    matchedOld = oldRel
-                    isEdited = old.sizeBytes != cand.sizeBytes || old.modifiedMs != cand.modifiedMs
-                        || readsAgain(oldRel, idx: idx)
-                    break
+        if disappearedPaths.isEmpty {
+            remainingNew = newCandidates
+        } else {
+            var matchedDisappeared: Set<String> = []
+            var disappearedByDevInode: [DeviceInode: [String]] = [:]
+            var devInodeCursor: [DeviceInode: Int] = [:]
+            var disappearedBySizeHash: [SizeHashKey: [String]] = [:]
+            var sizeHashCursor: [SizeHashKey: Int] = [:]
+            var disappearedHashSizes: Set<Int64> = []
+            for oldRel in disappearedPaths {
+                guard let old = ledger.folders[idx].files[oldRel] else { continue }
+                if old.inode != 0 {
+                    disappearedByDevInode[DeviceInode(device: old.device, inode: old.inode), default: []].append(oldRel)
+                }
+                if let hash = old.contentHash {
+                    disappearedBySizeHash[SizeHashKey(size: old.sizeBytes, hash: hash), default: []].append(oldRel)
+                    disappearedHashSizes.insert(old.sizeBytes)
                 }
             }
-            // Content hash fallback match (local files only; never open cloud-only placeholders
-            // or read still image bytes when the shared photo path owns photo reads).
-            let allowHashRenameFallback = !(sharedPhotoPath && supported.isImageExtension(cand.fileExtension))
-            if matchedOld == nil && allowHashRenameFallback && !cand.isPlaceholder && disappearedSizes.contains(cand.sizeBytes) {
-                if let read = reader.readAndHash(
-                    path: cand.absolutePath,
-                    canonicalRoot: canonicalRoot,
-                    expectedDevice: cand.device,
-                    expectedInode: cand.inode,
-                    maxInlineBytes: nil
-                ) {
-                    for oldRel in disappearedPaths where !matchedDisappeared.contains(oldRel) {
-                        if let old = ledger.folders[idx].files[oldRel],
-                           old.sizeBytes == cand.sizeBytes,
-                           old.contentHash == read.sha256 {
-                            matchedOld = oldRel
-                            break
-                        }
+
+            func nextUnmatched<K: Hashable>(
+                in buckets: [K: [String]],
+                cursors: inout [K: Int],
+                key: K
+            ) -> String? {
+                guard let list = buckets[key] else { return nil }
+                var cursor = cursors[key] ?? 0
+                while cursor < list.count {
+                    let rel = list[cursor]
+                    cursor += 1
+                    if !matchedDisappeared.contains(rel) {
+                        cursors[key] = cursor
+                        return rel
                     }
                 }
+                cursors[key] = cursor
+                return nil
             }
 
-            if let oldRel = matchedOld, var oldTracked = ledger.folders[idx].files.removeValue(forKey: oldRel) {
+            // Take exclusive ownership of `pending` across Steps 1 and 2 via `PendingIndex` so
+            // bulk renames and bulk removals touch only the events for each affected path.
+            var pendingIndex = FolderPendingIndex(ledger.folders[idx].pending)
+            ledger.folders[idx].pending = []
+            defer { ledger.folders[idx].pending = pendingIndex.compact() }
+
+            for cand in newCandidates {
+                var matchedOld: String?
+                var isEdited = false
+                // Inode match
+                if cand.inode != 0,
+                   let oldRel = nextUnmatched(
+                    in: disappearedByDevInode,
+                    cursors: &devInodeCursor,
+                    key: DeviceInode(device: cand.device, inode: cand.inode)
+                   ),
+                   let old = ledger.folders[idx].files[oldRel] {
+                    matchedOld = oldRel
+                    let oldReadsAgain = filesToReadAgain[folderID]?.contains(oldRel) == true
+                        && pendingIndex.readsAgain(path: oldRel)
+                    isEdited = old.sizeBytes != cand.sizeBytes || old.modifiedMs != cand.modifiedMs
+                        || oldReadsAgain
+                }
+                // Content hash fallback match (local files only; never open cloud-only placeholders
+                // or read still image bytes when the shared photo path owns photo reads).
+                let allowHashRenameFallback = !(sharedPhotoPath && supported.isImageExtension(cand.fileExtension))
+                if matchedOld == nil && allowHashRenameFallback && !cand.isPlaceholder && disappearedHashSizes.contains(cand.sizeBytes) {
+                    if let read = reader.readAndHash(
+                        path: cand.absolutePath,
+                        canonicalRoot: canonicalRoot,
+                        expectedDevice: cand.device,
+                        expectedInode: cand.inode,
+                        maxInlineBytes: nil
+                    ) {
+                        matchedOld = nextUnmatched(
+                            in: disappearedBySizeHash,
+                            cursors: &sizeHashCursor,
+                            key: SizeHashKey(size: cand.sizeBytes, hash: read.sha256)
+                        )
+                    }
+                }
+
+                if let oldRel = matchedOld, var oldTracked = ledger.folders[idx].files.removeValue(forKey: oldRel) {
+                    matchedDisappeared.insert(oldRel)
+                    oldTracked.relPath = cand.relativePath
+                    oldTracked.device = cand.device
+                    oldTracked.inode = cand.inode
+                    oldTracked.fileExtension = cand.fileExtension
+                    if isEdited {
+                        // Its old size and time stay, so the edit is read and queued with the others below.
+                        modifiedCandidates.append(cand)
+                    } else {
+                        oldTracked.sizeBytes = cand.sizeBytes
+                        oldTracked.modifiedMs = cand.modifiedMs
+                    }
+                    ledger.folders[idx].files[cand.relativePath] = oldTracked
+                    renameWaitingChanges(
+                        in: &pendingIndex, idx: idx, from: oldRel, to: cand, canonicalRoot: canonicalRoot, nowMs: nowMs
+                    )
+                    changed = true
+                } else {
+                    remainingNew.append(cand)
+                }
+            }
+
+            // Inode-only rename match for cloud-only files so renaming an evicted file emits `.renamed`
+            // without a false `.removed`. An edited one keeps its old size and time, so its new bytes
+            // are still wanted.
+            for cand in cloudCandidates where cand.inode != 0 && ledger.folders[idx].files[cand.relativePath] == nil {
+                guard let oldRel = nextUnmatched(
+                    in: disappearedByDevInode,
+                    cursors: &devInodeCursor,
+                    key: DeviceInode(device: cand.device, inode: cand.inode)
+                ), var oldTracked = ledger.folders[idx].files.removeValue(forKey: oldRel) else { continue }
                 matchedDisappeared.insert(oldRel)
                 oldTracked.relPath = cand.relativePath
-                oldTracked.device = cand.device
-                oldTracked.inode = cand.inode
                 oldTracked.fileExtension = cand.fileExtension
-                if isEdited {
-                    // Its old size and time stay, so the edit is read and queued with the others below.
-                    modifiedCandidates.append(cand)
-                } else {
-                    oldTracked.sizeBytes = cand.sizeBytes
-                    oldTracked.modifiedMs = cand.modifiedMs
-                }
+                oldTracked.fetchedFromCloud = nil
                 ledger.folders[idx].files[cand.relativePath] = oldTracked
-                renameWaitingChanges(idx: idx, from: oldRel, to: cand, canonicalRoot: canonicalRoot, nowMs: nowMs)
+                renameWaitingChanges(
+                    in: &pendingIndex, idx: idx, from: oldRel, to: cand, canonicalRoot: canonicalRoot, nowMs: nowMs
+                )
                 changed = true
-            } else {
-                remainingNew.append(cand)
             }
-        }
 
-        // Inode-only rename match for cloud-only files so renaming an evicted file emits `.renamed`
-        // without a false `.removed`. An edited one keeps its old size and time, so its new bytes
-        // are still wanted.
-        for cand in cloudCandidates where cand.inode != 0 && ledger.folders[idx].files[cand.relativePath] == nil {
-            guard let oldRel = disappearedPaths.first(where: { rel in
-                guard !matchedDisappeared.contains(rel), let old = ledger.folders[idx].files[rel] else { return false }
-                return old.device == cand.device && old.inode == cand.inode
-            }), var oldTracked = ledger.folders[idx].files.removeValue(forKey: oldRel) else { continue }
-            matchedDisappeared.insert(oldRel)
-            oldTracked.relPath = cand.relativePath
-            oldTracked.fileExtension = cand.fileExtension
-            oldTracked.fetchedFromCloud = nil
-            ledger.folders[idx].files[cand.relativePath] = oldTracked
-            renameWaitingChanges(idx: idx, from: oldRel, to: cand, canonicalRoot: canonicalRoot, nowMs: nowMs)
-            changed = true
-        }
-
-        // 2. Delete-before-send & `removed` events (only when walk.complete == true).
-        if walk.complete {
-            for oldRel in disappearedPaths where !matchedDisappeared.contains(oldRel) {
-                guard let old = ledger.folders[idx].files.removeValue(forKey: oldRel) else { continue }
-                // Drop unsent changes whose bytes are gone. A removal already waiting still has to go.
-                let rename = ledger.folders[idx].pending.first { $0.relPath == oldRel && $0.verb == .renamed }
-                ledger.folders[idx].pending.removeAll { $0.relPath == oldRel && $0.verb != .removed }
-                if !old.deliveredToJournal {
-                    // Delete before send: nothing leaves this Mac.
-                    changed = true
-                } else if !old.excludedBeforeSpan {
-                    changed = true
-                    // The journal still has it under its old name when its rename hasn't gone. A note's
-                    // removal goes at the time it left that name, before anything new there, unless an
-                    // earlier version sent the new one first. Other kinds have no such order, so
-                    // theirs is left out when the name is in use again.
-                    let knownAs = rename?.previousPath ?? oldRel
-                    // The journal may still hold its text as a note after it became a document.
-                    let isNote = old.kind == .notes || old.lastNoteText != nil
-                    let isTaken = isNote
-                        ? ledger.folders[idx].files[knownAs]?.deliveredToJournal == true
-                            && !ledger.folders[idx].pending.contains { $0.relPath == knownAs }
-                        : seenPaths.contains(knownAs) || walk.deferredPaths.contains(knownAs)
-                    if isTaken { continue }
-                    let leftMs = isNote ? rename?.eventMs : nil
-                    let evMs = leftMs ?? Self.changeMs(nowMs, waiting: lastWaitingMs(idx: idx, naming: knownAs), nowMs: nowMs)
-                    let evStamp = ObsidianStamp(milliseconds: evMs, timeZone: tz)
-                    let win = evStamp.window
-                    let winEndMs = Self.windowEndMilliseconds(stamp: evStamp)
-                    ledger.folders[idx].pending.append(PendingEvent(
-                        id: Self.eventID(folderID: folderID, relPath: knownAs, verb: .removed, ms: evMs),
-                        relPath: knownAs,
-                        previousPath: nil,
-                        verb: .removed,
-                        kind: old.kind,
-                        delivery: .metadataOnly,
-                        eventMs: evMs,
-                        observedMs: nowMs,
-                        atRFC3339: evStamp.rfc3339,
-                        observedRFC3339: nowStamp.rfc3339,
-                        createdRFC3339: nil,
-                        modifiedRFC3339: evStamp.rfc3339,
-                        fileExtension: old.fileExtension.isEmpty ? nil : old.fileExtension,
-                        sizeBytes: old.sizeBytes,
-                        window: win,
-                        windowEndMs: winEndMs,
-                        contentHash: nil,
-                        inlineNoteText: nil,
-                        platform: nil
-                    ))
+            // 2. Delete-before-send & `removed` events (only when walk.complete == true).
+            if walk.complete {
+                for oldRel in disappearedPaths where !matchedDisappeared.contains(oldRel) {
+                    guard let old = ledger.folders[idx].files.removeValue(forKey: oldRel) else { continue }
+                    // Drop unsent changes whose bytes are gone. A removal already waiting still has to go.
+                    let rename = pendingIndex.firstRename(at: oldRel)
+                    _ = pendingIndex.takeNonRemoved(at: oldRel)
+                    if !old.deliveredToJournal {
+                        // Delete before send: nothing leaves this Mac.
+                        changed = true
+                    } else if !old.excludedBeforeSpan {
+                        changed = true
+                        // The journal still has it under its old name when its rename hasn't gone. A note's
+                        // removal goes at the time it left that name, before anything new there, unless an
+                        // earlier version sent the new one first. Other kinds have no such order, so
+                        // theirs is left out when the name is in use again.
+                        let knownAs = rename?.previousPath ?? oldRel
+                        // The journal may still hold its text as a note after it became a document.
+                        let isNote = old.kind == .notes || old.lastNoteText != nil
+                        let isTaken = isNote
+                            ? ledger.folders[idx].files[knownAs]?.deliveredToJournal == true
+                                && !pendingIndex.hasAny(at: knownAs)
+                            : seenPaths.contains(knownAs) || walk.deferredPaths.contains(knownAs)
+                        if isTaken { continue }
+                        let leftMs = isNote ? rename?.eventMs : nil
+                        let evMs = leftMs ?? Self.changeMs(
+                            nowMs, waiting: pendingIndex.lastWaitingMs(naming: knownAs), nowMs: nowMs
+                        )
+                        let evStamp = ObsidianStamp(milliseconds: evMs, timeZone: tz)
+                        let win = evStamp.window
+                        let winEndMs = Self.windowEndMilliseconds(stamp: evStamp)
+                        pendingIndex.append(PendingEvent(
+                            id: Self.eventID(folderID: folderID, relPath: knownAs, verb: .removed, ms: evMs),
+                            relPath: knownAs,
+                            previousPath: nil,
+                            verb: .removed,
+                            kind: old.kind,
+                            delivery: .metadataOnly,
+                            eventMs: evMs,
+                            observedMs: nowMs,
+                            atRFC3339: evStamp.rfc3339,
+                            observedRFC3339: nowStamp.rfc3339,
+                            createdRFC3339: nil,
+                            modifiedRFC3339: evStamp.rfc3339,
+                            fileExtension: old.fileExtension.isEmpty ? nil : old.fileExtension,
+                            sizeBytes: old.sizeBytes,
+                            window: win,
+                            windowEndMs: winEndMs,
+                            contentHash: nil,
+                            inlineNoteText: nil,
+                            platform: nil
+                        ))
+                    }
                 }
             }
         }
@@ -3815,10 +3900,6 @@ actor FolderSourceEngine {
         return ms
     }
 
-    private func lastWaitingMs(idx: Int, naming path: String) -> Int64? {
-        ledger.folders[idx].pending.lazy.filter { $0.isAbout(path) }.map(\.eventMs).max()
-    }
-
     /// A details-only change to `file`.
     private static func activity(
         _ verb: FolderActivityVerb, file: FolderScannedFile, kind: FolderFileKind,
@@ -3865,6 +3946,19 @@ actor FolderSourceEngine {
     /// again only while another change to the note is still waiting, or `afterTried` when one was
     /// sent without an answer: the journal may have it.
     private func queueNote(_ note: PendingEvent, afterTried: Bool = false, idx: Int, nowMs: Int64) {
+        var backing = FolderPendingArrayBacking(events: ledger.folders[idx].pending)
+        ledger.folders[idx].pending = []
+        defer { ledger.folders[idx].pending = backing.events }
+        queueNote(in: &backing, note, afterTried: afterTried, idx: idx, nowMs: nowMs)
+    }
+
+    private func queueNote<B: FolderPendingEventBacking>(
+        in backing: inout B,
+        _ note: PendingEvent,
+        afterTried: Bool = false,
+        idx: Int,
+        nowMs: Int64
+    ) {
         let path = note.relPath
         let isNote = ledger.folders[idx].files[path]?.kind == .notes
         if isNote {
@@ -3877,19 +3971,16 @@ actor FolderSourceEngine {
         var change = note
         change.previousPath = nil
         change.verb = tracked?.lastNoteText != nil || tracked?.deliveredToJournal == true ? .edited : .added
-        let original = ledger.folders[idx].pending.last { $0.relPath == path && $0.verb == .added }
+        let original = backing.lastAdded(at: path)
         if change.verb == .added, note.verb != .added {
             change.alreadyThere = original.map { $0.alreadyThere } ?? true
         }
         change.retryAtMs = nil
         change.setTime(
-            Self.changeMs(note.eventMs, sent: sentMs, waiting: lastWaitingMs(idx: idx, naming: path), nowMs: nowMs),
+            Self.changeMs(note.eventMs, sent: sentMs, waiting: backing.lastWaitingMs(naming: path), nowMs: nowMs),
             folderID: ledger.folders[idx].id, timeZone: timeZone()
         )
 
-        var pending = ledger.folders[idx].pending
-        ledger.folders[idx].pending = []
-        defer { ledger.folders[idx].pending = pending }
         // A document's bytes, or text that couldn't be read when it was queued, may never match the file
         // again. They would hold their whole window, and this change with it.
         let window = change.window
@@ -3897,41 +3988,36 @@ actor FolderSourceEngine {
             ev.isReplaced(at: path, in: window)
                 || (isNote && ev.delivery == .content && ev.inlineNoteText == nil && ev.isReplaced(at: path, in: ev.window))
         }
-        let wasTried = afterTried || pending.contains { isReplaced($0) && $0.tries > 0 }
-        pending.removeAll(where: isReplaced)
+        let wasTried = backing.removeReplaced(at: path, where: isReplaced) || afterTried
         change.tries = wasTried ? 1 : 0
         // A rename waiting in this window takes the text along in one line, unless it was already
         // tried or another file has had the name since.
-        let rename = change.inlineNoteText == nil ? nil : pending.indices.first { at in
-            pending[at].relPath == path && pending[at].verb == .renamed && pending[at].window == change.window
-                && pending[at].tries == 0
-                && !pending.indices.contains { $0 != at && pending[$0].isAbout(path) && pending[$0].eventMs >= pending[at].eventMs }
-        }
+        let rename = change.inlineNoteText == nil ? nil : backing.firstMergeableRenameIndex(at: path, in: change.window)
         let isUndone: Bool
         if let before = tracked?.lastNoteText, let after = change.inlineNoteText {
             isUndone = FolderSourceClassify.sameNoteText(before, after)
         } else {
             isUndone = false
         }
-        let carriesText = !isUndone || wasTried || pending.indices.contains {
-            $0 != rename && pending[$0].relPath == path && pending[$0].inlineNoteText != nil
-        }
+        let carriesText = !isUndone || wasTried || backing.hasOtherInlineNoteText(at: path, excluding: rename)
         if let rename {
-            // The text's own kind, even when the file is a document by now.
-            if carriesText { pending[rename].kind = change.kind }
-            pending[rename].delivery = carriesText ? .content : .metadataOnly
-            pending[rename].contentHash = carriesText ? change.contentHash : nil
-            pending[rename].inlineNoteText = carriesText ? change.inlineNoteText : nil
-            pending[rename].isFallbackDetailsOnly = false
-            pending[rename].tries = change.tries
-            pending[rename].backfill = pending[rename].backfill || change.backfill
-            pending[rename].observedMs = change.observedMs
-            pending[rename].observedRFC3339 = change.observedRFC3339
-            pending[rename].modifiedRFC3339 = change.modifiedRFC3339
-            pending[rename].sizeBytes = change.sizeBytes
-            pending[rename].platform = change.platform
+            backing.mutateEvent(at: rename) { target in
+                // The text's own kind, even when the file is a document by now.
+                if carriesText { target.kind = change.kind }
+                target.delivery = carriesText ? .content : .metadataOnly
+                target.contentHash = carriesText ? change.contentHash : nil
+                target.inlineNoteText = carriesText ? change.inlineNoteText : nil
+                target.isFallbackDetailsOnly = false
+                target.tries = change.tries
+                target.backfill = target.backfill || change.backfill
+                target.observedMs = change.observedMs
+                target.observedRFC3339 = change.observedRFC3339
+                target.modifiedRFC3339 = change.modifiedRFC3339
+                target.sizeBytes = change.sizeBytes
+                target.platform = change.platform
+            }
         } else if carriesText {
-            pending.append(change)
+            backing.append(change)
         }
     }
 
@@ -3939,20 +4025,18 @@ actor FolderSourceEngine {
     /// with the first one's time and old name when the file was renamed before. Text that was waiting
     /// follows as an ordinary change, so it can't pass what happened to another file of that name.
     private func renameWaitingChanges(
+        in pendingIndex: inout FolderPendingIndex,
         idx: Int, from oldRel: String, to file: FolderScannedFile, canonicalRoot: String, nowMs: Int64
     ) {
         guard let tracked = ledger.folders[idx].files[file.relativePath] else { return }
         let tz = timeZone()
         let folderID = ledger.folders[idx].id
-        let waiting = ledger.folders[idx].pending.filter { $0.relPath == oldRel && $0.verb != .removed }
-        if !waiting.isEmpty {
-            ledger.folders[idx].pending.removeAll { $0.relPath == oldRel && $0.verb != .removed }
-        }
+        let waiting = pendingIndex.takeNonRemoved(at: oldRel)
 
         let first = waiting.first { $0.verb == .renamed }
         let knownAs = first?.previousPath ?? oldRel
         if tracked.deliveredToJournal || first != nil, knownAs != file.relativePath {
-            let last = [oldRel, file.relativePath].compactMap { lastWaitingMs(idx: idx, naming: $0) }.max()
+            let last = [oldRel, file.relativePath].compactMap { pendingIndex.lastWaitingMs(naming: $0) }.max()
             let platform = file.isPlaceholder ? nil : reader.readMetadata(
                 path: file.absolutePath, canonicalRoot: canonicalRoot,
                 isImage: supported.isImageExtension(file.fileExtension)
@@ -3965,18 +4049,18 @@ actor FolderSourceEngine {
             rename.previousPath = knownAs
             rename.retryAtMs = first?.retryAtMs
             rename.tries = first?.tries ?? 0
-            ledger.folders[idx].pending.append(rename)
+            pendingIndex.append(rename)
         }
 
         for var event in waiting where event.verb != .renamed && event.inlineNoteText == nil {
             event.relPath = file.relativePath
             event.setTime(event.eventMs, folderID: folderID, timeZone: tz)
-            ledger.folders[idx].pending.append(event)
+            pendingIndex.append(event)
         }
         let texts = waiting.filter { $0.inlineNoteText != nil }
         if var text = texts.max(by: { $0.eventMs < $1.eventMs }) {
             text.relPath = file.relativePath
-            queueNote(text, afterTried: texts.contains { $0.tries > 0 }, idx: idx, nowMs: nowMs)
+            queueNote(in: &pendingIndex, text, afterTried: texts.contains { $0.tries > 0 }, idx: idx, nowMs: nowMs)
         }
     }
 
@@ -4047,8 +4131,7 @@ actor FolderSourceEngine {
         }
 
         var retiredPackageRoot = false
-        var candidateSet: Set<CandidateWindow> = []
-        var readyByFolder: [Int: [PendingEvent]] = [:]
+        var readyByCandidate: [CandidateWindow: [PendingEvent]] = [:]
         for idx in ledger.folders.indices {
             let folder = ledger.folders[idx]
             guard folder.canDeliver, folder.attention == nil, !softwarePackagesRechecking.contains(folder.id) else { continue }
@@ -4060,16 +4143,15 @@ actor FolderSourceEngine {
             }
             let pending = sendsPhotoBytes(folder) ? folder.pending : folder.pending.filter { !$0.isPhotoContent }
             let ready = Self.readyChanges(pending, nowMs: nowMs)
-            readyByFolder[idx] = ready
             for ev in ready {
-                candidateSet.insert(CandidateWindow(idx: idx, window: ev.window))
+                readyByCandidate[CandidateWindow(idx: idx, window: ev.window), default: []].append(ev)
             }
         }
         if retiredPackageRoot {
             save()
         }
 
-        let orderedCandidates = candidateSet.sorted { lhs, rhs in
+        let orderedCandidates = readyByCandidate.keys.sorted { lhs, rhs in
             if lhs.window != rhs.window { return lhs.window > rhs.window }
             return lhs.idx < rhs.idx
         }
@@ -4081,7 +4163,7 @@ actor FolderSourceEngine {
             let bookmark = ledger.folders[idx].bookmark
             let canonicalRoot = FolderSourceClassify.canonicalPath(rootPath)
 
-            var windowEvents = (readyByFolder[idx] ?? []).filter { $0.window == targetWindow }
+            var windowEvents = readyByCandidate[candidate] ?? []
             if let alone = Self.stuckNote(in: windowEvents, pending: ledger.folders[idx].pending) {
                 windowEvents = [alone]
             }
@@ -4971,5 +5053,184 @@ extension FolderPhotoSyncState {
             guard let volume = entry.inode?.device, !paths.contains(entry.relPath) else { return true }
             return walk.volumes.contains(volume) || folders.contains(folder(entry.relPath))
         }
+    }
+}
+
+private protocol FolderPendingEventBacking {
+    func lastAdded(at path: String) -> FolderSourceEngine.PendingEvent?
+    func lastWaitingMs(naming path: String) -> Int64?
+    mutating func removeReplaced(at path: String, where predicate: (FolderSourceEngine.PendingEvent) -> Bool) -> Bool
+    func firstMergeableRenameIndex(at path: String, in window: ObsidianWindow) -> Int?
+    func hasOtherInlineNoteText(at path: String, excluding index: Int?) -> Bool
+    mutating func mutateEvent(at index: Int, _ body: (inout FolderSourceEngine.PendingEvent) -> Void)
+    mutating func append(_ event: FolderSourceEngine.PendingEvent)
+}
+
+private struct FolderPendingArrayBacking: FolderPendingEventBacking {
+    var events: [FolderSourceEngine.PendingEvent]
+
+    func lastAdded(at path: String) -> FolderSourceEngine.PendingEvent? {
+        events.last { $0.relPath == path && $0.verb == .added }
+    }
+
+    func lastWaitingMs(naming path: String) -> Int64? {
+        events.lazy.filter { $0.isAbout(path) }.map(\.eventMs).max()
+    }
+
+    mutating func removeReplaced(at path: String, where predicate: (FolderSourceEngine.PendingEvent) -> Bool) -> Bool {
+        let anyTried = events.contains { predicate($0) && $0.tries > 0 }
+        events.removeAll(where: predicate)
+        return anyTried
+    }
+
+    func firstMergeableRenameIndex(at path: String, in window: ObsidianWindow) -> Int? {
+        events.indices.first { at in
+            events[at].relPath == path && events[at].verb == .renamed && events[at].window == window
+                && events[at].tries == 0
+                && !events.indices.contains { $0 != at && events[$0].isAbout(path) && events[$0].eventMs >= events[at].eventMs }
+        }
+    }
+
+    func hasOtherInlineNoteText(at path: String, excluding index: Int?) -> Bool {
+        events.indices.contains {
+            $0 != index && events[$0].relPath == path && events[$0].inlineNoteText != nil
+        }
+    }
+
+    mutating func mutateEvent(at index: Int, _ body: (inout FolderSourceEngine.PendingEvent) -> Void) {
+        body(&events[index])
+    }
+
+    mutating func append(_ event: FolderSourceEngine.PendingEvent) {
+        events.append(event)
+    }
+}
+
+/// Indexed mutable view over a folder's `pending` events for Step 1 renames and Step 2 removals.
+/// Tombstones live in `slots`; `compact()` materializes the remaining events in original order.
+private struct FolderPendingIndex: FolderPendingEventBacking {
+    private var slots: [FolderSourceEngine.PendingEvent?]
+    private var byRelPath: [String: [Int]]
+    private var byName: [String: [Int]]
+
+    init(_ pending: [FolderSourceEngine.PendingEvent]) {
+        self.slots = pending.map { Optional($0) }
+        self.byRelPath = Dictionary(minimumCapacity: pending.count)
+        self.byName = Dictionary(minimumCapacity: pending.count)
+        for (slotIdx, ev) in pending.enumerated() {
+            byRelPath[ev.relPath, default: []].append(slotIdx)
+            byName[ev.relPath, default: []].append(slotIdx)
+            if let prev = ev.previousPath, prev != ev.relPath {
+                byName[prev, default: []].append(slotIdx)
+            }
+        }
+    }
+
+    func readsAgain(path: String) -> Bool {
+        guard let indices = byRelPath[path] else { return false }
+        return indices.contains { slots[$0]?.needsItsFile == true }
+    }
+
+    func hasAny(at path: String) -> Bool {
+        guard let indices = byRelPath[path] else { return false }
+        return indices.contains { slots[$0] != nil }
+    }
+
+    func firstRename(at path: String) -> FolderSourceEngine.PendingEvent? {
+        guard let indices = byRelPath[path] else { return nil }
+        for slotIdx in indices {
+            if let ev = slots[slotIdx], ev.verb == .renamed {
+                return ev
+            }
+        }
+        return nil
+    }
+
+    mutating func takeNonRemoved(at path: String) -> [FolderSourceEngine.PendingEvent] {
+        guard let indices = byRelPath[path] else { return [] }
+        var taken: [FolderSourceEngine.PendingEvent] = []
+        for slotIdx in indices {
+            if let ev = slots[slotIdx], ev.verb != .removed {
+                taken.append(ev)
+                slots[slotIdx] = nil
+            }
+        }
+        return taken
+    }
+
+    func lastAdded(at path: String) -> FolderSourceEngine.PendingEvent? {
+        guard let indices = byRelPath[path] else { return nil }
+        for slotIdx in indices.reversed() {
+            if let ev = slots[slotIdx], ev.verb == .added {
+                return ev
+            }
+        }
+        return nil
+    }
+
+    func lastWaitingMs(naming path: String) -> Int64? {
+        guard let indices = byName[path] else { return nil }
+        var maxMs: Int64?
+        for slotIdx in indices {
+            guard let ev = slots[slotIdx] else { continue }
+            maxMs = maxMs.map { max($0, ev.eventMs) } ?? ev.eventMs
+        }
+        return maxMs
+    }
+
+    mutating func removeReplaced(
+        at path: String,
+        where predicate: (FolderSourceEngine.PendingEvent) -> Bool
+    ) -> Bool {
+        guard let indices = byRelPath[path] else { return false }
+        var anyTried = false
+        for slotIdx in indices {
+            guard let ev = slots[slotIdx], predicate(ev) else { continue }
+            if ev.tries > 0 { anyTried = true }
+            slots[slotIdx] = nil
+        }
+        return anyTried
+    }
+
+    func firstMergeableRenameIndex(at path: String, in window: ObsidianWindow) -> Int? {
+        guard let relIndices = byRelPath[path] else { return nil }
+        let nameIndices = byName[path] ?? []
+        for at in relIndices {
+            guard let ev = slots[at], ev.relPath == path, ev.verb == .renamed, ev.window == window, ev.tries == 0 else {
+                continue
+            }
+            let blocked = nameIndices.contains { other in
+                other != at && slots[other].map { $0.isAbout(path) && $0.eventMs >= ev.eventMs } == true
+            }
+            if !blocked { return at }
+        }
+        return nil
+    }
+
+    func hasOtherInlineNoteText(at path: String, excluding index: Int?) -> Bool {
+        guard let indices = byRelPath[path] else { return false }
+        return indices.contains {
+            $0 != index && slots[$0]?.inlineNoteText != nil
+        }
+    }
+
+    mutating func mutateEvent(at index: Int, _ body: (inout FolderSourceEngine.PendingEvent) -> Void) {
+        guard var ev = slots[index] else { return }
+        body(&ev)
+        slots[index] = ev
+    }
+
+    mutating func append(_ event: FolderSourceEngine.PendingEvent) {
+        let slotIdx = slots.count
+        slots.append(event)
+        byRelPath[event.relPath, default: []].append(slotIdx)
+        byName[event.relPath, default: []].append(slotIdx)
+        if let prev = event.previousPath, prev != event.relPath {
+            byName[prev, default: []].append(slotIdx)
+        }
+    }
+
+    func compact() -> [FolderSourceEngine.PendingEvent] {
+        slots.compactMap { $0 }
     }
 }
