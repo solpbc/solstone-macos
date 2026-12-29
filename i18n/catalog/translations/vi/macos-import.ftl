@@ -1,4 +1,4 @@
-macos.about.apublicbenefitcorporationyourdatais = public benefit corporation (công ty vì lợi ích cộng đồng). dữ liệu của bạn không bao giờ bị bán, theo cam kết ràng buộc về mặt pháp lý.
+macos.about.apublicbenefitcorporationyourdatais = một public benefit corporation (công ty vì lợi ích công cộng). dữ liệu của bạn không bao giờ bị bán, theo cam kết ràng buộc về mặt pháp lý.
 
 macos.about.bysolpbc.mark = của { $company }
 
