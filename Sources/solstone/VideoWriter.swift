@@ -40,8 +40,11 @@ public final class VideoWriter: @unchecked Sendable {
         bitrate: Int = 1_000_000
     ) throws -> VideoWriter {
         let writer = try AVAssetWriter(url: url, fileType: .mp4)
-        // Fragmented MP4 for crash resilience - aligned with keyframe interval
-        writer.movieFragmentInterval = CMTime(seconds: 30, preferredTimescale: 1)
+        // If the app stops without finishing the file, only its completed fragments can be read
+        // back. A fragment reaches the disk when a later frame arrives, so the newest frame isn't
+        // in one yet. The first fragment is short so a recording that ends early still opens.
+        writer.movieFragmentInterval = CMTime(seconds: 5, preferredTimescale: 1)
+        writer.initialMovieFragmentInterval = CMTime(seconds: 1, preferredTimescale: 1)
 
         let compression: [String: Any] = [
             AVVideoExpectedSourceFrameRateKey: Int(frameRate),

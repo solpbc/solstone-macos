@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - when you moved on from a website you leave out in Chrome, Edge or Brave, and the window's title couldn't be read, that browser could come back too soon, so a moment of that website could go into your journal. now it stays out a few seconds longer.
 - when protected video is on screen, the solstone app pauses and adds a short note to your journal with the video's title and times. a title that was on screen only while you had paused, or while your mac was locked or asleep, could end up in that note, and its times could cover that stretch too. now the note leaves out anything from those times.
+- if the solstone app quit unexpectedly or was force-quit, about the last 30 seconds of your screen could be lost. now it's usually only the last few seconds.
 - if you paused sync just as the solstone app on your mac was getting a file ready for import, the file could still start syncing. it now waits until you resume sync.
 - if you start a new export while the first save dialog is still open, the solstone app on your mac now ignores your choice in the older dialog.
 - when the settings or setup window is open at night, the night-sky background now uses less CPU when it updates each minute.
