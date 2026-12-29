@@ -52,14 +52,26 @@ final class AgentSessionWorkerController {
     private(set) var lastSyncedPairingToken: String?
     private(set) var askedFinals: Date?
     private var pendingStatusRefresh = false
+    private var capabilityBackoff = FolderSyncBackoff(initial: 5, limit: 300)
+    private var backoffGeneration: UInt64 = 0
 
     func requestStatusRefresh() {
         pendingStatusRefresh = true
     }
 
+    func resetCapabilityBackoff() {
+        backoffGeneration &+= 1
+        capabilityBackoff.reset()
+    }
+
+    func tunnelReconnected() {
+        resetCapabilityBackoff()
+    }
+
     func resetForPairingChange() {
         lastSyncedPairingToken = nil
         askedFinals = nil
+        resetCapabilityBackoff()
     }
 
     static func isActiveOrPending(_ status: AgentSessionsStatus) -> Bool {
@@ -115,27 +127,74 @@ final class AgentSessionWorkerController {
 
         var fetched: [String]?? = nil
         var mode = ""
+        var capabilityFailedThisPass = false
         let continuous = status.claudeCode.enabled || status.codex.enabled
         if status.once == true || (continuous && recheck && (pairingChanged || status.finals != true)) {
-            let listed = await fetchCapabilities(address)
-            guard isDeliverable(), identity() == currentIdentity else { return .park }
-            if let listed {
-                mode = listed.contains("agent_sessions_v2") ? "agent_sessions_v2" : "agent_sessions_v1"
-                askedFinals = now()
+            if capabilityBackoff.isDue(at: now()) {
+                let gen = backoffGeneration
+                let listed = await fetchCapabilities(address)
+                guard isDeliverable(), identity() == currentIdentity else { return .park }
+                if let listed {
+                    if gen == backoffGeneration { capabilityBackoff.reset() }
+                    mode = listed.contains("agent_sessions_v2") ? "agent_sessions_v2" : "agent_sessions_v1"
+                    askedFinals = now()
+                } else {
+                    if gen == backoffGeneration {
+                        capabilityBackoff.deferUntilRetry(from: now())
+                        capabilityFailedThisPass = true
+                    }
+                }
+                fetched = .some(listed)
+            } else {
+                fetched = .some(nil)
             }
-            fetched = .some(listed)
         }
         let scanned = await updateStatus("scan", mode, currentIdentity)
         guard isDeliverable(), identity() == currentIdentity else { return .park }
         if scanned {
             lastSyncedPairingToken = currentIdentity
             if currentStatus().finals == true { askedFinals = now() }
-            if currentStatus().codex.pending + currentStatus().claudeCode.pending > 0 {
-                await deliverPending(address, currentIdentity, fetched)
+            let pendingCount = currentStatus().codex.pending + currentStatus().claudeCode.pending
+            if pendingCount > 0 {
+                if fetched == nil {
+                    if capabilityBackoff.isDue(at: now()) {
+                        let gen = backoffGeneration
+                        let listed = await fetchCapabilities(address)
+                        guard isDeliverable(), identity() == currentIdentity else { return .park }
+                        if listed != nil {
+                            if gen == backoffGeneration { capabilityBackoff.reset() }
+                        } else {
+                            if gen == backoffGeneration {
+                                capabilityBackoff.deferUntilRetry(from: now())
+                                capabilityFailedThisPass = true
+                            }
+                        }
+                        fetched = .some(listed)
+                    } else {
+                        fetched = .some(nil)
+                    }
+                }
+                let hasListedCaps: Bool
+                if case .some(.some) = fetched {
+                    hasListedCaps = true
+                } else {
+                    hasListedCaps = false
+                }
+                if hasListedCaps || capabilityFailedThisPass {
+                    await deliverPending(address, currentIdentity, fetched)
+                }
             }
         }
-        return (Self.isActiveOrPending(currentStatus()) && isDeliverable())
-            ? .after(Self.activePollInterval)
-            : .park
+        let afterStatus = currentStatus()
+        guard Self.isActiveOrPending(afterStatus) && isDeliverable() else { return .park }
+        let scheduleNow = now()
+        if !capabilityBackoff.isDue(at: scheduleNow) {
+            let stillContinuous = afterStatus.claudeCode.enabled || afterStatus.codex.enabled
+            if !stillContinuous {
+                let wait = max(5, Int(ceil(capabilityBackoff.remaining(at: scheduleNow))))
+                return .after(.seconds(wait))
+            }
+        }
+        return .after(Self.activePollInterval)
     }
 }

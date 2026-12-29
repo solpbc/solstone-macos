@@ -232,6 +232,7 @@ public final class AppState {
 #endif
         guard ["on", "off", "once"].contains(action) else { return }
         sessionGeneration += 1
+        sessionSyncController.resetCapabilityBackoff()
         await updateSessions(action, agent)
         nudgeSessionWorker()
     }
@@ -1620,11 +1621,14 @@ public final class AppState {
         if oldConfig.syncPaused != newConfig.syncPaused {
             glow?.syncPaused(newConfig.syncPaused)
             obsidianSource?.nudge()
-            screenshotSource?.nudge()
+            screenshotSource?.syncPausedChanged(newConfig.syncPaused)
             photosSource?.nudge()
             folderSource?.nudge()
             importSource?.nudge()
             terminalSource?.reconcile()
+            if !newConfig.syncPaused {
+                sessionSyncController.resetCapabilityBackoff()
+            }
             nudgeSessionWorker()
         }
         if oldConfig.isTerminalEnabled != newConfig.isTerminalEnabled { terminalSource?.reconcile() }
@@ -4634,8 +4638,10 @@ public final class AppState {
             importSource?.tunnelReconnected()
             refreshDiscoveryCatalog(force: true)
             folderSource?.tunnelReconnected()
+            screenshotSource?.tunnelReconnected()
             photosSource?.nudge()
             terminalSource?.reconcile()
+            sessionSyncController.tunnelReconnected()
             nudgeSessionWorker()
         }
         guard becameConnected else { return }
@@ -4643,8 +4649,10 @@ public final class AppState {
         importSource?.tunnelReconnected()
         refreshDiscoveryCatalog(force: true)
         folderSource?.tunnelReconnected()
+        screenshotSource?.tunnelReconnected()
         photosSource?.nudge()
         terminalSource?.reconcile()
+        sessionSyncController.tunnelReconnected()
         nudgeSessionWorker()
         _ = pairingCoordinator.refreshPendingActions(markConfirmed: isJournalMarkConfirmed)
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW

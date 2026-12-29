@@ -173,7 +173,7 @@ final class ObsidianVaultSource {
     private let runsLoop: Bool
 
     private var active = false
-    private var capability = FolderSyncCapability(ObsidianWire.capability, policy: .everyPass)
+    private var capability = FolderSyncCapability(ObsidianWire.capability, policy: .untilSupported(recheck: 60))
     private var nextScanAt = Date.distantPast
     private var backoff = FolderSyncBackoff(initial: tickSeconds, limit: retryCapSeconds)
     private let worker = FolderSyncWorker()
@@ -380,7 +380,7 @@ final class ObsidianVaultSource {
     /// last choice, which is ahead of the last save here.
     func shutdown() async {
         stopLoop()
-        await engine.look.quit { [engine] in await engine.saveWhatIsOwed() }
+        await engine.look.quit { [engine] in await engine.saveWhatIsOwed(flushLastScan: true) }
     }
 
     /// Runs one pass soon, without waiting for the next tick.

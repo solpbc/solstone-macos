@@ -4249,4 +4249,154 @@ struct ObsidianVaultScaleTests {
         await source.tick()
         #expect(invalidations.withLock { $0 } == 0)
     }
+
+    @Test @MainActor func idleScansCheckpointLastScanEvery300sFlushOnShutdownAndPreserveUnsavedState() async throws {
+        let fixture = try Fixture()
+        try fixture.write("note.md", "# Hello\n", at: date("2026-11-08T09:00:00-07:00"))
+        let engine = await fixture.makeEngine()
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        await engine.setFirstSendCleared()
+
+        func inode(_ url: URL) throws -> Int {
+            try #require(FileManager.default.attributesOfItem(atPath: url.path)[.systemFileNumber] as? Int)
+        }
+
+        let stateURL = fixture.store.appendingPathComponent("state.json")
+        let t0 = date("2026-11-08T10:00:00-07:00")
+        let firstSnap = await engine.scan(now: t0)
+        #expect(firstSnap.state.lastScanMs == Int64(t0.timeIntervalSince1970 * 1000))
+        let inoAfterFirst = try inode(stateURL)
+
+        // Idle scan 60s later (< 300s): state.json inode MUST stay unchanged, in-memory lastScanMs advances, isRetryOwed == false.
+        let t1 = t0.addingTimeInterval(60)
+        let idleSnap1 = await engine.scan(now: t1)
+        #expect(try inode(stateURL) == inoAfterFirst)
+        #expect(idleSnap1.state.lastScanMs == Int64(t1.timeIntervalSince1970 * 1000))
+        #expect(await engine.isRetryOwed == false)
+
+        // Negative twin: a real note edit < 300s writes state.json immediately (inode changes).
+        try fixture.write("note.md", "# Hello edited\n", at: t1.addingTimeInterval(10))
+        let tEdit = t0.addingTimeInterval(120)
+        _ = await engine.scan(now: tEdit)
+        let inoAfterEdit = try inode(stateURL)
+        #expect(inoAfterEdit != inoAfterFirst)
+
+        // Another idle scan 60s later leaves inode unchanged, then >= 300s checkpoints to disk!
+        let tIdleAfterEdit = tEdit.addingTimeInterval(60)
+        _ = await engine.scan(now: tIdleAfterEdit)
+        #expect(try inode(stateURL) == inoAfterEdit)
+
+        let tCheckpoint = tEdit.addingTimeInterval(300)
+        _ = await engine.scan(now: tCheckpoint)
+        let inoAfterCheckpoint = try inode(stateURL)
+        #expect(inoAfterCheckpoint != inoAfterEdit)
+
+        // Shutdown flushes an in-memory-only lastScanMs advance to state.json.
+        let journal = FakeJournal()
+        journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        let nowBox = Locked(tCheckpoint.addingTimeInterval(60))
+        let source = ObsidianVaultSource(
+            engine: engine,
+            transport: journal,
+            resolver: HomeBaseURLResolver(resolve: { .url("http://127.0.0.1:5015") }),
+            isHeld: { false },
+            clock: { nowBox.value },
+            runsLoop: false
+        )
+        await source.start()
+        _ = await engine.scan(now: nowBox.value)
+        #expect(try inode(stateURL) == inoAfterCheckpoint)
+        await source.shutdown()
+        let inoAfterShutdown = try inode(stateURL)
+        #expect(inoAfterShutdown != inoAfterCheckpoint)
+
+        // Unsaved-state preservation: run a writable scan FIRST so table is populated, firstScanDone == true,
+        // and savedState.lastScanMs == t0 (subsequent < 300s scans are genuinely idle: dirty == false,
+        // hasPendingChanges == false, lastScanCheckpointDue == false).
+        let fixture2 = try Fixture()
+        try fixture2.write("a.md", "body\n", at: date("2026-11-08T09:00:00-07:00"))
+        let engine2 = await fixture2.makeEngine()
+        await engine2.adoptVault(root: fixture2.root, name: "Notes2")
+        _ = await engine2.scan(now: t0)
+        let stateURL2 = fixture2.store.appendingPathComponent("state.json")
+        let ino2Baseline = try inode(stateURL2)
+        // Confirm < 300s idle scan skips write.
+        _ = await engine2.scan(now: t0.addingTimeInterval(15))
+        #expect(try inode(stateURL2) == ino2Baseline)
+
+        let storePath2 = fixture2.store.path
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: storePath2) }
+        try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: storePath2)
+        await engine2.setFirstSendCleared(byOwner: true)
+        #expect(await engine2.isRetryOwed == true)
+        // Genuinely idle < 300s scan while unwritable MUST NOT clear unsavedChoice/isRetryOwed.
+        _ = await engine2.scan(now: t0.addingTimeInterval(30))
+        #expect(await engine2.isRetryOwed == true)
+        // Once writable again, a genuinely idle < 300s scan persists immediately and clears isRetryOwed.
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: storePath2)
+        _ = await engine2.scan(now: t0.addingTimeInterval(45))
+        #expect(await engine2.isRetryOwed == false)
+        #expect(try inode(stateURL2) != ino2Baseline)
+
+        // Clearing baselinePendingDirs inside applySourceTotalsBaseline on an otherwise-idle (< 300s) scan
+        // persists immediately so baselinePendingDirs is cleared on disk.
+        let fixture3 = try Fixture()
+        try fixture3.write("b.md", "hello\n", at: date("2026-11-08T09:00:00-07:00"))
+        let lockedDir = fixture3.root.appendingPathComponent("locked", isDirectory: true)
+        try FileManager.default.createDirectory(at: lockedDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: lockedDir.path) }
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: lockedDir.path)
+        let totals3 = SourceTotals(directory: fixture3.base, clock: .init(now: t0, timeZone: denver))
+        let engine3 = ObsidianEngine(directory: fixture3.store, timeZone: { denver }, sourceTotals: totals3)
+        await engine3.load()
+        await engine3.adoptVault(root: fixture3.root, name: "Notes3")
+        _ = await engine3.scan(now: t0)
+        let stateURL3 = fixture3.store.appendingPathComponent("state.json")
+        let decoded3Before = try JSONDecoder().decode(ObsidianSourceState.self, from: Data(contentsOf: stateURL3))
+        #expect(decoded3Before.baselinePendingDirs == ["locked"])
+        let ino3Before = try inode(stateURL3)
+
+        // Make locked dir readable (empty, so walk.notes unchanged -> dirty == false) and scan < 300s later.
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: lockedDir.path)
+        _ = await engine3.scan(now: t0.addingTimeInterval(30))
+        #expect(try inode(stateURL3) != ino3Before)
+        let decoded3After = try JSONDecoder().decode(ObsidianSourceState.self, from: Data(contentsOf: stateURL3))
+        #expect(decoded3After.baselinePendingDirs == nil)
+
+        // Capability policy .untilSupported(recheck: 60): once ["obsidian_notes"] is returned, capabilities()
+        // is NOT called again on subsequent ticks until turnOn/restartFirstSetup; while unsupported, respects 60s recheck.
+        let capFixture = try Fixture()
+        try capFixture.write("cap.md", "cap body\n", at: date("2026-11-08T09:00:00-07:00"))
+        let capEngine = await capFixture.makeEngine()
+        let capJournal = FakeJournal()
+        capJournal.capabilitiesAnswer.value = []
+        let capClock = Locked(date("2026-11-08T10:00:00-07:00"))
+        let capSource = ObsidianVaultSource(
+            engine: capEngine,
+            transport: capJournal,
+            resolver: HomeBaseURLResolver(resolve: { .url("http://127.0.0.1:5015") }),
+            isHeld: { false },
+            clock: { capClock.value },
+            configURL: capFixture.base.appendingPathComponent("no-config.json"),
+            runsLoop: false
+        )
+        await capSource.turnOn(capFixture.root)
+        await capSource.tick()
+        let callsUnsupported1 = capJournal.serverURLs.value.count
+        #expect(callsUnsupported1 >= 1)
+        capClock.value = capClock.value.addingTimeInterval(30) // < 60s recheck
+        await capSource.tick()
+        #expect(capJournal.serverURLs.value.count == callsUnsupported1)
+
+        capJournal.capabilitiesAnswer.value = ["obsidian_notes"]
+        capClock.value = capClock.value.addingTimeInterval(65) // >= 60s recheck -> becomes supported!
+        await capSource.tick()
+        let callsSupported = capJournal.serverURLs.value.count
+        #expect(callsSupported == callsUnsupported1 + 1)
+        capClock.value = capClock.value.addingTimeInterval(120)
+        await capSource.tick()
+        capClock.value = capClock.value.addingTimeInterval(120)
+        await capSource.tick()
+        #expect(capJournal.serverURLs.value.count == callsSupported)
+    }
 }

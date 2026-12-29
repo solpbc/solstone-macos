@@ -212,8 +212,19 @@ actor ObsidianEngine {
     /// What `state.json` holds, as far as this launch has read or saved it.
     private var savedState = ObsidianSourceState()
     private(set) var unsavedChoice: ObsidianUnsavedChoice?
-    /// Whether there is something to save again.
-    var isRetryOwed: Bool { unsavedChoice != nil || state != savedState }
+    /// Minimum interval between disk checkpoints that persist only an idle `lastScanMs` advance.
+    static let lastScanPersistIntervalMs: Int64 = 300_000
+
+    private func statesMatchIgnoringLastScan(_ lhs: ObsidianSourceState, _ rhs: ObsidianSourceState) -> Bool {
+        var a = lhs
+        var b = rhs
+        a.lastScanMs = nil
+        b.lastScanMs = nil
+        return a == b
+    }
+
+    /// Something couldn't be saved yet.
+    var isRetryOwed: Bool { unsavedChoice != nil || !statesMatchIgnoringLastScan(state, savedState) }
     nonisolated let look = FolderSyncLook()
     private var isScanCutShort = false
 
@@ -1161,9 +1172,7 @@ actor ObsidianEngine {
         }
         nextState.lastScanMs = nowMs
 
-        var stateIgnoringLastScan = state
-        stateIgnoringLastScan.lastScanMs = nowMs
-        let nonLastScanStateChangedBeforeBaseline = (nextState != stateIgnoringLastScan)
+        let nonLastScanStateChangedBeforeBaseline = !statesMatchIgnoringLastScan(nextState, savedState)
         let hasPendingChanges = !commit.isEmpty
 
         if dirty {
@@ -1193,14 +1202,23 @@ actor ObsidianEngine {
             applySourceTotalsBaseline(sourceTotals, walk: walk, needsVaultBaseline: needsVaultBaseline, nextState: &nextState)
         }
 
-        let needsCommit = dirty || hasPendingChanges || (nextState != stateIgnoringLastScan)
+        let nonLastScanNeedsPersist = !statesMatchIgnoringLastScan(nextState, savedState)
+        let lastScanCheckpointDue: Bool = {
+            guard let persisted = savedState.lastScanMs else { return true }
+            return nowMs >= persisted && nowMs - persisted >= Self.lastScanPersistIntervalMs
+        }()
+        let needsCommit = dirty || hasPendingChanges || unsavedChoice != nil || nonLastScanNeedsPersist
+        var didPersist = false
         if !needsCommit {
-            do {
-                try writeDurably(encoder.encode(nextState), to: stateURL)
-            } catch {
-                lastScanSucceeded = false
-                Logger.upload.error("Obsidian state not saved: \(error.localizedDescription, privacy: .public)")
-                return snapshot()
+            if lastScanCheckpointDue {
+                do {
+                    try writeDurably(encoder.encode(nextState), to: stateURL)
+                    didPersist = true
+                } catch {
+                    lastScanSucceeded = false
+                    Logger.upload.error("Obsidian state not saved: \(error.localizedDescription, privacy: .public)")
+                    return snapshot()
+                }
             }
         } else {
             do {
@@ -1223,6 +1241,7 @@ actor ObsidianEngine {
                 }
                 syncDirectory(directory)
                 wipeCommitStaging()
+                didPersist = true
             } catch {
                 lastScanSucceeded = false
                 Logger.upload.error("Obsidian scan commit failed: \(error.localizedDescription, privacy: .public)")
@@ -1235,7 +1254,7 @@ actor ObsidianEngine {
         }
         table = nextTable
         state = nextState
-        noteSaved()
+        if didPersist { noteSaved() }
         pendingCount = nextPendingCount
         lastCheckedMs = nowMs
         notOnDevice = placeholders
@@ -2704,13 +2723,15 @@ actor ObsidianEngine {
 
     /// Tries again to save what couldn't be saved. Recovering a commit reads the state from disk again,
     /// so a choice is made again rather than only written again.
-    func saveWhatIsOwed() {
+    func saveWhatIsOwed(flushLastScan: Bool = false) {
         switch unsavedChoice {
         case .off: setEnabled(false)
         case .decline: discardUnsentVault()
         case .goAhead: setFirstSendCleared(byOwner: true)
         case nil:
-            if state != savedState, ensureRecovered() { saveState() }
+            let needsSave = !statesMatchIgnoringLastScan(state, savedState)
+                || (flushLastScan && state.lastScanMs != savedState.lastScanMs)
+            if needsSave, ensureRecovered() { saveState() }
         }
     }
 

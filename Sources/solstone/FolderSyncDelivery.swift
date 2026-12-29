@@ -21,7 +21,6 @@ extension UploadClient: FolderSyncJournalTransport {
 
 struct FolderSyncCapability: Sendable {
     enum Policy: Sendable {
-        case everyPass
         case untilSupported(recheck: TimeInterval)
     }
 
@@ -37,8 +36,6 @@ struct FolderSyncCapability: Sendable {
 
     func needsCheck(at now: Date) -> Bool {
         switch policy {
-        case .everyPass:
-            return true
         case .untilSupported(let recheck):
             return supported != true && (checkedAt.map { now.timeIntervalSince($0) >= recheck } ?? true)
         }
@@ -104,6 +101,8 @@ struct FolderSyncBackoff {
     }
 
     func isDue(at now: Date) -> Bool { now >= due }
+
+    func remaining(at now: Date) -> TimeInterval { max(0, due.timeIntervalSince(now)) }
 
     mutating func deferUntilRetry(from now: Date) {
         due = now.addingTimeInterval(delay)

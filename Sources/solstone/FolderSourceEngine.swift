@@ -113,6 +113,8 @@ actor FolderSourceEngine {
     /// Lists that couldn't be used are kept under this name.
     private static let setAsideListPrefix = "ledger.unreadable-"
     static let ledgerVersion = 1
+    /// Minimum interval between disk checkpoints that persist only an idle `inventory.through` advance.
+    static let inventoryThroughPersistIntervalMs: Int64 = 300_000
     private static let leftNamesKept = 10_000
     private static let retryDelaysMs: [Int64] = [30_000, 120_000, 600_000, 1_800_000]
 
@@ -663,6 +665,7 @@ actor FolderSourceEngine {
     private let onDelivered: @Sendable () async -> Void
 
     private var ledger: Ledger
+    private var persistedInventoryThroughMs: [String: Int64] = [:]
     /// Why the saved list isn't in use. Until it is, nothing is taken in, sent, deleted or saved.
     private enum ListFault {
         /// It can't be read right now. The next look reads it again.
@@ -740,6 +743,13 @@ actor FolderSourceEngine {
         self.isSetupOwed = isMarked
         self.isSetupMarked = isMarked
         (self.ledger, self.listFault, self.filesToReadAgain) = Self.openList(in: directory)
+        if self.listFault == nil {
+            for folder in self.ledger.folders {
+                if let through = folder.inventory?.through {
+                    self.persistedInventoryThroughMs[folder.id] = through
+                }
+            }
+        }
     }
 
     func setFolderPhotosCapabilityListed(_ listed: Bool?) {
@@ -3792,8 +3802,17 @@ actor FolderSourceEngine {
                 changed = true
             }
         }
-        if next != ledger.folders[idx].inventory {
-            ledger.folders[idx].inventory = next
+        let previousInventory = ledger.folders[idx].inventory
+        ledger.folders[idx].inventory = next
+        let throughBecameKnown = previousInventory?.through == nil && next.through != nil
+        let inventoryStructureChanged = (previousInventory?.skipped ?? []) != next.skipped
+            || (previousInventory?.settling ?? [:]) != next.settling
+        let throughCheckpointDue: Bool = {
+            guard let nextThrough = next.through else { return false }
+            guard let persisted = persistedInventoryThroughMs[folderID] else { return true }
+            return nextThrough >= persisted && nextThrough - persisted >= Self.inventoryThroughPersistIntervalMs
+        }()
+        if throughBecameKnown || inventoryStructureChanged || throughCheckpointDue {
             changed = true
         }
         return (changed, fetchTargets, immediateReleases, readFailedArrivals.sorted())
@@ -4601,8 +4620,15 @@ actor FolderSourceEngine {
                 softwarePackagesRechecking: softwarePackagesRechecking.contains(f.id)
             )
         }
-        let busy = ledger.folders.contains { f in
-            f.mode == .on && f.attention == nil && !f.pending.isEmpty
+        let busy = paired && !ownerPaused && ledger.folders.contains { f in
+            guard f.canDeliver,
+                  f.attention == nil,
+                  !softwarePackagesRechecking.contains(f.id),
+                  !f.pending.isEmpty
+            else { return false }
+            let pending = sendsPhotoBytes(f) ? f.pending : f.pending.filter { !$0.isPhotoContent }
+            guard !Self.readyChanges(pending, nowMs: nowMs).isEmpty else { return false }
+            return !reader.isPackageDirectory(path: FolderSourceClassify.canonicalPath(f.path), bookmark: f.bookmark)
         }
         var snapshot = FoldersSnapshot.compose(
             folders: summaries,
@@ -4865,6 +4891,9 @@ actor FolderSourceEngine {
         let opened = Self.openList(in: directory)
         guard opened.fault != .unreadable else { return false }
         (ledger, listFault, filesToReadAgain) = opened
+        if listFault == nil {
+            rebuildPersistedInventoryThrough()
+        }
         folderPhotosCapabilityListed = nil
         // Setup for a new pairing comes first. Sorted as if the folders were still on, a change confirmed
         // before it could be left out by the span chosen in setup.
@@ -4874,8 +4903,9 @@ actor FolderSourceEngine {
         return listFault == nil
     }
 
-    /// Finishes what couldn't be saved before.
-    func saveWhatIsOwed() {
+    /// Finishes what couldn't be saved before, and optionally flushes in-memory-only
+    /// `inventory.through` advances on clean shutdown.
+    func saveWhatIsOwed(flushInventoryThrough: Bool = false) {
         if isSetupOwed, listFault == nil { restartFirstSetup() }
         for id in unsavedPhotoStates {
             if let state = photoStates[id] {
@@ -4886,6 +4916,22 @@ actor FolderSourceEngine {
             }
         }
         if isUnsaved { save() }
+        if flushInventoryThrough && !isUnsaved && listFault == nil {
+            let hasUnflushedThrough = ledger.folders.contains { folder in
+                folder.inventory?.through != persistedInventoryThroughMs[folder.id]
+            }
+            if hasUnflushedThrough { save() }
+        }
+    }
+
+    private func rebuildPersistedInventoryThrough() {
+        var next: [String: Int64] = [:]
+        for folder in ledger.folders {
+            if let through = folder.inventory?.through {
+                next[folder.id] = through
+            }
+        }
+        persistedInventoryThroughMs = next
     }
 
     /// Adding a folder starts a new list when the old one can't be used. Nothing changes if the old one
@@ -4958,6 +5004,7 @@ actor FolderSourceEngine {
             } else {
                 try FileManager.default.moveItem(at: temp, to: ledgerURL)
             }
+            rebuildPersistedInventoryThrough()
             return true
         } catch {
             Logger.upload.error("Folder ledger not saved: \(Self.describe(error), privacy: .public)")

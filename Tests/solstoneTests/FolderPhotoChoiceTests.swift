@@ -222,7 +222,7 @@ struct FolderPhotoChoiceTests {
         f.journal.failsToAnswer = false
         f.journal.takesFolderPhotos = false
         f.journal.whileAnswering = { [source = f.source] in await source.restartFirstSetup() }
-        await f.source.tick()
+        await f.tick()
         #expect(f.source.snapshot.folderPhotosCapabilityListed == nil)
         f.journal.takesFolderPhotos = true
         await f.source.tick()

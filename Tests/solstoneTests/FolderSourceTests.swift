@@ -3088,4 +3088,378 @@ struct FolderSourceTests {
         #expect(upload.folderID == "f1")
         #expect(upload.items.map(\.path) == ["deliver-first.pdf", "deliver-second.pdf"])
     }
+
+    @Test @MainActor func inventoryThroughCheckpointsEvery300sSkipsIncompleteWalksAndFlushesOnShutdown() async throws {
+        let base = FileManager.default.temporaryDirectory
+            .appendingPathComponent("folder-through-checkpoint-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: base) }
+
+        let contentDir = base.appendingPathComponent("content", isDirectory: true)
+        try FileManager.default.createDirectory(at: contentDir, withIntermediateDirectories: true)
+        let stateDir = base.appendingPathComponent("state", isDirectory: true)
+        let ledgerURL = stateDir.appendingPathComponent("ledger.json")
+
+        func inode(_ url: URL) throws -> Int {
+            let attrs = try FileManager.default.attributesOfItem(atPath: url.path)
+            return try #require(attrs[.systemFileNumber] as? Int)
+        }
+
+        let t0 = Date(timeIntervalSince1970: 1_798_500_000)
+        try Data("initial\n".utf8).write(to: contentDir.appendingPathComponent("note.md"))
+        try FileManager.default.setAttributes([.modificationDate: t0.addingTimeInterval(-60)], ofItemAtPath: contentDir.appendingPathComponent("note.md").path)
+
+        let engine = FolderSourceEngine(directory: stateDir)
+        guard case .added(let id) = await engine.checkAndAddFolder(rawPath: contentDir.path, overlapContext: .init()) else {
+            Issue.record("expected add")
+            return
+        }
+        #expect(await engine.confirmFolder(id: id, now: t0))
+
+        // First complete scan transitions inventory.through nil -> non-nil and persists ledger.json.
+        _ = await engine.scanAll(now: t0.addingTimeInterval(15))
+        let inoAfterFirst = try inode(ledgerURL)
+
+        // Two consecutive idle complete scans 15s apart (< 300s) leave ledger.json inode unchanged!
+        _ = await engine.scanAll(now: t0.addingTimeInterval(30))
+        #expect(try inode(ledgerURL) == inoAfterFirst)
+        _ = await engine.scanAll(now: t0.addingTimeInterval(45))
+        #expect(try inode(ledgerURL) == inoAfterFirst)
+        #expect(await engine.isRetryOwed == false)
+
+        // Negative twin: adding a settled file writes ledger.json immediately (inode changes).
+        let secondFile = contentDir.appendingPathComponent("added.md")
+        try Data("new\n".utf8).write(to: secondFile)
+        try FileManager.default.setAttributes([.modificationDate: t0.addingTimeInterval(-30)], ofItemAtPath: secondFile.path)
+        let tAdd = t0.addingTimeInterval(60)
+        _ = await engine.scanAll(now: tAdd)
+        let inoAfterAdd = try inode(ledgerURL)
+        #expect(inoAfterAdd != inoAfterFirst)
+
+        // Idle scan < 300s after add keeps inode unchanged; >= 300s checkpoints ledger.json!
+        _ = await engine.scanAll(now: tAdd.addingTimeInterval(15))
+        #expect(try inode(ledgerURL) == inoAfterAdd)
+        let tCheckpoint = tAdd.addingTimeInterval(300)
+        _ = await engine.scanAll(now: tCheckpoint)
+        let inoAfterCheckpoint = try inode(ledgerURL)
+        #expect(inoAfterCheckpoint != inoAfterAdd)
+
+        // Clean shutdown flushes an in-memory-only inventory.through advance!
+        let tBeforeQuit = tCheckpoint.addingTimeInterval(30)
+        _ = await engine.scanAll(now: tBeforeQuit)
+        #expect(try inode(ledgerURL) == inoAfterCheckpoint)
+        let source = FolderSource(
+            engine: engine,
+            transport: MockFolderTransport(),
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { nil },
+            runsLoop: false
+        )
+        await source.shutdown()
+        let inoAfterShutdown = try inode(ledgerURL)
+        #expect(inoAfterShutdown != inoAfterCheckpoint)
+        struct LedgerDecode: Decodable {
+            var folders: [FolderSourceEngine.FolderRecord]
+        }
+        let flushedLedger = try JSONDecoder().decode(LedgerDecode.self, from: Data(contentsOf: ledgerURL))
+        let expectedFlushMs = Int64(tBeforeQuit.timeIntervalSince1970 * 1000)
+        #expect(flushedLedger.folders.first?.inventory?.through == expectedFlushMs)
+
+        // Failed writeLedger() leaves persistedInventoryThroughMs unchanged so the next writable scan persists.
+        let tOverdueFail = tBeforeQuit.addingTimeInterval(310)
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: stateDir.path) }
+        try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: stateDir.path)
+        _ = await engine.scanAll(now: tOverdueFail)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: stateDir.path)
+        #expect(try inode(ledgerURL) == inoAfterShutdown)
+        // Just 15s later (< 300s since the failed attempt), the overdue checkpoint now persists!
+        let tRecoveredWrite = tOverdueFail.addingTimeInterval(15)
+        _ = await engine.scanAll(now: tRecoveredWrite)
+        let inoAfterWriteRecover = try inode(ledgerURL)
+        #expect(inoAfterWriteRecover != inoAfterShutdown)
+
+        // readListAgain() recovering a ledger with non-nil inventory.through honors the 300s checkpoint interval.
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: ledgerURL.path) }
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: ledgerURL.path)
+        let recoveredEngine = FolderSourceEngine(directory: stateDir)
+        try FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: ledgerURL.path)
+        #expect(await recoveredEngine.readListAgain())
+        _ = await recoveredEngine.scanAll(now: tRecoveredWrite.addingTimeInterval(15))
+        #expect(try inode(ledgerURL) == inoAfterWriteRecover)
+        _ = await recoveredEngine.scanAll(now: tRecoveredWrite.addingTimeInterval(305))
+        let inoAfterReadAgainCheckpoint = try inode(ledgerURL)
+        #expect(inoAfterReadAgainCheckpoint != inoAfterWriteRecover)
+
+        // Turn off, repoint, and remove purge persistedInventoryThroughMs cleanly (falsified via
+        // flushInventoryThrough: true, which would spuriously rewrite ledger.json if a stale key remained).
+        #expect(await recoveredEngine.turnOffFolder(id: id))
+        let inoAfterTurnOff = try inode(ledgerURL)
+        #expect(inoAfterTurnOff != inoAfterReadAgainCheckpoint)
+        await recoveredEngine.saveWhatIsOwed(flushInventoryThrough: true)
+        #expect(try inode(ledgerURL) == inoAfterTurnOff)
+
+        #expect(await recoveredEngine.turnOnFolder(id: id))
+        let tReconfirm = tRecoveredWrite.addingTimeInterval(320)
+        #expect(await recoveredEngine.confirmFolder(id: id, now: tReconfirm))
+        let repointDir = base.appendingPathComponent("repoint", isDirectory: true)
+        try FileManager.default.createDirectory(at: repointDir, withIntermediateDirectories: true)
+        #expect(await recoveredEngine.repointFolder(id: id, newPath: repointDir.path))
+        let inoAfterRepoint = try inode(ledgerURL)
+        await recoveredEngine.saveWhatIsOwed(flushInventoryThrough: true)
+        #expect(try inode(ledgerURL) == inoAfterRepoint)
+        // Repoint clears inventory to nil: a complete scan < 300s later transitions inventory.through nil -> non-nil
+        // and persists immediately (exercising scanOne's throughBecameKnown branch).
+        _ = await recoveredEngine.scanAll(now: tReconfirm.addingTimeInterval(15))
+        let inoAfterNilToNonNil = try inode(ledgerURL)
+        #expect(inoAfterNilToNonNil != inoAfterRepoint)
+
+        #expect(await recoveredEngine.removeFolder(id: id))
+        let inoAfterRemove = try inode(ledgerURL)
+        #expect(inoAfterRemove != inoAfterNilToNonNil)
+        await recoveredEngine.saveWhatIsOwed(flushInventoryThrough: true)
+        #expect(try inode(ledgerURL) == inoAfterRemove)
+
+        // Incomplete walks (walk.complete == false, inventory == nil / through == nil) perform 0 idle rewrites.
+        final class IncompleteWalkReader: FolderSystemReading, @unchecked Sendable {
+            private let base = FolderSourceMacReader()
+            func homePath() -> String { base.homePath() }
+            func checkFolderAccess(path: String) -> FolderWalkResult.RootStatus { .ok }
+            func isThirdPartyStoragePath(_ path: String) -> Bool { false }
+            func isPackageDirectory(_ path: String) -> Bool { false }
+            func isPackageDirectory(path: String, bookmark: Data?) -> Bool { false }
+            func cloudProvider(for path: String) -> FolderCloudProvider { .none }
+            func walk(rootPath: String, bookmark: Data?) -> FolderWalkResult {
+                FolderWalkResult(status: .ok, complete: false, files: [])
+            }
+            func walk(rootPath: String, bookmark: Data?, includeSoftwarePackages: Bool) -> FolderWalkResult {
+                walk(rootPath: rootPath, bookmark: bookmark)
+            }
+            func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe? { nil }
+            func readMetadata(path: String, canonicalRoot: String, isImage: Bool) -> (isScreenshot: Bool, platform: FolderPlatformMetadata?) { (false, nil) }
+            func canOpen(path: String, canonicalRoot: String) -> Bool { true }
+            func readAndHash(path: String, canonicalRoot: String, expectedDevice: UInt64?, expectedInode: UInt64?, maxInlineBytes: Int?) -> FolderFileReadResult? { nil }
+            func stageFile(sourcePath: String, canonicalRoot: String, destinationURL: URL, expectedSHA256: String?, imageConversion: FolderImageConversion, maxImagePixels: Int64, maxBytes: Int64) -> FolderStagedFileResult { .unreadable }
+        }
+        let incState = base.appendingPathComponent("inc-state", isDirectory: true)
+        let incEngine = FolderSourceEngine(directory: incState, reader: IncompleteWalkReader())
+        guard case .added(let incID) = await incEngine.checkAndAddFolder(rawPath: contentDir.path, overlapContext: .init()) else {
+            Issue.record("expected incomplete add")
+            return
+        }
+        #expect(await incEngine.confirmFolder(id: incID, now: t0))
+        let incLedger = incState.appendingPathComponent("ledger.json")
+        let inoInc0 = try inode(incLedger)
+        _ = await incEngine.scanAll(now: t0.addingTimeInterval(15))
+        _ = await incEngine.scanAll(now: t0.addingTimeInterval(400))
+        #expect(try inode(incLedger) == inoInc0)
+    }
+
+    @Test @MainActor func folderSourceBusyAndPartialFailureSchedulingAvoids2sSpins() async throws {
+        let base = FileManager.default.temporaryDirectory
+            .appendingPathComponent("folder-busy-nonspin-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: base) }
+
+        let contentDir = base.appendingPathComponent("content", isDirectory: true)
+        try FileManager.default.createDirectory(at: contentDir, withIntermediateDirectories: true)
+        let stateDir = base.appendingPathComponent("state", isDirectory: true)
+
+        final class FlakyCapTransport: FolderSourceTransport, @unchecked Sendable {
+            private let lock = NSLock()
+            var capThrows = false
+            var caps: [String] = ["folder"]
+            var capCalls = 0
+            var uploads = 0
+            var onCap: (@Sendable () async -> Void)?
+
+            func capabilities(serverURL: String) async throws -> [String] {
+                let (shouldThrow, result) = lock.withLock {
+                    capCalls += 1
+                    return (capThrows, caps)
+                }
+                await onCap?()
+                if shouldThrow { throw URLError(.cannotConnectToHost) }
+                return result
+            }
+            func fetchSupported(serverURL: String) async throws -> FolderSupportedList { .defaults }
+            func fetchFacets(serverURL: String) async throws -> [FolderFacet] { [] }
+            func fetchEstimate(serverURL: String, request: FolderEstimateRequest) async throws -> FolderBackfillEstimate {
+                FolderBackfillEstimate(items: request.items.count, contentItems: 0)
+            }
+            func sendSegment(
+                _ upload: FolderSegmentUpload, reader: any FolderSystemReading, supported: FolderSupportedList,
+                serverURL: String, isCurrent: @Sendable () async -> Bool
+            ) async -> FolderDeliveryAnswer {
+                lock.withLock { uploads += 1 }
+                return .delivered()
+            }
+        }
+
+        // Start inside a 5-minute window so a freshly confirmed file is UNCLOSED first, then closes 310s later.
+        let t0 = Date(timeIntervalSince1970: 1_798_500_000) // aligned to 5m boundary (divisible by 300)
+        let fileURL = contentDir.appendingPathComponent("doc.pdf")
+        try Data("pdfbytes".utf8).write(to: fileURL)
+        try FileManager.default.setAttributes([.modificationDate: t0.addingTimeInterval(10)], ofItemAtPath: fileURL.path)
+
+        let clock = OSAllocatedUnfairLock(initialState: t0.addingTimeInterval(40))
+        let reader = MockCloudReader(rootPath: contentDir.path, provider: .icloud, placeholderPaths: [])
+        let engine = FolderSourceEngine(directory: stateDir, reader: reader, timeZone: { TimeZone(identifier: "UTC")! })
+        let transport = FlakyCapTransport()
+        let ownerPaused = OSAllocatedUnfairLock(initialState: false)
+        let paired = OSAllocatedUnfairLock(initialState: true)
+        let syncPaused = OSAllocatedUnfairLock(initialState: false)
+        let reachable = OSAllocatedUnfairLock(initialState: true)
+
+        let source = FolderSource(
+            engine: engine,
+            reader: reader,
+            transport: transport,
+            ownerPaused: { ownerPaused.withLock { $0 } },
+            paired: { paired.withLock { $0 } },
+            syncPaused: { syncPaused.withLock { $0 } },
+            serverURL: { reachable.withLock { $0 } ? "http://127.0.0.1:5015" : nil },
+            now: { clock.withLock { $0 } },
+            runsLoop: false
+        )
+
+        guard case .added(let id) = await engine.checkAndAddFolder(rawPath: contentDir.path, overlapContext: .init()) else {
+            Issue.record("expected add")
+            return
+        }
+        #expect(await engine.confirmFolder(id: id, now: clock.withLock { $0 }))
+
+        // 1. Unclosed 5-minute window: snapshot.busy == false -> 15s (NOT 2s).
+        #expect(await source.runPassForTesting() == .after(.seconds(15)))
+        #expect(!source.snapshot.busy)
+
+        // Advance past window close (310s): keep offline -> 15s (NOT 2s).
+        clock.withLock { $0 = t0.addingTimeInterval(310) }
+        reachable.withLock { $0 = false }
+        #expect(await source.runPassForTesting() == .after(.seconds(15)))
+
+        // syncPaused -> 15s; ownerPaused -> 15s; unpaired -> 15s.
+        reachable.withLock { $0 = true }
+        syncPaused.withLock { $0 = true }
+        #expect(await source.runPassForTesting() == .after(.seconds(15)))
+        syncPaused.withLock { $0 = false }
+        ownerPaused.withLock { $0 = true }
+        #expect(await source.runPassForTesting() == .after(.seconds(15)))
+        ownerPaused.withLock { $0 = false }
+        paired.withLock { $0 = false }
+        #expect(await source.runPassForTesting() == .after(.seconds(15)))
+        paired.withLock { $0 = true }
+
+        // Dataless ready file (nextDelivery() == nil) -> lastTickDeliveryStalled -> 15s (NOT 2s).
+        reader.placeholderPaths = ["doc.pdf"]
+        #expect(await source.runPassForTesting() == .after(.seconds(15)))
+        reader.placeholderPaths = []
+
+        // Seed 18 closed-window files across 18 distinct 5-minute windows in a second folder so a
+        // single 8-segment pass leaves snapshot.busy == true and !lastTickDeliveryStalled!
+        let busyDir = base.appendingPathComponent("busy-windows", isDirectory: true)
+        try FileManager.default.createDirectory(at: busyDir, withIntermediateDirectories: true)
+        for w in 1...18 {
+            let url = busyDir.appendingPathComponent("win-\(String(format: "%02d", w)).pdf")
+            try Data("pdf-win-\(w)".utf8).write(to: url)
+            let mtime = t0.addingTimeInterval(-Double(w) * 300.0 + 10.0)
+            try FileManager.default.setAttributes([.modificationDate: mtime], ofItemAtPath: url.path)
+        }
+        guard case .added(let busyID) = await engine.checkAndAddFolder(rawPath: busyDir.path, overlapContext: .init()) else {
+            Issue.record("expected busy folder add")
+            return
+        }
+        #expect(await engine.confirmFolder(id: busyID, now: clock.withLock { $0 }))
+
+        // Positive twin: healthy pass delivers 8 segments, leaves snapshot.busy == true, and schedules 2s!
+        let healthySched = await source.runPassForTesting()
+        #expect(transport.uploads == 8)
+        #expect(source.snapshot.busy)
+        #expect(healthySched == .after(.seconds(2)))
+
+        // Non-vacuous throwing 60s photoCapability recheck (while capability.supported == true &
+        // snapshot.busy == true): advances clock +3s inside capabilities() to prove post-await now()
+        // backoff computation, delivers 8 MORE segments (leaving 3+ closed windows still pending so
+        // snapshot.busy remains true), backs off capability checks, and schedules 15s (NOT 2s)!
+        transport.capThrows = true
+        transport.onCap = {
+            clock.withLock { $0 = $0.addingTimeInterval(3) }
+        }
+        clock.withLock { $0 = $0.addingTimeInterval(65) }
+        let schedAfterCapThrow = await source.runPassForTesting()
+        transport.onCap = nil
+        let capCallsAfterThrow = transport.capCalls
+        #expect(transport.uploads == 16) // folder uploads still proceeded when capability.supported == true
+        #expect(source.snapshot.busy)    // still has ready closed-window pending uploads!
+        #expect(schedAfterCapThrow == .after(.seconds(15)))
+
+        // While capabilityBackoff is active (+4s from post-await, which is +7s from pre-await > 5s):
+        // 0 extra capabilities() calls happen (proving post-await now()!) AND remaining folder uploads STILL proceed!
+        clock.withLock { $0 = $0.addingTimeInterval(4) }
+        _ = await source.runPassForTesting()
+        #expect(transport.capCalls == capCallsAfterThrow)
+        #expect(transport.uploads > 16)
+
+        // Advance +2s (total +6s from post-await >= 5s): capability check retries!
+        clock.withLock { $0 = $0.addingTimeInterval(2) }
+        _ = await source.runPassForTesting()
+        #expect(transport.capCalls == capCallsAfterThrow + 1)
+
+        // Package-root folder (isPackageDirectory == true): snapshot.busy == false and 15s schedule (NOT 2s).
+        final class PackageRootReader: FolderSystemReading, @unchecked Sendable {
+            private let base = FolderSourceMacReader()
+            var isPackage = false
+            func homePath() -> String { base.homePath() }
+            func checkFolderAccess(path: String) -> FolderWalkResult.RootStatus { base.checkFolderAccess(path: path) }
+            func isThirdPartyStoragePath(_ path: String) -> Bool { false }
+            func isPackageDirectory(_ path: String) -> Bool { isPackage }
+            func isPackageDirectory(path: String, bookmark: Data?) -> Bool { isPackage }
+            func walk(rootPath: String, bookmark: Data?) -> FolderWalkResult { base.walk(rootPath: rootPath, bookmark: bookmark) }
+            func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe? { base.probeFile(path: path, rootPath: rootPath, bookmark: bookmark) }
+            func readMetadata(path: String, canonicalRoot: String, isImage: Bool) -> (isScreenshot: Bool, platform: FolderPlatformMetadata?) { base.readMetadata(path: path, canonicalRoot: canonicalRoot, isImage: isImage) }
+            func readAndHash(path: String, canonicalRoot: String, expectedDevice: UInt64?, expectedInode: UInt64?, maxInlineBytes: Int?) -> FolderFileReadResult? { base.readAndHash(path: path, canonicalRoot: canonicalRoot, expectedDevice: expectedDevice, expectedInode: expectedInode, maxInlineBytes: maxInlineBytes) }
+            func stageFile(sourcePath: String, canonicalRoot: String, destinationURL: URL, expectedSHA256: String?, imageConversion: FolderImageConversion, maxImagePixels: Int64, maxBytes: Int64) -> FolderStagedFileResult { base.stageFile(sourcePath: sourcePath, canonicalRoot: canonicalRoot, destinationURL: destinationURL, expectedSHA256: expectedSHA256, imageConversion: imageConversion, maxImagePixels: maxImagePixels, maxBytes: maxBytes) }
+        }
+        let pkgDir = base.appendingPathComponent("pkg-root", isDirectory: true)
+        let pkgState = base.appendingPathComponent("pkg-state", isDirectory: true)
+        try FileManager.default.createDirectory(at: pkgDir, withIntermediateDirectories: true)
+        let pkgFile = pkgDir.appendingPathComponent("old.pdf")
+        try Data("pkg-pdf".utf8).write(to: pkgFile)
+        try FileManager.default.setAttributes([.modificationDate: t0.addingTimeInterval(-600)], ofItemAtPath: pkgFile.path)
+        let pkgReader = PackageRootReader()
+        let pkgEngine = FolderSourceEngine(directory: pkgState, reader: pkgReader, timeZone: { TimeZone(identifier: "UTC")! })
+        guard case .added(let pkgID) = await pkgEngine.checkAndAddFolder(rawPath: pkgDir.path, overlapContext: .init()) else {
+            Issue.record("expected pkg add")
+            return
+        }
+        #expect(await pkgEngine.confirmFolder(id: pkgID, now: t0.addingTimeInterval(310)))
+        pkgReader.isPackage = true
+        let pkgSource = FolderSource(
+            engine: pkgEngine,
+            reader: pkgReader,
+            transport: FlakyCapTransport(),
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:5015" },
+            now: { t0.addingTimeInterval(310) },
+            runsLoop: false
+        )
+        #expect(await pkgSource.runPassForTesting() == .after(.seconds(15)))
+        #expect(!pkgSource.snapshot.busy)
+
+        // In-flight tunnelReconnected() during failing capability check does NOT leave capabilityBackoff armed.
+        transport.onCap = {
+            await MainActor.run { source.tunnelReconnected() }
+        }
+        clock.withLock { $0 = $0.addingTimeInterval(65) }
+        let callsBefore = transport.capCalls
+        _ = await source.runPassForTesting()
+        #expect(transport.capCalls == callsBefore + 1)
+        transport.onCap = nil
+        transport.capThrows = false
+        _ = await source.runPassForTesting()
+        #expect(transport.capCalls == callsBefore + 2)
+    }
 }

@@ -1638,6 +1638,170 @@ struct ScreenshotEngineTests {
         let freshIDs = saved.items.filter { $0.id.hasPrefix("fresh-hash-") }.map(\.id)
         #expect(freshIDs == (0..<freshCount).map { "fresh-hash-\($0)" })
     }
+
+    @Test @MainActor func screenshotSourceBacksOffRetriesWhileCappingWorkerScheduleAndResetsOnReconnect() async throws {
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let start = now()
+        let clock = OSAllocatedUnfairLock(initialState: start)
+        let reader = FakeShots()
+        reader.files = [
+            shot(path: "/Users/a/Desktop/one.png", hash: "one", when: start.addingTimeInterval(-60)),
+        ]
+
+        final class ControllableShotTransport: ScreenshotTransport, @unchecked Sendable {
+            private let lock = NSLock()
+            var capThrows = false
+            var capCalls = 0
+            var sendCalls = 0
+            var nextAnswer: FolderSyncAnswer = .retry
+            var onCap: (@Sendable () async -> Void)?
+            var onSend: (@Sendable () async -> Void)?
+
+            func capabilities(serverURL: String) async throws -> [String] {
+                let shouldThrow = lock.withLock {
+                    capCalls += 1
+                    return capThrows
+                }
+                await onCap?()
+                if shouldThrow { throw URLError(.cannotConnectToHost) }
+                return ["screenshots"]
+            }
+
+            func send(
+                _ upload: ScreenshotUpload, serverURL: String, isCurrent: @Sendable () async -> Bool
+            ) async -> FolderSyncAnswer {
+                guard await isCurrent() else { return .retry }
+                lock.withLock { sendCalls += 1 }
+                await onSend?()
+                return lock.withLock { nextAnswer }
+            }
+        }
+
+        let transport = ControllableShotTransport()
+        let engine = ScreenshotEngine(directory: dir, reader: reader, transport: transport, timeZone: { self.denver })
+        let reachable = OSAllocatedUnfairLock(initialState: false)
+        var syncPaused = false
+
+        let source = ScreenshotSource(
+            engine: engine,
+            pauseFact: { .running },
+            paired: { true },
+            syncPaused: { syncPaused },
+            serverURL: { reachable.withLock { $0 } ? "http://127.0.0.1:5015" : nil },
+            now: { clock.withLock { $0 } },
+            runsLoop: false
+        )
+
+        _ = await engine.allow(now: start, pause: .running, paired: true)
+        await engine.confirm(now: start)
+
+        // 1. Offline (serverURL == nil) during open backfill -> 15s (NOT 1s).
+        #expect(await source.runPassForTesting() == .after(.seconds(15)))
+        #expect(transport.capCalls == 0)
+
+        // 2. syncPaused == true during open backfill -> 15s (NOT 1s).
+        reachable.withLock { $0 = true }
+        syncPaused = true
+        #expect(await source.runPassForTesting() == .after(.seconds(15)))
+        #expect(transport.capCalls == 0)
+
+        // 3. Thrown capabilities advancing clock during await uses post-await now() for 5s backoff
+        //    (NOT pre-await now(), which would yield 2s after a 3s slow failure), then 10s, then 20s capped at 15s.
+        syncPaused = false
+        transport.capThrows = true
+        transport.onCap = {
+            clock.withLock { $0 = $0.addingTimeInterval(3) }
+        }
+        #expect(await source.runPassForTesting() == .after(.seconds(5)))
+        #expect(transport.capCalls == 1)
+        transport.onCap = nil
+
+        // Plain nudge() 2s later does NOT reset backoff -> 0 extra capCalls.
+        clock.withLock { $0 = $0.addingTimeInterval(2) }
+        source.nudge()
+        #expect(await source.runPassForTesting() == .after(.seconds(3)))
+        #expect(transport.capCalls == 1)
+
+        // Advance past 5s -> fails again -> 10s backoff.
+        clock.withLock { $0 = $0.addingTimeInterval(4) }
+        #expect(await source.runPassForTesting() == .after(.seconds(10)))
+        #expect(transport.capCalls == 2)
+
+        // Advance past 10s -> fails again -> 20s backoff, schedule capped at 15s!
+        clock.withLock { $0 = $0.addingTimeInterval(11) }
+        #expect(await source.runPassForTesting() == .after(.seconds(15)))
+        #expect(transport.capCalls == 3)
+
+        // 4. syncPausedChanged(false) resets backoff immediately; a slow failing .retry advancing clock
+        //    during await arms 5s from post-await now() (NOT pre-await).
+        transport.capThrows = false
+        transport.nextAnswer = .retry
+        transport.onSend = {
+            clock.withLock { $0 = $0.addingTimeInterval(3) }
+        }
+        source.syncPausedChanged(false)
+        #expect(await source.runPassForTesting() == .after(.seconds(5)))
+        #expect(transport.sendCalls == 1)
+        transport.onSend = nil
+
+        // While backed off, 0 transport.send calls happen.
+        clock.withLock { $0 = $0.addingTimeInterval(2) }
+        #expect(await source.runPassForTesting() == .after(.seconds(3)))
+        #expect(transport.sendCalls == 1)
+
+        // 5. Mid-flight tunnelReconnected() during a failing .retry must NOT leave backoff armed!
+        source.tunnelReconnected()
+        transport.onSend = {
+            await MainActor.run { source.tunnelReconnected() }
+        }
+        #expect(await source.runPassForTesting() == .after(.seconds(1)))
+        #expect(transport.sendCalls == 2)
+
+        // 6. Mid-send pause returning .retry when !isDeliveryAllowed() must NOT arm backoff:
+        //    flipping syncPaused back to false WITHOUT calling syncPausedChanged(false) sends immediately!
+        transport.onSend = {
+            await MainActor.run { syncPaused = true }
+        }
+        #expect(await source.runPassForTesting() == .after(.seconds(15)))
+        #expect(transport.sendCalls == 3)
+        transport.onSend = nil
+        syncPaused = false
+        transport.nextAnswer = .ahead
+        #expect(await source.runPassForTesting() == .after(.seconds(5))) // fresh 5s -> proves #6 did NOT arm backoff!
+        #expect(transport.sendCalls == 4)
+
+        // 7. Grow backoff to 10s, let it expire WITHOUT calling tunnelReconnected(), deliver shot 1
+        //    (case .succeeded: backoff.reset()), then add shot 2 and fail with .retry -> restarts at 5s (NOT 20s)!
+        clock.withLock { $0 = $0.addingTimeInterval(6) }
+        #expect(await source.runPassForTesting() == .after(.seconds(10)))
+        #expect(transport.sendCalls == 5)
+
+        clock.withLock { $0 = $0.addingTimeInterval(11) }
+        transport.nextAnswer = .delivered
+        #expect(await source.runPassForTesting() == .after(.seconds(15))) // shot 1 delivered, backfill complete!
+        #expect(transport.sendCalls == 6)
+
+        // Add a new screenshot after .succeeded reset backoff: failing with .retry starts fresh at 5s (NOT 20s)!
+        // (Post-backfill `snapshot.busy == false` keeps the 15s worker cadence, so prove the 5s backoff window
+        // directly: blocked at +4s, then retries at +6s < 20s!)
+        reader.files.append(
+            shot(path: "/Users/a/Desktop/two.png", hash: "two", when: clock.withLock { $0 }.addingTimeInterval(-5))
+        )
+        transport.nextAnswer = .retry
+        #expect(await source.runPassForTesting() == .after(.seconds(15)))
+        #expect(transport.sendCalls == 7)
+
+        clock.withLock { $0 = $0.addingTimeInterval(4) } // < 5s -> still backed off
+        #expect(await source.runPassForTesting() == .after(.seconds(15)))
+        #expect(transport.sendCalls == 7)
+
+        clock.withLock { $0 = $0.addingTimeInterval(2) } // 6s (>= 5s, < 20s) -> delivers immediately!
+        transport.nextAnswer = .delivered
+        let afterDeliver = await source.runPassForTesting()
+        #expect(transport.sendCalls == 8)
+        #expect(afterDeliver == .after(.seconds(15)))
+    }
 }
 
 private actor DeliveryReports {

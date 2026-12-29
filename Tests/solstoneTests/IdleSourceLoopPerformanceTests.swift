@@ -87,7 +87,9 @@ struct IdleSourceLoopPerformanceTests {
         status.once = true
         var scans: [String] = []
         var pairing = "new"
-        for answer: [String]? in [nil, ["agent_sessions_v1"], ["agent_sessions_v1", "agent_sessions_v2"]] {
+        var clock = Date(timeIntervalSince1970: 1_700_000_000)
+        for (idx, answer) in ([nil, ["agent_sessions_v1"], ["agent_sessions_v1", "agent_sessions_v2"]] as [[String]?]).enumerated() {
+            if idx > 0 { clock = clock.addingTimeInterval(6) }
             let schedule = await controller.runPass(
                 currentStatus: { status }, isDeliverable: { true }, identity: { pairing },
                 resolveAddress: { "local" },
@@ -99,11 +101,13 @@ struct IdleSourceLoopPerformanceTests {
                     return true
                 },
                 fetchCapabilities: { _ in answer },
-                deliverPending: { _, _, _ in }
+                deliverPending: { _, _, _ in },
+                now: { clock }
             )
             #expect(schedule == .after(.seconds(5)))
         }
         #expect(scans == ["", "agent_sessions_v1", "agent_sessions_v2"])
+        clock = clock.addingTimeInterval(6)
         _ = await controller.runPass(
             currentStatus: { status }, isDeliverable: { true }, identity: { pairing },
             resolveAddress: { "local" },
@@ -115,7 +119,8 @@ struct IdleSourceLoopPerformanceTests {
                 pairing = "replacement"
                 return ["agent_sessions_v1", "agent_sessions_v2"]
             },
-            deliverPending: { _, _, _ in Issue.record("stale delivery") }
+            deliverPending: { _, _, _ in Issue.record("stale delivery") },
+            now: { clock }
         )
     }
 
@@ -361,5 +366,200 @@ struct IdleSourceLoopPerformanceTests {
         #expect(actions.filter { $0 == "status" }.count == 1)
         #expect(actions == ["status", "scan"])
         #expect(resolveCalls == 1)
+    }
+
+    @Test @MainActor func agentSessionControllerBacksOffAcrossAllFourFailureShapesAndResetsOnlyOnRealRecovery() async {
+        var clock = Date(timeIntervalSince1970: 1_750_000_000)
+
+        // Shape (a): once == true + nil capabilities -> backs off 5s, 10s, skips fetch/deliver while backed off,
+        // requestStatusRefresh does NOT reset backoff, tunnelReconnected/resetForPairingChange/resetCapabilityBackoff DO.
+        do {
+            let controller = AgentSessionWorkerController()
+            var status = AgentSessionsStatus.empty
+            status.once = true
+            status.codex.pending = 1
+            var capCalls = 0
+            var deliverCalls = 0
+            var capAnswer: [String]? = nil
+            var reconnectDuringFetch = false
+
+            func step() async -> FolderSyncSchedule {
+                await controller.runPass(
+                    currentStatus: { status },
+                    isDeliverable: { true },
+                    identity: { "pair-1" },
+                    resolveAddress: { "http://127.0.0.1:5015" },
+                    updateStatus: { _, _, _ in true },
+                    fetchCapabilities: { _ in
+                        capCalls += 1
+                        clock = clock.addingTimeInterval(2) // simulate 2s timeout before nil
+                        if reconnectDuringFetch {
+                            reconnectDuringFetch = false
+                            controller.tunnelReconnected()
+                        }
+                        return capAnswer
+                    },
+                    deliverPending: { _, _, _ in deliverCalls += 1 },
+                    now: { clock }
+                )
+            }
+
+            // Pass 1: fails -> arms 5s backoff from post-await now(); delivers once so trouble is recorded.
+            #expect(await step() == .after(.seconds(5)))
+            #expect(capCalls == 1)
+            #expect(deliverCalls == 1)
+
+            // 2s later (still backed off) + requestStatusRefresh (Settings focus): 0 fetchCapabilities, 0 deliverPending.
+            clock = clock.addingTimeInterval(2)
+            controller.requestStatusRefresh()
+            let sched2 = await step()
+            #expect(sched2 == .after(.seconds(5)))
+            #expect(capCalls == 1)
+            #expect(deliverCalls == 1)
+
+            // Advance past 5s backoff -> Pass 2 fails -> arms 10s backoff, delivers once.
+            clock = clock.addingTimeInterval(4)
+            #expect(await step() == .after(.seconds(10)))
+            #expect(capCalls == 2)
+            #expect(deliverCalls == 2)
+
+            // tunnelReconnected() clears backoff immediately!
+            controller.tunnelReconnected()
+            capAnswer = ["agent_sessions_v1", "agent_sessions_v2"]
+            #expect(await step() == .after(.seconds(5)))
+            #expect(capCalls == 3)
+            #expect(deliverCalls == 3)
+
+            // In-flight tunnelReconnected() during a failing fetchCapabilities must NOT arm backoff
+            // and must NOT invoke deliverPending(.some(nil)) (which would write a stale trouble marker)!
+            capAnswer = nil
+            reconnectDuringFetch = true
+            _ = await step()
+            #expect(capCalls == 4)
+            #expect(deliverCalls == 3)
+            capAnswer = ["agent_sessions_v1"]
+            _ = await step()
+            #expect(capCalls == 5)
+            #expect(deliverCalls == 4)
+        }
+
+        // Shape (b): continuous finals == true && !recheck && pending == 1 (post-scan capability lookup) backs off.
+        do {
+            let controller = AgentSessionWorkerController()
+            var status = AgentSessionsStatus.empty
+            status.codex.enabled = true
+            status.finals = true
+            status.codex.pending = 0
+            var capCalls = 0
+            var deliverCalls = 0
+            var capAnswer: [String]? = ["agent_sessions_v1", "agent_sessions_v2"]
+
+            func step() async -> FolderSyncSchedule {
+                await controller.runPass(
+                    currentStatus: { status },
+                    isDeliverable: { true },
+                    identity: { "pair-b" },
+                    resolveAddress: { "http://127.0.0.1:5015" },
+                    updateStatus: { _, _, _ in true },
+                    fetchCapabilities: { _ in capCalls += 1; return capAnswer },
+                    deliverPending: { _, _, _ in deliverCalls += 1 },
+                    now: { clock }
+                )
+            }
+
+            // First pass warms pairing token & askedFinals.
+            _ = await step()
+            #expect(capCalls == 1)
+
+            // Pending appears while finals == true & !recheck; capability lookup fails -> backs off post-scan!
+            status.codex.pending = 1
+            capAnswer = nil
+            _ = await step()
+            #expect(capCalls == 2)
+            #expect(deliverCalls == 1)
+
+            // Next pass 1s later -> backed off -> 0 fetchCapabilities, 0 deliverPending.
+            clock = clock.addingTimeInterval(1)
+            _ = await step()
+            #expect(capCalls == 2)
+            #expect(deliverCalls == 1)
+
+            // resetForPairingChange clears backoff.
+            controller.resetForPairingChange()
+            capAnswer = ["agent_sessions_v1", "agent_sessions_v2"]
+            _ = await step()
+            #expect(capCalls == 3)
+            #expect(deliverCalls == 2)
+        }
+
+        // Shape (c): pending flips 0 -> 1 during scan while already backed off -> 0 fetchCapabilities, 0 deliverPending.
+        do {
+            let controller = AgentSessionWorkerController()
+            var status = AgentSessionsStatus.empty
+            status.codex.enabled = true
+            status.finals = false
+            var capCalls = 0
+            var deliverCalls = 0
+
+            _ = await controller.runPass(
+                currentStatus: { status }, isDeliverable: { true }, identity: { "pair-c" },
+                resolveAddress: { "http://127.0.0.1:5015" },
+                updateStatus: { _, _, _ in true },
+                fetchCapabilities: { _ in capCalls += 1; return nil },
+                deliverPending: { _, _, _ in deliverCalls += 1 },
+                now: { clock }
+            )
+            #expect(capCalls == 1)
+            #expect(deliverCalls == 0)
+
+            clock = clock.addingTimeInterval(1)
+            _ = await controller.runPass(
+                currentStatus: { status }, isDeliverable: { true }, identity: { "pair-c" },
+                resolveAddress: { "http://127.0.0.1:5015" },
+                updateStatus: { action, _, _ in
+                    if action == "scan" { status.codex.pending = 1 }
+                    return true
+                },
+                fetchCapabilities: { _ in capCalls += 1; return nil },
+                deliverPending: { _, _, _ in deliverCalls += 1 },
+                now: { clock }
+            )
+            #expect(capCalls == 1)
+            #expect(deliverCalls == 0)
+        }
+
+        // Shape (d): !once && !continuous && pending == 1 backs off and paces >= 5s/10s.
+        do {
+            let controller = AgentSessionWorkerController()
+            var status = AgentSessionsStatus.empty
+            status.codex.pending = 1
+            var capCalls = 0
+            var deliverCalls = 0
+
+            func step() async -> FolderSyncSchedule {
+                await controller.runPass(
+                    currentStatus: { status }, isDeliverable: { true }, identity: { "pair-d" },
+                    resolveAddress: { "http://127.0.0.1:5015" },
+                    updateStatus: { _, _, _ in true },
+                    fetchCapabilities: { _ in capCalls += 1; return nil },
+                    deliverPending: { _, _, _ in deliverCalls += 1 },
+                    now: { clock }
+                )
+            }
+
+            #expect(await step() == .after(.seconds(5)))
+            #expect(capCalls == 1)
+            #expect(deliverCalls == 1)
+
+            clock = clock.addingTimeInterval(1)
+            _ = await step()
+            #expect(capCalls == 1)
+            #expect(deliverCalls == 1)
+
+            clock = clock.addingTimeInterval(5)
+            #expect(await step() == .after(.seconds(10)))
+            #expect(capCalls == 2)
+            #expect(deliverCalls == 2)
+        }
     }
 }

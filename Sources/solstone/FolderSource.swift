@@ -42,6 +42,10 @@ final class FolderSource {
     private var hasJournalList: Bool { listedPairing == pairingGeneration }
     /// Spaces out requests for the list while the journal answers but can't give it.
     private var listBackoff = FolderSyncBackoff(initial: 5, limit: 60)
+    /// Spaces out failing `/api/system/status` capability checks so the worker doesn't spin at 2 s.
+    private var capabilityBackoff = FolderSyncBackoff(initial: 5, limit: 300)
+    private var lastTickHadServerURL = false
+    private var lastTickDeliveryStalled = false
     private var reconnections = 0
     private var cloudBackoffUntil = Date.distantPast
     private var cloudFileSetAside: [String: [String: Date]] = [:]
@@ -149,8 +153,16 @@ final class FolderSource {
     }
 
     private func nextSchedule() -> FolderSyncSchedule {
-        // With no list yet and the last request for it failed, nothing can go, so there is no hurry.
-        if snapshot.busy, hasJournalList || listBackoff.isDue(at: now()) {
+        let scheduleNow = now()
+        // Only pace at 2 s when there is ready work we can actively deliver on this connection.
+        if snapshot.busy,
+           lastTickHadServerURL,
+           !lastTickDeliveryStalled,
+           !syncPaused(),
+           capability.supported != false,
+           capabilityBackoff.isDue(at: scheduleNow),
+           backoff.isDue(at: scheduleNow),
+           hasJournalList || listBackoff.isDue(at: scheduleNow) {
             return .after(.seconds(2))
         }
         if hasActiveCloudDownloadsWaiting {
@@ -164,12 +176,17 @@ final class FolderSource {
         return .after(.seconds(15))
     }
 
+    internal func runPassForTesting() async -> FolderSyncSchedule {
+        await tick()
+        return nextSchedule()
+    }
+
     /// The app is quitting. Choices already made are ahead of the last save here.
     func shutdown() async {
         shuttingDown = true
         cloudPolicy?.stop()
         worker.stop()
-        await engine.look.quit { [engine] in await engine.saveWhatIsOwed() }
+        await engine.look.quit { [engine] in await engine.saveWhatIsOwed(flushInventoryThrough: true) }
     }
 
     func waitForCloudReleases() async {
@@ -193,6 +210,7 @@ final class FolderSource {
     func tunnelReconnected() {
         reconnections += 1
         listBackoff.reset()
+        capabilityBackoff.reset()
         nudge()
     }
 
@@ -205,7 +223,7 @@ final class FolderSource {
 
     func pickFolder(url: URL, allowOverlap: Bool = false) async -> FolderPickOutcome {
         if paired(), photoCapability.supported == nil, let server = await serverURL() {
-            _ = await ensureCapability(serverURL: server)
+            _ = await ensureCapability(serverURL: server, isInteractive: true)
         }
         let bookmark = FolderSourceMacReader.makeBookmark(for: url)
         let overlap = overlapContext()
@@ -383,7 +401,7 @@ final class FolderSource {
         if paired(), let url = await serverURL() {
             if !enabled {
                 await flushPendingPhotoTurnOffs(serverURL: url, generation: generation)
-            } else if await ensureCapability(serverURL: url), photoCapability.supported == true {
+            } else if await ensureCapability(serverURL: url, isInteractive: true), photoCapability.supported == true {
                 await syncFolderPhotos(folderID: id, serverURL: url, generation: generation)
                 await publishSnapshot()
             }
@@ -413,7 +431,7 @@ final class FolderSource {
         await publishSnapshot()
         let generation = pairingGeneration
         if paired(), let url = await serverURL(),
-           await ensureCapability(serverURL: url),
+           await ensureCapability(serverURL: url, isInteractive: true),
            photoCapability.supported == true
         {
             await syncFolderPhotos(folderID: id, serverURL: url, generation: generation)
@@ -446,6 +464,9 @@ final class FolderSource {
         photoCapability.reset()
         backoff.reset()
         listBackoff.reset()
+        capabilityBackoff.reset()
+        lastTickHadServerURL = false
+        lastTickDeliveryStalled = false
         cloudBackoffUntil = .distantPast
         cloudFileSetAside.removeAll()
         photoRetryAfter.removeAll()
@@ -470,7 +491,7 @@ final class FolderSource {
             await publishSnapshot()
             return
         }
-        let supportedOK = await ensureCapability(serverURL: url)
+        let supportedOK = await ensureCapability(serverURL: url, isInteractive: true)
         guard supportedOK else {
             facetsState = capability.supported == false ? .needsJournalUpdate : .offline
             await publishSnapshot()
@@ -491,7 +512,7 @@ final class FolderSource {
         await publishSnapshot()
 
         let generation = pairingGeneration
-        if paired(), let url = await serverURL(), await ensureCapability(serverURL: url) {
+        if paired(), let url = await serverURL(), await ensureCapability(serverURL: url, isInteractive: true) {
             await refreshSupported(serverURL: url, generation: generation)
         }
 
@@ -518,7 +539,7 @@ final class FolderSource {
             return
         }
 
-        guard await ensureCapability(serverURL: url) else {
+        guard await ensureCapability(serverURL: url, isInteractive: true) else {
             let state: FolderEstimateState = capability.supported == false ? .needsJournalUpdate : .offline
             await engine.applyEstimate(id: id, estimate: nil, state: state)
             await publishSnapshot()
@@ -555,6 +576,8 @@ final class FolderSource {
         let canConnect = paired() && !shuttingDown && !ownerPaused() && !syncPaused()
         let needsServer = canConnect ? await engine.hasWorkNeedingServer() : false
         let url = needsServer ? await serverURL() : nil
+        lastTickHadServerURL = (url != nil)
+        lastTickDeliveryStalled = false
         var hasCapability = false
         if let url {
             hasCapability = await ensureCapability(serverURL: url)
@@ -563,7 +586,6 @@ final class FolderSource {
             }
         } else {
             supportedRefreshDue = .distantPast
-            listBackoff.reset()
             if !paired() { facetsState = .unpaired }
         }
 
@@ -594,7 +616,10 @@ final class FolderSource {
             // Drain ready chunks up to a small per-tick cap so UI stays responsive.
             for _ in 0..<8 {
                 guard !shuttingDown, !ownerPaused(), !syncPaused() else { break }
-                guard let upload = await engine.nextDelivery(now: now(), ownerPaused: ownerPaused()) else { break }
+                guard let upload = await engine.nextDelivery(now: now(), ownerPaused: ownerPaused()) else {
+                    lastTickDeliveryStalled = true
+                    break
+                }
                 let answer = await transport.sendSegment(
                     upload,
                     reader: reader,
@@ -924,19 +949,29 @@ final class FolderSource {
         return canSend
     }
 
-    private func ensureCapability(serverURL: String) async -> Bool {
+    private func ensureCapability(serverURL: String, isInteractive: Bool = false) async -> Bool {
         let currentNow = now()
         let generation = pairingGeneration
         if capability.needsCheck(at: currentNow) || photoCapability.needsCheck(at: currentNow) {
+            if !isInteractive && !capabilityBackoff.isDue(at: currentNow) {
+                return capability.supported == true
+            }
+            let connection = reconnections
             do {
                 let caps = try await transport.capabilities(serverURL: serverURL)
                 // What the journal before this pairing takes says nothing about the new one.
                 guard generation == pairingGeneration else { return false }
-                capability.record(caps.contains(capability.name), at: currentNow)
-                photoCapability.record(FolderPhotoWire.supportsCapability(caps), at: currentNow)
+                let checkedAt = now()
+                capability.record(caps.contains(capability.name), at: checkedAt)
+                photoCapability.record(FolderPhotoWire.supportsCapability(caps), at: checkedAt)
+                capabilityBackoff.reset()
                 await engine.setFolderPhotosCapabilityListed(photoCapability.supported)
             } catch {
-                return false
+                guard generation == pairingGeneration else { return false }
+                if connection == reconnections {
+                    capabilityBackoff.deferUntilRetry(from: now())
+                }
+                return capability.supported == true
             }
         }
         return capability.supported == true

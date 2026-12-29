@@ -10,6 +10,12 @@ enum ScreenshotOutcome: String, Codable, Equatable, Sendable {
     case pending, delivered, refused, unreadable, deleted, held
 }
 
+enum ScreenshotDeliveryOutcome: Sendable, Equatable {
+    case none
+    case succeeded
+    case failed
+}
+
 struct ScreenshotStoredItem: Codable, Equatable, Sendable {
     var id: String
     var path: String
@@ -339,14 +345,35 @@ actor ScreenshotEngine {
         syncPaused: Bool,
         isDeliveryAllowed: @escaping @Sendable () async -> Bool = { true }
     ) async -> ScreenshotSnapshot {
+        await tickWithOutcome(
+            now: now,
+            pause: pause,
+            serverURL: serverURL,
+            paired: paired,
+            syncPaused: syncPaused,
+            allowDelivery: true,
+            isDeliveryAllowed: isDeliveryAllowed
+        ).snapshot
+    }
+
+    internal func tickWithOutcome(
+        now: Date,
+        pause: ScreenshotPauseFact,
+        serverURL: String?,
+        paired: Bool,
+        syncPaused: Bool,
+        allowDelivery: Bool = true,
+        isDeliveryAllowed: @escaping @Sendable () async -> Bool = { true }
+    ) async -> (snapshot: ScreenshotSnapshot, delivery: ScreenshotDeliveryOutcome) {
         deliveryPaused = syncPaused
         if ledger.confirmed { reconcilePause(now: now, fact: pause) }
         if ledger.consented && ledger.enabled { scan(now: now) }
-        if let serverURL, !syncPaused {
-            await sendReady(serverURL: serverURL, now: now, isDeliveryAllowed: isDeliveryAllowed)
+        var outcome: ScreenshotDeliveryOutcome = .none
+        if allowDelivery, let serverURL, !syncPaused {
+            outcome = await sendReady(serverURL: serverURL, now: now, isDeliveryAllowed: isDeliveryAllowed)
         }
         save()
-        return snapshot(now: now, pause: pause, paired: paired)
+        return (snapshot(now: now, pause: pause, paired: paired), outcome)
     }
 
     // MARK: - scan
@@ -536,25 +563,31 @@ actor ScreenshotEngine {
 
     private func sendReady(
         serverURL: String, now: Date, isDeliveryAllowed: @escaping @Sendable () async -> Bool
-    ) async {
+    ) async -> ScreenshotDeliveryOutcome {
         let generation = setupGeneration
-        guard !sending, deliveryIsCurrent(generation) else { return }
+        guard !sending, deliveryIsCurrent(generation) else { return .none }
         sending = true
         defer { sending = false }
         if capability.needsCheck(at: now) {
-            if let listed = try? await capability.check(using: transport, serverURL: serverURL) {
-                guard deliveryIsCurrent(generation) else { return }
+            do {
+                let listed = try await capability.check(using: transport, serverURL: serverURL)
+                guard deliveryIsCurrent(generation) else { return .none }
                 capability.record(listed, at: now)
+            } catch {
+                return (await isDeliveryAllowed() && deliveryIsCurrent(generation)) ? .failed : .none
             }
         }
-        guard capability.supported == true else { return }
+        guard capability.supported == true else { return .none }
         var sent = 0
         var delivered = false
+        var anySucceeded = false
         var deferred: Set<String> = []
         defer { if delivered { Task { await onDelivered() } } }
         while sent < 8 {
             guard await isDeliveryAllowed(), deliveryIsCurrent(generation),
-                  let index = nextSendable(excluding: deferred) else { return }
+                  let index = nextSendable(excluding: deferred) else {
+                return anySucceeded ? .succeeded : .none
+            }
             let item = ledger.items[index]
             if deferredPaths.contains(item.path) {
                 deferred.insert(item.path)
@@ -565,7 +598,9 @@ actor ScreenshotEngine {
                 continue
             }
             guard let hash = item.hash, let capturedAt = item.capturedAt,
-                  let takenFrom = item.takenFrom, let fileName = item.fileName else { return }
+                  let takenFrom = item.takenFrom, let fileName = item.fileName else {
+                return anySucceeded ? .succeeded : .none
+            }
             let stamp = ScreenshotStamp(date: capturedAt, timeZone: timeZone())
             let upload = ScreenshotUpload(
                 sourcePath: item.path, fileName: fileName, day: stamp.day, segment: stamp.segment,
@@ -575,14 +610,15 @@ actor ScreenshotEngine {
                 guard await isDeliveryAllowed() else { return false }
                 return await self?.canSend(item, generation: generation) == true
             }
-            guard generation == setupGeneration else { return }
+            guard generation == setupGeneration else { return .none }
             let matching = ledger.items.indices.filter { index in
                 let candidate = ledger.items[index]
                 return candidate.hash == hash && (candidate.outcome == .pending || candidate.outcome == .held)
             }
             switch answer {
             case .delivered, .invalid:
-                guard !matching.isEmpty else { return }
+                guard !matching.isEmpty else { return anySucceeded ? .succeeded : .none }
+                anySucceeded = true
                 for index in matching {
                     ledger.items[index].outcome = answer == .delivered ? .delivered : .refused
                     let path = ledger.items[index].path
@@ -596,10 +632,11 @@ actor ScreenshotEngine {
                 if deliveryIsCurrent(generation) {
                     for index in matching { ledger.items[index].outcome = .held }
                 }
-                return
+                return (await isDeliveryAllowed() && deliveryIsCurrent(generation)) ? .failed : .none
             }
             sent += 1
         }
+        return anySucceeded ? .succeeded : .none
     }
 
     private func nextSendable(excluding deferred: Set<String>) -> Int? {
