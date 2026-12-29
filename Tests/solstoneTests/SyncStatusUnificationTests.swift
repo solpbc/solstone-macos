@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import CoreMedia
 import CryptoKit
 import Foundation
 import MacTestSupport
@@ -298,6 +299,155 @@ struct SyncStatusUnificationTests {
     }
 
     // MARK: - Primary Origin & Segment Waiting Counts
+
+    @Test @MainActor func liveRotationAndFinishDoNotMaskInterruptedNeighbors() async throws {
+        let root = try makeTempDir("live")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let storage = StorageManager(baseDirectory: root)
+        let service = SyncService(storageManager: storage, resolver: HomeBaseURLResolver { .held })
+        let day = "2026-12-29"
+        let first = try await makeIncompleteSegment(root: root, date: day, audio: .none)
+        var writer: SegmentWriter? = SegmentWriter(outputDirectory: first.dir, timePrefix: "120000")
+        #expect(await service.scanWaitingSnapshot() == SegmentWaitingSnapshot())
+        let next = try await makeIncompleteSegment(root: root, date: day, time: "120500", audio: .none)
+        let rotating = SegmentWriter(outputDirectory: next.dir, timePrefix: "120500")
+        defer { withExtendedLifetime(rotating) {} }
+        var finishing = await writer?.finishCapture()
+        writer = nil
+        try #require(finishing != nil)
+        #expect(await service.scanWaitingSnapshot() == SegmentWaitingSnapshot())
+
+        // Lose ownership as on quit. The next live writer is still present.
+        finishing = nil
+        let restarted = SyncService(storageManager: storage, resolver: HomeBaseURLResolver { .held })
+        let waiting = await restarted.scanWaitingSnapshot()
+        #expect(waiting.hasInterruptedRecording)
+        #expect(waiting.total == 0 && waiting.primaryCounts.isEmpty)
+        #expect(IncompleteSegmentRecovery.shouldSkipAsTooRecent(creationDate: nil, now: Date(), minimumAge: 360))
+    }
+
+    @Test func rawFailureAndUnreadableRecordingButNotBookkeepingOrSealedFailure() async throws {
+        let root = try makeTempDir("failed")
+        let fm = FileManager.default
+        defer { try? fm.removeItem(at: root) }
+        let service = SyncService(storageManager: StorageManager(baseDirectory: root), resolver: HomeBaseURLResolver { .held })
+        let empty = try makeSegmentDir(root: root, segment: "120000.incomplete", files: [:])
+        _ = try makeSegmentDir(root: root, segment: "120500.failed", files: [
+            StorageManager.captureZoneFileName: Data(), IntakeIntervalLog.fileName: Data(),
+            "120500_meta.json": Data(), ".DS_Store": Data(), "120500_ingest_ack.json": Data(),
+        ])
+        _ = try makeSegmentDir(root: root, segment: "120000_300.2.failed", files: ["leftover.mp4": Data()])
+        #expect(await service.scanWaitingSnapshot() == SegmentWaitingSnapshot())
+        try fm.setAttributes([.posixPermissions: 0], ofItemAtPath: empty.path)
+        defer { try? fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: empty.path) }
+        #expect(throws: (any Error).self) { try fm.contentsOfDirectory(atPath: empty.path) }
+        #expect(await service.scanWaitingSnapshot().hasInterruptedRecording)
+        try fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: empty.path)
+        let raw = try makeSegmentDir(root: root, segment: "120500.incomplete", files: ["120500_screen.mp4": Data([1])])
+        try fm.setAttributes([.creationDate: Date(timeIntervalSinceNow: -3600)], ofItemAtPath: raw.path)
+        let queue = RemixQueue(durationLoader: { _ in throw CocoaError(.fileReadCorruptFile) })
+        let recovery = IncompleteSegmentRecovery(capturesDirectory: root, finalizer: queue)
+        #expect(await recovery.recoverAll() == 1)
+        await queue.waitForCompletion()
+        let failed = raw.deletingLastPathComponent().appendingPathComponent("120500.2.failed")
+        try #require(fm.fileExists(atPath: failed.path))
+        let waiting = await service.scanWaitingSnapshot()
+        #expect(waiting.hasInterruptedRecording && waiting.total == 0)
+        try fm.removeItem(at: failed)
+        #expect(await service.scanWaitingSnapshot() == SegmentWaitingSnapshot())
+    }
+
+    @Test(.timeLimit(.minutes(1))) func restartThroughRecoveryAndDelivery() async throws {
+        let root = try makeTempDir("restart")
+        let fm = FileManager.default
+        defer { try? fm.removeItem(at: root) }
+        let raw = try await makeIncompleteSegment(root: root, date: "2026-12-29", audio: .none)
+        let gate = OneShotContinuationGate()
+        defer { gate.release() }
+        let queue = RemixQueue(durationProbeTimeoutSeconds: 30, durationLoader: { _ in
+            await gate.wait()
+            return CMTime(seconds: 1, preferredTimescale: 600)
+        })
+        let recovery = IncompleteSegmentRecovery(capturesDirectory: root, finalizer: queue)
+        let service = SyncService(storageManager: StorageManager(baseDirectory: root),
+                                  client: UploadClient(sessionConfiguration: observerURLProtocolConfiguration(store: store)),
+                                  resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24682") })
+        let pairing = TunnelPairingIdentity(instanceID: "instance", fingerprint: "fingerprint")
+        await service.configure(pairingIdentity: pairing, journalFingerprint: tunnelJournalConnectionFingerprint(for: pairing),
+                                syncPaused: false, preserveSyncedSegments: false)
+        for day in ["20261229", IngestDayKey.string(from: Date())] {
+            store.registerRoute(path: IngestProtocolV3.segmentsDayPath(day), statusCode: 200,
+                                body: #"{"protocol_version":3,"total":0,"items":[]}"#)
+        }
+        #expect(await recovery.recoverAll() == 0)
+        #expect(await service.scanWaitingSnapshot().hasInterruptedRecording)
+        try fm.setAttributes([.creationDate: Date(timeIntervalSinceNow: -3600)], ofItemAtPath: raw.dir.path)
+        try #require(await recovery.recoverAll() == 1)
+        #expect(await queue.inFlightPaths().contains(raw.dir.standardizedFileURL.path))
+        #expect(await service.scanWaitingSnapshot().hasInterruptedRecording)
+        await service.sync()
+
+        // An unrelated upload drains while recovery is still in the same queue.
+        func accept(_ media: URL) throws {
+            let bytes = try Data(contentsOf: media)
+            let segment = media.deletingLastPathComponent().lastPathComponent
+            let name = media.lastPathComponent
+            store.registerBodyRoute(path: IngestProtocolV3.uploadPath, bodyContains: segment, statusCode: 200,
+                                    body: completeUploadResponseJSON(status: "ok", segment: segment, descriptors: [
+                                        (name, name, UInt64(bytes.count), sha256Hex(bytes), "written")
+                                    ]))
+        }
+        let other = try makeSegmentDir(root: root, day: "2026-12-29", segment: "110000_300", files: ["110000_300_audio.m4a": Data([1])])
+        try accept(other.appendingPathComponent("110000_300_audio.m4a"))
+        await service.sync()
+        #expect(!fm.fileExists(atPath: other.path))
+        gate.release()
+        await queue.waitForCompletion()
+        let sealed = await service.scanWaitingSnapshot()
+        #expect(sealed == SegmentWaitingSnapshot(total: 1, primaryCounts: [.screen: 1]))
+        let folder = raw.dir.deletingLastPathComponent().appendingPathComponent("120000_1")
+        let files = try fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+        try accept(#require(files.first { $0.pathExtension == "mp4" }))
+        await service.sync()
+        #expect(!fm.fileExists(atPath: folder.path))
+        #expect(await service.scanWaitingSnapshot() == SegmentWaitingSnapshot())
+
+        // Partial discovery can still drain a readable day before reporting offline.
+        let unreadable = root.appendingPathComponent("2026-12-28")
+        try fm.createDirectory(at: unreadable, withIntermediateDirectories: true)
+        try fm.setAttributes([.posixPermissions: 0], ofItemAtPath: unreadable.path)
+        defer { try? fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: unreadable.path) }
+        _ = try makeSegmentDir(root: root, day: "2026-12-29", segment: "110000_300", files: ["110000_300_audio.m4a": Data([1])])
+        await service.sync()
+        #expect(!fm.fileExists(atPath: other.path))
+        #expect(await service.scanWaitingSnapshot().unavailable)
+
+        var completed = 0
+        var updates: [SegmentWaitingSnapshot] = []
+        for await envelope in await service.progressEnvelopeStream {
+            switch envelope.event {
+            case .waitingSnapshot(let snapshot):
+                #expect(snapshot.hasInterruptedRecording == (completed != 2))
+                updates.append(snapshot)
+            case .syncComplete:
+                #expect(updates.first?.total == (completed == 0 ? 0 : 1))
+                #expect(updates.last?.total == 0)
+                updates.removeAll()
+                completed += 1
+            case .offline:
+                #expect(completed == 3)
+                #expect(updates.first?.total == 1)
+                #expect(updates.last?.total == 0)
+                return
+            case .awaitingTunnel:
+                Issue.record("Unexpected failure during fixture delivery")
+                return
+            default: break
+            }
+            if completed > 3 { break }
+        }
+        Issue.record("Missing partial discovery failure")
+    }
 
     @Test func segmentPrimarySourcePrecedence() {
         let urls: ([String]) -> [URL] = { $0.map { URL(fileURLWithPath: "/tmp/\($0)") } }
@@ -1643,6 +1793,36 @@ struct SyncStatusUnificationTests {
         appState.refreshSyncPresentation()
         #expect(!appState.syncPresentationLingers)
         #expect(deriveJournalPill(appState.journalPillInputs) == .connected)
+
+        let root = try makeTempDir("interruption")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let raw = try makeSegmentDir(root: root, segment: "120000.incomplete", files: ["120000_audio.m4a": Data([1])])
+        let disk = SyncService(storageManager: StorageManager(baseDirectory: root), resolver: HomeBaseURLResolver { .held })
+        let interrupted = await disk.scanWaitingSnapshot()
+        appState.uploadCoordinator.handleProgressEvent(.waitingSnapshot(interrupted))
+        appState.uploadCoordinator.handleProgressEvent(.syncComplete(context: nil, remaining: 0, unwritten: []))
+        let pill = appState.journalPill
+        #expect(pill == .connectedHeld(.unfinishedRecording))
+        #expect(!pill.isCaughtUp)
+        #expect(menuStatusLine(pill) == pill.text)
+        #expect(appState.waitingCountsBySource.isEmpty)
+        for var inputs in [
+            JournalPillInputs(hasJournal: false), JournalPillInputs(markHeld: true), JournalPillInputs(syncPaused: true),
+            JournalPillInputs(connection: .offline), JournalPillInputs(waitingUnavailable: true),
+            JournalPillInputs(held: .importsNeedYou), JournalPillInputs(readyToReview: 1),
+            JournalPillInputs(pending: 1), JournalPillInputs(pending: 1, activelyTransferring: true)
+        ] {
+            let stronger = deriveJournalPill(inputs)
+            inputs.hasInterruptedRecording = true
+            #expect(deriveJournalPill(inputs) == stronger)
+        }
+        let failed = raw.deletingLastPathComponent().appendingPathComponent("120000.2.failed")
+        try FileManager.default.moveItem(at: raw, to: failed)
+        appState.uploadCoordinator.handleProgressEvent(.waitingSnapshot(await disk.scanWaitingSnapshot()))
+        #expect(appState.journalPill == pill)
+        try FileManager.default.removeItem(at: failed)
+        appState.uploadCoordinator.handleProgressEvent(.waitingSnapshot(await disk.scanWaitingSnapshot()))
+        #expect(appState.journalPill.isCaughtUp)
 
         await tunnelOwner.stop()
     }

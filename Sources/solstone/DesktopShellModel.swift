@@ -1086,10 +1086,11 @@ enum StatusWaitingSource: String, CaseIterable, Hashable, Sendable {
     }
 }
 
-/// Why everything left on this Mac waits on the owner rather than on a sync.
+/// Reasons to show the connection without claiming everything arrived.
 enum JournalHeld: Equatable, Sendable {
     /// Imports here that won't go on their own: each one needs the owner, or the journal needs an update.
     case importsNeedYou
+    case unfinishedRecording
 }
 
 enum JournalPill: Equatable, Sendable {
@@ -1110,7 +1111,7 @@ enum JournalPill: Equatable, Sendable {
     /// Connected, with nothing waiting to sync and 0 faults, while 1+ imports await owner review.
     case readyToReview(Int)
     case connected
-    /// Connected, with nothing waiting to sync, but something here that waits on the owner.
+    /// Connected, with nothing queued, but delivery is still unconfirmed.
     case connectedHeld(JournalHeld)
 
     var text: String {
@@ -1191,6 +1192,7 @@ struct JournalPillInputs: Equatable, Sendable {
     var upload: DeckUploadPhase = .synced
     var pending = 0
     var waitingUnavailable = false
+    var hasInterruptedRecording = false
 
     var confirmationWaiting: String? {
         if waitingUnavailable { return MacStrings.macos_local_unknown() }
@@ -1203,7 +1205,7 @@ struct JournalPillInputs: Equatable, Sendable {
     var syncingLingers = false
     /// Canonical ordered sources with sealed queued items waiting to sync.
     var waitingSources: [StatusWaitingSource] = []
-    /// Set when something on this Mac waits on the owner, so the pill never reads caught up.
+    /// Import holds take priority over review and unfinished recordings.
     var held: JournalHeld?
     /// Imports awaiting owner preview & confirmation in the journal (non-fault).
     var readyToReview = 0
@@ -1239,6 +1241,7 @@ func deriveJournalPill(_ i: JournalPillInputs) -> JournalPill {
     }
     if let held = i.held { return .connectedHeld(held) }
     if i.readyToReview > 0 { return .readyToReview(i.readyToReview) }
+    if i.hasInterruptedRecording { return .connectedHeld(.unfinishedRecording) }
     return .connected
 }
 

@@ -1594,10 +1594,13 @@ public final class CaptureManager {
             }
         }
 
-        // Create segment directory with current time (named HHMMSS.incomplete)
+        // The protected video note can be present before the writer takes over.
+        var starting: LiveRecording?
+        defer { withExtendedLifetime(starting) {} }
         let (segmentDir, timePrefix) = try storageManager.createSegmentDirectory(
             segmentStartTime: now(),
             timeZone: captureZoneForNewSegment(),
+            onCreated: { starting = LiveRecording($0) },
             takeNoteForWrite: writeProtectedVideoNote ? { [noteStore] date in noteStore.takeForWrite(segmentStart: date) } : nil
         )
 

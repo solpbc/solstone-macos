@@ -31,6 +31,30 @@ public struct DisplayInfo: Sendable {
     }
 }
 
+/// Only the ordinary capture path owns one of these. A recovered job shares
+/// the remix queue, but its recording was interrupted before this launch.
+final class LiveRecording: Sendable {
+    private static let paths = OSAllocatedUnfairLock(initialState: [String: Int]())
+    private let path: String
+
+    init(_ directory: URL) {
+        path = directory.standardizedFileURL.path
+        Self.paths.withLock { $0[path, default: 0] += 1 }
+    }
+
+    deinit {
+        Self.paths.withLock { paths in
+            paths[path, default: 0] -= 1
+            if paths[path] == 0 { paths[path] = nil }
+        }
+    }
+
+    static func contains(_ directory: URL) -> Bool {
+        let path = directory.standardizedFileURL.path
+        return paths.withLock { $0[path] != nil }
+    }
+}
+
 /// Result from finishing capture (used for background remix)
 public struct SegmentCaptureResult: Sendable {
     public let segmentDirectory: URL
@@ -41,6 +65,7 @@ public struct SegmentCaptureResult: Sendable {
     public let micMetadataJSON: String?
     public let audioDiagnostics: AudioCaptureRecorder?
     public let audioOwnership: AudioNativeOwnership?
+    fileprivate var liveRecording: LiveRecording?
 
     public init(segmentDirectory: URL, timePrefix: String, capturedDurationSeconds: Int?,
                 audioInputs: [AudioRemixerInput], silenceMusic: Bool, micMetadataJSON: String?,
@@ -165,6 +190,8 @@ extension PerSourceAudioManager: SegmentAudioManaging {}
 /// Thread safety: Always accessed from MainActor context (via CaptureManager)
 @MainActor
 public final class SegmentWriter {
+    private let liveRecording: LiveRecording
+
     public typealias ScreenshotCapturerFactory = @MainActor @Sendable (
         _ info: DisplayInfo,
         _ videoURL: URL,
@@ -279,6 +306,7 @@ public final class SegmentWriter {
         audioManagerFactory: @escaping AudioManagerFactory = SegmentWriter.defaultAudioManagerFactory,
         siteRuleLock: OSAllocatedUnfairLock<Bool> = OSAllocatedUnfairLock(initialState: false)
     ) {
+        liveRecording = LiveRecording(outputDirectory)
         self.outputDirectory = outputDirectory
         self.timePrefix = timePrefix
         self.silenceMusic = silenceMusic
@@ -851,7 +879,7 @@ public final class SegmentWriter {
         siteFrameGate?.intakeLog = nil
         Logger.capture.info("Capture finished, queued for background remix: \(self.outputDirectory.lastPathComponent, privacy: .public)")
 
-        return SegmentCaptureResult(
+        var result = SegmentCaptureResult(
             segmentDirectory: outputDirectory,
             timePrefix: timePrefix,
             capturedDurationSeconds: capturedDurationSeconds,
@@ -861,6 +889,8 @@ public final class SegmentWriter {
             audioDiagnostics: audioDiagnostics,
             audioOwnership: audioManager?.audioOwnership()
         )
+        result.liveRecording = liveRecording
+        return result
     }
 
     /// Get mic metadata collected during this segment

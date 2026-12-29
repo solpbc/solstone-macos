@@ -244,6 +244,8 @@ final class DesktopActivityStore {
                 throw CocoaError(.fileWriteFileExists)
             }
         } else {
+            let publishing = LiveRecording(incomplete)
+            defer { withExtendedLifetime(publishing) {} }
             try write(data, incomplete.appendingPathComponent(filename))
             try FileManager.default.moveItem(at: incomplete, to: completed)
             let fd = open(dayURL.path, O_RDONLY)

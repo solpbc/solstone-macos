@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- after the solstone app quit unexpectedly, it could say "all caught up" while part of what you shared hadn't reached your journal yet. now it just says "connected" while that part is unfinished.
 - if an update failed just as the solstone app was about to quit, some sources on your mac could stop sending to your journal. active sources now resume. anything you paused stays paused.
 - if you discarded waiting browser pages and the solstone app couldn't finish cleaning up, the discarded pages could come back and go into your journal in place of newer ones. now the newer pages are kept.
 - if you discarded waiting browser pages while others were going into your journal, the solstone app could stop taking in browser pages, and none reached your journal, until you reopened it. now it skips the discarded ones and carries on.

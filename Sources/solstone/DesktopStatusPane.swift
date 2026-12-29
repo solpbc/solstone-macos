@@ -327,7 +327,7 @@ extension SettingsView {
                 if waiting > 0 {
                     Text(DeckCopy.onThisDevice).foregroundStyle(.secondary)
                 }
-            case .cantCheckWaiting:
+            case .cantCheckWaiting, .connectedHeld(.unfinishedRecording):
                 DeckStyle.title(pill.text, 22)
             case .syncPaused:
                 Text(MacStrings.macos_app_syncpaused())

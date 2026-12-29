@@ -36,6 +36,8 @@ public struct SegmentWaitingSnapshot: Equatable, Sendable {
     public var primaryCounts: [SegmentPrimarySource: Int]
 
     public var unavailable: Bool
+    /// Unfinished material is never part of the sealed queue or its source totals.
+    public var hasInterruptedRecording = false
 
     public init(total: Int = 0, primaryCounts: [SegmentPrimarySource: Int] = [:], unavailable: Bool = false) {
         self.unavailable = unavailable
@@ -128,6 +130,18 @@ public actor SyncService {
         var candidatesByDay: [String: [DiscoveredCandidate]]
         var failure: Error?
         var preservedFailureFolders: Int = 0
+        var hasInterruptedRecording = false
+
+        // Keep the discovery result through every update, including the last upload.
+        func waitingSnapshot(from queued: [UnwrittenSegment: SegmentPrimarySource]) -> SegmentWaitingSnapshot {
+            var primaryCounts: [SegmentPrimarySource: Int] = [:]
+            for primary in queued.values {
+                primaryCounts[primary, default: 0] += 1
+            }
+            var result = SegmentWaitingSnapshot(total: queued.count, primaryCounts: primaryCounts)
+            result.hasInterruptedRecording = hasInterruptedRecording || failure != nil
+            return result
+        }
     }
 
     public struct DiagnosticBacklog: Equatable, Sendable {
@@ -407,12 +421,14 @@ public actor SyncService {
         guard snapshot.failure == nil else {
             return SegmentWaitingSnapshot(unavailable: true)
         }
-        return computeWaitingSnapshot(
+        var waiting = computeWaitingSnapshot(
             candidatesByDay: snapshot.candidatesByDay,
             settledKeys: [],
             unprovableKeys: [],
             context: journalContext
         )
+        waiting.hasInterruptedRecording = snapshot.hasInterruptedRecording
+        return waiting
     }
 
     /// RemixQueue can seal a segment while startup discovery is reading it.
@@ -443,14 +459,6 @@ public actor SyncService {
         case .retryable:
             return false
         }
-    }
-
-    private func makeWaitingSnapshot(from queued: [UnwrittenSegment: SegmentPrimarySource]) -> SegmentWaitingSnapshot {
-        var primaryCounts: [SegmentPrimarySource: Int] = [:]
-        for primary in queued.values {
-            primaryCounts[primary, default: 0] += 1
-        }
-        return SegmentWaitingSnapshot(total: queued.count, primaryCounts: primaryCounts)
     }
 
     private func computeWaitingSnapshot(
@@ -828,7 +836,7 @@ public actor SyncService {
                 }
             }
         }
-        emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
+        emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
         let totalSegments = candidatesByDay.values.reduce(0) { $0 + $1.count } - skipHeld.count
 
         if let failure = snapshot.failure, totalSegments == 0 {
@@ -871,7 +879,7 @@ public actor SyncService {
             switch probeResult {
             case .success:
                 emitProgress(.journalContactSucceeded(context: context))
-                let waiting = makeWaitingSnapshot(from: queuedPrimaryByKey)
+                let waiting = snapshot.waitingSnapshot(from: queuedPrimaryByKey)
                 emitProgress(.waitingSnapshot(waiting))
                 emitProgress(.syncComplete(context: context, remaining: waiting.total, unwritten: unwrittenList()))
             case .failure(let classification):
@@ -906,7 +914,7 @@ public actor SyncService {
                     queuedPrimaryByKey.removeValue(forKey: heldKey)
                     emitProgress(.segmentUnprovable(segment: segment))
                     checked += 1
-                    emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
+                    emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
                     emitProgress(.syncProgress(checked: checked, total: totalSegments))
                     continue
                 }
@@ -916,7 +924,7 @@ public actor SyncService {
                     queuedPrimaryByKey.removeValue(forKey: heldKey)
                     emitProgress(.segmentUnprovable(segment: segment))
                     checked += 1
-                    emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
+                    emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
                     emitProgress(.syncProgress(checked: checked, total: totalSegments))
                     continue
                 }
@@ -941,7 +949,7 @@ public actor SyncService {
                     if let bound = self.segmentBounds[address], bound.quietUntil > self.now() {
                         Logger.upload.info("Segment \(segment, privacy: .public): skipped (bound active)")
                         checked += 1
-                        emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
+                        emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
                         emitProgress(.syncProgress(checked: checked, total: totalSegments))
                         continue
                     }
@@ -991,7 +999,7 @@ public actor SyncService {
                         }
 
                     case .held:
-                        emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
+                        emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
                         emitProgress(.awaitingTunnel)
                         return
 
@@ -1017,7 +1025,7 @@ public actor SyncService {
                         } else {
                             self.deviceQuietUntil = self.now().addingTimeInterval(3600)
                         }
-                        emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
+                        emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
                         emitProgress(.offline(
                             error: error.localizedDescription,
                             healthReason: healthReason,
@@ -1116,7 +1124,7 @@ public actor SyncService {
                                 hasYieldedContact = true
                             }
                         case .failure(let classification):
-                            emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
+                            emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
                             handleProbeFailure(classification: classification, day: today, fallbackError: error)
                             return
                         }
@@ -1124,7 +1132,7 @@ public actor SyncService {
                 }
 
                 checked += 1
-                emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
+                emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
                 emitProgress(.syncProgress(checked: checked, total: totalSegments))
             }
         }
@@ -1137,14 +1145,14 @@ public actor SyncService {
             case .success:
                 emitProgress(.journalContactSucceeded(context: context))
             case .failure(let classification):
-                emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
+                emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
                 handleProbeFailure(classification: classification, day: today)
                 return
             }
         }
 
         countedSegments = Set(queuedPrimaryByKey.keys)
-        let finalWaiting = makeWaitingSnapshot(from: queuedPrimaryByKey)
+        let finalWaiting = snapshot.waitingSnapshot(from: queuedPrimaryByKey)
         emitProgress(.waitingSnapshot(finalWaiting))
 
         // Discovery failure after walk
@@ -1481,6 +1489,7 @@ public actor SyncService {
         var candidatesByDay: [String: [DiscoveredCandidate]] = [:]
         var firstFailure: Error?
         var preservedFailureFolders = 0
+        var hasInterruptedRecording = false
 
         func recordFailure(_ error: Error) {
             if firstFailure == nil {
@@ -1538,12 +1547,17 @@ public actor SyncService {
                 guard segmentKind == .directory else { continue }
 
                 let dirName = segmentURL.lastPathComponent
-                // A .failed folder (also a numbered {segment}.{n}.failed) can be a delivered segment that still holds a leftover file. Discovery still does not enter it.
-                if dirName.hasSuffix(".failed") {
-                    preservedFailureFolders += 1
-                    continue
-                }
-                if dirName.hasSuffix(".incomplete") {
+                // Only raw set-asides lack a duration. Sealed failures can be
+                // leftovers from delivery and must not affect the owner's status.
+                let failed = dirName.hasSuffix(".failed")
+                if failed { preservedFailureFolders += 1 }
+                if failed || dirName.hasSuffix(".incomplete") {
+                    if !hasInterruptedRecording,
+                       !failed || dirName.range(of: #"^[0-9]{6}(\.[0-9]+)?\.failed$"#, options: .regularExpression) != nil,
+                       !LiveRecording.contains(segmentURL),
+                       !setAsideFolderHoldsNoRecording(segmentURL) {
+                        hasInterruptedRecording = true
+                    }
                     continue
                 }
 
@@ -1564,7 +1578,8 @@ public actor SyncService {
         }
 
         return DiscoverySnapshot(candidatesByDay: candidatesByDay, failure: firstFailure,
-                                 preservedFailureFolders: preservedFailureFolders)
+                                 preservedFailureFolders: preservedFailureFolders,
+                                 hasInterruptedRecording: hasInterruptedRecording)
     }
 
     /// Media this directory would upload. Nil when the directory itself cannot be listed.

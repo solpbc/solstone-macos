@@ -105,6 +105,7 @@ public final class UploadCoordinator {
     internal private(set) var presentedStatus: Status = .notSynced
     public internal(set) var pendingCount: Int = 0
     private(set) var waitingUnavailable = false
+    private(set) var hasInterruptedRecording = false
     /// Primary-origin counts for sealed segments genuinely queued to sync.
     public internal(set) var waitingPrimaryCounts: [SegmentPrimarySource: Int] = [:]
     /// Segments the journal answered it would not write. They wait on the owner, so they
@@ -346,9 +347,7 @@ public final class UploadCoordinator {
                 let snapshot = await service.scanWaitingSnapshot()
                 await MainActor.run { [weak self] in
                     guard let self, self.configGeneration == generation, !self.isActivelySyncing else { return }
-                    self.waitingUnavailable = snapshot.unavailable
-                    self.pendingCount = snapshot.total
-                    self.waitingPrimaryCounts = snapshot.primaryCounts
+                    self.applyWaitingSnapshot(snapshot)
                 }
             }
             if triggerSyncAfter {
@@ -401,6 +400,11 @@ public final class UploadCoordinator {
         await waitForPendingConfiguration()
         let snapshot = await syncService.scanWaitingSnapshot()
         guard generation == configGeneration, !isActivelySyncing else { return }
+        applyWaitingSnapshot(snapshot)
+    }
+
+    private func applyWaitingSnapshot(_ snapshot: SegmentWaitingSnapshot) {
+        hasInterruptedRecording = snapshot.hasInterruptedRecording
         waitingUnavailable = snapshot.unavailable
         pendingCount = snapshot.total
         waitingPrimaryCounts = snapshot.primaryCounts
@@ -560,9 +564,7 @@ public final class UploadCoordinator {
             // While paused, disk discovery and local completions own the count.
             guard !syncPaused else { return }
             configGeneration &+= 1
-            waitingUnavailable = waiting.unavailable
-            pendingCount = waiting.total
-            waitingPrimaryCounts = waiting.primaryCounts
+            applyWaitingSnapshot(waiting)
 
         case .uploadStarted(let segment):
             status = .uploading(segment: segment)

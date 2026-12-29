@@ -301,12 +301,14 @@ struct ProtectedVideoNoteTests {
         )
 
         let didThrow = MutexValue(false)
+        let disk = SyncService(storageManager: StorageManager(baseDirectory: root), resolver: HomeBaseURLResolver { .held })
         manager.afterSegmentDirectoryCreatedForTesting = {
             if didThrow.withLock({ flag in
                 let was = flag
                 flag = true
                 return !was
             }) {
+                #expect(await disk.scanWaitingSnapshot() == SegmentWaitingSnapshot())
                 throw TimeoutError(seconds: 0)
             }
         }
@@ -329,6 +331,7 @@ struct ProtectedVideoNoteTests {
         // Directory is created and note written, then afterSegmentDirectoryCreatedForTesting throws TimeoutError
         await manager.checkProtectedVideo()
         #expect(manager.state.isPaused)
+        #expect(await disk.scanWaitingSnapshot().hasInterruptedRecording)
 
         let resumeNotBefore = try #require(manager.resumeNotBeforeForTesting)
 

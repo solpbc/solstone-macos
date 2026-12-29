@@ -147,6 +147,7 @@ public final class StorageManager: Sendable {
     public func createSegmentDirectory(
         segmentStartTime: Date,
         timeZone: TimeZone? = nil,
+        onCreated: ((URL) -> Void)? = nil,
         takeNoteForWrite: ((Date) -> Data?)? = nil
     ) throws -> (url: URL, timePrefix: String) {
         let initialDateString: String
@@ -231,6 +232,7 @@ public final class StorageManager: Sendable {
         try FileManager.default.createDirectory(at: dateDir, withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: segmentDir, withIntermediateDirectories: false)
 
+        onCreated?(segmentDir)
         if let takeNoteForWrite, let noteData = takeNoteForWrite(segmentStartTime), !noteData.isEmpty {
             do {
                 let noteFileURL = segmentDir.appendingPathComponent("\(currentTimeString)_protected_video.jsonl")

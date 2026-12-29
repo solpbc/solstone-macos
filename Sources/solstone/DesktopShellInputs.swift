@@ -359,6 +359,7 @@ extension AppState {
         let bySource = waitingCountsBySource
         i.waitingSources = StatusWaitingSource.allCases.filter { (bySource[$0] ?? 0) > 0 }
         i.pending = bySource.values.reduce(0, +)
+        i.hasInterruptedRecording = uploadCoordinator.hasInterruptedRecording
         i.waitingUnavailable = uploadCoordinator.waitingUnavailable || importSource?.snapshot.storeUnreadable == true
         i.activelyTransferring = syncPresentationActivelyTransferring
         i.syncingLingers = syncPresentationLingers
