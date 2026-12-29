@@ -191,7 +191,7 @@ struct DesktopAddMorePane: View {
     }
 
     private func localRowView(_ row: AddMoreLocalRow) -> some View {
-        HStack(alignment: .center, spacing: 10) {
+        HStack(alignment: .center, spacing: 8) {
             Button {
                 onOpenSource(row.tile.source)
             } label: {
@@ -202,10 +202,9 @@ struct DesktopAddMorePane: View {
                         .frame(width: 20)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(row.tile.source.label)
-                            .font(DeckStyle.name(14))
+                        DeckStyle.title(row.tile.source.label, 14)
                             .foregroundStyle(SetupChromeColor.ink(for: scheme))
-                            .lineLimit(1)
+                            .fixedSize(horizontal: false, vertical: true)
                         if !row.peers.isEmpty {
                             SharedSourceHeading(count: row.peers.count)
                         } else {
@@ -215,7 +214,7 @@ struct DesktopAddMorePane: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
-                    Spacer(minLength: 6)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .contentShape(Rectangle())
             }
