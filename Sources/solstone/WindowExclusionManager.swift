@@ -10,9 +10,48 @@ protocol DisplayIDProvider {
     var displayID: CGDirectDisplayID { get }
 }
 
+/// A display a filter can be made for.
+@MainActor
+protocol FilterableDisplay: DisplayIDProvider {
+    func makeFilter(_ shape: FilterShape, from listing: ShareableListing) -> SCContentFilter
+}
+
+/// What ScreenCaptureKit listed. A filter names applications and windows from `content`.
+struct ShareableListing {
+    var pids: Set<pid_t> = []
+    var windowIDs: Set<CGWindowID> = []
+    var content: SCShareableContent?
+
+    @MainActor static func current() async throws -> ShareableListing {
+        let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false)
+        return ShareableListing(
+            pids: Set(content.applications.map(\.processID)),
+            windowIDs: Set(content.windows.map(\.windowID)),
+            content: content
+        )
+    }
+}
+
 extension SCDisplay: DisplayIDProvider {}
 
+extension SCDisplay: FilterableDisplay {
+    func makeFilter(_ shape: FilterShape, from listing: ShareableListing) -> SCContentFilter {
+        let apps = listing.content?.applications ?? []
+        switch shape {
+        case .leavingOut(let pids, let lettingIn):
+            return SCContentFilter(
+                display: self,
+                excludingApplications: apps.filter { pids.contains($0.processID) },
+                exceptingWindows: (listing.content?.windows ?? []).filter { lettingIn.contains($0.windowID) }
+            )
+        case .only(let pids):
+            return SCContentFilter(display: self, including: apps.filter { pids.contains($0.processID) }, exceptingWindows: [])
+        }
+    }
+}
+
 @MainActor private var contentFilterKeptOutKey: UInt8 = 0
+@MainActor private var contentFilterListingFailureKey: UInt8 = 0
 
 extension SCContentFilter {
     /// The applications this exact filter keeps out whole. The claim travels with the object a
@@ -22,6 +61,13 @@ extension SCContentFilter {
         get { objc_getAssociatedObject(self, &contentFilterKeptOutKey) as? Set<pid_t> ?? [] }
         set { objc_setAssociatedObject(self, &contentFilterKeptOutKey, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
     }
+
+    /// Set when nothing could be listed and no earlier filter would do. It holds the reason, and a
+    /// stream must not start on this filter. `WindowExclusionManager` sends one it can start on.
+    @MainActor var listingFailure: NSError? {
+        get { objc_getAssociatedObject(self, &contentFilterListingFailureKey) as? NSError }
+        set { objc_setAssociatedObject(self, &contentFilterListingFailureKey, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
+    }
 }
 
 /// Keeps excluded apps, private browser windows and title-pattern windows out of screen capture.
@@ -30,7 +76,8 @@ extension SCContentFilter {
 /// (`SCContentFilter(display:excludingApplications:exceptingWindows:)`). A window of a kept-out
 /// application that has not been let back in is never captured, including one opened after the
 /// filter was made. So a new private window, or a new window of an excluded app, cannot reach a
-/// frame before it is checked, and every segment's stream starts with the current filter.
+/// frame before it is checked, and no segment's stream starts before it has a filter that keeps the
+/// current plan.
 @MainActor
 final class WindowExclusionManager {
     private var settings: ExclusionSettings
@@ -46,8 +93,11 @@ final class WindowExclusionManager {
     private var filterEpoch: UInt64 = 0
     private var planner = ExclusionPlanner()
     private(set) var currentPlan: ExclusionPlan = .empty
-    /// The filters last applied, reused if content cannot be listed when a segment starts.
-    private var lastFilters: [CGDirectDisplayID: SCContentFilter] = [:]
+    /// The last filters applied that leave applications out by name, and what they say. Reused if
+    /// content cannot be listed when a segment starts and they still keep the plan.
+    private var lastFilters: AppliedFilters?
+    /// The filters in use name what may be captured, because an application to keep out isn't listed.
+    private var isNamingWhatMayBeCaptured = false
     private var tickTimer: Timer?
     private var isStreamReady = false
     private var isTicking = false
@@ -59,9 +109,10 @@ final class WindowExclusionManager {
     private let onScreenWindowsProvider: @MainActor () -> [ExclusionWindow]
     private let runningAppsProvider: @MainActor () -> [ExclusionApp]
     private let lookupRunningApp: @MainActor (pid_t) -> ExclusionApp?
+    private let listContent: @MainActor () async throws -> ShareableListing
     private let notificationAppExtractor: @Sendable (Notification) -> ExclusionApp?
     private var onFiltersChanged: (@MainActor ([CGDirectDisplayID: SCContentFilter]) async throws -> Void)?
-    private var allDisplays: (@MainActor () -> [SCDisplay]?)?
+    private var allDisplays: (@MainActor () -> [any FilterableDisplay]?)?
     private var isRecording: (@MainActor () -> Bool)?
     private let reader = AccessibilityTitleReader()
     private let verbose: Bool
@@ -88,6 +139,7 @@ final class WindowExclusionManager {
                 ExclusionApp(pid: $0.processIdentifier, name: $0.localizedName ?? "", bundleIdentifier: $0.bundleIdentifier)
             }
         },
+        listContent: @MainActor @escaping () async throws -> ShareableListing = { try await ShareableListing.current() },
         workspaceNotificationCenter: NotificationCenter = NSWorkspace.shared.notificationCenter,
         notificationAppExtractor: @Sendable @escaping (Notification) -> ExclusionApp? = { notification in
             guard let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication else { return nil }
@@ -99,6 +151,7 @@ final class WindowExclusionManager {
         self.onScreenWindowsProvider = onScreenWindowsProvider
         self.runningAppsProvider = runningAppsProvider
         self.lookupRunningApp = lookupRunningApp
+        self.listContent = listContent
         self.workspaceNotificationCenter = workspaceNotificationCenter
         self.notificationAppExtractor = notificationAppExtractor
         self.settings = ExclusionSettings(
@@ -111,7 +164,7 @@ final class WindowExclusionManager {
 
     func configure(
         onFiltersChanged: @MainActor @escaping ([CGDirectDisplayID: SCContentFilter]) async throws -> Void,
-        allDisplays: @MainActor @escaping () -> [SCDisplay]?,
+        allDisplays: @MainActor @escaping () -> [any FilterableDisplay]?,
         isRecording: @MainActor @escaping () -> Bool
     ) {
         self.onFiltersChanged = onFiltersChanged
@@ -211,35 +264,73 @@ final class WindowExclusionManager {
     }
 
     /// The filters a new segment's streams start with: the current plan, freshly computed. If
-    /// ScreenCaptureKit cannot list content, the last applied filters are reused, and `base` only
-    /// when there are none for these displays.
+    /// ScreenCaptureKit cannot list content, the last applied filters are reused while they still
+    /// keep the plan. Otherwise the filters carry a `listingFailure`, and the streams wait for the
+    /// first tick that can list it. `base`, which keeps nothing out, is used only when there is
+    /// nothing to keep out.
     func filtersForNewSegment(
-        displays: [SCDisplay],
+        displays: [any FilterableDisplay],
         base: [CGDirectDisplayID: SCContentFilter]
     ) async -> [CGDirectDisplayID: SCContentFilter] {
         isStreamReady = false
         filterEpoch &+= 1
+        let epoch = filterEpoch
         let plan = await computePlan(forceRefreshApps: true)
         guard plan.hiddenPIDs.isEmpty == false else {
+            guard epoch == filterEpoch else { return base }
             currentPlan = plan
-            lastFilters = base
+            noteApplied(base, shape: .leavingOut([], lettingIn: []))
             needsReapply = false
             return base
         }
         do {
-            let (filters, complete) = try await Self.filters(for: plan, displays: displays)
+            let (filters, choice) = try await self.filters(for: plan, displays: displays)
+            // This segment was given up on, and a newer one has taken its own filters.
+            guard epoch == filterEpoch else { return filters }
             // An app or window ScreenCaptureKit did not list yet is retried on the first tick.
-            currentPlan = complete ? plan : .empty
-            needsReapply = !complete
-            lastFilters = filters
+            currentPlan = choice.isComplete ? plan : .empty
+            needsReapply = !choice.isComplete
+            noteApplied(filters, shape: choice.shape)
             return filters
         } catch {
-            let keys = Self.filterMapKeys(from: displays)
-            let reuse = keys.isSubset(of: Set(lastFilters.keys))
-            Logger.capture.error("Window exclusion: could not list shareable content for a new segment, reusing last filters=\(reuse, privacy: .public): \(error, privacy: .public)")
             currentPlan = .empty  // re-applied on the first tick
             needsReapply = true
-            return reuse ? lastFilters : base
+            let keys = Self.filterMapKeys(from: displays)
+            if let lastFilters, keys.isSubset(of: Set(lastFilters.filters.keys)),
+               plan.isKept(byLeavingOut: lastFilters.leftOut, lettingIn: lastFilters.letIn, onScreen: onScreenWindowsProvider()) {
+                Logger.capture.error("Window exclusion: could not list shareable content for a new segment, reusing the last filters: \(error, privacy: .public)")
+                return lastFilters.filters
+            }
+            Logger.capture.error("Window exclusion: could not list shareable content for a new segment, \(displays.count, privacy: .public) display(s) wait for it: \(error, privacy: .public)")
+            return Dictionary(uniqueKeysWithValues: displays.map { display in
+                let filter = display.makeFilter(.only([]), from: ShareableListing())
+                filter.listingFailure = error as NSError
+                return (display.displayID, filter)
+            })
+        }
+    }
+
+    private struct AppliedFilters {
+        var filters: [CGDirectDisplayID: SCContentFilter]
+        var leftOut: Set<pid_t>
+        var letIn: Set<CGWindowID>
+    }
+
+    /// Records the filters now in use. Ones that name what may be captured are never reused: an
+    /// application opened since would be missing from them.
+    private func noteApplied(_ filters: [CGDirectDisplayID: SCContentFilter], shape: FilterShape) {
+        switch shape {
+        case .leavingOut(let leftOut, let letIn):
+            lastFilters = AppliedFilters(filters: filters, leftOut: leftOut, letIn: letIn)
+            if isNamingWhatMayBeCaptured {
+                isNamingWhatMayBeCaptured = false
+                Logger.capture.info("Window exclusion: leaving apps out by name again, apps=\(leftOut.count, privacy: .public)")
+            }
+        case .only(let pids):
+            if !isNamingWhatMayBeCaptured {
+                isNamingWhatMayBeCaptured = true
+                Logger.capture.info("Window exclusion: an app to keep out is not listed, capturing only \(pids.count, privacy: .public) listed apps for now")
+            }
         }
     }
 
@@ -267,7 +358,7 @@ final class WindowExclusionManager {
         await computePlan(forceRefreshApps: forceRefreshApps)
     }
 
-    nonisolated static func filterMapKeys<D: DisplayIDProvider>(from displays: [D]) -> Set<CGDirectDisplayID> {
+    nonisolated static func filterMapKeys(from displays: [any DisplayIDProvider]) -> Set<CGDirectDisplayID> {
         Set(displays.map(\.displayID))
     }
 
@@ -315,11 +406,14 @@ final class WindowExclusionManager {
         let epoch = filterEpoch
         let plan = await computePlan(forceRefreshApps: false)
         await reconcile(plan: plan) { [self] in
-            let (filters, complete) = try await Self.filters(for: plan, displays: displays)
+            let (filters, choice) = try await self.filters(for: plan, displays: displays)
+            // A new segment took its own filters while this listed. Its streams may be waiting, and
+            // this plan was made for the one before.
+            guard epoch == filterEpoch else { return false }
             try await onFiltersChanged?(filters)
             guard epoch == filterEpoch else { return false }
-            lastFilters = filters
-            return complete
+            noteApplied(filters, shape: choice.shape)
+            return choice.isComplete
         }
         logPlan(plan)
     }
@@ -401,22 +495,21 @@ final class WindowExclusionManager {
         }
     }
 
-    /// The filters for `plan`, and whether they say all of it.
-    private static func filters(for plan: ExclusionPlan, displays: [SCDisplay]) async throws -> ([CGDirectDisplayID: SCContentFilter], Bool) {
-        let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false)
-        let apps = content.applications.filter { plan.hiddenPIDs.contains($0.processID) }
-        let excepted = content.windows.filter { plan.exceptedWindowIDs.contains($0.windowID) }
-        let complete = plan.isFullyResolved(
-            listedPIDs: Set(apps.map(\.processID)),
-            listedWindowIDs: Set(excepted.map(\.windowID))
-        )
-        let keptOut = plan.keptOutWhole(listedPIDs: Set(apps.map(\.processID)))
-        let filters = Dictionary(uniqueKeysWithValues: displays.map { display -> (CGDirectDisplayID, SCContentFilter) in
-            let filter = SCContentFilter(display: display, excludingApplications: apps, exceptingWindows: excepted)
-            filter.keptOutPIDs = keptOut
+    /// The filters for `plan`, and what they say.
+    private func filters(
+        for plan: ExclusionPlan,
+        displays: [any FilterableDisplay]
+    ) async throws -> ([CGDirectDisplayID: SCContentFilter], FilterChoice) {
+        let listing = try await listContent()
+        // Read after the listing, so a window opened while it ran counts.
+        let onScreenPIDs = plan.hiddenPIDs.isSubset(of: listing.pids) ? [] : Set(onScreenWindowsProvider().map(\.pid))
+        let choice = plan.filterChoice(listedPIDs: listing.pids, listedWindowIDs: listing.windowIDs, onScreenPIDs: onScreenPIDs)
+        let filters = Dictionary(uniqueKeysWithValues: displays.map { display in
+            let filter = display.makeFilter(choice.shape, from: listing)
+            filter.keptOutPIDs = choice.keptOutWhole
             return (display.displayID, filter)
         })
-        return (filters, complete)
+        return (filters, choice)
     }
 
     private func logPlan(_ plan: ExclusionPlan) {

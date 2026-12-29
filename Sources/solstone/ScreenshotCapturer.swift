@@ -22,6 +22,13 @@ public final class ScreenshotCapturer {
     public var onTerminalStop: (@MainActor () -> Void)?
     public var onScreenStopped: (@MainActor () -> Void)?
     public var onFrameDelivered: (@MainActor () -> Void)?
+    public var onWaitEnded: (@MainActor () -> Void)?
+    /// The stream hasn't started: its filter carried a `listingFailure`, so it might not have kept
+    /// out what it must. `updateContentFilter` starts it.
+    public private(set) var isWaitingForFilter = false
+    private var waitedStart: Task<Void, Never>?
+    private var waitReport: Task<Void, Never>?
+    private var failedWaitedStarts = 0
     public var currentPreviewEpoch: (@Sendable () -> UInt64)?
     public var shouldDeliverLatestFrame: (@MainActor @Sendable (Bool) -> Bool)?
     public var onLatestFrame: (@MainActor @Sendable (CGImage, Int, UInt64) -> Void)?
@@ -120,6 +127,7 @@ public final class ScreenshotCapturer {
     private let healthCheckInterval: TimeInterval = 30.0
     private let maxEmptyChecks: Int = 2
     private let maxRestartAttempts: Int = 3
+    private let waitReportSeconds: TimeInterval
 
     /// Creates a screenshot capturer for a single display
     /// - Parameters:
@@ -171,6 +179,7 @@ public final class ScreenshotCapturer {
         streamFactory: @escaping CaptureStreamFactory,
         captureStartTime: Date = Date(),
         captureOriginTicks: UInt64 = mach_absolute_time(),
+        waitReportSeconds: TimeInterval = 10,
         siteRuleLock: OSAllocatedUnfairLock<Bool>,
         appendsClosedLock: OSAllocatedUnfairLock<Bool>
     ) throws {
@@ -180,6 +189,7 @@ public final class ScreenshotCapturer {
         self.streamFactory = streamFactory
         self.captureStartTime = captureStartTime
         self.captureOriginTicks = captureOriginTicks
+        self.waitReportSeconds = waitReportSeconds
         self.siteRuleLock = siteRuleLock
         self.appendsClosedLock = appendsClosedLock
 
@@ -219,6 +229,14 @@ public final class ScreenshotCapturer {
         // can show it.
         let wanted = filter.keptOutPIDs
         liveKeptOut = liveKeptOut.filter { wanted.contains($0.key) }
+        if isWaitingForFilter {
+            if waitedStart == nil {
+                contentFilter = filter
+                waitedStart = Task { [weak self] in await self?.startAfterWaiting() }
+            }
+            // No stream has the filter yet, and one that never starts mustn't hold up the caller.
+            throw CaptureFilterUpdateError.noRunningStream
+        }
         guard let stream else {
             guard isRunning else {
                 contentFilter = filter
@@ -254,8 +272,62 @@ public final class ScreenshotCapturer {
         liveKeptOut = Dictionary(uniqueKeysWithValues: filter.keptOutPIDs.map { ($0, from) })
     }
 
-    /// Starts the persistent video capture stream
+    /// Starts the persistent video capture stream, or waits for a filter it can start on.
     public func start() async throws {
+        if let failure = contentFilter.listingFailure, !appendsClosedLock.withLock({ $0 }) {
+            // Capture isn't allowed at all, so there is nothing to wait for.
+            if isPermissionError(failure) { throw failure }
+            beginWaiting()
+            return
+        }
+        try await startStream()
+    }
+
+    private func beginWaiting() {
+        guard !isWaitingForFilter else { return }
+        isWaitingForFilter = true
+        failedWaitedStarts = 0
+        // The first frame comes late, so the file's clock can't start at it.
+        videoWriter.setOrigin(.zero)
+        Logger.capture.info("ScreenshotCapturer: display \(self.displayID, privacy: .public) waits for a filter it can start on")
+        waitReport = Task { [weak self, waitReportSeconds] in
+            try? await Task.sleep(for: .seconds(waitReportSeconds))
+            guard let self, !Task.isCancelled, self.isWaitingForFilter, !self.appendsClosedLock.withLock({ $0 }) else { return }
+            Logger.capture.error("ScreenshotCapturer: display \(self.displayID, privacy: .public) still has no stream")
+            self.onScreenStopped?()
+        }
+    }
+
+    private func endWaiting() {
+        isWaitingForFilter = false
+        waitReport?.cancel()
+        waitReport = nil
+    }
+
+    private func startAfterWaiting() async {
+        defer { waitedStart = nil }
+        guard isWaitingForFilter else { return }
+        do {
+            try await startStream()
+            // Nothing runs if capture stopped, or closed for a hold, in the meantime.
+            guard isWaitingForFilter else { return }
+            endWaiting()
+            guard stream != nil else { return }
+            Logger.capture.info("ScreenshotCapturer: display \(self.displayID, privacy: .public) started after waiting")
+            onWaitEnded?()
+        } catch {
+            guard isWaitingForFilter else { return }
+            failedWaitedStarts += 1
+            let isPermission = isPermissionError(error)
+            // Until the last try, the next filter update starts it again.
+            guard isPermission || failedWaitedStarts >= maxRestartAttempts else { return }
+            endWaiting()
+            if !isPermission { onHealthFailure?() }
+            onScreenStopped?()
+        }
+    }
+
+    private func startStream() async throws {
         streamGeneration += 1
         let gen = streamGeneration
 
@@ -477,6 +549,7 @@ public final class ScreenshotCapturer {
 
     /// Stops the capture stream
     public func stop() async {
+        endWaiting()
         streamGeneration += 1
         stopHealthCheck()
         isRunning = false

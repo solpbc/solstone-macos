@@ -168,6 +168,57 @@ struct ExclusionPlan: Equatable, Sendable {
     func keptOutWhole(listedPIDs: Set<pid_t>) -> Set<pid_t> {
         wholeAppPIDs.intersection(listedPIDs)
     }
+
+    /// The filter for this plan, from what ScreenCaptureKit listed. A filter can only leave out an
+    /// application that was listed. While one that must stay out has a window on screen and isn't,
+    /// the filter names what may be captured instead, which leaves out everything else.
+    func filterChoice(
+        listedPIDs: Set<pid_t>,
+        listedWindowIDs: Set<CGWindowID>,
+        onScreenPIDs: Set<pid_t>
+    ) -> FilterChoice {
+        let leftOut = hiddenPIDs.intersection(listedPIDs)
+        let unlisted = hiddenPIDs.subtracting(leftOut)
+        // No windows at all means they couldn't be read.
+        guard unlisted.isEmpty || (!onScreenPIDs.isEmpty && unlisted.isDisjoint(with: onScreenPIDs)) else {
+            return FilterChoice(
+                shape: .only(listedPIDs.subtracting(hiddenPIDs)),
+                keptOutWhole: keptOutWhole(listedPIDs: hiddenPIDs),
+                isComplete: false
+            )
+        }
+        return FilterChoice(
+            shape: .leavingOut(leftOut, lettingIn: exceptedWindowIDs.intersection(listedWindowIDs)),
+            keptOutWhole: keptOutWhole(listedPIDs: leftOut),
+            isComplete: isFullyResolved(listedPIDs: listedPIDs, listedWindowIDs: listedWindowIDs)
+        )
+    }
+
+    /// Whether a filter made earlier, leaving out `leftOut` and letting in `letIn`, still keeps out
+    /// every window on screen that this plan does.
+    func isKept(byLeavingOut leftOut: Set<pid_t>, lettingIn letIn: Set<CGWindowID>, onScreen: [ExclusionWindow]) -> Bool {
+        !onScreen.isEmpty && onScreen.allSatisfy { window in
+            guard hiddenPIDs.contains(window.pid) else { return true }
+            return leftOut.contains(window.pid)
+                && (!letIn.contains(window.id) || exceptedWindowIDs.contains(window.id))
+        }
+    }
+}
+
+/// What a display's filter lets through.
+enum FilterShape: Equatable, Sendable {
+    /// Everything except these applications, with these windows of theirs let back in.
+    case leavingOut(Set<pid_t>, lettingIn: Set<CGWindowID>)
+    /// These applications and nothing else.
+    case only(Set<pid_t>)
+}
+
+/// A filter to make, and what can be said about it.
+struct FilterChoice: Equatable, Sendable {
+    var shape: FilterShape
+    var keptOutWhole: Set<pid_t>
+    /// Whether it says the whole plan. One that doesn't is replaced on a later tick.
+    var isComplete: Bool
 }
 
 /// Decides, tick by tick, which applications are kept out of capture and which of their windows are

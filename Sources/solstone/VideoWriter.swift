@@ -17,6 +17,7 @@ public final class VideoWriter: @unchecked Sendable {
 
     private var started = false
     private var captureStartTime: CMTime?
+    private var origin: CMTime?
     private var lastPresentationTime: CMTime?
     private var frameCount: Int = 0
     private var startFailed = false
@@ -111,6 +112,14 @@ public final class VideoWriter: @unchecked Sendable {
         self.captureDuration = duration
     }
 
+    /// Starts the file's clock at `time`, for a stream that began late, so its first frame keeps its
+    /// place. Without it the clock starts at the first frame.
+    public func setOrigin(_ time: CMTime) {
+        lock.lock()
+        defer { lock.unlock() }
+        if !started { origin = time }
+    }
+
     /// Appends a video frame from CMSampleBuffer
     /// - Parameter sampleBuffer: Sample buffer containing video frame
     public func appendFrame(_ sampleBuffer: CMSampleBuffer) {
@@ -134,7 +143,8 @@ public final class VideoWriter: @unchecked Sendable {
 
         if !started {
             started = true
-            captureStartTime = pts
+            let start = origin.map { CMTimeMinimum($0, pts) } ?? pts
+            captureStartTime = start
             guard writer.startWriting() else {
                 Logger.capture.error("VideoWriter: startWriting failed for \(self.writer.outputURL.lastPathComponent, privacy: .public), status=\(self.writer.status.rawValue, privacy: .public), error=\(String(describing: self.writer.error), privacy: .public)")
                 startFailed = true
@@ -142,7 +152,7 @@ public final class VideoWriter: @unchecked Sendable {
             }
             do {
                 try ObjCExceptionCatcher.`try` {
-                    writer.startSession(atSourceTime: pts)
+                    writer.startSession(atSourceTime: start)
                 }
             } catch {
                 Logger.capture.error("VideoWriter: startSession threw for \(self.writer.outputURL.lastPathComponent, privacy: .public): \(error.localizedDescription, privacy: .public)")

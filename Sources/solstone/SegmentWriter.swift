@@ -61,6 +61,9 @@ public protocol SegmentScreenshotCapturing: AnyObject, Sendable {
     var onTerminalStop: (@MainActor () -> Void)? { get set }
     var onScreenStopped: (@MainActor () -> Void)? { get set }
     var onFrameDelivered: (@MainActor () -> Void)? { get set }
+    /// The stream doesn't run until it gets a filter it can start on. `onWaitEnded` says it does.
+    var isWaitingForFilter: Bool { get }
+    var onWaitEnded: (@MainActor () -> Void)? { get set }
     var currentPreviewEpoch: (@Sendable () -> UInt64)? { get set }
     var shouldDeliverLatestFrame: (@MainActor @Sendable (Bool) -> Bool)? { get set }
     var onLatestFrame: (@MainActor @Sendable (CGImage, Int, UInt64) -> Void)? { get set }
@@ -85,6 +88,13 @@ public extension SegmentScreenshotCapturing {
         set {}
     }
     var onFrameDelivered: (@MainActor () -> Void)? {
+        get { nil }
+        set {}
+    }
+    var isWaitingForFilter: Bool {
+        get { false }
+    }
+    var onWaitEnded: (@MainActor () -> Void)? {
         get { nil }
         set {}
     }
@@ -455,8 +465,12 @@ public final class SegmentWriter {
                         capturer.siteFrameGate = siteFrameGate
                         siteFrameGate?.intakeLog = intakeLog
                         liveCapturers.append(capturer)
+                        let streamBegan: @MainActor () -> Void = { [intakeLog] in
+                            intakeLog.beginDisplay(String(info.displayID), at: HostClock.seconds(ticks: mach_absolute_time()))
+                        }
+                        capturer.onWaitEnded = streamBegan
                         try await capturer.start()
-                        intakeLog.beginDisplay(String(info.displayID), at: HostClock.seconds(ticks: mach_absolute_time()))
+                        if !capturer.isWaitingForFilter { streamBegan() }
                         constructedCapturers[info.displayID] = capturer
                         anyDisplayStarted = true
                     } catch {
