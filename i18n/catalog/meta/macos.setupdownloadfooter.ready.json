@@ -1,6 +1,6 @@
 {
   "description": "ready",
-  "context": "Shown by Sources/solstone/SetupDownloadFooter.swift. Arguments preserve the existing presentation values.",
+  "context": "Former macOS setup download footer. Kept for translation history and no longer shown in the app.",
   "surfaces": [
     "native-app"
   ],

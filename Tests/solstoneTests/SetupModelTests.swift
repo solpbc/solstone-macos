@@ -525,14 +525,16 @@ struct SetupModelTests {
         #expect(controller.launchCount == 0)
     }
 
-    @Test func uncommittedIsDistinctFromAbsentFailedAndCommitted() async throws {
+    @Test(arguments: [true, false])
+    func journalIdentityWhileWaitingForSetup(supporting: Bool) async throws {
         let dir = try makeTempDir()
-        defer { try? FileManager.default.removeItem(at: dir) }
-
-        // Older peer path where evaluatePeerSupport returns false (Info.plist lacks setup capabilities)
-        let mockOlderJournal = try createMockBundle(capabilities: nil)
+        let bundle = try createMockBundle(capabilities: supporting ? ["setup-sequence-v1"] : nil)
+        defer {
+            try? FileManager.default.removeItem(at: dir)
+            try? FileManager.default.removeItem(at: bundle.deletingLastPathComponent())
+        }
         let controller = TestRunningJournalController()
-        controller.installed = mockOlderJournal
+        controller.installed = bundle
 
         let resolutionLock = OSAllocatedUnfairLock(initialState: JournalIdentityResolution.uncommitted(instanceID: "inst-1"))
 
@@ -551,6 +553,7 @@ struct SetupModelTests {
             sleepDuration: .milliseconds(10)
         )
 
+        defer { model.stopJournalPolling() }
         _ = model.setPhase(.journal)
         model.chooseCreate()
 
@@ -576,12 +579,20 @@ struct SetupModelTests {
 
         let mark = JournalMark.uiTestSample
         resolutionLock.withLock { $0 = .mark(mark, instanceID: "inst-1") }
-        try await waitUntil { model.olderDiscoveredMark == mark }
-        #expect(model.olderDiscoveredMark == mark)
-        #expect(model.journalPollingText == nil)
-        #expect(model.journalPollingError == nil)
-
-        model.stopJournalPolling()
+        if supporting {
+            try await waitUntil { model.journalPollingText == UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP }
+            #expect(model.olderDiscoveredMark == nil)
+            #expect(model.journalPollingError == nil)
+            resolutionLock.withLock { $0 = .absent }
+            try await waitUntil { model.journalPollingText == UICopy.SETUP_OPENING_YOUR_JOURNAL }
+        } else {
+            try await waitUntil { model.olderDiscoveredMark == mark }
+            #expect(model.journalPollingText == nil)
+            #expect(model.journalPollingError == nil)
+        }
+        #expect(model.phase == .journal)
+        #expect(model.continuation?.accepted == nil)
+        #expect(!model.isPeerSupportingSetup)
     }
 
     /// A journal mid-first-run answers the identity route with a 302 to its setup page (its
@@ -632,57 +643,121 @@ struct SetupModelTests {
         model.stopJournalPolling()
     }
 
-    @Test func step1ReceiptDoesNotMoveThePhase() throws {
+    @Test(arguments: [true, false])
+    func restoredSetupReplaysOnlyAnUnacknowledgedStep1(matching: Bool) async throws {
         let dir = try makeTempDir()
-        defer { try? FileManager.default.removeItem(at: dir) }
-
-        let model = SetupModel(
-            enabled: true,
-            mailboxDirectory: dir,
-            sleepDuration: .seconds(10)
-        )
-
-        _ = model.setPhase(.journal)
-        #expect(model.phase == .journal)
-
-        // Write step1 receipt into mailbox
-        let receipt = SetupHandoffReceipt(handoffID: UUID(), stepIndex: 1)
-        let receiptData = try JSONEncoder().encode(receipt)
-        try receiptData.write(to: dir.appendingPathComponent("journal-setup-handoff-accepted.json"))
-
-        model.ingestStep5IfNeeded()
-        #expect(model.phase == .journal)
-    }
-
-    @Test func olderPeerDoesNotWriteStep1() async throws {
-        let dir = try makeTempDir()
-        defer { try? FileManager.default.removeItem(at: dir) }
+        let bundle = try createMockBundle(capabilities: ["setup-sequence-v1"])
+        defer {
+            try? FileManager.default.removeItem(at: dir)
+            try? FileManager.default.removeItem(at: bundle.deletingLastPathComponent())
+        }
+        let id = UUID()
+        let store = SetupContinuationStore(directory: dir)
+        try store.save(SetupContinuation(phase: .journal, pendingOutboundStep1ID: id))
+        let mailbox = SetupMailboxStore(directory: dir)
+        let received = matching ? id : UUID()
+        try mailbox.writeStep1(handoffID: received)
+        _ = try mailbox.commitStep1(loadedID: received, alreadyAccepted: false, refuseNewAcceptance: false, storeProgress: {})
+        #expect(mailbox.loadStep1() == .missing)
+        #expect(try mailbox.readStep1Receipt()?.handoffID == received)
 
         let controller = TestRunningJournalController()
-        controller.installed = nil // Not supporting setup sequence
+        controller.installed = bundle
+        controller.failLaunch = true
+        let flow = FreshJournalFlow(dependencies: .inert(runningJournal: controller, trustVerifier: TestTrustVerifier()))
+        let model = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow)
+        model.activate()
+        try await waitUntil { model.journalPollingError != nil }
+        #expect(controller.launchCount == 1)
+        #expect(store.load()?.phase == .journal)
+        if matching {
+            #expect(store.load()?.mode == .supporting)
+            #expect(store.load()?.pendingOutboundStep1ID == nil)
+            #expect(mailbox.loadStep1() == .missing)
+        } else {
+            #expect(store.load()?.pendingOutboundStep1ID == id)
+            #expect(mailbox.loadStep1() == .ready(SetupHandoff(handoffID: id, stepIndex: 1)))
+        }
+    }
 
-        let freshFlow = FreshJournalFlow(
-            dependencies: FreshJournalFlowDependencies(
-                runningJournal: controller,
-                trustVerifier: TestTrustVerifier()
-            )
-        )
-        let model = SetupModel(
-            enabled: true,
-            mailboxDirectory: dir,
-            freshFlow: freshFlow,
-            resolveIdentity: { _, _ in .absent },
-            sleepDuration: .milliseconds(100)
-        )
+    @Test(arguments: [true, false])
+    func onlySupportingJournalTakesStep5BeforeProbing(supporting: Bool) async throws {
+        let dir = try makeTempDir()
+        let bundle = try createMockBundle(capabilities: supporting ? ["setup-sequence-v1"] : nil)
+        defer {
+            try? FileManager.default.removeItem(at: dir)
+            try? FileManager.default.removeItem(at: bundle.deletingLastPathComponent())
+        }
+        let controller = TestRunningJournalController()
+        controller.installed = bundle
+        let flow = FreshJournalFlow(dependencies: .inert(runningJournal: controller, trustVerifier: TestTrustVerifier()))
+        let probes = LockedCounter()
+        let model = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow, resolveIdentity: { _, _ in
+            probes.increment()
+            return .mark(.uiTestSample, instanceID: "fixture-instance")
+        })
+        defer { model.stopJournalPolling(); model.stopSupportingTasks() }
+        #expect(model.setPhase(.journal))
+        let mailbox = SetupMailboxStore(directory: dir)
+        let handoff = SetupHandoff(handoffID: UUID(), stepIndex: 5, journalRootPath: "/fixture/journal",
+                                   expectedInstanceID: "fixture-instance", expectedCAFingerprint: sampleFingerprint)
+        try mailbox.writeStep5(handoff)
+        model.chooseCreate()
+        try await waitUntil { model.phase == .microphone || model.olderDiscoveredMark != nil }
+        #expect(controller.launchCount == 1)
+        let saved = SetupContinuationStore(directory: dir).load()
+        if supporting {
+            #expect(probes.count == 0)
+            #expect(saved?.phase == .microphone)
+            #expect(saved?.accepted?.handoffID == handoff.handoffID)
+            #expect(try mailbox.readStep5Receipt()?.handoffID == handoff.handoffID)
+        } else {
+            #expect(probes.count == 1)
+            #expect(saved?.phase == .journal)
+            #expect(saved?.pendingOutboundStep1ID == nil)
+            #expect(mailbox.loadStep1() == .missing)
+            #expect(mailbox.loadStep5() == .ready(handoff))
+            #expect(try mailbox.readStep5Receipt() == nil)
+        }
+    }
 
-        _ = model.setPhase(.journal)
-        try await Task.sleep(for: .milliseconds(30))
-
-        #expect(!model.isPeerSupportingSetup)
-        let step1File = dir.appendingPathComponent("journal-setup-handoff.json")
-        #expect(!FileManager.default.fileExists(atPath: step1File.path))
-
-        model.stopJournalPolling()
+    @Test(arguments: [true, false], [true, false])
+    func interruptJournalProbe(supporting: Bool, pairingLink: Bool) async throws {
+        let dir = try makeTempDir()
+        let bundle = try createMockBundle(capabilities: supporting ? ["setup-sequence-v1"] : nil)
+        defer {
+            try? FileManager.default.removeItem(at: dir)
+            try? FileManager.default.removeItem(at: bundle.deletingLastPathComponent())
+        }
+        let gate = OneShotContinuationGate()
+        defer { gate.release() }
+        let probes = LockedCounter()
+        let flow = FreshJournalFlow(dependencies: .inert(installedURL: bundle))
+        let model = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow, resolveIdentity: { _, _ in
+            probes.increment()
+            await gate.wait()
+            return .failed(.instanceMismatch)
+        })
+        defer { model.stopJournalPolling() }
+        #expect(model.setPhase(.journal))
+        model.chooseCreate()
+        let task = try #require(model.journalPollingTask)
+        try await waitUntil { probes.count == 1 }
+        if pairingLink {
+            model.setJournalPairingLinkHeld(true)
+        } else {
+            model.stopJournalPolling()
+        }
+        gate.release()
+        try #require(task.isCancelled)
+        await task.value
+        #expect(probes.count == 1)
+        #expect(model.phase == .journal)
+        #expect(model.continuation?.accepted == nil)
+        if pairingLink {
+            #expect(model.journalPollingText == nil)
+            #expect(model.journalPollingError == nil)
+        }
     }
 
     @Test func step5ForNilPhaseDoesNotSetThePhase() throws {

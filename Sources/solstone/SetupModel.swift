@@ -955,8 +955,8 @@ final class SetupModel {
         let capabilities = bundle.object(forInfoDictionaryKey: "SolstoneSetupCapabilities")
         let isSupporting = journalSupportsSetupSequence(capabilities)
 
-        if isSupporting {
-            do {
+        do {
+            if isSupporting {
                 try acknowledgeStep1IfNeeded()
                 var cont = continuation ?? SetupContinuation(phase: .journal)
                 if cont.mode != .supporting {
@@ -968,103 +968,57 @@ final class SetupModel {
                     }
                     try mailboxStore.writeStep1(handoffID: id)
                 }
-                try await freshFlow.launchTrustedJournal(at: journalURL)
-            } catch {
-                journalPollingText = nil
-                journalPollingError = UICopy.SETUP_COULDNT_REACH_YOUR_JOURNAL
-                return
             }
+            try await freshFlow.launchTrustedJournal(at: journalURL)
+        } catch {
+            journalPollingText = nil
+            journalPollingError = UICopy.SETUP_COULDNT_REACH_YOUR_JOURNAL
+            return
+        }
 
-            journalPollingText = UICopy.SETUP_OPENING_YOUR_JOURNAL
-            journalPollingError = nil
+        journalPollingText = UICopy.SETUP_OPENING_YOUR_JOURNAL
+        journalPollingError = nil
 
-            while !Task.isCancelled && canRunJournalPhase && !blocksOnPairingLink {
+        while !Task.isCancelled && canRunJournalPhase && !blocksOnPairingLink {
+            if isSupporting {
                 try? acknowledgeStep1IfNeeded()
-
                 ingestStep5IfNeeded()
-                if phase != .journal {
-                    break
-                }
-
-                let resolution = await resolveIdentity(baseURL: ServiceMode.bundledServiceURL, expectedInstanceID: nil)
-                switch resolution {
-                case .uncommitted:
-                    journalPollingText = UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP
-                    journalPollingError = nil
-                case .absent:
-                    journalPollingText = UICopy.SETUP_OPENING_YOUR_JOURNAL
-                    journalPollingError = nil
-                case .failed(let failure) where Self.journalIsStillInItsFirstRun(failure):
-                    journalPollingText = UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP
-                    journalPollingError = nil
-                case .failed(.instanceMismatch):
-                    journalPollingText = nil
-                    journalPollingError = UICopy.LOCAL_JOURNAL_NOT_YOURS
-                case .failed:
-                    journalPollingText = nil
-                    journalPollingError = UICopy.SETUP_COULDNT_REACH_YOUR_JOURNAL
-                case .mark:
-                    journalPollingText = UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP
-                    journalPollingError = nil
-                }
-
-                do {
-                    try await Task.sleep(for: sleepDuration)
-                } catch {
-                    break
-                }
+                if phase != .journal { break }
             }
-            if blocksOnPairingLink {
+
+            let resolution = await resolveIdentity(baseURL: ServiceMode.bundledServiceURL, expectedInstanceID: nil)
+            switch resolution {
+            case .mark(let mark, _) where !isSupporting:
+                olderDiscoveredMark = mark
                 journalPollingText = nil
                 journalPollingError = nil
-            }
-        } else {
-            do {
-                try await freshFlow.launchTrustedJournal(at: journalURL)
-            } catch {
+                return
+            case .mark, .uncommitted:
+                journalPollingText = UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP
+                journalPollingError = nil
+            case .absent:
+                journalPollingText = UICopy.SETUP_OPENING_YOUR_JOURNAL
+                journalPollingError = nil
+            case .failed(let failure) where Self.journalIsStillInItsFirstRun(failure):
+                journalPollingText = UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP
+                journalPollingError = nil
+            case .failed(.instanceMismatch):
+                journalPollingText = nil
+                journalPollingError = UICopy.LOCAL_JOURNAL_NOT_YOURS
+            case .failed:
                 journalPollingText = nil
                 journalPollingError = UICopy.SETUP_COULDNT_REACH_YOUR_JOURNAL
-                return
             }
 
-            journalPollingText = UICopy.SETUP_OPENING_YOUR_JOURNAL
+            do {
+                try await Task.sleep(for: sleepDuration)
+            } catch {
+                break
+            }
+        }
+        if blocksOnPairingLink {
+            journalPollingText = nil
             journalPollingError = nil
-
-            while !Task.isCancelled && canRunJournalPhase && !blocksOnPairingLink {
-                let resolution = await resolveIdentity(baseURL: ServiceMode.bundledServiceURL, expectedInstanceID: nil)
-                switch resolution {
-                case .mark(let mark, _):
-                    olderDiscoveredMark = mark
-                    journalPollingText = nil
-                    journalPollingError = nil
-                    return
-                case .uncommitted:
-                    journalPollingText = UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP
-                    journalPollingError = nil
-                case .absent:
-                    journalPollingText = UICopy.SETUP_OPENING_YOUR_JOURNAL
-                    journalPollingError = nil
-                case .failed(let failure) where Self.journalIsStillInItsFirstRun(failure):
-                    journalPollingText = UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP
-                    journalPollingError = nil
-                case .failed(.instanceMismatch):
-                    journalPollingText = nil
-                    journalPollingError = UICopy.LOCAL_JOURNAL_NOT_YOURS
-                case .failed:
-                    journalPollingText = nil
-                    journalPollingError = UICopy.SETUP_COULDNT_REACH_YOUR_JOURNAL
-                }
-
-                do {
-                    try await Task.sleep(for: sleepDuration)
-                } catch {
-                    break
-                }
-            }
-            if blocksOnPairingLink {
-                journalPollingText = nil
-                journalPollingError = nil
-            }
         }
     }
 

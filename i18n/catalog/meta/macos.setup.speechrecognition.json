@@ -1,6 +1,6 @@
 {
   "description": "speech recognition",
-  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/SetupDownloadFooter.swift.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/SetupDownloadPresentation.swift.",
   "surfaces": [
     "setup"
   ],

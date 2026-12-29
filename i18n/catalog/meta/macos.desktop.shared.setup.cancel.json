@@ -1,6 +1,6 @@
 {
   "description": "cancel",
-  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/SetupDownloadFooter.swift. The same sentence is on Windows as windows.desktop.shared.setup.cancel. Keep the two translations consistent.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/SetupDownloadPresentation.swift. The same sentence is on Windows as windows.desktop.shared.setup.cancel. Keep the two translations consistent.",
   "surfaces": [
     "setup"
   ],

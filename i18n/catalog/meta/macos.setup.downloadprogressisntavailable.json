@@ -1,6 +1,6 @@
 {
   "description": "download progress isn't available.",
-  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/SetupDownloadFooter.swift.",
+  "context": "Former macOS setup download footer. Kept for translation history and no longer shown in the app.",
   "surfaces": [
     "setup"
   ],
