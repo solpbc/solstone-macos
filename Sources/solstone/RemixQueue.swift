@@ -42,30 +42,7 @@ public actor RemixQueue {
     public typealias DurationLoader = @Sendable (_ url: URL) async throws -> CMTime
     public typealias DirectoryLister = @Sendable (_ url: URL) throws -> [URL]
 
-    /// Data needed to process a remix in the background
-    public struct RemixJob: Sendable {
-        let segmentDirectory: URL
-        let timePrefix: String
-        let capturedDurationSeconds: Int?
-        let audioInputs: [AudioRemixerInput]
-        let silenceMusic: Bool
-        let micMetadataJSON: String?
-        let audioDiagnostics: AudioCaptureRecorder?
-        let audioOwnership: AudioNativeOwnership?
-
-        public init(segmentDirectory: URL, timePrefix: String, capturedDurationSeconds: Int?,
-                    audioInputs: [AudioRemixerInput], silenceMusic: Bool, micMetadataJSON: String?,
-                    audioDiagnostics: AudioCaptureRecorder? = nil, audioOwnership: AudioNativeOwnership? = nil) {
-            self.segmentDirectory = segmentDirectory
-            self.timePrefix = timePrefix
-            self.capturedDurationSeconds = capturedDurationSeconds
-            self.audioInputs = audioInputs
-            self.silenceMusic = silenceMusic
-            self.micMetadataJSON = micMetadataJSON
-            self.audioDiagnostics = audioDiagnostics
-            self.audioOwnership = audioOwnership
-        }
-    }
+    public typealias RemixJob = SegmentCaptureResult
 
     /// Pending jobs waiting to be processed
     private var pendingJobs: [RemixJob] = []

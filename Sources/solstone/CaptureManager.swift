@@ -1940,7 +1940,7 @@ public final class CaptureManager {
             result = await finishSegmentCapture(segment)
             currentSegment = nil
             if let result {
-                await enqueueRemix(result)
+                await finalizer.enqueue(result)
             }
         }
 
@@ -2066,20 +2066,6 @@ public final class CaptureManager {
     private func finishSegmentCapture(_ segment: any CaptureSegmentWriting) async -> SegmentCaptureResult? {
         onSegmentCaptureEnding?(segment.outputDirectory)
         return await segment.finishCapture()
-    }
-
-    private func enqueueRemix(_ result: SegmentCaptureResult) async {
-        let job = RemixQueue.RemixJob(
-            segmentDirectory: result.segmentDirectory,
-            timePrefix: result.timePrefix,
-            capturedDurationSeconds: result.capturedDurationSeconds,
-            audioInputs: result.audioInputs,
-            silenceMusic: result.silenceMusic,
-            micMetadataJSON: result.micMetadataJSON,
-            audioDiagnostics: result.audioDiagnostics,
-            audioOwnership: result.audioOwnership
-        )
-        await finalizer.enqueue(job)
     }
 
     private func logSegmentSummary(_ result: SegmentCaptureResult) {
@@ -2340,7 +2326,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
             let result = await finishSegmentCapture(segment)
             currentSegment = nil
             if let result {
-                await enqueueRemix(result)
+                await finalizer.enqueue(result)
             }
         }
 
@@ -2369,7 +2355,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
             let result = await finishSegmentCapture(segment)
             currentSegment = nil
             if let result {
-                await enqueueRemix(result)
+                await finalizer.enqueue(result)
             }
         }
 
@@ -2439,7 +2425,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
                 await markDiscardedSegmentFailedAndRecover(newSegmentDir)
             }
             if currentSegment == nil, let oldResult {
-                await enqueueRemix(oldResult)
+                await finalizer.enqueue(oldResult)
             }
             return .superseded
         }
@@ -2479,7 +2465,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
                 await self?.reapAbandonedStart(generationAtSpawn: generationAtSpawn, abandonedDir: newSegmentDir)
             }
             if let oldResult {
-                await enqueueRemix(oldResult)
+                await finalizer.enqueue(oldResult)
             }
             return .timedOut
         } catch {
@@ -2488,7 +2474,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
             Logger.capture.error("Failed to start new segment: \(error, privacy: .public)")
             currentSegment = nil
             if let oldResult {
-                await enqueueRemix(oldResult)
+                await finalizer.enqueue(oldResult)
             }
             return .failed(transitionFailure(for: error))
         }
@@ -2496,7 +2482,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
         if shouldVetoCommit() { return await supersede() }
 
         if let oldResult {
-            await enqueueRemix(oldResult)
+            await finalizer.enqueue(oldResult)
         }
         return .committed
     }

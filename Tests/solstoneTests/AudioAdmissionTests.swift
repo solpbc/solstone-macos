@@ -955,7 +955,7 @@ struct AudioAdmissionTests {
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let manager = PerSourceAudioManager(outputDirectory: dir, timePrefix: "120000")
         let system = SystemAudioCaptureManager(streamFactory: { _, _, _ in FakeCaptureStream() })
-        let segment = SegmentWriter(outputDirectory: dir, timePrefix: "120000", audioFinishTimeoutSeconds: 0.02,
+        let segment = SegmentWriter(outputDirectory: dir, timePrefix: "120000", silenceMusic: false, audioFinishTimeoutSeconds: 0.02,
             screenshotCapturerFactory: { _, _, _, _, _, _, _, _ in FakeScreenshotCapturer() }, audioManagerFactory: { _, _, _, _ in manager })
         try await segment.start(sources: .screen, displayInfos: [DisplayInfo(displayID: 42, width: 100, height: 100,
             bounds: CGRect(x: 0, y: 0, width: 100, height: 100))], audioFilter: SCContentFilter(), systemAudioCaptureManager: system)
@@ -997,9 +997,7 @@ struct AudioAdmissionTests {
         let probes = LockedCounter(), remixes = LockedCounter(), queue = RemixQueue(
             durationLoader: { _ in probes.increment(); return CMTime(seconds: 2, preferredTimescale: 600) },
             nativeQuiescenceTimeoutSeconds: 0.01, remixerFactory: { _ in remixes.increment(); return FakeRemixer(.success) })
-        await queue.enqueue(.init(segmentDirectory: result.segmentDirectory, timePrefix: result.timePrefix,
-            capturedDurationSeconds: result.capturedDurationSeconds, audioInputs: result.audioInputs, silenceMusic: false,
-            micMetadataJSON: result.micMetadataJSON, audioDiagnostics: result.audioDiagnostics, audioOwnership: result.audioOwnership))
+        await queue.enqueue(result)
         await queue.waitForCompletion()
         #expect(probes.count == 0 && remixes.count == 0)
         let failed = root.appendingPathComponent("120000.failed"), metadata = failed.appendingPathComponent("120000_meta.json")

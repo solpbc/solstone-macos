@@ -84,7 +84,7 @@ struct AudioTerminalEvidenceTests {
             if case .failed = outcome {} else { Issue.record("Owned audio was promoted") }
             callbacks.increment()
         }
-        await queue.enqueue(terminalJob(result))
+        await queue.enqueue(result)
         await queue.waitForCompletion()
         #expect(callbacks.count == 1 && probes.count == 0 && remixes.count == 0)
         // A taken .failed name sets the folder aside under the next free one, never leaves it incomplete.
@@ -129,7 +129,7 @@ struct AudioTerminalEvidenceTests {
         gate.release()
         await completed.waitUntilCount(1)
         let queue = RemixQueue()
-        await queue.enqueue(terminalJob(result))
+        await queue.enqueue(result)
         await queue.waitForCompletion()
         let final = root.appendingPathComponent("120000_1")
         let meta = final.appendingPathComponent("120000_1_meta.json")
@@ -304,12 +304,6 @@ struct AudioTerminalEvidenceTests {
         #expect(rows.contains(where: { $0["source_id"] as? String == "bad-mic" && $0["state"] as? String == "unreadable" }))
         if case .audioLoss(1) = outcomes.current {} else { Issue.record("Unreadable sibling was concealed") }
     }
-}
-
-private func terminalJob(_ result: SegmentCaptureResult) -> RemixQueue.RemixJob {
-    .init(segmentDirectory: result.segmentDirectory, timePrefix: result.timePrefix, capturedDurationSeconds: result.capturedDurationSeconds,
-        audioInputs: result.audioInputs, silenceMusic: result.silenceMusic, micMetadataJSON: result.micMetadataJSON,
-        audioDiagnostics: result.audioDiagnostics, audioOwnership: result.audioOwnership)
 }
 
 private func terminalCapture(_ dir: URL) throws -> [String: Any] {
