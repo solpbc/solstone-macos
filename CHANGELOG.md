@@ -13,15 +13,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- in Hindi and Telugu, when something answered instead of your journal and didn't show a mark, the label under "what answered" could read awkwardly. it now reads naturally.
-- when you copied an old file into a folder you'd already turned on, it could show up years back in your journal.
-- in Telugu, the screen step in setup now shows the whole line about waiting for you to switch on solstone in System Settings. the end could be cut off.
 - when the settings or setup window is open at night, the night-sky background now uses less CPU when it updates each minute.
+
+## [2.0.112] - 2026-12-29
 
 ### Changed
 
-- folders you add now leave software packages (toolkits, code libraries and build output) out by default. the setup preview and each folder's page list what was left out, with a switch to bring them in. on folders you've already turned on, anything in your journal stays there.
-- if you use the solstone app on your mac in another language, the screenshots progress count on home will use the right singular or plural form once a later update brings its new translations. until then, that line shows in English.
+- your folders, including ones you've already turned on, now leave software packages (toolkits, code libraries and build output) out of your journal by default. the setup preview and each folder's page list what was left out, with a switch to bring them in. anything already in your journal stays there.
+
+### Fixed
+
+- when you copied an old file into a folder you'd already turned on, it could show up years back in your journal.
+- in Hindi and Telugu, when something answered instead of your journal and didn't show a mark, the label under "what answered" could read awkwardly. it now reads naturally.
+- in Telugu, the screen step in setup now shows the whole line about waiting for you to switch on solstone in System Settings. the end could be cut off.
+- in languages other than English, when you bring in older screenshots, the progress count on the screenshots page now shows in your language.
 
 ## [2.0.111] - 2026-12-28
 
