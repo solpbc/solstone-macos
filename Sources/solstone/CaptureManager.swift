@@ -455,6 +455,7 @@ public final class CaptureManager {
         workspaceNotificationCenter: NotificationCenter = NSWorkspace.shared.notificationCenter,
         streamFactory: @escaping CaptureStreamFactory = defaultCaptureStreamFactory,
         recoveryScheduler: @escaping RecoveryScheduler = CaptureLifecycleManager.liveRecoveryScheduler,
+        isScreenLocked: @escaping @MainActor () -> Bool = CaptureLifecycleManager.defaultIsScreenLocked,
         unlockResumeDelay: (@MainActor @Sendable () async throws -> Void)? = nil,
         preResumeSettle: (@MainActor () async -> Void)? = nil,
         transitionTimeoutSeconds: TimeInterval = 30
@@ -482,7 +483,7 @@ public final class CaptureManager {
             shareableContentProvider: shareableContentProvider,
             streamFactory: streamFactory,
             recoveryScheduler: recoveryScheduler,
-            isScreenLocked: CaptureLifecycleManager.defaultIsScreenLocked,
+            isScreenLocked: isScreenLocked,
             pauseForProtectedVideo: pauseForProtectedVideo,
             protectedVideoTitlePatterns: protectedVideoTitlePatterns,
             protectedVideoTimerEnabled: protectedVideoTimerEnabled,

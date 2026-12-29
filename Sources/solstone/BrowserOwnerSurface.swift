@@ -805,7 +805,7 @@ private func ownerHold(_ snapshot: BrowserHostSnapshotValue) -> String? {
     }
 }
 
-private func sessionAuthorizes(_ snapshot: BrowserHostSnapshotValue, now: Date) -> Bool {
+internal func sessionAuthorizes(_ snapshot: BrowserHostSnapshotValue, now: Date) -> Bool {
     let profiles = snapshot.profiles.all
     if profiles.isEmpty { return false }
     return profiles.contains { sessionAuthorizes($0, now: now) }

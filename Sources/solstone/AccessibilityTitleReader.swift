@@ -15,6 +15,70 @@ protocol AccessibilityTitleReading: Sendable {
     func titles(pid: pid_t) -> [CGWindowID: String]
 }
 
+/// Thread-safe, lock-free-IPC cache with start-stamped TTL and monotonic generation guard.
+/// The lock is never held while `probe()` executes, so `invalidate()` returns immediately even
+/// if an IPC probe is hung, and any pre-invalidation probe finishing later cannot repopulate
+/// the cache with stale output.
+final class ExpiringProbeCache<Value: Sendable>: Sendable {
+    private struct State: Sendable {
+        var value: Value?
+        var expiresAt: ContinuousClock.Instant?
+        var generation: UInt64 = 0
+    }
+
+    private let ttl: Duration
+    private let clock: @Sendable () -> ContinuousClock.Instant
+    private let state = OSAllocatedUnfairLock(initialState: State())
+
+    init(
+        ttl: Duration,
+        clock: @escaping @Sendable () -> ContinuousClock.Instant = { ContinuousClock.now }
+    ) {
+        self.ttl = ttl
+        self.clock = clock
+    }
+
+    private enum Lookup {
+        case hit(Value)
+        case miss(UInt64)
+    }
+
+    func read(bypassCache: Bool = false, probe: () -> Value) -> Value {
+        let probeStart = clock()
+        let lookup: Lookup = state.withLock { current in
+            if !bypassCache,
+               let cached = current.value,
+               let expiresAt = current.expiresAt,
+               probeStart < expiresAt {
+                return .hit(cached)
+            }
+            return .miss(current.generation)
+        }
+        switch lookup {
+        case .hit(let cached):
+            return cached
+        case .miss(let startGeneration):
+            let fresh = probe()
+            state.withLock { current in
+                if current.generation == startGeneration {
+                    current.value = fresh
+                    current.expiresAt = probeStart + ttl
+                    current.generation &+= 1
+                }
+            }
+            return fresh
+        }
+    }
+
+    func invalidate() {
+        state.withLock { current in
+            current.value = nil
+            current.expiresAt = nil
+            current.generation &+= 1
+        }
+    }
+}
+
 /// Reads browser window titles through Accessibility, for the opt-in second level of the
 /// private-window setting. It reads one attribute, each window's title, of Safari, Chrome, Edge and
 /// Brave only, and the titles are used for the exclusion decision and nothing else: never logged,
@@ -26,6 +90,11 @@ protocol AccessibilityTitleReading: Sendable {
 /// From macOS 27.3 macOS is also asked about each app by name before it is read. Measured there, that
 /// answer followed each change within two seconds in a running process.
 struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
+    static let browserAccessCache = ExpiringProbeCache<BrowserAccess>(ttl: .seconds(1))
+
+    static func invalidateBrowserAccessCache() {
+        browserAccessCache.invalidate()
+    }
     enum Health: Equatable, Sendable {
         case working
         case notPermitted
@@ -73,7 +142,21 @@ struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
     /// read answers for every app. From 27.3 the owner can allow chosen apps instead, so each browser
     /// on this mac is asked about. That is the same answer `mayRead` gives, so what settings says and
     /// what is read can't disagree.
-    func browserAccess() -> BrowserAccess {
+    func browserAccess(bypassCache: Bool = false) -> BrowserAccess {
+        browserAccess(using: Self.browserAccessCache, bypassCache: bypassCache) {
+            rawBrowserAccess()
+        }
+    }
+
+    internal func browserAccess(
+        using cache: ExpiringProbeCache<BrowserAccess>,
+        bypassCache: Bool = false,
+        probe: () -> BrowserAccess
+    ) -> BrowserAccess {
+        cache.read(bypassCache: bypassCache, probe: probe)
+    }
+
+    internal func rawBrowserAccess() -> BrowserAccess {
         guard #available(macOS 27.3, *) else { return health() == .working ? .every : .none(listed: false) }
         // The plain flag is true once any app is chosen there, even one still set to Ask First.
         return .of(installed: PrivateBrowser.installed, listed: AXIsProcessTrusted(), canRead: canRead)
@@ -112,9 +195,10 @@ struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
     @MainActor
     static func ask(unless isEnough: @escaping @Sendable (BrowserAccess) -> Bool) {
         request()
+        PrivateBrowser.invalidateInstalledCache()
         guard #available(macOS 27.3, *) else { return }
         Task {
-            let enough = await Task.detached { isEnough(AccessibilityTitleReader().browserAccess()) }.value
+            let enough = await Task.detached { isEnough(AccessibilityTitleReader().browserAccess(bypassCache: true)) }.value
             if !enough { openList() }
         }
     }

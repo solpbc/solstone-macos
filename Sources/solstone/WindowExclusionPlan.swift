@@ -25,9 +25,17 @@ public enum PrivateBrowser: String, CaseIterable, Sendable {
     /// is read only from version 162 (`FirefoxEligibility`).
     public static let perPollReadBrowsers: [PrivateBrowser] = [.chrome, .edge, .brave, .firefox]
 
+    static let installedCache = ExpiringProbeCache<[PrivateBrowser]>(ttl: .seconds(60))
+
+    static func invalidateInstalledCache() {
+        installedCache.invalidate()
+    }
+
     /// The browsers on this mac, running or not.
     static var installed: [PrivateBrowser] {
-        allCases.filter { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0.bundleIdentifier) != nil }
+        installedCache.read {
+            allCases.filter { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0.bundleIdentifier) != nil }
+        }
     }
 
     var bundleIdentifier: String {

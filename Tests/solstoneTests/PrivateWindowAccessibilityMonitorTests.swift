@@ -3,6 +3,7 @@
 
 import Foundation
 import Observation
+import os
 import Testing
 import SolstoneCore
 import UpdateKit
@@ -308,6 +309,297 @@ struct PrivateWindowAccessibilityMonitorTests {
         #expect(invalidations.count == 1)
         #expect(monitor.lastReadWorks == false)
         monitor.stop()
+    }
+
+    @Test func parkedReconcileRunsOneSeedReadWithZeroRepeatingTimers() async {
+        let polling = ManualAccessibilityPolling()
+        let reader = AccessibilitySampleReader(true)
+        let monitor = PrivateWindowAccessibilityMonitor(readWorks: { await reader.read() }, scheduler: polling.scheduler)
+
+        monitor.reconcile(privateWindows: false, sites: true, activity: false, livePolling: false, allowInitialSeed: true)
+        #expect(polling.passes.isEmpty)
+        #expect(monitor.sitesEnabled)
+        #expect(!monitor.isLivePolling)
+
+        // Wait for the one-shot seed task to complete on MainActor.
+        for _ in 0..<20 where monitor.lastReadWorks == nil {
+            await Task.yield()
+        }
+        #expect(monitor.lastReadWorks == true)
+        #expect(await reader.count == 1)
+        #expect(polling.passes.isEmpty)
+
+        // Reconciling again while parked with lastAccess already populated triggers zero extra reads.
+        monitor.reconcile(privateWindows: false, sites: true, activity: false, livePolling: false, allowInitialSeed: true)
+        await Task.yield()
+        #expect(await reader.count == 1)
+        #expect(polling.passes.isEmpty)
+        monitor.stop()
+    }
+
+    @Test func parkedWithoutSeedRunsZeroReadsThenSeedsOnceWhenAllowed() async {
+        let polling = ManualAccessibilityPolling()
+        let reader = AccessibilitySampleReader(true)
+        let monitor = PrivateWindowAccessibilityMonitor(readWorks: { await reader.read() }, scheduler: polling.scheduler)
+
+        monitor.reconcile(privateWindows: false, sites: true, activity: false, livePolling: false, allowInitialSeed: false)
+        await Task.yield()
+        #expect(polling.passes.isEmpty)
+        #expect(await reader.count == 0)
+        #expect(monitor.lastReadWorks == nil)
+
+        monitor.reconcile(privateWindows: false, sites: true, activity: false, livePolling: false, allowInitialSeed: true)
+        for _ in 0..<20 where monitor.lastReadWorks == nil {
+            await Task.yield()
+        }
+        #expect(polling.passes.isEmpty)
+        #expect(await reader.count == 1)
+        #expect(monitor.lastReadWorks == true)
+        monitor.stop()
+    }
+
+    @Test func synchronousAllowSeedToggleDoesNotClobberSecondSeedTask() async {
+        let polling = ManualAccessibilityPolling()
+        let reader = GatedAccessibilityReader()
+        let monitor = PrivateWindowAccessibilityMonitor(readWorks: { await reader.read() }, scheduler: polling.scheduler)
+
+        // Synchronous true -> false -> true before seedTask #1 runs on MainActor.
+        monitor.reconcile(privateWindows: false, sites: true, activity: false, livePolling: false, allowInitialSeed: true)
+        monitor.reconcile(privateWindows: false, sites: true, activity: false, livePolling: false, allowInitialSeed: false)
+        monitor.reconcile(privateWindows: false, sites: true, activity: false, livePolling: false, allowInitialSeed: true)
+
+        // seedTask #1 exits early (cancelled/stale seedID) while seedTask #2 suspends inside reader.read().
+        await reader.waitForCount(1)
+        // If seedTask #1's defer had clobbered seedTask = nil, hasSeedTaskForTesting would be false here
+        // and a duplicate reconcile(..., allowInitialSeed: true) or allowInitialSeed: false cancel would fail.
+        #expect(monitor.hasSeedTaskForTesting)
+        #expect(polling.passes.isEmpty)
+
+        // Disabling initial seed while seedTask #2 is tracked cancels it cleanly.
+        monitor.reconcile(privateWindows: false, sites: true, activity: false, livePolling: false, allowInitialSeed: false)
+        #expect(!monitor.hasSeedTaskForTesting)
+
+        await reader.finish(true)
+        await Task.yield()
+        #expect(await reader.count == 1)
+        #expect(monitor.lastReadWorks == true)
+        monitor.stop()
+    }
+
+    @Test func parkedObsoleteReadDrainStillRunsDeferredSeedRead() async {
+        let polling = ManualAccessibilityPolling()
+        let reader = GatedAccessibilityReader()
+        let monitor = PrivateWindowAccessibilityMonitor(readWorks: { await reader.read() }, scheduler: polling.scheduler)
+
+        monitor.reconcile(privateWindows: true, sites: true, activity: false, livePolling: true, allowInitialSeed: true)
+        let first = Task { await polling.passes[0]() }
+        await reader.waitForCount(1)
+
+        // Make the in-flight read obsolete (prepareForOwnerEnable bumps readGeneration & clears lastAccess)
+        // and immediately park while still reading.
+        monitor.prepareForOwnerEnable()
+        monitor.reconcile(privateWindows: false, sites: true, activity: false, livePolling: false, allowInitialSeed: true)
+        #expect(polling.cancelled == [0])
+
+        // Finishing the obsolete read must drain into one fresh parked seed read so lastAccess is not stranded nil.
+        await reader.finish(false)
+        await reader.waitForCount(2)
+        await reader.finish(true)
+        await first.value
+        #expect(monitor.lastReadWorks == true)
+        #expect(await reader.count == 2)
+        #expect(polling.passes.count == 1)
+        monitor.stop()
+    }
+
+    @Test(arguments: [false, true])
+    func liveToParkedWithInFlightReadPopulatesLastAccessWithZeroExtraReads(hadPriorAccess: Bool) async {
+        let polling = ManualAccessibilityPolling()
+        let reader = GatedAccessibilityReader()
+        let monitor = PrivateWindowAccessibilityMonitor(readWorks: { await reader.read() }, scheduler: polling.scheduler)
+
+        monitor.reconcile(privateWindows: true, sites: true, activity: false, livePolling: true, allowInitialSeed: true)
+        if hadPriorAccess {
+            let warm = Task { await polling.passes[0]() }
+            await reader.waitForCount(1)
+            await reader.finish(false)
+            await warm.value
+            #expect(monitor.lastReadWorks == false)
+        }
+
+        let targetCount = hadPriorAccess ? 2 : 1
+        let inflight = Task { await polling.passes[0]() }
+        await reader.waitForCount(targetCount)
+
+        // Park while live read is suspended in flight.
+        monitor.reconcile(privateWindows: true, sites: true, activity: false, livePolling: false, allowInitialSeed: true)
+        #expect(polling.cancelled == [0])
+
+        // Queued callback from cancelled arm must be a no-op.
+        await polling.passes[0]()
+        #expect(await reader.count == targetCount)
+
+        // Completing the in-flight read populates lastAccess with zero extra reads.
+        await reader.finish(true)
+        await inflight.value
+        await Task.yield()
+        #expect(await reader.count == targetCount)
+        #expect(monitor.lastReadWorks == true)
+        #expect(monitor.hasWorkedSinceAsking == true)
+        #expect(monitor.sitesEnabled == true)
+
+        // Transitioning back to live polling arms a fresh generation.
+        monitor.reconcile(privateWindows: true, sites: true, activity: false, livePolling: true, allowInitialSeed: true)
+        #expect(polling.passes.count == 2)
+        monitor.stop()
+    }
+
+    @Test func parkedToLiveDuringSeedReadKeepsPeakOneAndRunsFreshLiveRead() async {
+        let polling = ManualAccessibilityPolling()
+        let reader = GatedAccessibilityReader()
+        let monitor = PrivateWindowAccessibilityMonitor(readWorks: { await reader.read() }, scheduler: polling.scheduler)
+
+        monitor.reconcile(privateWindows: false, sites: true, activity: false, livePolling: false, allowInitialSeed: true)
+        await reader.waitForCount(1)
+
+        // Wake to live polling while seed read is in flight.
+        monitor.reconcile(privateWindows: false, sites: true, activity: false, livePolling: true, allowInitialSeed: true)
+        #expect(polling.passes.count == 1)
+        await polling.passes[0]() // Overlapping arm callback must not start concurrent read.
+        #expect(await reader.count == 1)
+
+        // Seed finishes; pending live refresh drains into a fresh second read without overlap.
+        await reader.finish(false)
+        await reader.waitForCount(2)
+        #expect(await reader.peak == 1)
+        await reader.finish(true)
+        for _ in 0..<20 where monitor.lastReadWorks != true {
+            await Task.yield()
+        }
+        #expect(monitor.lastReadWorks == true)
+        #expect(await reader.count == 2)
+        monitor.stop()
+    }
+
+    @Test func stopDiscardsInFlightSeedRead() async {
+        let polling = ManualAccessibilityPolling()
+        let reader = GatedAccessibilityReader()
+        let monitor = PrivateWindowAccessibilityMonitor(readWorks: { await reader.read() }, scheduler: polling.scheduler)
+
+        monitor.reconcile(privateWindows: false, sites: true, activity: false, livePolling: false, allowInitialSeed: true)
+        await reader.waitForCount(1)
+        monitor.stop()
+        await reader.finish(true)
+        #expect(await reader.count == 1)
+        await Task.yield()
+        #expect(monitor.lastAccess == nil)
+    }
+
+    @Test func expiringProbeCacheRespectsStartStampedTTLAndBypasses() {
+        let nowBox = OSAllocatedUnfairLock(initialState: ContinuousClock.now)
+        let cache = ExpiringProbeCache<BrowserAccess>(
+            ttl: .seconds(1),
+            clock: { nowBox.withLock { $0 } }
+        )
+        let calls = LockedCounter()
+        let first = cache.read {
+            calls.increment()
+            // Simulate 400ms IPC latency advancing clock before probe returns.
+            nowBox.withLock { $0 = $0.advanced(by: .milliseconds(400)) }
+            return .every
+        }
+        #expect(first == .every)
+        #expect(calls.count == 1)
+
+        // At probeStart + 900ms (still < probeStart + 1000ms): cache hit.
+        nowBox.withLock { $0 = $0.advanced(by: .milliseconds(500)) }
+        let cached = cache.read {
+            calls.increment()
+            return .none(listed: false)
+        }
+        #expect(cached == .every)
+        #expect(calls.count == 1)
+
+        // At probeStart + 1050ms (past start-stamped 1000ms TTL, even though < completion + 1000ms): miss.
+        nowBox.withLock { $0 = $0.advanced(by: .milliseconds(150)) }
+        let refreshed = cache.read {
+            calls.increment()
+            return .some(missing: [.edge])
+        }
+        #expect(refreshed == .some(missing: [.edge]))
+        #expect(calls.count == 2)
+
+        // bypassCache: true forces a fresh probe inside TTL.
+        let bypassed = cache.read(bypassCache: true) {
+            calls.increment()
+            return .none(listed: true)
+        }
+        #expect(bypassed == .none(listed: true))
+        #expect(calls.count == 3)
+    }
+
+    @Test func expiringProbeCacheInvalidateIsLockFreeAndBlocksStaleWriteBack() {
+        let nowBox = OSAllocatedUnfairLock(initialState: ContinuousClock.now)
+        let cache = ExpiringProbeCache<BrowserAccess>(
+            ttl: .seconds(60),
+            clock: { nowBox.withLock { $0 } }
+        )
+        let entered = DispatchSemaphore(value: 0)
+        let release = DispatchSemaphore(value: 0)
+        let finished = DispatchSemaphore(value: 0)
+        let probe1Result = OSAllocatedUnfairLock<BrowserAccess?>(initialState: nil)
+
+        DispatchQueue.global(qos: .userInitiated).async {
+            let value = cache.read {
+                entered.signal()
+                _ = release.wait(timeout: .now() + .seconds(5))
+                return .none(listed: false)
+            }
+            probe1Result.withLock { $0 = value }
+            finished.signal()
+        }
+
+        // Wait for probe #1 to block inside IPC (outside the lock).
+        #expect(entered.wait(timeout: .now() + .seconds(5)) == .success)
+
+        // invalidate() must return immediately without blocking on probe #1.
+        cache.invalidate()
+
+        // Release probe #1; its pre-invalidation result must NOT populate the cache.
+        release.signal()
+        #expect(finished.wait(timeout: .now() + .seconds(5)) == .success)
+        #expect(probe1Result.withLock { $0 } == .none(listed: false))
+
+        let calls = LockedCounter()
+        let fresh = cache.read {
+            calls.increment()
+            return .every
+        }
+        #expect(fresh == .every)
+        #expect(calls.count == 1)
+    }
+
+    @Test func siteSamplerDefaultProbeBypassesCacheUnlikeDefaultCachedRead() {
+        let nowBox = OSAllocatedUnfairLock(initialState: ContinuousClock.now)
+        let cache = ExpiringProbeCache<BrowserAccess>(
+            ttl: .seconds(1),
+            clock: { nowBox.withLock { $0 } }
+        )
+        let calls = LockedCounter()
+        let reader = AccessibilityTitleReader()
+
+        // Negative twin: bypassCache == false collapses two back-to-back calls within TTL into 1 probe.
+        _ = reader.browserAccess(using: cache, bypassCache: false) { calls.increment(); return .none(listed: false) }
+        _ = reader.browserAccess(using: cache, bypassCache: false) { calls.increment(); return .every }
+        #expect(calls.count == 1)
+
+        // Positive: AccessibilityProbe.defaultAccess passes bypassCache: true so two back-to-back calls invoke probe twice.
+        let probeCalls = LockedCounter()
+        let first = AccessibilityProbe.defaultAccess(using: cache) { probeCalls.increment(); return .none(listed: false) }
+        let second = AccessibilityProbe.defaultAccess(using: cache) { probeCalls.increment(); return .every }
+        #expect(first == .none(listed: false))
+        #expect(second == .every)
+        #expect(probeCalls.count == 2)
     }
 }
 

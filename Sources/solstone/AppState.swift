@@ -695,16 +695,79 @@ public final class AppState {
         NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
     }
 
-    private func reconcilePrivateWindowAccessibility() {
+    internal var browserSessionNowProvider: @MainActor () -> Date = Date.init
+    internal var invalidateAccessibilityCaches: @MainActor () -> Void = {
+        PrivateBrowser.invalidateInstalledCache()
+        AccessibilityTitleReader.invalidateBrowserAccessCache()
+    }
+    @ObservationIgnored private var lastAuthorizedBrowserExtensionSession = false
+
+    internal var needsLiveAccessibilityPolling: Bool {
+        guard !isSnapshot, !isTerminating, !capture.captureManager.lifecycleManager.isAway else { return false }
+        if openSceneIds.contains(.settings) { return true }
+        if privateWindowAccessibilityEnabled && (config.isScreenCaptureEnabled || config.isActivityEnabled) {
+            return true
+        }
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+        if sessionAuthorizes(browserHostSnapshot.value, now: browserSessionNowProvider()) {
+            return true
+        }
+#endif
+        return false
+    }
+
+    internal func reconcilePrivateWindowAccessibility() {
         guard !isSnapshot else { return }
-        privateWindowAccessibilityMonitor.setInterests(
+        privateWindowAccessibilityMonitor.reconcile(
             privateWindows: privateWindowAccessibilityEnabled,
             // Always: leaving a website out is offered only while Accessibility works, so the
             // app has to know before the first site is added, in Settings or from an extension.
             sites: true,
-            activity: config.activityAccessibilityEnabled
+            activity: config.activityAccessibilityEnabled,
+            livePolling: needsLiveAccessibilityPolling,
+            allowInitialSeed: !isTerminating && !capture.captureManager.lifecycleManager.isAway
         )
     }
+
+    private func configureAccessibilityPollingObservers() {
+        guard !isSnapshot else { return }
+        let lifecycle = capture.captureManager.lifecycleManager
+        let previousEligibility = lifecycle.onIntakeEligibilityChanged
+        lifecycle.onIntakeEligibilityChanged = { [weak self] in
+            previousEligibility?()
+            self?.reconcilePrivateWindowAccessibility()
+        }
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+        lastAuthorizedBrowserExtensionSession = sessionAuthorizes(
+            browserHostSnapshot.value,
+            now: browserSessionNowProvider()
+        )
+        observeBrowserExtensionAccessibilityPolling()
+#endif
+    }
+
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+    private func observeBrowserExtensionAccessibilityPolling() {
+        withObservationTracking {
+            _ = browserHostSnapshot.value
+        } onChange: { [weak self] in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                let authorized = sessionAuthorizes(
+                    self.browserHostSnapshot.value,
+                    now: self.browserSessionNowProvider()
+                )
+                if authorized != self.lastAuthorizedBrowserExtensionSession {
+                    self.lastAuthorizedBrowserExtensionSession = authorized
+                    if !self.isTerminating {
+                        self.reconcilePrivateWindowAccessibility()
+                    }
+                }
+                self.observeBrowserExtensionAccessibilityPolling()
+            }
+        }
+    }
+#endif
 
     /// The owner has this on in solstone and macOS has it off. Judged by a read, because
     /// `AXIsProcessTrusted()` stays stale in a running process.
@@ -978,7 +1041,10 @@ public final class AppState {
             if oldValue.contains(.journal) && !openSceneIds.contains(.journal) { journalPage.close() }
             if oldValue.contains(.settings) && !openSceneIds.contains(.settings) {
                 clearLatestFrame()
+                reconcilePrivateWindowAccessibility()
             } else if !oldValue.contains(.settings) && openSceneIds.contains(.settings) {
+                invalidateAccessibilityCaches()
+                reconcilePrivateWindowAccessibility()
                 nudgeSessionWorker(refreshStatus: true)
             }
         }
@@ -989,9 +1055,12 @@ public final class AppState {
     public internal(set) var isTerminating: Bool = false {
         didSet {
             if isTerminating { setupModel.stopSupportingTasks() }
+            if isTerminating != oldValue {
+                reconcilePrivateWindowAccessibility()
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-            if isTerminating != oldValue { browserRepairValidity.invalidate() }
+                browserRepairValidity.invalidate()
 #endif
+            }
         }
     }
     private var activationPolicyWorkItem: DispatchWorkItem?
@@ -3477,6 +3546,7 @@ public final class AppState {
         uploadCoordinator.updatePairedIngestIdentity(currentPairedIngestIdentity())
         uploadCoordinator.refreshLastSuccessfulJournalContact()
         uploadCoordinator.refreshLastJournalDelivery()
+        configureAccessibilityPollingObservers()
         reconcilePrivateWindowAccessibility()
     }
 
@@ -3774,7 +3844,7 @@ public final class AppState {
         )
         self.setupModel = setupModel
         if let supportingIdentityResolver { self.supportingIdentityResolver = supportingIdentityResolver }
-        let captureManager = CaptureManager(storageManager: storageManager)
+        let captureManager = CaptureManager(storageManager: storageManager, isScreenLocked: { false })
         captureManager.accessibilityProbe = probe
         captureManager.isSnapshot = isSnapshot
         captureManager.onSiteSafariCaution = { [weak captureTarget] caution in
@@ -3907,6 +3977,7 @@ public final class AppState {
         fingerprintTarget.state = self
         setupModel.attach(self)
         configureScreenPreviewInvalidation()
+        configureAccessibilityPollingObservers()
         uploadCoordinator.refreshLastSuccessfulJournalContact()
         uploadCoordinator.refreshLastJournalDelivery()
         wireNoticeController()

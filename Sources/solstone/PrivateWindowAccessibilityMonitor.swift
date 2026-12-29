@@ -13,6 +13,7 @@ final class PrivateWindowAccessibilityMonitor {
     private(set) var isEnabled = false
     private(set) var sitesEnabled = false
     private(set) var activityEnabled = false
+    private(set) var isLivePolling = true
     private(set) var lastAccess: BrowserAccess?
     var lastReadWorks: Bool? { lastAccess?.readsAny }
     private(set) var askedThisSession = false
@@ -21,9 +22,16 @@ final class PrivateWindowAccessibilityMonitor {
     @ObservationIgnored private let readAccess: ReadAccess
     @ObservationIgnored private let scheduler: PermissionPollScheduler
     @ObservationIgnored private var cancelPolling: PermissionPollScheduler.Cancellation?
-    @ObservationIgnored private var generation: UInt64 = 0
+    @ObservationIgnored private var seedTask: Task<Void, Never>?
+    @ObservationIgnored private var readGeneration: UInt64 = 0
+    @ObservationIgnored private var pollingGeneration: UInt64 = 0
+    @ObservationIgnored private var seedTaskID: UInt64 = 0
+    @ObservationIgnored private var pendingLiveRefreshAfterDrain = false
+    @ObservationIgnored private var pendingSeedAfterDrain = false
     @ObservationIgnored private var isReading = false
     @ObservationIgnored private var isStopped = false
+
+    internal var hasSeedTaskForTesting: Bool { seedTask != nil }
 
     init(
         readAccess: @escaping ReadAccess = {
@@ -56,58 +64,171 @@ final class PrivateWindowAccessibilityMonitor {
         askedThisSession = true
         hasWorkedSinceAsking = false
         lastAccess = nil
+        readGeneration &+= 1
+        if isReading && isLivePolling {
+            pendingLiveRefreshAfterDrain = true
+        }
     }
 
     func setInterests(privateWindows: Bool, sites: Bool, activity: Bool = false) {
+        reconcile(
+            privateWindows: privateWindows,
+            sites: sites,
+            activity: activity,
+            livePolling: isLivePolling,
+            allowInitialSeed: true
+        )
+    }
+
+    /// Atomically updates Accessibility interests and whether continuous 2 s polling is needed.
+    /// When parked (`livePolling == false`) with active interests, cancels the repeating timer
+    /// while preserving `lastAccess` and running at most one initial seed read when `lastAccess == nil`
+    /// and `allowInitialSeed == true`.
+    func reconcile(
+        privateWindows: Bool,
+        sites: Bool,
+        activity: Bool = false,
+        livePolling: Bool = true,
+        allowInitialSeed: Bool = true
+    ) {
         guard !isStopped else { return }
-        guard privateWindows != isEnabled || sites != sitesEnabled || activity != activityEnabled else { return }
         let wasActive = isReadNeeded
         let isActive = privateWindows || sites || activity
+
         isEnabled = privateWindows
         sitesEnabled = sites
         activityEnabled = activity
+        isLivePolling = livePolling
 
-        if wasActive && !isActive {
-            generation &+= 1
+        if !isActive {
+            readGeneration &+= 1
+            pollingGeneration &+= 1
+            seedTaskID &+= 1
+            pendingLiveRefreshAfterDrain = false
+            pendingSeedAfterDrain = false
             lastAccess = nil
             cancelPolling?()
             cancelPolling = nil
-        } else if !wasActive && isActive {
-            generation &+= 1
-            lastAccess = nil
+            seedTask?.cancel()
+            seedTask = nil
+            return
+        }
+
+        if livePolling {
+            pendingSeedAfterDrain = false
+            if seedTask != nil {
+                seedTaskID &+= 1
+                seedTask?.cancel()
+                seedTask = nil
+            }
+            if !wasActive {
+                readGeneration &+= 1
+                lastAccess = nil
+            }
+            if cancelPolling == nil {
+                pollingGeneration &+= 1
+                if isReading {
+                    pendingLiveRefreshAfterDrain = true
+                }
+                let armPollingGeneration = pollingGeneration
+                cancelPolling = scheduler.armPolling { [weak self] in
+                    await self?.readIfNeeded(pollingGeneration: armPollingGeneration)
+                }
+            }
+            return
+        }
+
+        // Active interests, parked (no repeating timer).
+        if cancelPolling != nil {
+            pollingGeneration &+= 1
             cancelPolling?()
             cancelPolling = nil
-            let armGeneration = generation
-            cancelPolling = scheduler.armPolling { [weak self] in
-                await self?.readIfNeeded(generation: armGeneration)
+        }
+        pendingLiveRefreshAfterDrain = false
+
+        if !allowInitialSeed {
+            pendingSeedAfterDrain = false
+            if seedTask != nil {
+                seedTaskID &+= 1
+                seedTask?.cancel()
+                seedTask = nil
+            }
+            return
+        }
+
+        if lastAccess == nil {
+            if isReading {
+                pendingSeedAfterDrain = true
+            } else if seedTask == nil {
+                pendingSeedAfterDrain = false
+                seedTaskID &+= 1
+                let mySeedID = seedTaskID
+                let expectedReadGen = readGeneration
+                seedTask = Task { @MainActor [weak self] in
+                    await self?.runSeedRead(seedID: mySeedID, expectedReadGeneration: expectedReadGen)
+                }
             }
         }
     }
 
     func stop() {
-        setInterests(privateWindows: false, sites: false)
+        reconcile(privateWindows: false, sites: false, activity: false, livePolling: false, allowInitialSeed: false)
         isStopped = true
     }
 
-    private func readIfNeeded(generation readGeneration: UInt64) async {
-        guard !isStopped, isReadNeeded, generation == readGeneration, !isReading else { return }
+    private func runSeedRead(seedID: UInt64, expectedReadGeneration: UInt64) async {
+        defer {
+            if seedTaskID == seedID {
+                seedTask = nil
+            }
+        }
+        guard !isStopped, isReadNeeded, !isLivePolling, seedTaskID == seedID, !isReading else { return }
+        await performRead(expectedReadGeneration: expectedReadGeneration)
+    }
+
+    private func readIfNeeded(pollingGeneration armGeneration: UInt64) async {
+        guard !isStopped, isReadNeeded, isLivePolling, pollingGeneration == armGeneration, !isReading else { return }
+        await performRead(expectedReadGeneration: readGeneration)
+    }
+
+    private func performRead(expectedReadGeneration: UInt64) async {
+        guard !isStopped, isReadNeeded, readGeneration == expectedReadGeneration, !isReading else { return }
         isReading = true
         let access = await readAccess()
         isReading = false
 
         guard !isStopped, isReadNeeded else { return }
-        guard generation == readGeneration else {
+        guard readGeneration == expectedReadGeneration else {
             // A cancelled arm cannot start a read. Once an obsolete read drains, however,
-            // the enabled generation needs its own immediate read, without waiting for a tick.
-            await readIfNeeded(generation: generation)
+            // an active live generation (or a parked monitor still owed its initial seed)
+            // runs one fresh read without waiting for a tick.
+            if isLivePolling {
+                pendingLiveRefreshAfterDrain = false
+                pendingSeedAfterDrain = false
+                await performRead(expectedReadGeneration: readGeneration)
+            } else if pendingSeedAfterDrain && lastAccess == nil {
+                pendingSeedAfterDrain = false
+                await performRead(expectedReadGeneration: readGeneration)
+            }
             return
         }
+        pendingSeedAfterDrain = false
         if access.coversPrivateWindows && !hasWorkedSinceAsking { hasWorkedSinceAsking = true }
         if lastAccess != access { lastAccess = access }
+
+        if pendingLiveRefreshAfterDrain {
+            pendingLiveRefreshAfterDrain = false
+            if isLivePolling {
+                await performRead(expectedReadGeneration: readGeneration)
+            }
+        }
     }
 
     deinit {
-        MainActor.assumeIsolated { cancelPolling?() }
+        MainActor.assumeIsolated {
+            cancelPolling?()
+            seedTask?.cancel()
+        }
     }
 }
 

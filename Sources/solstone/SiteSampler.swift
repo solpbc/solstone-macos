@@ -285,9 +285,17 @@ struct AccessibilityProbe: Sendable {
     let access: @Sendable () -> BrowserAccess
     let prompt: @MainActor @Sendable () -> Void
 
+    static func defaultAccess(
+        using cache: ExpiringProbeCache<BrowserAccess> = AccessibilityTitleReader.browserAccessCache,
+        probe: @escaping @Sendable () -> BrowserAccess = { AccessibilityTitleReader().rawBrowserAccess() }
+    ) -> BrowserAccess {
+        // Two consecutive probes confirm suspension/unallowed browsers, so SiteSampler always reads fresh.
+        AccessibilityTitleReader().browserAccess(using: cache, bypassCache: true, probe: probe)
+    }
+
     init(
         access: @escaping @Sendable () -> BrowserAccess = {
-            AccessibilityTitleReader().browserAccess()
+            Self.defaultAccess()
         },
         prompt: @escaping @MainActor @Sendable () -> Void = {
             // macOS lists an app in that pane only after it has asked.

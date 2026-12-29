@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - when the settings or setup window is open at night, the night-sky background now uses less CPU when it updates each minute.
+- the solstone app no longer keeps checking browser access in System Settings while its settings window is closed, the solstone extension isn't connected, and no feature that needs it is on.
 
 ## [2.0.112] - 2026-12-29
 

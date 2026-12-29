@@ -145,6 +145,7 @@ struct SiteExclusionConfigTests {
             scheduler: polling.scheduler
         )
         state.privateWindowAccessibilityMonitor = monitor
+        state.openSceneIds.insert(.settings)
         state.updateConfig(config)
 
         #expect(polling.passes.count == 1)
@@ -220,6 +221,7 @@ struct SiteExclusionConfigTests {
             scheduler: polling.scheduler
         )
         state.privateWindowAccessibilityMonitor = monitor
+        state.openSceneIds.insert(.settings)
         state.updateConfig(config)
 
         #expect(polling.passes.count == 1)
@@ -311,4 +313,227 @@ struct SiteExclusionConfigTests {
         #expect(trackingFired.withLock { $0 } == true)
         #expect(state.siteSafariCaution == true)
     }
+
+    @Test func defaultConfigParksMonitorWithZeroRepeatingTimersAndPreservesSitesEnabled() async {
+        let loginService = FakeLoginItemService(watchdogStatus: .notRegistered, mainAppStatus: .notFound)
+        let state = AppState.forLoginItemTest(config: AppConfig(), loginService: loginService)
+
+        let polling = ManualAccessibilityPolling()
+        let reader = AccessibilitySampleReader(true)
+        let monitor = PrivateWindowAccessibilityMonitor(
+            readWorks: { await reader.read() },
+            scheduler: polling.scheduler
+        )
+        state.privateWindowAccessibilityMonitor = monitor
+        state.reconcilePrivateWindowAccessibility()
+
+        #expect(state.config.isActivityEnabled == true)
+        #expect(state.config.activityAccessibilityEnabled == true)
+        #expect(!state.privateWindowAccessibilityEnabled)
+        #expect(!state.needsLiveAccessibilityPolling)
+        #expect(monitor.sitesEnabled)
+        #expect(polling.passes.isEmpty)
+
+        // Turning Screen Capture off (leaving default isActivityEnabled == true) stays parked.
+        var allOff = state.config
+        allOff.isScreenCaptureEnabled = false
+        allOff.isMicrophoneCaptureEnabled = false
+        state.updateConfig(allOff)
+        #expect(state.config.isActivityEnabled == true)
+        #expect(!state.config.isActivitySourceOn)
+        #expect(!state.needsLiveAccessibilityPolling)
+        #expect(polling.passes.isEmpty)
+
+        for _ in 0..<20 where monitor.lastReadWorks == nil {
+            await Task.yield()
+        }
+        #expect(await reader.count == 1)
+        #expect(monitor.lastReadWorks == true)
+        monitor.stop()
+    }
+
+    @Test func settingsOpenInvalidatesCachesAndTogglesLivePollingUnlikeJournalWindow() {
+        let loginService = FakeLoginItemService(watchdogStatus: .notRegistered, mainAppStatus: .notFound)
+        let state = AppState.forLoginItemTest(config: AppConfig(), loginService: loginService)
+
+        let polling = ManualAccessibilityPolling()
+        let monitor = PrivateWindowAccessibilityMonitor(readWorks: { true }, scheduler: polling.scheduler)
+        state.privateWindowAccessibilityMonitor = monitor
+
+        var invalidations = 0
+        var invalidationBeforeArm = false
+        state.invalidateAccessibilityCaches = {
+            invalidations += 1
+            invalidationBeforeArm = polling.passes.isEmpty
+        }
+
+        // Negative twin: opening Journal window neither invalidates caches nor arms polling.
+        state.openSceneIds.insert(.journal)
+        #expect(invalidations == 0)
+        #expect(polling.passes.isEmpty)
+        state.openSceneIds.remove(.journal)
+
+        // Opening Settings invalidates caches before arming polling.
+        state.openSceneIds.insert(.settings)
+        #expect(invalidations == 1)
+        #expect(invalidationBeforeArm)
+        #expect(state.needsLiveAccessibilityPolling)
+        #expect(polling.passes.count == 1)
+
+        // Closing Settings cancels polling.
+        state.openSceneIds.remove(.settings)
+        #expect(!state.needsLiveAccessibilityPolling)
+        #expect(polling.cancelled == [0])
+        monitor.stop()
+    }
+
+    @Test func privateWindowAttentionConditionAndTerminationAndAwayControlLivePolling() async {
+        let loginService = FakeLoginItemService(watchdogStatus: .notRegistered, mainAppStatus: .notFound)
+        let state = AppState.forLoginItemTest(config: AppConfig(), loginService: loginService)
+
+        let polling = ManualAccessibilityPolling()
+        let reader = AccessibilitySampleReader(false)
+        let monitor = PrivateWindowAccessibilityMonitor(readWorks: { await reader.read() }, scheduler: polling.scheduler)
+        state.privateWindowAccessibilityMonitor = monitor
+
+        // Enabling privateWindowAccessibilityEnabled under effectivePrivateWindowsNeedAttention arms polling.
+        var config = state.config
+        config.excludePrivateBrowsing = true
+        config.excludePrivateBrowsingAccessibility = true
+        state.updateConfig(config)
+        #expect(state.needsLiveAccessibilityPolling)
+        #expect(polling.passes.count == 1)
+
+        // Screen lock (away) parks active polling AND launches zero seed reads even with Settings open.
+        state.openSceneIds.insert(.settings)
+        await state.capture.captureManager.lifecycleManager.handleScreenLocked()
+        #expect(!state.needsLiveAccessibilityPolling)
+        #expect(polling.cancelled == [0])
+        #expect(!monitor.hasSeedTaskForTesting)
+        await Task.yield()
+        #expect(await reader.count == 0)
+
+        // Unlock restores polling when a consumer is present.
+        await state.capture.captureManager.lifecycleManager.handleScreenUnlocked()
+        #expect(state.needsLiveAccessibilityPolling)
+        #expect(polling.passes.count == 2)
+
+        // Termination parks active polling immediately AND launches zero shutdown seed reads.
+        state.isTerminating = true
+        await Task.yield()
+        #expect(!state.needsLiveAccessibilityPolling)
+        #expect(polling.cancelled == [0, 1])
+        #expect(await reader.count == 0)
+
+        // Turning excludePrivateBrowsingAccessibility off cancels polling when Settings is closed.
+        state.isTerminating = false
+        state.openSceneIds.remove(.settings)
+        #expect(polling.passes.count == 3)
+        config.excludePrivateBrowsingAccessibility = false
+        state.updateConfig(config)
+        #expect(!state.needsLiveAccessibilityPolling)
+        #expect(polling.cancelled == [0, 1, 2])
+
+        // Turning excludePrivateBrowsing (outer switch) off also cancels polling.
+        config.excludePrivateBrowsingAccessibility = true
+        state.updateConfig(config)
+        #expect(polling.passes.count == 4)
+        config.excludePrivateBrowsing = false
+        state.updateConfig(config)
+        #expect(!state.needsLiveAccessibilityPolling)
+        #expect(polling.cancelled == [0, 1, 2, 3])
+
+        // Turning both screen capture and desktop activity off cancels polling even while privateWindowAccessibilityEnabled == true.
+        config.excludePrivateBrowsing = true
+        state.updateConfig(config)
+        #expect(polling.passes.count == 5)
+        config.isScreenCaptureEnabled = false
+        config.isActivityEnabled = false
+        state.updateConfig(config)
+        #expect(!state.needsLiveAccessibilityPolling)
+        #expect(polling.cancelled == [0, 1, 2, 3, 4])
+        monitor.stop()
+    }
+
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+    @Test func authorizedBrowserExtensionSessionControlsLivePollingWithoutStartBrowserIntake() async {
+        let loginService = FakeLoginItemService(watchdogStatus: .notRegistered, mainAppStatus: .notFound)
+        let state = AppState.forLoginItemTest(config: AppConfig(), loginService: loginService)
+        let fixedNow = Date(timeIntervalSince1970: 1_750_000_000)
+        state.browserSessionNowProvider = { fixedNow }
+
+        let polling = ManualAccessibilityPolling()
+        let monitor = PrivateWindowAccessibilityMonitor(readWorks: { true }, scheduler: polling.scheduler)
+        state.privateWindowAccessibilityMonitor = monitor
+        state.reconcilePrivateWindowAccessibility()
+        #expect(polling.passes.isEmpty)
+
+        // Expired lease does NOT arm polling.
+        let expiredProfile = BrowserHostProfile(
+            lastSeen: fixedNow.addingTimeInterval(-120),
+            handshake: .compatible,
+            byeReason: nil,
+            leaseExpiry: fixedNow.addingTimeInterval(-1)
+        )
+        state.browserHostSnapshot.publish(BrowserHostSnapshotValue(
+            profiles: BrowserHostProfileGroup(safari: [expiredProfile])
+        ))
+        for _ in 0..<5 { await Task.yield() }
+        #expect(!state.needsLiveAccessibilityPolling)
+        #expect(polling.passes.isEmpty)
+
+        // Profile with byeReason != nil does NOT arm polling.
+        let byeProfile = BrowserHostProfile(
+            lastSeen: fixedNow.addingTimeInterval(-10),
+            handshake: .compatible,
+            byeReason: "replaced",
+            leaseExpiry: fixedNow.addingTimeInterval(60)
+        )
+        state.browserHostSnapshot.publish(BrowserHostSnapshotValue(
+            profiles: BrowserHostProfileGroup(safari: [byeProfile])
+        ))
+        for _ in 0..<5 { await Task.yield() }
+        #expect(!state.needsLiveAccessibilityPolling)
+        #expect(polling.passes.isEmpty)
+
+        // Live compatible authorized profile arms polling.
+        let liveProfile = BrowserHostProfile(
+            lastSeen: fixedNow.addingTimeInterval(-5),
+            handshake: .compatible,
+            byeReason: nil,
+            leaseExpiry: fixedNow.addingTimeInterval(60)
+        )
+        state.browserHostSnapshot.publish(BrowserHostSnapshotValue(
+            profiles: BrowserHostProfileGroup(safari: [liveProfile])
+        ))
+        for _ in 0..<10 where polling.passes.isEmpty { await Task.yield() }
+        #expect(state.needsLiveAccessibilityPolling)
+        #expect(polling.passes.count == 1)
+
+        // Disconnecting cancels polling.
+        state.browserHostSnapshot.publish(BrowserHostSnapshotValue(profiles: BrowserHostProfileGroup()))
+        for _ in 0..<10 where polling.cancelled.isEmpty { await Task.yield() }
+        #expect(!state.needsLiveAccessibilityPolling)
+        #expect(polling.cancelled == [0])
+
+        // Failed updater recovery: publishing while isTerminating == true must NOT permanently kill observation.
+        state.isTerminating = true
+        state.browserHostSnapshot.publish(BrowserHostSnapshotValue(
+            profiles: BrowserHostProfileGroup(safari: [liveProfile])
+        ))
+        for _ in 0..<5 { await Task.yield() }
+        #expect(polling.passes.count == 1) // still parked while terminating
+
+        state.browserHostSnapshot.publish(BrowserHostSnapshotValue(profiles: BrowserHostProfileGroup()))
+        for _ in 0..<5 { await Task.yield() }
+        state.isTerminating = false
+        state.browserHostSnapshot.publish(BrowserHostSnapshotValue(
+            profiles: BrowserHostProfileGroup(safari: [liveProfile])
+        ))
+        for _ in 0..<10 where polling.passes.count < 2 { await Task.yield() }
+        #expect(state.needsLiveAccessibilityPolling)
+        #expect(polling.passes.count == 2)
+        monitor.stop()
+    }
+#endif
 }
