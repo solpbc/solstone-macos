@@ -22,16 +22,15 @@ struct AppStateTerminationDrainTests {
         ])
     }
 
-    @Test func updateDrainRunsAfterJournalStop() async {
+    @Test func updateDrainKeepsTheCallbackWhileWaiting() async {
         let recorder = TerminationDrainRecorder()
         let state = AppState.forSnapshot(config: AppConfig(serviceMode: .bundled))
         state.terminationDrainer = MainActorHoppingTerminationDrainer(recorder: recorder)
 
-        await state.performUpdatePreparation()
+        await state.appQuitCoordinator.prepareForUpdaterInstall()
 
         let events = await recorder.events()
         #expect(events == [
-            "drain:clear",
             "drain:wait:start",
             "drain:mainActorHop",
             "drain:wait:end"

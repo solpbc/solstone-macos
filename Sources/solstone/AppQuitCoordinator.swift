@@ -141,12 +141,14 @@ final class AppQuitCoordinator {
         await task.value
     }
 
+    var isUpdaterInstall: Bool { committedIntent?.reason == .updaterInstall }
+
     var canRecoverUpdaterInstall: Bool {
-        isPrepared && committedIntent?.reason == .updaterInstall && !finalActionPerformed
+        isPrepared && isUpdaterInstall && !finalActionPerformed
     }
 
     func resetAfterFailedUpdaterInstall() {
-        if committedIntent?.reason == .updaterInstall {
+        if isUpdaterInstall {
             recorder.enqueue(.terminationUpdaterInstallRecovered)
             logAdapter.terminationUpdaterInstallRecovered()
         }

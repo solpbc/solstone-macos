@@ -1442,24 +1442,35 @@ public final class AppState {
         _ = await (obsidian, screenshots, folders)
     }
 
+    // The last recording can finish while the installer is preparing to quit, or even
+    // after the drain times out. Keep its result until we know whether the app stays open.
+    @ObservationIgnored private var updateCompletions: [(URL, SegmentReconciliation)] = []
+
     private func connectSegmentCompletion() async {
         await terminationDrainer.setOnSegmentComplete { [weak self] directory, reconciliation in
-            await MainActor.run {
-                guard let self else { return }
-                applySegmentReconciliation(
-                    reconciliation,
-                    setLiveError: { self.errorMessage = $0 },
-                    recordSetAside: { self.recordSegmentSetAside($0) },
-                    triggerSync: { self.uploadCoordinator.segmentCompleted(at: directory) },
-                    incrementReconciled: { self.audioReconciledCount += $0 }
-                )
-            }
+            await self?.segmentFinished(directory, reconciliation)
         }
+    }
+
+    private func segmentFinished(_ directory: URL, _ reconciliation: SegmentReconciliation) {
+        if appQuitCoordinator.isUpdaterInstall {
+            updateCompletions.append((directory, reconciliation))
+            return
+        }
+        applySegmentReconciliation(
+            reconciliation,
+            setLiveError: { self.errorMessage = $0 },
+            recordSetAside: { self.recordSegmentSetAside($0) },
+            triggerSync: { self.uploadCoordinator.segmentCompleted(at: directory) },
+            incrementReconciled: { self.audioReconciledCount += $0 }
+        )
     }
 
     private func drainRemixQueueForTermination() async {
         let drainer = terminationDrainer
-        await drainer.setOnSegmentComplete(nil)
+        if !appQuitCoordinator.isUpdaterInstall {
+            await drainer.setOnSegmentComplete(nil)
+        }
         do {
             try await terminationDrainRunner { await drainer.waitForCompletion() }
         } catch {
@@ -5912,6 +5923,10 @@ public final class AppState {
         appQuitCoordinator.resetAfterFailedUpdaterInstall()
         let generation = prepared &+ 1
         guard recoveryIsCurrent(generation) else { return }
+        for (directory, reconciliation) in updateCompletions {
+            segmentFinished(directory, reconciliation)
+        }
+        updateCompletions.removeAll()
         if folderSourceClient != nil { startSessionWorker() }
         terminalSource?.start()
         async let obsidian: Void = restartSource(generation) {

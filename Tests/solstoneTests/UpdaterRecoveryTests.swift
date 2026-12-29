@@ -24,7 +24,13 @@ final class RecoveryDrainer: TerminationDraining {
         self.callback = callback
     }
 
-    func waitForCompletion() async {}
+    var duringWait: (@MainActor () async -> Void)?
+
+    func waitForCompletion() async {
+        let hook = duringWait
+        duringWait = nil
+        await hook?()
+    }
 }
 
 @MainActor

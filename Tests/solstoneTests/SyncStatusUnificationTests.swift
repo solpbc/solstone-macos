@@ -894,8 +894,17 @@ struct SyncStatusUnificationTests {
         try await checkUpdateDelivery(paused: true)
     }
 
+    enum LastSegment: CaseIterable, Sendable { case ready, paused, local, timeout, failureOnly, quit }
+
+    @Test(arguments: LastSegment.allCases)
+    @MainActor func failedUpdateIncludesTheLastSegment(_ timing: LastSegment) async throws {
+        let paused = timing == .paused
+        try await checkUpdateDelivery(paused: paused, timing: timing)
+    }
+
     @MainActor func checkUpdateDelivery(
         paused: Bool,
+        timing: LastSegment? = nil,
         configure: (AppState) async -> Void = { _ in },
         prepared: () -> Void = {},
         recovered: () -> Void = {}
@@ -908,55 +917,115 @@ struct SyncStatusUnificationTests {
         let pairing = TunnelPairingIdentity(instanceID: "test", fingerprint: String(repeating: "a", count: 64))
         let fingerprint = tunnelJournalConnectionFingerprint(for: pairing)
         let routes = ObserverURLProtocolStore()
+        var admissions = 0
         let upload = UploadCoordinator(
             storageManager: storage,
             config: AppConfig(syncPaused: paused, preserveSyncedSegments: true),
             client: UploadClient(sessionConfiguration: observerURLProtocolConfiguration(store: routes)),
             resolver: HomeBaseURLResolver { .url("http://127.0.0.1:24682") },
-            pairedIngestIdentity: pairing,
+            pairedIngestIdentity: timing == .local ? nil : pairing,
             lastContactStore: InMemoryLastSuccessfulJournalContactStore(),
             lastDeliveryStore: InMemoryLastJournalDeliveryStore(),
-            journalIdentityProvider: { .identified(fingerprint) }
+            journalIdentityProvider: { timing == .local ? .absent : .identified(fingerprint) },
+            ordinaryAdmission: { admissions += 1; return true }
         )
         await upload.waitForPendingConfiguration()
         let capture = RecoveryCapture()
         let state = capture.makeState(upload: upload, syncPaused: paused)
-        await configure(state)
         let coordinator = state.appQuitCoordinator!
         let drainer = capture.drainer
-        await coordinator.prepareForUpdaterInstall()
-        prepared()
-        #expect(state.isTerminating)
-        #expect(drainer.clears == 1)
-        await capture.poll?()
-        #expect(capture.starts == 0)
-        drainer.beforeInstall = {
-            await state.recoverAfterFailedUpdaterInstall()
-            await capture.poll?()
-            #expect(capture.starts == 0)
-        }
-        await state.recoverAfterFailedUpdaterInstall()
-        await state.recoverAfterFailedUpdaterInstall()
-        recovered()
-        #expect(!state.isTerminating)
-        #expect(drainer.installs == 1)
-        await capture.poll?()
-        #expect(capture.starts == 1)
-        let complete = try #require(drainer.callback)
         let bytes = Data("audio".utf8)
         let name = "120000_300_audio.m4a"
-        let directory = try makeSegmentDir(root: root, day: "2026-12-13", segment: "120000_300", files: [name: bytes])
+        func recording() throws -> URL {
+            try makeSegmentDir(root: root, day: "2026-12-13", segment: "120000_300", files: [name: bytes])
+        }
         routes.registerRoute(matching: { $0.httpMethod == "GET" }, statusCode: 200,
                              body: #"{"protocol_version":3,"total":0,"items":[]}"#)
         routes.registerRoute(path: IngestProtocolV3.uploadPath, statusCode: 200,
             body: completeUploadResponseJSON(descriptors: [(name, name, UInt64(bytes.count), sha256Hex(bytes), "written")]))
-        await complete(directory, .recovered(1))
-        #expect(state.audioReconciledCount == 1)
-        if paused {
+
+        if let timing {
+            // Snapshots skip startup. A first recovery installs the same handler as startup.
+            await coordinator.prepareForUpdaterInstall()
+            await state.recoverAfterFailedUpdaterInstall()
+            try #require(drainer.callback != nil)
+            let directory = try recording()
+            admissions = 0
+            if timing == .timeout {
+                state.terminationDrainRunner = { _ in throw TimeoutError(seconds: 0) }
+            } else {
+                drainer.duringWait = {
+                    if timing != .failureOnly { await drainer.callback?(directory, .normal) }
+                    await drainer.callback?(root, .failed("remix"))
+                }
+            }
+            await coordinator.prepareForUpdaterInstall()
+            if timing == .timeout {
+                await drainer.callback?(directory, .recovered(2))
+                await drainer.callback?(root, .failed("remix"))
+            }
+            await upload.waitForPendingConfiguration()
+            #expect(state.isTerminating)
+            #expect(admissions == 0)
+            #expect(upload.pendingCount == 0)
+            #expect(routes.snapshotRequests().isEmpty)
+            #expect(state.segmentSetAside.count == 0)
+            #expect(state.audioReconciledCount == 0)
+            drainer.beforeInstall = {
+                await drainer.callback?(root, .failed("listing"))
+                #expect(state.segmentSetAside.count == 0)
+                if timing == .quit { coordinator.requestAppOwnedQuit() }
+            }
+            await state.recoverAfterFailedUpdaterInstall()
+            await state.recoverAfterFailedUpdaterInstall()
+            if timing == .quit {
+                #expect(state.isTerminating)
+                #expect(drainer.callback == nil)
+                #expect(state.segmentSetAside.count == 0)
+                #expect(admissions == 0)
+                #expect(routes.snapshotRequests().isEmpty)
+                return
+            }
+            #expect(state.segmentSetAside.count == 2)
+            #expect(state.segmentSetAside.lastStage == "listing")
+            #expect(state.errorMessage == nil)
+            #expect(state.audioReconciledCount == (timing == .timeout ? 2 : 0))
+            if timing == .failureOnly {
+                #expect(admissions == 0)
+                #expect(routes.snapshotRequests().isEmpty)
+                return
+            }
+        } else {
+            await configure(state)
+            await coordinator.prepareForUpdaterInstall()
+            prepared()
+            #expect(state.isTerminating)
+            #expect(drainer.clears == 0)
+            await capture.poll?()
+            #expect(capture.starts == 0)
+            drainer.beforeInstall = {
+                await state.recoverAfterFailedUpdaterInstall()
+                await capture.poll?()
+                #expect(capture.starts == 0)
+            }
+            await state.recoverAfterFailedUpdaterInstall()
+            await state.recoverAfterFailedUpdaterInstall()
+            recovered()
+            #expect(!state.isTerminating)
+            #expect(drainer.installs == 1)
+            await capture.poll?()
+            #expect(capture.starts == 1)
+            let complete = try #require(drainer.callback)
+            await complete(try recording(), .recovered(1))
+            #expect(state.audioReconciledCount == 1)
+        }
+        if paused || timing == .local {
             await upload.waitForPendingConfiguration()
             #expect(upload.pendingCount == 1)
+            #expect(!upload.waitingUnavailable)
             #expect(routes.snapshotRequests().isEmpty)
         } else {
+            try #require(admissions > 0)
             let preserved = SyncService.preservedSegmentsDirectory(for: storage)
                 .appendingPathComponent("2026-12-13/120000_300", isDirectory: true)
             let ack = IngestAcknowledgmentStore.acknowledgmentURL(segmentDirectory: preserved, segment: "120000_300")
