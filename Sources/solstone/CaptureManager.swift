@@ -1362,7 +1362,10 @@ public final class CaptureManager {
         resumeNotBefore = decision.nextResumeNotBefore
         backoffStep = decision.nextBackoffStep
 
-        if let match, hasProtectedVideoPauseReason || decision.action == .pause {
+        if anotherHoldIsOn {
+            // Nothing seen during another hold is noted, and no interval spans one.
+            noteStore.closeForHold()
+        } else if let match, hasProtectedVideoPauseReason || decision.action == .pause {
             noteStore.recordMatch(
                 match,
                 excludedAppNames: windowExclusionManager.excludedAppNames,
@@ -1399,6 +1402,13 @@ public final class CaptureManager {
                 break
             }
         }
+    }
+
+    /// The owner's Pause, a screen lock or sleep, whether or not capture has finished pausing for it.
+    private var anotherHoldIsOn: Bool {
+        lifecycleManager.ownerPauseIsHeld()
+            || lifecycleManager.isActivityScreenLocked
+            || !lifecycleManager.isMachineAwake
     }
 
     private func stopProtectedVideoTimer() {
@@ -2451,6 +2461,10 @@ extension CaptureManager: CaptureLifecycleDelegate {
         let oldState = state.label
         let newReasons = state.pausedReasons.union([reason])
         state = .paused(reasons: newReasons)
+        if [.user, .lock, .sleep].contains(reason) {
+            // No check runs during sleep, and a short hold can fall between two checks.
+            noteStore.closeForHold()
+        }
         Logger.capture.info("[State] \(oldState, privacy: .public) -> \(self.state.label, privacy: .public) reasons=[\(renderPauseReasons(newReasons), privacy: .public)] (trigger: \(reason.trigger, privacy: .public))")
         onStateChanged?(state)
         armProtectedVideoMonitoring()

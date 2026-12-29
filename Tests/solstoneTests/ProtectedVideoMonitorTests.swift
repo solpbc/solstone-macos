@@ -52,6 +52,7 @@ struct ProtectedVideoMonitorTests {
             protectedVideoTimerEnabled: false,
             windowList: { windowBox.windows },
             workspaceNotificationCenter: notificationCenter,
+            isScreenLocked: { false },
             unlockResumeDelay: unlockResumeDelay,
             transitionTimeoutSeconds: transitionTimeoutSeconds
         )

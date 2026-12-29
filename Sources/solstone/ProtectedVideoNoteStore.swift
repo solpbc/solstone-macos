@@ -11,6 +11,8 @@ struct ProtectedVideoInterval: Equatable, Sendable {
     var app: String
     var service: String
     var titles: [String]
+    /// Rows split by a hold share one, and age together.
+    var group = 0
 }
 
 struct ProtectedVideoCacheKey: Hashable {
@@ -95,6 +97,7 @@ final class ProtectedVideoNoteStore {
     private(set) var openInterval: ProtectedVideoInterval?
     private(set) var closedIntervals: [ProtectedVideoInterval] = []
     private var verdictCache: [ProtectedVideoCacheKey: TitleVerdict] = [:]
+    private var group = 0
 
     var closedCountForTesting: Int {
         closedIntervals.count
@@ -163,12 +166,19 @@ final class ProtectedVideoNoteStore {
                 end_ts: canAdvanceEnd ? nowMs : nowMs,
                 app: match.ownerName,
                 service: match.service,
-                titles: initialTitles
+                titles: initialTitles,
+                group: group
             )
         }
     }
 
     func close() {
+        closeForHold()
+        group += 1
+    }
+
+    /// Ends the open row at a hold. If the video is still there afterwards, its next row belongs with this one.
+    func closeForHold() {
         guard var interval = openInterval else { return }
         interval.end_ts = max(interval.ts, interval.end_ts)
         closedIntervals.append(interval)
@@ -178,7 +188,8 @@ final class ProtectedVideoNoteStore {
 
     func takeForWrite(segmentStart: Date) -> Data? {
         let cutoffMs = Int64((segmentStart.timeIntervalSince1970 * 1000).rounded()) - (30 * 60 * 1000)
-        closedIntervals.removeAll { $0.end_ts < cutoffMs }
+        let recentGroups = Set(closedIntervals.filter { $0.end_ts >= cutoffMs }.map(\.group))
+        closedIntervals.removeAll { !recentGroups.contains($0.group) }
 
         guard !closedIntervals.isEmpty else {
             closedIntervals.removeAll()

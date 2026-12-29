@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- when protected video is on screen, the solstone app pauses and adds a short note to your journal with the video's title and times. a title that was on screen only while you had paused, or while your mac was locked or asleep, could end up in that note, and its times could cover that stretch too. now the note leaves out anything from those times.
 - if you paused sync just as the solstone app on your mac was getting a file ready for import, the file could still start syncing. it now waits until you resume sync.
 - if you start a new export while the first save dialog is still open, the solstone app on your mac now ignores your choice in the older dialog.
 - when the settings or setup window is open at night, the night-sky background now uses less CPU when it updates each minute.

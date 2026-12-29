@@ -76,6 +76,7 @@ struct ProtectedVideoNoteTests {
             protectedVideoTimerEnabled: false,
             windowList: { windowBox.windows },
             accessibilityTitles: accessibilityReader,
+            isScreenLocked: { false },
             unlockResumeDelay: unlockResumeDelay,
             transitionTimeoutSeconds: transitionTimeoutSeconds
         )
@@ -640,5 +641,248 @@ struct ProtectedVideoNoteTests {
         let interval = store.closedIntervals.first
         #expect(interval != nil)
         #expect(interval?.titles.count == 3)
+    }
+
+    // MARK: - Other holds
+
+    enum Hold: String, CaseIterable, Sendable { case ownerPause, lock, sleep }
+
+    /// A protected video pauses capture, then `hold` comes and goes around it.
+    @MainActor
+    private final class HoldScene {
+        let nowBox = NowBox()
+        let windowBox = WindowBox()
+        let manager: CaptureManager
+        var ownerPaused = false
+
+        init(root: URL, make: (NowBox, WindowBox) -> CaptureManager) {
+            manager = make(nowBox, windowBox)
+            manager.lifecycleManager.ownerPauseIsHeld = { [weak self] in self?.ownerPaused ?? false }
+            manager.seedRecordingForTesting(
+                currentSegment: FakeCaptureSegment(outputDirectory: root.appendingPathComponent("120000.incomplete"))
+            )
+        }
+
+        func show(_ title: String?) {
+            windowBox.windows = title.map {
+                [OnScreenWindowRecord(windowID: 101, pid: 200, ownerName: "Google Chrome", title: $0)]
+            } ?? []
+        }
+
+        /// One check a second, as the timer runs it.
+        func watch(seconds: Int) async {
+            for _ in 0..<seconds {
+                nowBox.advance(by: 1)
+                await manager.checkProtectedVideo()
+            }
+        }
+
+        func begin(_ hold: Hold) async {
+            switch hold {
+            case .ownerPause:
+                ownerPaused = true
+                _ = await manager.enqueueTransition(.pause(reason: .user, stopAudio: true))
+            case .lock: await manager.lifecycleManager.handleScreenLocked()
+            case .sleep: await manager.lifecycleManager.handleWillSleep()
+            }
+        }
+
+        func end(_ hold: Hold) async throws {
+            switch hold {
+            case .ownerPause:
+                ownerPaused = false
+                _ = await manager.enqueueTransition(.resume(reason: .user))
+            case .lock: await manager.lifecycleManager.handleScreenUnlocked()
+            case .sleep: await manager.lifecycleManager.handleDidWake()
+            }
+            try await waitUntil(timeout: .seconds(5)) {
+                await MainActor.run { self.manager.state == .paused(reasons: [.protectedVideo]) }
+            }
+        }
+
+        var milliseconds: Int64 { Int64((nowBox.now.timeIntervalSince1970 * 1000).rounded()) }
+    }
+
+    private struct NoteRow: Decodable {
+        let ts: Int64
+        let end_ts: Int64
+        let title: String?
+    }
+
+    private func noteRows(in root: URL) throws -> [NoteRow] {
+        guard let url = findProtectedVideoNoteFile(in: root) else { return [] }
+        return try String(contentsOf: url, encoding: .utf8).split(separator: "\n").map {
+            try JSONDecoder().decode(NoteRow.self, from: Data($0.utf8))
+        }
+    }
+
+    @MainActor
+    private func makeScene(root: URL) -> HoldScene {
+        HoldScene(root: root) { makeManager(root: root, nowBox: $0, windowBox: $1, unlockResumeDelay: {}) }
+    }
+
+    @Test(arguments: Hold.allCases) @MainActor
+    func aTitleSeenOnlyDuringAnotherHoldIsNotNoted(_ hold: Hold) async throws {
+        let root = try makeTempDirectory("hold-title-\(hold)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let scene = makeScene(root: root)
+
+        scene.show("First - Netflix")
+        await scene.watch(seconds: 5)
+        #expect(scene.manager.state == .paused(reasons: [.protectedVideo]))
+        await scene.begin(hold)
+        let heldAt = scene.milliseconds
+        scene.show("Second - Netflix")
+        await scene.watch(seconds: 30)
+        scene.show("First - Netflix")
+        try await scene.end(hold)
+        scene.show(nil)
+        await scene.watch(seconds: 5)
+        #expect(scene.manager.state == .recording)
+
+        let rows = try noteRows(in: root)
+        #expect(rows.map(\.title) == ["First - Netflix"])
+        #expect(try #require(rows.first).end_ts <= heldAt)
+    }
+
+    @Test(arguments: Hold.allCases) @MainActor
+    func noRowSpansAnotherHold(_ hold: Hold) async throws {
+        let root = try makeTempDirectory("hold-span-\(hold)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let scene = makeScene(root: root)
+
+        scene.show("First - Netflix")
+        await scene.watch(seconds: 5)
+        await scene.begin(hold)
+        let heldAt = scene.milliseconds
+        // No check runs while the hold is on, as during sleep.
+        scene.nowBox.advance(by: 60)
+        let releasedAt = scene.milliseconds
+        try await scene.end(hold)
+        await scene.watch(seconds: 5)
+        scene.show(nil)
+        await scene.watch(seconds: 5)
+        #expect(scene.manager.state == .recording)
+
+        let rows = try noteRows(in: root)
+        #expect(rows.map(\.title) == ["First - Netflix", "First - Netflix"])
+        #expect(try #require(rows.first).end_ts <= heldAt)
+        #expect(try #require(rows.last).ts >= releasedAt)
+    }
+
+    @Test @MainActor func aPauseStillFinishingAlreadyKeepsTitlesOut() async throws {
+        let root = try makeTempDirectory("hold-finishing")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let scene = makeScene(root: root)
+
+        scene.ownerPaused = true
+        #expect(scene.manager.state == .recording)
+        scene.show("Second - Netflix")
+        await scene.watch(seconds: 5)
+        #expect(scene.manager.noteStoreForTesting.openIntervalForTesting == nil)
+        #expect(scene.manager.noteStoreForTesting.closedCountForTesting == 0)
+    }
+
+    @Test @MainActor func aPauseReleasedBeforeCaptureActsOnItStillEndsTheRow() async throws {
+        let root = try makeTempDirectory("hold-brief")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let scene = makeScene(root: root)
+
+        scene.show("First - Netflix")
+        await scene.watch(seconds: 5)
+        let heldAt = scene.milliseconds
+        scene.ownerPaused = true
+        await scene.watch(seconds: 10)
+        scene.ownerPaused = false
+        let releasedAt = scene.milliseconds
+        await scene.watch(seconds: 5)
+        scene.show(nil)
+        await scene.watch(seconds: 5)
+        #expect(scene.manager.state == .recording)
+
+        let rows = try noteRows(in: root)
+        try #require(rows.count == 2)
+        #expect(rows[0].end_ts <= heldAt)
+        #expect(rows[1].ts >= releasedAt)
+    }
+
+    @Test @MainActor func aReleasedPauseStillListedAsAReasonDoesNotKeepTitlesOut() async throws {
+        let root = try makeTempDirectory("hold-released")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let scene = makeScene(root: root)
+
+        scene.show("First - Netflix")
+        await scene.watch(seconds: 1)
+        await scene.begin(.ownerPause)
+        scene.ownerPaused = false
+        #expect(scene.manager.state == .paused(reasons: [.protectedVideo, .user]))
+        await scene.watch(seconds: 5)
+        #expect(scene.manager.noteStoreForTesting.openIntervalForTesting?.titles == ["First - Netflix"])
+    }
+
+    @Test @MainActor func aLongVideoWithALockInTheMiddleKeepsBothParts() async throws {
+        let root = try makeTempDirectory("hold-long")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let scene = makeScene(root: root)
+
+        scene.show("First - Netflix")
+        await scene.watch(seconds: 30 * 60)
+        await scene.begin(.lock)
+        let lockedAt = scene.milliseconds
+        scene.nowBox.advance(by: 5 * 60)
+        let unlockedAt = scene.milliseconds
+        try await scene.end(.lock)
+        await scene.watch(seconds: 55 * 60)
+        scene.show(nil)
+        await scene.watch(seconds: 5)
+        #expect(scene.manager.state == .recording)
+
+        let rows = try noteRows(in: root)
+        try #require(rows.count == 2)
+        #expect(rows[0].end_ts - rows[0].ts >= 29 * 60 * 1000)
+        #expect(rows[0].end_ts <= lockedAt)
+        #expect(rows[1].ts >= unlockedAt)
+        #expect(rows[1].end_ts - rows[1].ts >= 54 * 60 * 1000)
+    }
+
+    @Test @MainActor func aVideoThatWentAwayDuringALockIsNotJoinedToALaterOne() async throws {
+        let root = try makeTempDirectory("hold-gone")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let scene = makeScene(root: root)
+
+        scene.show("First - Netflix")
+        await scene.watch(seconds: 5)
+        await scene.begin(.lock)
+        scene.show(nil)
+        await scene.watch(seconds: 5)
+        #expect(scene.manager.state == .paused(reasons: [.lock]))
+        scene.nowBox.advance(by: 31 * 60)
+        scene.show("Second - Netflix")
+        try await scene.end(.lock)
+        await scene.watch(seconds: 5)
+        scene.show(nil)
+        await scene.watch(seconds: 5)
+        #expect(scene.manager.state == .recording)
+
+        #expect(try noteRows(in: root).map(\.title) == ["Second - Netflix"])
+    }
+
+    @Test func aRowThatEndedWithItsVideoStillAgesOnItsOwn() throws {
+        let store = ProtectedVideoNoteStore()
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        func see(_ title: String, at date: Date) {
+            store.recordObservation(
+                match: ProtectedVideoMatch(windowID: 1, pid: 10, ownerName: "Chrome", title: title, service: "Netflix"),
+                isIncluded: true, isScreenLocked: false, isMachineAwake: true, at: date
+            )
+        }
+        see("Old", at: start.addingTimeInterval(-31 * 60))
+        store.close()
+        see("New", at: start.addingTimeInterval(-60))
+        store.close()
+
+        let note = String(decoding: try #require(store.takeForWrite(segmentStart: start)), as: UTF8.self)
+        #expect(note.contains("New"))
+        #expect(!note.contains("Old"))
     }
 }
