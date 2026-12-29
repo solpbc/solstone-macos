@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- the solstone app on your mac and the solstone extension in Safari now come in Marathi. the journal dashboard inside the app stays in English.
+
 ### Fixed
 
 - in Hindi and Telugu, when something answered instead of your journal and didn't show a mark, the label under "what answered" could read awkwardly. it now reads naturally.

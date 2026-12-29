@@ -1,0 +1,2550 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>m6d61636f732e6167656e74732e77616974696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 सिंक होण्याच्या प्रतीक्षेत</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ सिंक होण्याच्या प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6170702e6361746368696e677570636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>राहिलेले काम पूर्ण होत आहे · 1 भागापैकी ⁨%2$@⁩</string>
+			<key>other</key>
+			<string>राहिलेले काम पूर्ण होत आहे · ⁨%3$@⁩ भागांपैकी ⁨%2$@⁩</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6170702e7365676d656e746b6570746f6e746869736d61632e6e61746976652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ भाग या mac वर ठेवला</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ भाग या mac वर ठेवले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e617564696f2e7265636f7665726564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩: आधी खंड पडला होता, आता पुन्हा सुरू आहे. या भागातील काही वेळ गहाळ असू शकते.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩: आधी खंड पडला होता, आता पुन्हा सुरू आहेत. या भागातील काही वेळ गहाळ असू शकते.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e617564696f2e7265636f766572696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>आत्ता ⁨%2$@⁩ येत नाही. solstone ॲप स्वतःहून पुन्हा प्रयत्न करत आहे.</string>
+			<key>other</key>
+			<string>आत्ता ⁨%2$@⁩ येत नाहीत. solstone ॲप स्वतःहून पुन्हा प्रयत्न करत आहे.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e62726f777365722e686f75727361676f</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 तासापूर्वी</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ तासांपूर्वी</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e62726f777365722e6c6566746f757473706f6b656e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>solstone ॲप तुमच्या स्क्रीनवरून ⁨%2$@⁩ घेत नाही</string>
+			<key>other</key>
+			<string>solstone ॲप तुमच्या स्क्रीनवरून ⁨%2$@⁩ घेत नाही</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e636f70792e7265717565737473656e6465646561726c79636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>तुमच्या जर्नलने ⁨%3$@⁩ विनंती वेळेआधी बंद केली · शेवटची: ⁨%2$@⁩</string>
+			<key>other</key>
+			<string>तुमच्या जर्नलने ⁨%3$@⁩ विनंत्या वेळेआधी बंद केल्या · शेवटची: ⁨%2$@⁩</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e636f70792e72657175657374737475726e656461776179636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>मर्यादा गाठल्यामुळे तुमच्या जर्नलने ⁨%3$@⁩ विनंती नाकारली · शेवटची: ⁨%2$@⁩</string>
+			<key>other</key>
+			<string>मर्यादा गाठल्यामुळे तुमच्या जर्नलने ⁨%3$@⁩ विनंत्या नाकारल्या · शेवटची: ⁨%2$@⁩</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6d616e792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 vault तुमच्या जर्नलमध्ये जोडण्यासाठी तयार आहे.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ vault तुमच्या जर्नलमध्ये जोडण्यासाठी तयार आहेत.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465636b2e71756965742e68656164696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>पार्श्वभूमीत सुरू आहे (1)</string>
+			<key>other</key>
+			<string>पार्श्वभूमीत सुरू आहेत (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465636b2e71756965742e68656164696e672e6261636b67726f756e64</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>पार्श्वभूमीत (1)</string>
+			<key>other</key>
+			<string>पार्श्वभूमीत (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e64656772616465642e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 नोट साध्या मजकुराच्या रूपात वाचली गेली.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ नोट्स साध्या मजकुराच्या रूपात वाचल्या गेल्या.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6c6f636b6564736b69707065642e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 लॉक केलेली नोट वगळली.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ लॉक केलेल्या नोट्स वगळल्या.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564636f756e7465642e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ मधील न तपासता आलेला ⁨%3$@⁩ आयटम वगळला.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ मधील न तपासता आलेले ⁨%3$@⁩ आयटम वगळले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c69746761702e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>भाग ⁨%2$@⁩ येथे नाही आणि एकूण भागांची संख्या माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.</string>
+			<key>other</key>
+			<string>भाग ⁨%2$@⁩ येथे नाहीत आणि एकूण भागांची संख्या माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c697468656164696e672e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>संभाव्य विभागलेला एक्सपोर्ट · ⁨%2$@⁩ भाग आढळला</string>
+			<key>other</key>
+			<string>संभाव्य विभागलेला एक्सपोर्ट · ⁨%2$@⁩ भाग आढळले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c6974756e6b6e6f776e2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>फक्त भाग ⁨%2$@⁩ येथे आहे आणि एकूण भागांची संख्या माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.</string>
+			<key>other</key>
+			<string>फक्त भाग ⁨%2$@⁩ येथे आहेत आणि एकूण भागांची संख्या माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e646179732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 दिवस</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ दिवस</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e74686f75676874732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 विचार</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ विचार</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e70696c6c72656164792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 तपासणीसाठी तयार</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ तपासणीसाठी तयार</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7374617475737265616479686561646c696e652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 इंपोर्ट तपासणीसाठी तयार</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ इंपोर्ट तपासणीसाठी तयार</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e6d617463686564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो तुमच्या जर्नलमधील फोटोशी आधीच जुळला आहे आणि लिंक केलेला राहतो.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो तुमच्या जर्नलमधील फोटोंशी आधीच जुळले आहेत आणि लिंक केलेले राहतात.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e7265636569766564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो आधीच तुमच्या जर्नलमध्ये आला आहे आणि तिथेच राहतो; तुम्ही तुमच्या जर्नलमध्ये हा इंपोर्ट तपासू शकता किंवा एकेक फोटो हटवू शकता.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो आधीच तुमच्या जर्नलमध्ये आले आहेत आणि तिथेच राहतात; तुम्ही तुमच्या जर्नलमध्ये हा इंपोर्ट तपासू शकता किंवा एकेक फोटो हटवू शकता.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e72656d61696e696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>उरलेला 1 फोटो आणला जाणार नाही.</string>
+			<key>other</key>
+			<string>उरलेले ⁨%2$@⁩ फोटो आणले जाणार नाहीत.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c6c65642e7265636569766564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>आधीच आलेला 1 फोटो तुमच्या जर्नलमध्ये राहतो.</string>
+			<key>other</key>
+			<string>आधीच आलेले ⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये राहतात.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e617661696c6162696c697479</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>तुमच्या जर्नलने तो फोटो ठेवल्यास, जर्नलने त्याचे वर्णन केल्यावर तो त्याच्या दिवशी दिसेल.</string>
+			<key>other</key>
+			<string>तुमचे जर्नल जे फोटो ठेवते ते, जर्नलने त्यांचे वर्णन केल्यावर त्यांच्या दिवशी दिसतील.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6c6f63616c64757073</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>या एक्सपोर्टमधील 1 डुप्लिकेट कॉपी या कॉम्प्युटरवरच एकत्र केली.</string>
+			<key>other</key>
+			<string>या एक्सपोर्टमधील ⁨%2$@⁩ डुप्लिकेट कॉपी या कॉम्प्युटरवरच एकत्र केल्या.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6d6174636865642e616c6c626f6479</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेला 1 फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.</string>
+			<key>other</key>
+			<string>निवडलेले सर्व ⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोंशी जुळले आणि दुसरी कॉपी न जोडता लिंक केले गेले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6d6174636865642e7061727469616c626f6479</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेला 1 फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.</string>
+			<key>other</key>
+			<string>निवडलेले ⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोंशी जुळले आणि दुसरी कॉपी न जोडता लिंक केले गेले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6f746865726c6566746f7574</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेला इतर 1 फोटो तुमच्या जर्नलमध्ये आधी वगळला होता आणि तो बाहेरच राहिला.</string>
+			<key>other</key>
+			<string>निवडलेले इतर ⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आधी वगळले होते आणि ते बाहेरच राहिले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6f746865726d617463686564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेला इतर 1 फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.</string>
+			<key>other</key>
+			<string>निवडलेले इतर ⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोंशी जुळले आणि दुसरी कॉपी न जोडता लिंक केले गेले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6f7468657273757070726573736564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेला इतर 1 फोटो तुमच्या जर्नलमधून आधी काढून टाकला होता आणि तो बाहेरच राहिला.</string>
+			<key>other</key>
+			<string>निवडलेले इतर ⁨%2$@⁩ फोटो तुमच्या जर्नलमधून आधी काढून टाकले होते आणि ते बाहेरच राहिले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e72656365697665642e706c61696e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो तुमच्या जर्नलमध्ये आला.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e72656365697665642e73696e676c65</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो तुमच्या जर्नलमध्ये आला (⁨%3$@⁩).</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आले (⁨%3$@⁩).</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e7374617965646f75742e616c6c6c6566746f7574</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेला 1 फोटो तुमच्या जर्नलमध्ये आधी वगळला होता आणि तो बाहेरच राहिला.</string>
+			<key>other</key>
+			<string>निवडलेले सर्व ⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आधी वगळले होते आणि ते बाहेरच राहिले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e7374617965646f75742e616c6c73757070726573736564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेला 1 फोटो तुमच्या जर्नलमधून आधी काढून टाकला होता आणि तो बाहेरच राहिला.</string>
+			<key>other</key>
+			<string>निवडलेले सर्व ⁨%2$@⁩ फोटो तुमच्या जर्नलमधून आधी काढून टाकले होते आणि ते बाहेरच राहिले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e6c6566746f757472656365697074</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो तुमच्या जर्नलमध्ये आधी वगळला होता (बाहेरच राहिला)</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आधी वगळले होते (बाहेरच राहिले)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e6c696e6b6564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो तुमच्या जर्नलमध्ये आधीच असलेल्याशी जुळला (लिंक केला)</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आधीच असलेल्यांशी जुळले (लिंक केले)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e6c6f63616c64757073</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>एक्सपोर्टमध्ये 1 डुप्लिकेट कॉपी एकत्र केली</string>
+			<key>other</key>
+			<string>एक्सपोर्टमध्ये ⁨%2$@⁩ डुप्लिकेट कॉपी एकत्र केल्या</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e6f746865726c6566746f7574</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>इतर 1 आयटम वगळला</string>
+			<key>other</key>
+			<string>इतर ⁨%2$@⁩ आयटम वगळले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e73757070726573736564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो तुमच्या जर्नलमधून आधी काढून टाकला होता (बाहेरच राहिला)</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो तुमच्या जर्नलमधून आधी काढून टाकले होते (बाहेरच राहिले)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e756e7265616461626c65</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>न वाचता येणारा 1 आयटम वगळला</string>
+			<key>other</key>
+			<string>न वाचता येणारे ⁨%2$@⁩ आयटम वगळले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e756e737570706f72746564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>सपोर्ट नसलेल्या फॉरमॅटमधील 1 फोटो वगळला</string>
+			<key>other</key>
+			<string>सपोर्ट नसलेल्या फॉरमॅटमधील ⁨%2$@⁩ फोटो वगळले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e726561736f6e70686f746f7367726f7570</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 भागातील ZIP सूची Google Photos शी जुळते.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ भागांमधील ZIP सूची Google Photos शी जुळतात.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f6d656d6f7261626c652e626f6479</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>तपासलेल्या 1 फोटोमधून कोणताही संस्मरणीय फोटो मिळाला नाही. तुमचा एक्सपोर्ट जसा आहे तसाच राहतो.</string>
+			<key>other</key>
+			<string>तपासलेल्या ⁨%2$@⁩ फोटोंमधून कोणताही संस्मरणीय फोटो मिळाला नाही. तुमचा एक्सपोर्ट जसा आहे तसाच राहतो.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e72657374617274626f6479696e706c616365</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो आणायचा बाकी आहे. तो आणण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा स्कॅन करा आणि पुन्हा पुष्टी करा.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो आणायचे बाकी आहेत. उरलेले आणण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा स्कॅन करा आणि पुन्हा पुष्टी करा.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e72657374617274626f6479726563686f6f7365</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो आणायचा बाकी आहे. तो पुन्हा स्कॅन करून आणण्याची पुष्टी करण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा निवडा.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो आणायचे बाकी आहेत. उरलेले पुन्हा स्कॅन करून आणण्याची पुष्टी करण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा निवडा.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e7265737461727468656164696e67636f756e7473</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेल्या 1 फोटोपैकी ⁨%2$@⁩ वर इंपोर्ट पॉज केला</string>
+			<key>other</key>
+			<string>निवडलेल्या ⁨%3$@⁩ फोटोंपैकी ⁨%2$@⁩ वर इंपोर्ट पॉज केला</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e636c6f75642e68656164696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फाइल या mac वर डाउनलोड केलेली नाही</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फाइल या mac वर डाउनलोड केलेल्या नाहीत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e707265706172696e672e6172636869766573</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 आर्काइव्ह भाग निवडला (⁨%3$@⁩)</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ आर्काइव्ह भाग निवडले (⁨%3$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e707265706172696e672e756e6b6e6f776e746f74616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>भाग ⁨%2$@⁩ निवडला आहे. एका एक्सपोर्टमध्ये किती भाग आहेत हे Google Takeout सांगत नाही, त्यामुळे स्कॅन करण्याआधी कोणतेही उरलेले भाग जोडा.</string>
+			<key>other</key>
+			<string>भाग ⁨%2$@⁩ निवडले आहेत. एका एक्सपोर्टमध्ये किती भाग आहेत हे Google Takeout सांगत नाही, त्यामुळे स्कॅन करण्याआधी कोणतेही उरलेले भाग जोडा.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e6c6566746f7574</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेला 1 फोटो तुमच्या जर्नलमध्ये आधी वगळला होता आणि तो बाहेरच राहिला.</string>
+			<key>other</key>
+			<string>निवडलेले ⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आधी वगळले होते आणि ते बाहेरच राहिले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e6d617463686564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेला 1 फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोशी जुळला आणि लिंक केलेला राहतो.</string>
+			<key>other</key>
+			<string>निवडलेले ⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोंशी जुळले आणि लिंक केलेले राहतात.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e7265636569766564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो आधीच तुमच्या जर्नलमध्ये आला आहे आणि तिथेच राहतो.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो आधीच तुमच्या जर्नलमध्ये आले आहेत आणि तिथेच राहतात.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e73757070726573736564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेला 1 फोटो तुमच्या जर्नलमधून आधी काढून टाकला होता आणि तो बाहेरच राहिला.</string>
+			<key>other</key>
+			<string>निवडलेले ⁨%2$@⁩ फोटो तुमच्या जर्नलमधून आधी काढून टाकले होते आणि ते बाहेरच राहिले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e70686f746f73636865636b6564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो तपासला</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो तपासले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e70686f746f73666f756e64</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो आढळला</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो आढळले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e756e7265616461626c65736b6970706564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>न वाचता येणारा 1 आयटम वगळला</string>
+			<key>other</key>
+			<string>न वाचता येणारे ⁨%2$@⁩ आयटम वगळले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e756e737570706f72746564736b6970706564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>सपोर्ट नसलेल्या फॉरमॅटमधील 1 फोटो वगळला</string>
+			<key>other</key>
+			<string>सपोर्ट नसलेल्या फॉरमॅटमधील ⁨%2$@⁩ फोटो वगळले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e73656e64696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 पैकी ⁨%2$@⁩ Google Takeout फोटो</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ Google Takeout फोटो</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e61727269766564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो तुमच्या जर्नलमध्ये आला.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e6c696e6b6564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोंशी जुळले आणि दुसरी कॉपी न जोडता लिंक केले गेले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e70726f677265737361727269766564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 पैकी ⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आला</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये आले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e70726f677265737366696e6973686564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेल्या 1 पैकी ⁨%2$@⁩ फोटो पूर्ण झाला</string>
+			<key>other</key>
+			<string>निवडलेल्या ⁨%3$@⁩ पैकी ⁨%2$@⁩ फोटो पूर्ण झाले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e756e7265616461626c65736b6970706564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>स्कॅन करताना न वाचता येणारा 1 आयटम वगळला गेला.</string>
+			<key>other</key>
+			<string>स्कॅन करताना न वाचता येणारे ⁨%2$@⁩ आयटम वगळले गेले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e756e737570706f72746564736b6970706564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>स्कॅन करताना सपोर्ट नसलेल्या फॉरमॅटमधील 1 फोटो वगळला गेला.</string>
+			<key>other</key>
+			<string>स्कॅन करताना सपोर्ट नसलेल्या फॉरमॅटमधील ⁨%2$@⁩ फोटो वगळले गेले.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c65646973636f766572792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ संभाव्य एक्सपोर्ट</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ संभाव्य एक्सपोर्ट</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c65646973636f76657279613131792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>इंपोर्ट, ⁨%2$@⁩ संभाव्य एक्सपोर्ट</string>
+			<key>other</key>
+			<string>इंपोर्ट, ⁨%2$@⁩ संभाव्य एक्सपोर्ट</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6566696c65732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फाइल</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फाइल</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c656974656d732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 आयटम</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ आयटम</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6570726f67726573736d6f72652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ · आणखी 1 प्रतीक्षेत</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ · आणखी ⁨%4$@⁩ प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6572656164792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>तुमच्या जर्नलमध्ये 1 तयार</string>
+			<key>other</key>
+			<string>तुमच्या जर्नलमध्ये ⁨%2$@⁩ तयार</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6577616974696e672e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 प्रतीक्षेत</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6669726d6d61726b636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>खुणेची पुष्टी करा · ⁨%2$@⁩ प्रतीक्षेत</string>
+			<key>other</key>
+			<string>खुणेची पुष्टी करा · ⁨%2$@⁩ प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e686f75727361676f2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 तासापूर्वी</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ तासांपूर्वी</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6974656d732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 आयटम</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ आयटम</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6d696e757465732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 मिनिट</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ मिनिटे</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6e6f7465732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 नोट</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ नोट्स</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6f66666c696e65636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ऑफलाइन · ⁨%2$@⁩ प्रतीक्षेत</string>
+			<key>other</key>
+			<string>ऑफलाइन · ⁨%2$@⁩ प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616765732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 पेज</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ पेज</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616972616761696e636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>पुन्हा पेअर करा · ⁨%2$@⁩ प्रतीक्षेत</string>
+			<key>other</key>
+			<string>पुन्हा पेअर करा · ⁨%2$@⁩ प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70686f746f732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ सिंक होत आहे</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ सिंक होत आहेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63706175736564636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>सिंक पॉज केले · ⁨%2$@⁩ प्रतीक्षेत</string>
+			<key>other</key>
+			<string>सिंक पॉज केले · ⁨%2$@⁩ प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77616974696e67636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ प्रतीक्षेत</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6272696e67696e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 आयटम आणा</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ आयटम आणा</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e63616e7472656164</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फाइल वाचता आली नाही.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फाइल वाचता आल्या नाहीत.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e69636c6f7564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>iCloud वरून 1 फाइल डाउनलोड करायची आहे.</string>
+			<key>other</key>
+			<string>iCloud वरून ⁨%2$@⁩ फाइल डाउनलोड करायच्या आहेत.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e73746f72616765</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>क्लाउड स्टोरेजवरून 1 फाइल डाउनलोड करायची आहे.</string>
+			<key>other</key>
+			<string>क्लाउड स्टोरेजवरून ⁨%2$@⁩ फाइल डाउनलोड करायच्या आहेत.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6c6f77706f776572</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फाइल डाउनलोड होण्याच्या प्रतीक्षेत आहे. लो पॉवर मोड चालू असताना पॉज केले आहे.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फाइल डाउनलोड होण्याच्या प्रतीक्षेत आहेत. लो पॉवर मोड चालू असताना पॉज केले आहे.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6d657465726564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फाइल डाउनलोड होण्याच्या प्रतीक्षेत आहे. मीटर केलेल्या किंवा लो डेटा कनेक्शनवर पॉज केले आहे.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फाइल डाउनलोड होण्याच्या प्रतीक्षेत आहेत. मीटर केलेल्या किंवा लो डेटा कनेक्शनवर पॉज केले आहे.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6f66666c696e65</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फाइल डाउनलोड होण्याच्या प्रतीक्षेत आहे. ऑफलाइन असताना पॉज केले आहे.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फाइल डाउनलोड होण्याच्या प्रतीक्षेत आहेत. ऑफलाइन असताना पॉज केले आहे.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e736c656570696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फाइल डाउनलोड होण्याच्या प्रतीक्षेत आहे. हा mac स्लीपमध्ये असताना पॉज केले आहे.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फाइल डाउनलोड होण्याच्या प्रतीक्षेत आहेत. हा mac स्लीपमध्ये असताना पॉज केले आहे.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e69636c6f7564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>आणखी 1 फक्त iCloud मध्ये आहे (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>आणखी ⁨%3$@⁩ फक्त iCloud मध्ये आहेत (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e73746f72616765</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>आणखी 1 फक्त क्लाउड स्टोरेजमध्ये आहे (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>आणखी ⁨%3$@⁩ फक्त क्लाउड स्टोरेजमध्ये आहेत (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f6e2e69636c6f7564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>यांपैकी 1 आधी iCloud वरून डाउनलोड होते (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>यांपैकी ⁨%3$@⁩ आधी iCloud वरून डाउनलोड होतात (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f6e2e73746f72616765</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>यांपैकी 1 आधी क्लाउड स्टोरेजवरून डाउनलोड होते (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>यांपैकी ⁨%3$@⁩ आधी क्लाउड स्टोरेजवरून डाउनलोड होतात (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e77616974696e676f66662e69636c6f7564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फाइल फक्त iCloud मध्ये आहे, त्यामुळे ती अजून येऊ शकत नाही.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फाइल फक्त iCloud मध्ये आहेत, त्यामुळे त्या अजून येऊ शकत नाहीत.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e77616974696e676f66662e73746f72616765</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फाइल फक्त क्लाउड स्टोरेजमध्ये आहे, त्यामुळे ती अजून येऊ शकत नाही.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फाइल फक्त क्लाउड स्टोरेजमध्ये आहेत, त्यामुळे त्या अजून येऊ शकत नाहीत.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e65737464617973</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 दिवस</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ दिवस</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6573747365676d656e7473</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>~1 भाग</string>
+			<key>other</key>
+			<string>~⁨%2$@⁩ भाग</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e65737474686f7567687473</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>~1 विचार</string>
+			<key>other</key>
+			<string>~⁨%2$@⁩ विचार</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e66616c6c6261636b</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फाइलचा कंटेंट जोडता आला नाही, त्यामुळे फक्त तिचा तपशील आला.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फाइलचा कंटेंट जोडता आला नाही, त्यामुळे फक्त त्यांचा तपशील आला.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6d616e79</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोल्डर</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोल्डर</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6e656564617474656e74696f6e6d616e79</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोल्डरकडे लक्ष देण्याची गरज आहे</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोल्डरकडे लक्ष देण्याची गरज आहे</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6f6e636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ चालू</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ चालू</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e7061676570726f6772657373636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ आयटम तुमच्या जर्नलमध्ये</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ आयटम तुमच्या जर्नलमध्ये</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e706175736564636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ पॉज केले</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ पॉज केली</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573636f756e7473</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>निवडलेल्या 1 पैकी ⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये</string>
+			<key>other</key>
+			<string>निवडलेल्या ⁨%3$@⁩ पैकी ⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573696e6a6f75726e616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो तुमच्या जर्नलमध्ये</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो तुमच्या जर्नलमध्ये</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475736f726967696e616c73</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 मूळ फाइल निवडली</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ मूळ फाइल निवडल्या</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573756e617661696c61626c65</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो उपलब्ध नाही</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो उपलब्ध नाहीत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573756e6461746564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>काढल्याची तारीख नसलेला 1 फोटो. तुमच्या जर्नलमध्ये तपासा.</string>
+			<key>other</key>
+			<string>काढल्याची तारीख नसलेले ⁨%2$@⁩ फोटो. तुमच्या जर्नलमध्ये तपासा.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e70686f746f732e73746174757377616974696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 फोटो या mac वर प्रतीक्षेत</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ फोटो या mac वर प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e70726576696577636f6e74656e746f6e6c79</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>कंटेंटसह 1 फाइल (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>कंटेंटसह ⁨%3$@⁩ फाइल (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e70726576696577636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 आयटम</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ आयटम</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e707265766965776d6574616f6e6c79</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>इतर 1 फाइल (फक्त तपशील)</string>
+			<key>other</key>
+			<string>इतर ⁨%2$@⁩ फाइल (फक्त तपशील)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e707265766965777370616e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 आयटम · ⁨%2$@⁩ ते ⁨%3$@⁩</string>
+			<key>other</key>
+			<string>⁨%4$@⁩ आयटम · ⁨%2$@⁩ ते ⁨%3$@⁩</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e74696c6570726f6772657373636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ · ⁨%3$@⁩ पैकी ⁨%4$@⁩ तुमच्या जर्नलमध्ये</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ · ⁨%3$@⁩ पैकी ⁨%4$@⁩ तुमच्या जर्नलमध्ये</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e77616974696e67636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ सिंक होण्याच्या प्रतीक्षेत</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ सिंक होण्याच्या प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e77616974696e67666f6c646572636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ · ⁨%3$@⁩ सिंक होण्याच्या प्रतीक्षेत</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ · ⁨%3$@⁩ सिंक होण्याच्या प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6c6f63616c2e636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ आठवण प्रतीक्षेत</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ आठवणी प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b62797465636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>पेअरिंग लिंकच्या डेटाची लांबी चुकीची आहे: ⁨%2$@⁩ बाइट</string>
+			<key>other</key>
+			<string>पेअरिंग लिंकच्या डेटाची लांबी चुकीची आहे: ⁨%2$@⁩ बाइट</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573652e6465636b686f757273</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>पॉज केले, 1 तास बाकी</string>
+			<key>other</key>
+			<string>पॉज केले, ⁨%2$@⁩ तास बाकी</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573652e6465636b686f7572736d696e75746573</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>पॉज केले, 1 तास ⁨%2$@⁩ मि बाकी</string>
+			<key>other</key>
+			<string>पॉज केले, ⁨%3$@⁩ तास ⁨%2$@⁩ मि बाकी</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573652e686f7572736c656674</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>पॉज केले, ⁨%2$@⁩ ता बाकी</string>
+			<key>other</key>
+			<string>पॉज केले, ⁨%2$@⁩ ता बाकी</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573652e686f7572736d696e757465736c656674</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>पॉज केले, ⁨%3$@⁩ ता ⁨%2$@⁩ मि बाकी</string>
+			<key>other</key>
+			<string>पॉज केले, ⁨%3$@⁩ ता ⁨%2$@⁩ मि बाकी</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573652e6d696e757465736c656674</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>पॉज केले, ⁨%2$@⁩ मि बाकी</string>
+			<key>other</key>
+			<string>पॉज केले, ⁨%2$@⁩ मि बाकी</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573652e7365636f6e64736c656674</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>पॉज केले, ⁨%2$@⁩ से बाकी</string>
+			<key>other</key>
+			<string>पॉज केले, ⁨%2$@⁩ से बाकी</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573656d616e616765722e6d696e732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 मि</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ मि</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70686f746f732e706167652e70726f6772657373636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ फोटो तपासला</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ फोटो तपासले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ आयटम स्कॅन करत आहे… फक्त तपशील, अजून एकही फोटो आणलेला नाही.</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ आयटम स्कॅन करत आहे… फक्त तपशील, अजून एकही फोटो आणलेला नाही.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70686f746f732e74696c652e70726f6772657373636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ तपासला</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ तपासले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f742e7061676570726f6772657373636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ पूर्ण</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ पूर्ण</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f742e74696c6570726f6772657373</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ पूर्ण</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ पूर्ण</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f74636f70792e73637265656e73686f74732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 स्क्रीनशॉट</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ स्क्रीनशॉट</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f74732e6272696e67696e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 स्क्रीनशॉट आणा</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ स्क्रीनशॉट आणा</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f74732e63616e6e6f746272696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 स्क्रीनशॉट येऊ शकत नाही, त्यामुळे तो फोल्डरमध्येच राहतो.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ स्क्रीनशॉट येऊ शकत नाहीत, त्यामुळे ते फोल्डरमध्येच राहतात.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f74732e63616e6e6f7472656164</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 स्क्रीनशॉट वाचता आला नाही.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ स्क्रीनशॉट वाचता आले नाहीत.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7368617265642e73613132</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>दुसऱ्या डिव्हाइसवरून</string>
+			<key>other</key>
+			<string>इतर ⁨%2$@⁩ डिव्हाइसवरून</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e736f757263652e686f757273</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 तास</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ तास</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475732e64656c69766572656477616974696e67636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>तुमच्या जर्नलमध्ये शेवटचे जोडले ⁨%2$@⁩ · ⁨%3$@⁩ प्रतीक्षेत आहे</string>
+			<key>other</key>
+			<string>तुमच्या जर्नलमध्ये शेवटचे जोडले ⁨%2$@⁩ · ⁨%3$@⁩ प्रतीक्षेत आहेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475732e666f6f746572617474656e74696f6e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>सर्वकाही या mac वरच राहते · परवानग्यांकडे लक्ष देण्याची गरज आहे · 1 मायक्रोफोन</string>
+			<key>other</key>
+			<string>सर्वकाही या mac वरच राहते · परवानग्यांकडे लक्ष देण्याची गरज आहे · ⁨%2$@⁩ मायक्रोफोन</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475732e666f6f7465726772616e746564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>सर्वकाही या mac वरच राहते · परवानग्या दिल्या आहेत · 1 मायक्रोफोन</string>
+			<key>other</key>
+			<string>सर्वकाही या mac वरच राहते · परवानग्या दिल्या आहेत · ⁨%2$@⁩ मायक्रोफोन</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475732e6e6576657277616974696e67636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>अजून काहीही जोडले नाही · ⁨%2$@⁩ प्रतीक्षेत आहे</string>
+			<key>other</key>
+			<string>अजून काहीही जोडले नाही · ⁨%2$@⁩ प्रतीक्षेत आहेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475732e72656c696e6b77616974696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ भाग या mac वर प्रतीक्षेत आहे. सिंक पुन्हा सुरू करण्यासाठी जर्नल सेटिंग्जमध्ये पुन्हा लिंक करा.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ भाग या mac वर प्रतीक्षेत आहेत. सिंक पुन्हा सुरू करण्यासाठी जर्नल सेटिंग्जमध्ये पुन्हा लिंक करा.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e6d6f726577616974696e67636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>आणखी ⁨%2$@⁩ प्रतीक्षेत</string>
+			<key>other</key>
+			<string>आणखी ⁨%2$@⁩ प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e672e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ भाग प्रतीक्षेत</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ भाग प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e67686572652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ भाग येथे प्रतीक्षेत</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ भाग येथे प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e67686572656b6570746f6e746869736d6163756e74696c796f75726a6f75726e2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ भाग येथे प्रतीक्षेत · तुमचे जर्नल तो दिवस वाचू शकेपर्यंत या mac वर ठेवला आहे</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ भाग येथे प्रतीक्षेत · तुमचे जर्नल तो दिवस वाचू शकेपर्यंत या mac वर ठेवले आहेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e67686572656e6f7468696e6769736c6f737473796e63726573756d65737768652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ भाग येथे प्रतीक्षेत · काहीही हरवलेले नाही, जर्नल परत आल्यावर सिंक पुन्हा सुरू होते</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ भाग येथे प्रतीक्षेत · काहीही हरवलेले नाही, जर्नल परत आल्यावर सिंक पुन्हा सुरू होते</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7465726d696e616c2e68656c647365676d656e7473</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ जुना भाग जाऊ शकला नाही आणि या mac वरच राहिला</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ जुने भाग जाऊ शकले नाहीत आणि या mac वरच राहिले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e75692e63616e74626573656e742e6e61746976652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ भाग पाठवता येत नाही</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ भाग पाठवता येत नाहीत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e75692e6e6f74657370726f6772657373636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ नोट तुमच्या जर्नलमध्ये</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ पैकी ⁨%2$@⁩ नोट्स तुमच्या जर्नलमध्ये</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e75692e6e6f746f6e746869736d6163636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ अजून या mac वर नाही</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ अजून या mac वर नाहीत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e75692e746f6f6c61726765636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ 4 MB पेक्षा मोठी, पाठवली नाही</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ 4 MB पेक्षा मोठ्या, पाठवल्या नाहीत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e75692e77616974696e67746f73796e63636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ सिंक होण्याच्या प्रतीक्षेत</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ सिंक होण्याच्या प्रतीक्षेत</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7569636f70792e7468696e67736e656564617474656e74696f6e2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 गोष्टीकडे लक्ष देण्याची गरज आहे</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ गोष्टींकडे लक्ष देण्याची गरज आहे</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

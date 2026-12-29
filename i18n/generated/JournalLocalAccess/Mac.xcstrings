@@ -58,6 +58,12 @@
             "value": "응답 없음: ⁨%1$@⁩"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उत्तर मिळाले नाही: ⁨%1$@⁩"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -144,6 +150,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "상태 코드 ⁨%1$@⁩: ⁨%2$@⁩"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्थिती ⁨%1$@⁩: ⁨%2$@⁩"
           }
         },
         "my": {
@@ -234,6 +246,12 @@
             "value": "응답에 사용할 수 있는 링크가 없었습니다"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उत्तरात वापरण्याजोगी लिंक नव्हती"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -320,6 +338,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "제공된 이유 없음"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कारण दिलेले नाही"
           }
         },
         "my": {

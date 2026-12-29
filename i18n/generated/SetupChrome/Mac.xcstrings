@@ -58,6 +58,12 @@
             "value": "⁨%1$@⁩ ⁨%2$@⁩"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -141,6 +147,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, ⁨%2$@⁩"
+          }
+        },
+        "mr": {
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩, ⁨%2$@⁩"
@@ -232,6 +244,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "화면"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्क्रीन"
           }
         },
         "my": {

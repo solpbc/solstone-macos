@@ -58,6 +58,12 @@
             "value": "solstone"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -141,6 +147,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "mr": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone"
@@ -234,6 +246,12 @@
             "value": "solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुम्ही solstone ॲपसोबत जे शेअर करता ते हे ॲप घेते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -320,6 +338,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुम्ही solstone ॲपसोबत जे शेअर करता ते हे ॲप घेते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते."
           }
         },
         "my": {
@@ -410,6 +434,12 @@
             "value": "solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुम्ही solstone ॲपसोबत जे शेअर करता ते हे ॲप घेते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -498,6 +528,12 @@
             "value": "solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुम्ही solstone ॲपसोबत जे शेअर करता ते हे ॲप घेते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -581,6 +617,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc. All rights reserved."
+          }
+        },
+        "mr": {
           "stringUnit": {
             "state": "translated",
             "value": "© 2026 sol pbc. All rights reserved."
@@ -674,6 +716,12 @@
             "value": "solstone 앱은 메모를 가져올 때 이 mac의 Apple 메모에서 메모를 읽으며, 그 모두가 내 저널에 들어갑니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुम्ही या mac वरील Apple Notes मधून नोट्स इंपोर्ट करता तेव्हा solstone ॲप त्या वाचते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -760,6 +808,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "solstone 앱은 사진 보관함에 있는 사진의 세부 정보를 읽고, 내 저널이 고른 사진의 작은 사본만 받아 내 저널에 추가합니다. 사진 보관함의 내용은 변경되지 않으며, 가려진 사진은 절대 읽지 않습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ॲप तुमच्या लायब्ररीमधील फोटोचा तपशील वाचते आणि तुमचे जर्नल जे फोटो निवडते फक्त त्यांच्याच छोट्या कॉपी घेऊन तुमच्या जर्नलमध्ये जोडते. तुमच्या लायब्ररीमध्ये काहीही बदलले जात नाही, आणि लपवलेले फोटो कधीही वाचले जात नाहीत."
           }
         },
         "my": {
@@ -850,6 +904,12 @@
             "value": "solstone 앱은 요청하면 다운로드 폴더에 내보내기 파일이 있는지 확인하고, 폴더를 선택하면 그 폴더의 메모, 스크린샷 또는 파일을 받습니다. 선택한 것만 내 저널에 들어갑니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुम्ही तपासायला सांगितलेले एक्सपोर्ट solstone ॲप Downloads मध्ये शोधते, किंवा तुम्ही निवडलेल्या फोल्डरमधील नोट्स, स्क्रीनशॉट अथवा फाइल घेते, आणि फक्त तुम्ही निवडलेलेच तुमच्या जर्नलमध्ये जाते."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -938,6 +998,12 @@
             "value": "solstone 앱은 요청하면 문서 폴더에 내보내기 파일이 있는지 확인하고, 폴더를 선택하면 그 폴더의 메모, 스크린샷 또는 파일을 받습니다. 선택한 것만 내 저널에 들어갑니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुम्ही तपासायला सांगितलेले एक्सपोर्ट solstone ॲप Documents मध्ये शोधते, किंवा तुम्ही निवडलेल्या फोल्डरमधील नोट्स, स्क्रीनशॉट अथवा फाइल घेते, आणि फक्त तुम्ही निवडलेलेच तुमच्या जर्नलमध्ये जाते."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1024,6 +1090,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "solstone 앱은 스크린샷을 켜면 데스크탑 폴더의 스크린샷을 받고, 폴더를 선택하면 그 폴더의 메모와 파일을 받으며, 요청하면 데스크탑 폴더에 내보내기 파일이 있는지 확인합니다. 선택한 것만 내 저널에 들어갑니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुम्ही स्क्रीनशॉट चालू करता तेव्हा Desktop वरील स्क्रीनशॉट, किंवा तुम्ही निवडलेल्या फोल्डरमधील नोट्स आणि फाइल solstone ॲप घेते, किंवा तुम्ही सांगितल्यावर एक्सपोर्टसाठी Desktop तपासते, आणि फक्त तुम्ही निवडलेलेच तुमच्या जर्नलमध्ये जाते."
           }
         },
         "my": {

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>solstone</string>
+	<key>CFBundleName</key>
+	<string>solstone</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>तुम्ही या mac वरील Apple Notes मधून नोट्स इंपोर्ट करता तेव्हा solstone ॲप त्या वाचते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>तुम्ही स्क्रीनशॉट चालू करता तेव्हा Desktop वरील स्क्रीनशॉट, किंवा तुम्ही निवडलेल्या फोल्डरमधील नोट्स आणि फाइल solstone ॲप घेते, किंवा तुम्ही सांगितल्यावर एक्सपोर्टसाठी Desktop तपासते, आणि फक्त तुम्ही निवडलेलेच तुमच्या जर्नलमध्ये जाते.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>तुम्ही तपासायला सांगितलेले एक्सपोर्ट solstone ॲप Documents मध्ये शोधते, किंवा तुम्ही निवडलेल्या फोल्डरमधील नोट्स, स्क्रीनशॉट अथवा फाइल घेते, आणि फक्त तुम्ही निवडलेलेच तुमच्या जर्नलमध्ये जाते.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>तुम्ही तपासायला सांगितलेले एक्सपोर्ट solstone ॲप Downloads मध्ये शोधते, किंवा तुम्ही निवडलेल्या फोल्डरमधील नोट्स, स्क्रीनशॉट अथवा फाइल घेते, आणि फक्त तुम्ही निवडलेलेच तुमच्या जर्नलमध्ये जाते.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 sol pbc. All rights reserved.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>तुम्ही solstone ॲपसोबत जे शेअर करता ते हे ॲप घेते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>तुम्ही solstone ॲपसोबत जे शेअर करता ते हे ॲप घेते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>solstone ॲप तुमच्या लायब्ररीमधील फोटोचा तपशील वाचते आणि तुमचे जर्नल जे फोटो निवडते फक्त त्यांच्याच छोट्या कॉपी घेऊन तुमच्या जर्नलमध्ये जोडते. तुमच्या लायब्ररीमध्ये काहीही बदलले जात नाही, आणि लपवलेले फोटो कधीही वाचले जात नाहीत.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>तुम्ही solstone ॲपसोबत जे शेअर करता ते हे ॲप घेते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते.</string>
+	<key>NSSystemAudioRecordingUsageDescription</key>
+	<string>तुम्ही solstone ॲपसोबत जे शेअर करता ते हे ॲप घेते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते.</string>
+</dict>
+</plist>

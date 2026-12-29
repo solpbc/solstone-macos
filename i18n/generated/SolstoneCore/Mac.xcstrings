@@ -58,6 +58,12 @@
             "value": "⁨%1$@⁩ · 마지막으로 확인됨: ⁨%2$@⁩"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ · शेवटचे दिसले ⁨%2$@⁩"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -144,6 +150,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "solstone macos 앱"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone macos ॲप"
           }
         },
         "my": {
@@ -234,6 +246,12 @@
             "value": "저널"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "journal"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -322,6 +340,12 @@
             "value": "⁨%1$@⁩ 버전을 알 수 없음"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ अज्ञात"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -405,6 +429,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩"
+          }
+        },
+        "mr": {
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩"
@@ -498,6 +528,12 @@
             "value": "solstone 앱"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ॲप"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -584,6 +620,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "내 저널"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे जर्नल"
           }
         },
         "my": {
@@ -674,6 +716,12 @@
             "value": "solstone의 다른 부분"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone चा दुसरा भाग"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -762,6 +810,12 @@
             "value": "계속 실행되게 하는 보조 프로그램"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ते सुरू ठेवणारा हेल्पर"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -848,6 +902,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비공개 네트워크"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाजगी नेटवर्क"
           }
         },
         "my": {

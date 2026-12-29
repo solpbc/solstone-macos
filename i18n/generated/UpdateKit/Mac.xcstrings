@@ -58,6 +58,12 @@
             "value": "solstone"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -141,6 +147,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "mr": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone.app"
@@ -234,6 +246,12 @@
             "value": "업데이트 확인 실패"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट तपासता आले नाही"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -320,6 +338,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "방금"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आत्ताच"
           }
         },
         "my": {
@@ -410,6 +434,12 @@
             "value": "다시 확인"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुन्हा तपासा"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -496,6 +526,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다시 시도"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुन्हा प्रयत्न करा"
           }
         },
         "my": {
@@ -586,6 +622,12 @@
             "value": "업데이트"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -672,6 +714,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "취소"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रद्द करा"
           }
         },
         "my": {
@@ -762,6 +810,12 @@
             "value": "자동 업데이트"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपोआप अपडेट"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -848,6 +902,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "자동으로 업데이트 확인"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपोआप अपडेट तपासा"
           }
         },
         "my": {
@@ -938,6 +998,12 @@
             "value": "지금 확인"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आता तपासा"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1024,6 +1090,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "닫기"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिसमिस करा"
           }
         },
         "my": {
@@ -1114,6 +1186,12 @@
             "value": "다운로드"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड करा"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1200,6 +1278,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "백그라운드에서 업데이트 다운로드"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बॅकग्राउंडमध्ये अपडेट डाउनलोड करा"
           }
         },
         "my": {
@@ -1290,6 +1374,12 @@
             "value": "매일"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दररोज"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1376,6 +1466,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "매월"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दरमहा"
           }
         },
         "my": {
@@ -1466,6 +1562,12 @@
             "value": "매주"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दर आठवड्याला"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1552,6 +1654,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인 주기"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किती वेळा"
           }
         },
         "my": {
@@ -1642,6 +1750,12 @@
             "value": "업데이트를 확인한 적 없음"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट कधीही तपासली नाहीत"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1728,6 +1842,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "온라인에서 전체 업데이트 내용 보기"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संपूर्ण नोट्स ऑनलाइन वाचा"
           }
         },
         "my": {
@@ -1818,6 +1938,12 @@
             "value": "새로운 기능"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नवीन काय आहे"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -1904,6 +2030,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인 중…"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तपासत आहे…"
           }
         },
         "my": {
@@ -1994,6 +2126,12 @@
             "value": "업데이트 프로그램을 시작하지 못했습니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेटर सुरू करता आला नाही."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -2080,6 +2218,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "업데이트 시스템을 준비하지 못했습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट सिस्टम तयार करता आली नाही."
           }
         },
         "my": {
@@ -2170,6 +2314,12 @@
             "value": "다운로드가 이미 진행 중입니다"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड आधीच सुरू आहे"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -2256,6 +2406,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다운로드를 마무리하는 중입니다"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड पूर्ण होत आहे"
           }
         },
         "my": {
@@ -2346,6 +2502,12 @@
             "value": "설치 프로그램에 이미 넘겨주는 중입니다"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इंस्टॉलरकडे सोपवण्याचे काम आधीच सुरू आहे"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -2432,6 +2594,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "먼저 업데이트에 대한 선택이 필요합니다"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेटसाठी आधी निवड आवश्यक आहे"
           }
         },
         "my": {
@@ -2522,6 +2690,12 @@
             "value": "자동 확인이 꺼져 있습니다. 여전히 직접 확인할 수 있습니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपोआप तपासणी बंद आहे. तुम्ही अजूनही स्वतः तपासू शकता."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -2608,6 +2782,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "업데이트 확인 중"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट तपासत आहे"
           }
         },
         "my": {
@@ -2698,6 +2878,12 @@
             "value": "### 추가됨\n- 이제 화면 분석을 전부 내 Apple Silicon Mac에서 실행할 수 있습니다. 설정에서 기기 내 옵션을 선택하면 그 작업이 로컬에서 실행되며, 해당 화면 이미지에 관한 것은 클라우드 제공업체로 전혀 전송되지 않습니다. 직접 켜야 사용할 수 있고, 지금은 비전만 지원하며, 메모리가 16 GB 이상인 Mac이 필요합니다. 처음 켤 때 모델을 한 번 다운로드합니다.\n- 이제 메뉴 막대가 내 저널에 확인이 필요할 때 알려 주고, 다시 시작하거나 초기 설정을 할 수 있도록 설정을 엽니다.\n- 이제 따로 설치하는 것 없이 Anthropic 또는 OpenAI 계정으로 solstone을 사용할 수 있습니다. 설정에서 제공업체를 켜고 키를 붙여 넣으면 solstone이 필요한 것을 스스로 설치합니다.\n\n### 변경됨\n- 타임라인 화면을 다시 만들었습니다. 어떤 창 너비에도 맞고, 각 항목이 온 곳을 그 날짜로 가는 링크와 함께 표시하며, 새 날짜가 정리되면 그 자리에서 새로 고쳐집니다.\n- 긴 할 일 목록이 더 빨리 열립니다. 이제 solstone은 처음부터 전체 목록을 표시하지 않고, 중요한 항목만 담은 첫 화면과 \"더 보기\" 버튼을 표시합니다.\n- 휴대전화 페어링이 더 안정적이며, 메뉴의 일시 중지 상태가 이제 \"일시 중지됨 - 8분 남음\"으로 표시되어 solstone이 재개될 때까지 남은 시간을 분명히 알 수 있습니다.\n\n### 수정됨\n- 내 저널에서 재생되지 않던 동영상과 오디오가 이제 제대로 재생되며, 여전히 재생할 수 없는 드문 파일에는 더 명확한 메시지가 표시됩니다.\n- 말이 빽빽하게 이어지는 부분에서 전사가 완전히 실패할 수 있었습니다. 이제 스스로 복구되며, 실패한 구간은 알림 없이 사라지지 않고 표시됩니다.\n- 처음 시작할 때 페이지가 가끔 불러오는 중에 멈췄고, 1.2.1에서 일시 중지 및 오류 메뉴 막대 아이콘의 해가 사라졌습니다. 두 문제 모두 해결했으며, 내부 안정성도 개선했습니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### नवीन जोडलेले\n- तुम्ही आता स्क्रीनवरील तपासणी पूर्णपणे तुमच्या स्वतःच्या Apple Silicon Mac वर चालवू शकता. सेटिंग्जमध्ये डिव्हाइसवरील पर्याय निवडा, आणि ते काम लोकल पातळीवर चालते आणि त्या फ्रेमबद्दल काहीही क्लाउड प्रदात्याकडे जात नाही. हे ऐच्छिक आहे, आत्ता फक्त इमेज ओळखण्यापुरते मर्यादित आहे आणि यासाठी किमान 16 GB मेमरी असलेला Mac आवश्यक आहे. ते पहिल्यांदा चालू करताना एकदाच मॉडेल डाउनलोड होते.\n- तुमच्या जर्नलकडे लक्ष देण्याची गरज असते तेव्हा आता मेनू बार तुम्हाला सांगतो आणि रीस्टार्ट किंवा सेटअपसाठी सेटिंग्ज उघडतो.\n- तुम्ही आता वेगळे काहीही इंस्टॉल न करता तुमच्या Anthropic किंवा OpenAI खात्याने solstone चालवू शकता. सेटिंग्जमध्ये प्रदाता चालू करा आणि तुमची की पेस्ट करा, म्हणजे solstone स्वतःला जे हवे ते इंस्टॉल करते.\n\n### बदललेले\n- टाइमलाइन व्ह्यू पुन्हा तयार केला आहे. तो कोणत्याही विंडोच्या रुंदीत बसतो, त्या दिवसाच्या लिंकसह प्रत्येक नोंद कुठून आली ते दाखवतो आणि नवीन दिवस तयार होताच आहे तिथेच रिफ्रेश होतो.\n- मोठ्या कामांच्या सूची आता जलद लोड होतात. संपूर्ण सूची एकाच वेळी दाखवण्याऐवजी solstone आता \"आणखी दाखवा\" नियंत्रणासह पहिली सोपी स्क्रीन दाखवते.\n- फोन पेअर करणे आता अधिक विश्वासार्ह आहे, आणि मेनूमधील पॉज केलेली स्थिती आता \"पॉज केले, 8 मि बाकी\" अशी वाचता येते, जेणेकरून solstone पुन्हा सुरू होण्यासाठी उरलेला पॉजचा वेळ स्पष्ट दिसतो.\n\n### दुरुस्त केलेले\n- तुमच्या जर्नलमधील जे व्हिडिओ आणि ऑडिओ प्ले होत नव्हते ते आता नीट प्ले होतात, आणि जी एखादी दुर्मीळ फाइल अजूनही प्ले होऊ शकत नाही त्यावर अधिक स्पष्ट मेसेज दिसतो.\n- ट्रान्सक्रिप्शनमध्ये बोलण्याचा दाट भाग आल्यावर ते पूर्णपणे अयशस्वी होऊ शकत होते; ते आता स्वतःहून सावरते आणि अयशस्वी झालेले भाग गुपचूप गायब होण्याऐवजी समोर दाखवले जातात.\n- कधीकधी सुरुवातीला पेज लोड होताना अडकून पडायची, आणि 1.2.1 मध्ये पॉज केलेले आणि त्रुटीचे मेनू बार आयकन त्यांचा सूर्य गमावून बसले होते. या दोन्ही समस्या, तसेच अंतर्गत स्थिरतेतील सुधारणा पूर्ण केल्या आहेत."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -2784,6 +2970,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "디버그 상태"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डीबग स्थिती"
           }
         },
         "my": {
@@ -2874,6 +3066,12 @@
             "value": "나중으로 미루었으며, 저널 초기 설정이 끝나면 계속됩니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुढे ढकलले, जर्नल सेटअप नंतर सुरू होईल."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -2960,6 +3158,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "나중으로 미루었으며, 내 저널이 준비되면 계속됩니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुढे ढकलले, तुमचे जर्नल तयार झाल्यावर सुरू होईल."
           }
         },
         "my": {
@@ -3050,6 +3254,12 @@
             "value": "다운로드 완료, ⁨%1$@⁩."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड पूर्ण झाले, ⁨%1$@⁩."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -3136,6 +3346,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ 다운로드됨."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ डाउनलोड झाले."
           }
         },
         "my": {
@@ -3226,6 +3442,12 @@
             "value": "⁨%1$@⁩ 다운로드 중"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ डाउनलोड होत आहे"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -3312,6 +3534,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "백그라운드에서 업데이트 다운로드 중…"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पार्श्वभूमीत अपडेट डाउनलोड होत आहे…"
           }
         },
         "my": {
@@ -3402,6 +3630,12 @@
             "value": "백그라운드에서 ⁨%1$@⁩ 다운로드 중…"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पार्श्वभूमीत ⁨%1$@⁩ डाउनलोड होत आहे…"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -3488,6 +3722,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "자동 확인 켜기"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपोआप तपासणी चालू करा"
           }
         },
         "my": {
@@ -3578,6 +3818,12 @@
             "value": "마무리 중"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अंतिम टप्पा सुरू आहे"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -3664,6 +3910,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "백그라운드에서 ⁨%1$@⁩ 마무리 중…"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पार्श्वभूमीत ⁨%1$@⁩ पूर्ण होत आहे…"
           }
         },
         "my": {
@@ -3754,6 +4006,12 @@
             "value": "백그라운드에서 마무리 중…"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पार्श्वभूमीत पूर्ण होत आहे…"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -3840,6 +4098,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "설치 후 ⁨%1$@⁩ 다시 시작"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ इंस्टॉल करून रीस्टार्ट करा"
           }
         },
         "my": {
@@ -3930,6 +4194,12 @@
             "value": "⁨%1$@⁩ 설치 중"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ इंस्टॉल होत आहे"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4016,6 +4286,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ 앱이 설치 프로그램에 작업을 넘겨주고 있습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ इंस्टॉलरकडे सोपवत आहे."
           }
         },
         "my": {
@@ -4106,6 +4382,12 @@
             "value": "⁨%1$@⁩ ⁨%2$@⁩ 버전을 다운로드할 준비가 되었습니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ डाउनलोडसाठी तयार आहे."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4192,6 +4474,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩ 버전이 준비되어 원할 때 설치할 수 있습니다"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ तयार आहे, तुमच्या सोयीने"
           }
         },
         "my": {
@@ -4282,6 +4570,12 @@
             "value": "다음에 ⁨%1$@⁩ 앱을 종료했다가 다시 열면 적용됩니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुढच्या वेळी तुम्ही ⁨%1$@⁩ बंद करून पुन्हा उघडल्यावर ते लागू होईल."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4368,6 +4662,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "마지막 확인: ⁨%1$@⁩"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेवटचे तपासले ⁨%1$@⁩"
           }
         },
         "my": {
@@ -4458,6 +4758,12 @@
             "value": "마지막 확인: ⁨%1$@⁩ · 확인 실패"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेवटचे तपासले ⁨%1$@⁩ · तपासणी अयशस्वी"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4544,6 +4850,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "마지막 확인: ⁨%1$@⁩ · 업데이트 없음"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेवटचे तपासले ⁨%1$@⁩ · अपडेट आढळले नाही"
           }
         },
         "my": {
@@ -4634,6 +4946,12 @@
             "value": "마지막 확인: ⁨%1$@⁩ · ⁨%2$@⁩ 버전 찾음"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेवटचे तपासले ⁨%1$@⁩ · आवृत्ती ⁨%2$@⁩ आढळली"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4720,6 +5038,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "마지막 확인: ⁨%1$@⁩ · ⁨%2$@⁩ 버전 설치 준비됨"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेवटचे तपासले ⁨%1$@⁩ · आवृत्ती ⁨%2$@⁩ इंस्टॉल करण्यासाठी तयार"
           }
         },
         "my": {
@@ -4810,6 +5134,12 @@
             "value": "지금 최신 버전을 찾고 있습니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आत्ता सर्वात नवीन आवृत्ती शोधत आहे."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -4896,6 +5226,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "업데이트를 확인할 때는 updates.solstone.app에서 서명된 업데이트 파일을 가져오며, 웹사이트를 방문할 때와 같은 일반적인 서버 로그가 남습니다. 사용 데이터는 전송되지 않습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट तपासणी updates.solstone.app वरून स्वाक्षरी केलेल्या अपडेट फाइल आणते आणि कोणत्याही वेबसाइटला भेट दिल्यासारखेच सामान्य सर्व्हर लॉग तयार करते. कोणताही वापर डेटा पाठवला जात नाही."
           }
         },
         "my": {
@@ -4986,6 +5322,12 @@
             "value": "⁨%2$@⁩ 중 ⁨%1$@⁩ 다운로드됨."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%2$@⁩ पैकी ⁨%1$@⁩ डाउनलोड झाले."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -5072,6 +5414,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다운로드한 업데이트를 준비하는 중"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड केलेले अपडेट तयार करत आहे"
           }
         },
         "my": {
@@ -5162,6 +5510,12 @@
             "value": "⁨%1$@⁩ 설치 준비됨"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ इंस्टॉल करण्यासाठी तयार"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -5248,6 +5602,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "v⁨%1$@⁩ 설치 준비됨"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "v⁨%1$@⁩ इंस्टॉल करण्यासाठी तयार"
           }
         },
         "my": {
@@ -5338,6 +5698,12 @@
             "value": "⁨%1$@⁩ 앱을 다시 시작하여 설치"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इंस्टॉल करण्यासाठी ⁨%1$@⁩ रीस्टार्ट करा"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -5424,6 +5790,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다시 시도 중…"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुन्हा प्रयत्न करत आहे…"
           }
         },
         "my": {
@@ -5514,6 +5886,12 @@
             "value": "업데이트가 다운로드되어 원할 때 설치할 수 있습니다. ⁨%1$@⁩"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट डाउनलोड झाले आहे आणि तुमच्या सोयीने इंस्टॉल करता येईल. ⁨%1$@⁩"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -5600,6 +5978,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "업데이트가 다운로드되었으며, ⁨%1$@⁩ 앱이 다시 실행될 때 설치됩니다. ⁨%2$@⁩"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट डाउनलोड झाले आहे आणि ⁨%1$@⁩ पुन्हा उघडल्यावर ते इंस्टॉल होईल. ⁨%2$@⁩"
           }
         },
         "my": {
@@ -5690,6 +6074,12 @@
             "value": "이 빌드는 스스로 업데이트를 확인할 수 없습니다. ⁨%1$@⁩에서 최신 버전을 다운로드하세요."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ही बिल्ड स्वतःहून अपडेट तपासू शकत नाही. सर्वात नवीन आवृत्ती ⁨%1$@⁩ वरून डाउनलोड करा."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -5776,6 +6166,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "지금은 업데이트 확인이 실행되고 있지 않습니다"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट तपासणी आत्ता सुरू नाही"
           }
         },
         "my": {
@@ -5866,6 +6262,12 @@
             "value": "이 빌드에서는 업데이트를 사용할 수 없습니다"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "या बिल्डमध्ये अपडेट उपलब्ध नाहीत"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -5952,6 +6354,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "업데이트를 사용할 수 없음"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट उपलब्ध नाहीत"
           }
         },
         "my": {
@@ -6042,6 +6450,12 @@
             "value": "⁨%1$@⁩ 버전을 사용할 수 있습니다"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आवृत्ती ⁨%1$@⁩ उपलब्ध आहे"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -6128,6 +6542,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "업데이트 프로그램이 끝나기를 기다리는 중"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेटरचे काम संपण्याच्या प्रतीक्षेत"
           }
         },
         "my": {
@@ -6218,6 +6638,12 @@
             "value": "지금은 확인하지 못했습니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आत्ता तपासता आले नाही."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -6304,6 +6730,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "지금은 확인하지 못했습니다. 앞서 ⁨%1$@⁩ 버전을 찾았습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आत्ता तपासता आले नाही. आवृत्ती ⁨%1$@⁩ आधी आढळली होती."
           }
         },
         "my": {
@@ -6394,6 +6826,12 @@
             "value": "업데이트를 설치할 준비가 되면 ⁨%1$@⁩ 앱에서 알립니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट इंस्टॉल करण्यासाठी तयार झाल्यावर ⁨%1$@⁩ तुम्हाला कळवेल."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -6480,6 +6918,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "며칠 전부터 업데이트가 준비되어 있습니다. 지금 ⁨%1$@⁩ 앱을 다시 시작하여 설치하거나, \"나중에\"를 선택하세요. ⁨%2$@⁩"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक अपडेट काही दिवसांपासून तयार आहे. ते इंस्टॉल करण्यासाठी आता ⁨%1$@⁩ ॲप रीस्टार्ट करा, किंवा \"नंतर\" निवडा. ⁨%2$@⁩"
           }
         },
         "my": {
@@ -6570,6 +7014,12 @@
             "value": "나중으로 미룬 업데이트"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुढे ढकललेले अपडेट"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -6656,6 +7106,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "나중으로 미룬 업데이트 ⁨%1$@⁩"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुढे ढकललेले अपडेट ⁨%1$@⁩"
           }
         },
         "my": {
@@ -6746,6 +7202,12 @@
             "value": "solstone 앱이 다시 시작되는 동안 수신이 일시 중지됩니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ॲप रीस्टार्ट होताना डेटा घेणे पॉज होईल."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -6832,6 +7294,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩ 설치 대기 중"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ इंस्टॉल होण्याच्या प्रतीक्षेत आहे"
           }
         },
         "my": {
@@ -6922,6 +7390,12 @@
             "value": "⁨%1$@⁩ 앱이 다시 시작되는 동안 내 저널을 사용할 수 없습니다."
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ॲप रीस्टार्ट होताना तुमचे जर्नल उपलब्ध नसेल."
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -7010,6 +7484,12 @@
             "value": "나중에"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नंतर"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -7096,6 +7576,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "알 수 없음"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अज्ञात"
           }
         },
         "my": {

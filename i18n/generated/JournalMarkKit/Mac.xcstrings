@@ -58,6 +58,12 @@
             "value": "내 저널입니다"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हे तुमचे जर्नल आहे"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -144,6 +150,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "표식"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खूण"
           }
         },
         "my": {
@@ -234,6 +246,12 @@
             "value": "제시되지 · 않음"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "न · दाखवलेली"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -320,6 +338,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "없음"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उपलब्ध नाही"
           }
         },
         "my": {
@@ -410,6 +434,12 @@
             "value": "내 · 저널"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे · जर्नल"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -496,6 +526,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "내 저널, 표식을 아직 읽지 않음"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे जर्नल, खूण अजून वाचलेली नाही"
           }
         },
         "my": {
@@ -586,6 +622,12 @@
             "value": "내 저널, 아직 설정되지 않음"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे जर्नल, अजून सेट अप केलेले नाही"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -674,6 +716,12 @@
             "value": "내 저널의 표식, 지금은 사용할 수 없음"
           }
         },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमच्या जर्नलची खूण, आत्ता उपलब्ध नाही"
+          }
+        },
         "my": {
           "stringUnit": {
             "state": "translated",
@@ -760,6 +808,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "제시된 신원 없음"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ओळख दाखवली नाही"
           }
         },
         "my": {
