@@ -1212,9 +1212,7 @@ macos.journalimporthost.filetypefilter = tipos de arquivo
 
 macos.journalmarkgeneric.mark = marca
 
-macos.journalmarkgeneric.not = não
-
-macos.journalmarkgeneric.presented = apresentada
+macos.journalmarkgeneric.notpresented = não · apresentada
 
 macos.journalmarkgeneric.unavailable = indisponível
 

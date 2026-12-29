@@ -1066,9 +1066,7 @@ macos.journallocalhttpclient.theanswerheldno = जवाब में इस्�
 
 macos.journalmarkgeneric.mark = निशान
 
-macos.journalmarkgeneric.not = नहीं
-
-macos.journalmarkgeneric.presented = दिखाया गया
+macos.journalmarkgeneric.notpresented = दिखाया · नहीं गया
 
 macos.journalmarkgeneric.unavailable = उपलब्ध नहीं
 

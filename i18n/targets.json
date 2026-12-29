@@ -9,8 +9,7 @@
     "JournalMarkKit": [
       "macos.copy.journalmarkconfirmedline",
       "macos.journalmarkgeneric.mark",
-      "macos.journalmarkgeneric.not",
-      "macos.journalmarkgeneric.presented",
+      "macos.journalmarkgeneric.notpresented",
       "macos.journalmarkgeneric.unavailable",
       "macos.journalmarkgeneric.yourjournal",
       "macos.journalmarkgeneric.yourjournalmarknotreadyet",

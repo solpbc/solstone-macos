@@ -178,178 +178,90 @@
         }
       }
     },
-    "m6d61636f732e6a6f75726e616c6d61726b67656e657269632e6e6f74": {
+    "m6d61636f732e6a6f75726e616c6d61726b67656e657269632e6e6f7470726573656e746564": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "nicht"
+            "value": "nicht · vorgelegt"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "not"
+            "value": "not · presented"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "no"
+            "value": "no · presentado"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "non"
+            "value": "non · présentée"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नहीं"
+            "value": "दिखाया · नहीं गया"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "tidak"
+            "value": "tidak · diberikan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "non"
+            "value": "non · presentato"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "未"
+            "value": "未 · 提示"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "제시되지"
+            "value": "제시되지 · 않음"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "အထောက်အထား"
+            "value": "အထောက်အထား · မပြထားပါ"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "não"
+            "value": "não · apresentada"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "కాదు"
+            "value": "మార్క్ · చూపలేదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไม่ได้"
+            "value": "ไม่ได้ · แสดง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "未"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6a6f75726e616c6d61726b67656e657269632e70726573656e746564": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "vorgelegt"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "presented"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "presentado"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "présentée"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "दिखाया गया"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "diberikan"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "presentato"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "提示"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "않음"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "မပြထားပါ"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "apresentada"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "చూపించబడింది"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "แสดง"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "出示"
+            "value": "未 · 出示"
           }
         }
       }

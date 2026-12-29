@@ -1,0 +1,16 @@
+{
+  "description": "not · presented",
+  "context": "Two-part placeholder on the 'what answered' journal-mark card when the peer presented no journal identity, distinct from 'mark unavailable'. One phrase with a single middot (space + U+00B7 + space): the app sets the text before the dot as the first part and the text after it as the second, and on narrow cards may place each part on its own line. Translate the meaning as a whole in natural local order and agreement; a noun plus a complete negative verb is fine. Do not translate 'not' and 'presented' independently or split off a bound negator. Shown by Sources/JournalMarkKit/JournalMarkGeneric.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "ba1fd06922467158b63a237c69fb1ec12ff24167523cac3d9f62ae5bb6b0a576",
+  "risk": "routine",
+  "auto_merge": true
+}

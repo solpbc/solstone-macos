@@ -1703,9 +1703,7 @@ macos.journallocalhttpclient.theanswerheldno = คำตอบไม่มีล
 
 macos.journalmarkgeneric.mark = เครื่องหมาย
 
-macos.journalmarkgeneric.not = ไม่ได้
-
-macos.journalmarkgeneric.presented = แสดง
+macos.journalmarkgeneric.notpresented = ไม่ได้ · แสดง
 
 macos.journalmarkgeneric.unavailable = ใช้งานไม่ได้
 

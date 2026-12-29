@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- in Hindi and Telugu, when something answered instead of your journal and didn't show a mark, the label under "what answered" could read awkwardly. it now reads naturally.
 - when you copied an old file into a folder you'd already turned on, it could show up years back in your journal.
 - in Telugu, the screen step in setup now shows the whole line about waiting for you to switch on solstone in System Settings. the end could be cut off.
 

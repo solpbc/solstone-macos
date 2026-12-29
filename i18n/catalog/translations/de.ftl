@@ -1769,9 +1769,7 @@ macos.journallocalhttpclient.theanswerheldno = Antwort ohne nutzbaren Link
 
 macos.journalmarkgeneric.mark = mark
 
-macos.journalmarkgeneric.not = nicht
-
-macos.journalmarkgeneric.presented = vorgelegt
+macos.journalmarkgeneric.notpresented = nicht · vorgelegt
 
 macos.journalmarkgeneric.unavailable = nicht verfügbar
 

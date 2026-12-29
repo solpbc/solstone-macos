@@ -1066,9 +1066,7 @@ macos.journallocalhttpclient.theanswerheldno = တုံ့ပြန်ချက
 
 macos.journalmarkgeneric.mark = အမှတ်အသား
 
-macos.journalmarkgeneric.not = အထောက်အထား
-
-macos.journalmarkgeneric.presented = မပြထားပါ
+macos.journalmarkgeneric.notpresented = အထောက်အထား · မပြထားပါ
 
 macos.journalmarkgeneric.unavailable = မရနိုင်ပါ
 

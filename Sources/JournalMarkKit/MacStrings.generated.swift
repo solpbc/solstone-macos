@@ -54,13 +54,8 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_journalmarkgeneric_not() -> String {
-        render("m6d61636f732e6a6f75726e616c6d61726b67656e657269632e6e6f74", [])
-    }
-
-    @usableFromInline
-    static func macos_journalmarkgeneric_presented() -> String {
-        render("m6d61636f732e6a6f75726e616c6d61726b67656e657269632e70726573656e746564", [])
+    static func macos_journalmarkgeneric_notpresented() -> String {
+        render("m6d61636f732e6a6f75726e616c6d61726b67656e657269632e6e6f7470726573656e746564", [])
     }
 
     @usableFromInline

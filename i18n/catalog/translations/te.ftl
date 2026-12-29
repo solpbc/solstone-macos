@@ -1066,9 +1066,7 @@ macos.journallocalhttpclient.theanswerheldno = సమాధానంలో ఉ�
 
 macos.journalmarkgeneric.mark = మార్క్
 
-macos.journalmarkgeneric.not = కాదు
-
-macos.journalmarkgeneric.presented = చూపించబడింది
+macos.journalmarkgeneric.notpresented = మార్క్ · చూపలేదు
 
 macos.journalmarkgeneric.unavailable = అందుబాటులో లేదు
 

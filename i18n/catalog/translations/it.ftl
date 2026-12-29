@@ -1278,9 +1278,7 @@ macos.journallocalhttpclient.theanswerheldno = la risposta non aveva alcun link 
 
 macos.journalmarkgeneric.mark = marca
 
-macos.journalmarkgeneric.not = non
-
-macos.journalmarkgeneric.presented = presentato
+macos.journalmarkgeneric.notpresented = non · presentato
 
 macos.journalmarkgeneric.unavailable = non disponibile
 

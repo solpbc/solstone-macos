@@ -79,7 +79,7 @@ public struct JournalMarkUnavailableView: View {
 }
 
 public enum JournalMarkNotPresented {
-    public static let words = [MacStrings.macos_journalmarkgeneric_not(), MacStrings.macos_journalmarkgeneric_presented()]
+    public static let words = JournalMarkGeneric.pair(from: MacStrings.macos_journalmarkgeneric_notpresented())
     public static let accessibleName = MacStrings.macos_ui_noidentitypresented()
     /// Neutral ink. Brand colour here would claim an affiliation with whatever answered.
     static let chipHex = "#6E6453"

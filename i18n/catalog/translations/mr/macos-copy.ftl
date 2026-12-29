@@ -1284,9 +1284,7 @@ macos.journalimporthost.filetypefilter = फाइलचे प्रकार
 
 macos.journalmarkgeneric.mark = खूण
 
-macos.journalmarkgeneric.not = न
-
-macos.journalmarkgeneric.presented = दाखवलेली
+macos.journalmarkgeneric.notpresented = न · दाखवलेली
 
 macos.journalmarkgeneric.unavailable = उपलब्ध नाही
 

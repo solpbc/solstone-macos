@@ -1202,9 +1202,7 @@ macos.journalimporthost.filetypefilter = jenis file
 
 macos.journalmarkgeneric.mark = tanda
 
-macos.journalmarkgeneric.not = tidak
-
-macos.journalmarkgeneric.presented = diberikan
+macos.journalmarkgeneric.notpresented = tidak · diberikan
 
 macos.journalmarkgeneric.unavailable = tidak tersedia
 

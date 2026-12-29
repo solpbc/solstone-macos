@@ -1066,9 +1066,7 @@ macos.journallocalhttpclient.theanswerheldno = 应答里没有可用的链接
 
 macos.journalmarkgeneric.mark = 标记
 
-macos.journalmarkgeneric.not = 未
-
-macos.journalmarkgeneric.presented = 出示
+macos.journalmarkgeneric.notpresented = 未 · 出示
 
 macos.journalmarkgeneric.unavailable = 不可用
 

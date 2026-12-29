@@ -1204,9 +1204,7 @@ macos.journalimporthost.filetypefilter = 파일 형식
 
 macos.journalmarkgeneric.mark = 표식
 
-macos.journalmarkgeneric.not = 제시되지
-
-macos.journalmarkgeneric.presented = 않음
+macos.journalmarkgeneric.notpresented = 제시되지 · 않음
 
 macos.journalmarkgeneric.unavailable = 없음
 

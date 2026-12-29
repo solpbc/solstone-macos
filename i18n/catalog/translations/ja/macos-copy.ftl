@@ -1203,9 +1203,7 @@ macos.journalimporthost.filetypefilter = ファイルの種類
 
 macos.journalmarkgeneric.mark = しるし
 
-macos.journalmarkgeneric.not = 未
-
-macos.journalmarkgeneric.presented = 提示
+macos.journalmarkgeneric.notpresented = 未 · 提示
 
 macos.journalmarkgeneric.unavailable = 利用できません
 

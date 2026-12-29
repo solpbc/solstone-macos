@@ -51,6 +51,25 @@ struct JournalMarkAccessibilityTests {
         #expect(words["th"]?.first == "journal")
     }
 
+    @Test func everyLanguageOrdersTheNotPresentedPhrase() throws {
+        let localizations = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/JournalMarkKit/Localization")
+        let key = "m" + "macos.journalmarkgeneric.notpresented".utf8.map { String(format: "%02x", $0) }.joined()
+        var words: [String: [String]] = [:]
+        for folder in try FileManager.default.contentsOfDirectory(at: localizations, includingPropertiesForKeys: nil)
+        where folder.pathExtension == "lproj" {
+            let table = try #require(NSDictionary(contentsOf: folder.appendingPathComponent("Mac.strings")) as? [String: String])
+            let language = folder.deletingPathExtension().lastPathComponent
+            words[language] = JournalMarkGeneric.pair(from: try #require(table[key], "\(language)"))
+        }
+        #expect(words.count > 1)
+        for (language, pair) in words {
+            #expect(pair.count == 2 && pair.allSatisfy { !$0.isEmpty }, "\(language)")
+        }
+        #expect(words["en-US"] == ["not", "presented"])
+    }
+
     @Test func aPendingReadIsNotSpokenAsNotSetUp() {
         let pending = JournalMarkAccessibility.spokenValue(mark: nil, isReadPending: true)
         #expect(pending == JournalMarkGeneric.readPendingSpokenValue)

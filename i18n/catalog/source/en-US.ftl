@@ -1114,9 +1114,7 @@ macos.journallocalhttpclient.theanswerheldno = the answer held no usable link
 
 macos.journalmarkgeneric.mark = mark
 
-macos.journalmarkgeneric.not = not
-
-macos.journalmarkgeneric.presented = presented
+macos.journalmarkgeneric.notpresented = not · presented
 
 macos.journalmarkgeneric.unavailable = unavailable
 
