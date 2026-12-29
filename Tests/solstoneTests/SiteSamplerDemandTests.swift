@@ -66,7 +66,8 @@ struct SiteSamplerDemandTests {
                 return FakeCaptureSegment(outputDirectory: directory)
             },
             finalizer: FakeFinalizer(),
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
         box.manager = manager
         manager.accessibilityProbe = AccessibilityProbe(readWorks: { true }, prompt: {})

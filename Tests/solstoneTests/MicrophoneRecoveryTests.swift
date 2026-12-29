@@ -24,7 +24,7 @@ struct MicrophoneRecoveryTests {
         let manager = CaptureManager(storageManager: StorageManager(baseDirectory: root), finalizer: FakeFinalizer(),
             microphoneDevices: { [device()] }, layoutReader: { _ in testOneChannelLayout },
             streamFactory: defaultCaptureStreamFactory,
-            recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler, microphoneCaptureManager: shared)
+            recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler, isScreenLocked: { false }, microphoneCaptureManager: shared)
         _ = await manager.enqueueTransition(.start(reason: .user, sources: .microphone, disabledMicUIDs: [], enabledMicUIDs: []))
         _ = await manager.enqueueTransition(.pause(reason: .user, stopAudio: true))
         let pause = PauseManager(), gate = MicResumePreparationGate()
@@ -202,7 +202,8 @@ struct MicrophoneRecoveryTests {
         let manager = CaptureManager(storageManager: StorageManager(baseDirectory: root), finalizer: FakeFinalizer(),
             microphoneDevices: { devices ?? [self.device()] }, layoutReader: { _ in testOneChannelLayout },
             inputDevicesQuery: { devices ?? [self.device()] }, streamFactory: defaultCaptureStreamFactory,
-            recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler, microphoneCaptureManager: shared)
+            recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler, isScreenLocked: { false },
+            microphoneCaptureManager: shared)
         if let clock { manager.useAudioRecoveryForTesting(recovery(clock)) }
         return (shared, manager)
     }

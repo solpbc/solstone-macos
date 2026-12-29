@@ -1210,6 +1210,9 @@ private final class StartOperationHarness: CaptureLifecycleDelegate {
     }
 
     var lifecycleOwnerPauseIsHeld: Bool { false }
+    var lifecycleHoldIsOn: Bool { false }
+    var lifecycleIntakeIsClosed: Bool { false }
+    func lifecycleCloseIntakeForHold() {}
 
     func lifecyclePrepareResume(trigger: String, writeProtectedVideoNote: Bool) async throws {}
 

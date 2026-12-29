@@ -26,7 +26,8 @@ struct CaptureTimerOwnershipTests {
         let manager = CaptureManager(
             storageManager: StorageManager(baseDirectory: root),
             segmentFactory: { directory, _, _, _ in FakeCaptureSegment(outputDirectory: directory) },
-            finalizer: finalizer, allowsEmptyDisplayConfigurationForTesting: true
+            finalizer: finalizer, allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
         let original = FakeCaptureSegment(outputDirectory: root.appendingPathComponent("130000.incomplete"),
                                          finishGate: gate)

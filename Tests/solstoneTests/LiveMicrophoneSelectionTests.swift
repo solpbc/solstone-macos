@@ -292,6 +292,8 @@ private final class ConsentSegment: CaptureSegmentWriting {
         return active
     }
     func cutAudio() { events.append("cut") }
+    private(set) var isIntakeClosed = false
+    func closeIntake() { isIntakeClosed = true }
     func finishCapture() async -> SegmentCaptureResult? { events.append("finish"); return nil }
     func updateContentFilter(_ filters: [CGDirectDisplayID: SCContentFilter]) async throws {}
     func addMicrophone(_ device: AudioInputDevice) throws { devices[device.uid] = device }

@@ -530,7 +530,7 @@ public final class SegmentWriter {
         }
 
         // Microphone subsystem
-        if sources.contains(.microphone) {
+        if sources.contains(.microphone), !isIntakeClosed {
             let currentMics = micCaptureManager?.microphonesForStartup(fallback: mics) ?? mics
             if currentMics.isEmpty && micCaptureManager?.hasEmptySelection != true {
                 diagnostics.expect("microphone", kind: "microphone")
@@ -562,7 +562,7 @@ public final class SegmentWriter {
             }
         }
 
-        if successfulSources.isEmpty && !(sources == .microphone && (micCaptureManager?.hasEmptySelection == true || micAwaitingRecovery)) {
+        if successfulSources.isEmpty && !isIntakeClosed && !(sources == .microphone && (micCaptureManager?.hasEmptySelection == true || micAwaitingRecovery)) {
             if let manager {
                 await rollbackStart(manager: manager, capturers: constructedCapturers)
             }
@@ -576,7 +576,7 @@ public final class SegmentWriter {
             throw SegmentError.failedToCreateAudioOutput
         }
 
-        if let failure = screenFailureToReport {
+        if let failure = screenFailureToReport, !isIntakeClosed {
             onScreenFailure?(failure)
         }
 
@@ -589,7 +589,7 @@ public final class SegmentWriter {
     /// Add a microphone during recording (no segment rotation needed)
     /// - Parameter device: The audio input device to add
     public func addMicrophone(_ device: AudioInputDevice) throws {
-        guard finishTask == nil else { throw SegmentError.segmentFinishing }
+        guard finishTask == nil, !isIntakeClosed else { throw SegmentError.segmentFinishing }
         guard let manager = audioManager else {
             throw SegmentError.failedToCreateAudioOutput
         }
@@ -678,10 +678,21 @@ public final class SegmentWriter {
         _ = audioManager?.prepareToFinishCapture()
     }
 
+    /// A hold is on: nothing more goes into this segment, or is held for the next one, while its
+    /// start or finish is still running. A display that starts later stops at once.
+    public func closeIntake() {
+        appendsClosedLock.withLock { $0 = true }
+        pendingHandoff?.discard()
+        pendingHandoff = nil
+        cutAudio()
+    }
+
+    public var isIntakeClosed: Bool { appendsClosedLock.withLock { $0 } }
+
     /// Rotation: this segment's finish stops its audio at one cutoff and holds
     /// everything after it for the next segment. Call before `finishCapture`.
     public func handOffAudio(to handoff: AudioRotationHandoff) {
-        guard pendingHandoff == nil, finishTask == nil else { return }
+        guard pendingHandoff == nil, finishTask == nil, !isIntakeClosed else { return }
         pendingHandoff = handoff
     }
 

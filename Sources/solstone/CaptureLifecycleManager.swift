@@ -10,6 +10,9 @@ import SolstoneCore
 protocol CaptureLifecycleDelegate: AnyObject {
     var lifecycleCurrentState: CaptureManager.State { get }
     var lifecycleOwnerPauseIsHeld: Bool { get }
+    var lifecycleHoldIsOn: Bool { get }
+    var lifecycleIntakeIsClosed: Bool { get }
+    func lifecycleCloseIntakeForHold()
     func lifecycleStartCapture(
         reason: StartReason,
         sources: CaptureSources,
@@ -361,6 +364,8 @@ final class CaptureLifecycleManager {
         let stateLabel = state?.label ?? "unknown"
         Logger.capture.info("[Event] willSleep (state: \(stateLabel, privacy: .public), suspended: \(self.suspendedForRecovery, privacy: .public))")
 
+        // Before the state check: a start or a recovery may have a segment open already.
+        delegate?.lifecycleCloseIntakeForHold()
         guard state?.isRecording == true || state?.isPaused == true else { return }
         executor.markSuspendedForRecovery()
         // Sleep stops audio like lock does: nothing is taken in while asleep, and the
@@ -393,6 +398,7 @@ final class CaptureLifecycleManager {
         let stateLabel = state?.label ?? "unknown"
         Logger.capture.info("[Event] screenLocked (state: \(stateLabel, privacy: .public), suspended: \(self.suspendedForRecovery, privacy: .public))")
 
+        delegate?.lifecycleCloseIntakeForHold()
         guard state?.isRecording == true || state?.isPaused == true else { return }
         executor.markSuspendedForRecovery()
         _ = await executor.enqueue(.pause(reason: .lock, stopAudio: true))
@@ -401,6 +407,8 @@ final class CaptureLifecycleManager {
 
     internal func handleScreenUnlocked() async {
         intakeLockHeld = false
+        // Only a Mac that is awake can be unlocked, whether or not its wake was noticed.
+        isMachineAwake = true
         onIntakeEligibilityChanged?()
         let stateLabel = delegate?.lifecycleCurrentState.label ?? "unknown"
         Logger.capture.info("[Event] screenUnlocked (state: \(stateLabel, privacy: .public), suspended: \(self.suspendedForRecovery, privacy: .public))")

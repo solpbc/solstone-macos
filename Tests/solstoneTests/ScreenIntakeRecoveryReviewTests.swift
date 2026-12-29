@@ -133,7 +133,8 @@ struct ScreenIntakeRecoveryReviewTests {
             },
             finalizer: FakeFinalizer(), microphoneDevices: { [] },
             shareableContentProvider: { throw FakeCaptureError.startFailed },
-            pauseForProtectedVideo: false
+            pauseForProtectedVideo: false,
+            isScreenLocked: { false }
         )
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
         let outcome = await executor.enqueue(.start(reason: .user, sources: [.screen, .microphone], disabledMicUIDs: [], enabledMicUIDs: []))

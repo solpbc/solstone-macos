@@ -23,7 +23,7 @@ struct CaptureManagerCommitTests {
                     captureIssueOnStart: created.all.isEmpty ? "audio issue" : nil)
                 created.append(segment)
                 return segment
-            }, finalizer: FakeFinalizer(), now: { now.current ?? firstNow }, allowsEmptyDisplayConfigurationForTesting: true)
+            }, finalizer: FakeFinalizer(), now: { now.current ?? firstNow }, allowsEmptyDisplayConfigurationForTesting: true, isScreenLocked: { false })
         var published: [String?] = []
         manager.onAudioCaptureIssue = { published.append($0) }
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
@@ -52,7 +52,7 @@ struct CaptureManagerCommitTests {
                 let segment = FakeCaptureSegment(outputDirectory: directory)
                 created.append(segment)
                 return segment
-            }, finalizer: FakeFinalizer(), now: { now.current ?? firstNow }, allowsEmptyDisplayConfigurationForTesting: true)
+            }, finalizer: FakeFinalizer(), now: { now.current ?? firstNow }, allowsEmptyDisplayConfigurationForTesting: true, isScreenLocked: { false })
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
         guard case .committed = await executor.enqueue(.start(reason: .user, sources: [.screen], disabledMicUIDs: [], enabledMicUIDs: [])) else {
             Issue.record("expected start"); return
@@ -164,25 +164,28 @@ struct CaptureManagerCommitTests {
         #expect(manager.state.isIdle)
     }
 
-    @Test func startWhileLockedVetoesAfterPreparedSegmentAndStaysIdle() async throws {
+    @Test func startLockedPartwayVetoesAfterPreparedSegmentAndStaysIdle() async throws {
         let finalizer = FakeFinalizer()
         let root = try makeTempDirectory("capture-start-locked")
         defer { try? FileManager.default.removeItem(at: root) }
 
         let preparedSegment = LockedValue<FakeCaptureSegment>()
+        let locked = LockedValue<Bool>()
         let manager = CaptureManager(
             storageManager: StorageManager(baseDirectory: root),
             segmentFactory: { outputDirectory, _, _, _ in
                 let segment = FakeCaptureSegment(outputDirectory: outputDirectory)
                 preparedSegment.set(segment)
+                locked.set(true)
                 return segment
             },
             finalizer: finalizer,
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { locked.current ?? false }
         )
         let executor = CaptureExecutor(
             delegate: manager,
-            isScreenLocked: { true },
+            isScreenLocked: { locked.current ?? false },
             unlockResumeDelay: {}
         )
 
@@ -198,6 +201,7 @@ struct CaptureManagerCommitTests {
         #expect(manager.currentSegmentForTesting == nil)
         #expect(manager.isSystemAudioRunningForTesting == false)
         #expect(finalizer.enqueuedDirectories.all.isEmpty)
+        #expect(!FileManager.default.fileExists(atPath: segment.outputDirectory.path))
         #expect(executor.lastVetoReasonForTesting == .screenLocked)
     }
 
@@ -257,7 +261,8 @@ struct CaptureManagerCommitTests {
                 )
             },
             finalizer: FakeFinalizer(),
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
         var audioIssueCalls = 0
         manager.onAudioCaptureIssue = { _ in audioIssueCalls += 1 }

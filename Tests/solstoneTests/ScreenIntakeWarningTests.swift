@@ -361,7 +361,8 @@ struct ScreenIntakeWarningTests {
                 return segment
             },
             finalizer: FakeFinalizer(),
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
@@ -402,7 +403,8 @@ struct ScreenIntakeWarningTests {
                 return segment
             },
             finalizer: FakeFinalizer(),
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
@@ -435,7 +437,8 @@ struct ScreenIntakeWarningTests {
                 return segment
             },
             finalizer: FakeFinalizer(),
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
@@ -465,7 +468,8 @@ struct ScreenIntakeWarningTests {
                 return segment
             },
             finalizer: FakeFinalizer(),
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
@@ -495,7 +499,8 @@ struct ScreenIntakeWarningTests {
                 return segment
             },
             finalizer: FakeFinalizer(),
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
@@ -541,7 +546,8 @@ struct ScreenIntakeWarningTests {
                 return segment
             },
             finalizer: FakeFinalizer(),
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
@@ -571,7 +577,8 @@ struct ScreenIntakeWarningTests {
                 return segment
             },
             finalizer: FakeFinalizer(),
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
@@ -663,7 +670,8 @@ struct ScreenIntakeWarningTests {
                 return segment
             },
             finalizer: FakeFinalizer(),
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
         _ = await executor.enqueue(.start(reason: .user, sources: [.screen], disabledMicUIDs: [], enabledMicUIDs: []))
@@ -958,7 +966,8 @@ struct ScreenIntakeWarningTests {
             allowsEmptyDisplayConfigurationForTesting: true,
             shareableContentProvider: {
                 throw FakeCaptureError.startFailed
-            }
+            },
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
@@ -1006,7 +1015,8 @@ struct ScreenIntakeWarningTests {
             allowsEmptyDisplayConfigurationForTesting: true,
             shareableContentProvider: {
                 throw FakeCaptureError.startFailed
-            }
+            },
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})

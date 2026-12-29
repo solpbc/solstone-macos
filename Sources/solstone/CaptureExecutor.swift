@@ -768,9 +768,11 @@ final class CaptureExecutor {
                     errorTrigger: "\(reason.trigger)_cancelled",
                     overrideVetoReason: nil
                 )
-            } else {
+            } else if Task.isCancelled {
                 lastVetoReason = .reset
                 await shieldedAbort(reason.trigger, restore: restoreReasons)
+            } else {
+                await abortForHold(reason, restore: restoreReasons, delegate: delegate)
             }
             Logger.capture.info("[Executor] resume(\(reason.trigger, privacy: .public)) cancelled")
             return .vetoed
@@ -838,6 +840,12 @@ final class CaptureExecutor {
             }
         case .recovery:
             break
+        }
+
+        // A hold came during this resume, and nothing after it went into the segment.
+        if delegate.lifecycleIntakeIsClosed {
+            await abortForHold(reason, restore: restoreReasons, delegate: delegate)
+            return .vetoed
         }
 
         delegate.lifecycleCommitResume(trigger: reason.trigger)
@@ -937,6 +945,21 @@ final class CaptureExecutor {
         suspendedForRecovery = false
         await shieldedAbort(trigger, restore: [.glow])
         return true
+    }
+
+    /// Ends a resume that a hold interrupted. The next unlock or wake picks capture up again. A lock
+    /// or sleep during a recovery queues no pause, so if it is already over, nothing else would.
+    private func abortForHold(
+        _ reason: ResumeReason,
+        restore: Set<PauseReason>?,
+        delegate: any CaptureLifecycleDelegate
+    ) async {
+        lastVetoReason = delegate.lifecycleHoldIsOn && !delegate.lifecycleOwnerPauseIsHeld ? .screenLocked : .ownerPause
+        suspendedForRecovery = true
+        await shieldedAbort(reason.trigger, restore: restore)
+        if reason == .recovery, !delegate.lifecycleHoldIsOn {
+            scheduleUnlockResume()
+        }
     }
 
     private func shieldedAbort(_ trigger: String, restore: Set<PauseReason>?) async {

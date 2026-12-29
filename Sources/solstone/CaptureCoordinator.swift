@@ -260,6 +260,7 @@ public final class CaptureCoordinator {
 
         pauseManager.onPause = { [weak self] in
             self?.onPauseTriggered?()
+            self?.captureManager.lifecycleCloseIntakeForHold()
             _ = await self?.captureManager.enqueueTransition(.pause(reason: .user, stopAudio: true))
         }
         pauseManager.onResume = { [weak self] cause in

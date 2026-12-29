@@ -23,7 +23,8 @@ struct CaptureManagerDisplayRecoveryTests {
                 return segment
             },
             finalizer: finalizer,
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(

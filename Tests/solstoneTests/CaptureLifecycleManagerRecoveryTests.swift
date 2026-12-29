@@ -1748,6 +1748,9 @@ private final class FakeLifecycleDelegate: CaptureLifecycleDelegate {
 
     var ownerPauseHeld = false
     var lifecycleOwnerPauseIsHeld: Bool { ownerPauseHeld }
+    var lifecycleHoldIsOn: Bool { ownerPauseHeld }
+    var lifecycleIntakeIsClosed: Bool { false }
+    func lifecycleCloseIntakeForHold() {}
     var protectedVideoOnScreen = false
     var onHoldForProtectedVideo: (() -> Void)?
     var onAbortStarted: (() async -> Void)?

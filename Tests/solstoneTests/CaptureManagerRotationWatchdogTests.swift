@@ -214,7 +214,7 @@ struct CaptureManagerRotationWatchdogTests {
             return
         }
         #expect(startedSegment.finishCaptureCount.count == 1)
-        #expect(finalizer.enqueuedDirectories.all == [])
+        #expect(finalizer.enqueuedDirectories.all == [oldDir])
         #expect(manager.currentSegmentForTesting == nil)
         #expect(manager.state.isPaused)
         #expect(manager.lastVetoReasonForTesting == .queuedTerminalIntent)
@@ -482,7 +482,8 @@ struct CaptureManagerRotationWatchdogTests {
                 FakeCaptureSegment(outputDirectory: outputDirectory)
             },
             recoveryCoordinator: coordinator,
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
 
         manager.seedRecordingForTesting(currentSegment: FakeCaptureSegment(outputDirectory: root))

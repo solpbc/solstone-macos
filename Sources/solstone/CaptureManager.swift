@@ -31,6 +31,8 @@ public protocol CaptureSegmentWriting: AnyObject, Sendable {
     func recordMicrophoneStall(deviceUID: String)
     func sourcesWithLoss() -> [String]
     func cutAudio()
+    func closeIntake()
+    var isIntakeClosed: Bool { get }
     func handOffAudio(to handoff: AudioRotationHandoff)
     func continueAudio(from handoff: AudioRotationHandoff)
     var onTerminalStop: (@MainActor () -> Void)? { get set }
@@ -1584,7 +1586,7 @@ public final class CaptureManager {
     /// Starts a new recording segment
     private func startNewSegment(writeProtectedVideoNote: Bool = false) async throws {
         try Task.checkCancellation()
-        guard !lifecycleManager.ownerPauseIsHeld() else { throw CancellationError() }
+        guard !lifecycleHoldIsOn else { throw CancellationError() }
         if sessionSources.contains(.screen) {
             guard allowsEmptyDisplayConfigurationForTesting || (!displays.isEmpty && !filtersByDisplayID.isEmpty)
                 || sessionSources.contains(.microphone) else {
@@ -1599,14 +1601,11 @@ public final class CaptureManager {
             takeNoteForWrite: writeProtectedVideoNote ? { [noteStore] date in noteStore.takeForWrite(segmentStart: date) } : nil
         )
 
-        #if DEBUG || SOLSTONE_TEST_SUPPORT
-        try await afterSegmentDirectoryCreatedForTesting?()
-        #endif
-
         let availableMics = sessionSources.contains(.microphone) ? selectedMicrophonesForSegment() : []
 
         // Start video/audio capture
-        try await startNewSegmentWithDirectory(segmentDir, timePrefix: timePrefix, mics: availableMics)
+        try await startNewSegmentWithDirectory(segmentDir, timePrefix: timePrefix, mics: availableMics,
+                                               isHeld: { lifecycleHoldIsOn })
     }
 
     /// Starts recording to a pre-created segment directory
@@ -1614,10 +1613,14 @@ public final class CaptureManager {
     ///   - segmentDir: Directory to write segment files to
     ///   - timePrefix: Time prefix for file naming
     ///   - mics: Microphone devices to start recording
+    ///   - isHeld: Whether a hold has arrived, so this segment must not open
     private func startNewSegmentWithDirectory(_ segmentDir: URL, timePrefix: String, mics: [AudioInputDevice] = [],
-                                              audioHandoff: AudioRotationHandoff? = nil) async throws {
+                                              audioHandoff: AudioRotationHandoff? = nil,
+                                              isHeld: @MainActor () -> Bool) async throws {
         try Task.checkCancellation()
-        guard !lifecycleManager.ownerPauseIsHeld() else { throw CancellationError() }
+        #if DEBUG || SOLSTONE_TEST_SUPPORT
+        try await afterSegmentDirectoryCreatedForTesting?()
+        #endif
         if sessionSources.contains(.screen) {
             guard allowsEmptyDisplayConfigurationForTesting || (!displays.isEmpty && !filtersByDisplayID.isEmpty)
                 || sessionSources.contains(.microphone) else {
@@ -1650,7 +1653,11 @@ public final class CaptureManager {
 
         // Create segment writer
         try Task.checkCancellation()
-        guard generation == segmentStartGeneration, !lifecycleManager.ownerPauseIsHeld() else { throw CancellationError() }
+        guard generation == segmentStartGeneration else { throw CancellationError() }
+        guard !isHeld() else {
+            await markDiscardedSegmentFailedAndRecover(segmentDir)
+            throw CancellationError()
+        }
         let segment = segmentFactory(
             segmentDir,
             timePrefix,
@@ -1733,7 +1740,8 @@ public final class CaptureManager {
             guard generation == segmentStartGeneration else { throw CancellationError() }
             // A microphone-only session begins even when no microphone is in yet: none
             // selected waits for one, and a selected one that failed is retried by recovery.
-            guard !startedSources.isEmpty || sessionSources == .microphone else {
+            // One closed by a hold may have none; whoever asked for it vetoes it.
+            guard !startedSources.isEmpty || sessionSources == .microphone || segment.isIntakeClosed else {
                 throw CaptureError.noSourcesAvailable
             }
             self.activeSources = startedSources
@@ -1951,12 +1959,24 @@ public final class CaptureManager {
             return nil
         }
 
+        // The finish stops every display before the audio, which can take seconds.
+        segment.cutAudio()
         _ = await segment.finishCapture()
         if currentSegment?.outputDirectory == segmentDirectory {
             currentSegment = nil
         }
         stopSegmentRotation()
         return segmentDirectory
+    }
+
+    /// Ends a segment that was never committed. Its folder is marked before the audio teardown, which
+    /// can be slow, so recovery can't take it for one a crash left behind.
+    @discardableResult
+    private func discardRejectedSegment(matching expectedDirectory: URL? = nil) async -> URL? {
+        let directory = await discardCurrentSegmentWithoutEnqueue(matching: expectedDirectory)
+        if let directory { await markDiscardedSegmentFailedAndRecover(directory) }
+        await stopPersistentAudioForDiscard()
+        return directory
     }
 
     private func stopPersistentAudioForDiscard() async {
@@ -2210,6 +2230,20 @@ public final class CaptureManager {
 extension CaptureManager: CaptureLifecycleDelegate {
     var lifecycleCurrentState: CaptureManager.State { state }
     var lifecycleOwnerPauseIsHeld: Bool { lifecycleManager.ownerPauseIsHeld() }
+    /// The owner's Pause, a locked screen or sleep. This asks for the lock itself: a missed unlock
+    /// notice must not keep capture off.
+    var lifecycleHoldIsOn: Bool {
+        lifecycleOwnerPauseIsHeld || lifecycleManager.isScreenLocked() || !lifecycleManager.isMachineAwake
+    }
+    var lifecycleIntakeIsClosed: Bool { currentSegment?.isIntakeClosed ?? false }
+
+    func lifecycleCloseIntakeForHold() {
+        currentSegment?.closeIntake()
+    }
+
+    private var startVeto: StartResult {
+        lifecycleHoldIsOn && !lifecycleOwnerPauseIsHeld ? .vetoedScreenLocked : .vetoedOwnerPause
+    }
 
     func lifecycleStartCapture(
         reason: StartReason,
@@ -2219,7 +2253,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
         shouldVetoCommit: @escaping @MainActor () -> Bool
     ) async throws -> StartResult {
         dropProtectedVideoNotesIfNeeded()
-        guard !lifecycleOwnerPauseIsHeld else { return .vetoedOwnerPause }
+        guard !lifecycleHoldIsOn else { return startVeto }
         guard !sources.isEmpty else {
             throw transitionFailure(for: CaptureError.notInitialized)
         }
@@ -2248,6 +2282,8 @@ extension CaptureManager: CaptureLifecycleDelegate {
                 do {
                     try await rebuildDisplaysAndFilters()
                 } catch {
+                    // A locked or sleeping Mac may have no display to list.
+                    guard !lifecycleHoldIsOn else { throw CancellationError() }
                     isDisplayMembershipKnown = false
                     requestedDisplayIDs.removeAll()
                     displays.removeAll()
@@ -2262,15 +2298,18 @@ extension CaptureManager: CaptureLifecycleDelegate {
             try await startNewSegment()
         } catch {
             self.activeSources = []
+            if lifecycleHoldIsOn || (error is CancellationError && !Task.isCancelled) {
+                stopWindowExclusion()
+                return startVeto
+            }
             throw transitionFailure(for: error)
         }
 
-        if shouldVetoCommit() || lifecycleOwnerPauseIsHeld {
+        if shouldVetoCommit() || lifecycleHoldIsOn || lifecycleIntakeIsClosed {
             stopWindowExclusion()
-            _ = await discardCurrentSegmentWithoutEnqueue(matching: nil)
-            await stopPersistentAudioForDiscard()
+            await discardRejectedSegment()
             self.activeSources = []
-            return lifecycleOwnerPauseIsHeld ? .vetoedOwnerPause : .vetoedScreenLocked
+            return startVeto
         }
 
         // Keep requested sources across temporary loss. Active sources describe
@@ -2367,6 +2406,8 @@ extension CaptureManager: CaptureLifecycleDelegate {
                 timeZone: captureZoneForNewSegment()
             )
         } catch {
+            // The old segment ends here, so nothing later takes it for one that was never kept.
+            _ = await finalizeActiveSegmentForTransition(stopAudio: true)
             transitionToError(MacStrings.macos_capture_directory(error.localizedDescription), error: error, trigger: "rotation_failed")
             Logger.capture.error("Failed to rotate segment: \(error, privacy: .public)")
             return .failed(transitionFailure(for: error))
@@ -2386,13 +2427,24 @@ extension CaptureManager: CaptureLifecycleDelegate {
             logSegmentSummary(oldResult)
         }
 
-        if shouldVetoCommit() {
+        /// A pause, lock or stop is queued and will end this capture. It finishes the old segment
+        /// too, unless the new one has already taken its place.
+        @MainActor func supersede() async -> RotationResult {
             Logger.capture.info("Segment rotation superseded by pause/lock; bailing without a new segment")
             stopWindowExclusion()
             audioHandoff.discard()
-            await markDiscardedSegmentFailedAndRecover(newSegmentDir)
+            if currentSegment?.outputDirectory == newSegmentDir {
+                await discardRejectedSegment(matching: newSegmentDir)
+            } else if FileManager.default.fileExists(atPath: newSegmentDir.path) {
+                await markDiscardedSegmentFailedAndRecover(newSegmentDir)
+            }
+            if currentSegment == nil, let oldResult {
+                await enqueueRemix(oldResult)
+            }
             return .superseded
         }
+
+        if shouldVetoCommit() { return await supersede() }
 
         let generationAtSpawn = segmentStartGeneration
         let startTask = Task { @MainActor in
@@ -2401,7 +2453,8 @@ extension CaptureManager: CaptureLifecycleDelegate {
                 newSegmentDir,
                 timePrefix: newTimePrefix,
                 mics: availableMics,
-                audioHandoff: audioHandoff
+                audioHandoff: audioHandoff,
+                isHeld: shouldVetoCommit
             )
         }
 
@@ -2430,6 +2483,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
             }
             return .timedOut
         } catch {
+            if shouldVetoCommit() { return await supersede() }
             transitionToError(MacStrings.macos_capture_newsegment(error.localizedDescription), error: error, trigger: "rotation_failed")
             Logger.capture.error("Failed to start new segment: \(error, privacy: .public)")
             currentSegment = nil
@@ -2439,15 +2493,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
             return .failed(transitionFailure(for: error))
         }
 
-        if shouldVetoCommit() {
-            Logger.capture.info("Segment rotation superseded by pause/lock; bailing without a new segment")
-            stopWindowExclusion()
-            audioHandoff.discard()
-            _ = await discardCurrentSegmentWithoutEnqueue(matching: newSegmentDir)
-            await stopPersistentAudioForDiscard()
-            await markDiscardedSegmentFailedAndRecover(newSegmentDir)
-            return .superseded
-        }
+        if shouldVetoCommit() { return await supersede() }
 
         if let oldResult {
             await enqueueRemix(oldResult)
@@ -2541,11 +2587,8 @@ extension CaptureManager: CaptureLifecycleDelegate {
 
     func lifecycleAbortPreparedResume(restore: Set<PauseReason>?, trigger: String) async {
         stopWindowExclusion()
-        let abortedDirectory = await discardCurrentSegmentWithoutEnqueue(matching: nil)
-        await stopPersistentAudioForDiscard()
-        if let abortedDirectory {
-            Logger.capture.info("[Event] \(trigger, privacy: .public): aborting prepared resume segment \(abortedDirectory.lastPathComponent, privacy: .public)")
-            await markDiscardedSegmentFailedAndRecover(abortedDirectory)
+        if let abortedDirectory = await discardRejectedSegment() {
+            Logger.capture.info("[Event] \(trigger, privacy: .public): aborted prepared resume segment \(abortedDirectory.lastPathComponent, privacy: .public)")
         } else {
             Logger.capture.info("[Event] \(trigger, privacy: .public): aborting prepared resume with no active segment")
             recoveryCoordinator.scheduleDetached(excludingActiveSegment: currentSegment?.outputDirectory.standardizedFileURL.path)

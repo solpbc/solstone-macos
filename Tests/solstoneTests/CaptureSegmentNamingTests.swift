@@ -40,6 +40,8 @@ struct CaptureSegmentNamingTests {
         let outputDirectory: URL
         let timePrefix: String
         var onSegmentSetAside: (@MainActor (String) -> Void)?
+        private(set) var isIntakeClosed = false
+        func closeIntake() { isIntakeClosed = true }
 
         init(outputDirectory: URL, timePrefix: String) {
             self.outputDirectory = outputDirectory
@@ -82,6 +84,8 @@ struct CaptureSegmentNamingTests {
     private final class SeedCaptureSegment: CaptureSegmentWriting, @unchecked Sendable {
         let outputDirectory: URL
         var onSegmentSetAside: (@MainActor (String) -> Void)?
+        private(set) var isIntakeClosed = false
+        func closeIntake() { isIntakeClosed = true }
         init(outputDirectory: URL) { self.outputDirectory = outputDirectory }
         func start(
             sources: CaptureSources,
@@ -135,7 +139,8 @@ struct CaptureSegmentNamingTests {
             captureZoneSource: zoneSource,
             now: { startInstant },
             allowsEmptyDisplayConfigurationForTesting: true,
-            microphoneDevices: { [] }
+            microphoneDevices: { [] },
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(
@@ -220,7 +225,8 @@ struct CaptureSegmentNamingTests {
             captureZoneSource: zoneSource,
             now: { currentTime.current },
             allowsEmptyDisplayConfigurationForTesting: true,
-            microphoneDevices: { [] }
+            microphoneDevices: { [] },
+            isScreenLocked: { false }
         )
 
         let seedDir = root.appendingPathComponent("seed.incomplete", isDirectory: true)
@@ -351,7 +357,8 @@ struct CaptureSegmentNamingTests {
             recoveryCoordinator: IncompleteSegmentRecoveryCoordinator(recoveryFactory: { NoopRecovery() }),
             finalizer: queue,
             allowsEmptyDisplayConfigurationForTesting: true,
-            microphoneDevices: { [] }
+            microphoneDevices: { [] },
+            isScreenLocked: { false }
         )
         let store = DesktopActivityStore(storage: storage)
         manager.onSegmentCaptureEnding = { directory in try? store.place(into: directory, at: now()) }
@@ -424,7 +431,8 @@ struct CaptureSegmentNamingTests {
             finalizer: queue,
             captureZoneSource: zoneSource,
             allowsEmptyDisplayConfigurationForTesting: true,
-            microphoneDevices: { [] }
+            microphoneDevices: { [] },
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(
@@ -698,7 +706,8 @@ struct CaptureSegmentNamingTests {
             finalizer: queue,
             captureZoneSource: zoneSource,
             allowsEmptyDisplayConfigurationForTesting: true,
-            microphoneDevices: { [] }
+            microphoneDevices: { [] },
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(

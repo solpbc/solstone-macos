@@ -293,6 +293,11 @@ final class FakeCaptureSegment: CaptureSegmentWriting, @unchecked Sendable {
     func continueAudio(from handoff: AudioRotationHandoff) {
         continuedFrom.set(handoff); startCountAtContinue.set(startCount.count)
     }
+    /// What happened to this segment, in order.
+    let events = LockedArray<String>([])
+    private(set) var isIntakeClosed = false
+    func closeIntake() { isIntakeClosed = true; events.append("closed") }
+    func cutAudio() { events.append("cut") }
     private var retainedSystemAudioCaptureManager: SystemAudioCaptureManager?
 
     init(
@@ -348,6 +353,7 @@ final class FakeCaptureSegment: CaptureSegmentWriting, @unchecked Sendable {
 
     func finishCapture() async -> SegmentCaptureResult? {
         finishCaptureCount.increment()
+        events.append("finish")
         await finishGate?.wait()
         let behavior = finishBehaviors.removeFirst(default: .normal(nil))
         switch behavior {

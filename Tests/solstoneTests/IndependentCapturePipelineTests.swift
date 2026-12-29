@@ -193,7 +193,8 @@ struct IndependentCapturePipelineTests {
                 return segment
             },
             finalizer: finalizer,
-            allowsEmptyDisplayConfigurationForTesting: true
+            allowsEmptyDisplayConfigurationForTesting: true,
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(
@@ -232,7 +233,8 @@ struct IndependentCapturePipelineTests {
             shareableContentProvider: {
                 Issue.record("microphone-only must not ask ScreenCaptureKit for displays")
                 throw CaptureManager.CaptureError.noDisplaysAvailable
-            }
+            },
+            isScreenLocked: { false }
         )
 
         let executor = CaptureExecutor(
@@ -262,7 +264,8 @@ struct IndependentCapturePipelineTests {
             shareableContentProvider: {
                 reads.increment()
                 throw FakeCaptureError.startFailed
-            }
+            },
+            isScreenLocked: { false }
         )
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
         _ = await executor.enqueue(.start(reason: .user, sources: [.screen], disabledMicUIDs: [], enabledMicUIDs: []))
@@ -543,7 +546,7 @@ struct IndependentCapturePipelineTests {
         let manager = CaptureManager(storageManager: StorageManager(baseDirectory: root),
             segmentFactory: { path, _, _, _ in FakeCaptureSegment(outputDirectory: path, successfulSources: .microphone) },
             finalizer: FakeFinalizer(), microphoneDevices: { [] },
-            shareableContentProvider: { throw CaptureManager.CaptureError.noDisplaysAvailable })
+            shareableContentProvider: { throw CaptureManager.CaptureError.noDisplaysAvailable }, isScreenLocked: { false })
         let executor = CaptureExecutor(delegate: manager, isScreenLocked: { false }, unlockResumeDelay: {})
         let outcome = await executor.enqueue(.start(reason: .user, sources: .all, disabledMicUIDs: [], enabledMicUIDs: []))
         guard case .committed = outcome else { Issue.record("healthy selected mic fallback did not commit"); return }

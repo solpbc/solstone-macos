@@ -407,7 +407,8 @@ struct ProtectedVideoMonitorTests {
             pauseForProtectedVideo: true,
             protectedVideoTitlePatterns: [],
             protectedVideoTimerEnabled: false,
-            windowList: { windowBox.windows }
+            windowList: { windowBox.windows },
+            isScreenLocked: { false }
         )
         manager2.setNowForTesting { nowBox.now }
 
