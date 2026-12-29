@@ -27,8 +27,9 @@ final class NightSky {
  let width: Double, height: Double, side: Double, radius: Double, arcRadius: Double, ox: Double, oy: Double, a0: Double, sweep: Double
  let stars: [NightStar], meteors: [NightMeteor]
  #if !os(watchOS)
- private lazy var imageContext = CIContext(options: [.useSoftwareRenderer: true])
+ private lazy var imageContext = CIContext(options: [.useSoftwareRenderer: true, .outputColorSpace: Self.sRGB])
  #endif
+ static let sRGB = CGColorSpace(name: CGColorSpace.sRGB)!
  static func smooth(_ x: Double) -> Double { let a = min(1,max(0,x));return a*a*(3-2*a) }
  static func wrap(_ x: Double) -> Double { (x.truncatingRemainder(dividingBy:1440)+1440).truncatingRemainder(dividingBy:1440) }
  static func hash(_ a: Double,_ b: Double) -> Double { let x=sin(a*12.9898+b*78.233)*43758.5453;return x-floor(x) }
@@ -69,8 +70,8 @@ final class NightSky {
   let au=len>0 && rel<len ? Self.smooth(min(rel,len-rel)/min(45,len/2)):0
   return NightState(stars:max(0,min(1,frame.night*(1-0.62*frame.weight))),angle:sweep*(u-0.5),aurora:au,relative:Self.wrap(minute-mid),midnight:mid)
  }
- static func color(_ rgb:UInt32,_ alpha:Double)->CGColor {CGColor(colorSpace:CGColorSpace(name:CGColorSpace.sRGB)!,components:[Double((rgb>>16)&255)/255,Double((rgb>>8)&255)/255,Double(rgb&255)/255,(max(0,min(1,alpha))*1000).rounded()/1000])!}
- static func context(_ width:Int,_ height:Int)->CGContext {let c=CGContext(data:nil,width:width,height:height,bitsPerComponent:8,bytesPerRow:0,space:CGColorSpace(name:CGColorSpace.sRGB)!,bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!;c.translateBy(x:0,y:Double(height));c.scaleBy(x:1,y:-1);return c}
+ static func color(_ rgb:UInt32,_ alpha:Double)->CGColor {CGColor(colorSpace:Self.sRGB,components:[Double((rgb>>16)&255)/255,Double((rgb>>8)&255)/255,Double(rgb&255)/255,(max(0,min(1,alpha))*1000).rounded()/1000])!}
+ static func context(_ width:Int,_ height:Int)->CGContext {let c=CGContext(data:nil,width:width,height:height,bitsPerComponent:8,bytesPerRow:0,space:Self.sRGB,bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!;c.translateBy(x:0,y:Double(height));c.scaleBy(x:1,y:-1);return c}
  static func ellipse(_ ctx:CGContext,_ p:CGPoint,_ r:Double,_ rgb:UInt32,_ alpha:Double){ctx.setFillColor(color(rgb,alpha));ctx.fillEllipse(in:CGRect(x:p.x-r,y:p.y-r,width:r*2,height:r*2))}
  static func dot(_ ctx:CGContext,_ p:CGPoint,_ r:Double,_ rgb:UInt32,_ alpha:Double){ellipse(ctx,p,r,rgb,alpha);if r>1.3 && alpha>0.4 {ellipse(ctx,p,r*2.6,rgb,alpha*0.16)}}
  func suppression(_ frame:NightFrame,_ p:CGPoint)->Double {var alpha=0.0;for g in frame.glows {let f=hypot(p.x-g.x,p.y-g.y)/g.radius;if f<1 {alpha += g.alpha*(f<=0.38 ? 1-0.55*f/0.38 : 0.45*(1-(f-0.38)/0.62))}};return 1-min(0.9,1.9*alpha)}
@@ -78,6 +79,13 @@ final class NightSky {
   let ns=state(frame,rise:rise,set:set,minute:minute)
   // The watch's wrist-down sky keeps the aurora's once-a-minute shape: Always On redraws on the minute anyway.
   if ns.aurora>0.001 {paintAurora(ctx,ns:ns,minute:minute,dark:dark,still:still && !watch)}
+  paintStarsAndMeteors(ctx,ns:ns,frame:frame,rise:rise,set:set,minute:minute,dark:dark,still:still,watch:watch)
+ }
+ func paintStarsAndMeteors(_ ctx:CGContext,frame:NightFrame,rise:Double,set:Double,minute:Double,dark:Bool,still:Bool,watch:Bool) {
+  let ns=state(frame,rise:rise,set:set,minute:minute)
+  paintStarsAndMeteors(ctx,ns:ns,frame:frame,rise:rise,set:set,minute:minute,dark:dark,still:still,watch:watch)
+ }
+ private func paintStarsAndMeteors(_ ctx:CGContext,ns:NightState,frame:NightFrame,rise:Double,set:Double,minute:Double,dark:Bool,still:Bool,watch:Bool) {
   for st in stars {let i=Double(st.level),p=rotate(st.x,st.y,ns.angle);if p.x < -3 || p.y < -3 || p.x > width+3 || p.y > height+3 {continue}
    let a=0.92*pow(Self.phi,-0.75*i),threshold=[0.18,0.38,0.58,0.74][st.level],alpha=(dark ? a:min(1,a*1.05+0.08))*Self.smooth((ns.stars-threshold)/0.2)*suppression(frame,p)
    if alpha>=0.01 {Self.dot(ctx,p,1.75*pow(Self.phi,-0.5*i)*(dark ? 1:1.1),0xFFCC33,alpha)}
@@ -88,30 +96,45 @@ final class NightSky {
   }
   if still || watch {paintMeteors(ctx,frame:frame,rise:rise,set:set,minute:minute,dark:dark,still:true)}
  }
- func paintAurora(_ ctx:CGContext,ns:NightState,minute:Double,dark:Bool,still:Bool) {
+ private func auroraBuffer(ns:NightState,minute:Double,dark:Bool,still:Bool)->(CGContext,Int,Int) {
   let w=Int(ceil(width/4)),h=Int(ceil(height/4)),small=Self.context(w,h),phase=still ? 2.1:floor(minute)*0.9,peak=(dark ? 0.34:0.42*1.3)*ns.aurora
   for xi in 0..<w {let x=Double(xi)*4+2,dx=x-ox,yb=oy-sqrt(max(0,arcRadius*arcRadius-dx*dx))+side*0.04*sin(x/side*6+phase*0.8)
    let fold=0.5+0.5*sin(x/side*9+phase)*sin(x/side*3.3-phase*0.6),ray=Self.hash(Double(xi),floor(phase*3))*0.5+Self.hash(Double(xi+1),floor(phase*3))*0.5
    let intensity=peak*(0.3+0.7*fold*fold)*(0.55+0.45*sin(x/side*27+phase*2.3))*(0.45+0.75*ray)
    if intensity<0.004 {continue};let y0=yb/4+2,y1=(yb-side*0.42*(0.7+0.3*fold))/4
    let colors=[Self.color(0x6CF0A8,0),Self.color(0x6CF0A8,intensity),Self.color(0x6CF0A8,intensity*0.55),Self.color(0xA27CFF,intensity*0.3),Self.color(0xA27CFF,0)]
-   let gradient=CGGradient(colorsSpace:CGColorSpace(name:CGColorSpace.sRGB),colors:colors as CFArray,locations:[0,0.06,0.35,0.7,1])!
+   let gradient=CGGradient(colorsSpace:Self.sRGB,colors:colors as CFArray,locations:[0,0.06,0.35,0.7,1])!
    small.saveGState();small.clip(to:CGRect(x:Double(xi),y:min(y0,y1),width:1.2,height:abs(y0-y1)));small.drawLinearGradient(gradient,start:CGPoint(x:0,y:y0),end:CGPoint(x:0,y:y1),options:[]);small.restoreGState()
   }
+  return (small,w,h)
+ }
+ #if !os(watchOS)
+ func auroraImage(ns:NightState,minute:Double,dark:Bool,still:Bool)->CGImage? {
+  guard ns.aurora>0.001 else {return nil}
+  let (small,_,_)=auroraBuffer(ns:ns,minute:minute,dark:dark,still:still)
+  guard let raw=small.makeImage() else {return nil}
+  let source=CIImage(cgImage:raw),blurred=source.applyingFilter("CIGaussianBlur",parameters:[kCIInputRadiusKey:0.9])
+  return imageContext.createCGImage(blurred,from:source.extent)
+ }
+ #endif
+ func paintAurora(_ ctx:CGContext,ns:NightState,minute:Double,dark:Bool,still:Bool) {
   #if os(watchOS)
+  let (small,w,h)=auroraBuffer(ns:ns,minute:minute,dark:dark,still:still)
   // watchOS has no CoreImage. The watch is always dark, so the aurora composites additively, and nine
   // offset draws at a ninth of the alpha sum to a box blur of the same strength as the blur below.
   if let image=small.makeImage() {ctx.saveGState();ctx.setBlendMode(.plusLighter);ctx.interpolationQuality = .high;ctx.setAlpha(1.0/9);ctx.translateBy(x:0,y:Double(h)*4);ctx.scaleBy(x:1,y:-1)
    for dx in [-2.0,0,2.0] {for dy in [-2.0,0,2.0] {ctx.draw(image,in:CGRect(x:dx,y:dy,width:Double(w)*4,height:Double(h)*4))}}
    ctx.restoreGState()}
   #else
-  let source=CIImage(cgImage:small.makeImage()!),blurred=source.applyingFilter("CIGaussianBlur",parameters:[kCIInputRadiusKey:0.9])
-  if let image=imageContext.createCGImage(blurred,from:source.extent) {ctx.saveGState();ctx.setBlendMode(dark ? .plusLighter:.screen);ctx.interpolationQuality = .high;ctx.translateBy(x:0,y:Double(h)*4);ctx.scaleBy(x:1,y:-1);ctx.draw(image,in:CGRect(x:0,y:0,width:Double(w)*4,height:Double(h)*4));ctx.restoreGState()}
+  if let image=auroraImage(ns:ns,minute:minute,dark:dark,still:still) {
+   let w=image.width,h=image.height
+   ctx.saveGState();ctx.setBlendMode(dark ? .plusLighter:.screen);ctx.interpolationQuality = .high;ctx.translateBy(x:0,y:Double(h)*4);ctx.scaleBy(x:1,y:-1);ctx.draw(image,in:CGRect(x:0,y:0,width:Double(w)*4,height:Double(h)*4));ctx.restoreGState()
+  }
   #endif
  }
  static func line(_ ctx:CGContext,_ a:CGPoint,_ b:CGPoint,_ color:UInt32,_ alpha:Double,_ width:Double){
   ctx.saveGState();ctx.setLineWidth(width);ctx.setLineCap(.round);ctx.move(to:a);ctx.addLine(to:b);ctx.replacePathWithStrokedPath();ctx.clip()
-  let gradient=CGGradient(colorsSpace:CGColorSpace(name:CGColorSpace.sRGB),colors:[Self.color(color,0),Self.color(color,alpha)] as CFArray,locations:[0,1])!;ctx.drawLinearGradient(gradient,start:a,end:b,options:[.drawsBeforeStartLocation,.drawsAfterEndLocation]);ctx.restoreGState()
+  let gradient=CGGradient(colorsSpace:Self.sRGB,colors:[Self.color(color,0),Self.color(color,alpha)] as CFArray,locations:[0,1])!;ctx.drawLinearGradient(gradient,start:a,end:b,options:[.drawsBeforeStartLocation,.drawsAfterEndLocation]);ctx.restoreGState()
  }
  func paintMeteors(_ ctx:CGContext,frame:NightFrame,rise:Double,set:Double,minute:Double,dark:Bool,still:Bool){
   let ns=state(frame,rise:rise,set:set,minute:minute);guard ns.relative<10 && ns.stars>0.2 else{return}

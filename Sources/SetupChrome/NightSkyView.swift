@@ -6,6 +6,11 @@ import Observation
 import AppKit
 #endif
 
+struct NightSkyLayers {
+ let stars: CGImage
+ let aurora: CGImage?
+}
+
 // One root-size catalogue and one current raster per scene. Pane copies share this cache.
 @MainActor @Observable final class NightSkyCache {
  var meteorMinute: Double?
@@ -37,18 +42,26 @@ import AppKit
  @ObservationIgnored private var size = CGSize.zero
  @ObservationIgnored private var sky: NightSky?
  @ObservationIgnored private var key = ""
- @ObservationIgnored private var cached: CGImage?
+ @ObservationIgnored private var cached: NightSkyLayers?
  func engine(_ size: CGSize) -> NightSky {
   if self.size != size {self.size=size;sky=NightSky(width:size.width,height:size.height);key="";cached=nil}
   return sky!
  }
- func image(size:CGSize,scale:Double,frame:NightFrame,rise:Double,set:Double,minute:Double,dark:Bool,still:Bool,watch:Bool)->CGImage {
+ func layers(size:CGSize,scale:Double,frame:NightFrame,rise:Double,set:Double,minute:Double,dark:Bool,still:Bool,watch:Bool)->NightSkyLayers {
   let sky=engine(size)
   let next="\(scale):\(minute):\(rise):\(set):\(dark):\(still):\(watch):\(frame.weight):\(frame.night)"
-  if next != key {
+  if next != key || cached == nil {
    let ctx=NightSky.context(Int(ceil(size.width*scale)),Int(ceil(size.height*scale)));ctx.scaleBy(x:scale,y:scale)
+   #if os(watchOS)
    sky.paintStatic(ctx,frame:frame,rise:rise,set:set,minute:minute,dark:dark,still:still,watch:watch)
-   cached=ctx.makeImage()!;key=next
+   cached=NightSkyLayers(stars:ctx.makeImage()!,aurora:nil)
+   #else
+   let ns=sky.state(frame,rise:rise,set:set,minute:minute)
+   let aurora=sky.auroraImage(ns:ns,minute:minute,dark:dark,still:still && !watch)
+   sky.paintStarsAndMeteors(ctx,frame:frame,rise:rise,set:set,minute:minute,dark:dark,still:still,watch:watch)
+   cached=NightSkyLayers(stars:ctx.makeImage()!,aurora:aurora)
+   #endif
+   key=next
   }
   return cached!
  }
@@ -78,9 +91,16 @@ struct NightSkyView: View {
   Group {
    if visible && frame.night>0 && size.width>0 && size.height>0 {
     let sky=cache.engine(size)
-    let image=cache.image(size:size,scale:scale,frame:frame,rise:rise,set:set,minute:minute,dark:dark,still:still,watch:watch)
+    let layers=cache.layers(size:size,scale:scale,frame:frame,rise:rise,set:set,minute:minute,dark:dark,still:still,watch:watch)
     ZStack(alignment:.topLeading) {
-     Image(decorative:image,scale:scale).resizable().frame(width:size.width,height:size.height)
+     if let aurora=layers.aurora {
+      Image(decorative:aurora,scale:1)
+       .resizable()
+       .frame(width:Double(aurora.width)*4,height:Double(aurora.height)*4)
+       .frame(width:size.width,height:size.height,alignment:.topLeading)
+       .clipped()
+     }
+     Image(decorative:layers.stars,scale:scale).resizable().frame(width:size.width,height:size.height)
      if !still {
       NightMeteorView(cache:cache,sky:sky,frame:frame,rise:rise,set:set,dark:dark,sampledMinute:sampledMinute)
       if ownsClock && sampledMinute == nil {NightSkyClock(cache:cache,size:size,frame:frame,rise:rise,set:set,minute:minute,sampledAt:sampledAt,visible:visible)}
