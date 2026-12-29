@@ -441,6 +441,16 @@ struct DesktopShellModelTests {
             #expect(deckGreetingBand(forHour: 18, language: loc) == .evening)
             #expect(deckGreetingBand(forHour: 23, language: loc) == .evening)
         }
+        for loc in ["vi", "vi-VN", "vi_VN"] {
+            #expect(deckGreetingBand(forHour: 4, language: loc) == .evening)
+            #expect(deckGreetingBand(forHour: 5, language: loc) == .morning)
+            #expect(deckGreetingBand(forHour: 11, language: loc) == .morning)
+            #expect(deckGreetingBand(forHour: 12, language: loc) == .afternoon)
+            #expect(deckGreetingBand(forHour: 16, language: loc) == .afternoon)
+            #expect(deckGreetingBand(forHour: 17, language: loc) == .afternoon)
+            #expect(deckGreetingBand(forHour: 18, language: loc) == .evening)
+            #expect(deckGreetingBand(forHour: 23, language: loc) == .evening)
+        }
         for loc in ["id", "id-ID", "in-ID", "id_ID"] {
             #expect(deckGreetingBand(forHour: 4, language: loc) == .evening)
             #expect(deckGreetingBand(forHour: 5, language: loc) == .morning)

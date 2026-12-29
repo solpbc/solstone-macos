@@ -1277,13 +1277,18 @@ enum DeckGreetingBand: Equatable {
     case evening
 }
 
-func isIndonesianCatalogLanguage(_ language: String) -> Bool {
-    let primary = language
+private func primaryCatalogLanguage(_ language: String) -> String? {
+    language
         .trimmingCharacters(in: .whitespacesAndNewlines)
         .lowercased()
         .replacingOccurrences(of: "_", with: "-")
         .split(separator: "-")
         .first
+        .map(String.init)
+}
+
+func isIndonesianCatalogLanguage(_ language: String) -> Bool {
+    let primary = primaryCatalogLanguage(language)
     return primary == "id" || primary == "in"
 }
 
@@ -1296,11 +1301,14 @@ func deckGreetingBand(forHour hour: Int, language: String = MacStrings.language)
         default: return .evening
         }
     }
-    if (12...16).contains(hour) { return .afternoon }
+    // A Vietnamese afternoon runs until 18:00.
+    let eveningStart = primaryCatalogLanguage(language) == "vi" ? 18 : 17
+    if (12..<eveningStart).contains(hour) { return .afternoon }
     return .evening
 }
 
-/// The greeting bands every solstone app shares (with Indonesian's four dayparts).
+/// The greeting bands every solstone app shares (with Indonesian's four dayparts, and a later
+/// evening in Vietnamese).
 func deckGreeting(forHour hour: Int, language: String = MacStrings.language) -> String {
     switch deckGreetingBand(forHour: hour, language: language) {
     case .morning: return MacStrings.macos_desktopshellmodel_goodmorning()
