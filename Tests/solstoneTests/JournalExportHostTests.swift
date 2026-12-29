@@ -596,6 +596,192 @@ struct JournalExportHostTests {
         #expect(!FileManager.default.fileExists(atPath: JournalExportTransferManager.partURL(for: dest, exportID: "exp_etag_1").path))
     }
 
+    private func exportRequest(_ id: String, payload: Data) -> JournalExportStartRequest {
+        let sha = sha256Hex(payload)
+        return JournalExportStartRequest(
+            exportID: id, downloadPath: "/app/export/api/ready/\(id)/download",
+            filename: "existing.zip", sizeBytes: Int64(payload.count),
+            sha256: sha, etag: "\"\(sha)\"", mode: "full"
+        )
+    }
+
+    private func files(in directory: URL) throws -> [String: Data] {
+        let urls = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+        return try Dictionary(uniqueKeysWithValues: urls.map { ($0.lastPathComponent, try Data(contentsOf: $0)) })
+    }
+
+    enum PickerEnd: CaseIterable {
+        case cancel, all, revoked, refusals, update, quit, markCleared, replacement
+    }
+
+    @Test(arguments: PickerEnd.allCases, [false, true])
+    func retiredPickerIgnoresEitherReply(end: PickerEnd, chooseFile: Bool) async throws {
+        let dir = try makeTempDirectory("export-picker")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let payload = Data("synthetic archive".utf8)
+        let request = exportRequest("first", payload: payload)
+        let dest = dir.appendingPathComponent(request.filename)
+        let original = [
+            request.filename: Data("existing".utf8),
+            ".solstone-export-first.part": Data("legacy".utf8),
+            ".solstone-export-first-42.part": Data("numbered".utf8)
+        ]
+        for (name, data) in original { try data.write(to: dir.appendingPathComponent(name)) }
+
+        let state = AppState.forSnapshot()
+        let manager: JournalExportTransferManager
+        switch end {
+        case .cancel, .all:
+            manager = JournalExportTransferManager(
+                prepareRequest: { _ in Issue.record("unexpected request") },
+                volumeSpaceProbe: { _ in Issue.record("unexpected preflight"); return nil }
+            )
+        default:
+            manager = state.exportTransferManager
+        }
+        var events: [String] = []
+        let token = manager.addStatusListener { events.append($0.phase) }
+        defer { manager.removeStatusListener(token) }
+        var expected = JournalExportStatusSnapshot.idle
+        let reply = await manager.start(request: request, window: nil, presentSavePanel: { _, _ in
+            await Task.yield()
+            #expect(events == ["picking"])
+            switch end {
+            case .cancel: _ = manager.cancel(exportID: request.exportID)
+            case .all: _ = manager.cancel(exportID: nil)
+            case .revoked: state.handleTunnelLifecycleState(.error(.revoked))
+            case .refusals: state.handleTunnelLifecycleState(.error(.refusalsExhausted))
+            case .update: await state.performUpdatePreparation()
+            case .quit: await state.performQuitPreparation()
+            case .markCleared: state.clearJournalMarkConfirmation()
+            case .replacement:
+                expected = await manager.start(
+                    request: exportRequest("second", payload: payload), window: nil,
+                    presentSavePanel: { _, _ in dir.appendingPathComponent("new.zip") },
+                    baseURLProvider: { nil }, transportProvider: { "local" }
+                )
+                #expect(expected.phase == "paused")
+                #expect(expected.exportID == "second")
+            }
+            #expect(manager.snapshot == expected)
+            #expect(events == (end == .replacement ? ["picking", "picking", "paused"] : ["picking", "idle"]))
+            events.removeAll()
+            return chooseFile ? dest : nil
+        }, baseURLProvider: {
+            Issue.record("unexpected download lookup")
+            return nil
+        }, transportProvider: { "local" })
+        #expect(reply == expected)
+        #expect(manager.snapshot == expected)
+        #expect(events.isEmpty)
+        #expect(try files(in: dir) == original)
+    }
+
+    @Test(arguments: [false, true])
+    func newestPickerOwnsTheSameExport(chooseFile: Bool) async throws {
+        let dir = try makeTempDirectory("export-overlap")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let request = exportRequest("same", payload: Data("synthetic archive".utf8))
+        let dest = dir.appendingPathComponent(request.filename)
+        let original = [
+            request.filename: Data("existing".utf8),
+            ".solstone-export-same.part": Data("legacy".utf8),
+            ".solstone-export-same-9.part": Data("numbered".utf8)
+        ]
+        for (name, data) in original { try data.write(to: dir.appendingPathComponent(name)) }
+        let state = AppState.forSnapshot()
+        let manager = state.exportTransferManager
+        var phases: [String] = []
+        let token = manager.addStatusListener { phases.append($0.phase) }
+        defer { manager.removeStatusListener(token) }
+        let (open, opened) = AsyncStream<Void>.makeStream()
+        let (hold, release) = AsyncStream<Void>.makeStream()
+        let first = Task { @MainActor in
+            defer { opened.finish() }
+            return await manager.start(request: request, window: nil, presentSavePanel: { _, _ in
+                opened.finish()
+                for await _ in hold {}
+                return chooseFile ? dest : nil
+            }, baseURLProvider: { Issue.record("old request"); return nil }, transportProvider: { "local" })
+        }
+        defer { release.finish() }
+        for await _ in open {}
+        let latest = await manager.start(request: request, window: nil, presentSavePanel: { _, _ in
+            let picking = manager.snapshot
+            #expect(picking.transport == "relay")
+            state.handleTunnelLifecycleState(.disconnected)
+            #expect(manager.cancel(exportID: "other") == picking)
+            release.finish()
+            let oldReply = await first.value
+            #expect(oldReply == picking)
+            #expect(manager.snapshot == picking)
+            #expect(phases == ["picking", "picking"])
+            return nil
+        }, baseURLProvider: { nil }, transportProvider: { "relay" })
+        #expect(latest == .idle)
+        #expect(phases == ["picking", "picking", "idle"])
+        #expect(try files(in: dir) == original)
+    }
+
+    @Test(arguments: [false, true])
+    func pausedExportResumesFromItsPartial(routeChange: Bool) async throws {
+        let dir = try makeTempDirectory("export-pause")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let payload = Data(repeating: 42, count: 8192)
+        let request = exportRequest("save", payload: payload)
+        let server = try LocalExportServer(payload: payload, etag: request.etag)
+        defer { server.stop() }
+        let dest = dir.appendingPathComponent(request.filename)
+        let part = dir.appendingPathComponent(".solstone-export-save.part")
+        try payload.prefix(1024).write(to: part)
+        let state = AppState.forSnapshot()
+        let manager = state.exportTransferManager
+        let start = await manager.start(request: request, window: nil, presentSavePanel: { _, _ in
+            _ = manager.cancel(exportID: "other")
+            #expect(manager.snapshot.phase == "picking")
+            return dest
+        }, baseURLProvider: { server.baseURL }, transportProvider: { [weak manager] in
+            if !routeChange, manager?.snapshot.phase == "transferring" { return "relay" }
+            return "local"
+        })
+        #expect(start.phase == "transferring")
+        #expect(start.bytesWritten == 1024)
+        #expect(manager.pause(exportID: "other") == start)
+        #expect(manager.cancel(exportID: "other") == start)
+        manager.handleTransportChange(newTransport: "local")
+        state.clearJournalMarkConfirmation()
+        #expect(manager.snapshot == start)
+        if routeChange {
+            manager.handleTransportChange(newTransport: "relay")
+        } else {
+            _ = manager.pause(exportID: request.exportID)
+        }
+        let paused = manager.snapshot
+        #expect(paused.phase == "paused")
+        #expect(paused.pauseReason == (routeChange ? "relay_switched" : "paused"))
+        #expect(paused.transport == "relay")
+        #expect(paused.bytesWritten == 1024)
+        #expect(paused.destinationDisplay == start.destinationDisplay)
+        #expect(paused.mode == "full")
+        state.clearJournalMarkConfirmation()
+        #expect(manager.pause(exportID: nil) == paused)
+        #expect(manager.resume(exportID: "other", baseURLProvider: { nil }, transportProvider: { nil }) == paused)
+        let resumed = manager.resume(exportID: request.exportID, baseURLProvider: { server.baseURL }, transportProvider: { "relay" })
+        #expect(resumed.phase == "transferring")
+        let duplicate = await manager.start(request: request, window: nil, presentSavePanel: { _, _ in
+            Issue.record("duplicate picker")
+            return nil
+        }, baseURLProvider: { nil }, transportProvider: { nil })
+        #expect(duplicate == resumed)
+        let saved = await waitForPhase(manager, target: ["saved", "error", "paused"])
+        #expect(saved.verified)
+        #expect(server.recordedRanges().contains("bytes=1024-"))
+        #expect(try files(in: dir) == [request.filename: payload])
+        state.clearJournalMarkConfirmation()
+        #expect(manager.snapshot == saved)
+        #expect(manager.snapshot.canReveal)
+    }
+
     @Test func cancelDuringTransferPreventsStaleAttemptFromPublishing() async throws {
         let payload = Data((0..<(2 * 1024 * 1024)).map { UInt8(($0 * 13) & 0xFF) })
         let sha = sha256Hex(payload)
@@ -610,6 +796,8 @@ struct JournalExportHostTests {
         let sentinel = Data("untouched-by-cancel".utf8)
         try sentinel.write(to: dest)
 
+        let partial = dir.appendingPathComponent(".solstone-export-exp_cancel_1.part")
+        try payload.prefix(1024).write(to: partial)
         let manager = JournalExportTransferManager(
             prepareRequest: { _ in },
             volumeSpaceProbe: { _ in 10 * 1024 * 1024 * 1024 }
@@ -619,7 +807,7 @@ struct JournalExportHostTests {
             contract: contract,
             manager: manager,
             liveBaseURL: { server.baseURL },
-            transportKind: { "local" },
+            transportKind: { "relay" },
             presentSavePanel: { _, _ in dest }
         )
         _ = await exportHost.handle([
@@ -631,11 +819,15 @@ struct JournalExportHostTests {
             "sha256": sha,
             "etag": etag,
         ], type: contract.start)
+        manager.handleTransportChange(newTransport: "relay")
+        #expect(manager.snapshot.phase == "transferring")
+        let before = try files(in: dir)
+        #expect(before.count == 2)
+        #expect(before.contains { $0.key.hasPrefix(".solstone-export-exp_cancel_1-") && $0.value == payload.prefix(1024) })
         _ = await exportHost.handle(["id": "r2", "export_id": "exp_cancel_1"], type: contract.cancel)
         try await Task.sleep(for: .milliseconds(250))
         #expect(manager.snapshot.phase == "idle")
-        #expect(try Data(contentsOf: dest) == sentinel)
-        #expect(!FileManager.default.fileExists(atPath: JournalExportTransferManager.partURL(for: dest, exportID: "exp_cancel_1").path))
+        #expect(try files(in: dir) == ["existing.zip": sentinel])
     }
 
     private final class AtomicOffsetBox: @unchecked Sendable {

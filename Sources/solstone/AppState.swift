@@ -3079,6 +3079,7 @@ public final class AppState {
     }
 
     internal func clearJournalMarkConfirmation() {
+        exportTransferManager.cancelPendingPicker()
         sharedSources?.wipe()
         discoveryCatalog?.wipe()
         glow?.wipe()

@@ -623,7 +623,18 @@ final class JournalExportTransferManager {
         var dataTask: URLSessionDataTask?
         var delegate: ExportStreamDelegate?
         var userPaused: Bool = false
-        var userCancelled: Bool = false
+
+        mutating func stopStream() {
+            cancelFlag.cancel()
+            delegate?.cancelStream()
+            dataTask?.cancel()
+            session?.invalidateAndCancel()
+            task?.cancel()
+            delegate = nil
+            dataTask = nil
+            session = nil
+            task = nil
+        }
     }
 
     private let prepareRequest: JournalExportRequestPreparer
@@ -845,13 +856,8 @@ final class JournalExportTransferManager {
            snapshot.phase == "transferring" || snapshot.phase == "verifying" {
             return snapshot
         }
-        // Clean up any stale prior partial before starting a new save.
-        if let prior = active {
-            cancelActiveInternal(prior, deletePart: true)
-            active = nil
-        }
-        savedURL = nil
-        savedExportID = nil
+        retireAttempt()
+        let generation = nextAttemptGeneration
         lastBaseURLProvider = baseURLProvider
         lastTransportProvider = transportProvider
 
@@ -864,7 +870,9 @@ final class JournalExportTransferManager {
             mode: request.mode
         ))
 
-        guard let destinationURL = await presentSavePanel(request.filename, window) else {
+        let selection = await presentSavePanel(request.filename, window)
+        guard generation == nextAttemptGeneration else { return snapshot }
+        guard let destinationURL = selection else {
             publish(.idle)
             return snapshot
         }
@@ -896,9 +904,7 @@ final class JournalExportTransferManager {
             return failed
         }
 
-        nextAttemptGeneration &+= 1
-        let gen = nextAttemptGeneration
-        let targetPartURL = Self.partURL(for: destinationURL, exportID: request.exportID, generation: gen)
+        let targetPartURL = Self.partURL(for: destinationURL, exportID: request.exportID, generation: generation)
         let partURL: URL
         if let existingPart {
             partURL = Self.adoptOrCleanExistingPartials(
@@ -915,7 +921,7 @@ final class JournalExportTransferManager {
             destinationURL: destinationURL,
             partURL: partURL,
             initialTransport: transportProvider(),
-            attemptGeneration: gen,
+            attemptGeneration: generation,
             bytesWritten: existingPart?.size ?? 0
         )
         active = transfer
@@ -924,22 +930,25 @@ final class JournalExportTransferManager {
     }
 
     func pause(exportID: String?) -> JournalExportStatusSnapshot {
-        guard var current = active else { return snapshot }
+        guard let current = active, snapshot.phase == "transferring" else { return snapshot }
         if let exportID, !exportID.isEmpty, current.request.exportID != exportID { return snapshot }
-        guard snapshot.phase == "transferring" else { return snapshot }
+        pause(current, reason: "paused", transport: lastTransportProvider?())
+        return snapshot
+    }
+
+    func handleTransportChange(newTransport: String?) {
+        guard let current = active, snapshot.phase == "transferring",
+              current.initialTransport == "local", newTransport == "relay" else { return }
+        pause(current, reason: "relay_switched", transport: newTransport)
+    }
+
+    private func pause(_ transfer: ActiveTransfer, reason: String, transport: String?) {
+        var current = transfer
         publishGate.invalidateIfCurrent(current.attemptGeneration)
-        current.cancelFlag.cancel()
+        current.stopStream()
         nextAttemptGeneration &+= 1
         current.attemptGeneration = nextAttemptGeneration
         current.userPaused = true
-        current.delegate?.cancelStream()
-        current.dataTask?.cancel()
-        current.session?.invalidateAndCancel()
-        current.task?.cancel()
-        current.delegate = nil
-        current.dataTask = nil
-        current.session = nil
-        current.task = nil
         active = current
         endSleepInhibit()
         publish(JournalExportStatusSnapshot(
@@ -947,12 +956,11 @@ final class JournalExportTransferManager {
             phase: "paused",
             bytesWritten: current.bytesWritten,
             totalBytes: current.request.sizeBytes,
-            transport: lastTransportProvider?(),
+            transport: transport,
             destinationDisplay: Self.displayDestination(for: current.destinationURL),
-            pauseReason: "paused",
+            pauseReason: reason,
             mode: current.request.mode
         ))
-        return snapshot
     }
 
     func resume(
@@ -966,23 +974,15 @@ final class JournalExportTransferManager {
         lastBaseURLProvider = baseURLProvider
         lastTransportProvider = transportProvider
         current.userPaused = false
-        current.userCancelled = false
         active = current
         launchStreamingAttempt()
         return snapshot
     }
 
     func cancel(exportID: String?) -> JournalExportStatusSnapshot {
-        if let current = active {
-            if let exportID, !exportID.isEmpty, current.request.exportID != exportID { return snapshot }
-            nextAttemptGeneration &+= 1
-            publishGate.invalidateAll()
-            cancelActiveInternal(current, deletePart: true)
-            active = nil
-        }
-        savedURL = nil
-        savedExportID = nil
-        endSleepInhibit()
+        let currentID = active?.request.exportID ?? (snapshot.phase == "picking" ? snapshot.exportID : nil)
+        if let exportID, !exportID.isEmpty, let currentID, currentID != exportID { return snapshot }
+        retireAttempt()
         publish(.idle)
         return snapshot
     }
@@ -997,64 +997,25 @@ final class JournalExportTransferManager {
     }
 
     func cancelForUnpair() {
-        if let current = active {
-            nextAttemptGeneration &+= 1
-            publishGate.invalidateAll()
-            cancelActiveInternal(current, deletePart: true)
+        _ = cancel(exportID: nil)
+    }
+
+    func cancelPendingPicker() {
+        if snapshot.phase == "picking" {
+            _ = cancel(exportID: nil)
+        }
+    }
+
+    private func retireAttempt() {
+        nextAttemptGeneration &+= 1
+        publishGate.invalidateAll()
+        if var current = active {
+            current.stopStream()
+            try? FileManager.default.removeItem(at: current.partURL)
             active = nil
         }
         savedURL = nil
         savedExportID = nil
-        endSleepInhibit()
-        publish(.idle)
-    }
-
-    /// Called when the tunnel reconnects or changes route (`lan` <-> `relay`).
-    func handleTransportChange(newTransport: String?) {
-        guard let current = active, snapshot.phase == "transferring" else { return }
-        if current.initialTransport == "local", newTransport == "relay" {
-            // Pause honestly instead of silently spending relay bandwidth on a large export.
-            var updated = current
-            publishGate.invalidateIfCurrent(current.attemptGeneration)
-            updated.cancelFlag.cancel()
-            nextAttemptGeneration &+= 1
-            updated.attemptGeneration = nextAttemptGeneration
-            updated.userPaused = true
-            updated.delegate?.cancelStream()
-            updated.dataTask?.cancel()
-            updated.session?.invalidateAndCancel()
-            updated.task?.cancel()
-            updated.delegate = nil
-            updated.dataTask = nil
-            updated.session = nil
-            updated.task = nil
-            active = updated
-            endSleepInhibit()
-            publish(JournalExportStatusSnapshot(
-                exportID: current.request.exportID,
-                phase: "paused",
-                bytesWritten: current.bytesWritten,
-                totalBytes: current.request.sizeBytes,
-                transport: newTransport,
-                destinationDisplay: Self.displayDestination(for: current.destinationURL),
-                pauseReason: "relay_switched",
-                mode: current.request.mode
-            ))
-        }
-    }
-
-    private func cancelActiveInternal(_ transfer: ActiveTransfer, deletePart: Bool) {
-        var mutable = transfer
-        mutable.userCancelled = true
-        publishGate.invalidateIfCurrent(transfer.attemptGeneration)
-        mutable.cancelFlag.cancel()
-        mutable.delegate?.cancelStream()
-        mutable.dataTask?.cancel()
-        mutable.session?.invalidateAndCancel()
-        mutable.task?.cancel()
-        if deletePart {
-            try? FileManager.default.removeItem(at: transfer.partURL)
-        }
         endSleepInhibit()
     }
 
@@ -1063,7 +1024,6 @@ final class JournalExportTransferManager {
         return current.attemptGeneration == generation
             && current.request.exportID == exportID
             && !current.userPaused
-            && !current.userCancelled
     }
 
     private func launchStreamingAttempt() {
@@ -1086,11 +1046,7 @@ final class JournalExportTransferManager {
         }
 
         // Invalidate any prior in-flight attempt before starting a new one.
-        current.cancelFlag.cancel()
-        current.delegate?.cancelStream()
-        current.dataTask?.cancel()
-        current.session?.invalidateAndCancel()
-        current.task?.cancel()
+        current.stopStream()
         nextAttemptGeneration &+= 1
         let generation = nextAttemptGeneration
         let cancelFlag = ExportCancellationFlag()
@@ -1398,7 +1354,7 @@ final class JournalExportTransferManager {
         guard var current = active,
               current.attemptGeneration == generation,
               current.request.exportID == exportID,
-              !current.userPaused, !current.userCancelled,
+              !current.userPaused,
               snapshot.phase == "transferring"
         else { return }
         current.bytesWritten = bytesWritten
@@ -1419,7 +1375,7 @@ final class JournalExportTransferManager {
         guard var current = active,
               current.attemptGeneration == generation,
               current.request.exportID == exportID,
-              !current.userPaused, !current.userCancelled
+              !current.userPaused
         else { return }
         current.bytesWritten = totalBytes
         active = current
@@ -1438,7 +1394,7 @@ final class JournalExportTransferManager {
         guard var current = active,
               current.attemptGeneration == generation,
               current.request.exportID == exportID else { return }
-        if current.userPaused || current.userCancelled { return }
+        if current.userPaused { return }
         current.bytesWritten = bytesWritten
         current.delegate = nil
         current.task = nil
@@ -1462,7 +1418,6 @@ final class JournalExportTransferManager {
         guard let current = active,
               current.attemptGeneration == generation,
               current.request.exportID == exportID else { return }
-        if current.userCancelled { return }
         let dest = Self.displayDestination(for: current.destinationURL)
         let mode = current.request.mode
         let total = current.request.sizeBytes
@@ -1484,7 +1439,7 @@ final class JournalExportTransferManager {
         guard let current = active,
               current.attemptGeneration == generation,
               current.request.exportID == exportID,
-              !current.userPaused, !current.userCancelled else { return }
+              !current.userPaused else { return }
         let mode = current.request.mode
         active = nil
         savedURL = destinationURL

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- if you start a new export while the first save dialog is still open, the solstone app on your mac now ignores your choice in the older dialog.
 - when the settings or setup window is open at night, the night-sky background now uses less CPU when it updates each minute.
 - the solstone app no longer keeps checking browser access in System Settings while its settings window is closed, the solstone extension isn't connected, and no feature that needs it is on.
 - when nothing is waiting in import and photos is turned off, the solstone app does less background work while idle or showing settings or the journal window.
