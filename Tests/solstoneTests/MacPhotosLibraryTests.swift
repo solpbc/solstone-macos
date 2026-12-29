@@ -2637,6 +2637,7 @@ struct MacPhotosLibraryTests {
         let media = StubPhotosMedia()
         let transport = StubPhotosTransport()
         let paired: OSAllocatedUnfairLock<String?>
+        let paused = OSAllocatedUnfairLock(initialState: false)
         let outbox: MacPhotosOutbox
         let engine: PhotosLibraryEngine
         let source: MacPhotosLibrarySource
@@ -2649,7 +2650,9 @@ struct MacPhotosLibraryTests {
             _ dir: URL,
             journal: String?,
             capabilities: [String] = [PhotosLibraryWire.macCapability, PhotosOutboxWire.capability],
-            now: @escaping @Sendable () -> Date = { Date() }
+            now: @escaping @Sendable () -> Date = { Date() },
+            hasServerURL: @escaping @Sendable () async -> Bool = { true },
+            runsLoop: Bool = false
         ) {
             @MainActor final class EngineBox { weak var engine: PhotosLibraryEngine? }
             let box = EngineBox()
@@ -2690,10 +2693,11 @@ struct MacPhotosLibraryTests {
                 engine: engine,
                 media: adapter,
                 outbox: outbox,
-                ownerPaused: { false },
+                ownerPaused: { [paused] in paused.withLock { $0 } },
                 paired: { true },
                 syncPaused: { false },
-                runsLoop: false
+                hasServerURL: hasServerURL,
+                runsLoop: runsLoop
             )
             box.engine = engine
         }
@@ -3253,6 +3257,134 @@ struct MacPhotosLibraryTests {
         photos.paired.withLock { $0 = Self.journalA }
         #expect(await photos.outbox.awaitSpoolLoaded())
         #expect(await photos.outbox.holds(assetID: "new-1") == pairedWithAnother)
+        photos.source.shutdown()
+    }
+
+    /// What a tick waits for before it starts work: the library check with Photos on, and the
+    /// journal's address with it off.
+    enum TickWait: CaseIterable, Sendable { case library, server }
+    enum AfterShutdown: CaseIterable, Sendable { case stays, startsAgain, startsWithAnotherJournal }
+
+    /// Holds the first caller until it is released, and lets every later one through.
+    private actor FirstCallHold {
+        private(set) var isHeld = false
+        private var released = false
+        private var waiter: CheckedContinuation<Void, Never>?
+
+        func pass() async {
+            guard !isHeld, !released else { return }
+            isHeld = true
+            await withCheckedContinuation { waiter = $0 }
+        }
+
+        func release() {
+            released = true
+            waiter?.resume()
+            waiter = nil
+        }
+
+        func waitUntilHeld() async throws {
+            for _ in 0..<400 where !isHeld { try await Task.sleep(for: .milliseconds(5)) }
+            try #require(isHeld)
+        }
+    }
+
+    @MainActor private static func sourceHeld(
+        at wait: TickWait, by hold: FirstCallHold, in dir: URL, runsLoop: Bool = false
+    ) async throws -> QueueSource {
+        if wait == .library { savePhotosState(dir) }
+        let photos = QueueSource(
+            dir, journal: journalA,
+            hasServerURL: {
+                if wait == .server { await hold.pass() }
+                return true
+            },
+            runsLoop: runsLoop
+        )
+        if wait == .library {
+            photos.media.currentTokenHandler = {
+                await hold.pass()
+                return Data([1, 2, 3])
+            }
+        }
+        photos.want(["new-2"])
+        await photos.source.start()
+        return photos
+    }
+
+    /// The tick is called directly, so nothing cancels it: it has to see the shutdown for itself, also
+    /// after a failed update has started the source again.
+    @Test(arguments: TickWait.allCases, AfterShutdown.allCases)
+    @MainActor func aTickThatWaitedThroughAShutdownStartsNothing(wait: TickWait, after: AfterShutdown) async throws {
+        let dir = try Self.makeTempDir("tick-shutdown")
+        defer { Self.removeQueueDir(dir) }
+        let hold = FirstCallHold()
+        let photos = try await Self.sourceHeld(at: wait, by: hold, in: dir)
+        let tick = Task { await photos.source.tick() }
+        try await hold.waitUntilHeld()
+        let asked = photos.transport.capabilityCheckCount
+
+        photos.source.shutdown()
+        if after == .startsWithAnotherJournal { photos.paired.withLock { $0 = Self.journalB } }
+        if after != .stays { await photos.source.start() }
+        await hold.release()
+        await tick.value
+        #expect(photos.transport.capabilityCheckCount == asked)
+        #expect(photos.media.exportCallCount == 0)
+        #expect(await photos.outbox.holds(assetID: "new-2") == false)
+        #expect(photos.sent.isEmpty)
+
+        // A tick that belongs to the new start works.
+        await photos.source.tick()
+        #expect((photos.transport.capabilityCheckCount > asked) == (after != .stays))
+        #expect(photos.media.exportCallCount == (wait == .library && after != .stays ? 1 : 0))
+        photos.source.shutdown()
+    }
+
+    @Test(arguments: TickWait.allCases)
+    @MainActor func aTickThatWaitedWhileIntakeWasPausedStartsNothing(wait: TickWait) async throws {
+        let dir = try Self.makeTempDir("tick-pause")
+        defer { Self.removeQueueDir(dir) }
+        let hold = FirstCallHold()
+        let photos = try await Self.sourceHeld(at: wait, by: hold, in: dir)
+        let tick = Task { await photos.source.tick() }
+        try await hold.waitUntilHeld()
+        let asked = photos.transport.capabilityCheckCount
+
+        photos.paused.withLock { $0 = true }
+        await hold.release()
+        await tick.value
+        #expect(photos.transport.capabilityCheckCount == asked)
+        #expect(photos.media.exportCallCount == 0)
+        // The tick left the engine in the background, where it starts nothing by itself.
+        await photos.engine.foreground()
+        #expect(photos.transport.capabilityCheckCount == asked)
+
+        photos.paused.withLock { $0 = false }
+        await photos.source.tick()
+        #expect(photos.transport.capabilityCheckCount > asked)
+        photos.source.shutdown()
+    }
+
+    /// The loop's own tick was cancelled with the loop, and the new loop waits for it to finish.
+    @Test @MainActor func theLoopRunsAgainOnceAWaitingTickHasStopped() async throws {
+        let dir = try Self.makeTempDir("tick-loop")
+        defer { Self.removeQueueDir(dir) }
+        let hold = FirstCallHold()
+        let photos = try await Self.sourceHeld(at: .library, by: hold, in: dir, runsLoop: true)
+        try await hold.waitUntilHeld()
+        #expect(photos.source.workerTurnCountForTesting == 0)
+
+        photos.source.shutdown()
+        await photos.source.start()
+        #expect(photos.media.exportCallCount == 0)
+        await hold.release()
+        for _ in 0..<400 where photos.source.workerTurnCountForTesting < 2 {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        #expect(photos.source.workerTurnCountForTesting == 2)
+        #expect(photos.media.exportCallCount == 1)
+        #expect(photos.sent == ["new-2"])
         photos.source.shutdown()
     }
 

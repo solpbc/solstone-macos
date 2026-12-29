@@ -1167,6 +1167,9 @@ final class MacPhotosLibrarySource {
     private var changeListenerInstalled = false
     private var observingEngine = false
     private var shuttingDown = false
+    /// `start()` clears `shuttingDown` when a failed update starts the source again, so a tick that
+    /// waited through both compares this.
+    private var shutdownCount = 0
     private var isSleeping = false
     private var pendingScanAfterResume = false
     private var pendingScanGeneration: UInt64 = 0
@@ -1409,6 +1412,7 @@ final class MacPhotosLibrarySource {
 
     func shutdown() {
         shuttingDown = true
+        shutdownCount += 1
         pendingScanGeneration &+= 1
         pendingScanAfterResume = false
         observingEngine = false
@@ -1629,8 +1633,21 @@ final class MacPhotosLibrarySource {
         }
     }
 
+    /// Whether a tick that has been waiting may still start work. After a shutdown it may not, even if
+    /// the source has started again: that start has its own ticks.
+    private func mayStillStart(shutdownsBefore: Int) -> Bool {
+        guard shutdownCount == shutdownsBefore else { return false }
+        guard allowsActiveRead else {
+            engine.setForegroundActive(false)
+            publishSnapshot()
+            return false
+        }
+        return true
+    }
+
     func tick() async {
         guard !shuttingDown else { return }
+        let shutdownsBefore = shutdownCount
         installMediaObserversIfAllowed()
         // Passive observer/cached availability check first (zero PhotoKit metadata fetches).
         setAvailability(media.libraryAvailability())
@@ -1664,6 +1681,7 @@ final class MacPhotosLibrarySource {
                 return
             }
         }
+        guard mayStillStart(shutdownsBefore: shutdownsBefore) else { return }
         // On macOS library unavailability (3114, 3142, 5423, no system library), skip leasing and
         // scanning cleanly so no failure streak builds and no journal attention is raised.
         if engine.document.enabled && availability != .available {
@@ -1694,7 +1712,7 @@ final class MacPhotosLibrarySource {
             && !engine.document.pendingJournalTurnOff
             && outboxWaitingCount == 0 {
             let serverReachable = await hasServerURL()
-            guard !shuttingDown else { return }
+            guard mayStillStart(shutdownsBefore: shutdownsBefore) else { return }
             if !serverReachable {
                 lastOffPassHadNoServer = true
                 if media.photosAccess() != engine.access {
