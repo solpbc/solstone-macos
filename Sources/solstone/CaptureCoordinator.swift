@@ -265,11 +265,10 @@ public final class CaptureCoordinator {
         }
         pauseManager.onResume = { [weak self] cause in
             guard let self else { return }
-            if self.captureManager.state.isPaused {
-                _ = await self.captureManager.enqueueTransition(.resume(reason: cause == .explicit ? .user : .pauseDeadline))
-            } else if !self.isRecording {
-                await self.checkPermissionsAndAutoStart(startReason: cause == .explicit ? .user : .autoStart)
-            }
+            // Queued even while capture still reads as recording: the pause may not have finished.
+            let outcome = await self.captureManager.enqueueTransition(.resume(reason: cause == .explicit ? .user : .pauseDeadline))
+            guard case .dropped = outcome, !self.captureManager.state.isRecording, !self.captureManager.state.isPaused else { return }
+            await self.checkPermissionsAndAutoStart(startReason: cause == .explicit ? .user : .autoStart)
         }
 
         captureManager.lifecycleManager.ownerPauseIsHeld = { [weak self] in

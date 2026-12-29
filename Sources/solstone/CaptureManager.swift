@@ -2505,7 +2505,9 @@ extension CaptureManager: CaptureLifecycleDelegate {
         let completedURL = await finalizeActiveSegmentForTransition(stopAudio: stopAudio)
 
         let oldState = state.label
-        let newReasons = state.pausedReasons.union([reason])
+        var newReasons = state.pausedReasons.union([reason])
+        // The owner may have resumed while this waited its turn.
+        if reason != .user, !lifecycleOwnerPauseIsHeld { newReasons.remove(.user) }
         state = .paused(reasons: newReasons)
         if [.user, .lock, .sleep].contains(reason) {
             // No check runs during sleep, and a short hold can fall between two checks.
@@ -2520,7 +2522,13 @@ extension CaptureManager: CaptureLifecycleDelegate {
 
     func lifecycleApplyResumeReason(_ reason: ResumeReason) -> ResumeResolution {
         let currentReasons = state.pausedReasons
-        let remainingReasons = currentReasons.subtracting(reason.clearsPauseReasons)
+        var remainingReasons = currentReasons.subtracting(reason.clearsPauseReasons)
+        // A reason can outlast its hold when a pause and a resume cross. Nothing else would clear it.
+        if !lifecycleOwnerPauseIsHeld { remainingReasons.remove(.user) }
+        if reason == .user || reason == .pauseDeadline {
+            if !lifecycleManager.isActivityScreenLocked { remainingReasons.remove(.lock) }
+            if lifecycleManager.isMachineAwake { remainingReasons.remove(.sleep) }
+        }
 
         if remainingReasons.isEmpty {
             return .readyToResume(restore: currentReasons)

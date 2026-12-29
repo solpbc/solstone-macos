@@ -144,6 +144,7 @@ struct ProtectedVideoMonitorTests {
         #expect(manager.state == .paused(reasons: [.protectedVideo]))
 
         // Owner pauses
+        manager.lifecycleManager.ownerPauseIsHeld = { true }
         _ = await manager.enqueueTransition(.pause(reason: .user, stopAudio: true))
         #expect(manager.state == .paused(reasons: [.user, .protectedVideo]))
 
@@ -152,6 +153,7 @@ struct ProtectedVideoMonitorTests {
         await manager.checkProtectedVideo()
 
         // Owner resume alone does NOT clear .protectedVideo
+        manager.lifecycleManager.ownerPauseIsHeld = { false }
         _ = await manager.enqueueTransition(.resume(reason: .user))
         #expect(manager.state == .paused(reasons: [.protectedVideo]))
 
@@ -597,15 +599,15 @@ struct ProtectedVideoMonitorTests {
         #expect(manager.isProtectedVideoMonitoringArmedForTesting)
         #expect(!manager.isWindowExclusionTimerActiveForTesting)
 
-        // Pause for .user as well, then clear .protectedVideo while .user remains: monitoring disarms AND clearSince resets to nil.
-        _ = await manager.enqueueTransition(.pause(reason: .user, stopAudio: true))
-        #expect(manager.state == .paused(reasons: [.protectedVideo, .user]))
+        // Pause for .lock as well, then clear .protectedVideo while .lock remains: monitoring disarms AND clearSince resets to nil.
+        _ = await manager.enqueueTransition(.pause(reason: .lock, stopAudio: true))
+        #expect(manager.state == .paused(reasons: [.protectedVideo, .lock]))
         windowBox.windows = []
         await manager.checkProtectedVideo()
         #expect(manager.clearSinceForTesting != nil)
         nowBox.advance(by: 3.1)
         await manager.checkProtectedVideo()
-        #expect(manager.state == .paused(reasons: [.user]))
+        #expect(manager.state == .paused(reasons: [.lock]))
         #expect(!manager.isProtectedVideoMonitoringArmedForTesting)
         #expect(manager.clearSinceForTesting == nil)
 

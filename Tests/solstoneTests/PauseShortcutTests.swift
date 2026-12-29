@@ -430,10 +430,13 @@ struct PauseShortcutTests {
             protectedVideoTitlePatterns: [],
             protectedVideoTimerEnabled: false,
             windowList: { [] },
+            isScreenLocked: { true },
             unlockResumeDelay: {}
         )
 
-        // Pause for all 4 reasons
+        // Pause for all 4 reasons, each of them really on
+        manager.lifecycleManager.ownerPauseIsHeld = { true }
+        manager.lifecycleManager.isMachineAwake = false
         _ = await manager.lifecyclePauseCapture(reason: PauseReason.user, stopAudio: false)
         _ = await manager.lifecyclePauseCapture(reason: PauseReason.sleep, stopAudio: false)
         _ = await manager.lifecyclePauseCapture(reason: PauseReason.lock, stopAudio: false)
@@ -443,6 +446,7 @@ struct PauseShortcutTests {
         #expect(manager.state.pausedReasons == expectedAll)
 
         // Resume for .user clears only .user
+        manager.lifecycleManager.ownerPauseIsHeld = { false }
         let resolution = manager.lifecycleApplyResumeReason(ResumeReason.user)
         switch resolution {
         case .stayedPaused:
