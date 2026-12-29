@@ -112,6 +112,20 @@ enum BrowserIngestAckStore {
         periodDirectory.appendingPathComponent("browser_ingest_ack.json")
     }
 
+    /// Whether this is a file as `write` makes it before the rename: its name, its size limit and a
+    /// regular file. A write that stopped early can leave it empty or cut short, so what it holds
+    /// is not checked.
+    static func isTemporary(_ url: URL) -> Bool {
+        let prefix = ".browser_ingest_ack.json."
+        let suffix = ".tmp"
+        let name = url.lastPathComponent
+        guard name.hasPrefix(prefix), name.hasSuffix(suffix) else { return false }
+        let id = String(name.dropFirst(prefix.count).dropLast(suffix.count))
+        var info = stat()
+        return UUID(uuidString: id)?.uuidString == id
+            && lstat(url.path, &info) == 0 && (info.st_mode & S_IFMT) == S_IFREG && info.st_size <= maximumBytes
+    }
+
     static func read(from fileURL: URL, ioInjector: BrowserIntakeIOInjector? = nil) throws -> BrowserIngestAck? {
         try assertNoSymlinkAncestors(fileURL)
         guard FileManager.default.fileExists(atPath: fileURL.path) else { return nil }

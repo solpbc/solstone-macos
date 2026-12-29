@@ -1075,9 +1075,13 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             guard UUID(uuidString: id) != nil else { throw BrowserIntakeStoreError.localIO }
             guard !referencedIDs.contains(id) else { continue }
             try Self.assertNoSymlinkAncestors(directory)
-            guard try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil).isEmpty else {
+            // The row holds the proof of delivery and goes only after the release is saved, so an
+            // unfinished acknowledgment left without a row is not needed. Anything else is kept.
+            let contents = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+            guard contents.allSatisfy(BrowserIngestAckStore.isTemporary) else {
                 throw BrowserIntakeStoreError.localIO
             }
+            for temporary in contents { try FileManager.default.removeItem(at: temporary) }
             try FileManager.default.removeItem(at: directory)
             changed = true
         }

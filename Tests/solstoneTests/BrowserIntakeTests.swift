@@ -11,7 +11,7 @@ import SQLite3
 import Testing
 @testable import solstone
 
-private final class BrowserTestClock: @unchecked Sendable {
+final class BrowserTestClock: @unchecked Sendable {
     private let lock = NSLock()
     private var _date: Date
 
