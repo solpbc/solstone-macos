@@ -22,17 +22,17 @@ macos.about.sourcecodeongithub = github वरील सोर्स कोड
 
 macos.aboutpresentation.journalversionunknown = journal आवृत्ती अज्ञात
 
-macos.agents.automationwarning = हे फक्त तुम्ही स्वतः टाइप करत असलेल्या सेशनसाठी वापरा. दुसरे टूल येथे { $agent } चालवत असेल किंवा त्याच्याभोवती रॅपर म्हणून काम करत असेल तर हे टाळा, कारण ऑटोमॅटिक इनपुट तुमच्या इनपुटसारखेच दिसते.
+macos.agents.automationwarning = हे फक्त तुम्ही स्वतः टाइप करता त्या सेशनसाठी वापरा. येथे दुसरे टूल { $agent } चालवत असेल किंवा त्याच्याभोवती रॅपर म्हणून काम करत असेल तर हे टाळा, कारण ऑटोमॅटिक इनपुट तुमच्या इनपुटसारखेच दिसते.
 
 macos.agents.checking = सेशन तपासत आहे…
 
 macos.agents.checkingdetail = तुमची { $agent } सेशन तपासत आहे…
 
-macos.agents.choicehelper = "चालू ठेवा" निवडल्यास तुमचा आधीचा इतिहास जर्नलमध्ये जातो आणि हा स्रोत नवीन सेशनसाठी चालू राहतो. "एकदा इंपोर्ट करा" निवडल्यास तुमचा आधीचा इतिहास एकदाच जर्नलमध्ये येतो आणि हा स्रोत बंद राहतो.
+macos.agents.choicehelper = "चालू ठेवा" निवडल्यास तुमचा आधीचा इतिहास जर्नलमध्ये जातो आणि नवीन सेशनसाठी हा स्रोत चालू राहतो. "एकदा इंपोर्ट करा" निवडल्यास तुमचा आधीचा इतिहास एकदा जर्नलमध्ये येतो आणि हा स्रोत बंद राहतो.
 
-macos.agents.claudecode.takesin = तुम्ही Claude Code मध्ये जे टाइप केले ते आणि त्याआधीचा प्रतिसाद, तसेच प्रत्येक सेशन 30 मिनिटे शांत राहिल्यानंतरचा शेवटचा प्रतिसाद solstone ॲप घेते. हे सर्व तुमच्या जर्नलमध्ये जाते. टूलचे आउटपुट आणि इंटरॅक्टिव्ह नसलेली किंवा SDK सेशन वगळली जातात. Claude Code ने ठेवलेल्या ट्रान्सक्रिप्टपेक्षा जुने प्रॉम्प्ट प्रतिसादांशिवाय येतात.
+macos.agents.claudecode.takesin = तुम्ही Claude Code मध्ये जे टाइप केले ते आणि त्याआधीचे उत्तर, तसेच सेशन 30 मिनिटे शांत राहिल्यावर त्याचे शेवटचे उत्तर solstone ॲप घेते. हे सर्व तुमच्या जर्नलमध्ये जाते. टूल आउटपुट आणि इंटरॅक्टिव्ह नसलेली किंवा SDK सेशन यात येत नाहीत. Claude Code ने ठेवलेल्या ट्रान्सक्रिप्टपेक्षा जुने प्रॉम्प्ट उत्तराशिवाय येतात.
 
-macos.agents.codex.takesin = तुम्ही Codex मध्ये जे टाइप केले ते आणि त्याआधीचा प्रतिसाद, तसेच प्रत्येक सेशन 30 मिनिटे शांत राहिल्यानंतरचा शेवटचा प्रतिसाद solstone ॲप घेते. हे सर्व तुमच्या जर्नलमध्ये जाते. टूलचे आउटपुट आणि इंटरॅक्टिव्ह नसलेली किंवा SDK सेशन वगळली जातात.
+macos.agents.codex.takesin = तुम्ही Codex मध्ये जे टाइप केले ते आणि त्याआधीचे उत्तर, तसेच सेशन 30 मिनिटे शांत राहिल्यावर त्याचे शेवटचे उत्तर solstone ॲप घेते. हे सर्व तुमच्या जर्नलमध्ये जाते. टूल आउटपुट आणि इंटरॅक्टिव्ह नसलेली किंवा SDK सेशन यात येत नाहीत.
 
 macos.agents.importing = इतिहास इंपोर्ट होत आहे…
 
@@ -44,11 +44,11 @@ macos.agents.keepon = चालू ठेवा
 
 macos.agents.paused = solstone ॲप पॉज केले असताना हे पॉज राहते.
 
-macos.agents.staysinjournal = तुम्ही हे बंद केले तरी तुमच्या जर्नलमध्ये आधीपासून असलेला डेटा तिथेच राहतो.
+macos.agents.staysinjournal = तुम्ही हे बंद केले तरी तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते.
 
 macos.agents.syncpausedsubline = सिंक पॉज केले
 
-macos.agents.trouble = तुमच्या { $agent } सेशनमध्ये समस्या आली आहे. तुमच्या { $agent } सेशनचे लॉग वाचता येतात का, तुमच्या जर्नलशी संपर्क होतो का आणि ते अद्ययावत आहे का ते तपासा, नंतर पुन्हा प्रयत्न करा.
+macos.agents.trouble = तुमच्या { $agent } सेशनमध्ये समस्या आहे. तुमचे { $agent } सेशन लॉग वाचता येतात का, तुमच्या जर्नलशी संपर्क होतो का आणि ते अद्ययावत आहे का ते तपासा, मग पुन्हा प्रयत्न करा.
 
 macos.agents.troublesub = पूर्ण करता आले नाही
 
@@ -252,9 +252,9 @@ macos.deck.tile.menu.unpin = होमवरून काढून टाका
 
 macos.deck.tile.offline = कनेक्ट झाल्यावर उघडते
 
-macos.deck.tile.origin.agent = { $agent } ने तयार केले
+macos.deck.tile.origin.agent = { $agent } ने तयार केलेली
 
-macos.deck.tile.origin.file = फाइलमधून जोडले
+macos.deck.tile.origin.file = फाइलमधून जोडलेली
 
 macos.deck.tile.origin.record = @{ $handle } कडून
 
@@ -294,11 +294,11 @@ macos.desktop.shared.copy.choosedevice = डिव्हाइस निवड�
 
 macos.desktop.shared.copy.decidingtitle = तुमची निवड सेव्ह होत आहे
 
-macos.desktop.shared.copy.decisionrefusedbody = तुमच्या जर्नलला ही निवड लागू करता आली नाही. तुमचे आत्ताचे कनेक्शन अजूनही सुरू आहे.
+macos.desktop.shared.copy.decisionrefusedbody = तुमच्या जर्नलला ही निवड लागू करता आली नाही. तुमचे सध्याचे कनेक्शन अजूनही सुरू आहे.
 
 macos.desktop.shared.copy.decisionrefusedtitle = निवडीकडे लक्ष देण्याची गरज आहे
 
-macos.desktop.shared.copy.decisionunknownbody = तुमच्या जर्नलने अजून निकालाची पुष्टी केलेली नाही.
+macos.desktop.shared.copy.decisionunknownbody = तुमच्या जर्नलने निकालाची अजून पुष्टी केलेली नाही.
 
 macos.desktop.shared.copy.decisionunknowntitle = तुमची निवड तपासत आहे
 
@@ -318,7 +318,7 @@ macos.desktop.shared.copy.journalmarkunverifiedtitle = पडताळता आ
 
 macos.desktop.shared.copy.keepboth = दोन्ही ठेवा
 
-macos.desktop.shared.copy.listunavailablebody = तुमच्या जर्नलमधील डिव्हाइस लोड करता आली नाहीत. जर्नलशी संपर्क झाल्यावर पुन्हा प्रयत्न करा.
+macos.desktop.shared.copy.listunavailablebody = तुमच्या जर्नलमधील डिव्हाइस लोड करता आली नाहीत. तुमच्या जर्नलशी संपर्क झाल्यावर पुन्हा प्रयत्न करा.
 
 macos.desktop.shared.copy.listunavailabletitle = डिव्हाइस उपलब्ध नाहीत
 
@@ -326,9 +326,9 @@ macos.desktop.shared.copy.menubarbrowsersnoneconnected = ब्राउझर �
 
 macos.desktop.shared.copy.menubarbrowsersoff = ब्राउझर · बंद
 
-macos.desktop.shared.copy.offlinebody = पाठवण्याच्या प्रतीक्षेत असलेले सर्व या डिव्हाइसवरच राहते. जर्नलशी संपर्क झाल्यावर पुन्हा प्रयत्न करा.
+macos.desktop.shared.copy.offlinebody = पाठवण्याच्या प्रतीक्षेत असलेले सर्व काही या डिव्हाइसवरच राहते. तुमच्या जर्नलशी संपर्क झाल्यावर पुन्हा प्रयत्न करा.
 
-macos.desktop.shared.copy.pickerempty = इतर पेअर केलेली डिव्हाइस नाहीत
+macos.desktop.shared.copy.pickerempty = इतर कोणतीही पेअर केलेली डिव्हाइस नाहीत
 
 macos.desktop.shared.copy.replaceconfirmbody = हे डिव्हाइस निवडलेल्या डिव्हाइसचे तुमच्या जर्नलमधील नाव आणि इतिहास स्वतःकडे घेईल. निवडलेल्या डिव्हाइसचा तुमच्या जर्नलमधील ॲक्सेस काढून घेतला जाईल.
 
@@ -420,7 +420,7 @@ macos.desktop.shared.setup.cancel = रद्द करा
 
 macos.desktop.shared.setup.pair = पेअर करा
 
-macos.desktop.shared.setup.startatlogin = लॉग इन केल्यावर उघडा
+macos.desktop.shared.setup.startatlogin = लॉग इन केल्यावर सुरू करा
 
 macos.desktop.shared.setup.wizardpausefailure = पॉज करा
 
@@ -436,7 +436,7 @@ macos.desktop.shared.updates.dismiss = डिसमिस करा
 
 macos.desktop.shared.updates.download = डाउनलोड करा
 
-macos.desktop.shared.updates.downloadupdatesinthebackground = पार्श्वभूमीत अपडेट डाउनलोड करा
+macos.desktop.shared.updates.downloadupdatesinthebackground = बॅकग्राउंडमध्ये अपडेट डाउनलोड करा
 
 macos.desktop.shared.updates.everyday = दररोज
 
@@ -446,7 +446,7 @@ macos.desktop.shared.updates.everyweek = दर आठवड्याला
 
 macos.desktop.shared.updates.howoften = किती वेळा
 
-macos.desktop.shared.updates.nevercheckedforupdates = अपडेट कधीही तपासले नाहीत
+macos.desktop.shared.updates.nevercheckedforupdates = अपडेट कधीही तपासली नाहीत
 
 macos.desktop.shared.updates.textcontent = संपूर्ण नोट्स ऑनलाइन वाचा
 
@@ -464,7 +464,7 @@ macos.desktopglance.connected = कनेक्ट झाले ·{ $slot0 }{ $v
 
 macos.desktopglance.connectedallcaughtup = कनेक्ट झाले · सर्व अद्ययावत आहे
 
-macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = तुम्ही येथे निवडलेली किंवा या विंडोवर सोडलेली कोणतीही फाइल जोडते. ती काय आहे ते तुमचे जर्नल ओळखते.
+macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = तुम्ही येथे निवडलेली किंवा या विंडोवर सोडलेली कोणतीही फाइल जोडते. ती काय आहे हे तुमचे जर्नल ओळखते.
 
 macos.desktopimportpage.allimporthistory = तुमच्या जर्नलमधील सर्व इंपोर्ट इतिहास
 
@@ -508,7 +508,7 @@ macos.desktopimportpage.applenotes.uptodate = तुमच्या शेवट
 
 macos.desktopimportpage.cancelitem = { $name } रद्द करा
 
-macos.desktopimportpage.checkingcompletefile = पूर्ण फाइल तपासत आहे
+macos.desktopimportpage.checkingcompletefile = संपूर्ण फाइल तपासत आहे
 
 macos.desktopimportpage.checkingfile = फाइल तपासत आहे
 
@@ -584,7 +584,7 @@ macos.desktopimportpage.discovery.checkingdetail = फाइलची नाव�
 
 macos.desktopimportpage.discovery.checkingfolder = { $folder } तपासत आहे…
 
-macos.desktopimportpage.discovery.confirmbtnentire = पूर्ण फाइल इंपोर्ट करा
+macos.desktopimportpage.discovery.confirmbtnentire = संपूर्ण फाइल इंपोर्ट करा
 
 macos.desktopimportpage.discovery.confirmbtnfile = फाइल इंपोर्ट करा
 
@@ -592,9 +592,9 @@ macos.desktopimportpage.discovery.confirmbtnleave = येथेच राहू
 
 macos.desktopimportpage.discovery.confirmbtnpackage = पॅकेज करून इंपोर्ट करा
 
-macos.desktopimportpage.discovery.confirmbtnsendentire = पूर्ण फाइल पाठवा
+macos.desktopimportpage.discovery.confirmbtnsendentire = संपूर्ण फाइल पाठवा
 
-macos.desktopimportpage.discovery.confirmdestination = कुठे जाणार
+macos.desktopimportpage.discovery.confirmdestination = ठिकाण
 
 macos.desktopimportpage.discovery.confirmhealthsized = ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. काहीही जोडण्यापूर्वी तुम्हाला प्रीव्ह्यू पाहून पुष्टी करता यावी म्हणून तुमचे जर्नल ती एक तास ठेवते, आणि फेरी संपल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
@@ -606,45 +606,45 @@ macos.desktopimportpage.discovery.confirmmacjournalzipsized = हा mac या 
 
 macos.desktopimportpage.discovery.confirmmacjournalzipunsized = हा mac या फाइलमधील नोंदी, फोटो आणि ऑडिओ एका एक्सपोर्टमध्ये पॅकेज करून इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलकडे पाठवतो, आणि गरज असल्यास फोटो रूपांतरित करतो. ही फाइल Apple Journal एक्सपोर्ट नसेल किंवा तिचे पॅकेज बनवता आले नाही, तर तुमच्या जर्नलमध्ये काहीही जात नाही. तुमचे जर्नल एक्सपोर्टची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmmixedbloggersized = हा इंपोर्ट फक्त Blogger आणत असला तरी ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmmixedbloggersized = हा इंपोर्ट फक्त Blogger आणत असला तरी ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmmixedbloggerunsized = हा इंपोर्ट फक्त Blogger आणत असला तरी ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmmixedbloggerunsized = हा इंपोर्ट फक्त Blogger आणत असला तरी ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmmixedgeminisized = हा इंपोर्ट फक्त Gemini ॲक्टिव्हिटी आणत असला तरी ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते. तुमच्या जर्नलमध्ये Gemini साठी "मूळ फाइल ठेवा" चालू नसेल, तर इंपोर्ट पूर्ण झाल्यावर ते अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmmixedgeminisized = हा इंपोर्ट फक्त Gemini ॲक्टिव्हिटी आणत असला तरी ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते. तुमच्या जर्नलमध्ये Gemini साठी "मूळ फाइल ठेवा" चालू नसेल, तर इंपोर्ट पूर्ण होताच ते अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmmixedgeminiunsized = हा इंपोर्ट फक्त Gemini ॲक्टिव्हिटी आणत असला तरी ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते. तुमच्या जर्नलमध्ये Gemini साठी "मूळ फाइल ठेवा" चालू नसेल, तर इंपोर्ट पूर्ण झाल्यावर ते अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmmixedgeminiunsized = हा इंपोर्ट फक्त Gemini ॲक्टिव्हिटी आणत असला तरी ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते. तुमच्या जर्नलमध्ये Gemini साठी "मूळ फाइल ठेवा" चालू नसेल, तर इंपोर्ट पूर्ण होताच ते अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = हा इंपोर्ट फक्त Google Keep आणि Blogger आणत असला तरी ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = हा इंपोर्ट फक्त Google Keep आणि Blogger आणत असला तरी ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmmixedkeepbloggerunsized = हा इंपोर्ट फक्त Google Keep आणि Blogger आणत असला तरी ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmmixedkeepbloggerunsized = हा इंपोर्ट फक्त Google Keep आणि Blogger आणत असला तरी ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmmixedkeepsized = हा इंपोर्ट फक्त Google Keep आणत असला तरी ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmmixedkeepsized = हा इंपोर्ट फक्त Google Keep आणत असला तरी ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmmixedkeepunsized = हा इंपोर्ट फक्त Google Keep आणत असला तरी ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmmixedkeepunsized = हा इंपोर्ट फक्त Google Keep आणत असला तरी ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmregularautoremovesized = ही { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmregularautoremovesized = ही { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmregularautoremoveunsized = ही फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmregularautoremoveunsized = ही फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmregularkeepablesized = ही { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते. तुमच्या जर्नलमध्ये या फॉरमॅटसाठी "मूळ फाइल ठेवा" चालू नसेल, तर इंपोर्ट पूर्ण झाल्यावर ते अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmregularkeepablesized = ही { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते. तुमच्या जर्नलमध्ये या फॉरमॅटसाठी "मूळ फाइल ठेवा" चालू नसेल, तर इंपोर्ट पूर्ण होताच ते अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmregularkeepableunsized = ही फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते. तुमच्या जर्नलमध्ये या फॉरमॅटसाठी "मूळ फाइल ठेवा" चालू नसेल, तर इंपोर्ट पूर्ण झाल्यावर ते अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmregularkeepableunsized = ही फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. तुमचे जर्नल तिची तपासणी करते. तुमच्या जर्नलमध्ये या फॉरमॅटसाठी "मूळ फाइल ठेवा" चालू नसेल, तर इंपोर्ट पूर्ण होताच ते अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmwithphotosbloggersized = Google Photos सह ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Blogger आणतो, Google Photos नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = Google Photos सह संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Blogger आणतो, Google Photos कधीच नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = Google Photos सह ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Blogger आणतो, Google Photos नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Blogger आणतो, Google Photos कधीच नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = Google Photos सह ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणि Blogger आणतो, Google Photos नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = Google Photos सह संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणि Blogger आणतो, Google Photos कधीच नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = Google Photos सह ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणि Blogger आणतो, Google Photos नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणि Blogger आणतो, Google Photos कधीच नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepsized = Google Photos सह ही संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणतो, Google Photos नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = Google Photos सह संपूर्ण { $size } फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणतो, Google Photos कधीच नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = Google Photos सह ही संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणतो, Google Photos नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण झाल्यावर अपलोड केलेली कॉपी आपोआप काढून टाकते.
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणतो, Google Photos कधीच नाही. तुमचे जर्नल तिची तपासणी करते आणि इंपोर्ट पूर्ण होताच अपलोड केलेली कॉपी आपोआप काढून टाकते.
 
-macos.desktopimportpage.discovery.defermark = एक्सपोर्ट तपासण्यापूर्वी तुमच्या जर्नलच्या खुणेची पुष्टी करा. तुम्ही अजूनही फाइल स्वतः निवडू शकता.
+macos.desktopimportpage.discovery.defermark = एक्सपोर्ट शोधण्याआधी तुमच्या जर्नलच्या खुणेची पुष्टी करा. तुम्ही अजूनही फाइल स्वतः निवडू शकता.
 
-macos.desktopimportpage.discovery.deferoffline = तुमच्या जर्नलशी आत्ता संपर्क होत नाही, त्यामुळे ते कोणत्या एक्सपोर्ट फॉरमॅटला सपोर्ट करते याची पुष्टी हे ॲप करू शकत नाही. फाइल स्वतः निवडा, किंवा कनेक्ट झाल्यावर पुन्हा प्रयत्न करा.
+macos.desktopimportpage.discovery.deferoffline = आत्ता तुमच्या जर्नलशी संपर्क होत नाही, त्यामुळे ते कोणत्या एक्सपोर्ट फॉरमॅटला सपोर्ट करते याची पुष्टी हे ॲप करू शकत नाही. फाइल स्वतः निवडा किंवा कनेक्ट झाल्यावर पुन्हा प्रयत्न करा.
 
 macos.desktopimportpage.discovery.deferunpaired = येथे एक्सपोर्ट शोधण्यासाठी जर्नल कनेक्ट करा. तुमचे जर्नल कोणत्या फॉरमॅटला सपोर्ट करते ते या ॲपला सांगते. तुम्ही अजूनही फाइल स्वतः निवडू शकता.
 
@@ -652,19 +652,19 @@ macos.desktopimportpage.discovery.deferunsupported = येथे सपोर�
 
 macos.desktopimportpage.discovery.detailsb1 = तुम्ही निवडलेल्या फोल्डरमध्ये थेट असलेल्या फाइल आणि कोणतेही अनपॅक केलेले Apple Journal एक्सपोर्ट फोल्डर (AppleJournalEntries), तसेच तिथल्या लोकल ZIP फाइलमधील सूची, एवढेच पाहते.
 
-macos.desktopimportpage.discovery.detailsb2 = नोंदींमधील मजकूर कधीही वाचत नाही, आर्काइव्ह कधीही अनपॅक करत नाही, आणि फाइलची नावे, पाथ किंवा जुळण्या या कॉम्प्युटरच्या बाहेर कधीही पाठवत नाही.
+macos.desktopimportpage.discovery.detailsb2 = आतील कंटेंट कधीही वाचत नाही, आर्काइव्ह कधीही अनपॅक करत नाही आणि फाइलची नावे, पाथ किंवा जुळण्या या कॉम्प्युटरच्या बाहेर कधीही पाठवत नाही.
 
 macos.desktopimportpage.discovery.detailsb3 = फक्त क्लाउडवर असलेल्या फाइल, सुरू असलेले डाउनलोड, लपवलेल्या फाइल, लिंक आणि एन्क्रिप्टेड किंवा न वाचता येणारे आर्काइव्ह वगळते.
 
-macos.desktopimportpage.discovery.detailsb4 = तुमच्या सिंक होणाऱ्या फोल्डरपेक्षा वेगळे राहते; तपासणी बंद केल्याने त्यांच्यावर काहीही परिणाम होत नाही.
+macos.desktopimportpage.discovery.detailsb4 = तुमच्या सिंक होणाऱ्या फोल्डरपेक्षा वेगळे राहते; तपासणी बंद केल्याने त्यांवर काहीही परिणाम होत नाही.
 
-macos.desktopimportpage.discovery.detailstoggle = तपासणीत काय पाहिले जाते
+macos.desktopimportpage.discovery.detailstoggle = तपासणी काय पाहते
 
-macos.desktopimportpage.discovery.dismissedtoggle = डिसमिस केलेल्या ({ $count })
+macos.desktopimportpage.discovery.dismissedtoggle = डिसमिस केलेले ({ $count })
 
-macos.desktopimportpage.discovery.emptyclean = { $folder } मध्ये सपोर्ट असलेले कोणतेही एक्सपोर्ट आढळले नाहीत.
+macos.desktopimportpage.discovery.emptyclean = { $folder } मध्ये कोणतेही सपोर्ट असलेले एक्सपोर्ट आढळले नाहीत.
 
-macos.desktopimportpage.discovery.emptypartial = { $folder } मध्ये सपोर्ट असलेले कोणतेही एक्सपोर्ट आढळले नाहीत, पण काही आयटम तपासता आले नाहीत.
+macos.desktopimportpage.discovery.emptypartial = { $folder } मध्ये कोणतेही सपोर्ट असलेले एक्सपोर्ट आढळले नाहीत, पण काही आयटम तपासता आले नाहीत.
 
 macos.desktopimportpage.discovery.heading = एक्सपोर्ट शोधा
 
@@ -676,7 +676,7 @@ macos.desktopimportpage.discovery.issuefailed = हा आयटम इंपो
 
 macos.desktopimportpage.discovery.issuegone = तो आयटम आता { $folder } मध्ये नाही. सूची रिफ्रेश करण्यासाठी पुन्हा तपासा.
 
-macos.desktopimportpage.discovery.issueunavailable = या इंपोर्टसाठी तुमच्या जर्नलची पुष्टी करता आली नाही. जर्नल कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.
+macos.desktopimportpage.discovery.issueunavailable = या इंपोर्टसाठी तुमच्या जर्नलची पुष्टी करता आली नाही. तुमच्या जर्नलचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.
 
 macos.desktopimportpage.discovery.kindblogger = संभाव्य Blogger एक्सपोर्ट
 
@@ -700,27 +700,27 @@ macos.desktopimportpage.discovery.metasized = { $folder } · { $size } · { $dat
 
 macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 
-macos.desktopimportpage.discovery.mixedcaveatgemini = मिश्र ZIP · हे निवडल्यास संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये येते; Gemini साठी "मूळ फाइल ठेवा" चालू नसेल तर काम पूर्ण झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
+macos.desktopimportpage.discovery.mixedcaveatgemini = मिश्र ZIP · हे निवडल्याने संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते; तुमच्या जर्नलमध्ये Gemini साठी "मूळ फाइल ठेवा" चालू नसेल, तर काम झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = फोटोंचे स्कॅनिंग संपूर्ण फाइल कॉपी न करता ती आहे तिथेच होते, आणि फक्त आठवणीतले फोटोच आत येतात. Blogger इंपोर्ट करण्यासाठी Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते आणि फक्त Blogger च आत येते.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = फोटोंचे स्कॅनिंग संपूर्ण फाइल कॉपी न करता आहे तिथेच होते आणि फक्त संस्मरणीय फोटो जर्नलमध्ये येतात. Blogger इंपोर्ट करण्यासाठी Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते आणि फक्त Blogger येते.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = फोटोंचे स्कॅनिंग संपूर्ण फाइल कॉपी न करता ती आहे तिथेच होते, आणि फक्त आठवणीतले फोटोच आत येतात. Google Keep इंपोर्ट करण्यासाठी Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते आणि फक्त Google Keep च आत येते.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = फोटोंचे स्कॅनिंग संपूर्ण फाइल कॉपी न करता आहे तिथेच होते आणि फक्त संस्मरणीय फोटो जर्नलमध्ये येतात. Google Keep इंपोर्ट करण्यासाठी Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते आणि फक्त Google Keep येते.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = फोटोंचे स्कॅनिंग संपूर्ण फाइल कॉपी न करता ती आहे तिथेच होते, आणि फक्त आठवणीतले फोटोच आत येतात. Google Keep आणि Blogger इंपोर्ट करण्यासाठी Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते आणि फक्त Google Keep आणि Blogger च आत येतात.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = फोटोंचे स्कॅनिंग संपूर्ण फाइल कॉपी न करता आहे तिथेच होते आणि फक्त संस्मरणीय फोटो जर्नलमध्ये येतात. Google Keep आणि Blogger इंपोर्ट करण्यासाठी Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते आणि फक्त Google Keep आणि Blogger येतात.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = मिश्र ZIP · हे निवडल्यास Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Blogger आणतो, Google Photos नाही, आणि काम पूर्ण झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
+macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = मिश्र ZIP · तुम्ही हे निवडल्यास Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Blogger आणतो, Google Photos कधीच नाही, आणि काम झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = मिश्र ZIP · हे निवडल्यास Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणतो, Google Photos नाही, आणि काम पूर्ण झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = मिश्र ZIP · तुम्ही हे निवडल्यास Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणतो, Google Photos कधीच नाही, आणि काम झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = मिश्र ZIP · हे निवडल्यास Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणि Blogger आणतो, Google Photos नाही, आणि काम पूर्ण झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = मिश्र ZIP · तुम्ही हे निवडल्यास Google Photos सह संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते. हा इंपोर्ट फक्त Google Keep आणि Blogger आणतो, Google Photos कधीच नाही, आणि काम झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
 
-macos.desktopimportpage.discovery.mixedcaveattakeout = मिश्र ZIP · हे निवडल्यास संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये येते; काम पूर्ण झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
+macos.desktopimportpage.discovery.mixedcaveattakeout = मिश्र ZIP · हे निवडल्याने संपूर्ण फाइल इंपोर्ट प्रोसेसिंगसाठी तुमच्या जर्नलमध्ये जाते; काम झाल्यावर तुमचे जर्नल अपलोड केलेली कॉपी काढून टाकते.
 
 macos.desktopimportpage.discovery.neverchecked = अजून तपासले नाही
 
 macos.desktopimportpage.discovery.onetimeaccess = solstone ॲपला { $folder } चा ॲक्सेस नाही. System Settings › Privacy & Security › Files & Folders मध्ये ॲक्सेस द्या, किंवा दुसरे फोल्डर निवडा.
 
-macos.desktopimportpage.discovery.onetimecloudbody = या कॉम्प्युटरवरील दुसरे फोल्डर वापरून पहा, किंवा एक्सपोर्ट फाइल स्वतः निवडा.
+macos.desktopimportpage.discovery.onetimecloudbody = या कॉम्प्युटरवरील दुसरे फोल्डर वापरून पहा किंवा एक्सपोर्ट फाइल स्वतः निवडा.
 
 macos.desktopimportpage.discovery.onetimecloudheadline = solstone ॲप { $folder } तपासू शकत नाही
 
@@ -728,21 +728,21 @@ macos.desktopimportpage.discovery.otherheader = एकदाच तपासण�
 
 macos.desktopimportpage.discovery.othersubnote = नियमित तपासणी { $repeatfolder } वर सुरू राहते.
 
-macos.desktopimportpage.discovery.overlaponetime = { $folder } फोल्डरमध्येही सिंक होत आहे. येथे एक्सपोर्ट तपासणे वेगळे काम आहे आणि फोल्डरमधील सिंकवर त्याचा परिणाम होत नाही.
+macos.desktopimportpage.discovery.overlaponetime = "फोल्डर" मध्येही { $folder } सिंक होत आहे. येथे एक्सपोर्ट तपासणे वेगळे आहे आणि "फोल्डर" मधील सिंकवर त्याचा परिणाम होत नाही.
 
-macos.desktopimportpage.discovery.overlaprepeat = { $folder } फोल्डरमध्येही सिंक होत आहे. येथे एक्सपोर्ट तपासणे वेगळे काम आहे; हे बंद केले तरी ते फोल्डरमध्ये सिंक होत राहते.
+macos.desktopimportpage.discovery.overlaprepeat = "फोल्डर" मध्येही { $folder } सिंक होत आहे. येथे एक्सपोर्ट तपासणे वेगळे आहे; हे बंद केले तरी ते "फोल्डर" मध्ये सिंक होत राहते.
 
 macos.desktopimportpage.discovery.oversizechip = खूप मोठी
 
-macos.desktopimportpage.discovery.oversizedetailsized = { $size } · ही फाइल { $limit } या इंपोर्ट मर्यादेपेक्षा मोठी आहे. ती सेवा छोटे एक्सपोर्ट देत असल्यास त्याऐवजी छोटा एक्सपोर्ट मागवा.
+macos.desktopimportpage.discovery.oversizedetailsized = { $size } · ही फाइल { $limit } या इंपोर्ट मर्यादेपेक्षा मोठी आहे. ती सेवा लहान एक्सपोर्ट देत असल्यास त्याऐवजी लहान एक्सपोर्टची विनंती करा.
 
-macos.desktopimportpage.discovery.oversizedetailunsized = ही फाइल { $limit } या इंपोर्ट मर्यादेपेक्षा मोठी आहे. ती सेवा छोटे एक्सपोर्ट देत असल्यास त्याऐवजी छोटा एक्सपोर्ट मागवा.
+macos.desktopimportpage.discovery.oversizedetailunsized = ही फाइल { $limit } या इंपोर्ट मर्यादेपेक्षा मोठी आहे. ती सेवा लहान एक्सपोर्ट देत असल्यास त्याऐवजी लहान एक्सपोर्टची विनंती करा.
 
 macos.desktopimportpage.discovery.pausedaccessbody = आधीच्या सुचवलेल्या गोष्टी लपवल्या आहेत. तपासणी पुन्हा सुरू करण्यासाठी ॲक्सेस परत द्या किंवा दुसरे फोल्डर निवडा.
 
 macos.desktopimportpage.discovery.pausedaccessheadline = तपासणी पॉज केली · solstone ॲपला { $folder } चा ॲक्सेस नाही
 
-macos.desktopimportpage.discovery.pausedcloudbody = या कॉम्प्युटरवरील दुसरे फोल्डर वापरून पहा, किंवा { $folder } मधील एक्सपोर्ट फाइल स्वतः निवडा.
+macos.desktopimportpage.discovery.pausedcloudbody = या कॉम्प्युटरवरील दुसरे फोल्डर वापरून पहा किंवा { $folder } मधील एक्सपोर्ट फाइल स्वतः निवडा.
 
 macos.desktopimportpage.discovery.pausedcloudheadline = तपासणी पॉज केली · solstone ॲप { $folder } तपासू शकत नाही
 
@@ -764,13 +764,13 @@ macos.desktopimportpage.discovery.reasonkeep = ZIP सूची Google Keep ए�
 
 macos.desktopimportpage.discovery.reasonkeepblogger = ZIP सूची Google Keep आणि Blogger शी जुळते.
 
-macos.desktopimportpage.discovery.reasonmixedblogger = ZIP सूची इतर फाइलसोबत Blogger शी जुळते.
+macos.desktopimportpage.discovery.reasonmixedblogger = ZIP सूची Blogger शी जुळते; सोबत इतर फाइलही आहेत.
 
-macos.desktopimportpage.discovery.reasonmixedgemini = ZIP सूची इतर फाइलसोबत Gemini ॲक्टिव्हिटीशी जुळते.
+macos.desktopimportpage.discovery.reasonmixedgemini = ZIP सूची Gemini ॲक्टिव्हिटीशी जुळते; सोबत इतर फाइलही आहेत.
 
-macos.desktopimportpage.discovery.reasonmixedkeep = ZIP सूची इतर फाइलसोबत Google Keep शी जुळते.
+macos.desktopimportpage.discovery.reasonmixedkeep = ZIP सूची Google Keep शी जुळते; सोबत इतर फाइलही आहेत.
 
-macos.desktopimportpage.discovery.reasonmixedkeepblogger = ZIP सूची इतर फाइलसोबत Google Keep आणि Blogger शी जुळते.
+macos.desktopimportpage.discovery.reasonmixedkeepblogger = ZIP सूची Google Keep आणि Blogger शी जुळते; सोबत इतर फाइलही आहेत.
 
 macos.desktopimportpage.discovery.reasonphotosblogger = ZIP सूची Google Photos आणि Blogger शी जुळते.
 
@@ -798,7 +798,7 @@ macos.desktopimportpage.discovery.scopedefault = तुमचे जर्नल
 
 macos.desktopimportpage.discovery.scopemanual = तुमचे जर्नल इंपोर्ट करू शकेल असे एक्सपोर्ट शोधण्यासाठी लोकल फोल्डर निवडा. तपासणी फाइलची नावे, तिथल्या लोकल ZIP फाइलमधील सूची (संबंधित नसलेल्या ZIP फाइलसह) आणि कोणतेही अनपॅक केलेले Apple Journal एक्सपोर्ट फोल्डर वाचते; नोंदींमधील मजकूर बंदच राहतो आणि तुम्ही आयटम निवडल्याशिवाय तुमच्या जर्नलमध्ये काहीही जात नाही.
 
-macos.desktopimportpage.discovery.skippedbody = solstone ॲप स्वतःहून काहीही डाउनलोड होऊ नये म्हणून फक्त क्लाउडवर असलेल्या फाइल वगळते, तसेच सुरू असलेले डाउनलोड, लिंक, लपवलेले आयटम, एन्क्रिप्टेड किंवा न वाचता येणाऱ्या ZIP फाइल, सूची मर्यादेबाहेरील आर्काइव्ह आणि खूप मोठ्या फोल्डरमध्ये तपासणी मर्यादा गाठल्यास उरलेले आयटमही वगळते.
+macos.desktopimportpage.discovery.skippedbody = solstone ॲप फक्त क्लाउडवर असलेल्या फाइल वगळते, म्हणजे काहीही आपोआप डाउनलोड होत नाही. सुरू असलेले डाउनलोड, लिंक, लपवलेले आयटम, एन्क्रिप्टेड किंवा न वाचता येणाऱ्या ZIP फाइल, सूचीच्या मर्यादेपलीकडील आर्काइव्ह आणि खूप मोठ्या फोल्डरने तपासणी मर्यादा गाठल्यास उरलेले आयटमही वगळते.
 
 macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
     [one] { $folder } मधील न तपासता आलेला { $count } आयटम वगळला.
@@ -810,11 +810,11 @@ macos.desktopimportpage.discovery.skippedlimit = { $folder } मधील का
 macos.desktopimportpage.discovery.skippedtoggle = काही आयटम का वगळले
 
 macos.desktopimportpage.discovery.splitgap.plural = { $count ->
-    [one] भाग { $missing } येथे नाही, आणि एकूण किती भाग आहेत हे माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.
-   *[other] भाग { $missing } येथे नाहीत, आणि एकूण किती भाग आहेत हे माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.
+    [one] भाग { $missing } येथे नाही आणि एकूण भागांची संख्या माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.
+   *[other] भाग { $missing } येथे नाहीत आणि एकूण भागांची संख्या माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.
 }
 
-macos.desktopimportpage.discovery.splitguidance = नीट इंपोर्ट होण्यासाठी, तुम्हाला हव्या असलेल्या फक्त त्याच उत्पादनाचा छोटा Google Takeout एक्सपोर्ट मागवा.
+macos.desktopimportpage.discovery.splitguidance = नीट इंपोर्ट करण्यासाठी, फक्त तुम्हाला हव्या असलेल्या उत्पादनाचा लहान Google Takeout एक्सपोर्ट मागवा.
 
 macos.desktopimportpage.discovery.splitheading.plural = { $count ->
     [one] संभाव्य विभागलेला एक्सपोर्ट · { $count } भाग आढळला
@@ -822,15 +822,15 @@ macos.desktopimportpage.discovery.splitheading.plural = { $count ->
 }
 
 macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
-    [one] फक्त भाग { $parts } येथे आहे, आणि एकूण किती भाग आहेत हे माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.
-   *[other] फक्त भाग { $parts } येथे आहेत, आणि एकूण किती भाग आहेत हे माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.
+    [one] फक्त भाग { $parts } येथे आहे आणि एकूण भागांची संख्या माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.
+   *[other] फक्त भाग { $parts } येथे आहेत आणि एकूण भागांची संख्या माहीत नाही. solstone ॲप भाग आपोआप एकत्र करत नाही.
 }
 
-macos.desktopimportpage.discovery.stopped = { $folder } तपासणे थांबवले आणि त्याच्या सेव्ह केलेल्या सुचवलेल्या गोष्टी आणि डिसमिस केलेल्या नोंदी काढून टाकल्या. तुम्ही आधी निवडलेल्या इंपोर्टवर परिणाम होत नाही.
+macos.desktopimportpage.discovery.stopped = { $folder } तपासणे थांबवले आणि त्याच्या सेव्ह केलेल्या सुचवलेल्या गोष्टी आणि डिसमिस केलेल्या नोंदी साफ केल्या. तुम्ही आधी निवडलेल्या इंपोर्टवर त्याचा परिणाम होत नाही.
 
 macos.desktopimportpage.discovery.stoppedmacnote = यामुळे solstone ॲप हे फोल्डर विसरते, पण System Settings मधील Files & Folders बदलत नाही.
 
-macos.desktopimportpage.discovery.switchbody = { $oldfolder } तपासणे थांबेल आणि त्याच्या सेव्ह केलेल्या डिसमिस केलेल्या नोंदी काढून टाकल्या जातील. तुम्ही आधी निवडलेल्या इंपोर्टवर परिणाम होत नाही.
+macos.desktopimportpage.discovery.switchbody = { $oldfolder } तपासणे थांबेल आणि त्याच्या डिसमिसच्या सेव्ह केलेल्या नोंदी साफ होतील. तुम्ही आधी निवडलेल्या इंपोर्टवर त्याचा परिणाम होत नाही.
 
 macos.desktopimportpage.discovery.switchconfirm = फोल्डर बदला
 
@@ -866,7 +866,7 @@ macos.desktopimportpage.itsalreadygonefromthisdevice = ती या डिव�
 
 macos.desktopimportpage.itsalreadyinyourjournal = ती आधीच तुमच्या जर्नलमध्ये आहे.
 
-macos.desktopimportpage.itslargerthanyourjournaltakes = ती तुमचे जर्नल घेत असलेल्या मर्यादेपेक्षा मोठी आहे
+macos.desktopimportpage.itslargerthanyourjournaltakes = ही तुमच्या जर्नलच्या मर्यादेपेक्षा मोठी आहे
 
 macos.desktopimportpage.itssendingnowsonothingchanged = ती आत्ता पाठवली जात आहे, त्यामुळे काहीही बदलले नाही.
 
@@ -892,7 +892,7 @@ macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = आत्�
 
 macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = काहीही बदलले नाही. कदाचित ते पुढील टप्प्यावर गेले असेल; सूची तपासा.
 
-macos.desktopimportpage.nothingwassavedonthisdevice = या डिव्हाइसवर काहीही सेव्ह केले नव्हते.
+macos.desktopimportpage.nothingwassavedonthisdevice = या डिव्हाइसवर काहीही सेव्ह केले नाही.
 
 macos.desktopimportpage.nothingyet = अजून काही नाही.
 
@@ -941,11 +941,11 @@ macos.desktopimportpage.remove2 = { $value0 }{ $slot0 }काढून टाक
 
 macos.desktopimportpage.resumingfrom = { $total } पैकी { $sent } पासून पुन्हा सुरू होत आहे
 
-macos.desktopimportpage.reviewdetail = तुमच्या जर्नलमध्ये सेव्ह केले आहे. सुरू करण्यासाठी प्रीव्ह्यू पहा आणि पुष्टी करा.
+macos.desktopimportpage.reviewdetail = तुमच्या जर्नलमध्ये सेव्ह केले. सुरू करण्यासाठी प्रीव्ह्यू पहा आणि पुष्टी करा.
 
 macos.desktopimportpage.reviewdetailhour = तुमच्या जर्नलमध्ये सेव्ह केले आहे. तुमचे जर्नल प्रतीक्षेतील कॉपी काढून टाकण्यापूर्वी एका तासाच्या आत तपासा.
 
-macos.desktopimportpage.reviewexpired = तुमच्या जर्नलमधील प्रतीक्षेतील कॉपीची मुदत संपली. या डिव्हाइसवर फाइल अजून आहे.
+macos.desktopimportpage.reviewexpired = तुमच्या जर्नलमधील प्रतीक्षेत असलेल्या कॉपीची मुदत संपली. या डिव्हाइसवर फाइल अजून आहे.
 
 macos.desktopimportpage.reviewinyourjournal = तुमच्या जर्नलमध्ये तपासा
 
@@ -957,13 +957,13 @@ macos.desktopimportpage.savingonthisdeviceof = या डिव्हाइस�
 
 macos.desktopimportpage.screenshotscomeinontheirown = तुम्ही घेतलेले स्क्रीनशॉट
 
-macos.desktopimportpage.sendagaintoreview = पुन्हा तपासणीसाठी पाठवा
+macos.desktopimportpage.sendagaintoreview = तपासण्यासाठी पुन्हा पाठवा
 
 macos.desktopimportpage.sending = पाठवत आहे
 
 macos.desktopimportpage.sendingtoyourjournal = तुमच्या जर्नलमध्ये पाठवत आहे…
 
-macos.desktopimportpage.senditemagaintoreview = { $name } पुन्हा तपासणीसाठी पाठवा
+macos.desktopimportpage.senditemagaintoreview = { $name } तपासण्यासाठी पुन्हा पाठवा
 
 macos.desktopimportpage.setupscreenshots = स्क्रीनशॉट सेट अप करा
 
@@ -1010,9 +1010,9 @@ macos.desktopimportpage.takeoutphotos.action.openreview = तुमच्या 
 
 macos.desktopimportpage.takeoutphotos.action.openupdates = अपडेट उघडा
 
-macos.desktopimportpage.takeoutphotos.action.remove = काढा
+macos.desktopimportpage.takeoutphotos.action.remove = काढून टाका
 
-macos.desktopimportpage.takeoutphotos.action.removea11y = निवडीतून { $name } काढून टाका
+macos.desktopimportpage.takeoutphotos.action.removea11y = निवडीमधून { $name } काढून टाका
 
 macos.desktopimportpage.takeoutphotos.action.rescantoresume = पुन्हा सुरू करण्यासाठी पुन्हा स्कॅन करा
 
@@ -1020,9 +1020,9 @@ macos.desktopimportpage.takeoutphotos.action.scanagain = पुन्हा स�
 
 macos.desktopimportpage.takeoutphotos.action.scanexport = एक्सपोर्ट स्कॅन करा
 
-macos.desktopimportpage.takeoutphotos.action.startfreshscan = नव्याने स्कॅन सुरू करा
+macos.desktopimportpage.takeoutphotos.action.startfreshscan = नवीन स्कॅन सुरू करा
 
-macos.desktopimportpage.takeoutphotos.action.stophere = येथे थांबवा
+macos.desktopimportpage.takeoutphotos.action.stophere = येथेच थांबवा
 
 macos.desktopimportpage.takeoutphotos.action.tryagain = पुन्हा प्रयत्न करा
 
@@ -1030,26 +1030,26 @@ macos.desktopimportpage.takeoutphotos.action.viewinjournal = तुमच्य�
 
 macos.desktopimportpage.takeoutphotos.availability.featuredisabled = Google Takeout फोटो स्कॅनिंग या बिल्डमध्ये अजून तयार नाही. तुमचा एक्सपोर्ट आहे तिथेच राहतो आणि कॉपी केला जात नाही.
 
-macos.desktopimportpage.takeoutphotos.availability.markunconfirmed = Google Takeout एक्सपोर्ट स्कॅन करण्यापूर्वी तुमच्या जर्नलच्या खुणेची पुष्टी करा. तुम्ही पुष्टी करेपर्यंत तुमच्या जर्नलमध्ये काहीही जात नाही.
+macos.desktopimportpage.takeoutphotos.availability.markunconfirmed = Google Takeout एक्सपोर्ट स्कॅन करण्याआधी तुमच्या जर्नलच्या खुणेची पुष्टी करा. तुम्ही पुष्टी करेपर्यंत काहीही तुमच्या जर्नलमध्ये जात नाही.
 
-macos.desktopimportpage.takeoutphotos.availability.offline = तुमच्या जर्नलशी आत्ता संपर्क होत नाही. कोणते आठवणीतले फोटो आत आणायचे हे निवडण्यासाठी solstone ॲपला तुमच्या जर्नलची गरज आहे. कनेक्ट झाल्यावर पुन्हा प्रयत्न करा.
+macos.desktopimportpage.takeoutphotos.availability.offline = आत्ता तुमच्या जर्नलशी संपर्क होत नाही. कोणते संस्मरणीय फोटो जर्नलमध्ये आणायचे हे निवडण्यासाठी solstone ॲपला तुमच्या जर्नलची गरज आहे. कनेक्ट झाल्यावर पुन्हा प्रयत्न करा.
 
 macos.desktopimportpage.takeoutphotos.availability.serviceunavailable = Google Takeout फोटो स्कॅनिंग आत्ता उपलब्ध नाही. तुमचा एक्सपोर्ट आहे तिथेच राहतो आणि कॉपी केला जात नाही.
 
-macos.desktopimportpage.takeoutphotos.availability.unpaired = Google Takeout फोटो इंपोर्ट करण्यासाठी जर्नल कनेक्ट करा. कोणते आठवणीतले फोटो आत आणायचे हे तुमचे जर्नल निवडते.
+macos.desktopimportpage.takeoutphotos.availability.unpaired = Google Takeout मधील फोटो इंपोर्ट करण्यासाठी जर्नल कनेक्ट करा. कोणते संस्मरणीय फोटो जर्नलमध्ये आणायचे हे तुमचे जर्नल निवडते.
 
 macos.desktopimportpage.takeoutphotos.cancelconfirm.heading = फोटो आणणे थांबवायचे का?
 
-macos.desktopimportpage.takeoutphotos.cancelconfirm.keepgoing = सुरू ठेवा
+macos.desktopimportpage.takeoutphotos.cancelconfirm.keepgoing = पुढे सुरू ठेवा
 
 macos.desktopimportpage.takeoutphotos.cancelconfirm.matched = { $count ->
-    [one] 1 फोटो आधीच तुमच्या जर्नलमधील फोटोशी जुळला आहे आणि लिंक केलेला राहतो.
-   *[other] { $display } फोटो आधीच तुमच्या जर्नलमधील फोटोशी जुळले आहेत आणि लिंक केलेले राहतात.
+    [one] 1 फोटो तुमच्या जर्नलमधील फोटोशी आधीच जुळला आहे आणि लिंक केलेला राहतो.
+   *[other] { $display } फोटो तुमच्या जर्नलमधील फोटोंशी आधीच जुळले आहेत आणि लिंक केलेले राहतात.
 }
 
 macos.desktopimportpage.takeoutphotos.cancelconfirm.received = { $count ->
-    [one] 1 फोटो आधीच तुमच्या जर्नलमध्ये आला आहे आणि तिथेच राहतो; तुम्ही हा इंपोर्ट तपासू शकता किंवा तुमच्या जर्नलमधील एकेक फोटो हटवू शकता.
-   *[other] { $display } फोटो आधीच तुमच्या जर्नलमध्ये आले आहेत आणि तिथेच राहतात; तुम्ही हा इंपोर्ट तपासू शकता किंवा तुमच्या जर्नलमधील एकेक फोटो हटवू शकता.
+    [one] 1 फोटो आधीच तुमच्या जर्नलमध्ये आला आहे आणि तिथेच राहतो; तुम्ही तुमच्या जर्नलमध्ये हा इंपोर्ट तपासू शकता किंवा एकेक फोटो हटवू शकता.
+   *[other] { $display } फोटो आधीच तुमच्या जर्नलमध्ये आले आहेत आणि तिथेच राहतात; तुम्ही तुमच्या जर्नलमध्ये हा इंपोर्ट तपासू शकता किंवा एकेक फोटो हटवू शकता.
 }
 
 macos.desktopimportpage.takeoutphotos.cancelconfirm.remaining = { $count ->
@@ -1059,13 +1059,13 @@ macos.desktopimportpage.takeoutphotos.cancelconfirm.remaining = { $count ->
 
 macos.desktopimportpage.takeoutphotos.cancelconfirm.stop = फोटो आणणे थांबवा
 
-macos.desktopimportpage.takeoutphotos.cancelconfirm.untouched = तुमच्या एक्सपोर्टला हात लावला जात नाही.
+macos.desktopimportpage.takeoutphotos.cancelconfirm.untouched = तुमचा एक्सपोर्ट जसा आहे तसाच राहतो.
 
 macos.desktopimportpage.takeoutphotos.cancelled.bodynone = तुमच्या जर्नलमध्ये काहीही जोडले गेले नाही. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
 macos.desktopimportpage.takeoutphotos.cancelled.heading = इंपोर्ट रद्द झाला
 
-macos.desktopimportpage.takeoutphotos.cancelled.nomore = आणखी कोणतेही फोटो येणार नाहीत. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
+macos.desktopimportpage.takeoutphotos.cancelled.nomore = आणखी फोटो येणार नाहीत. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
 macos.desktopimportpage.takeoutphotos.cancelled.received = { $count ->
     [one] आधीच आलेला 1 फोटो तुमच्या जर्नलमध्ये राहतो.
@@ -1080,42 +1080,42 @@ macos.desktopimportpage.takeoutphotos.completed.availability = { $count ->
 }
 
 macos.desktopimportpage.takeoutphotos.completed.localdups = { $count ->
-    [one] या एक्सपोर्टमधील 1 डुप्लिकेट कॉपी लोकल पातळीवर एकत्र केली गेली.
-   *[other] या एक्सपोर्टमधील { $display } डुप्लिकेट कॉपी लोकल पातळीवर एकत्र केल्या गेल्या.
+    [one] या एक्सपोर्टमधील 1 डुप्लिकेट कॉपी या कॉम्प्युटरवरच एकत्र केली.
+   *[other] या एक्सपोर्टमधील { $display } डुप्लिकेट कॉपी या कॉम्प्युटरवरच एकत्र केल्या.
 }
 
 macos.desktopimportpage.takeoutphotos.completed.maincopyplain = तुमचा एक्सपोर्ट तुमची मुख्य कॉपी म्हणून आहे तिथेच राहतो.
 
-macos.desktopimportpage.takeoutphotos.completed.maincopyreceived = तुमचा एक्सपोर्ट तुमची मुख्य कॉपी म्हणून आहे तिथेच राहतो. तुम्ही हा इंपोर्ट तपासू शकता किंवा तुमच्या जर्नलमधील एकेक फोटो हटवू शकता.
+macos.desktopimportpage.takeoutphotos.completed.maincopyreceived = तुमचा एक्सपोर्ट तुमची मुख्य कॉपी म्हणून आहे तिथेच राहतो. तुम्ही तुमच्या जर्नलमध्ये हा इंपोर्ट तपासू शकता किंवा एकेक फोटो हटवू शकता.
 
 macos.desktopimportpage.takeoutphotos.completed.matched.allbody = { $count ->
-    [one] निवडलेला 1 फोटो आधीच तुमच्या जर्नलमध्ये असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.
-   *[other] निवडलेले सर्व { $display } फोटो आधीच तुमच्या जर्नलमध्ये असलेल्या फोटोशी जुळले आणि दुसरी कॉपी न जोडता लिंक केले गेले.
+    [one] निवडलेला 1 फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.
+   *[other] निवडलेले सर्व { $display } फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोंशी जुळले आणि दुसरी कॉपी न जोडता लिंक केले गेले.
 }
 
-macos.desktopimportpage.takeoutphotos.completed.matched.heading = Google Takeout फोटो जुळले
+macos.desktopimportpage.takeoutphotos.completed.matched.heading = Google Takeout मधील फोटो जुळले
 
 macos.desktopimportpage.takeoutphotos.completed.matched.partialbody = { $count ->
-    [one] निवडलेला 1 फोटो आधीच तुमच्या जर्नलमध्ये असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.
-   *[other] निवडलेले { $display } फोटो आधीच तुमच्या जर्नलमध्ये असलेल्या फोटोशी जुळले आणि दुसरी कॉपी न जोडता लिंक केले गेले.
+    [one] निवडलेला 1 फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.
+   *[other] निवडलेले { $display } फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोंशी जुळले आणि दुसरी कॉपी न जोडता लिंक केले गेले.
 }
 
 macos.desktopimportpage.takeoutphotos.completed.otherleftout = { $count ->
-    [one] निवडलेला इतर 1 फोटो तुमच्या जर्नलमध्ये आधीच वगळलेला होता आणि वगळलेलाच राहिला.
-   *[other] निवडलेले इतर { $display } फोटो तुमच्या जर्नलमध्ये आधीच वगळलेले होते आणि वगळलेलेच राहिले.
+    [one] निवडलेला इतर 1 फोटो तुमच्या जर्नलमध्ये आधी वगळला होता आणि तो बाहेरच राहिला.
+   *[other] निवडलेले इतर { $display } फोटो तुमच्या जर्नलमध्ये आधी वगळले होते आणि ते बाहेरच राहिले.
 }
 
 macos.desktopimportpage.takeoutphotos.completed.othermatched = { $count ->
-    [one] निवडलेला इतर 1 फोटो आधीच तुमच्या जर्नलमध्ये असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.
-   *[other] निवडलेले इतर { $display } फोटो आधीच तुमच्या जर्नलमध्ये असलेल्या फोटोशी जुळले आणि दुसरी कॉपी न जोडता लिंक केले गेले.
+    [one] निवडलेला इतर 1 फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.
+   *[other] निवडलेले इतर { $display } फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोंशी जुळले आणि दुसरी कॉपी न जोडता लिंक केले गेले.
 }
 
 macos.desktopimportpage.takeoutphotos.completed.othersuppressed = { $count ->
-    [one] निवडलेला इतर 1 फोटो तुमच्या जर्नलमधून आधीच काढून टाकला होता आणि वगळलेलाच राहिला.
-   *[other] निवडलेले इतर { $display } फोटो तुमच्या जर्नलमधून आधीच काढून टाकले होते आणि वगळलेलेच राहिले.
+    [one] निवडलेला इतर 1 फोटो तुमच्या जर्नलमधून आधी काढून टाकला होता आणि तो बाहेरच राहिला.
+   *[other] निवडलेले इतर { $display } फोटो तुमच्या जर्नलमधून आधी काढून टाकले होते आणि ते बाहेरच राहिले.
 }
 
-macos.desktopimportpage.takeoutphotos.completed.received.heading = Google Takeout फोटो मिळाले
+macos.desktopimportpage.takeoutphotos.completed.received.heading = Google Takeout मधील फोटो मिळाले
 
 macos.desktopimportpage.takeoutphotos.completed.received.plain = { $count ->
     [one] 1 फोटो तुमच्या जर्नलमध्ये आला.
@@ -1130,27 +1130,27 @@ macos.desktopimportpage.takeoutphotos.completed.received.single = { $count ->
 macos.desktopimportpage.takeoutphotos.completed.received.span = { $display } फोटो तुमच्या जर्नलमध्ये आले ({ $earliest } ते { $latest }).
 
 macos.desktopimportpage.takeoutphotos.completed.stayedout.allleftout = { $count ->
-    [one] निवडलेला 1 फोटो तुमच्या जर्नलमध्ये आधीच वगळलेला होता आणि वगळलेलाच राहिला.
-   *[other] निवडलेले सर्व { $display } फोटो तुमच्या जर्नलमध्ये आधीच वगळलेले होते आणि वगळलेलेच राहिले.
+    [one] निवडलेला 1 फोटो तुमच्या जर्नलमध्ये आधी वगळला होता आणि तो बाहेरच राहिला.
+   *[other] निवडलेले सर्व { $display } फोटो तुमच्या जर्नलमध्ये आधी वगळले होते आणि ते बाहेरच राहिले.
 }
 
 macos.desktopimportpage.takeoutphotos.completed.stayedout.allsuppressed = { $count ->
-    [one] निवडलेला 1 फोटो तुमच्या जर्नलमधून आधीच काढून टाकला होता आणि वगळलेलाच राहिला.
-   *[other] निवडलेले सर्व { $display } फोटो तुमच्या जर्नलमधून आधीच काढून टाकले होते आणि वगळलेलेच राहिले.
+    [one] निवडलेला 1 फोटो तुमच्या जर्नलमधून आधी काढून टाकला होता आणि तो बाहेरच राहिला.
+   *[other] निवडलेले सर्व { $display } फोटो तुमच्या जर्नलमधून आधी काढून टाकले होते आणि ते बाहेरच राहिले.
 }
 
-macos.desktopimportpage.takeoutphotos.completed.stayedout.heading = कोणतेही नवीन फोटो जोडले गेले नाहीत
+macos.desktopimportpage.takeoutphotos.completed.stayedout.heading = कोणतेही नवीन फोटो जोडले नाहीत
 
-macos.desktopimportpage.takeoutphotos.destination = कुठे जाणार
+macos.desktopimportpage.takeoutphotos.destination = ठिकाण
 
 macos.desktopimportpage.takeoutphotos.details.leftoutreceipt = { $count ->
-    [one] तुमच्या जर्नलमध्ये आधीच वगळलेला 1 (वगळलेलाच राहिला)
-   *[other] तुमच्या जर्नलमध्ये आधीच वगळलेले { $display } (वगळलेलेच राहिले)
+    [one] 1 फोटो तुमच्या जर्नलमध्ये आधी वगळला होता (बाहेरच राहिला)
+   *[other] { $display } फोटो तुमच्या जर्नलमध्ये आधी वगळले होते (बाहेरच राहिले)
 }
 
 macos.desktopimportpage.takeoutphotos.details.linked = { $count ->
-    [one] तुमच्या जर्नलमध्ये आधीच असलेल्याशी 1 जुळला (लिंक केला)
-   *[other] तुमच्या जर्नलमध्ये आधीच असलेल्यांशी { $display } जुळले (लिंक केले)
+    [one] 1 फोटो तुमच्या जर्नलमध्ये आधीच असलेल्याशी जुळला (लिंक केला)
+   *[other] { $display } फोटो तुमच्या जर्नलमध्ये आधीच असलेल्यांशी जुळले (लिंक केले)
 }
 
 macos.desktopimportpage.takeoutphotos.details.localdups = { $count ->
@@ -1166,13 +1166,13 @@ macos.desktopimportpage.takeoutphotos.details.otherleftout = { $count ->
 macos.desktopimportpage.takeoutphotos.details.summary = इंपोर्ट तपशील
 
 macos.desktopimportpage.takeoutphotos.details.suppressed = { $count ->
-    [one] तुमच्या जर्नलमधून आधीच काढून टाकलेला 1 (वगळलेलाच राहिला)
-   *[other] तुमच्या जर्नलमधून आधीच काढून टाकलेले { $display } (वगळलेलेच राहिले)
+    [one] 1 फोटो तुमच्या जर्नलमधून आधी काढून टाकला होता (बाहेरच राहिला)
+   *[other] { $display } फोटो तुमच्या जर्नलमधून आधी काढून टाकले होते (बाहेरच राहिले)
 }
 
 macos.desktopimportpage.takeoutphotos.details.unreadable = { $count ->
-    [one] न वाचता आलेला 1 आयटम वगळला
-   *[other] न वाचता आलेले { $display } आयटम वगळले
+    [one] न वाचता येणारा 1 आयटम वगळला
+   *[other] न वाचता येणारे { $display } आयटम वगळले
 }
 
 macos.desktopimportpage.takeoutphotos.details.unsupported = { $count ->
@@ -1184,7 +1184,7 @@ macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = { $name } म�
 
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = फोटो स्कॅन करा…
 
-macos.desktopimportpage.takeoutphotos.discovery.guarantee = आहे तिथेच स्कॅन करते. संपूर्ण आर्काइव्ह कॉपी केला जात नाही, फक्त आठवणीतले फोटो आत येतात आणि तुमचा एक्सपोर्ट मुख्य कॉपी म्हणून राहतो.
+macos.desktopimportpage.takeoutphotos.discovery.guarantee = आहे तिथेच स्कॅन करते. संपूर्ण आर्काइव्ह कॉपी होत नाही, फक्त संस्मरणीय फोटो जर्नलमध्ये येतात आणि तुमचा एक्सपोर्ट मुख्य कॉपी म्हणून राहतो.
 
 macos.desktopimportpage.takeoutphotos.discovery.kindphotos = संभाव्य Google Photos एक्सपोर्ट
 
@@ -1192,119 +1192,119 @@ macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedexport = सं�
 
 macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedzip = संभाव्य Google Photos एक्सपोर्ट · मिश्र ZIP
 
-macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = या एक्सपोर्टमधील इतर Google Takeout उत्पादने येथे इंपोर्ट केली जात नाहीत. सपोर्ट असलेले दुसरे Google Takeout उत्पादन आणण्यासाठी, Google Photos नसलेला वेगळा एक्सपोर्ट मागवा.
+macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = या एक्सपोर्टमधील इतर Google Takeout उत्पादने येथे इंपोर्ट होत नाहीत. दुसरे सपोर्ट असलेले Google Takeout उत्पादन आणण्यासाठी Google Photos शिवाय वेगळा एक्सपोर्ट मागवा.
 
 macos.desktopimportpage.takeoutphotos.discovery.reasonphotos = ZIP सूची Google Photos शी जुळते.
 
 macos.desktopimportpage.takeoutphotos.discovery.reasonphotosgroup = { $count ->
-    [one] 1 भागात ZIP सूची Google Photos शी जुळते.
-   *[other] { $display } भागांमध्ये ZIP सूची Google Photos शी जुळतात.
+    [one] 1 भागातील ZIP सूची Google Photos शी जुळते.
+   *[other] { $display } भागांमधील ZIP सूची Google Photos शी जुळतात.
 }
 
-macos.desktopimportpage.takeoutphotos.empty.noeligible.body = solstone ॲपला या एक्सपोर्टमध्ये तपासण्यासाठी कोणतेही योग्य JPEG किंवा PNG फोटो आढळले नाहीत. तुमच्या एक्सपोर्टला हात लावला गेला नाही.
+macos.desktopimportpage.takeoutphotos.empty.noeligible.body = solstone ॲपला या एक्सपोर्टमध्ये तपासण्यायोग्य कोणतेही JPEG किंवा PNG फोटो आढळले नाहीत. तुमचा एक्सपोर्ट जसा आहे तसाच राहतो.
 
 macos.desktopimportpage.takeoutphotos.empty.noeligible.heading = तपासण्यासाठी योग्य फोटो नाहीत
 
 macos.desktopimportpage.takeoutphotos.empty.nomemorable.body = { $count ->
-    [one] तपासलेल्या 1 फोटोमधून कोणताही आठवणीतला फोटो मिळाला नाही. तुमच्या एक्सपोर्टला हात लावला गेला नाही.
-   *[other] तपासलेल्या { $display } फोटोमधून कोणताही आठवणीतला फोटो मिळाला नाही. तुमच्या एक्सपोर्टला हात लावला गेला नाही.
+    [one] तपासलेल्या 1 फोटोमधून कोणताही संस्मरणीय फोटो मिळाला नाही. तुमचा एक्सपोर्ट जसा आहे तसाच राहतो.
+   *[other] तपासलेल्या { $display } फोटोंमधून कोणताही संस्मरणीय फोटो मिळाला नाही. तुमचा एक्सपोर्ट जसा आहे तसाच राहतो.
 }
 
-macos.desktopimportpage.takeoutphotos.empty.nomemorable.heading = आणण्यासाठी कोणतेही आठवणीतले फोटो नाहीत
+macos.desktopimportpage.takeoutphotos.empty.nomemorable.heading = आणण्यासाठी कोणतेही संस्मरणीय फोटो नाहीत
 
-macos.desktopimportpage.takeoutphotos.empty.nophotos.body = solstone ॲपला या एक्सपोर्टमध्ये तपासण्यासाठी कोणत्याही फोटो फाइल आढळल्या नाहीत. तुमच्या एक्सपोर्टला हात लावला गेला नाही.
+macos.desktopimportpage.takeoutphotos.empty.nophotos.body = solstone ॲपला या एक्सपोर्टमध्ये तपासण्यासाठी कोणत्याही फोटो फाइल आढळल्या नाहीत. तुमचा एक्सपोर्ट जसा आहे तसाच राहतो.
 
-macos.desktopimportpage.takeoutphotos.empty.nophotos.heading = तपासण्यासाठी फोटो आढळले नाहीत
+macos.desktopimportpage.takeoutphotos.empty.nophotos.heading = तपासण्यासाठी कोणतेही फोटो आढळले नाहीत
 
-macos.desktopimportpage.takeoutphotos.failed.archive.body = आर्काइव्हचे एक किंवा अधिक भाग खराब किंवा अपूर्ण दिसत आहेत. बाधित भाग पुन्हा डाउनलोड करा किंवा Google Takeout कडून नवीन एक्सपोर्ट मागवा, नंतर पुन्हा प्रयत्न करा. काहीही कॉपी केले गेले नाही.
+macos.desktopimportpage.takeoutphotos.failed.archive.body = आर्काइव्हचे एक किंवा अधिक भाग खराब किंवा अपूर्ण दिसतात. संबंधित भाग पुन्हा डाउनलोड करा किंवा Google Takeout कडून नवीन एक्सपोर्ट मागवा, मग पुन्हा प्रयत्न करा. काहीही कॉपी केलेले नाही.
 
-macos.desktopimportpage.takeoutphotos.failed.archive.bodypartial = आर्काइव्हचे एक किंवा अधिक भाग खराब किंवा अपूर्ण दिसत आहेत. बाधित भाग पुन्हा डाउनलोड करा किंवा Google Takeout कडून नवीन एक्सपोर्ट मागवा, नंतर उरलेले फोटो आणण्यासाठी पुन्हा स्कॅन करा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
+macos.desktopimportpage.takeoutphotos.failed.archive.bodypartial = आर्काइव्हचे एक किंवा अधिक भाग खराब किंवा अपूर्ण दिसतात. संबंधित भाग पुन्हा डाउनलोड करा किंवा Google Takeout कडून नवीन एक्सपोर्ट मागवा, मग उरलेले फोटो आणण्यासाठी पुन्हा स्कॅन करा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
 macos.desktopimportpage.takeoutphotos.failed.archive.heading = हा आर्काइव्ह वाचता आला नाही
 
-macos.desktopimportpage.takeoutphotos.failed.encrypted.body = solstone ॲप पासवर्डने संरक्षित केलेला आर्काइव्ह स्कॅन करू शकत नाही. तो आधी अनपॅक करा आणि त्याऐवजी फोल्डर निवडा. काहीही कॉपी केले गेले नाही.
+macos.desktopimportpage.takeoutphotos.failed.encrypted.body = solstone ॲप पासवर्डने संरक्षित केलेला आर्काइव्ह स्कॅन करू शकत नाही. आधी तो अनपॅक करा आणि त्याऐवजी फोल्डर निवडा. काहीही कॉपी केलेले नाही.
 
 macos.desktopimportpage.takeoutphotos.failed.encrypted.heading = एन्क्रिप्टेड आर्काइव्ह वाचता आला नाही
 
-macos.desktopimportpage.takeoutphotos.failed.folder.body = solstone ॲपला हे फोल्डर वाचणे पूर्ण करता आले नाही. यात शॉर्टकट, alias किंवा फक्त क्लाउडवर असलेल्या फाइल नसून वाचता येणाऱ्या लोकल फाइल आहेत का ते तपासा, नंतर पुन्हा प्रयत्न करा. काहीही कॉपी केले गेले नाही.
+macos.desktopimportpage.takeoutphotos.failed.folder.body = solstone ॲपला हे फोल्डर वाचणे पूर्ण करता आले नाही. त्यात वाचता येणाऱ्या लोकल फाइल आहेत आणि शॉर्टकट, alias किंवा फक्त क्लाउडवर असलेल्या फाइल नाहीत याची खात्री करा, मग पुन्हा प्रयत्न करा. काहीही कॉपी केलेले नाही.
 
-macos.desktopimportpage.takeoutphotos.failed.folder.bodypartial = solstone ॲपला हे फोल्डर वाचणे पूर्ण करता आले नाही. यात शॉर्टकट, alias किंवा फक्त क्लाउडवर असलेल्या फाइल नसून वाचता येणाऱ्या लोकल फाइल आहेत का ते तपासा, नंतर उरलेले फोटो आणण्यासाठी पुन्हा स्कॅन करा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
+macos.desktopimportpage.takeoutphotos.failed.folder.bodypartial = solstone ॲपला हे फोल्डर वाचणे पूर्ण करता आले नाही. त्यात वाचता येणाऱ्या लोकल फाइल आहेत आणि शॉर्टकट, alias किंवा फक्त क्लाउडवर असलेल्या फाइल नाहीत याची खात्री करा, मग उरलेले फोटो आणण्यासाठी पुन्हा स्कॅन करा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
 macos.desktopimportpage.takeoutphotos.failed.folder.heading = हे एक्सपोर्ट फोल्डर वाचता आले नाही
 
-macos.desktopimportpage.takeoutphotos.failed.generic.body = इंपोर्ट पूर्ण होण्यापूर्वी काहीतरी चुकले. तुमचा एक्सपोर्ट आहे तिथेच राहतो आणि कॉपी केला जात नाही.
+macos.desktopimportpage.takeoutphotos.failed.generic.body = इंपोर्ट पूर्ण होण्याआधी काहीतरी चुकले. तुमचा एक्सपोर्ट आहे तिथेच राहतो आणि कॉपी केला जात नाही.
 
 macos.desktopimportpage.takeoutphotos.failed.generic.bodymsg = { $errorMessage } तुमचा एक्सपोर्ट आहे तिथेच राहतो आणि कॉपी केला जात नाही.
 
-macos.desktopimportpage.takeoutphotos.failed.generic.bodypartial = इंपोर्ट पूर्ण होण्यापूर्वी काहीतरी चुकले. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
+macos.desktopimportpage.takeoutphotos.failed.generic.bodypartial = इंपोर्ट पूर्ण होण्याआधी काहीतरी चुकले. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
 macos.desktopimportpage.takeoutphotos.failed.generic.bodypartialmsg = { $errorMessage } तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
-macos.desktopimportpage.takeoutphotos.failed.generic.heading = Google Takeout फोटो इंपोर्ट पूर्ण करता आला नाही
+macos.desktopimportpage.takeoutphotos.failed.generic.heading = Google Takeout मधील फोटोंचा इंपोर्ट पूर्ण करता आला नाही
 
-macos.desktopimportpage.takeoutphotos.failed.limit.body = या एक्सपोर्टमध्ये एकाच, आहे तिथेच केलेल्या इंपोर्टच्या मर्यादेपेक्षा जास्त फाइल किंवा डेटा आहे. क्रमांकित भाग वगळण्याऐवजी Google Takeout कडून लहान पण पूर्ण एक्सपोर्ट मागवा. काहीही कॉपी केले गेले नाही.
+macos.desktopimportpage.takeoutphotos.failed.limit.body = आहे तिथेच केलेल्या एका इंपोर्टमध्ये मावेल त्यापेक्षा जास्त फाइल किंवा डेटा या एक्सपोर्टमध्ये आहे. क्रमांक दिलेले भाग वगळण्याऐवजी Google Takeout कडून लहान पण पूर्ण एक्सपोर्ट मागवा. काहीही कॉपी केलेले नाही.
 
-macos.desktopimportpage.takeoutphotos.failed.limit.bodypartial = या एक्सपोर्टने एकाच, आहे तिथेच केलेल्या इंपोर्टची मर्यादा ओलांडली आहे. क्रमांकित भाग वगळण्याऐवजी Google Takeout कडून लहान पण पूर्ण एक्सपोर्ट मागवा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
+macos.desktopimportpage.takeoutphotos.failed.limit.bodypartial = या एक्सपोर्टने आहे तिथेच केलेल्या एका इंपोर्टची मर्यादा ओलांडली आहे. क्रमांक दिलेले भाग वगळण्याऐवजी Google Takeout कडून लहान पण पूर्ण एक्सपोर्ट मागवा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
-macos.desktopimportpage.takeoutphotos.failed.limit.heading = एक्सपोर्ट एकाच वेळी इंपोर्ट करण्यासाठी खूप मोठा आहे
+macos.desktopimportpage.takeoutphotos.failed.limit.heading = एकाच वेळी इंपोर्ट करण्यासाठी एक्सपोर्ट खूप मोठा आहे
 
-macos.desktopimportpage.takeoutphotos.failed.limittgz.body = या TGZ एक्सपोर्टने TGZ इंपोर्टची मर्यादा ओलांडली आहे. तो आधी अनपॅक करून फोल्डर निवडा, किंवा Google Takeout कडून ZIP अथवा लहान पण पूर्ण एक्सपोर्ट मागवा. काहीही कॉपी केले गेले नाही.
+macos.desktopimportpage.takeoutphotos.failed.limittgz.body = या TGZ एक्सपोर्टने TGZ इंपोर्टची मर्यादा ओलांडली आहे. आधी तो अनपॅक करा आणि फोल्डर निवडा, किंवा Google Takeout कडून ZIP किंवा लहान पण पूर्ण एक्सपोर्ट मागवा. काहीही कॉपी केलेले नाही.
 
-macos.desktopimportpage.takeoutphotos.failed.limittgz.bodypartial = या TGZ एक्सपोर्टने TGZ इंपोर्टची मर्यादा ओलांडली आहे. तो आधी अनपॅक करून फोल्डर निवडा, किंवा उरलेले फोटो आणण्यासाठी Google Takeout कडून ZIP अथवा लहान पण पूर्ण एक्सपोर्ट मागवा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
+macos.desktopimportpage.takeoutphotos.failed.limittgz.bodypartial = या TGZ एक्सपोर्टने TGZ इंपोर्टची मर्यादा ओलांडली आहे. उरलेले फोटो आणण्यासाठी आधी तो अनपॅक करा आणि फोल्डर निवडा, किंवा Google Takeout कडून ZIP किंवा लहान पण पूर्ण एक्सपोर्ट मागवा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
 macos.desktopimportpage.takeoutphotos.failed.limittgz.heading = TGZ इंपोर्टसाठी एक्सपोर्ट खूप मोठा आहे
 
-macos.desktopimportpage.takeoutphotos.failed.space.body = तुमचे जर्नल जिथे आहे तिथे जागा मोकळी करा, नंतर पुन्हा सुरू करा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
+macos.desktopimportpage.takeoutphotos.failed.space.body = तुमचे जर्नल जिथे आहे तिथे जागा मोकळी करा, मग पुन्हा सुरुवात करा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
-macos.desktopimportpage.takeoutphotos.failed.space.bodypartial = तुमचे जर्नल जिथे आहे तिथे जागा मोकळी करा, नंतर उरलेले फोटो आणण्यासाठी न बदललेला एक्सपोर्ट पुन्हा स्कॅन करा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
+macos.desktopimportpage.takeoutphotos.failed.space.bodypartial = तुमचे जर्नल जिथे आहे तिथे जागा मोकळी करा, मग उरलेले फोटो आणण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा स्कॅन करा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
 macos.desktopimportpage.takeoutphotos.failed.space.heading = तुमच्या जर्नलसाठी पुरेशी जागा नाही
 
-macos.desktopimportpage.takeoutphotos.heading = Google Takeout फोटो
+macos.desktopimportpage.takeoutphotos.heading = Google Takeout मधील फोटो
 
-macos.desktopimportpage.takeoutphotos.how.b1 = solstone ॲप तुमच्या ZIP अथवा TGZ भागांमधून किंवा अनपॅक केलेल्या एक्सपोर्ट फोल्डरमधून फोटोच्या तारखा, स्थाने, आवडते फोटो आणि आयटम स्क्रीनशॉट आहे का, शेअर केलेला आहे का किंवा ट्रॅशमध्ये आहे का ते लोकल पातळीवर वाचते.
+macos.desktopimportpage.takeoutphotos.how.b1 = solstone ॲप तुमच्या ZIP किंवा TGZ भागांमधून किंवा अनपॅक केलेल्या एक्सपोर्ट फोल्डरमधून फोटोंच्या तारखा, स्थाने, आवडते फोटो आणि आयटम स्क्रीनशॉट आहे, शेअर केलेला आहे की ट्रॅशमध्ये आहे ते या कॉम्प्युटरवरच वाचते.
 
-macos.desktopimportpage.takeoutphotos.how.b2 = फक्त या तपशिलावरूनच कोणते आठवणीतले फोटो तुमच्या दिवसांचे आहेत हे तुमचे जर्नल निवडते; फाइलचे पाथ, फाइलची नावे, अल्बमची नावे आणि लोकांच्या सूची या mac वरच राहतात.
+macos.desktopimportpage.takeoutphotos.how.b2 = फक्त या तपशिलावरूनच कोणते संस्मरणीय फोटो तुमच्या दिवसांचे आहेत हे तुमचे जर्नल ठरवते; फाइलचे पाथ, फाइलची नावे, अल्बमची नावे आणि लोकांच्या सूची या mac वरच राहतात.
 
-macos.desktopimportpage.takeoutphotos.how.b3 = तुम्ही पुष्टी करेपर्यंत कोणतीही फोटो इमेज तुमच्या जर्नलमध्ये जात नाही, आणि त्यानंतरही फक्त निवडलेल्या फोटोच्या छोट्या कॉपीच आत येतात.
+macos.desktopimportpage.takeoutphotos.how.b3 = तुम्ही पुष्टी करेपर्यंत कोणतीही फोटो इमेज तुमच्या जर्नलमध्ये जात नाही आणि त्यानंतर फक्त निवडलेल्या फोटोंच्या लहान कॉपी येतात.
 
-macos.desktopimportpage.takeoutphotos.how.b4 = तुम्ही आवडते म्हणून मार्क केलेले नसतील तर शेअर केलेले फोटो वगळले जातात.
+macos.desktopimportpage.takeoutphotos.how.b4 = तुम्ही आवडते म्हणून खूण न केल्यास शेअर केलेले फोटो बाहेरच राहतात.
 
 macos.desktopimportpage.takeoutphotos.how.b5 = ही आवृत्ती JPEG आणि PNG फोटो वाचते; व्हिडिओ वगळले जातात आणि HEIC सारखे इतर फोटो फॉरमॅट वगळले जातात आणि मोजले जातात.
 
-macos.desktopimportpage.takeoutphotos.how.b6 = तुम्ही पुष्टी केल्यावर निवडलेल्या फोटोसाठी TGZ आर्काइव्ह लोकल पातळीवर दुसऱ्यांदा वाचावा लागतो.
+macos.desktopimportpage.takeoutphotos.how.b6 = तुम्ही पुष्टी केल्यानंतर निवडलेल्या फोटोंसाठी TGZ आर्काइव्ह या कॉम्प्युटरवरच दुसऱ्यांदा वाचावा लागतो.
 
-macos.desktopimportpage.takeoutphotos.how.b7 = फक्त क्लाउडवर असलेल्या फाइल डाउनलोड केल्या जात नाहीत, आणि हे कधीही Google मध्ये साइन इन करत नाही किंवा स्वतःहून तुमचा एक्सपोर्ट कधीही तपासत राहत नाही.
+macos.desktopimportpage.takeoutphotos.how.b7 = फक्त क्लाउडवर असलेल्या फाइल डाउनलोड केल्या जात नाहीत आणि हे कधीही Google मध्ये साइन इन करत नाही, तसेच तुमचा एक्सपोर्ट स्वतःहून तपासत राहत नाही.
 
 macos.desktopimportpage.takeoutphotos.how.trigger = स्कॅनिंग कसे काम करते
 
 macos.desktopimportpage.takeoutphotos.interrupted.changedheading = पॉज केले · एक्सपोर्ट बदलला
 
-macos.desktopimportpage.takeoutphotos.interrupted.changedscanbody = स्कॅन दरम्यान एक्सपोर्ट बदलल्यामुळे नव्याने स्कॅन सुरू करा. तुमच्या जर्नलमध्ये काहीही गेले नाही.
+macos.desktopimportpage.takeoutphotos.interrupted.changedscanbody = स्कॅन सुरू असताना एक्सपोर्ट बदलल्यामुळे नवीन स्कॅन सुरू करा. तुमच्या जर्नलमध्ये काहीही गेले नाही.
 
-macos.desktopimportpage.takeoutphotos.interrupted.changedtransferbody = स्कॅन केल्यापासून एक्सपोर्ट बदलल्यामुळे, उरलेले कोणतेही फोटो आणण्यासाठी नव्याने स्कॅन सुरू करा.
+macos.desktopimportpage.takeoutphotos.interrupted.changedtransferbody = स्कॅन केल्यानंतर एक्सपोर्ट बदलल्यामुळे उरलेले फोटो आणण्यासाठी नवीन स्कॅन सुरू करा.
 
-macos.desktopimportpage.takeoutphotos.interrupted.errorbodyinplace = पूर्ण होण्यापूर्वी हा इंपोर्ट कशामुळे तरी मध्येच थांबला. उरलेले कोणतेही फोटो आणण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा स्कॅन करा आणि पुन्हा पुष्टी करा.
+macos.desktopimportpage.takeoutphotos.interrupted.errorbodyinplace = हा इंपोर्ट पूर्ण होण्याआधी मध्येच थांबला. उरलेले फोटो आणण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा स्कॅन करा आणि पुन्हा पुष्टी करा.
 
 macos.desktopimportpage.takeoutphotos.interrupted.errorbodyinplacemsg = { $errorMessage } उरलेले कोणतेही फोटो आणण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा स्कॅन करा आणि पुन्हा पुष्टी करा.
 
-macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoose = पूर्ण होण्यापूर्वी हा इंपोर्ट कशामुळे तरी मध्येच थांबला. उरलेले कोणतेही फोटो पुन्हा स्कॅन करून आणण्याची पुष्टी करण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा निवडा.
+macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoose = हा इंपोर्ट पूर्ण होण्याआधी मध्येच थांबला. उरलेले फोटो पुन्हा स्कॅन करून आणण्याची पुष्टी करण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा निवडा.
 
 macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoosemsg = { $errorMessage } उरलेले कोणतेही फोटो पुन्हा स्कॅन करून आणण्याची पुष्टी करण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा निवडा.
 
-macos.desktopimportpage.takeoutphotos.interrupted.missingbody = उरलेले फोटो पुन्हा स्कॅन करून आणण्यासाठी ड्राइव्ह पुन्हा कनेक्ट करा किंवा न बदललेला एक्सपोर्ट शोधा.
+macos.desktopimportpage.takeoutphotos.interrupted.missingbody = पुन्हा स्कॅन करून उरलेले फोटो आणणे पूर्ण करण्यासाठी ड्राइव्ह पुन्हा कनेक्ट करा किंवा न बदललेला एक्सपोर्ट शोधा.
 
 macos.desktopimportpage.takeoutphotos.interrupted.missingheading = पुन्हा सुरू करता आले नाही · एक्सपोर्ट आढळला नाही
 
-macos.desktopimportpage.takeoutphotos.interrupted.offlineautobody = ही फेरी संपण्यापूर्वी तुमचे जर्नल पुन्हा कनेक्ट झाल्यास आपोआप पुन्हा सुरू होते; नाहीतर पूर्ण करण्यासाठी तुम्ही न बदललेला एक्सपोर्ट पुन्हा स्कॅन करू शकता.
+macos.desktopimportpage.takeoutphotos.interrupted.offlineautobody = या फेरीची मुदत संपण्याआधी तुमचे जर्नल पुन्हा कनेक्ट झाल्यास आपोआप पुन्हा सुरू होते; नाहीतर पूर्ण करण्यासाठी तुम्ही तुमचा न बदललेला एक्सपोर्ट पुन्हा स्कॅन करू शकता.
 
 macos.desktopimportpage.takeoutphotos.interrupted.offlineautoheading = पॉज केले · तुमच्या जर्नलच्या प्रतीक्षेत
 
 macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualheading = पॉज केले · जर्नलशी संपर्क होत नाही
 
-macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualinplacebody = तुमच्या जर्नलशी संपर्क होत नव्हता. ते पुन्हा कनेक्ट झाल्यावर, उरलेले कोणतेही फोटो आणण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा स्कॅन करा आणि पुन्हा पुष्टी करा.
+macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualinplacebody = तुमच्या जर्नलशी संपर्क झाला नाही. ते पुन्हा कनेक्ट झाल्यावर उरलेले फोटो आणण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा स्कॅन करा आणि पुन्हा पुष्टी करा.
 
-macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualrechoosebody = तुमच्या जर्नलशी संपर्क होत नव्हता. ते पुन्हा कनेक्ट झाल्यावर, उरलेले कोणतेही फोटो पुन्हा स्कॅन करून आणण्याची पुष्टी करण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा निवडा.
+macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualrechoosebody = तुमच्या जर्नलशी संपर्क झाला नाही. ते पुन्हा कनेक्ट झाल्यावर उरलेले फोटो पुन्हा स्कॅन करून आणण्याची पुष्टी करण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा निवडा.
 
 macos.desktopimportpage.takeoutphotos.interrupted.restartbodyinplace = { $count ->
     [one] 1 फोटो आणायचा बाकी आहे. तो आणण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा स्कॅन करा आणि पुन्हा पुष्टी करा.
@@ -1316,11 +1316,11 @@ macos.desktopimportpage.takeoutphotos.interrupted.restartbodyrechoose = { $count
    *[other] { $display } फोटो आणायचे बाकी आहेत. उरलेले पुन्हा स्कॅन करून आणण्याची पुष्टी करण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा निवडा.
 }
 
-macos.desktopimportpage.takeoutphotos.interrupted.restartbodyunknown = तुमचा आधीचा इंपोर्ट पूर्ण झाला नाही. उरलेले कोणतेही फोटो पुन्हा स्कॅन करून आणण्याची पुष्टी करण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा निवडा.
+macos.desktopimportpage.takeoutphotos.interrupted.restartbodyunknown = तुमचा आधीचा इंपोर्ट पूर्ण झाला नाही. उरलेले फोटो पुन्हा स्कॅन करून आणण्याची पुष्टी करण्यासाठी तुमचा न बदललेला एक्सपोर्ट पुन्हा निवडा.
 
 macos.desktopimportpage.takeoutphotos.interrupted.restartheadingcounts = { $count ->
-    [one] निवडलेल्या 1 फोटोमधून { $doneDisplay } वर इंपोर्ट पॉज केला
-   *[other] निवडलेल्या { $totalDisplay } फोटोमधून { $doneDisplay } वर इंपोर्ट पॉज केला
+    [one] निवडलेल्या 1 फोटोपैकी { $doneDisplay } वर इंपोर्ट पॉज केला
+   *[other] निवडलेल्या { $totalDisplay } फोटोंपैकी { $doneDisplay } वर इंपोर्ट पॉज केला
 }
 
 macos.desktopimportpage.takeoutphotos.interrupted.restartheadingplain = इंपोर्ट पॉज केला
@@ -1329,44 +1329,44 @@ macos.desktopimportpage.takeoutphotos.interrupted.scanbody = तुमच्य�
 
 macos.desktopimportpage.takeoutphotos.interrupted.scanheading = स्कॅन पूर्ण झाले नाही
 
-macos.desktopimportpage.takeoutphotos.issue.cloud.body = डाउनलोड सुरू होऊ नये म्हणून solstone ॲप फक्त क्लाउडवर असलेल्या फाइल उघडणार नाही. आधी संपूर्ण एक्सपोर्ट लोकल पातळीवर डाउनलोड करा, नंतर पुन्हा निवडा.
+macos.desktopimportpage.takeoutphotos.issue.cloud.body = डाउनलोड सुरू होऊ नये म्हणून solstone ॲप फक्त क्लाउडवर असलेल्या फाइल उघडणार नाही. आधी पूर्ण एक्सपोर्ट या कॉम्प्युटरवर डाउनलोड करा, मग तो पुन्हा निवडा.
 
 macos.desktopimportpage.takeoutphotos.issue.cloud.heading = { $count ->
     [one] 1 फाइल या mac वर डाउनलोड केलेली नाही
    *[other] { $display } फाइल या mac वर डाउनलोड केलेल्या नाहीत
 }
 
-macos.desktopimportpage.takeoutphotos.issue.gap.bodyplural = Google Takeout फोटो एका भागात आणि त्याची तारखेची फाइल दुसऱ्या भागात ठेवू शकते. फोटो त्यांच्या तारखेच्या फाइलशी जुळावेत म्हणून स्कॅन करण्यापूर्वी { $missing } हे भाग जोडा.
+macos.desktopimportpage.takeoutphotos.issue.gap.bodyplural = Google Takeout एखादा फोटो एका भागात आणि त्याची तारखेची फाइल दुसऱ्या भागात ठेवू शकते. सर्व भागांमधील फोटो त्यांच्या तारखेच्या फाइलशी जुळण्यासाठी स्कॅन करण्याआधी भाग { $missing } जोडा.
 
-macos.desktopimportpage.takeoutphotos.issue.gap.bodysingular = Google Takeout फोटो एका भागात आणि त्याची तारखेची फाइल दुसऱ्या भागात ठेवू शकते. फोटो त्यांच्या तारखेच्या फाइलशी जुळावेत म्हणून स्कॅन करण्यापूर्वी भाग { $missing } जोडा.
+macos.desktopimportpage.takeoutphotos.issue.gap.bodysingular = Google Takeout एखादा फोटो एका भागात आणि त्याची तारखेची फाइल दुसऱ्या भागात ठेवू शकते. सर्व भागांमधील फोटो त्यांच्या तारखेच्या फाइलशी जुळण्यासाठी स्कॅन करण्याआधी भाग { $missing } जोडा.
 
 macos.desktopimportpage.takeoutphotos.issue.gap.headingplural = भाग { $missing } गहाळ आहेत
 
 macos.desktopimportpage.takeoutphotos.issue.gap.headingsingular = भाग { $missing } गहाळ आहे
 
-macos.desktopimportpage.takeoutphotos.issue.location.body = शॉर्टकट, alias किंवा नेटवर्क फोल्डर नव्हे, तर लोकल ड्राइव्हवरील फाइल किंवा फोल्डर निवडा. काहीही कॉपी केले गेले नाही.
+macos.desktopimportpage.takeoutphotos.issue.location.body = शॉर्टकट, alias किंवा नेटवर्क फोल्डर नव्हे, तर लोकल ड्राइव्हवरील फाइल किंवा फोल्डर निवडा. काहीही कॉपी केलेले नाही.
 
-macos.desktopimportpage.takeoutphotos.issue.location.heading = एक्सपोर्टच्या या स्थानाला सपोर्ट नाही
+macos.desktopimportpage.takeoutphotos.issue.location.heading = सपोर्ट नसलेले एक्सपोर्ट ठिकाण
 
-macos.desktopimportpage.takeoutphotos.issue.mixed.body = एकाच Google Takeout एक्सपोर्टचे वेगवेगळे, क्रमांकित ZIP किंवा TGZ भाग निवडा.
+macos.desktopimportpage.takeoutphotos.issue.mixed.body = एकाच Google Takeout एक्सपोर्टचे वेगवेगळे, क्रमांक दिलेले ZIP किंवा TGZ भाग निवडा.
 
 macos.desktopimportpage.takeoutphotos.issue.mixed.heading = हे भाग एकत्र स्कॅन करता येत नाहीत
 
-macos.desktopimportpage.takeoutphotos.issue.notphotos.body = तुम्ही निवडलेल्यामध्ये solstone ॲपला Google Photos एक्सपोर्ट आढळला नाही. तुमच्या फाइलना हात लावला गेला नाही.
+macos.desktopimportpage.takeoutphotos.issue.notphotos.body = तुम्ही निवडलेल्यामध्ये solstone ॲपला Google Photos एक्सपोर्ट आढळला नाही. तुमच्या फाइल जशा आहेत तशाच राहतात.
 
 macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = हे Google Photos ऐवजी { $kind } सारखे दिसते. त्याऐवजी "फाइल निवडा…" वापरून ते निवडा.
 
 macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = येथे Google Photos आढळले नाहीत
 
-macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = तुम्ही एका वेळी जास्तीत जास्त 128 आर्काइव्हचे भाग निवडू शकता, त्यामुळे आधी निवडलेल्या भागांसह ही निवड साफ केली गेली. एकच स्कॅन सुरू करण्यापूर्वी "आणखी भाग जोडा…" वापरून जास्तीत जास्त 128 च्या गटांमध्ये सर्व भाग पुन्हा निवडा. या मर्यादेचा अर्थ नवीन एक्सपोर्टची गरज आहे असा नाही, आणि आधीचे इंपोर्ट आणि कोणताही पॉज केलेला इंपोर्ट तसेच राहतात.
+macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = तुम्ही एका वेळी जास्तीत जास्त 128 आर्काइव्ह भाग निवडू शकता, त्यामुळे आधी निवडलेल्या भागांसह ही निवड साफ केली. एकच स्कॅन सुरू करण्याआधी "आणखी भाग जोडा…" वापरून सर्व भाग पुन्हा जास्तीत जास्त 128 च्या गटात निवडा. या मर्यादेचा अर्थ नवीन एक्सपोर्टची गरज आहे असा नाही आणि आधीचे इंपोर्ट आणि पॉज केलेला कोणताही इंपोर्ट तसेच राहतात.
 
-macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading = एकाच वेळी खूप जास्त आर्काइव्हचे भाग निवडले
+macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading = एकाच वेळी खूप जास्त आर्काइव्ह भाग निवडले
 
-macos.desktopimportpage.takeoutphotos.issue.unreadable.body = solstone ॲपला हा लोकल एक्सपोर्ट उघडता आला नाही. फाइल लोकल ड्राइव्हवर वाचता येण्यासारख्या आहेत का ते तपासा आणि पुन्हा प्रयत्न करा. काहीही कॉपी केले गेले नाही.
+macos.desktopimportpage.takeoutphotos.issue.unreadable.body = solstone ॲप हा लोकल एक्सपोर्ट उघडू शकले नाही. लोकल ड्राइव्हवरील फाइल वाचण्यायोग्य आहेत याची खात्री करा आणि पुन्हा प्रयत्न करा. काहीही कॉपी केलेले नाही.
 
-macos.desktopimportpage.takeoutphotos.issue.unreadable.heading = तुम्ही निवडलेले वाचता आले नाही
+macos.desktopimportpage.takeoutphotos.issue.unreadable.heading = तुम्ही जे निवडले ते वाचता आले नाही
 
-macos.desktopimportpage.takeoutphotos.picker.helper = एका एक्सपोर्टचे सर्व ZIP किंवा TGZ भाग निवडा, किंवा अनपॅक केलेले Google Takeout फोल्डर निवडा.
+macos.desktopimportpage.takeoutphotos.picker.helper = एका एक्सपोर्टमधील सर्व ZIP किंवा TGZ भाग निवडा, किंवा अनपॅक केलेले Google Takeout फोल्डर निवडा.
 
 macos.desktopimportpage.takeoutphotos.preparing.archives = { $count ->
     [one] 1 आर्काइव्ह भाग निवडला ({ $size })
@@ -1375,26 +1375,26 @@ macos.desktopimportpage.takeoutphotos.preparing.archives = { $count ->
 
 macos.desktopimportpage.takeoutphotos.preparing.folder = अनपॅक केलेले एक्सपोर्ट फोल्डर: { $folder }
 
-macos.desktopimportpage.takeoutphotos.preparing.tgznote = TGZ भाग थेट सुरुवातीपासून शेवटपर्यंत वाचले जातात, त्यामुळे स्कॅनिंग आणि निवडलेले फोटो आणणे या दोन्ही वेळी आर्काइव्ह लोकल पातळीवर एकदाच वाचला जातो.
+macos.desktopimportpage.takeoutphotos.preparing.tgznote = TGZ भाग सुरुवातीपासून शेवटपर्यंत सलग वाचले जातात, त्यामुळे स्कॅन करताना आणि निवडलेले फोटो आणताना प्रत्येक वेळी आर्काइव्ह या कॉम्प्युटरवरच एकदा वाचला जातो.
 
 macos.desktopimportpage.takeoutphotos.preparing.unknowntotal = { $count ->
-    [one] भाग { $parts } निवडला आहे. एका एक्सपोर्टमध्ये किती भाग आहेत हे Google Takeout सांगत नाही, त्यामुळे स्कॅन करण्यापूर्वी उरलेले कोणतेही भाग जोडा.
-   *[other] भाग { $parts } निवडले आहेत. एका एक्सपोर्टमध्ये किती भाग आहेत हे Google Takeout सांगत नाही, त्यामुळे स्कॅन करण्यापूर्वी उरलेले कोणतेही भाग जोडा.
+    [one] भाग { $parts } निवडला आहे. एका एक्सपोर्टमध्ये किती भाग आहेत हे Google Takeout सांगत नाही, त्यामुळे स्कॅन करण्याआधी कोणतेही उरलेले भाग जोडा.
+   *[other] भाग { $parts } निवडले आहेत. एका एक्सपोर्टमध्ये किती भाग आहेत हे Google Takeout सांगत नाही, त्यामुळे स्कॅन करण्याआधी कोणतेही उरलेले भाग जोडा.
 }
 
-macos.desktopimportpage.takeoutphotos.prescan.disclosure = तुमचा एक्सपोर्ट आहे तिथेच राहतो आणि तुमची मुख्य कॉपी म्हणूनच राहतो. solstone ॲप संपूर्ण आर्काइव्ह कधीही कॉपी करत नाही, आणि फक्त आठवणीतले फोटोच छोट्या कॉपींच्या रूपात आत येतात. मोठा एक्सपोर्ट लोकल पातळीवर वाचायला थोडा वेळ लागू शकतो.
+macos.desktopimportpage.takeoutphotos.prescan.disclosure = तुमचा एक्सपोर्ट आहे तिथेच राहतो आणि तुमची मुख्य कॉपी म्हणून राहतो. solstone ॲप संपूर्ण आर्काइव्ह कधीही कॉपी करत नाही आणि फक्त संस्मरणीय फोटो लहान कॉपी म्हणून येतात. मोठा एक्सपोर्ट या कॉम्प्युटरवर वाचायला थोडा वेळ लागू शकतो.
 
 macos.desktopimportpage.takeoutphotos.recap.leftout = { $count ->
-    [one] निवडलेला 1 फोटो तुमच्या जर्नलमध्ये आधीच वगळलेला होता आणि वगळलेलाच राहिला.
-   *[other] निवडलेले { $display } फोटो तुमच्या जर्नलमध्ये आधीच वगळलेले होते आणि वगळलेलेच राहिले.
+    [one] निवडलेला 1 फोटो तुमच्या जर्नलमध्ये आधी वगळला होता आणि तो बाहेरच राहिला.
+   *[other] निवडलेले { $display } फोटो तुमच्या जर्नलमध्ये आधी वगळले होते आणि ते बाहेरच राहिले.
 }
 
 macos.desktopimportpage.takeoutphotos.recap.matched = { $count ->
-    [one] निवडलेला 1 फोटो आधीच तुमच्या जर्नलमध्ये असलेल्या फोटोशी जुळला आणि लिंक केलेला राहतो.
-   *[other] निवडलेले { $display } फोटो आधीच तुमच्या जर्नलमध्ये असलेल्या फोटोशी जुळले आणि लिंक केलेले राहतात.
+    [one] निवडलेला 1 फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोशी जुळला आणि लिंक केलेला राहतो.
+   *[other] निवडलेले { $display } फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोंशी जुळले आणि लिंक केलेले राहतात.
 }
 
-macos.desktopimportpage.takeoutphotos.recap.none = अजून कोणतेही नवीन फोटो आले नाहीत.
+macos.desktopimportpage.takeoutphotos.recap.none = अजून कोणतेही नवीन फोटो आलेले नाहीत.
 
 macos.desktopimportpage.takeoutphotos.recap.received = { $count ->
     [one] 1 फोटो आधीच तुमच्या जर्नलमध्ये आला आहे आणि तिथेच राहतो.
@@ -1402,19 +1402,19 @@ macos.desktopimportpage.takeoutphotos.recap.received = { $count ->
 }
 
 macos.desktopimportpage.takeoutphotos.recap.suppressed = { $count ->
-    [one] निवडलेला 1 फोटो तुमच्या जर्नलमधून आधीच काढून टाकला होता आणि वगळलेलाच राहिला.
-   *[other] निवडलेले { $display } फोटो तुमच्या जर्नलमधून आधीच काढून टाकले होते आणि वगळलेलेच राहिले.
+    [one] निवडलेला 1 फोटो तुमच्या जर्नलमधून आधी काढून टाकला होता आणि तो बाहेरच राहिला.
+   *[other] निवडलेले { $display } फोटो तुमच्या जर्नलमधून आधी काढून टाकले होते आणि ते बाहेरच राहिले.
 }
 
-macos.desktopimportpage.takeoutphotos.review.body = तुमचे स्कॅन पूर्ण झाले. काहीही आत येण्यापूर्वी निवडलेले फोटो, तारखांची श्रेणी आणि तपशील तुमच्या जर्नलमध्ये तपासा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
+macos.desktopimportpage.takeoutphotos.review.body = तुमचे स्कॅन पूर्ण झाले. काहीही येण्याआधी निवडलेले फोटो, तारखांची श्रेणी आणि तपशील तुमच्या जर्नलमध्ये तपासा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
-macos.desktopimportpage.takeoutphotos.review.bodyresuming = तुमच्या न बदललेल्या एक्सपोर्टचे पुन्हा स्कॅनिंग पूर्ण झाले. उरलेले कोणतेही फोटो आणण्यासाठी तुमच्या जर्नलमध्ये पुष्टी करा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
+macos.desktopimportpage.takeoutphotos.review.bodyresuming = तुमच्या न बदललेल्या एक्सपोर्टचे पुन्हा स्कॅन पूर्ण झाले. उरलेले फोटो आणण्यासाठी तुमच्या जर्नलमध्ये पुष्टी करा. तुमचा एक्सपोर्ट आहे तिथेच राहतो.
 
 macos.desktopimportpage.takeoutphotos.review.heading = तुमच्या जर्नलमध्ये तपासण्यासाठी तयार
 
 macos.desktopimportpage.takeoutphotos.review.headingresuming = तुमच्या जर्नलमध्ये पुष्टी करण्यासाठी तयार
 
-macos.desktopimportpage.takeoutphotos.scan.localdetail = लोकल पातळीवर फोटोचा तपशील वाचत आहे आणि तारखा जुळवत आहे. अजून कोणतेही फोटो आणलेले नाहीत.
+macos.desktopimportpage.takeoutphotos.scan.localdetail = या कॉम्प्युटरवरच फोटोंचा तपशील वाचत आहे आणि तारखा जुळवत आहे. अजून कोणतेही फोटो आणलेले नाहीत.
 
 macos.desktopimportpage.takeoutphotos.scan.localheading = तुमचा एक्सपोर्ट आहे तिथेच स्कॅन करत आहे…
 
@@ -1430,13 +1430,13 @@ macos.desktopimportpage.takeoutphotos.scan.photosfound = { $count ->
    *[other] { $display } फोटो आढळले
 }
 
-macos.desktopimportpage.takeoutphotos.scan.selectingdetail = त्या तपशिलांवरून कोणते फोटो तुमच्या दिवसांचे आहेत हे तुमचे जर्नल निवडत आहे. अजून कोणतेही फोटो आणलेले नाहीत.
+macos.desktopimportpage.takeoutphotos.scan.selectingdetail = या तपशिलावरून कोणते फोटो तुमच्या दिवसांचे आहेत हे तुमचे जर्नल निवडत आहे. अजून कोणतेही फोटो आणलेले नाहीत.
 
-macos.desktopimportpage.takeoutphotos.scan.selectingheading = तुमच्या जर्नलसोबत आठवणीतले फोटो निवडत आहे…
+macos.desktopimportpage.takeoutphotos.scan.selectingheading = तुमच्या जर्नलसोबत संस्मरणीय फोटो निवडत आहे…
 
 macos.desktopimportpage.takeoutphotos.scan.unreadableskipped = { $count ->
-    [one] न वाचता आलेला 1 आयटम वगळला
-   *[other] न वाचता आलेले { $display } आयटम वगळले
+    [one] न वाचता येणारा 1 आयटम वगळला
+   *[other] न वाचता येणारे { $display } आयटम वगळले
 }
 
 macos.desktopimportpage.takeoutphotos.scan.unsupportedskipped = { $count ->
@@ -1444,13 +1444,13 @@ macos.desktopimportpage.takeoutphotos.scan.unsupportedskipped = { $count ->
    *[other] सपोर्ट नसलेल्या फॉरमॅटमधील { $display } फोटो वगळले
 }
 
-macos.desktopimportpage.takeoutphotos.tile.attention = Google Takeout फोटो · कारण पाहण्यासाठी इंपोर्ट उघडा
+macos.desktopimportpage.takeoutphotos.tile.attention = Google Takeout मधील फोटो · कारण पाहण्यासाठी इंपोर्ट उघडा
 
-macos.desktopimportpage.takeoutphotos.tile.paused = Google Takeout फोटो
+macos.desktopimportpage.takeoutphotos.tile.paused = Google Takeout मधील फोटो
 
-macos.desktopimportpage.takeoutphotos.tile.review = Google Takeout फोटो तपासा
+macos.desktopimportpage.takeoutphotos.tile.review = Google Takeout मधील फोटो तपासा
 
-macos.desktopimportpage.takeoutphotos.tile.scanning = Google Takeout फोटो
+macos.desktopimportpage.takeoutphotos.tile.scanning = Google Takeout मधील फोटो
 
 macos.desktopimportpage.takeoutphotos.tile.scanningword = स्कॅन होत आहे
 
@@ -1469,37 +1469,37 @@ macos.desktopimportpage.takeoutphotos.transfer.availability = तुमचे �
 macos.desktopimportpage.takeoutphotos.transfer.heading = निवडलेले फोटो आणत आहे…
 
 macos.desktopimportpage.takeoutphotos.transfer.linked = { $count ->
-    [one] 1 फोटो आधीच तुमच्या जर्नलमध्ये असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.
-   *[other] { $display } फोटो आधीच तुमच्या जर्नलमध्ये असलेल्या फोटोशी जुळले आणि दुसरी कॉपी न जोडता लिंक केले गेले.
+    [one] 1 फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोशी जुळला आणि दुसरी कॉपी न जोडता लिंक केला गेला.
+   *[other] { $display } फोटो तुमच्या जर्नलमध्ये आधीच असलेल्या फोटोंशी जुळले आणि दुसरी कॉपी न जोडता लिंक केले गेले.
 }
 
 macos.desktopimportpage.takeoutphotos.transfer.progressarrived = { $count ->
-    [one] 1 फोटोमधून { $doneDisplay } तुमच्या जर्नलमध्ये आला
-   *[other] { $totalDisplay } फोटोमधून { $doneDisplay } तुमच्या जर्नलमध्ये आले
+    [one] 1 पैकी { $doneDisplay } फोटो तुमच्या जर्नलमध्ये आला
+   *[other] { $totalDisplay } पैकी { $doneDisplay } फोटो तुमच्या जर्नलमध्ये आले
 }
 
 macos.desktopimportpage.takeoutphotos.transfer.progressfinished = { $count ->
-    [one] निवडलेल्या 1 फोटोमधून { $doneDisplay } पूर्ण झाला
-   *[other] निवडलेल्या { $totalDisplay } फोटोमधून { $doneDisplay } पूर्ण झाले
+    [one] निवडलेल्या 1 पैकी { $doneDisplay } फोटो पूर्ण झाला
+   *[other] निवडलेल्या { $totalDisplay } पैकी { $doneDisplay } फोटो पूर्ण झाले
 }
 
-macos.desktopimportpage.takeoutphotos.transfer.tgznote = तुमच्या TGZ आर्काइव्हमधून निवडलेले फोटो लोकल पातळीवर वाचत आहे.
+macos.desktopimportpage.takeoutphotos.transfer.tgznote = तुमच्या TGZ आर्काइव्हमधून निवडलेले फोटो या कॉम्प्युटरवरच वाचत आहे.
 
 macos.desktopimportpage.takeoutphotos.transfer.unreadableskipped = { $count ->
-    [one] स्कॅन दरम्यान न वाचता आलेला 1 आयटम वगळला गेला.
-   *[other] स्कॅन दरम्यान न वाचता आलेले { $display } आयटम वगळले गेले.
+    [one] स्कॅन करताना न वाचता येणारा 1 आयटम वगळला गेला.
+   *[other] स्कॅन करताना न वाचता येणारे { $display } आयटम वगळले गेले.
 }
 
 macos.desktopimportpage.takeoutphotos.transfer.unsupportedskipped = { $count ->
-    [one] स्कॅन दरम्यान सपोर्ट नसलेल्या फॉरमॅटमधील 1 फोटो वगळला गेला.
-   *[other] स्कॅन दरम्यान सपोर्ट नसलेल्या फॉरमॅटमधील { $display } फोटो वगळले गेले.
+    [one] स्कॅन करताना सपोर्ट नसलेल्या फॉरमॅटमधील 1 फोटो वगळला गेला.
+   *[other] स्कॅन करताना सपोर्ट नसलेल्या फॉरमॅटमधील { $display } फोटो वगळले गेले.
 }
 
-macos.desktopimportpage.takeoutphotos.unsupported.body = आहे तिथेच केलेल्या Google Takeout स्कॅनमधून फोटो निवडण्यासाठी तुमच्या जर्नलला अपडेटची गरज आहे. तुमचा एक्सपोर्ट आहे तिथेच राहतो आणि कॉपी केला जात नाही.
+macos.desktopimportpage.takeoutphotos.unsupported.body = आहे तिथेच केलेल्या Google Takeout स्कॅनमधून फोटो निवडण्यासाठी तुमच्या जर्नलला अपडेट आवश्यक आहे. तुमचा एक्सपोर्ट आहे तिथेच राहतो आणि कॉपी केला जात नाही.
 
-macos.desktopimportpage.takeoutphotos.unsupported.heading = Google Takeout फोटो इंपोर्ट करण्यासाठी तुमचे जर्नल अपडेट करा
+macos.desktopimportpage.takeoutphotos.unsupported.heading = Google Takeout मधील फोटो इंपोर्ट करण्यासाठी तुमचे जर्नल अपडेट करा
 
-macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = कॉपी आधीच निघून गेली आहे, त्यामुळे हे फक्त येथून काढून टाकते.
+macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = कॉपी आधीच निघून गेली आहे, त्यामुळे हे फक्त येथून साफ करते.
 
 macos.desktopimportpage.thecopyonthisdeviceismissing = या डिव्हाइसवरील कॉपी गहाळ आहे
 
@@ -1511,7 +1511,7 @@ macos.desktopimportpage.thisdevicecantconvertthisphoto = हे डिव्ह�
 
 macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = हे या डिव्हाइसवरील कॉपी काढून टाकते, त्यामुळे ती तुमच्या जर्नलपर्यंत पोहोचणार नाही.
 
-macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = हे या डिव्हाइसवरील कॉपी काढून टाकते. तुमच्या जर्नलमधील प्रतीक्षेतील कॉपी तुम्ही टाकून देईपर्यंत किंवा तिची मुदत संपेपर्यंत तिथेच राहते.
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = हे या डिव्हाइसवरील कॉपी काढून टाकते. तुम्ही टाकून देईपर्यंत किंवा मुदत संपेपर्यंत तुमच्या जर्नलमधील प्रतीक्षेतील कॉपी तिथेच राहते.
 
 macos.desktopimportpage.tilediscovery.plural = { $count ->
     [one] { $count } संभाव्य एक्सपोर्ट
@@ -1556,7 +1556,7 @@ macos.desktopimportpage.trynow = आता प्रयत्न करा
 
 macos.desktopimportpage.trynowitem = आता प्रयत्न करा, { $name }
 
-macos.desktopimportpage.uploadexpired = हा अपूर्ण इंपोर्ट आता तुमच्या जर्नलमध्ये प्रतीक्षेत नाही. पुन्हा सुरू करण्यासाठी पुन्हा प्रयत्न करा.
+macos.desktopimportpage.uploadexpired = हा अपूर्ण इंपोर्ट आता तुमच्या जर्नलमध्ये प्रतीक्षेत नाही. सुरुवातीपासून सुरू करण्यासाठी पुन्हा प्रयत्न करा.
 
 macos.desktopimportpage.waiting = प्रतीक्षेत
 
@@ -1570,7 +1570,7 @@ macos.desktopimportpage.waitingtogotoyourjournal = तुमच्या जर�
 
 macos.desktopimportpage.yourjournalcanttakethiskindoffile = तुमचे जर्नल या प्रकारची फाइल घेऊ शकत नाही
 
-macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = तुमच्या जर्नलने हे डिव्हाइस स्वीकारणे थांबवले आहे. तुम्ही पुन्हा पेअर करेपर्यंत इंपोर्ट येथे प्रतीक्षेत राहतात.
+macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = तुमच्या जर्नलने हे डिव्हाइस स्वीकारणे थांबवले आहे. तुम्ही पुन्हा पेअर करेपर्यंत इंपोर्ट येथेच प्रतीक्षेत राहतात.
 
 macos.desktopshellchrome.closed = बंद
 
@@ -1578,7 +1578,7 @@ macos.desktopshellchrome.open = उघडे
 
 macos.desktopshellchrome.sidebar = साइडबार
 
-macos.desktopsource.goesalongwithit = त्यासोबत जाते
+macos.desktopsource.goesalongwithit = यासोबतच येते
 
 macos.desktopsource.lasttakenin = शेवटचे घेतले
 
@@ -1598,17 +1598,17 @@ macos.glow.close.a11y = ग्लो बंद करा
 
 macos.glow.editor.placeholder.a11y = टाइप केलेला विचार
 
-macos.glow.guide.desktop.body = व्हॉइस मोडमध्ये तुमचा मायक्रोफोन चालू असतो, आणि तुम्ही जे शेअर करता ते थेट तुमच्या जर्नलमध्ये जाते. ग्लो तुमच्या जर्नलला तुमचा स्वतःचा आवाजही शिकवतात.
+macos.glow.guide.desktop.body = व्हॉइस मोडमध्ये तुमचा मायक्रोफोन चालू असतो आणि तुम्ही जे शेअर करता ते थेट तुमच्या जर्नलमध्ये जाते. ग्लो तुमच्या जर्नलला तुमचा स्वतःचा आवाजही शिकवतात.
 
 macos.glow.guide.desktop.cta = समजले
 
 macos.glow.guide.desktop.title = ग्लो कसा काम करतो
 
-macos.glow.guide.footer.desktop = टाइप केल्याने मायक्रोफोन म्यूट होतो. दुसऱ्या विंडोवर गेल्याने, मिनिमाइज केल्याने किंवा स्क्रीन लॉक केल्यानेही ग्लो संपतो.
+macos.glow.guide.footer.desktop = टाइप करताना मायक्रोफोन म्यूट होतो. दुसऱ्या विंडोवर गेल्याने, मिनिमाइझ केल्याने किंवा स्क्रीन लॉक केल्यानेही ग्लो संपतो.
 
 macos.glow.guide.footer.shortcuts.desktop = तुम्ही कुठूनही ग्लो उघडण्यासाठी ग्लो सेटिंग्जमध्ये कीबोर्ड शॉर्टकटही सेट करू शकता.
 
-macos.glow.guide.mic.muted.a11y = मायक्रोफोन म्यूट
+macos.glow.guide.mic.muted.a11y = मायक्रोफोन म्यूट आहे
 
 macos.glow.guide.mic.on.a11y = मायक्रोफोन चालू
 
@@ -1624,13 +1624,13 @@ macos.glow.guide.tile.open.caption.mac = ॲपमध्ये ⌘G · मेन
 
 macos.glow.guide.tile.open.title = ग्लो उघडा
 
-macos.glow.guide.tile.type.caption.desktop = मध्यभागी क्लिक करा किंवा टाइप करायला सुरुवात करा
+macos.glow.guide.tile.type.caption.desktop = मधोमध क्लिक करा किंवा टाइप करायला सुरुवात करा
 
 macos.glow.guide.tile.type.title = त्याऐवजी टाइप करा
 
 macos.glow.guide.tile.voice.caption.mac = कडेला क्लिक करा किंवा ⌘⇧M
 
-macos.glow.guide.tile.voice.title = पुन्हा व्हॉइसवर या
+macos.glow.guide.tile.voice.title = व्हॉइसवर परत जा
 
 macos.glow.home.action.hint.desktop = तुमच्या जर्नलमध्ये बोलण्यासाठी किंवा टाइप करण्यासाठी खाजगी जागा उघडते
 
@@ -1690,11 +1690,11 @@ macos.glow.state.micselectedmissing = निवडलेला मायक्�
 
 macos.glow.state.micunavailable = मायक्रोफोन उपलब्ध नाही · फक्त टाइपिंग
 
-macos.glow.state.notready = ग्लो या डिव्हाइसवर अजून तयार नाही. तुमच्या जर्नलमधून त्याचा सेटअप पूर्ण होणे बाकी आहे.
+macos.glow.state.notready = ग्लो या डिव्हाइसवर अजून तयार नाही. तुमच्या जर्नलमधून त्याचा सेटअप पूर्ण होणे अजून बाकी आहे.
 
 macos.glow.state.openfailed = ग्लो आत्ता उघडता आला नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.
 
-macos.glow.state.savefailed.generic = या डिव्हाइसवर ग्लो सेव्ह करता आला नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.
+macos.glow.state.savefailed.generic = ग्लो या डिव्हाइसवर सेव्ह करता आला नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.
 
 macos.glow.state.savefailed.storagefull = स्टोरेज भरल्यामुळे ग्लो सेव्ह करता आला नाही. या डिव्हाइसवर जागा मोकळी करा आणि पुन्हा प्रयत्न करा.
 
@@ -1728,7 +1728,7 @@ macos.info.nssystemaudiorecordingusagedescription = तुम्ही solstone 
 
 macos.journalauth.callback.received = तुम्ही हा टॅब बंद करू शकता आणि निकाल पाहण्यासाठी तुमच्या जर्नलवर परत जाऊ शकता.
 
-macos.journalauth.callback.rejected = हे पेज साइन इन पूर्ण करू शकले नाही. सद्यस्थिती पाहण्यासाठी तुमच्या जर्नलवर परत जा, किंवा तिथून पुन्हा सुरू करा.
+macos.journalauth.callback.rejected = हे पेज साइन इन पूर्ण करू शकले नाही. सद्यस्थिती पाहण्यासाठी तुमच्या जर्नलवर परत जा, किंवा तिथून पुन्हा सुरुवात करा.
 
 macos.journallocalhttpclient.noanswer = उत्तर मिळाले नाही:{ $slot0 }{ $value0 }
 
@@ -1740,7 +1740,7 @@ macos.journalupdatedestinationview.openingjournal = journal उघडत आह�
 
 macos.journalupdatedestinationview.openjournalapp = journal ॲप उघडा
 
-macos.journalwindow.exitfullscreen = फुल स्क्रीनमधून बाहेर पडा
+macos.journalwindow.exitfullscreen = पूर्ण स्क्रीनमधून बाहेर पडा
 
 macos.logs.exportfailed = या mac वरील अलीकडचे लॉग वाचता आले नाहीत. पुन्हा प्रयत्न करा.
 
@@ -1772,7 +1772,7 @@ macos.migration.linkingsolstonetothejournalapp = solstone ला journal ॲप�
 
 macos.migration.openingjournal = journal उघडत आहे
 
-macos.migration.preparingyourjournal = तुमचे जर्नल तयार करत आहे
+macos.migration.preparingyourjournal = तुमचे जर्नल तयार होत आहे
 
 macos.migration.readytomoveyourjournalintoits = तुमचे जर्नल त्याच्या स्वतःच्या ॲपमध्ये हलवण्यासाठी तयार आहे
 
@@ -1833,11 +1833,11 @@ macos.pausemanager.secs = { $value0 }{ $slot0 }से
 
 macos.screenshot.accesstoyourfolder = solstone ॲपसाठी तुमच्या { $name } फोल्डरचा ॲक्सेस बंद आहे.
 
-macos.screenshot.allofit = सर्वकाही
+macos.screenshot.allofit = सर्व काही
 
 macos.screenshot.allow = अनुमती द्या
 
-macos.screenshot.ascreenshotalreadyin = तुम्ही फोल्डरमधून हटवला तरी तुमच्या जर्नलमध्ये आधीच असलेला स्क्रीनशॉट तिथेच राहतो.
+macos.screenshot.ascreenshotalreadyin = तुमच्या जर्नलमध्ये आधीच असलेला स्क्रीनशॉट तुम्ही फोल्डरमधून हटवला तरी तिथेच राहतो.
 
 macos.screenshot.ascreenshotcopiedto = क्लिपबोर्डवर कॉपी केलेला स्क्रीनशॉट सेव्ह केला जात नाही, त्यामुळे तो आत येत नाही.
 
@@ -1845,7 +1845,7 @@ macos.screenshot.checking = तपासत आहे…
 
 macos.screenshot.chooseafolder = फोल्डर निवडा…
 
-macos.screenshot.choosehowfarback = किती मागच्या दिवसांपर्यंत सुरू करायचे ते निवडा, नंतर ते आत आणा.
+macos.screenshot.choosehowfarback = किती मागच्या दिवसांपासून सुरू करायचे ते निवडा, मग ते जर्नलमध्ये आणा.
 
 macos.screenshot.couldntcountyour = तुमचे स्क्रीनशॉट मोजता आले नाहीत.
 
@@ -1903,11 +1903,11 @@ macos.screenshot.waitingforajournal = जर्नल अपडेटच्य�
 
 macos.screenshot.waitingtogoto = तुमच्या जर्नलमध्ये जाण्याच्या प्रतीक्षेत
 
-macos.screenshot.whatsalreadyin = तुम्ही हे पॉज केले किंवा बंद केले तरी तुमच्या जर्नलमध्ये आधीपासून असलेले तसेच राहते.
+macos.screenshot.whatsalreadyin = तुम्ही हे पॉज केले किंवा बंद केले तरी तुमच्या जर्नलमध्ये जे आधीच आहे ते तसेच राहते.
 
 macos.screenshot.whilethisison = हे चालू असताना तुम्ही या mac वर घेतलेले स्क्रीनशॉट solstone ॲप घेते, आणि तुमचे जर्नल प्रत्येक स्क्रीनशॉट तुम्ही तो घेतला त्या मिनिटावर ठेवते.
 
-macos.screenshot.youllseehow = कोणतेही स्क्रीनशॉट आत येण्यापूर्वी ते किती आहेत ते तुम्हाला दिसेल.
+macos.screenshot.youllseehow = कोणतेही स्क्रीनशॉट येण्याआधी ते किती आहेत ते तुम्हाला दिसेल.
 
 macos.screenshotcopy.screenshots.plural = { $count ->
     [one] 1 स्क्रीनशॉट
@@ -1966,15 +1966,15 @@ macos.social.join.discard = आमंत्रण टाकून द्या
 
 macos.social.join.feedback.needsupdate = आत्ताच तपासले. तुमचे जर्नल अजूनही हे आमंत्रण उघडू शकत नाही.
 
-macos.social.join.feedback.notready = आत्ताच तपासले. तुमचे जर्नल अजून सेट अप किंवा रिस्टोअर होत आहे.
+macos.social.join.feedback.notready = आत्ताच तपासले. तुमचे जर्नल अजूनही सेट अप किंवा रिस्टोअर होत आहे.
 
-macos.social.join.feedback.unreachable = आत्ता तुमच्या जर्नलची तपासणी करता आली नाही. आमंत्रण या डिव्हाइसवर अजूनही सेव्ह केले आहे. थोड्या वेळाने पुन्हा प्रयत्न करा.
+macos.social.join.feedback.unreachable = आत्ता तुमचे जर्नल तपासता आले नाही. आमंत्रण या डिव्हाइसवर अजूनही सेव्ह आहे. थोड्या वेळाने पुन्हा प्रयत्न करा.
 
-macos.social.join.needsupdate.body = या आमंत्रणासाठी शेअरिंगला सपोर्ट असलेली तुमच्या जर्नलची नवीन आवृत्ती आवश्यक आहे. हे आमंत्रण या डिव्हाइसवर सेव्ह केलेले राहते, त्यामुळे तुम्हाला ते पुन्हा पाठवून घ्यावे लागणार नाही. तुमचे जर्नल अपडेट झाल्यावर पुन्हा प्रयत्न करा.
+macos.social.join.needsupdate.body = या आमंत्रणासाठी शेअरिंगला सपोर्ट करणारी तुमच्या जर्नलची नवीन आवृत्ती आवश्यक आहे. हे आमंत्रण या डिव्हाइसवर सेव्ह राहते, त्यामुळे ते पुन्हा पाठवून घ्यावे लागणार नाही. तुमचे जर्नल अपडेट झाल्यावर पुन्हा प्रयत्न करा.
 
 macos.social.join.needsupdate.title = तुमचे जर्नल हे आमंत्रण अजून उघडू शकत नाही
 
-macos.social.join.notready.body = तुमचे जर्नल अजून सेट अप किंवा रिस्टोअर होत आहे. हे आमंत्रण या डिव्हाइसवर सेव्ह केलेले राहते, त्यामुळे तुम्हाला ते पुन्हा पाठवून घ्यावे लागणार नाही. तुमच्या जर्नलमध्ये पूर्ण करा, नंतर पुन्हा प्रयत्न करा.
+macos.social.join.notready.body = तुमचे जर्नल अजून सेट अप किंवा रिस्टोअर होत आहे. हे आमंत्रण या डिव्हाइसवर सेव्ह राहते, त्यामुळे ते पुन्हा पाठवून घ्यावे लागणार नाही. तुमच्या जर्नलमध्ये पूर्ण करा, मग पुन्हा प्रयत्न करा.
 
 macos.social.join.notready.title = तुमचे जर्नल अजून तयार नाही
 
@@ -2217,7 +2217,7 @@ macos.updatescopy.journalunavailablewhileapprestarts = { $name } ॲप री�
 
 macos.updatescopy.later = नंतर
 
-macos.version.journalunknown = जर्नल आवृत्ती अज्ञात
+macos.version.journalunknown = जर्नलची आवृत्ती अज्ञात
 
 macos.version.lastknown = { $version } (शेवटचे ज्ञात)
 

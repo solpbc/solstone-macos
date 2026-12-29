@@ -28,7 +28,7 @@ macos.addmore.journal.loading = जर्नलचे स्रोत लोड 
 
 macos.addmore.journal.notready = जर्नलचे सिंक जोडण्यासाठी "तुमचे जर्नल" मध्ये हा mac कनेक्ट करणे पूर्ण करा.
 
-macos.addmore.journal.opensources = तुमच्या जर्नलमध्ये स्रोत उघडा
+macos.addmore.journal.opensources = तुमच्या जर्नलमधील स्रोत उघडा
 
 macos.addmore.journal.unpaired = ईमेल आणि जर्नलचे इतर सिंक जोडण्यासाठी तुमचे जर्नल कनेक्ट करा.
 
@@ -56,7 +56,7 @@ macos.addmore.needsjournal = जर्नल आवश्यक आहे
 
 macos.addmore.opensinjournal = तुमच्या जर्नलमध्ये उघडते
 
-macos.addmore.other.usedon = { $devices } वर वापरात
+macos.addmore.other.usedon = { $devices } वर वापरले जाते
 
 macos.addmore.search.a11y = स्रोत, ॲप्स किंवा फॉरमॅट शोधा
 
@@ -208,7 +208,7 @@ macos.copy.journalmarkconfirmedline = हे तुमचे जर्नल आ
 
 macos.copy.journalmarkconfirmsubtext = तुमच्या जर्नलच्या नेटवर्क व्ह्यूमध्ये हीच खूण दिसते. ती तंतोतंत जुळली पाहिजे.
 
-macos.copy.journalmarkheld = तुम्ही तुमच्या जर्नलच्या खुणेची पुष्टी करण्याच्या प्रतीक्षेत
+macos.copy.journalmarkheld = तुम्ही तुमच्या जर्नलच्या खुणेची पुष्टी करण्याची प्रतीक्षा आहे
 
 macos.copy.journalmarkheldcaption = तुम्ही पुष्टी करेपर्यंत प्रतीक्षेत असलेले काहीही तुमच्या जर्नलमध्ये जात नाही.
 
@@ -230,7 +230,7 @@ macos.copy.journalwindowerror = तुमचे जर्नल लोड कर
 
 macos.copy.lastpage = शेवटचे पेज: { $relative }
 
-macos.copy.lastseen = शेवटचे दिसले: { $relative }
+macos.copy.lastseen = शेवटचे दिसले { $relative }
 
 macos.copy.limitsdisclosure = डायग्नोस्टिक माहिती क्लिपबोर्डवर कॉपी केली
 
@@ -382,7 +382,7 @@ macos.copy.settingsdiagnosticsshow = डायग्नोस्टिक मा
 
 macos.copy.settingslastdeliverylabel = तुमच्या जर्नलमध्ये शेवटचे जोडले
 
-macos.copy.settingslastdeliverynever = अजून काहीही जोडले नाही
+macos.copy.settingslastdeliverynever = अजून काही जोडलेले नाही
 
 macos.copy.settingslocaljournalfoundexisting = या mac वर आधीपासूनचे जर्नल सापडले
 
@@ -570,7 +570,7 @@ macos.copy.shortcutsectiontitle = कीबोर्ड शॉर्टकट
 
 macos.copy.shortcutset = शॉर्टकट सेट करा
 
-macos.copy.sourcesbrowsercannotstart = ब्राउझर पेज आत्ता सुरू होऊ शकत नाहीत.
+macos.copy.sourcesbrowsercannotstart = आत्ता ब्राउझर पेज सुरू होऊ शकत नाहीत.
 
 macos.copy.sourcesbrowserdeliveryfailed = या mac वर ठेवले आहे, आत्ता तुमच्या जर्नलशी संपर्क होत नाही
 
@@ -719,7 +719,7 @@ macos.desktopshellmodel.notes.plural = { $count ->
    *[other] { $display } नोट्स
 }
 
-macos.desktopshellmodel.nothingyet = अजून काहीही नाही
+macos.desktopshellmodel.nothingyet = अजून काही नाही
 
 macos.desktopshellmodel.notreachingyourjournalrightnow = आत्ता तुमच्या जर्नलशी संपर्क होत नाही
 
@@ -728,7 +728,7 @@ macos.desktopshellmodel.offlinecount = { $count ->
    *[other] ऑफलाइन · { $count } प्रतीक्षेत
 }
 
-macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = तुम्ही अनुमती दिलेल्या साइटवर, solstone एक्सटेंशन पेजवरील मजकूर आणि त्याची ढोबळ मांडणी घेते आणि ते सर्व तुमच्या जर्नलमध्ये जाते.
+macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = तुम्ही अनुमती दिलेल्या साइटवर solstone एक्सटेंशन पेजचा मजकूर आणि त्याची ढोबळ मांडणी घेते आणि ते सर्व तुमच्या जर्नलमध्ये जाते.
 
 macos.desktopshellmodel.opensettings = सेटिंग्ज उघडा
 
@@ -860,7 +860,7 @@ macos.folders.addfolder = फोल्डर जोडा
 
 macos.folders.alreadyadded = { $folder } आधीच जोडलेले आहे.
 
-macos.folders.backfillstatus = जुने दिवस अलीकडच्या दिवसांनंतर प्रोसेस होतात. तुमच्या जर्नलमध्ये स्थिती पेजवर प्रगती पहा.
+macos.folders.backfillstatus = जुने दिवस अलीकडच्या दिवसांनंतर प्रोसेस होतात. तुमच्या जर्नलमधील स्थिती पेजवर प्रगती पहा.
 
 macos.folders.bringin = { $count ->
     [one] 1 आयटम आणा
@@ -876,7 +876,7 @@ macos.folders.cantread = { $count ->
 
 macos.folders.checkingfolder = हे फोल्डर तपासत आहे…
 
-macos.folders.chooseatleastone = आणण्यासाठी किमान एक प्रकार निवडा.
+macos.folders.chooseatleastone = जर्नलमध्ये आणण्यासाठी किमान एक प्रकार निवडा.
 
 macos.folders.choosefolder = फोल्डर निवडा
 
@@ -884,9 +884,9 @@ macos.folders.cloud.confirmbody.icloud = हे चालू केल्या�
 
 macos.folders.cloud.confirmbody.storage = हे चालू केल्यावर, ज्यांचा कंटेंट जर्नलमध्ये येऊ शकतो अशाच फाइल डाउनलोड होतात. जे जुळते ते तुमच्या जर्नलमध्ये जाते आणि तुमचे स्टोरेज ॲप डाउनलोड केलेली कॉपी काढून जागा मोकळी करेपर्यंत ती या mac वर राहते. तुमच्या फाइल क्लाउड स्टोरेजमध्ये जशाच्या तशा राहतात. लो पॉवर मोड किंवा स्लीप सुरू असताना, तसेच मीटर केलेल्या किंवा लो डेटा कनेक्शनवर डाउनलोड प्रतीक्षेत राहतात.
 
-macos.folders.cloud.confirmsize = सुमारे { $size } डाउनलोड होईल.
+macos.folders.cloud.confirmsize = डाउनलोड करण्यासाठी सुमारे { $size }.
 
-macos.folders.cloud.confirmtitle.icloud = iCloud वरून डाउनलोड करायचे का?
+macos.folders.cloud.confirmtitle.icloud = iCloud मधून डाउनलोड करायचे का?
 
 macos.folders.cloud.confirmtitle.storage = क्लाउड स्टोरेजवरून डाउनलोड करायचे का?
 
@@ -952,7 +952,7 @@ macos.folders.cloud.previewon.storage = { $count ->
    *[other] यांपैकी { $count } आधी क्लाउड स्टोरेजवरून डाउनलोड होतात ({ $size })
 }
 
-macos.folders.cloud.toggle.icloud = iCloud वरून डाउनलोड करा
+macos.folders.cloud.toggle.icloud = iCloud मधून डाउनलोड करा
 
 macos.folders.cloud.toggle.storage = क्लाउड स्टोरेजवरून डाउनलोड करा
 
@@ -971,9 +971,9 @@ macos.folders.estdays = { $count ->
    *[other] { $count } दिवस
 }
 
-macos.folders.estgloss = 5 मिनिटांच्या आत बदललेल्या फाइल एकाच भागात येतात. फक्त तपशील येणाऱ्या फाइलसाठी विचार लागत नाहीत.
+macos.folders.estgloss = 5 मिनिटांच्या आत बदललेल्या फाइल एकाच भागात येतात. फक्त तपशील येणाऱ्या फाइलसाठी विचार खर्च होत नाहीत.
 
-macos.folders.estheading = तुमच्या जर्नलमधील अंदाजे काम
+macos.folders.estheading = तुमच्या जर्नलमधील अंदाजित काम
 
 macos.folders.estoffline = तुमचे जर्नल ऑफलाइन असताना जर्नलचा अंदाज उपलब्ध नाही. तरीही तुम्ही पुष्टी करू शकता आणि फाइल या mac वर प्रतीक्षेत राहतील.
 
@@ -993,30 +993,30 @@ macos.folders.estvalues = { $segments } · { $days } · { $thoughts }
 
 macos.folders.facetheading = पैलू (ऐच्छिक)
 
-macos.folders.facethelpactive = या फोल्डरमधील नवीन भाग { $facet } या पैलूमध्ये जातात.
+macos.folders.facethelpactive = या फोल्डरमधील नवीन भाग { $facet } मध्ये जातात.
 
 macos.folders.facethelpnone = या फोल्डरमधील भागांना पैलू जोडण्यासाठी एक पैलू निवडा.
 
-macos.folders.facethelpsetup = या फोल्डरमधील प्रत्येक भाग { $facet } या पैलूमध्ये जातो.
+macos.folders.facethelpsetup = या फोल्डरमधील प्रत्येक भाग { $facet } मध्ये जातो.
 
 macos.folders.facetjournalupdate = पैलू निवडण्यासाठी तुमचे जर्नल अपडेट करा.
 
-macos.folders.facetnone = कोणताही नाही
+macos.folders.facetnone = काहीही नाही
 
 macos.folders.facetoffline = तुमचे जर्नल ऑफलाइन असताना पैलू उपलब्ध नाहीत.
 
 macos.folders.facetunpaired = पैलू निवडण्यासाठी जर्नल कनेक्ट करा.
 
 macos.folders.fallback = { $count ->
-    [one] 1 फाइलचा कंटेंट जोडता आला नाही, त्यामुळे फक्त तिचे तपशील आले.
-   *[other] { $count } फाइलचा कंटेंट जोडता आला नाही, त्यामुळे फक्त त्यांचे तपशील आले.
+    [one] 1 फाइलचा कंटेंट जोडता आला नाही, त्यामुळे फक्त तिचा तपशील आला.
+   *[other] { $count } फाइलचा कंटेंट जोडता आला नाही, त्यामुळे फक्त त्यांचा तपशील आला.
 }
 
-macos.folders.finishsetup = { $folder } सेट अप करणे पूर्ण करा.
+macos.folders.finishsetup = { $folder } चा सेटअप पूर्ण करा.
 
 macos.folders.icloudnote = फक्त iCloud किंवा दुसऱ्या क्लाउड स्टोरेज ॲपमध्ये असलेल्या फाइल, तुम्ही त्या फोल्डरसाठी क्लाउड डाउनलोड चालू केले नाहीत किंवा त्या या mac वर उघडल्या नाहीत, तर तेथेच राहतात.
 
-macos.folders.intro = हे चालू असताना, solstone ॲप तुम्ही निवडलेल्या फोल्डरमधील बदल घेते आणि ते पाच मिनिटांच्या भागांमध्ये तुमच्या जर्नलमध्ये जोडते.
+macos.folders.intro = हे चालू असताना, solstone ॲप तुम्ही निवडलेल्या फोल्डरमधील बदल घेते आणि 5 मिनिटांच्या भागांमध्ये तुमच्या जर्नलमध्ये जोडते.
 
 macos.folders.journalupdate = जर्नल अपडेट होण्याच्या प्रतीक्षेत. बदल या mac वर प्रतीक्षेत राहतात.
 
@@ -1026,7 +1026,7 @@ macos.folders.kind.documents.desc = PDF आणि लांब मजकुर�
 
 macos.folders.kind.notes = नोट्स
 
-macos.folders.kind.notes.desc = Markdown आणि मजकुराच्या नोट्स. तुम्ही संपादित करता तसे बदल येतात.
+macos.folders.kind.notes.desc = Markdown आणि मजकूर नोट्स. तुम्ही बदल करता तसे बदल जर्नलमध्ये येतात.
 
 macos.folders.kind.other = इतर फाइल (फक्त नावे आणि तपशील)
 
@@ -1044,7 +1044,7 @@ macos.folders.kind.transcripts = ट्रान्सक्रिप्ट
 
 macos.folders.kind.transcripts.desc = सबटायटल आणि सेव्ह केलेले ट्रान्सक्रिप्ट.
 
-macos.folders.kindsgoingforward = या प्रकारांमधील बदल यापुढे लागू होतात. तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते.
+macos.folders.kindsgoingforward = या प्रकारांमधील बदल यापुढे लागू होतात. तुमच्या जर्नलमध्ये जे आधीच आहे ते तसेच राहते.
 
 macos.folders.label = फोल्डर
 
@@ -1062,16 +1062,16 @@ macos.folders.needattentionmany = { $count ->
 
 macos.folders.norepeat = तुमच्या जर्नलमध्ये आधीच असलेले आयटम पुन्हा आणले जात नाहीत.
 
-macos.folders.nothinguntilconfirm = तुम्ही पुष्टी करेपर्यंत या फोल्डरमधून काहीही येत नाही.
+macos.folders.nothinguntilconfirm = तुम्ही पुष्टी करेपर्यंत या फोल्डरमधून काहीही जर्नलमध्ये येत नाही.
 
-macos.folders.off = हे फोल्डर बंद आहे. तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते.
+macos.folders.off = हे फोल्डर बंद आहे. तुमच्या जर्नलमध्ये जे आधीच आहे ते तसेच राहते.
 
 macos.folders.oncount = { $count ->
     [one] { $count } चालू
    *[other] { $count } चालू
 }
 
-macos.folders.oneintro = हे चालू असताना, solstone ॲप { $folder } मधील बदल घेते आणि ते पाच मिनिटांच्या भागांमध्ये तुमच्या जर्नलमध्ये जोडते.
+macos.folders.oneintro = हे चालू असताना, { $folder } मधील बदल solstone ॲप घेते आणि 5 मिनिटांच्या भागांमध्ये तुमच्या जर्नलमध्ये जोडते.
 
 macos.folders.openfolder = { $folder } उघडा
 
@@ -1087,13 +1087,13 @@ macos.folders.overlapfact.folder = तुमच्या { $name } फोल्�
 
 macos.folders.overlapfact.obsidian = तुमच्या Obsidian vault शी ({ $name }) ओव्हरलॅप होते.
 
-macos.folders.overlapfact.screenshots = तुमच्या स्क्रीनशॉट फोल्डरशी ({ $name }) ओव्हरलॅप होते.
+macos.folders.overlapfact.screenshots = तुमच्या स्क्रीनशॉट फोल्डर ({ $name }) शी ओव्हरलॅप होते.
 
 macos.folders.overlapheading.folder = हे फोल्डर तुमच्या { $name } फोल्डरशी ओव्हरलॅप होते.
 
 macos.folders.overlapheading.obsidian = हे फोल्डर तुमच्या Obsidian vault शी ({ $name }) ओव्हरलॅप होते.
 
-macos.folders.overlapheading.screenshots = हे फोल्डर तुमच्या स्क्रीनशॉट फोल्डरशी ({ $name }) ओव्हरलॅप होते.
+macos.folders.overlapheading.screenshots = हे फोल्डर तुमच्या स्क्रीनशॉट फोल्डर ({ $name }) शी ओव्हरलॅप होते.
 
 macos.folders.overlapoverride = तरीही हे फोल्डर वापरा
 
@@ -1115,21 +1115,21 @@ macos.folders.photos.chooseinjournal = काय यावे ते निव�
 
 macos.folders.photos.chooseolderinjournal = तुमच्या जर्नलमध्ये जुने फोटो निवडा
 
-macos.folders.photos.exportgeneric = हे फोटो एक्सपोर्ट दिसते. तपशिलांसाठी तुमचे जर्नल उघडा.
+macos.folders.photos.exportgeneric = हे फोटो एक्सपोर्टसारखे दिसते. तपशिलासाठी तुमचे जर्नल उघडा.
 
-macos.folders.photos.exporttakeout = हे Google Takeout एक्सपोर्ट दिसते. तपशिलांसाठी तुमचे जर्नल उघडा.
+macos.folders.photos.exporttakeout = हे Google Takeout एक्सपोर्टसारखे दिसते. तपशिलासाठी तुमचे जर्नल उघडा.
 
-macos.folders.photos.futureonlynote = यापुढे जोडल्या जाणाऱ्या नवीन फोटोंना लागू होते. तुमच्या जर्नलमध्ये निवडण्यासाठी तुम्ही जुने फोटो स्कॅन केले नाहीत, तर ते आहेत तसेच राहतात.
+macos.folders.photos.futureonlynote = यापुढे जोडल्या जाणाऱ्या नवीन फोटोंना लागू होते. तुमच्या जर्नलमध्ये निवडण्यासाठी तुम्ही जुने फोटो स्कॅन केले नाहीत, तर ते जसे आहेत तसेच राहतात.
 
 macos.folders.photos.heading = या फोल्डरमधील फोटो
 
 macos.folders.photos.interpretation = हे कोणत्या प्रकारचे फोल्डर आहे
 
-macos.folders.photos.interpretationnote = वैयक्तिक फोटो संग्रह असेल, तर तुमचे जर्नल या फोल्डरमधील तारीख असलेल्या फोटोंमधून निवडू शकते. मिश्र फोल्डरमधील फोटो वगळले जातात. त्यांना तारीख असेल आणि सोबत सकारात्मक रेटिंग, कॅप्शन किंवा कीवर्ड असतील, किंवा तुम्ही ते तुमच्या जर्नलमध्ये समाविष्ट केले, तरच ते येतात.
+macos.folders.photos.interpretationnote = वैयक्तिक फोटो संग्रह असेल, तर तुमचे जर्नल या फोल्डरमधील तारीख असलेल्या फोटोंमधून निवड करू शकते. मिश्र फोल्डरमधील फोटो वगळले जातात. त्यांना तारीख असून सकारात्मक रेटिंग, कॅप्शन किंवा कीवर्ड असतील, किंवा तुम्ही ते तुमच्या जर्नलमध्ये समाविष्ट केले, तरच ते येतात.
 
 macos.folders.photos.keeporiginals = मूळ फोटो फाइल ठेवा
 
-macos.folders.photos.keeporiginalsnote = डीफॉल्टनुसार निवडलेल्या फोटोंच्या छोट्या कॉपी येतात. हे चालू केल्यावर, यापुढे नव्याने निवडलेल्या फोटोंच्या मूळ फाइल ठेवल्या जातात (सपोर्ट असलेल्या फॉरमॅटमध्ये 64 MB पर्यंत). तुमच्या जर्नलमध्ये आधीच असलेले फोटो आहेत तसेच राहतात.
+macos.folders.photos.keeporiginalsnote = डीफॉल्टनुसार निवडलेल्या फोटोंच्या लहान कॉपी येतात. हे चालू केल्यावर यापुढे नव्याने निवडलेल्या फोटोंच्या मूळ फाइल (सपोर्ट असलेल्या फॉरमॅटमध्ये जास्तीत जास्त 64 MB) ठेवल्या जातात. तुमच्या जर्नलमध्ये आधीच असलेले फोटो जसे आहेत तसेच राहतात.
 
 macos.folders.photos.mixed = मिश्र फोल्डर
 
@@ -1144,8 +1144,8 @@ macos.folders.photos.setupintro = solstone ॲप आधी फोटोंच�
 macos.folders.photos.statuschoose = स्कॅन पूर्ण झाले. संख्या पाहण्यासाठी आणि काय यावे ते निवडण्यासाठी तुमचे जर्नल उघडा.
 
 macos.folders.photos.statuscounts = { $selected ->
-    [one] निवडलेल्या 1 फोटोपैकी { $inJournal } तुमच्या जर्नलमध्ये
-   *[other] निवडलेल्या { $selectedDisplay } फोटोंपैकी { $inJournal } तुमच्या जर्नलमध्ये
+    [one] निवडलेल्या 1 पैकी { $inJournal } फोटो तुमच्या जर्नलमध्ये
+   *[other] निवडलेल्या { $selectedDisplay } पैकी { $inJournal } फोटो तुमच्या जर्नलमध्ये
 }
 
 macos.folders.photos.statusinjournal = { $count ->
@@ -1162,11 +1162,11 @@ macos.folders.photos.statusoriginals = { $count ->
    *[other] { $display } मूळ फाइल निवडल्या
 }
 
-macos.folders.photos.statuspaused = फोटोंची निवड पॉज केली आहे. एकही फोटो येत नाही.
+macos.folders.photos.statuspaused = फोटो निवड पॉज केली आहे. कोणतेही फोटो येत नाहीत.
 
-macos.folders.photos.statusscanning = फोटोंचे तपशील स्कॅन करत आहे… स्कॅन सुरू असताना एकही फोटो येत नाही.
+macos.folders.photos.statusscanning = फोटोचा तपशील स्कॅन होत आहे… स्कॅन सुरू असताना कोणतेही फोटो येत नाहीत.
 
-macos.folders.photos.statusscanpaused = फोटो स्कॅन पॉज केले. तपशील स्कॅन करणे पूर्ण होण्यासाठी solstone ॲप उघडे ठेवा.
+macos.folders.photos.statusscanpaused = फोटो स्कॅन पॉज केले. तपशील स्कॅन पूर्ण करण्यासाठी solstone ॲप उघडे ठेवा.
 
 macos.folders.photos.statusunavailable = { $count ->
     [one] 1 फोटो उपलब्ध नाही
@@ -1174,8 +1174,8 @@ macos.folders.photos.statusunavailable = { $count ->
 }
 
 macos.folders.photos.statusundated = { $count ->
-    [one] 1 फोटोला काढल्याची तारीख नाही. तुमच्या जर्नलमध्ये तपासा.
-   *[other] { $display } फोटोंना काढल्याची तारीख नाही. तुमच्या जर्नलमध्ये तपासा.
+    [one] काढल्याची तारीख नसलेला 1 फोटो. तुमच्या जर्नलमध्ये तपासा.
+   *[other] काढल्याची तारीख नसलेले { $display } फोटो. तुमच्या जर्नलमध्ये तपासा.
 }
 
 macos.folders.photos.statuswaiting = { $count ->
@@ -1183,13 +1183,13 @@ macos.folders.photos.statuswaiting = { $count ->
    *[other] { $display } फोटो या mac वर प्रतीक्षेत
 }
 
-macos.folders.photos.statuswaitingnew = नवीन फोटोंच्या प्रतीक्षेत.
+macos.folders.photos.statuswaitingnew = नवीन फोटोंची प्रतीक्षा आहे.
 
-macos.folders.photos.useselection = तुमच्या जर्नलसोबत फोटो निवडा
+macos.folders.photos.useselection = तुमच्या जर्नलसह फोटो निवडा
 
-macos.folders.photos.useselectionoff = आधीपासूनचे फोटो आहेत तसेच राहतात. हे चालू केल्यावर ते फक्त यापुढे जोडल्या जाणाऱ्या नवीन फोटोंना लागू होते.
+macos.folders.photos.useselectionoff = आधीचे फोटो जसे आहेत तसेच राहतात. हे चालू केल्यावर ते फक्त यापुढे जोडल्या जाणाऱ्या नवीन फोटोंना लागू होते.
 
-macos.folders.photos.useselectionon = solstone ॲप फोटोंचे तपशील वाचते, म्हणजे ॲपने पूर्ण फाइल वाचण्याआधी कोणते फोटो आणायचे ते तुमचे जर्नल निवडू शकते.
+macos.folders.photos.useselectionon = पूर्ण फाइल वाचण्याआधी कोणते फोटो आणायचे हे तुमचे जर्नल निवडू शकेल, म्हणून solstone ॲप फोटोचा तपशील वाचते.
 
 macos.folders.preview = प्रीव्ह्यू
 
@@ -1217,7 +1217,7 @@ macos.folders.previewspan = { $count ->
    *[other] { $count } आयटम · { $start } ते { $end }
 }
 
-macos.folders.previewzero = आधीपासूनचे 0 आयटम निवडले
+macos.folders.previewzero = 0 आधीचे आयटम निवडले
 
 macos.folders.refused = solstone ॲप हे फोल्डर उघडू शकत नाही. दुसरे फोल्डर निवडा.
 
@@ -1225,17 +1225,17 @@ macos.folders.refusedstorage = ते स्टोरेज ॲप solstone ॲ�
 
 macos.folders.remove = फोल्डर काढून टाका
 
-macos.folders.removebody = या फोल्डरमधून आणखी काहीही तुमच्या जर्नलमध्ये जाणार नाही. तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते आणि { $folder } मधील काहीही बदलत नाही.
+macos.folders.removebody = या फोल्डरमधून आणखी काहीही तुमच्या जर्नलमध्ये जाणार नाही. तुमच्या जर्नलमध्ये जे आधीच आहे ते तसेच राहते आणि { $folder } मध्ये काहीही बदलत नाही.
 
 macos.folders.removeheading = solstone ॲपमधून { $folder } काढून टाकायचे का?
 
 macos.folders.repointfailed = त्या फोल्डरवर स्विच करता आले नाही. पुन्हा प्रयत्न करा.
 
-macos.folders.scopenote = आतील फोल्डरही समाविष्ट आहेत. अपूर्ण डाउनलोड पूर्ण होईपर्यंत प्रतीक्षेत राहतात. लपवलेल्या फाइल वगळल्या जातात.
+macos.folders.scopenote = सबफोल्डर समाविष्ट आहेत. अपूर्ण डाउनलोड पूर्ण होईपर्यंत थांबतात; लपवलेल्या फाइल वगळल्या जातात.
 
 macos.folders.software.confirmaction = ती आणा
 
-macos.folders.software.confirmbody = त्यांमधील जे काही तुम्ही निवडलेले प्रकार आणि कालावधी यांच्याशी जुळेल ते तुमच्या जर्नलमध्ये जाईल. त्या हजारो फाइल असू शकतात आणि तुम्ही नंतर हे बंद केले, तरी त्या तेथेच राहतात.
+macos.folders.software.confirmbody = त्यांमधील जे काही तुम्ही निवडलेले प्रकार आणि कालावधी यांच्याशी जुळेल ते तुमच्या जर्नलमध्ये जाईल. त्या हजारो फाइल असू शकतात आणि तुम्ही नंतर हे बंद केले तरी त्या तिथेच राहतात.
 
 macos.folders.software.confirmtitle = सॉफ्टवेअर पॅकेज आणायची का?
 
@@ -1249,11 +1249,11 @@ macos.folders.software.onnote = टूलकिट, कोड लायब्र
 
 macos.folders.software.showall = सर्व { $count } दाखवा
 
-macos.folders.software.staysnote = तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते.
+macos.folders.software.staysnote = तुमच्या जर्नलमध्ये जे आधीच आहे ते तसेच राहते.
 
 macos.folders.software.toggle = सॉफ्टवेअर पॅकेज आणा
 
-macos.folders.stays = तुम्ही फोल्डरमधून फाइल हटवली, पॉज केले किंवा हे बंद केले, तरी तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते.
+macos.folders.stays = तुम्ही फोल्डरमधून फाइल हटवली, पॉज केले किंवा हे बंद केले तरी तुमच्या जर्नलमध्ये जे आधीच आहे ते तसेच राहते.
 
 macos.folders.tileprogresscount = { $count ->
     [one] { $folder } · { $total } पैकी { $count } तुमच्या जर्नलमध्ये
@@ -1284,9 +1284,9 @@ macos.journalimporthost.filetypefilter = फाइलचे प्रकार
 
 macos.journalmarkgeneric.mark = खूण
 
-macos.journalmarkgeneric.not = नाही
+macos.journalmarkgeneric.not = न
 
-macos.journalmarkgeneric.presented = दाखवली
+macos.journalmarkgeneric.presented = दाखवलेली
 
 macos.journalmarkgeneric.unavailable = उपलब्ध नाही
 
@@ -1302,7 +1302,7 @@ macos.list.andpair = { $first } आणि { $last }
 
 macos.list.orpair = { $first } किंवा { $last }
 
-macos.local.accept = तुम्ही पुष्टी केल्यावर, प्रतीक्षेत असलेल्या तुमच्या आठवणी या जर्नलमध्ये जातील.
+macos.local.accept = तुम्ही पुष्टी केल्यावर तुमच्या प्रतीक्षेत असलेल्या आठवणी या जर्नलमध्ये जातील.
 
 macos.local.added = जोडण्याची वेळ: { $time }
 
@@ -1325,25 +1325,25 @@ macos.local.demowhere = कुठे ते दाखवा
 
 macos.local.doorcreate = जर्नल सेट अप करा
 
-macos.local.doorhaveone = माझ्याकडे आधीच आहे
+macos.local.doorhaveone = माझ्याकडे आधीच एक आहे
 
 macos.local.doorhaveonesub = तुमच्या जर्नलमधील पेअरिंग लिंक पेस्ट करा
 
 macos.local.existing = माझ्याकडे आधीच जर्नल आहे
 
-macos.local.find = तुमचे जर्नल ज्या कॉम्प्युटरवर चालते तेथे किंवा त्याच्याशी आधीच पेअर केलेल्या कोणत्याही डिव्हाइसवर त्याचा डॅशबोर्ड उघडा.
+macos.local.find = तुमचे जर्नल ज्या कॉम्प्युटरवर चालते त्यावर किंवा त्याच्याशी आधीच पेअर केलेल्या कोणत्याही डिव्हाइसवर तुमच्या जर्नलचा डॅशबोर्ड उघडा.
 
 macos.local.injournal = तुमच्या जर्नलमध्ये
 
-macos.local.more = फोनवर, आधी "अधिक" निवडा.
+macos.local.more = फोनवर, "अधिक" पासून सुरुवात करा.
 
-macos.local.range = आधी तुमचे जर्नल कनेक्ट करा, म्हणजे किती मागच्या दिवसांपर्यंत जायचे ते एकदाच निवडावे लागेल.
+macos.local.range = आधी तुमचे जर्नल कनेक्ट करा, म्हणजे किती मागच्या दिवसांपर्यंत जायचे ते फक्त एकदाच निवडावे लागेल.
 
-macos.local.replay = ॲनिमेशन पुन्हा दाखवा
+macos.local.replay = ॲनिमेशन पुन्हा प्ले करा
 
-macos.local.save = या डिव्हाइसला तुमची निवड सेव्ह करता आली नाही. पुन्हा प्रयत्न करा.
+macos.local.save = या डिव्हाइसवर तुमची निवड सेव्ह करता आली नाही. पुन्हा प्रयत्न करा.
 
-macos.local.start = चला, लक्षात ठेवायला सुरुवात करूया
+macos.local.start = चला आठवणी ठेवायला सुरुवात करूया
 
 macos.local.steps = नेटवर्क व्ह्यूमध्ये "डिव्हाइस" पर्यंत स्क्रोल करा आणि "डिव्हाइस पेअर करा" निवडा.
 
@@ -1353,7 +1353,7 @@ macos.local.unknown = या mac ला प्रतीक्षेत असल
 
 macos.local.waiting = तुम्ही तुमचे जर्नल कनेक्ट करेपर्यंत तुमच्या आठवणी या डिव्हाइसवर प्रतीक्षेत राहतात.
 
-macos.local.welcome = तुम्ही आताच सुरुवात करू शकता. तुम्ही तुमचे जर्नल कनेक्ट करेपर्यंत तुमच्या आठवणी या डिव्हाइसवर प्रतीक्षेत राहतात.
+macos.local.welcome = तुम्ही आत्ता सुरू करू शकता. तुम्ही तुमचे जर्नल कनेक्ट करेपर्यंत तुमच्या आठवणी या डिव्हाइसवर प्रतीक्षेत राहतात.
 
 macos.localaccess.noreason = कारण दिलेले नाही
 
@@ -1363,7 +1363,7 @@ macos.menu.yourjournalneedsanewlink = तुमच्या जर्नलल�
 
 macos.pairing.alreadypaired = हा mac आधीच पेअर केलेला आहे. तुमचे सध्याचे पेअरिंग बदललेले नाही.
 
-macos.pairing.compare = दोन्ही चित्रे, त्यांचे रंग आणि कोन, तसेच दोन्ही शब्द तुमच्या जर्नलच्या नेटवर्क व्ह्यूमधील खुणेशी ताडून पहा.
+macos.pairing.compare = दोन्ही चित्रे, त्यांचे रंग आणि कोन आणि दोन्ही शब्द तुमच्या जर्नलच्या नेटवर्क व्ह्यूमधील खुणेशी ताडून पहा.
 
 macos.pairing.details = पूर्ण खूण
 
@@ -1371,7 +1371,7 @@ macos.pairing.disconnectfirst = हा mac आधीच पेअर केल�
 
 macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = { $value0 }{ $slot0 }येथे तुमच्या जर्नलशी संपर्क झाला नाही. ते चालू असल्याची खात्री करा, मग पुन्हा प्रयत्न करा.
 
-macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = तुमच्या जर्नलशी संपर्क झाला नाही. ते चालू असल्याची खात्री करा, मग पुन्हा प्रयत्न करा.
+macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = तुमच्या जर्नलशी संपर्क झाला नाही. ते सुरू असल्याची खात्री करा, मग पुन्हा प्रयत्न करा.
 
 macos.pairingcoordinator.localnetworkaccessisoff = solstone ॲपसाठी लोकल नेटवर्कचा ॲक्सेस बंद आहे, त्यामुळे त्याचा तुमच्या जर्नलशी संपर्क झाला नाही. System Settings › Privacy & Security › Local Network मध्ये solstone चालू करा, मग पुन्हा प्रयत्न करा.
 
@@ -1428,7 +1428,7 @@ macos.photos.action.turnoff = फोटो बंद करा
 
 macos.photos.action.turnon = फोटो चालू करा
 
-macos.photos.fact.keepswhatsin = तुम्ही हे पॉज केले किंवा बंद केले, तरी तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते.
+macos.photos.fact.keepswhatsin = तुम्ही हे पॉज केले किंवा बंद केले तरी तुमच्या जर्नलमध्ये जे आधीच आहे ते तसेच राहते.
 
 macos.photos.fact.staysifdeleted = तुमच्या जर्नलमध्ये आधीच असलेला फोटो तुम्ही Photos मधून हटवला, तरी तो तेथेच राहतो.
 
@@ -1458,9 +1458,9 @@ macos.photos.page.scanning.progresscount = { $count ->
 
 macos.photos.page.scanning.starting = तुमची लायब्ररी स्कॅन करत आहे… फक्त तपशील, अजून एकही फोटो आणलेला नाही.
 
-macos.photos.page.steady.all = अद्ययावत आहे. वगळलेल्या फोटोंची संख्या पाहण्यासाठी, पॉज करण्यासाठी किंवा बंद करण्यासाठी तुमचे जर्नल वापरा.
+macos.photos.page.steady.all = अद्ययावत आहे. तुमच्या जर्नलमध्ये वगळलेल्यांची संख्या पहा, पॉज करा किंवा बंद करा.
 
-macos.photos.page.steady.widen = अद्ययावत आहे. कालावधी वाढवण्यासाठी, वगळलेल्या फोटोंची संख्या पाहण्यासाठी, पॉज करण्यासाठी किंवा बंद करण्यासाठी तुमचे जर्नल वापरा.
+macos.photos.page.steady.widen = अद्ययावत आहे. तुमच्या जर्नलमध्ये कालावधी वाढवा, वगळलेल्यांची संख्या पहा, पॉज करा किंवा बंद करा.
 
 macos.photos.page.systemlibrary = तुमच्याकडे एकापेक्षा जास्त फोटो लायब्ररी असतील, तर फक्त तुमची System Photo Library येते.
 
@@ -1468,13 +1468,13 @@ macos.photos.page.whatittakesin = हे चालू असताना, solsto
 
 macos.photos.reason.albumcheck = कोणते फोटो तुम्ही काढले याची पुष्टी तुमच्या जर्नलला करता आली नाही, त्यामुळे तुमचे फोटो सुटू नयेत म्हणून फोटो सिंक थांबले. solstone चे अपडेट आहे का ते तपासा.
 
-macos.photos.reason.checkfailed = solstone ॲपला नवीन फोटो तपासता आले नाहीत. ते पुढच्या तपासणीच्या वेळी पुन्हा प्रयत्न करेल. तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते.
+macos.photos.reason.checkfailed = solstone ॲपला नवीन फोटो आहेत का ते तपासता आले नाही. ॲप पुढच्या तपासणीच्या वेळी पुन्हा प्रयत्न करेल. तुमच्या जर्नलमध्ये जे आधीच आहे ते तसेच राहते.
 
 macos.photos.reason.declined = solstone ॲप तुमचे फोटो वाचू शकत नाही. हे चालू करण्यासाठी System Settings मध्ये solstone चालू करा.
 
 macos.photos.reason.drive = तुमची फोटो लायब्ररी असलेला ड्राइव्ह कनेक्ट केलेला नाही. तो परत कनेक्ट झाल्यावर या mac वरून फोटो पुन्हा येतील.
 
-macos.photos.reason.journaltooold = जर्नल अपडेट होण्याच्या प्रतीक्षेत.
+macos.photos.reason.journaltooold = जर्नल अपडेटच्या प्रतीक्षेत.
 
 macos.photos.reason.offlater = System Settings मध्ये फोटोंचा ॲक्सेस बंद आहे, त्यामुळे या mac वरून नवीन काहीही येत नाही. तुमच्या जर्नलमध्ये आधीच असलेले तसेच राहते.
 
@@ -1498,7 +1498,7 @@ macos.photos.tile.choose = स्कॅन झाले. काय यावे 
 
 macos.photos.tile.drive = तुमची फोटो लायब्ररी असलेल्या ड्राइव्हच्या प्रतीक्षेत.
 
-macos.photos.tile.paused = पॉज केले. एकही फोटो येत नाही.
+macos.photos.tile.paused = पॉज केले. कोणतेही फोटो येत नाहीत.
 
 macos.photos.tile.progresscount = { $count ->
     [one] { $total } पैकी { $done } तपासला
@@ -1507,9 +1507,9 @@ macos.photos.tile.progresscount = { $count ->
 
 macos.photos.tile.restricted = फोटोंच्या ॲक्सेसवर निर्बंध आहे.
 
-macos.photos.tile.scanfailed = तुमची लायब्ररी स्कॅन करणे पूर्ण करता आले नाही.
+macos.photos.tile.scanfailed = तुमच्या लायब्ररीचे स्कॅन पूर्ण करता आले नाही.
 
-macos.photos.tile.scanning = तुमची लायब्ररी स्कॅन करत आहे…
+macos.photos.tile.scanning = तुमची लायब्ररी स्कॅन होत आहे…
 
 macos.photos.tile.steady = Photos मधून
 
@@ -1648,7 +1648,7 @@ macos.settings.mubi = mubi
 
 macos.settings.n1minutesegments = 1 मिनिटाचे भाग
 
-macos.settings.needahandreach = मदत हवी आहे? आमच्याशी संपर्क साधा. आम्हाला मदत करायला आवडेल.
+macos.settings.needahandreach = मदत हवी आहे का? आमच्याशी संपर्क साधा. आम्हाला मदत करायला आनंद होईल.
 
 macos.settings.noappsexcluded = एकही ॲप वगळलेले नाही
 
@@ -1859,7 +1859,7 @@ macos.shared.sa4statetime = { $state } · { $relative }
 
 macos.shared.sa4time = { $detail } · { $relative }
 
-macos.shared.sa5 = येथेही
+macos.shared.sa5 = इतरत्रही आहे
 
 macos.solstonecaptureapp.settings = सेटिंग्ज…
 
@@ -1929,7 +1929,7 @@ macos.terminal.moveoldapp = solstone for tmux यात हलवा
 
 macos.terminal.reason.differentjournal = वेगळे जर्नल
 
-macos.terminal.reason.forbidden = जर्नलने अनुमती दिली नाही
+macos.terminal.reason.forbidden = जर्नलने याची अनुमती दिली नाही
 
 macos.terminal.reason.httpstatus = जर्नलकडून त्रुटी आली
 
@@ -1943,7 +1943,7 @@ macos.terminal.reason.other = पुन्हा प्रयत्न केल
 
 macos.terminal.reason.paireddevicenotfound = जुने पेअरिंग सापडले नाही
 
-macos.terminal.reason.protocolunsupported = जर्नल अपडेट करण्याची गरज आहे
+macos.terminal.reason.protocolunsupported = जर्नलला अपडेट आवश्यक आहे
 
 macos.terminal.reason.replayforbidden = आधीच वापरले
 
@@ -1992,7 +1992,7 @@ macos.ui.couldntopenyour = तुमचे जर्नल ब्राउझर
 
 macos.ui.devicecontrolanddata = Device Control and Data Access
 
-macos.ui.diagnostics = डायग्नोस्टिक माहिती
+macos.ui.diagnostics = डायग्नोस्टिक्स
 
 macos.ui.discarded = टाकून दिले
 
@@ -2139,9 +2139,9 @@ macos.ui.turningthisoffremoves = हे बंद केल्याने त�
 
 macos.ui.turnoff = बंद करा
 
-macos.ui.unknownjournalseenat = { $address } येथे अज्ञात जर्नल आढळले
+macos.ui.unknownjournalseenat = { $address } येथे अज्ञात जर्नल दिसले
 
-macos.ui.unknownjournalseenthrough = रिलेमार्फत अज्ञात जर्नल आढळले
+macos.ui.unknownjournalseenthrough = रिलेमार्फत अज्ञात जर्नल दिसले
 
 macos.ui.vaultsonthismac = या mac वरील vault
 
@@ -2190,13 +2190,13 @@ macos.webtile.bar.more = अधिक पर्याय
 
 macos.webtile.bar.reload = पुन्हा लोड करा
 
-macos.webtile.busy = तुमच्या जर्नलमध्ये खूप टाइल उघड्या आहेत. तुम्ही वापरत नसलेली एक बंद करा किंवा नंतर पुन्हा प्रयत्न करा.
+macos.webtile.busy = तुमच्या जर्नलवर खूप जास्त टाइल उघड्या आहेत. तुम्ही वापरत नसलेली एक टाइल बंद करा किंवा नंतर पुन्हा प्रयत्न करा.
 
 macos.webtile.cantopen = ही टाइल आत्ता उघडता येत नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.
 
-macos.webtile.closed = ही टाइल बंद झाली. ती अजून तेथे असल्यास होमवरून पुन्हा उघडा.
+macos.webtile.closed = ही टाइल बंद झाली. ती अजूनही तेथे असल्यास होमवरून पुन्हा उघडा.
 
-macos.webtile.menu.manage = टाइलमध्ये व्यवस्थापित करा
+macos.webtile.menu.manage = "टाइल" मध्ये व्यवस्थापित करा
 
 macos.webtile.menu.reload = टाइल पुन्हा लोड करा
 
