@@ -180,6 +180,7 @@ struct ScreenRecordingPermissionRepairView: View {
                                 .controlSize(.small)
                             Text(UICopy.SETTINGS_PERMISSIONS_SCREEN_WAITING)
                                 .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                             Spacer()
                         }
                         ViewThatFits(in: .horizontal) {
