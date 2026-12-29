@@ -1001,11 +1001,13 @@ struct MacPhotosLibraryTests {
                 serverURL: { nil },
                 admitSend: { false },
                 capabilityCheck: { nil },
+                pairedJournal: { Self.journalA },
                 onOutcome: { _, _ in },
                 onAttention: {}
             )
         }
         let first = makeOutbox()
+        #expect(await first.awaitSpoolLoaded())
         try await first.stage(PhotosOutboxCopy(
             assetID: "local-42",
             cloudID: "cloud-42",
@@ -1025,10 +1027,11 @@ struct MacPhotosLibraryTests {
         #expect(await first.holds(assetID: "local-42"))
 
         // Plant orphan crash artifacts (tmp-* staging dir + unmatched .jpg) and confirm recovery prunes them.
-        let orphanTmp = dir.appendingPathComponent("tmp-\(UUID().uuidString)", isDirectory: true)
+        let folder = MacPhotosOutbox.folder(for: Self.journalA, in: dir)
+        let orphanTmp = folder.appendingPathComponent("tmp-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: orphanTmp, withIntermediateDirectories: true)
         try Data([0xFF, 0xD8]).write(to: orphanTmp.appendingPathComponent("library_photo.jpg"))
-        let orphanJPG = dir.appendingPathComponent("\(UUID().uuidString).jpg")
+        let orphanJPG = folder.appendingPathComponent("\(UUID().uuidString).jpg")
         try Data([0xFF, 0xD8]).write(to: orphanJPG)
 
         // Fresh instance recovers persisted spool from disk and prunes orphans.
@@ -1915,6 +1918,7 @@ struct MacPhotosLibraryTests {
                 serverURL: { "http://127.0.0.1:18421" },
                 admitSend: { true },
                 capabilityCheck: { [PhotosLibraryWire.macCapability, PhotosOutboxWire.capability] },
+                pairedJournal: { Self.journalA },
                 onOutcome: { assetID, _ in
                     outcomes.withLock { $0.append(assetID) }
                 },
@@ -1922,6 +1926,7 @@ struct MacPhotosLibraryTests {
                     attentionCount.withLock { $0 += 1 }
                 }
             )
+            #expect(await outbox.awaitSpoolLoaded())
 
             try await outbox.stage(PhotosOutboxCopy(
                 assetID: "asset-a",
@@ -1944,6 +1949,7 @@ struct MacPhotosLibraryTests {
 
             // Turn off clears all queued copies while A is mid-upload, then re-enable stages fresh B.
             await outbox.clearQueued()
+            #expect(await outbox.awaitSpoolLoaded())
             try await outbox.stage(PhotosOutboxCopy(
                 assetID: "asset-b",
                 cloudID: nil,
@@ -1991,14 +1997,16 @@ struct MacPhotosLibraryTests {
             transport.dashboardResult = .ok(Self.summary(state: "on", substate: "steady"))
 
             let outbox = MacPhotosOutbox(
-                directory: dir.appendingPathComponent("outbox", isDirectory: true),
+                directory: dir,
                 journal: UploadClient(),
                 serverURL: { nil },
                 admitSend: { false },
                 capabilityCheck: { nil },
+                pairedJournal: { Self.journalA },
                 onOutcome: { _, _ in },
                 onAttention: {}
             )
+            #expect(await outbox.awaitSpoolLoaded())
             try await outbox.stage(PhotosOutboxCopy(
                 assetID: "queued-1",
                 cloudID: nil,
@@ -2615,5 +2623,798 @@ struct MacPhotosLibraryTests {
             try await Task.sleep(for: .milliseconds(10))
         }
         #expect(source.workerTurnCountForTesting > beforeRevoke)
+    }
+
+    // MARK: - Send queue
+
+    private static let journalA = "sha256:" + String(repeating: "a", count: 64)
+    private static let journalB = "sha256:" + String(repeating: "b", count: 64)
+    private static let queueIDs = ["old-1", "old-2", "new-1", "new-2", "new-3"]
+
+    /// Photos over a stub library and journal, and a server that sees every upload. Its state is in
+    /// `state/`, beside the queue's folders, so a test can lock one without the other.
+    @MainActor private final class QueueSource {
+        let media = StubPhotosMedia()
+        let transport = StubPhotosTransport()
+        let paired: OSAllocatedUnfairLock<String?>
+        let outbox: MacPhotosOutbox
+        let engine: PhotosLibraryEngine
+        let source: MacPhotosLibrarySource
+        private let server = MacPhotosLibraryTests.queueServer()
+
+        var sent: [String] { MacPhotosLibraryTests.sent(server) }
+        var sentBodies: [Data?] { server.snapshotRequestBodyData() }
+
+        init(
+            _ dir: URL,
+            journal: String?,
+            capabilities: [String] = [PhotosLibraryWire.macCapability, PhotosOutboxWire.capability],
+            now: @escaping @Sendable () -> Date = { Date() }
+        ) {
+            @MainActor final class EngineBox { weak var engine: PhotosLibraryEngine? }
+            let box = EngineBox()
+            let paired = OSAllocatedUnfairLock<String?>(initialState: journal)
+            let state = dir.appendingPathComponent("state", isDirectory: true)
+            try? FileManager.default.createDirectory(at: state, withIntermediateDirectories: true)
+            let adapter = MacPhotosMediaAdapter(inner: media, stateDirectory: state, tokenValidator: { !$0.isEmpty })
+            media.exportResult = .jpeg(Data([0xFF, 0xD8, 0xFF, 0xD9]))
+            transport.capabilityResult = true
+            transport.dashboardResult = .ok(MacPhotosLibraryTests.summary(state: "on", substate: "steady"))
+            self.paired = paired
+            outbox = MacPhotosOutbox(
+                directory: dir,
+                journal: UploadClient(sessionConfiguration: observerURLProtocolConfiguration(store: server)),
+                serverURL: { "http://127.0.0.1:18421" },
+                admitSend: { true },
+                capabilityCheck: { capabilities },
+                pairedJournal: {
+                    await MainActor.run {
+                        MacPhotosLibrarySource.queueJournal(
+                            engine: box.engine,
+                            pairedJournal: { paired.withLock { $0 } }
+                        )
+                    }
+                },
+                now: now,
+                onOutcome: { _, _ in },
+                onAttention: {}
+            )
+            engine = PhotosLibraryEngine(
+                media: adapter,
+                store: PhotosLibraryStore(fileURL: state.appendingPathComponent("state.json")),
+                transport: transport,
+                deviceKind: "mac",
+                outbox: outbox
+            )
+            source = MacPhotosLibrarySource(
+                engine: engine,
+                media: adapter,
+                outbox: outbox,
+                ownerPaused: { false },
+                paired: { true },
+                syncPaused: { false },
+                runsLoop: false
+            )
+            box.engine = engine
+        }
+
+        func want(_ ids: [String]) {
+            transport.wantedItems = ids.map {
+                PhotosWantedItem(
+                    assetID: $0,
+                    cloudID: nil,
+                    maxEdge: 512,
+                    capturedAt: "2026-12-01T10:00:00Z",
+                    reasonKind: "range"
+                )
+            }
+        }
+    }
+
+    private static func queueServer(beforeReply: (@Sendable () -> Void)? = nil) -> ObserverURLProtocolStore {
+        let server = ObserverURLProtocolStore()
+        server.registerRoute(
+            path: "/app/devices/ingest",
+            method: "POST",
+            statusCode: 200,
+            body: #"{"status":"ok"}"#,
+            beforeReply: beforeReply
+        )
+        return server
+    }
+
+    /// The photos a server was sent, in order.
+    private static func sent(_ server: ObserverURLProtocolStore) -> [String] {
+        server.snapshotRequestBodyData().map { body in
+            queueIDs.first { body?.range(of: Data($0.utf8)) != nil } ?? "unknown"
+        }
+    }
+
+    private static func makeQueue(
+        _ dir: URL,
+        _ server: ObserverURLProtocolStore,
+        journal: @escaping @Sendable () async -> String?
+    ) -> MacPhotosOutbox {
+        MacPhotosOutbox(
+            directory: dir,
+            journal: UploadClient(sessionConfiguration: observerURLProtocolConfiguration(store: server)),
+            serverURL: { "http://127.0.0.1:18421" },
+            admitSend: { true },
+            capabilityCheck: { [PhotosLibraryWire.macCapability, PhotosOutboxWire.capability] },
+            pairedJournal: journal,
+            onOutcome: { _, _ in },
+            onAttention: {}
+        )
+    }
+
+    private static func queueCopy(_ id: String) -> PhotosOutboxCopy {
+        PhotosOutboxCopy(
+            assetID: id,
+            cloudID: nil,
+            jpeg: Data([0xFF, 0xD8, 0xFF, 0xD9]),
+            capturedAt: "2026-12-01T10:00:00Z"
+        )
+    }
+
+    /// Leaves copies waiting for a journal, as an earlier launch would.
+    private static func leaveQueued(_ ids: [String], for journal: String, in dir: URL) async throws {
+        let outbox = makeQueue(dir, queueServer()) { journal }
+        #expect(await outbox.awaitSpoolLoaded())
+        for id in ids { try await outbox.stage(queueCopy(id)) }
+    }
+
+    /// Leaves copies in `outbox`, as an earlier version would: the first waiting, the rest refused.
+    private static func leaveEarlierCopies(_ ids: [String], in dir: URL) throws {
+        let folder = dir.appendingPathComponent("outbox", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        for id in ids {
+            let item = PhotosOutboxWire.itemID(assetID: id).uuidString
+            let refused = id != ids.first
+            let entry = #"{"refusalPaced":\#(refused),"itemID":"\#(item)","assetID":"\#(id)","#
+                + #""nextAttemptAt":820263770.84911,"queuedAt":820263770.84911,"#
+                + #""capturedAt":"2026-12-01T10:00:00Z","attempts":\#(refused ? 1 : 0)}"#
+            try Data(entry.utf8).write(to: folder.appendingPathComponent("\(item).json"))
+            try Data([0xFF, 0xD8, 0x0A, 0xFF, 0xD9]).write(to: folder.appendingPathComponent("\(item).jpg"))
+        }
+    }
+
+    private static func earlierCopies(in dir: URL) throws -> [String: Data] {
+        let folder = dir.appendingPathComponent("outbox", isDirectory: true)
+        var files: [String: Data] = [:]
+        for name in names(in: folder) {
+            files[name] = try Data(contentsOf: folder.appendingPathComponent(name))
+        }
+        return files
+    }
+
+    private static func names(in folder: URL) -> [String] {
+        ((try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []).sorted()
+    }
+
+    @MainActor private static func savePhotosState(
+        _ dir: URL,
+        _ change: (inout PhotosLibraryDocument) -> Void = { _ in }
+    ) {
+        let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state/state.json"))
+        store.document.everEnabled = true
+        store.document.enabled = true
+        store.document.scanComplete = true
+        store.document.lastFullScanAt = Date().addingTimeInterval(-60)
+        change(&store.document)
+        store.save()
+    }
+
+    private static func setMode(_ mode: Int, _ urls: URL...) throws {
+        for url in urls {
+            try FileManager.default.setAttributes([.posixPermissions: mode], ofItemAtPath: url.path)
+        }
+    }
+
+    /// Gives back what a test took away, so everything in a folder can be read and removed.
+    private static func restoreAccess(_ url: URL) {
+        try? FileManager.default.setAttributes([.immutable: false], ofItemAtPath: url.path)
+        try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: url.path)
+        for name in names(in: url) { restoreAccess(url.appendingPathComponent(name)) }
+    }
+
+    private static func removeQueueDir(_ dir: URL) {
+        restoreAccess(dir)
+        try? FileManager.default.removeItem(at: dir)
+    }
+
+    @Test func sendQueueHoldsOnlyThePairedJournalsCopies() async throws {
+        let dir = try Self.makeTempDir("queue-paired")
+        defer { Self.removeQueueDir(dir) }
+        try await Self.leaveQueued(["old-1"], for: Self.journalA, in: dir)
+
+        let paired = OSAllocatedUnfairLock<String?>(initialState: Self.journalB)
+        let server = Self.queueServer()
+        let outbox = Self.makeQueue(dir, server) { paired.withLock { $0 } }
+        #expect(await outbox.awaitSpoolLoaded())
+        #expect(await outbox.depth() == 0)
+        #expect(await outbox.holds(assetID: "old-1") == false)
+        try await outbox.stage(Self.queueCopy("new-1"))
+        await outbox.kick()
+        #expect(Self.sent(server) == ["new-1"])
+
+        // The other journal's copies wait for that journal.
+        paired.withLock { $0 = Self.journalA }
+        #expect(await outbox.awaitSpoolLoaded())
+        #expect(await outbox.depth() == 1)
+        await outbox.kick()
+        #expect(Self.sent(server) == ["new-1", "old-1"])
+    }
+
+    /// The pairing is read before a drain, before each copy, and twice as its upload starts.
+    @Test(arguments: 0...3) func copyIsSentOnlyWhileItsJournalIsPaired(readsBeforeTheChange: Int) async throws {
+        let dir = try Self.makeTempDir("queue-send")
+        defer { Self.removeQueueDir(dir) }
+        try await Self.leaveQueued(["old-1"], for: Self.journalA, in: dir)
+
+        let readsLeft = OSAllocatedUnfairLock<Int?>(initialState: nil)
+        let server = Self.queueServer()
+        let outbox = Self.makeQueue(dir, server) {
+            readsLeft.withLock { left in
+                guard let count = left else { return Self.journalA }
+                left = count - 1
+                return count > 0 ? Self.journalA : Self.journalB
+            }
+        }
+        #expect(await outbox.awaitSpoolLoaded())
+        readsLeft.withLock { $0 = readsBeforeTheChange }
+        await outbox.kick()
+        #expect(Self.sent(server).isEmpty)
+        #expect(await outbox.depth() == 1)
+    }
+
+    @Test func eachCopyInADrainNeedsItsJournalPaired() async throws {
+        let dir = try Self.makeTempDir("queue-between")
+        defer { Self.removeQueueDir(dir) }
+        try await Self.leaveQueued(["old-1", "old-2"], for: Self.journalA, in: dir)
+
+        let paired = OSAllocatedUnfairLock<String?>(initialState: Self.journalA)
+        let server = Self.queueServer(beforeReply: { paired.withLock { $0 = Self.journalB } })
+        let outbox = Self.makeQueue(dir, server) { paired.withLock { $0 } }
+        #expect(await outbox.awaitSpoolLoaded())
+        await outbox.kick()
+        #expect(Self.sent(server).count == 1)
+        #expect(await outbox.depth() == 1)
+    }
+
+    @Test(arguments: [true, false]) func openingAnotherQueueEndsTheDrain(canBeListed: Bool) async throws {
+        let dir = try Self.makeTempDir("queue-replaced")
+        defer { Self.removeQueueDir(dir) }
+        try await Self.leaveQueued(["old-1", "old-2"], for: Self.journalA, in: dir)
+        try await Self.leaveQueued(["old-1"], for: Self.journalB, in: dir)
+        let other = MacPhotosOutbox.folder(for: Self.journalB, in: dir)
+        if !canBeListed { try Self.setMode(0o300, other) }
+
+        let entered = OSAllocatedUnfairLock(initialState: false)
+        let release = DispatchSemaphore(value: 0)
+        let server = Self.queueServer(beforeReply: {
+            let first = entered.withLock { seen in
+                defer { seen = true }
+                return !seen
+            }
+            if first { _ = release.wait(timeout: .now() + 10) }
+        })
+        let paired = OSAllocatedUnfairLock<String?>(initialState: Self.journalA)
+        let outbox = Self.makeQueue(dir, server) { paired.withLock { $0 } }
+        let waiting = OSAllocatedUnfairLock<Int?>(initialState: nil)
+        await outbox.setOnWaitingChanged { count in waiting.withLock { $0 = count } }
+        #expect(await outbox.awaitSpoolLoaded())
+        let drain = Task { await outbox.kick() }
+        for _ in 0..<400 where !entered.withLock({ $0 }) {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        #expect(entered.withLock { $0 })
+
+        paired.withLock { $0 = Self.journalB }
+        #expect(await outbox.awaitSpoolLoaded() == canBeListed)
+        release.signal()
+        await drain.value
+        #expect(server.snapshotRequests().count == 1)
+        #expect(await outbox.depth() == (canBeListed ? 1 : 0))
+        for _ in 0..<400 where waiting.withLock({ $0 }) != (canBeListed ? 1 : 0) {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        #expect(waiting.withLock { $0 } == (canBeListed ? 1 : 0))
+
+        // The other journal's copy of the same photo is still its own.
+        try Self.setMode(0o755, other)
+        #expect(Self.names(in: other).count == 2)
+        #expect(await outbox.awaitSpoolLoaded())
+        await outbox.kick()
+        #expect(server.snapshotRequests().count == 2)
+        #expect(await outbox.depth() == 0)
+    }
+
+    enum QueueFault: CaseIterable, Sendable { case nothing, cannotList, filesLocked }
+
+    @Test(arguments: QueueFault.allCases) func clearedCopiesAreNeverSent(fault: QueueFault) async throws {
+        let dir = try Self.makeTempDir("queue-cleared")
+        defer { Self.removeQueueDir(dir) }
+        try await Self.leaveQueued(["old-1"], for: Self.journalA, in: dir)
+        let folder = MacPhotosOutbox.folder(for: Self.journalA, in: dir)
+
+        let server = Self.queueServer()
+        let outbox = Self.makeQueue(dir, server) { Self.journalA }
+        #expect(await outbox.awaitSpoolLoaded())
+        #expect(await outbox.depth() == 1)
+        switch fault {
+        case .nothing:
+            break
+        case .cannotList:
+            try Self.setMode(0o300, folder, MacPhotosOutbox.queuesFolder(in: dir))
+        case .filesLocked:
+            for name in Self.names(in: folder) {
+                try FileManager.default.setAttributes(
+                    [.immutable: true],
+                    ofItemAtPath: folder.appendingPathComponent(name).path
+                )
+            }
+        }
+        await outbox.clearAll()
+
+        // Not for the same journal, and not after a relaunch.
+        let relaunched = Self.makeQueue(dir, server) { Self.journalA }
+        for queue in [outbox, relaunched] {
+            #expect(await queue.awaitSpoolLoaded())
+            #expect(await queue.depth() == 0)
+            await queue.kick()
+        }
+        #expect(Self.sent(server).isEmpty)
+
+        // What couldn't be deleted is deleted once it can be.
+        #expect(Self.names(in: dir).count == (fault == .nothing ? 1 : 2))
+        Self.restoreAccess(dir)
+        await relaunched.deleteCleared()
+        #expect(Self.names(in: dir) == ["send-queue"])
+    }
+
+    @Test(arguments: [false, true]) @MainActor
+    func sendQueueStaysClosedUntilItsClearIsDone(relaunchedForAnotherJournal: Bool) async throws {
+        let dir = try Self.makeTempDir("queue-owed")
+        defer { Self.removeQueueDir(dir) }
+        Self.savePhotosState(dir)
+        try await Self.leaveQueued(["old-1"], for: Self.journalA, in: dir)
+
+        var photos = QueueSource(dir, journal: Self.journalA)
+        await photos.source.start()
+        #expect(await photos.outbox.depth() == 1)
+        let queues = MacPhotosOutbox.queuesFolder(in: dir)
+        try Self.setMode(0o500, queues, dir)
+        await photos.outbox.clearAll()
+        if relaunchedForAnotherJournal {
+            photos.source.shutdown()
+            photos = QueueSource(dir, journal: Self.journalB)
+            await photos.source.start()
+        }
+        photos.want(["new-1", "new-2", "new-3"])
+        #expect(await photos.outbox.awaitSpoolLoaded() == false)
+        await photos.source.tick()
+        #expect(photos.media.exportCallCount == 0)
+        #expect(photos.sent.isEmpty)
+
+        try Self.setMode(0o755, dir, queues)
+        await photos.source.tick()
+        #expect(photos.sent == ["new-1", "new-2", "new-3"])
+        #expect(await photos.outbox.depth() == 0)
+        photos.source.shutdown()
+    }
+
+    @Test(arguments: [true, false]) @MainActor
+    func sendQueueThatCannotOpenIsTriedAgain(folderExists: Bool) async throws {
+        let dir = try Self.makeTempDir("queue-retry")
+        defer { Self.removeQueueDir(dir) }
+        Self.savePhotosState(dir)
+        let locked: URL
+        if folderExists {
+            try await Self.leaveQueued(["old-1"], for: Self.journalA, in: dir)
+            locked = MacPhotosOutbox.folder(for: Self.journalA, in: dir)
+            try Self.setMode(0o300, locked)
+        } else {
+            locked = MacPhotosOutbox.queuesFolder(in: dir)
+            try FileManager.default.createDirectory(at: locked, withIntermediateDirectories: true)
+            try Self.setMode(0o500, locked)
+        }
+
+        let photos = QueueSource(dir, journal: Self.journalA)
+        await photos.source.start()
+        photos.want(["new-1", "new-2", "new-3"])
+        #expect(await photos.outbox.awaitSpoolLoaded() == false)
+        await photos.source.tick()
+        #expect(photos.media.exportCallCount == 0)
+        #expect(photos.sent.isEmpty)
+
+        try Self.setMode(0o755, locked)
+        await photos.source.tick()
+        #expect(photos.sent == (folderExists ? ["old-1"] : []) + ["new-1", "new-2", "new-3"])
+        photos.source.shutdown()
+    }
+
+    @Test @MainActor func pausedPhotosSendsWhatIsQueuedOnceThePairingReads() async throws {
+        let dir = try Self.makeTempDir("queue-paused")
+        defer { Self.removeQueueDir(dir) }
+        Self.savePhotosState(dir) { $0.paused = true }
+        try await Self.leaveQueued(["old-1"], for: Self.journalA, in: dir)
+
+        let photos = QueueSource(dir, journal: nil)
+        photos.transport.dashboardResult = .ok(Self.summary(state: "paused"))
+        await photos.source.start()
+        await photos.source.tick()
+        #expect(photos.sent.isEmpty)
+        #expect(Self.names(in: MacPhotosOutbox.folder(for: Self.journalA, in: dir)).count == 2)
+
+        photos.paired.withLock { $0 = Self.journalA }
+        await photos.source.tick()
+        #expect(photos.sent == ["old-1"])
+        photos.source.shutdown()
+    }
+
+    @Test(arguments: [false, true]) @MainActor
+    func firstPassAfterANewPairingQueuesAndSends(copiesWereQueued: Bool) async throws {
+        let dir = try Self.makeTempDir("queue-new-pairing")
+        defer { Self.removeQueueDir(dir) }
+        if copiesWereQueued {
+            Self.savePhotosState(dir)
+            try await Self.leaveQueued(["old-1"], for: Self.journalA, in: dir)
+        }
+
+        let photos = QueueSource(dir, journal: Self.journalA)
+        await photos.source.start()
+        #expect(await photos.outbox.depth() == (copiesWereQueued ? 1 : 0))
+        photos.paired.withLock { $0 = Self.journalB }
+        await photos.source.restartFirstSetup()
+        photos.want(["new-1"])
+        await photos.source.turnOnOrScan()
+        await photos.source.tick()
+        #expect(photos.sent == ["new-1"])
+        photos.source.shutdown()
+    }
+
+    @Test @MainActor func turningPhotosOffAndOnQueuesAfresh() async throws {
+        let dir = try Self.makeTempDir("queue-off-on")
+        defer { Self.removeQueueDir(dir) }
+        Self.savePhotosState(dir)
+        try await Self.leaveQueued(["old-1"], for: Self.journalA, in: dir)
+
+        let photos = QueueSource(dir, journal: Self.journalA)
+        await photos.source.start()
+        #expect(await photos.outbox.depth() == 1)
+        await photos.source.turnOff()
+        #expect(await photos.outbox.depth() == 0)
+
+        photos.transport.dashboardResult = .ok(Self.summary(state: "on", substate: "steady"))
+        photos.want(["new-1"])
+        await photos.source.turnOnOrScan()
+        await photos.source.tick()
+        #expect(photos.sent == ["new-1"])
+        photos.source.shutdown()
+    }
+
+    /// The queue is cleared while the copy waits for the pairing to be read.
+    @Test(arguments: [false, true]) func copyIsDroppedWhenItsQueueWasCleared(reopened: Bool) async throws {
+        let dir = try Self.makeTempDir("queue-late-copy")
+        defer { Self.removeQueueDir(dir) }
+
+        let clearing = OSAllocatedUnfairLock<MacPhotosOutbox?>(initialState: nil)
+        let outbox = Self.makeQueue(dir, Self.queueServer()) {
+            let pending = clearing.withLock { pending in
+                defer { pending = nil }
+                return pending
+            }
+            if let pending {
+                await pending.clearAll()
+                if reopened { _ = await pending.awaitSpoolLoaded() }
+            }
+            return Self.journalA
+        }
+        #expect(await outbox.awaitSpoolLoaded())
+        clearing.withLock { $0 = outbox }
+        try await outbox.stage(Self.queueCopy("new-1"))
+        #expect(await outbox.depth() == 0)
+        #expect(Self.names(in: dir) == (reopened ? ["send-queue"] : []))
+        #expect(Self.names(in: MacPhotosOutbox.folder(for: Self.journalA, in: dir)).isEmpty)
+    }
+
+    @Test func copyIsDroppedWhenAnotherJournalIsPaired() async throws {
+        let dir = try Self.makeTempDir("queue-other-copy")
+        defer { Self.removeQueueDir(dir) }
+
+        let paired = OSAllocatedUnfairLock<String?>(initialState: Self.journalA)
+        let outbox = Self.makeQueue(dir, Self.queueServer()) { paired.withLock { $0 } }
+        #expect(await outbox.awaitSpoolLoaded())
+        paired.withLock { $0 = Self.journalB }
+        try await outbox.stage(Self.queueCopy("new-1"))
+        #expect(await outbox.depth() == 0)
+        #expect(Self.names(in: MacPhotosOutbox.folder(for: Self.journalA, in: dir)).isEmpty)
+    }
+
+    @Test @MainActor func exportFinishedAfterAClearIsNotQueued() async throws {
+        let dir = try Self.makeTempDir("queue-late-export")
+        defer { Self.removeQueueDir(dir) }
+        Self.savePhotosState(dir)
+
+        let photos = QueueSource(dir, journal: Self.journalA)
+        await photos.source.start()
+        let entered = OSAllocatedUnfairLock(initialState: false)
+        let release = DispatchSemaphore(value: 0)
+        photos.media.exportHandler = { _, _ in
+            entered.withLock { $0 = true }
+            _ = release.wait(timeout: .now() + 10)
+            return .jpeg(Data([0xFF, 0xD8, 0xFF, 0xD9]))
+        }
+        photos.want(["new-1"])
+        photos.engine.setForegroundActive(true)
+        let pass = Task { await photos.engine.pollAndDeliverWantedCopies() }
+        for _ in 0..<400 where !entered.withLock({ $0 }) {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        #expect(entered.withLock { $0 })
+        await photos.outbox.clearAll()
+        release.signal()
+        _ = await pass.value
+        #expect(await photos.outbox.depth() == 0)
+        await photos.outbox.kick()
+        #expect(photos.sent.isEmpty)
+        #expect(Self.names(in: dir) == ["state"])
+        photos.source.shutdown()
+    }
+
+    /// The pairing changes while a photo the earlier journal asked for is still being exported.
+    @Test @MainActor func aPassKeepsTheQueueItOpened() async throws {
+        let dir = try Self.makeTempDir("queue-tick-during-export")
+        defer { Self.removeQueueDir(dir) }
+        Self.savePhotosState(dir)
+
+        let photos = QueueSource(dir, journal: Self.journalA)
+        await photos.source.start()
+        let entered = OSAllocatedUnfairLock(initialState: false)
+        let release = DispatchSemaphore(value: 0)
+        photos.media.exportHandler = { _, _ in
+            entered.withLock { $0 = true }
+            _ = release.wait(timeout: .now() + 10)
+            return .jpeg(Data([0xFF, 0xD8, 0xFF, 0xD9]))
+        }
+        photos.want(["new-1"])
+        photos.engine.setForegroundActive(true)
+        let pass = Task { await photos.engine.pollAndDeliverWantedCopies() }
+        for _ in 0..<400 where !entered.withLock({ $0 }) {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        #expect(entered.withLock { $0 })
+
+        photos.want([])
+        photos.paired.withLock { $0 = Self.journalB }
+        let turn = Task { await photos.source.tick() }
+        // Long enough for the tick to reach the queue. The other journal's folder shows it opened one.
+        let other = MacPhotosOutbox.folder(for: Self.journalB, in: dir)
+        for _ in 0..<100 where !FileManager.default.fileExists(atPath: other.path) {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        release.signal()
+        _ = await pass.value
+        await turn.value
+        await photos.outbox.kick()
+        #expect(photos.sent.isEmpty)
+        #expect(await photos.outbox.holds(assetID: "new-1") == false)
+        #expect(Self.names(in: other).isEmpty)
+        photos.source.shutdown()
+    }
+
+    /// The app shuts its sources down for an update that then fails, and starts them again, while a
+    /// photo is still being exported.
+    @Test(arguments: [false, true])
+    @MainActor func aFailedUpdateKeepsEachJournalsCopies(pairedWithAnother: Bool) async throws {
+        let dir = try Self.makeTempDir("queue-failed-update")
+        defer { Self.removeQueueDir(dir) }
+        Self.savePhotosState(dir)
+        try Self.leaveEarlierCopies(["old-1", "old-2"], in: dir)
+        try await Self.leaveQueued(["new-1"], for: Self.journalA, in: dir)
+        let before = try Self.earlierCopies(in: dir)
+        #expect(before.count == 4)
+
+        let photos = QueueSource(dir, journal: Self.journalA)
+        await photos.source.start()
+        let entered = OSAllocatedUnfairLock(initialState: false)
+        let release = DispatchSemaphore(value: 0)
+        photos.media.exportHandler = { _, _ in
+            entered.withLock { $0 = true }
+            _ = release.wait(timeout: .now() + 10)
+            return .jpeg(Data([0xFF, 0xD8, 0xFF, 0xD9]))
+        }
+        photos.want(["new-2"])
+        photos.engine.setForegroundActive(true)
+        let pass = Task { await photos.engine.pollAndDeliverWantedCopies() }
+        for _ in 0..<400 where !entered.withLock({ $0 }) {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        #expect(entered.withLock { $0 })
+
+        let app = AppState.forSnapshot()
+        app.terminationDrainer = RecoveryDrainer()
+        app.photosSource = photos.source
+        await app.appQuitCoordinator.prepareForUpdaterInstall()
+        if pairedWithAnother { photos.paired.withLock { $0 = Self.journalB } }
+        await app.recoverAfterFailedUpdaterInstall()
+        release.signal()
+        _ = await pass.value
+        #expect(photos.sent.isEmpty)
+        #expect(await photos.outbox.holds(assetID: "new-2") == false)
+
+        photos.want([])
+        await photos.source.tick()
+        #expect(photos.sent == (pairedWithAnother ? [] : ["new-1"]))
+        #expect(await photos.outbox.depth() == 0)
+        #expect(try Self.earlierCopies(in: dir) == before)
+
+        // The other journal's copy still waits for that journal.
+        photos.paired.withLock { $0 = Self.journalA }
+        #expect(await photos.outbox.awaitSpoolLoaded())
+        #expect(await photos.outbox.holds(assetID: "new-1") == pairedWithAnother)
+        photos.source.shutdown()
+    }
+
+    @Test func queueWhoseFolderWasRemovedStillTakesCopies() async throws {
+        let dir = try Self.makeTempDir("queue-folder-removed")
+        defer { Self.removeQueueDir(dir) }
+        let server = Self.queueServer()
+        let outbox = Self.makeQueue(dir, server) { Self.journalA }
+        #expect(await outbox.awaitSpoolLoaded())
+        try FileManager.default.removeItem(at: MacPhotosOutbox.queuesFolder(in: dir))
+        try await outbox.stage(Self.queueCopy("new-1"))
+        #expect(await outbox.depth() == 1)
+        await outbox.kick()
+        #expect(Self.sent(server) == ["new-1"])
+    }
+
+    /// Off is saved while the queue is still busy, so a stop at that point finds it saved.
+    @Test @MainActor func turnOffIsSavedBeforeAnythingIsRemoved() async throws {
+        let dir = try Self.makeTempDir("queue-off-first")
+        defer { Self.removeQueueDir(dir) }
+        Self.savePhotosState(dir)
+        try Self.leaveEarlierCopies(["old-2"], in: dir)
+
+        enum Hold { case none, next, held }
+        let hold = OSAllocatedUnfairLock(initialState: Hold.none)
+        let release = DispatchSemaphore(value: 0)
+        let photos = QueueSource(dir, journal: Self.journalA, now: {
+            let holds = hold.withLock { state in
+                guard state == .next else { return false }
+                state = .held
+                return true
+            }
+            if holds { _ = release.wait(timeout: .now() + 10) }
+            return Date()
+        })
+        await photos.source.start()
+        hold.withLock { $0 = .next }
+        let clearing = Task { await photos.outbox.clearQueued() }
+        for _ in 0..<400 where hold.withLock({ $0 != .held }) {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        #expect(hold.withLock { $0 == .held })
+
+        let turnOff = Task { await photos.source.turnOff() }
+        let state = dir.appendingPathComponent("state/state.json")
+        for _ in 0..<400 where PhotosLibraryStore(fileURL: state).document.enabled {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        let saved = PhotosLibraryStore(fileURL: state).document
+        #expect(!saved.enabled)
+        #expect(saved.pendingJournalTurnOff)
+        #expect(try Self.earlierCopies(in: dir).count == 2)
+
+        release.signal()
+        await clearing.value
+        await turnOff.value
+        #expect(try Self.earlierCopies(in: dir).isEmpty)
+        photos.source.shutdown()
+    }
+
+    @Test @MainActor func earlierVersionsCopiesStayOutOfTheQueue() async throws {
+        let dir = try Self.makeTempDir("queue-earlier")
+        defer { Self.removeQueueDir(dir) }
+        Self.savePhotosState(dir)
+        try Self.leaveEarlierCopies(["old-1", "old-2"], in: dir)
+        try await Self.leaveQueued(["new-1"], for: Self.journalA, in: dir)
+        let before = try Self.earlierCopies(in: dir)
+        #expect(before.count == 4)
+
+        let photos = QueueSource(dir, journal: Self.journalA)
+        await photos.source.start()
+        #expect(await photos.outbox.depth() == 1)
+        #expect(await photos.outbox.holds(assetID: "old-1") == false)
+
+        // The journal asks for one of the same photos: it gets a fresh copy.
+        let fresh = Data([0xFF, 0xD8, 0x0B, 0x0B, 0xFF, 0xD9])
+        photos.media.exportResult = .jpeg(fresh)
+        photos.want(["old-1"])
+        await photos.source.tick()
+        #expect(photos.sent == ["new-1", "old-1"])
+        let body = try #require(photos.sentBodies.last ?? nil)
+        #expect(body.range(of: fresh) != nil)
+        #expect(await photos.outbox.depth() == 0)
+        #expect(try Self.earlierCopies(in: dir) == before)
+        photos.source.shutdown()
+    }
+
+    enum SavedPhotosState: CaseIterable, Sendable { case on, off, turningOff, unreadable }
+
+    /// A saved Off is finished at launch. State that can't be read decides nothing.
+    @Test(arguments: SavedPhotosState.allCases) @MainActor
+    func launchFollowsTheSavedState(saved: SavedPhotosState) async throws {
+        let dir = try Self.makeTempDir("queue-launch")
+        defer { Self.removeQueueDir(dir) }
+        Self.savePhotosState(dir) { state in
+            guard saved == .off || saved == .turningOff else { return }
+            state.enabled = false
+            state.scanComplete = false
+            state.pendingJournalTurnOff = saved == .turningOff
+        }
+        if saved == .unreadable {
+            try Data("not json".utf8).write(to: dir.appendingPathComponent("state/state.json"))
+        }
+        try Self.leaveEarlierCopies(["old-2"], in: dir)
+        try await Self.leaveQueued(["old-1"], for: Self.journalA, in: dir)
+        let cleared = dir.appendingPathComponent("cleared-1", isDirectory: true)
+        try FileManager.default.createDirectory(at: cleared, withIntermediateDirectories: true)
+
+        let photos = QueueSource(dir, journal: Self.journalA)
+        if saved != .on { photos.transport.dashboardResult = .ok(Self.summary(state: "off", substate: "off")) }
+        await photos.source.start()
+        #expect(!FileManager.default.fileExists(atPath: cleared.path))
+        let queues = MacPhotosOutbox.queuesFolder(in: dir)
+        let queueIsKept = saved == .on || saved == .unreadable
+        #expect(FileManager.default.fileExists(atPath: queues.path) == queueIsKept)
+        #expect(try Self.earlierCopies(in: dir).count == (saved == .turningOff ? 0 : 2))
+        await photos.source.tick()
+        #expect(photos.sent == (saved == .on ? ["old-1"] : []))
+        photos.source.shutdown()
+    }
+
+    enum PhotosOff: CaseIterable, Sendable { case confirmedHere, confirmedWithUnreadableState, reportedByTheJournal }
+
+    @Test(arguments: PhotosOff.allCases) @MainActor
+    func onlyAConfirmedTurnOffDiscardsEarlierCopies(off: PhotosOff) async throws {
+        let dir = try Self.makeTempDir("queue-turn-off")
+        defer { Self.removeQueueDir(dir) }
+        Self.savePhotosState(dir)
+        if off == .confirmedWithUnreadableState {
+            try Data("not json".utf8).write(to: dir.appendingPathComponent("state/state.json"))
+        }
+        try Self.leaveEarlierCopies(["old-2"], in: dir)
+        try await Self.leaveQueued(["old-1"], for: Self.journalA, in: dir)
+
+        let photos = QueueSource(dir, journal: Self.journalA)
+        await photos.source.start()
+        if off == .reportedByTheJournal {
+            // Its queued copy isn't sent before the report: the pairing reads as absent until then.
+            photos.paired.withLock { $0 = nil }
+            photos.transport.dashboardResult = .ok(Self.summary(state: "off", substate: "off"))
+            await photos.source.tick()
+        } else {
+            await photos.source.turnOff()
+        }
+        #expect(!photos.engine.document.enabled)
+        #expect(photos.sent.isEmpty)
+        #expect(!FileManager.default.fileExists(atPath: MacPhotosOutbox.queuesFolder(in: dir).path))
+        #expect(try Self.earlierCopies(in: dir).count == (off == .reportedByTheJournal ? 2 : 0))
+        photos.source.shutdown()
+    }
+
+    @Test @MainActor func journalWithoutTheIngestRouteStillGetsCopies() async throws {
+        let dir = try Self.makeTempDir("queue-copy-route")
+        defer { Self.removeQueueDir(dir) }
+        Self.savePhotosState(dir)
+
+        let photos = QueueSource(dir, journal: Self.journalA, capabilities: [PhotosLibraryWire.macCapability])
+        await photos.source.start()
+        photos.want(["new-1"])
+        await photos.source.tick()
+        #expect(photos.transport.postedStatuses.map(\.assetID) == ["new-1"])
+        #expect(photos.sent.isEmpty)
+        photos.source.shutdown()
     }
 }

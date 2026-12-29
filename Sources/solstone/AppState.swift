@@ -4754,6 +4754,7 @@ public final class AppState {
             resolver: ingestBaseURLResolver,
             ownerPaused: { [weak self] in self?.pauseManager.isPaused ?? false },
             paired: { [weak self] in self?.deckHasJournal ?? false },
+            pairedJournal: { [weak self] in self?.tunnelLifecycleOwner.cachedJournalMarkIdentity },
             syncPaused: { [weak self] in self?.config.syncPaused ?? true },
             sourceTotals: sourceTotals ?? openSourceTotals(appSupport: appSupport),
             reportDelivery: { [weak self] in

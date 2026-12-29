@@ -1366,8 +1366,10 @@ struct SyncStatusUnificationTests {
             nextAttemptAt: Date(timeIntervalSince1970: 1_765_630_000),
             refusalPaced: false
         )
-        try JSONEncoder().encode(entry).write(to: dir.appendingPathComponent("\(id.uuidString).json"))
-        try Data([0xFF, 0xD8, 0xFF, 0xD9]).write(to: dir.appendingPathComponent("\(id.uuidString).jpg"))
+        let folder = MacPhotosOutbox.folder(for: "journal-a", in: dir)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try JSONEncoder().encode(entry).write(to: folder.appendingPathComponent("\(id.uuidString).json"))
+        try Data([0xFF, 0xD8, 0xFF, 0xD9]).write(to: folder.appendingPathComponent("\(id.uuidString).jpg"))
 
         let outbox = MacPhotosOutbox(
             directory: dir,
@@ -1375,6 +1377,7 @@ struct SyncStatusUnificationTests {
             serverURL: { nil },
             admitSend: { false },
             capabilityCheck: { nil },
+            pairedJournal: { "journal-a" },
             onOutcome: { _, _ in },
             onAttention: {}
         )

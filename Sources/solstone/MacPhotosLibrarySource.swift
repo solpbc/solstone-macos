@@ -650,6 +650,10 @@ final class MacPhotosMediaAdapter: PhotosLibraryMediaAccess, Sendable {
 /// Durable on-disk Protocol v3 outbox for Mac Photo Library preview JPEGs.
 /// Shares `AppState.folderSourceClient` (`uploadConnectionsPerHost = 2`), preserves staged copies
 /// across app restarts/upgrades, and emits advisory `sender_original_sha256` when already local.
+///
+/// Each journal's copies wait in their own folder, `send-queue/<folder name>`, and only the paired
+/// journal's folder is ever read. Clearing moves `send-queue` aside before deleting it. `outbox`,
+/// the folder earlier versions used, is never read.
 actor MacPhotosOutbox: PhotosOutbox {
     struct QueuedEntry: Codable, Equatable, Sendable {
         let itemID: UUID
@@ -663,18 +667,30 @@ actor MacPhotosOutbox: PhotosOutbox {
         var refusalPaced: Bool
     }
 
+    /// The open queue: whose copies it holds, and where.
+    private struct Queue {
+        let journal: String
+        let folder: URL
+    }
+
+    private static let clearedPrefix = "cleared-"
+
     private let directory: URL
     private let journal: UploadClient
     private let serverURL: @Sendable () async -> String?
     private let admitSend: @Sendable () async -> Bool
     private let capabilityCheck: @Sendable () async -> [String]?
+    /// The journal whose copies may be queued and sent now, if any.
+    private let pairedJournal: @Sendable () async -> String?
     private let now: @Sendable () -> Date
     private let onOutcome: @MainActor @Sendable (String, PhotosOutboxDeliveryOutcome) -> Void
     private let onAttention: @MainActor @Sendable () -> Void
     private var onWaitingChanged: (@MainActor @Sendable (Int) -> Void)?
 
     private var entries: [UUID: QueuedEntry] = [:]
-    private var loaded = false
+    private var queue: Queue?
+    /// A clear that couldn't move the queue aside yet. While the app runs, nothing is opened until it has.
+    private var clearOwed = false
     private var cachedCapability: PhotosIngestCapability = .unknown
     private var settledCount = 0
     private var inFlightCount = 0
@@ -692,6 +708,7 @@ actor MacPhotosOutbox: PhotosOutbox {
         serverURL: @escaping @Sendable () async -> String?,
         admitSend: @escaping @Sendable () async -> Bool,
         capabilityCheck: @escaping @Sendable () async -> [String]?,
+        pairedJournal: @escaping @Sendable () async -> String?,
         now: @escaping @Sendable () -> Date = Date.init,
         onOutcome: @escaping @MainActor @Sendable (String, PhotosOutboxDeliveryOutcome) -> Void,
         onAttention: @escaping @MainActor @Sendable () -> Void,
@@ -702,6 +719,7 @@ actor MacPhotosOutbox: PhotosOutbox {
         self.serverURL = serverURL
         self.admitSend = admitSend
         self.capabilityCheck = capabilityCheck
+        self.pairedJournal = pairedJournal
         self.now = now
         self.onOutcome = onOutcome
         self.onAttention = onAttention
@@ -710,7 +728,7 @@ actor MacPhotosOutbox: PhotosOutbox {
 
     func setOnWaitingChanged(_ handler: (@MainActor @Sendable (Int) -> Void)?) {
         self.onWaitingChanged = handler
-        if loaded {
+        if queue != nil {
             notifyWaitingChanged()
         }
     }
@@ -721,13 +739,32 @@ actor MacPhotosOutbox: PhotosOutbox {
         Task { @MainActor in onWaitingChanged(count) }
     }
 
-    func loadFromDisk() {
-        guard !loaded else { return }
-        loaded = true
-        guard let urls = try? FileManager.default.contentsOfDirectory(
-            at: directory,
-            includingPropertiesForKeys: nil
-        ) else { return }
+    static func queuesFolder(in directory: URL) -> URL {
+        directory.appendingPathComponent("send-queue", isDirectory: true)
+    }
+
+    /// A journal's own folder. The name is a digest, so any journal name makes a plain file name.
+    static func folder(for journal: String, in directory: URL) -> URL {
+        queuesFolder(in: directory)
+            .appendingPathComponent(SHA256Digest.hex(Data(journal.utf8)), isDirectory: true)
+    }
+
+    /// Opens `journal`'s queue in place of any other. False leaves none open, to be tried again.
+    private func open(_ journal: String) -> Bool {
+        if queue?.journal == journal { return true }
+        closeQueue()
+        defer { notifyWaitingChanged() }
+        let folder = Self.folder(for: journal, in: directory)
+        let urls: [URL]
+        do {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            urls = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+        } catch {
+            let cause = error as NSError
+            Logger.upload.error("photos send queue could not be opened: \(cause.domain, privacy: .public) \(cause.code, privacy: .public)")
+            return false
+        }
+        queue = Queue(journal: journal, folder: folder)
         let decoder = JSONDecoder()
         for url in urls where url.lastPathComponent.hasPrefix("tmp-") {
             try? FileManager.default.removeItem(at: url)
@@ -735,7 +772,7 @@ actor MacPhotosOutbox: PhotosOutbox {
         for url in urls where url.pathExtension == "json" {
             guard let data = try? Data(contentsOf: url),
                   let entry = try? decoder.decode(QueuedEntry.self, from: data),
-                  FileManager.default.fileExists(atPath: jpegURL(for: entry.itemID).path)
+                  FileManager.default.fileExists(atPath: jpegURL(for: entry.itemID, in: folder).path)
             else {
                 try? FileManager.default.removeItem(at: url)
                 continue
@@ -749,50 +786,87 @@ actor MacPhotosOutbox: PhotosOutbox {
                 continue
             }
         }
-        notifyWaitingChanged()
+        return true
     }
 
-    func clearAll() {
+    /// Forgets the open queue and ends a drain still running for it. Its files stay.
+    private func closeQueue() {
         clearGeneration &+= 1
+        queue = nil
         entries.removeAll()
         cachedCapability = .unknown
         endpointHeld = false
         lastUpdatedAt = now()
-        if let urls = try? FileManager.default.contentsOfDirectory(
+    }
+
+    func clearAll() {
+        closeQueue()
+        clearOwed = !discard(Self.queuesFolder(in: directory))
+        notifyWaitingChanged()
+    }
+
+    /// Moves a folder aside, where nothing reads it, then deletes it. A missing folder counts as moved.
+    private func discard(_ folder: URL) -> Bool {
+        let aside = directory.appendingPathComponent("\(Self.clearedPrefix)\(UUID().uuidString)", isDirectory: true)
+        guard rename(folder.path, aside.path) == 0 else {
+            let code = errno
+            if code == ENOENT { return true }
+            Logger.upload.error("photos copies could not be cleared: errno \(code, privacy: .public)")
+            return false
+        }
+        try? FileManager.default.removeItem(at: aside)
+        return true
+    }
+
+    /// Deletes folders an earlier clear moved aside and couldn't delete.
+    func deleteCleared() {
+        guard let urls = try? FileManager.default.contentsOfDirectory(
             at: directory,
             includingPropertiesForKeys: nil
-        ) {
-            for url in urls {
-                try? FileManager.default.removeItem(at: url)
-            }
+        ) else { return }
+        for url in urls where url.lastPathComponent.hasPrefix(Self.clearedPrefix) {
+            try? FileManager.default.removeItem(at: url)
         }
-        notifyWaitingChanged()
+    }
+
+    /// Discards the folder earlier versions used. Only the owner's own confirmed turn-off does this,
+    /// not `clearQueued()`, which also runs when a journal reports Photos off.
+    func discardEarlierCopies() {
+        _ = discard(directory.appendingPathComponent("outbox", isDirectory: true))
     }
 
     func clearQueued() async {
         clearAll()
     }
 
+    /// The one place a queue is opened. The engine asks this before it asks for photos, so while
+    /// the queue can't be used no photo is asked for or exported.
     func awaitSpoolLoaded() async -> Bool {
-        loadFromDisk()
-        return true
+        guard let journal = await pairedJournal() else { return false }
+        if clearOwed { clearOwed = !discard(Self.queuesFolder(in: directory)) }
+        guard !clearOwed else { return false }
+        return open(journal)
     }
 
     func depth() async -> Int {
-        loadFromDisk()
-        return entries.values.filter { !$0.refusalPaced }.count
+        entries.values.filter { !$0.refusalPaced }.count
     }
 
     func holds(assetID: String) async -> Bool {
-        loadFromDisk()
-        return entries[PhotosOutboxWire.itemID(assetID: assetID)] != nil
+        entries[PhotosOutboxWire.itemID(assetID: assetID)] != nil
     }
 
+    /// Keeps a copy only while the paired journal's queue is open. Otherwise the copy is dropped, not
+    /// thrown: the queue isn't failing, and the paired journal asks again for a photo it still wants.
     func stage(_ copy: PhotosOutboxCopy) async throws {
-        loadFromDisk()
+        let generation = clearGeneration
+        let journal = await pairedJournal()
+        guard generation == clearGeneration, let queue, queue.journal == journal else {
+            Logger.upload.notice("photos copy not queued: the paired journal's send queue isn't open")
+            return
+        }
         let id = PhotosOutboxWire.itemID(assetID: copy.assetID)
         if entries[id] != nil { return }
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let current = now()
         let entry = QueuedEntry(
             itemID: id,
@@ -806,8 +880,10 @@ actor MacPhotosOutbox: PhotosOutbox {
             refusalPaced: false
         )
         let encoded = try JSONEncoder().encode(entry)
-        try copy.jpeg.write(to: jpegURL(for: id), options: .atomic)
-        try encoded.write(to: metaURL(for: id), options: .atomic)
+        // The open queue's folder can be removed from outside the app.
+        try FileManager.default.createDirectory(at: queue.folder, withIntermediateDirectories: true)
+        try copy.jpeg.write(to: jpegURL(for: id, in: queue.folder), options: .atomic)
+        try encoded.write(to: metaURL(for: id, in: queue.folder), options: .atomic)
         entries[id] = entry
         lastUpdatedAt = current
         notifyWaitingChanged()
@@ -823,7 +899,6 @@ actor MacPhotosOutbox: PhotosOutbox {
     }
 
     func kick() async {
-        loadFromDisk()
         pendingDrain = true
         guard !draining else { return }
         draining = true
@@ -835,7 +910,6 @@ actor MacPhotosOutbox: PhotosOutbox {
     }
 
     func sendProgress() async -> PhotosSendProgress {
-        loadFromDisk()
         let current = now()
         let waiting = entries.values.filter { !$0.refusalPaced }.count
         let soonest = entries.values
@@ -848,11 +922,19 @@ actor MacPhotosOutbox: PhotosOutbox {
             photosWaiting: waiting,
             endpointHeld: endpointHeld,
             retryDueIn: soonest,
-            queueStarting: !loaded
+            queueStarting: queue == nil
         )
     }
 
+    /// Admits a send only from the queue the drain started with, while it is the paired journal's.
+    private func admits(_ generation: UInt64) async -> Bool {
+        guard await admitSend() else { return false }
+        let journal = await pairedJournal()
+        return generation == clearGeneration && queue != nil && queue?.journal == journal
+    }
+
     private func drainReady() async {
+        guard let folder = queue?.folder else { return }
         let generation = clearGeneration
         let current = now()
         let ready = entries.values
@@ -862,7 +944,7 @@ actor MacPhotosOutbox: PhotosOutbox {
             endpointHeld = false
             return
         }
-        let admitted = await admitSend()
+        let admitted = await admits(generation)
         guard clearGeneration == generation else { return }
         let base = admitted ? await serverURL() : nil
         guard clearGeneration == generation else { return }
@@ -876,19 +958,19 @@ actor MacPhotosOutbox: PhotosOutbox {
         for entry in ready {
             guard !Task.isCancelled, clearGeneration == generation else { return }
             guard entries[entry.itemID] != nil else { continue }
-            let itemAdmitted = await admitSend()
+            let itemAdmitted = await admits(generation)
             guard clearGeneration == generation else { return }
             guard itemAdmitted else {
                 endpointHeld = true
                 return
             }
             guard entries[entry.itemID] != nil else { continue }
-            let fileURL = jpegURL(for: entry.itemID)
+            let fileURL = jpegURL(for: entry.itemID, in: folder)
             guard FileManager.default.fileExists(atPath: fileURL.path) else {
                 removeEntry(entry.itemID)
                 continue
             }
-            let staging = directory.appendingPathComponent("tmp-\(entry.itemID.uuidString)", isDirectory: true)
+            let staging = folder.appendingPathComponent("tmp-\(entry.itemID.uuidString)", isDirectory: true)
             try? FileManager.default.createDirectory(at: staging, withIntermediateDirectories: true)
             let namedJPEG = staging.appendingPathComponent(PhotosOutboxWire.filename)
             let bodyURL = staging.appendingPathComponent("body")
@@ -934,7 +1016,7 @@ actor MacPhotosOutbox: PhotosOutbox {
                 metadata: metadata,
                 source: PhotosLibraryWire.sourceKey,
                 bodyURL: bodyURL,
-                isCurrent: { [admitSend] in await admitSend() }
+                isCurrent: { await self.admits(generation) }
             )
             inFlightCount = max(0, inFlightCount - 1)
             guard clearGeneration == generation else { return }
@@ -969,41 +1051,43 @@ actor MacPhotosOutbox: PhotosOutbox {
     }
 
     private func rescheduleTransient(_ id: UUID, now: Date) {
-        guard var entry = entries[id] else { return }
+        guard let folder = queue?.folder, var entry = entries[id] else { return }
         let idx = min(entry.attempts, Self.retryLadderSeconds.count - 1)
         entry.attempts += 1
         entry.nextAttemptAt = now.addingTimeInterval(Self.retryLadderSeconds[idx])
         entries[id] = entry
         if let data = try? JSONEncoder().encode(entry) {
-            try? data.write(to: metaURL(for: id), options: .atomic)
+            try? data.write(to: metaURL(for: id, in: folder), options: .atomic)
         }
     }
 
     private func paceRefusal(_ id: UUID, now: Date) {
-        guard var entry = entries[id] else { return }
+        guard let folder = queue?.folder, var entry = entries[id] else { return }
         entry.attempts += 1
         entry.refusalPaced = true
         entry.nextAttemptAt = now.addingTimeInterval(Self.refusalPaceSeconds)
         entries[id] = entry
         if let data = try? JSONEncoder().encode(entry) {
-            try? data.write(to: metaURL(for: id), options: .atomic)
+            try? data.write(to: metaURL(for: id, in: folder), options: .atomic)
         }
         notifyWaitingChanged()
     }
 
     private func removeEntry(_ id: UUID) {
         entries.removeValue(forKey: id)
-        try? FileManager.default.removeItem(at: metaURL(for: id))
-        try? FileManager.default.removeItem(at: jpegURL(for: id))
+        if let folder = queue?.folder {
+            try? FileManager.default.removeItem(at: metaURL(for: id, in: folder))
+            try? FileManager.default.removeItem(at: jpegURL(for: id, in: folder))
+        }
         notifyWaitingChanged()
     }
 
-    private func metaURL(for id: UUID) -> URL {
-        directory.appendingPathComponent("\(id.uuidString).json")
+    private func metaURL(for id: UUID, in folder: URL) -> URL {
+        folder.appendingPathComponent("\(id.uuidString).json")
     }
 
-    private func jpegURL(for id: UUID) -> URL {
-        directory.appendingPathComponent("\(id.uuidString).jpg")
+    private func jpegURL(for id: UUID, in folder: URL) -> URL {
+        folder.appendingPathComponent("\(id.uuidString).jpg")
     }
 
     private static func isTransientStatus(_ code: Int) -> Bool {
@@ -1137,12 +1221,19 @@ final class MacPhotosLibrarySource {
         publishSnapshot()
     }
 
+    /// Whose copies the send queue may hold and send: the paired journal's, while Photos is on.
+    static func queueJournal(engine: PhotosLibraryEngine?, pairedJournal: @MainActor () -> String?) -> String? {
+        guard let engine, engine.document.enabled else { return nil }
+        return pairedJournal()
+    }
+
     static func make(
         appSupportDirectory: URL,
         journal: UploadClient,
         resolver: HomeBaseURLResolver,
         ownerPaused: @escaping @MainActor () -> Bool,
         paired: @escaping @MainActor () -> Bool,
+        pairedJournal: @escaping @MainActor () -> String?,
         syncPaused: @escaping @MainActor () -> Bool,
         sourceTotals: SourceTotals? = nil,
         reportDelivery: @escaping @Sendable () async -> Void = {}
@@ -1172,11 +1263,16 @@ final class MacPhotosLibrarySource {
         @MainActor final class EngineBox { weak var engine: PhotosLibraryEngine? }
         let engineBox = EngineBox()
         let outbox = MacPhotosOutbox(
-            directory: stateDir.appendingPathComponent("outbox", isDirectory: true),
+            directory: stateDir,
             journal: journal,
             serverURL: serverURL,
             admitSend: allowAutoSend,
             capabilityCheck: { await transport.capabilities() },
+            pairedJournal: {
+                await MainActor.run {
+                    MacPhotosLibrarySource.queueJournal(engine: engineBox.engine, pairedJournal: pairedJournal)
+                }
+            },
             onOutcome: { assetID, outcome in
                 engineBox.engine?.noteOutboxDelivered(assetID: assetID, outcome: outcome)
             },
@@ -1239,6 +1335,14 @@ final class MacPhotosLibrarySource {
         installWorkspaceObservers()
         startEngineObservation()
         if let outbox {
+            await outbox.deleteCleared()
+            // Finish a turn-off the last launch saved but may not have completed.
+            if engine.document.pendingJournalTurnOff {
+                await outbox.discardEarlierCopies()
+            }
+            if engine.document.everEnabled && !engine.document.enabled {
+                await outbox.clearAll()
+            }
             _ = await outbox.awaitSpoolLoaded()
             outboxWaitingCount = await outbox.depth()
             await outbox.setOnWaitingChanged { [weak self] count in
@@ -1380,11 +1484,19 @@ final class MacPhotosLibrarySource {
         }
     }
 
+    private func discardEarlierCopies() async {
+        await outbox?.discardEarlierCopies()
+    }
+
     func turnOff() async {
         guard !shuttingDown else { return }
         pendingScanGeneration &+= 1
         pendingScanAfterResume = false
+        // Off is saved first: the discard starts on this actor, which the engine holds until it has
+        // saved. If the app stops before these are gone, the next launch discards them.
+        async let discarded: Void = discardEarlierCopies()
         await engine.turnOffWithJournalSync()
+        await discarded
         if !engine.document.enabled && !Task.isCancelled {
             media.resetPersistedIdentity()
         }
@@ -1605,6 +1717,11 @@ final class MacPhotosLibrarySource {
         engine.setForegroundActive(true)
         await withBackgroundActivity(reason: "solstone photos library sync") {
             if !self.engine.document.pendingJournalTurnOff {
+                // A paused source runs no pass, so a queue that couldn't open earlier opens here.
+                // A pass already running keeps the queue it opened.
+                if !self.engine.isSyncingCopies {
+                    _ = await self.outbox?.awaitSpoolLoaded()
+                }
                 await self.outbox?.kick()
             }
             if self.engine.document.enabled {
