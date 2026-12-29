@@ -9,6 +9,65 @@ import Photos
 import SolstonePhotoKit
 import SolstonePhotosCore
 
+/// Keeps automatic Photos requests from starting while the whole Mac is paused. A scan waits, and then
+/// carries on with the request it was about to make. Anything else is refused: the next check asks again.
+@MainActor
+final class MacPhotosPauseHold {
+    enum Rule: Sendable { case wait, refuse }
+
+    /// Whether the scan a request belongs to is still wanted. Set by the source; without one, a pause
+    /// ends the scan.
+    var isStillWanted: @MainActor () -> Bool = { false }
+    private let ownerPaused: @MainActor () -> Bool
+    private let pairedJournal: @MainActor () -> String?
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+    private var endedCount = 0
+
+    init(ownerPaused: @escaping @MainActor () -> Bool, pairedJournal: @escaping @MainActor () -> String?) {
+        self.ownerPaused = ownerPaused
+        self.pairedJournal = pairedJournal
+    }
+
+    var isHolding: Bool { !waiting.isEmpty }
+
+    /// Returns what `resolve` finds, once the Mac isn't paused. The pause is read again after it, because
+    /// finding the journal can take a while. Throws `CancellationError` if the request is refused, or if
+    /// it met a pause and is no longer wanted or would reach another journal.
+    func pass<Answer: Sendable>(_ rule: Rule, resolve: @Sendable () async throws -> Answer) async throws -> Answer {
+        let ended = endedCount
+        let journal = pairedJournal()
+        var metPause = false
+        while true {
+            while ownerPaused() {
+                metPause = true
+                guard rule == .wait, isCurrent(ended, journal) else { throw CancellationError() }
+                await withCheckedContinuation { waiting.append($0) }
+            }
+            let answer = try await resolve()
+            if ownerPaused() { continue }
+            if metPause, !isCurrent(ended, journal) { throw CancellationError() }
+            return answer
+        }
+    }
+
+    /// Lets waiting requests look again. Called on every nudge, so also when the owner resumes.
+    func recheck() {
+        let held = waiting
+        waiting = []
+        held.forEach { $0.resume() }
+    }
+
+    /// The engine has ended, or is about to end, the work that waiting requests belong to.
+    func endWork() {
+        endedCount += 1
+        recheck()
+    }
+
+    private func isCurrent(_ ended: Int, _ journal: String?) -> Bool {
+        endedCount == ended && pairedJournal() == journal && isStillWanted()
+    }
+}
+
 /// HTTP transport for Mac Photo Library over the app's single shared `UploadClient`
 /// (`AppState.folderSourceClient`, `uploadConnectionsPerHost = 2` — never a second `URLSession`).
 /// Gates capability strictly on `photos_library_mac` so an older single-library journal is never
@@ -17,15 +76,33 @@ final class MacPhotosLibraryTransport: PhotosLibraryTransport, Sendable {
     private let journal: UploadClient
     private let serverURL: @Sendable () async -> String?
     private let admitSend: @Sendable () async -> Bool
+    private let pauseHold: MacPhotosPauseHold?
 
     init(
         journal: UploadClient,
         serverURL: @escaping @Sendable () async -> String?,
-        admitSend: @escaping @Sendable () async -> Bool
+        admitSend: @escaping @Sendable () async -> Bool,
+        pauseHold: MacPhotosPauseHold?
     ) {
         self.journal = journal
         self.serverURL = serverURL
         self.admitSend = admitSend
+        self.pauseHold = pauseHold
+    }
+
+    /// Where a request goes. `whilePaused` is nil for the owner's own choices and the device's status.
+    private func address(whilePaused rule: MacPhotosPauseHold.Rule?) async throws -> String {
+        let resolve: @Sendable () async throws -> String = { [admitSend, serverURL] in
+            guard await admitSend() else {
+                throw PhotosLibraryTransportError.sendNotAdmitted
+            }
+            guard let base = await serverURL() else {
+                throw PhotosLibraryTransportError.unpaired
+            }
+            return base
+        }
+        guard let rule, let pauseHold else { return try await resolve() }
+        return try await pauseHold.pass(rule, resolve: resolve)
     }
 
     func capabilities() async -> [String]? {
@@ -39,15 +116,15 @@ final class MacPhotosLibraryTransport: PhotosLibraryTransport, Sendable {
     }
 
     func postScanStart(_ payload: PhotosScanStartPayload) async throws {
-        try await postJSON(path: "/app/devices/photos-library/scan/start", payload: payload)
+        try await postJSON(path: "/app/devices/photos-library/scan/start", payload: payload, whilePaused: .wait)
     }
 
     func postScanBatch(_ payload: PhotosScanBatchPayload) async throws {
-        try await postJSON(path: "/app/devices/photos-library/scan/batch", payload: payload)
+        try await postJSON(path: "/app/devices/photos-library/scan/batch", payload: payload, whilePaused: .wait)
     }
 
     func postScanFinish(_ payload: PhotosScanFinishPayload) async throws {
-        try await postJSON(path: "/app/devices/photos-library/scan/finish", payload: payload)
+        try await postJSON(path: "/app/devices/photos-library/scan/finish", payload: payload, whilePaused: .wait)
     }
 
     func postScanChanges(_ payload: PhotosScanChangesPayload) async throws {
@@ -56,7 +133,7 @@ final class MacPhotosLibraryTransport: PhotosLibraryTransport, Sendable {
         if body.count > limit {
             throw PhotosLibraryTransportError.payloadTooLarge(bytes: body.count, limit: limit)
         }
-        try await postEncodedJSON(path: "/app/devices/photos-library/scan/changes", body: body)
+        try await postEncodedJSON(path: "/app/devices/photos-library/scan/changes", body: body, whilePaused: .refuse)
     }
 
     func postStatus(_ payload: PhotosDeviceStatusPayload) async throws {
@@ -64,12 +141,7 @@ final class MacPhotosLibraryTransport: PhotosLibraryTransport, Sendable {
     }
 
     func fetchWanted(limit: Int) async throws -> PhotosWantedResponse {
-        guard await admitSend() else {
-            throw PhotosLibraryTransportError.sendNotAdmitted
-        }
-        guard let base = await serverURL() else {
-            throw PhotosLibraryTransportError.unpaired
-        }
+        let base = try await address(whilePaused: .refuse)
         let capped = max(1, min(limit, 100))
         let reply = try await journal.folderRawGet(
             serverURL: base,
@@ -89,12 +161,12 @@ final class MacPhotosLibraryTransport: PhotosLibraryTransport, Sendable {
         if let encodedJPEG = payload.jpegBase64, !encodedJPEG.isEmpty, let tracker = journal.transferActivity {
             let byteCount = Int64(encodedJPEG.utf8.count)
             data = try await tracker.withTransfer {
-                let response = try await postJSON(path: "/app/devices/photos-library/copy", payload: payload)
+                let response = try await postJSON(path: "/app/devices/photos-library/copy", payload: payload, whilePaused: .refuse)
                 tracker.recordTransferredBytes(byteCount)
                 return response
             }
         } else {
-            data = try await postJSON(path: "/app/devices/photos-library/copy", payload: payload)
+            data = try await postJSON(path: "/app/devices/photos-library/copy", payload: payload, whilePaused: .refuse)
         }
         return try PhotosCopyReceipt.decode(data, submittedStatus: payload.status)
     }
@@ -135,19 +207,22 @@ final class MacPhotosLibraryTransport: PhotosLibraryTransport, Sendable {
     }
 
     @discardableResult
-    private func postJSON<T: Encodable>(path: String, payload: T) async throws -> Data {
+    private func postJSON<T: Encodable>(
+        path: String,
+        payload: T,
+        whilePaused rule: MacPhotosPauseHold.Rule? = nil
+    ) async throws -> Data {
         let body = try JSONEncoder().encode(payload)
-        return try await postEncodedJSON(path: path, body: body)
+        return try await postEncodedJSON(path: path, body: body, whilePaused: rule)
     }
 
     @discardableResult
-    private func postEncodedJSON(path: String, body: Data) async throws -> Data {
-        guard await admitSend() else {
-            throw PhotosLibraryTransportError.sendNotAdmitted
-        }
-        guard let base = await serverURL() else {
-            throw PhotosLibraryTransportError.unpaired
-        }
+    private func postEncodedJSON(
+        path: String,
+        body: Data,
+        whilePaused rule: MacPhotosPauseHold.Rule?
+    ) async throws -> Data {
+        let base = try await address(whilePaused: rule)
         let reply = try await journal.folderRawPostJSON(serverURL: base, path: path, body: body)
         guard (200..<300).contains(reply.statusCode) else {
             throw PhotosLibraryTransportError.classifyHTTPFailure(statusCode: reply.statusCode, data: reply.data)
@@ -1166,6 +1241,9 @@ final class MacPhotosLibrarySource {
     private var mediaObserversInstalled = false
     private var changeListenerInstalled = false
     private var observingEngine = false
+    private let pauseHold: MacPhotosPauseHold?
+    /// What `engine` was last told. It starts in the foreground.
+    private var engineInForeground = true
     private var shuttingDown = false
     /// `start()` clears `shuttingDown` when a failed update starts the source again, so a tick that
     /// waited through both compares this.
@@ -1194,6 +1272,7 @@ final class MacPhotosLibrarySource {
         engine: PhotosLibraryEngine,
         media: MacPhotosMediaAdapter,
         outbox: MacPhotosOutbox? = nil,
+        pauseHold: MacPhotosPauseHold? = nil,
         cloudPolicy: MacCloudDownloadPolicy? = nil,
         allowCloudFlag: OSAllocatedUnfairLock<Bool> = OSAllocatedUnfairLock(initialState: true),
         ownerPaused: @escaping @MainActor () -> Bool,
@@ -1205,6 +1284,7 @@ final class MacPhotosLibrarySource {
         self.engine = engine
         self.media = media
         self.outbox = outbox
+        self.pauseHold = pauseHold
         self.cloudPolicy = cloudPolicy
         self.allowCloudFlag = allowCloudFlag
         self.ownerPaused = ownerPaused
@@ -1214,6 +1294,7 @@ final class MacPhotosLibrarySource {
         self.runsLoop = runsLoop
         self.availability = media.libraryAvailability()
         self.engine.isPaired = paired
+        pauseHold?.isStillWanted = { [weak self] in self?.mayScan ?? false }
         self.media.setCompletedFullScanReader { @MainActor [weak engine] in
             guard let engine,
                   !engine.isScanning,
@@ -1255,10 +1336,12 @@ final class MacPhotosLibrarySource {
         let allowAutoSend: @Sendable () async -> Bool = {
             await MainActor.run { paired() && !syncPaused() && !ownerPaused() }
         }
+        let pauseHold = MacPhotosPauseHold(ownerPaused: ownerPaused, pairedJournal: pairedJournal)
         let transport = MacPhotosLibraryTransport(
             journal: journal,
             serverURL: serverURL,
-            admitSend: admitSend
+            admitSend: admitSend,
+            pauseHold: pauseHold
         )
         let allowCloudFlag = OSAllocatedUnfairLock(initialState: false)
         let cloudPolicy = MacCloudDownloadPolicy()
@@ -1304,6 +1387,7 @@ final class MacPhotosLibrarySource {
             engine: engine,
             media: media,
             outbox: outbox,
+            pauseHold: pauseHold,
             cloudPolicy: cloudPolicy,
             allowCloudFlag: allowCloudFlag,
             ownerPaused: ownerPaused,
@@ -1420,10 +1504,48 @@ final class MacPhotosLibrarySource {
         cloudPolicy?.stop()
         media.setPhotosLibraryObserving(false)
         removeWorkspaceObservers()
-        engine.setForegroundActive(false)
+        setEngineForeground(false)
+    }
+
+    /// Whether a scan that waited through a pause may go on: Photos is still on and not paused by
+    /// itself, here or in the journal, and this Mac may still read the library.
+    private var mayScan: Bool {
+        let document = engine.document
+        return !shuttingDown && paired() && media.photosAccess() == .full
+            && document.enabled && !document.paused
+            && document.pendingJournalPause == nil && !document.pendingJournalTurnOff
+    }
+
+    /// The engine ends its running work whenever this changes, so a request waiting for that work ends too.
+    private func setEngineForeground(_ active: Bool) {
+        if engineInForeground != active {
+            engineInForeground = active
+            pauseHold?.endWork()
+        }
+        engine.setForegroundActive(active)
+    }
+
+    /// Puts the engine in the background because this Mac may not read now. A pause alone leaves a
+    /// running scan as it is: its next request waits, and it carries on afterwards.
+    private func stopReading() {
+        let onlyPaused = ownerPaused() && !shuttingDown && paired() && !syncPaused() && !isSleeping
+        if onlyPaused, pauseHold != nil, engine.isScanning { return }
+        setEngineForeground(false)
+    }
+
+    /// Keeps the owner's scan until this Mac may read again, when Photos access is already granted. It
+    /// reads nothing now, and leaves a first Photos prompt for when the owner is back.
+    private func deferScan() {
+        setEngineForeground(false)
+        if media.photosAccess() == .full {
+            pendingScanGeneration &+= 1
+            pendingScanAfterResume = true
+        }
+        publishSnapshot()
     }
 
     func nudge() {
+        pauseHold?.recheck()
         explicitRefreshPending = true
         lastOffPassHadNoServer = false
         publishSnapshot()
@@ -1438,15 +1560,7 @@ final class MacPhotosLibrarySource {
             return
         }
         guard allowsActiveRead else {
-            engine.setForegroundActive(false)
-            // Preserve explicit "Scan your library" intent when Photos access is already granted,
-            // without reading PhotoKit metadata while paused/sleeping or deferring a surprise TCC
-            // prompt until wake.
-            if media.photosAccess() == .full {
-                pendingScanGeneration &+= 1
-                pendingScanAfterResume = true
-            }
-            publishSnapshot()
+            deferScan()
             return
         }
         await performActiveTurnOnOrScan(preserveOnTransientFailure: false)
@@ -1457,9 +1571,13 @@ final class MacPhotosLibrarySource {
         let generation = pendingScanGeneration
         availability = await media.refreshAvailability()
         guard pendingScanGeneration == generation, !shuttingDown else { return }
+        guard allowsActiveRead else {
+            if paired() { deferScan() }
+            return
+        }
         guard availability == .available else {
             if availability == .switchingSystemLibrary { armSwitchGuard() }
-            engine.setForegroundActive(false)
+            setEngineForeground(false)
             publishSnapshot()
             return
         }
@@ -1478,6 +1596,11 @@ final class MacPhotosLibrarySource {
                     && self.media.photosAccess() == .full
                     && !self.shuttingDown
                     && self.paired()
+                // A scan that never began because this Mac may not read now is still the owner's wish.
+                if !self.allowsActiveRead, self.mayScan,
+                   !self.engine.document.scanComplete, !self.engine.document.pendingRecoveryScan {
+                    self.pendingScanAfterResume = true
+                }
             }
             if self.media.photosAccess() == .full && self.engine.document.enabled {
                 self.media.setPhotosLibraryObserving(true)
@@ -1499,6 +1622,8 @@ final class MacPhotosLibrarySource {
         // Off is saved first: the discard starts on this actor, which the engine holds until it has
         // saved. If the app stops before these are gone, the next launch discards them.
         async let discarded: Void = discardEarlierCopies()
+        // The engine waits for a running scan to end before it tells the journal.
+        pauseHold?.endWork()
         await engine.turnOffWithJournalSync()
         await discarded
         if !engine.document.enabled && !Task.isCancelled {
@@ -1545,7 +1670,9 @@ final class MacPhotosLibrarySource {
         // When paused, sleeping, unpaired, or unavailable, keep foregroundActive false so
         // engine.resume()/pauseWithJournalSync() persists the owner's explicit pendingJournalPause
         // choice without probing PhotoKit or running discovery until the gate re-opens.
-        engine.setForegroundActive(canRunForeground)
+        setEngineForeground(canRunForeground)
+        // Either choice ends a running scan, also when the engine was in the background already.
+        pauseHold?.endWork()
         if on {
             await engine.resume()
         } else {
@@ -1561,7 +1688,7 @@ final class MacPhotosLibrarySource {
 
     func checkNow() async {
         guard allowsActiveRead else {
-            engine.setForegroundActive(false)
+            stopReading()
             publishSnapshot()
             return
         }
@@ -1584,7 +1711,7 @@ final class MacPhotosLibrarySource {
             publishSnapshot()
             return
         }
-        engine.setForegroundActive(true)
+        setEngineForeground(true)
         await withBackgroundActivity(reason: "solstone photos library check") {
             await self.engine.checkNow()
             if self.engine.document.enabled && !self.engine.document.pendingJournalTurnOff {
@@ -1603,6 +1730,7 @@ final class MacPhotosLibrarySource {
         lastOffPassHadNoServer = false
         media.resetPersistedIdentity()
         await outbox?.clearAll()
+        pauseHold?.endWork()
         engine.restartFirstSetup()
         media.setPhotosLibraryObserving(false)
         publishSnapshot()
@@ -1638,7 +1766,7 @@ final class MacPhotosLibrarySource {
     private func mayStillStart(shutdownsBefore: Int) -> Bool {
         guard shutdownCount == shutdownsBefore else { return false }
         guard allowsActiveRead else {
-            engine.setForegroundActive(false)
+            stopReading()
             publishSnapshot()
             return false
         }
@@ -1663,7 +1791,7 @@ final class MacPhotosLibrarySource {
             if !engine.document.enabled && !pendingScanAfterResume {
                 explicitRefreshPending = false
             }
-            engine.setForegroundActive(false)
+            stopReading()
             publishSnapshot()
             return
         }
@@ -1671,7 +1799,9 @@ final class MacPhotosLibrarySource {
         explicitRefreshPending = false
         if pendingScanAfterResume {
             await performActiveTurnOnOrScan(preserveOnTransientFailure: true)
-            guard availability == .available || engine.document.pendingJournalTurnOff else { return }
+            guard mayStillStart(shutdownsBefore: shutdownsBefore),
+                  availability == .available || engine.document.pendingJournalTurnOff
+            else { return }
         }
         if engine.document.enabled && (!engine.document.paused || availability != .available) {
             setAvailability(await media.refreshAvailability())
@@ -1685,7 +1815,7 @@ final class MacPhotosLibrarySource {
         // On macOS library unavailability (3114, 3142, 5423, no system library), skip leasing and
         // scanning cleanly so no failure streak builds and no journal attention is raised.
         if engine.document.enabled && availability != .available {
-            engine.setForegroundActive(false)
+            setEngineForeground(false)
             publishSnapshot()
             return
         }
@@ -1702,7 +1832,7 @@ final class MacPhotosLibrarySource {
             && !engine.document.pendingJournalTurnOff
             && outboxWaitingCount == 0
             && media.photosAccess() == engine.access {
-            engine.setForegroundActive(false)
+            setEngineForeground(false)
             publishSnapshot()
             return
         }
@@ -1716,11 +1846,11 @@ final class MacPhotosLibrarySource {
             if !serverReachable {
                 lastOffPassHadNoServer = true
                 if media.photosAccess() != engine.access {
-                    engine.setForegroundActive(true)
-                    defer { engine.setForegroundActive(false) }
+                    setEngineForeground(true)
+                    defer { setEngineForeground(false) }
                     await engine.foreground()
                 } else {
-                    engine.setForegroundActive(false)
+                    setEngineForeground(false)
                 }
                 publishSnapshot()
                 return
@@ -1732,7 +1862,13 @@ final class MacPhotosLibrarySource {
         if media.photosAccess() == .full && engine.document.enabled {
             media.setPhotosLibraryObserving(true)
         }
-        engine.setForegroundActive(true)
+        // Bringing the engine forward would end a scan the owner started. That scan wakes the loop when
+        // it is done.
+        if engine.isScanning, !engineInForeground {
+            publishSnapshot()
+            return
+        }
+        setEngineForeground(true)
         await withBackgroundActivity(reason: "solstone photos library sync") {
             if !self.engine.document.pendingJournalTurnOff {
                 // A paused source runs no pass, so a queue that couldn't open earlier opens here.
@@ -1741,10 +1877,12 @@ final class MacPhotosLibrarySource {
                     _ = await self.outbox?.awaitSpoolLoaded()
                 }
                 await self.outbox?.kick()
+                guard self.mayStillStart(shutdownsBefore: shutdownsBefore) else { return }
             }
             if self.engine.document.enabled {
                 if self.media.isSwitchGuardActive {
                     await self.engine.libraryChanged()
+                    guard self.mayStillStart(shutdownsBefore: shutdownsBefore) else { return }
                     self.setAvailability(self.media.libraryAvailability())
                     self.reconcileSwitchGuardAfterPass()
                 }
@@ -1814,7 +1952,7 @@ final class MacPhotosLibrarySource {
     func handleSleepStateChange(sleeping: Bool) {
         isSleeping = sleeping
         if sleeping {
-            engine.setForegroundActive(false)
+            setEngineForeground(false)
             publishSnapshot()
         } else {
             nudge()

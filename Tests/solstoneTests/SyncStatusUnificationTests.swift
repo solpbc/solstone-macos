@@ -1710,7 +1710,8 @@ struct SyncStatusUnificationTests {
         let photosTransport = MacPhotosLibraryTransport(
             journal: photosClient,
             serverURL: { serverURL },
-            admitSend: { true }
+            admitSend: { true },
+            pauseHold: nil
         )
         store.reset()
         store.registerRoute(path: "/app/devices/photos-library/status", statusCode: 200, body: #"{"ok":true}"#)

@@ -24,6 +24,9 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
     var currentTokenHandler: (@Sendable () async -> Data?)?
     var scanTokenValue: Data? = Data([1, 2, 3])
     var scanRows: [PhotosScanAssetRow] = []
+    var scanRowsPerBatch = Int.max
+    /// Runs while the library is being read, before the first batch.
+    var scanHandler: (@Sendable () async -> Void)?
     var scanCount = 0
     var catalogCallCount = 0
     var currentTokenCallCount = 0
@@ -74,8 +77,14 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
         onBatch: @escaping @Sendable (Int, [PhotosScanAssetRow], Int) async throws -> Void
     ) async throws -> PhotosFullScanSummary {
         scanCount += 1
-        if !scanRows.isEmpty {
-            try await onBatch(0, scanRows, scanRows.count)
+        await scanHandler?()
+        var sent = 0
+        var batch = 0
+        while sent < scanRows.count {
+            let next = scanRows.count - sent > scanRowsPerBatch ? sent + scanRowsPerBatch : scanRows.count
+            try await onBatch(batch, Array(scanRows[sent..<next]), next)
+            sent = next
+            batch += 1
         }
         return PhotosFullScanSummary(totalItems: scanRows.count, earliestItemAt: nil, changeToken: scanTokenValue)
     }
@@ -1815,7 +1824,8 @@ struct MacPhotosLibraryTests {
         let transport = MacPhotosLibraryTransport(
             journal: client,
             serverURL: { "http://127.0.0.1:18421" },
-            admitSend: { true }
+            admitSend: { true },
+            pauseHold: nil
         )
 
         let summary = try await transport.postTurnOff()
@@ -1845,7 +1855,8 @@ struct MacPhotosLibraryTests {
         let deniedTransport = MacPhotosLibraryTransport(
             journal: client,
             serverURL: { "http://127.0.0.1:18421" },
-            admitSend: { false }
+            admitSend: { false },
+            pauseHold: nil
         )
         do {
             _ = try await deniedTransport.postTurnOff()
@@ -2652,6 +2663,7 @@ struct MacPhotosLibraryTests {
             capabilities: [String] = [PhotosLibraryWire.macCapability, PhotosOutboxWire.capability],
             now: @escaping @Sendable () -> Date = { Date() },
             hasServerURL: @escaping @Sendable () async -> Bool = { true },
+            admitSend: @escaping @Sendable () async -> Bool = { true },
             runsLoop: Bool = false
         ) {
             @MainActor final class EngineBox { weak var engine: PhotosLibraryEngine? }
@@ -2668,7 +2680,7 @@ struct MacPhotosLibraryTests {
                 directory: dir,
                 journal: UploadClient(sessionConfiguration: observerURLProtocolConfiguration(store: server)),
                 serverURL: { "http://127.0.0.1:18421" },
-                admitSend: { true },
+                admitSend: admitSend,
                 capabilityCheck: { capabilities },
                 pairedJournal: {
                     await MainActor.run {
@@ -3260,9 +3272,9 @@ struct MacPhotosLibraryTests {
         photos.source.shutdown()
     }
 
-    /// What a tick waits for before it starts work: the library check with Photos on, and the
-    /// journal's address with it off.
-    enum TickWait: CaseIterable, Sendable { case library, server }
+    /// What a tick waits for before it starts work: the library check with Photos on, also for a scan
+    /// asked for during a pause; the journal's address with Photos off; and its first upload.
+    enum TickWait: CaseIterable, Sendable { case library, askedScan, server, upload }
     enum AfterShutdown: CaseIterable, Sendable { case stays, startsAgain, startsWithAnotherJournal }
 
     /// Holds the first caller until it is released, and lets every later one through.
@@ -3292,16 +3304,21 @@ struct MacPhotosLibraryTests {
     @MainActor private static func sourceHeld(
         at wait: TickWait, by hold: FirstCallHold, in dir: URL, runsLoop: Bool = false
     ) async throws -> QueueSource {
-        if wait == .library { savePhotosState(dir) }
+        if wait != .server { savePhotosState(dir) }
+        if wait == .upload { try await leaveQueued(["new-1"], for: journalA, in: dir) }
         let photos = QueueSource(
             dir, journal: journalA,
             hasServerURL: {
                 if wait == .server { await hold.pass() }
                 return true
             },
+            admitSend: {
+                if wait == .upload { await hold.pass() }
+                return true
+            },
             runsLoop: runsLoop
         )
-        if wait == .library {
+        if wait == .library || wait == .askedScan {
             photos.media.currentTokenHandler = {
                 await hold.pass()
                 return Data([1, 2, 3])
@@ -3309,12 +3326,17 @@ struct MacPhotosLibraryTests {
         }
         photos.want(["new-2"])
         await photos.source.start()
+        if wait == .askedScan {
+            photos.paused.withLock { $0 = true }
+            await photos.source.turnOnOrScan()
+            photos.paused.withLock { $0 = false }
+        }
         return photos
     }
 
     /// The tick is called directly, so nothing cancels it: it has to see the shutdown for itself, also
     /// after a failed update has started the source again.
-    @Test(arguments: TickWait.allCases, AfterShutdown.allCases)
+    @Test(arguments: [TickWait.library, .askedScan, .server], AfterShutdown.allCases)
     @MainActor func aTickThatWaitedThroughAShutdownStartsNothing(wait: TickWait, after: AfterShutdown) async throws {
         let dir = try Self.makeTempDir("tick-shutdown")
         defer { Self.removeQueueDir(dir) }
@@ -3337,7 +3359,7 @@ struct MacPhotosLibraryTests {
         // A tick that belongs to the new start works.
         await photos.source.tick()
         #expect((photos.transport.capabilityCheckCount > asked) == (after != .stays))
-        #expect(photos.media.exportCallCount == (wait == .library && after != .stays ? 1 : 0))
+        #expect(photos.media.exportCallCount == (wait != .server && after != .stays ? 1 : 0))
         photos.source.shutdown()
     }
 
@@ -3350,12 +3372,16 @@ struct MacPhotosLibraryTests {
         let tick = Task { await photos.source.tick() }
         try await hold.waitUntilHeld()
         let asked = photos.transport.capabilityCheckCount
+        let read = photos.media.currentTokenCallCount
 
         photos.paused.withLock { $0 = true }
         await hold.release()
         await tick.value
         #expect(photos.transport.capabilityCheckCount == asked)
         #expect(photos.media.exportCallCount == 0)
+        #expect(photos.media.scanCount == 0)
+        #expect(photos.media.currentTokenCallCount == read)
+        #expect(photos.sent == (wait == .upload ? ["new-1"] : []))
         // The tick left the engine in the background, where it starts nothing by itself.
         await photos.engine.foreground()
         #expect(photos.transport.capabilityCheckCount == asked)
@@ -3363,6 +3389,7 @@ struct MacPhotosLibraryTests {
         photos.paused.withLock { $0 = false }
         await photos.source.tick()
         #expect(photos.transport.capabilityCheckCount > asked)
+        #expect(photos.media.scanCount == (wait == .askedScan ? 1 : 0))
         photos.source.shutdown()
     }
 
@@ -3386,6 +3413,457 @@ struct MacPhotosLibraryTests {
         #expect(photos.media.exportCallCount == 1)
         #expect(photos.sent == ["new-2"])
         photos.source.shutdown()
+    }
+
+    // MARK: requests while the Mac is paused
+
+    /// An answer the server keeps back until the test gives it.
+    private final class KeptAnswer: Sendable {
+        let path: String
+        let bodyContains: String?
+        private let asked = OSAllocatedUnfairLock(initialState: false)
+        private let answer = DispatchSemaphore(value: 0)
+
+        init(_ path: String, bodyContains: String? = nil) {
+            self.path = path
+            self.bodyContains = bodyContains
+        }
+
+        static func batch(_ index: Int) -> KeptAnswer {
+            KeptAnswer("scan/batch", bodyContains: #""batch_index":\#(index)"#)
+        }
+
+        var isAsked: Bool { asked.withLock { $0 } }
+        func give() { answer.signal() }
+
+        /// Only the first request waits.
+        func keep() {
+            let isFirst = asked.withLock { state in
+                defer { state = true }
+                return !state
+            }
+            if isFirst { _ = answer.wait(timeout: .now() + 20) }
+        }
+    }
+
+    /// The real transport, engine and source against a stub server.
+    @MainActor private final class PauseRig {
+        static let root = "/app/devices/photos-library"
+        static let capabilities = "/api/system/status"
+        let media = StubPhotosMedia()
+        let server = ObserverURLProtocolStore()
+        let paired = OSAllocatedUnfairLock<String?>(initialState: MacPhotosLibraryTests.journalA)
+        let paused = OSAllocatedUnfairLock(initialState: false)
+        let syncPaused = OSAllocatedUnfairLock(initialState: false)
+        /// Photos in the journal. A new scan turns it on.
+        let journalState: OSAllocatedUnfairLock<String>
+        let hold: MacPhotosPauseHold
+        let transport: MacPhotosLibraryTransport
+        let engine: PhotosLibraryEngine
+        let source: MacPhotosLibrarySource
+
+        init(
+            _ dir: URL, on: Bool, scanned: Bool = true, keeping kept: [KeptAnswer] = [], wanted: [String] = [],
+            runsLoop: Bool = true
+        ) {
+            journalState = OSAllocatedUnfairLock(initialState: on ? "on" : "off")
+            let items = wanted.map { #"{"asset_id":"\#($0)","max_edge":512,"reason_kind":"chosen"}"# }
+            for answer in kept {
+                guard let bodyContains = answer.bodyContains else { continue }
+                server.registerBodyRoute(
+                    path: "\(Self.root)/\(answer.path)", bodyContains: bodyContains, body: "{}", beforeReply: { answer.keep() })
+            }
+            for state in ["on", "paused", "off"] {
+                server.registerRoute(
+                    matching: { [journalState] in
+                        $0.url?.path == "/app/sources/photos/api/state" && journalState.withLock { $0 } == state
+                    },
+                    body: Self.summary(state)
+                )
+            }
+            for (path, method, body) in [
+                ("wanted", "GET", #"{"paused":false,"range":"all","wanted":[\#(items.joined(separator: ","))],"remaining":0}"#),
+                ("status", "POST", "{}"),
+                ("copy", "POST", #"{"status":"landed"}"#),
+            ] {
+                var beforeReply: (@Sendable () -> Void)?
+                if let answer = kept.first(where: { $0.path == path }) {
+                    beforeReply = { answer.keep() }
+                }
+                server.registerRoute(
+                    path: "\(Self.root)/\(path)", method: method, body: body, beforeReply: beforeReply)
+            }
+            server.registerRoute(
+                path: "\(Self.root)/scan/start", method: "POST", body: "{}",
+                beforeReply: { [journalState] in journalState.withLock { $0 = "on" } })
+            server.registerRoute(path: Self.capabilities, body: #"{"capabilities":["\#(PhotosLibraryWire.macCapability)"]}"#)
+            server.registerRoute(path: "/app/sources/photos/api/turn-off", method: "POST", body: Self.summary("off"))
+            server.registerRoute(matching: { $0.httpMethod == "POST" }, body: "{}")
+
+            media.scanRows = (0..<4).map { MacPhotosLibraryTests.scanRow("a-\($0)") }
+            media.scanRowsPerBatch = 1
+            media.exportResult = .jpeg(Data([0xFF, 0xD8, 0xFF, 0xD9]))
+            let adapter = MacPhotosMediaAdapter(inner: media, stateDirectory: dir, tokenValidator: { !$0.isEmpty })
+            let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+            if on {
+                store.document.everEnabled = true
+                store.document.enabled = true
+                store.document.scanComplete = scanned
+                store.document.changeToken = Data([1])
+                store.document.lastFullScanAt = scanned ? Date().addingTimeInterval(-60) : nil
+                store.save()
+            }
+            hold = MacPhotosPauseHold(
+                ownerPaused: { [paused] in paused.withLock { $0 } },
+                pairedJournal: { [paired] in paired.withLock { $0 } }
+            )
+            transport = MacPhotosLibraryTransport(
+                journal: UploadClient(sessionConfiguration: observerURLProtocolConfiguration(store: server)),
+                serverURL: { "http://127.0.0.1:18421" },
+                admitSend: { [syncPaused] in !syncPaused.withLock { $0 } },
+                pauseHold: hold
+            )
+            engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+            source = MacPhotosLibrarySource(
+                engine: engine,
+                media: adapter,
+                pauseHold: hold,
+                ownerPaused: { [paused] in paused.withLock { $0 } },
+                paired: { true },
+                syncPaused: { [syncPaused] in syncPaused.withLock { $0 } },
+                runsLoop: runsLoop
+            )
+        }
+
+        private static func summary(_ state: String) -> String {
+            #"{"state":"\#(state)","substate":"","attention_reason":null,"choice":{"range":"all","can_widen":true},"#
+                + #""progress":{"chosen_total":0,"arrived":0,"in_journal":0,"waiting_on_phone":0},"#
+                + #""scan":{"items_checked":0,"items_total":0,"paused":false}}"#
+        }
+
+        /// The last part of each request's path, in order.
+        var requests: [String] {
+            server.snapshotRequests().map { request in
+                guard let url = request.url else { return "" }
+                return url.path == Self.capabilities ? "capabilities" : url.lastPathComponent
+            }
+        }
+
+        /// Everything about photos: scans, changes, copies, and asking which are wanted.
+        var automatic: [String] {
+            requests.filter { ["start", "batch", "finish", "changes", "wanted", "copy"].contains($0) }
+        }
+
+        private func bodies(of name: String) -> [[String: Any]] {
+            zip(requests, server.snapshotRequestBodyData()).compactMap { request, body in
+                guard request == name, let body else { return nil }
+                return try? JSONSerialization.jsonObject(with: body) as? [String: Any]
+            }
+        }
+
+        var batches: [(scan: String, index: Int)] {
+            bodies(of: "batch").map { ($0["scan_id"] as? String ?? "", $0["batch_index"] as? Int ?? -1) }
+        }
+
+        var copies: [String] { bodies(of: "copy").map { $0["asset_id"] as? String ?? "" } }
+
+        func until(_ condition: () -> Bool) async throws {
+            for _ in 0..<600 where !condition() { try await Task.sleep(for: .milliseconds(5)) }
+            try #require(condition())
+        }
+
+        /// Pauses the way the app does, while an answer is kept back, and then gives the answer.
+        func pause(during kept: KeptAnswer) async throws {
+            try await until { kept.isAsked }
+            pause()
+            try await Task.sleep(for: .milliseconds(50))
+            kept.give()
+        }
+
+        func pause() {
+            paused.withLock { $0 = true }
+            source.nudge()
+        }
+
+        func resume() {
+            paused.withLock { $0 = false }
+            source.nudge()
+        }
+    }
+
+    private static func scanRow(_ id: String) -> PhotosScanAssetRow {
+        PhotosScanAssetRow(
+            id: id, cloudId: nil, capturedAt: nil, modifiedAt: nil, mediaType: "image", width: 1, height: 1,
+            duration: nil, favorite: false, hidden: false, edited: false, screenshot: false, livePhoto: false,
+            panorama: false, hdr: false, depth: false, burstIdentifier: nil, representsBurst: false,
+            burstSelection: 0, location: nil, albums: [], extended: nil
+        )
+    }
+
+    /// Who started a scan decides whether the loop is busy with it. A scan started while Photos was off
+    /// and settled runs with the engine in the background.
+    enum ScanStart: CaseIterable, Sendable { case turningOn, turningOnOnceSettled, askedAgain, tick }
+
+    @Test(arguments: ScanStart.allCases)
+    @MainActor func aPausedScanCarriesOnWithItsNextBatch(startedBy start: ScanStart) async throws {
+        let dir = try Self.makeTempDir("pause-scan")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let kept = [KeptAnswer.batch(0), .batch(1)]
+        let rig = PauseRig(dir, on: start == .askedAgain || start == .tick, scanned: start != .tick, keeping: kept)
+        await rig.source.start()
+        if start != .tick {
+            try await rig.until { rig.source.workerTurnCountForTesting == 1 }
+            if start == .turningOnOnceSettled {
+                rig.source.handleAvailabilityChange(.available)
+                try await rig.until { rig.source.workerTurnCountForTesting == 2 }
+            }
+            Task { await rig.source.turnOnOrScan() }
+        }
+        try await rig.pause(during: kept[0])
+        try await rig.until { rig.hold.isHolding }
+        try await Task.sleep(for: .milliseconds(200))
+        #expect(rig.batches.map(\.index) == [0])
+        #expect(!rig.requests.contains("finish"))
+        #expect(rig.engine.isScanning)
+        // Asking for a check now changes nothing.
+        await rig.source.checkNow()
+        #expect(rig.engine.isScanning)
+
+        let turns = rig.source.workerTurnCountForTesting
+        rig.resume()
+        try await rig.until { kept[1].isAsked }
+        if start != .tick { try await rig.until { rig.source.workerTurnCountForTesting > turns } }
+        kept[1].give()
+        try await rig.until { !rig.engine.isScanning }
+        #expect(rig.engine.document.scanComplete)
+        #expect(rig.batches.map(\.index) == [0, 1, 2, 3])
+        #expect(Set(rig.batches.map(\.scan)).count == 1)
+        #expect(rig.requests.filter { $0 == "start" }.count == 1)
+        #expect(rig.requests.filter { $0 == "finish" }.count == 1)
+        #expect(rig.media.scanCount == 1)
+        #expect(rig.engine.document.discoveryError == nil)
+        #expect(rig.engine.document.fullRescanFailureCount == 0)
+        rig.source.shutdown()
+    }
+
+    @Test @MainActor func pausedLibraryChangesAreSentOnceAfterwards() async throws {
+        let dir = try Self.makeTempDir("pause-changes")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let kept = KeptAnswer("status")
+        let rig = PauseRig(dir, on: true, keeping: [kept])
+        let changes = PhotosMetadataChanges.delta(addedOrUpdated: [Self.scanRow("c-1")], removedIDs: [], token: Data([2]))
+        rig.media.changesHandler = { $0 == Data([1]) ? changes : .delta(addedOrUpdated: [], removedIDs: [], token: $0) }
+        await rig.source.start()
+        try await rig.pause(during: kept)
+        try await rig.until { rig.source.workerTurnCountForTesting > 0 }
+        try await Task.sleep(for: .milliseconds(200))
+        #expect(rig.media.changesCallCount == 1)
+        #expect(rig.automatic.isEmpty)
+        #expect(rig.engine.document.changeToken == Data([1]))
+
+        rig.resume()
+        try await rig.until { rig.automatic.contains("wanted") }
+        #expect(rig.automatic.filter { $0 == "changes" }.count == 1)
+        #expect(rig.engine.document.changeToken == Data([2]))
+        #expect(rig.engine.document.discoveryError == nil)
+        rig.source.shutdown()
+    }
+
+    /// A journal without the send queue's route gets copies directly. The first request named here is
+    /// under way when the pause begins.
+    @Test(arguments: ["status", "wanted", "copy"])
+    @MainActor func pausedPhotosAreNeitherAskedForNorSent(underWay: String) async throws {
+        let dir = try Self.makeTempDir("pause-copies")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let kept = KeptAnswer(underWay)
+        let rig = PauseRig(dir, on: true, keeping: [kept], wanted: ["w-1", "w-2"])
+        await rig.source.start()
+        try await rig.pause(during: kept)
+        try await rig.until { rig.source.workerTurnCountForTesting > 0 }
+        try await Task.sleep(for: .milliseconds(200))
+        #expect(rig.automatic == (underWay == "status" ? [] : underWay == "wanted" ? ["wanted"] : ["wanted", "copy"]))
+        #expect(rig.engine.document.sentCount == (underWay == "copy" ? 1 : 0))
+
+        rig.resume()
+        try await rig.until { rig.copies.contains("w-2") }
+        #expect(Set(rig.copies) == ["w-1", "w-2"])
+        rig.source.shutdown()
+    }
+
+    /// What ends the scan a waiting batch belongs to, or makes it wrong to send.
+    enum ScanEnd: CaseIterable, Sendable {
+        case turnOff, photosPause, sleep, shutdown, newPairing
+        case anotherJournal, accessWithdrawn, offInJournal, pausedInJournal, syncPause
+        var endsAtOnce: Bool { [.turnOff, .photosPause, .sleep, .shutdown, .newPairing].contains(self) }
+    }
+
+    @Test(arguments: ScanEnd.allCases)
+    @MainActor func aWaitingBatchIsNotSentOnceItsScanHasEnded(by end: ScanEnd) async throws {
+        let dir = try Self.makeTempDir("pause-end")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let kept = KeptAnswer.batch(0)
+        let rig = PauseRig(dir, on: true, scanned: false, keeping: [kept])
+        await rig.source.start()
+        try await rig.pause(during: kept)
+        try await rig.until { rig.hold.isHolding }
+        let scan = try #require(rig.batches.first?.scan)
+
+        switch end {
+        case .turnOff: Task { await rig.source.turnOff() }
+        case .photosPause: await rig.source.setTile(on: false)
+        case .sleep: rig.source.handleSleepStateChange(sleeping: true)
+        case .shutdown: rig.source.shutdown()
+        case .newPairing: await rig.source.restartFirstSetup()
+        case .anotherJournal: rig.paired.withLock { $0 = Self.journalB }
+        case .accessWithdrawn: rig.media.accessValue = .denied
+        case .offInJournal, .pausedInJournal:
+            rig.journalState.withLock { $0 = end == .offInJournal ? "off" : "paused" }
+            #expect(await rig.engine.refreshJournalState())
+        case .syncPause: rig.syncPaused.withLock { $0 = true }
+        }
+        if end.endsAtOnce {
+            try await rig.until { !rig.engine.isScanning }
+        }
+        if end == .turnOff {
+            try await rig.until { rig.requests.contains("turn-off") }
+        }
+        // Off reaches the journal while the Mac is still paused.
+        #expect(rig.requests.contains("turn-off") == (end == .turnOff))
+
+        rig.resume()
+        try await rig.until { !rig.hold.isHolding }
+        try await Task.sleep(for: .milliseconds(200))
+        #expect(rig.batches.filter { $0.scan == scan }.map(\.index) == [0])
+        rig.source.shutdown()
+    }
+
+    /// The engine is in the background here, so turning Photos on changes only the scan.
+    @Test @MainActor func aWaitingBatchIsNotSentOnceTheOwnerHasAskedPhotosToContinue() async throws {
+        let dir = try Self.makeTempDir("pause-continue")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let kept = KeptAnswer.batch(0)
+        let rig = PauseRig(dir, on: false, keeping: [kept])
+        await rig.source.start()
+        try await rig.until { rig.source.workerTurnCountForTesting == 1 }
+        rig.source.handleAvailabilityChange(.available)
+        try await rig.until { rig.source.workerTurnCountForTesting == 2 }
+        Task { await rig.source.turnOnOrScan() }
+        try await rig.pause(during: kept)
+        try await rig.until { rig.hold.isHolding }
+        let scan = try #require(rig.batches.first?.scan)
+
+        await rig.source.setTile(on: true)
+        try await rig.until { !rig.engine.isScanning }
+        rig.resume()
+        try await Task.sleep(for: .milliseconds(200))
+        #expect(rig.batches.filter { $0.scan == scan }.map(\.index) == [0])
+        rig.source.shutdown()
+    }
+
+    /// What can stop the owner's new scan while it still waits to begin, so that the journal never
+    /// heard of it.
+    enum BeforeStart: CaseIterable, Sendable { case sleep, syncPause }
+
+    @Test(arguments: BeforeStart.allCases)
+    @MainActor func aScanThatNeverBeganRunsOnceItMay(after stop: BeforeStart) async throws {
+        let dir = try Self.makeTempDir("pause-sleep")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let reading = FirstCallHold()
+        let rig = PauseRig(dir, on: false)
+        rig.media.scanHandler = { await reading.pass() }
+        await rig.source.start()
+        try await rig.until { rig.source.workerTurnCountForTesting == 1 }
+        Task { await rig.source.turnOnOrScan() }
+        try await reading.waitUntilHeld()
+        rig.pause()
+        await reading.release()
+        try await rig.until { rig.hold.isHolding }
+        #expect(!rig.requests.contains("start"))
+
+        switch stop {
+        case .sleep: rig.source.handleSleepStateChange(sleeping: true)
+        case .syncPause:
+            rig.syncPaused.withLock { $0 = true }
+            await rig.source.checkNow()
+        }
+        try await rig.until { !rig.engine.isScanning }
+        rig.syncPaused.withLock { $0 = false }
+        rig.source.handleSleepStateChange(sleeping: false)
+        try await Task.sleep(for: .milliseconds(100))
+        #expect(!rig.requests.contains("start"))
+
+        rig.resume()
+        try await rig.until { rig.engine.document.scanComplete }
+        #expect(rig.requests.filter { $0 == "start" }.count == 1)
+        #expect(rig.batches.map(\.index) == [0, 1, 2, 3])
+        rig.source.shutdown()
+    }
+
+    /// While a library switch is being checked, a tick looks for changes first and then runs a pass.
+    @Test @MainActor func noPassFollowsALibraryCheckThatAPauseInterrupted() async throws {
+        let dir = try Self.makeTempDir("pause-switch")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        try Data("armedAt=\(Date().timeIntervalSince1970)".utf8)
+            .write(to: dir.appendingPathComponent("switch-guard.flag"))
+        let kept = KeptAnswer("wanted")
+        let rig = PauseRig(dir, on: true, keeping: [kept])
+        await rig.source.start()
+        try await rig.until { kept.isAsked }
+        let before = rig.requests.filter { $0 == "status" }.count
+        try await rig.pause(during: kept)
+        try await rig.until { rig.source.workerTurnCountForTesting > 0 }
+        try await Task.sleep(for: .milliseconds(200))
+        #expect(rig.requests.filter { $0 == "status" }.count == before)
+
+        rig.resume()
+        try await rig.until { rig.requests.filter { $0 == "status" }.count > before }
+        rig.source.shutdown()
+    }
+
+    @Test @MainActor func theOwnersChoicesAreNotHeld() async throws {
+        let dir = try Self.makeTempDir("pause-choices")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let rig = PauseRig(dir, on: true, runsLoop: false)
+        rig.paused.withLock { $0 = true }
+        try await rig.transport.postPause()
+        try await rig.transport.postResume()
+        _ = try await rig.transport.postTurnOff()
+        #expect(rig.requests == ["pause", "resume", "turn-off"])
+    }
+
+    /// Finding the journal takes a while, so the pause is read before and after it.
+    @Test @MainActor func aRequestReadsThePauseAgainOnceItHasFoundTheJournal() async throws {
+        let paused = OSAllocatedUnfairLock(initialState: false)
+        let wanted = OSAllocatedUnfairLock(initialState: true)
+        let hold = MacPhotosPauseHold(ownerPaused: { paused.withLock { $0 } }, pairedJournal: { Self.journalA })
+        hold.isStillWanted = { wanted.withLock { $0 } }
+        #expect(try await hold.pass(.refuse) { 1 } == 1)
+        await #expect(throws: CancellationError.self) {
+            try await hold.pass(.refuse) { paused.withLock { $0 = true } }
+        }
+        paused.withLock { $0 = false }
+
+        let found = OSAllocatedUnfairLock(initialState: 0)
+        let waiting = Task {
+            try await hold.pass(.wait) {
+                if found.withLock({ $0 += 1; return $0 }) == 1 { paused.withLock { $0 = true } }
+            }
+        }
+        for _ in 0..<400 where !hold.isHolding { try await Task.sleep(for: .milliseconds(5)) }
+        #expect(hold.isHolding)
+        paused.withLock { $0 = false }
+        hold.recheck()
+        try await waiting.value
+        #expect(found.withLock { $0 } == 2)
+
+        // A request that arrives after its scan has ended doesn't wait.
+        paused.withLock { $0 = true }
+        wanted.withLock { $0 = false }
+        let late = Task { try await hold.pass(.wait) {} }
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(!hold.isHolding)
+        hold.endWork()
+        await #expect(throws: CancellationError.self) { try await late.value }
     }
 
     @Test func queueWhoseFolderWasRemovedStillTakesCopies() async throws {
