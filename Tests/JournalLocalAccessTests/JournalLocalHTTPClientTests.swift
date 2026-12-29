@@ -6,6 +6,7 @@ import Foundation
 import Network
 import Testing
 @testable import JournalLocalAccess
+@testable import SolstoneCore
 
 /// Answers by path and keeps what it was asked, so a test can say nothing went over TCP.
 private final class FakeJournal: @unchecked Sendable {
@@ -265,18 +266,32 @@ private final class ScriptedConnection: UnixExchangeConnection, @unchecked Senda
         self.script = script
         self.sendCompletes = sendCompletes
     }
+    var startsWaiting = false
+    var onReceive: (@Sendable () -> Void)?
+    var sent: Data?
+    var cancellations = 0
+
     func start(queue: DispatchQueue) {
         self.queue = queue
-        queue.async { self.stateUpdateHandler?(.ready) }
+        queue.async {
+            if self.startsWaiting { self.stateUpdateHandler?(.waiting(.posix(.ECONNREFUSED))) }
+            self.stateUpdateHandler?(.ready)
+        }
     }
     func send(_ content: Data, completion: @escaping @Sendable (NWError?) -> Void) {
+        sent = content
         if sendCompletes { completion(nil) } else { queue?.async { self.stateUpdateHandler?(.failed(.posix(.EPIPE))) } }
     }
     func receive(_ completion: @escaping @Sendable (Data?, Bool, NWError?) -> Void) {
         pending = completion
+        onReceive?()
         queue?.async { self.play() }
     }
-    func cancel() {}
+    func cancel() {
+        cancellations += 1
+        pending?(nil, true, .posix(.ECANCELED))
+        pending = nil
+    }
     private func play() {
         while next < script.count {
             let event = script[next]
@@ -302,11 +317,55 @@ private final class ScriptedConnection: UnixExchangeConnection, @unchecked Senda
 struct UnixHTTPExchangeTests {
     private let answer = "HTTP/1.1 200 OK\r\nContent-Length: 5\r\nConnection: close\r\n\r\nhello"
 
+    @Test func waitingCanFailOrRecoverWithTheOriginalRequest() async throws {
+        var request = URLRequest(url: URL(string: "http://localhost/a%20b?q=%2F")!)
+        request.httpMethod = "POST"
+        request.httpBody = Data("abc".utf8)
+        request.setValue("vi", forHTTPHeaderField: "X-Solstone-Locale")
+        request.setValue("ignored", forHTTPHeaderField: "User-Agent")
+        for policy in [JournalSocketWaiting.fail, .untilDeadline] {
+            let connection = ScriptedConnection([.bytes(answer)])
+            connection.startsWaiting = true
+            let exchange = UnixHTTPExchange(connection: connection, request: request, userAgent: "test", waiting: policy)
+            if policy == .fail {
+                await #expect(throws: JournalSocketError.unavailable) { try await exchange.run() }
+                #expect(connection.sent == nil)
+            } else {
+                let (data, _) = try await exchange.run()
+                #expect(data == Data("hello".utf8))
+                let wire = String(decoding: try #require(connection.sent), as: UTF8.self)
+                #expect(wire.hasPrefix("POST /a%20b?q=%2F HTTP/1.1\r\n"))
+                #expect(wire.contains("\r\nUser-Agent: test\r\nContent-Length: 3\r\n"))
+                #expect(!wire.contains("ignored"))
+                #expect(wire.lowercased().contains("\r\nx-solstone-locale: vi\r\n"))
+                #expect(wire.hasSuffix("\r\n\r\nabc"))
+            }
+        }
+    }
+
+    @Test func cancellingAPendingReceiveClosesTheConnectionOnce() async throws {
+        let connection = ScriptedConnection([])
+        let (events, ready) = AsyncStream.makeStream(of: Void.self)
+        connection.onReceive = { ready.yield(()) }
+        let exchange = UnixHTTPExchange(
+            connection: connection, request: URLRequest(url: URL(string: "http://localhost/")!),
+            userAgent: "test", waiting: .untilDeadline
+        )
+        let task = Task {
+            defer { ready.finish() }
+            return try await exchange.run()
+        }
+        for await _ in events { break }
+        task.cancel()
+        await #expect(throws: CancellationError.self) { try await task.value }
+        #expect(connection.cancellations == 1)
+    }
+
     private func scripted(_ script: [ScriptedConnection.Event], sendCompletes: Bool = true) async throws -> (Data, URLResponse) {
         try await UnixHTTPExchange(
             connection: ScriptedConnection(script, sendCompletes: sendCompletes),
             request: URLRequest(url: URL(string: "http://localhost/init")!, timeoutInterval: 5),
-            userAgent: "test"
+            userAgent: "test", waiting: .fail
         ).run()
     }
 
@@ -326,7 +385,7 @@ struct UnixHTTPExchangeTests {
         do {
             _ = try await scripted([.closed], sendCompletes: false)
             Issue.record("expected the exchange to fail")
-        } catch let error as JournalLocalHTTPError {
+        } catch let error as JournalSocketError {
             guard case .unavailable = error else { Issue.record("got \(error)"); return }
         }
         #expect(Date().timeIntervalSince(started) < 4)
@@ -336,17 +395,17 @@ struct UnixHTTPExchangeTests {
         do {
             _ = try await scripted([.failed, .closed])
             Issue.record("expected the exchange to fail")
-        } catch let error as JournalLocalHTTPError {
+        } catch let error as JournalSocketError {
             guard case .unavailable = error else { Issue.record("got \(error)"); return }
         }
     }
 
     private func exchange(_ server: ClosingSocketServer) async throws -> (Data, URLResponse) {
-        try await UnixHTTPExchange(
-            socket: server.path,
-            request: URLRequest(url: URL(string: "http://localhost/init")!, timeoutInterval: 5),
-            userAgent: "test"
-        ).run()
+        let client = JournalLocalHTTPClient(userAgent: "test", ownRoots: { [] })
+        return try await client.send(
+            URLRequest(url: URL(string: "http://localhost/init")!, timeoutInterval: 5),
+            via: JournalLocalRoute(socket: server.path, port: 5015)
+        )
     }
 
     @Test func anAnswerFollowedByACloseIsAlwaysRead() async throws {
@@ -399,6 +458,11 @@ struct JournalHTTPFramingTests {
             #expect(try JournalHTTPFraming.parse(Data(message.prefix(count)), url: url) == nil)
         }
         #expect(try JournalHTTPFraming.parse(message, url: url)?.0 == Data("abcde".utf8))
+    }
+
+    @Test func emptyChunkedReplyIsComplete() throws {
+        let empty = Data("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n0\r\n\r\n".utf8)
+        #expect(try JournalHTTPFraming.parse(empty, url: url)?.0.isEmpty == true)
     }
 
     @Test func redirectIsReturnedNotFollowed() throws {

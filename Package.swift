@@ -39,6 +39,7 @@ let package = Package(
         ),
         .target(
             name: "JournalLocalAccess",
+            dependencies: [.target(name: "SolstoneCore")],
             path: "Sources/JournalLocalAccess",
             resources: [.process("Localization")],
             swiftSettings: [
@@ -227,7 +228,8 @@ let package = Package(
         .testTarget(
             name: "JournalLocalAccessTests",
             dependencies: [
-                .target(name: "JournalLocalAccess")
+                .target(name: "JournalLocalAccess"),
+                .target(name: "SolstoneCore")
             ],
             path: "Tests/JournalLocalAccessTests",
             swiftSettings: [
