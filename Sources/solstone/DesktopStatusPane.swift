@@ -296,7 +296,7 @@ extension SettingsView {
             }
             switch pill {
             case .connected:
-                Text(MacStrings.macos_desktopstatuspane_allcaughtup()).font(DeckStyle.name(26))
+                DeckStyle.title(MacStrings.macos_desktopstatuspane_allcaughtup(), 26)
                 Text(MacStrings.macos_desktopstatuspane_everythingisinyour()).foregroundStyle(.secondary)
             case .syncing:
                 DesktopStatusActiveLine(syncing: lead.pulses, headlineSize: !lead.showsCount)
@@ -309,26 +309,26 @@ extension SettingsView {
                         .padding(.top, 4)
                 }
             case .readyToReview(let n):
-                Text(ImportCopy.statusReadyHeadline(n)).font(DeckStyle.name(22))
+                DeckStyle.title(ImportCopy.statusReadyHeadline(n), 22)
                 Text(ImportCopy.openImportToReview).foregroundStyle(.secondary)
             case .connectedHeld(.importsNeedYou):
-                Text(ImportCopy.importsNeedYou).font(DeckStyle.name(22))
+                DeckStyle.title(ImportCopy.importsNeedYou, 22)
                 Text(ImportCopy.openImportToSeeWhy).foregroundStyle(.secondary)
             case .connecting:
-                Text(MacStrings.macos_desktopstatuspane_connecting()).font(DeckStyle.name(22))
+                DeckStyle.title(MacStrings.macos_desktopstatuspane_connecting(), 22)
             case .offline(let waiting):
                 // The pill's own words, as every computer says them, then where the waiting items are.
-                Text(pill.text).font(DeckStyle.name(22))
+                DeckStyle.title(pill.text, 22)
                 if waiting > 0 {
                     Text(DeckCopy.onThisDevice).foregroundStyle(.secondary)
                 }
             case .blocked(let waiting):
-                Text(pill.text).font(DeckStyle.name(22))
+                DeckStyle.title(pill.text, 22)
                 if waiting > 0 {
                     Text(DeckCopy.onThisDevice).foregroundStyle(.secondary)
                 }
             case .cantCheckWaiting:
-                Text(pill.text).font(DeckStyle.name(22))
+                DeckStyle.title(pill.text, 22)
             case .syncPaused:
                 Text(MacStrings.macos_app_syncpaused())
                     .font(lead.showsCount ? .body : DeckStyle.name(22))
@@ -338,7 +338,7 @@ extension SettingsView {
                 }
                 Button(MacStrings.macos_desktop_shared_copy_setupjournalcardheading()) { navigate(.service) }.buttonStyle(.link)
             case .notPaired, .localWaiting:
-                Text(pill.text).font(DeckStyle.name(22))
+                DeckStyle.title(pill.text, 22)
                 Text(MacStrings.macos_local_waiting()).foregroundStyle(.secondary)
                 localJournalActions
             case .confirmMark:
@@ -357,7 +357,7 @@ extension SettingsView {
                 Text(appState.tunnelLifecycleOwner.connectionVerdict.message)
                 configuredJournalRecoveryRow(for: appState.tunnelLifecycleOwner.connectionVerdict.failureCause)
             case .needsNewLink:
-                Text(pill.text).font(DeckStyle.name(20))
+                DeckStyle.title(pill.text, 20)
                 Button(MacStrings.macos_desktop_shared_copy_setupjournalcardheading()) { navigate(.service) }
             }
         }

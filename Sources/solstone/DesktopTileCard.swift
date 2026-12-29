@@ -78,8 +78,7 @@ struct HomeTileCardView: View {
     }
 
     private func title(_ size: CGFloat) -> some View {
-        Text(card.title)
-            .font(DeckStyle.name(size))
+        DeckStyle.title(card.title, size)
             .foregroundStyle(offline ? SetupChromeColor.softInk(for: scheme) : SetupChromeColor.ink(for: scheme))
             .lineLimit(2)
             .fixedSize(horizontal: false, vertical: true)

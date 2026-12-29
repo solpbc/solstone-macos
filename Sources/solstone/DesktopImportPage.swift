@@ -449,8 +449,7 @@ struct ImportTile: View {
     }
 
     private var name: some View {
-        Text(ImportCopy.title)
-            .font(DeckStyle.name(compact ? 16 : 17))
+        DeckStyle.title(ImportCopy.title, compact ? 16 : 17)
             .foregroundStyle(SetupChromeColor.ink(for: scheme))
     }
 

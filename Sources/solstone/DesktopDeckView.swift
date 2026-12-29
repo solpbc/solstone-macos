@@ -19,6 +19,13 @@ enum DeckStyle {
     })
 
     static func name(_ size: CGFloat) -> Font { .custom(nameFont, size: size) }
+
+    /// A name or headline that can wrap.
+    static func title(_ text: String, _ size: CGFloat) -> some View {
+        Text(text)
+            .font(name(size))
+            .lineSpacing(JournalMarkFont.lineSpacing(for: text, size: size))
+    }
 }
 
 /// One source's tile: name, glyph, state word, sub-line, and a switch where the Mac can start
@@ -64,8 +71,7 @@ struct DeckTileView: View {
                     .padding(.trailing, compact && tile.switchOn != nil ? 44 : 0)
                     if !compact {
                         Spacer(minLength: 8)
-                        Text(tile.source.label)
-                            .font(DeckStyle.name(17))
+                        DeckStyle.title(tile.source.label, 17)
                             .foregroundStyle(SetupChromeColor.ink(for: scheme))
                     }
                     if let peer = peers.first {

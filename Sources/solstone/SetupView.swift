@@ -240,6 +240,7 @@ struct SetupView: View {
                             .font(JournalMarkFont.isRegistered
                                 ? .custom("Comfortaa-Bold", size: 34, relativeTo: .largeTitle)
                                 : .system(size: 34, weight: .bold, design: .rounded))
+                            .lineSpacing(JournalMarkFont.lineSpacing(for: UICopy.SETUP_WELCOME_HEADLINE, size: 34))
                             .tracking(-1)
                             .foregroundStyle(SetupChromeColor.ink(for: colorScheme))
                         Text(MacStrings.macos_local_welcome())
@@ -744,6 +745,7 @@ struct SetupView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     Text(MacStrings.macos_local_connect())
                         .font(.custom("Comfortaa-Bold", size: 29, relativeTo: .title))
+                        .lineSpacing(max(3, JournalMarkFont.lineSpacing(for: MacStrings.macos_local_connect(), size: 29)))
                         .tracking(-0.8)
                         .foregroundStyle(SetupChromeColor.ink(for: colorScheme))
                     Text(MacStrings.macos_local_find())

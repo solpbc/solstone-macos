@@ -31,7 +31,7 @@ public struct SetupStep<Card: View, Footer: View>: View {
                         ? .custom("Comfortaa-Bold", size: 34, relativeTo: .largeTitle)
                         : .system(size: 34, weight: .bold, design: .rounded)
                 )
-                .lineSpacing(4)
+                .lineSpacing(max(4, JournalMarkFont.lineSpacing(for: headline, size: 34)))
                 .foregroundStyle(SetupChromeColor.ink(for: colorScheme))
 
             if !explanations.isEmpty {

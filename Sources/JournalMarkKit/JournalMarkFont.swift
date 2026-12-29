@@ -36,4 +36,13 @@ public enum JournalMarkFont {
         isRegistered = true
         Logger.journalMark.info("journal-mark font registered: name=\(font.fontName, privacy: .public) family=\(font.familyName ?? "<unknown>", privacy: .public) registered=\(registered, privacy: .public)")
     }
+
+    /// The extra room a wrapped title needs between its lines. Vietnamese stacks two marks on a
+    /// letter, taller than Comfortaa's own lines allow for. None for any other text.
+    public static func lineSpacing(for text: String, size: CGFloat) -> CGFloat {
+        let stacks = text.precomposedStringWithCanonicalMapping.unicodeScalars.contains {
+            ("\u{1EA0}"..."\u{1EF9}").contains($0)
+        }
+        return stacks ? (size * 0.19).rounded() : 0
+    }
 }

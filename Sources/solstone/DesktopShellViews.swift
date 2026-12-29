@@ -483,8 +483,7 @@ extension SettingsView {
                 if let systemImage {
                     Image(systemName: systemImage).font(.system(size: 16)).accessibilityHidden(true)
                 }
-                Text(title)
-                    .font(DeckStyle.name(20))
+                DeckStyle.title(title, 20)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 if closable, shellLayout != .phone {
@@ -775,8 +774,7 @@ struct AddMoreTile: View {
     }
 
     private var name: some View {
-        Text(MacStrings.macos_desktopshellviews_addmore())
-            .font(DeckStyle.name(compact ? 16 : 17))
+        DeckStyle.title(MacStrings.macos_desktopshellviews_addmore(), compact ? 16 : 17)
             .foregroundStyle(SetupChromeColor.ink(for: scheme))
     }
 }
