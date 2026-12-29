@@ -1022,6 +1022,14 @@ struct SiteExclusionRecordingTests {
 
         let storage = StorageManager(baseDirectory: root)
         let manager = CaptureManager(storageManager: storage)
+        manager.accessibilityProbe = AccessibilityProbe(readWorks: { true })
+        manager.siteSamplerHooks = SiteSamplerHooks(runningApplications: { [] }, copyOnScreen: { [] })
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        let applied = OSAllocatedUnfairLock(initialState: [[String]]())
+        manager.siteSamplerHooks.didApplySites = { sites in
+            applied.withLock { $0.append(sites) }
+        }
+#endif
         // While something needs readings (here, desktop activity), the list alone decides.
         manager.setActivityNeedsSiteReads(true)
 
@@ -1031,10 +1039,15 @@ struct SiteExclusionRecordingTests {
         try await manager.waitForSiteListDrain()
 
         let sampler = try #require(manager.siteSampler)
-        let polling1 = await sampler.isPollingForTesting
-        #expect(polling1)
-        let applied = await sampler.appliedSitesForTesting
-        #expect(applied == [["a.com"], [], ["b.com"]])
+        try await waitUntil(timeout: .seconds(2), poll: .milliseconds(5)) {
+            await sampler.isPollingForTesting
+        }
+        let generation = await sampler.appliedGenerationForTesting
+        #expect(generation == manager.siteListGeneration)
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        let history = applied.withLock { $0 }
+        #expect(history == [["a.com"], [], ["b.com"]])
+#endif
 
         manager.updateSiteRule([])
         try await manager.waitForSiteListDrain()

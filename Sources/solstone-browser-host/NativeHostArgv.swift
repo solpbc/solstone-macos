@@ -117,44 +117,6 @@ public enum NativeHostArgv {
     }
 }
 
-public enum NativeHostRelayEvent: Sendable, Equatable {
-    case stdinEOF
-    case sigterm
-    case hostBye
-    case hostUnsupported
-    case appLoss
-    case forwardFailure
-    case hostAccepted
-    case extensionFrame
-}
-
-public enum NativeHostRelayEffect: Sendable, Equatable {
-    case forwardToApp
-    case forwardToExtension
-    case stop
-}
-
-public struct NativeHostRelayReducer: Sendable {
-    public private(set) var forwardedAcceptance = false
-    private var terminal = false
-
-    public init() {}
-
-    public mutating func reduce(_ event: NativeHostRelayEvent) -> NativeHostRelayEffect {
-        guard !terminal else { return .stop }
-        switch event {
-        case .stdinEOF, .sigterm, .hostBye, .hostUnsupported, .appLoss, .forwardFailure:
-            terminal = true
-            return .stop
-        case .hostAccepted:
-            forwardedAcceptance = true
-            return .forwardToExtension
-        case .extensionFrame:
-            return .forwardToApp
-        }
-    }
-}
-
 public enum NativeHostPaths {
     public static let socketName = "host.sock"
     public static let fenceName = "host.fence"

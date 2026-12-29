@@ -148,26 +148,6 @@ struct NativeHostArgvTests {
         #expect(throws: NativeHostArgvError.rejected) { try NativeHostArgv.parse(["/manifest.json", "unknown@example.invalid"], allowlist: allowlist) }
         #expect(throws: NativeHostArgvError.rejected) { try NativeHostArgv.parse(["chrome-extension://unknown/"], allowlist: allowlist) }
     }
-
-    @Test func terminalReducerCannotInventAcceptance() {
-        var failed = NativeHostRelayReducer()
-        let forwarded = failed.reduce(.extensionFrame)
-        let stopped = failed.reduce(.forwardFailure)
-        let afterStop = failed.reduce(.hostAccepted)
-        #expect(forwarded == .forwardToApp)
-        #expect(stopped == .stop)
-        #expect(afterStop == .stop)
-        #expect(!failed.forwardedAcceptance)
-
-        for event in [NativeHostRelayEvent.stdinEOF, .sigterm, .hostBye, .hostUnsupported, .appLoss] {
-            var reducer = NativeHostRelayReducer()
-            let first = reducer.reduce(event)
-            let second = reducer.reduce(.hostAccepted)
-            #expect(first == .stop)
-            #expect(second == .stop)
-            #expect(!reducer.forwardedAcceptance)
-        }
-    }
 }
 
 @Suite("NativeHostSessions")

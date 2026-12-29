@@ -87,6 +87,9 @@ struct SiteSamplerHooks: Sendable {
     private var bravePIDsOverride: (@Sendable () -> Set<pid_t>)?
     private var firefoxPIDsOverride: (@Sendable () -> Set<pid_t>)?
 
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+    var didApplySites: (@Sendable ([String]) -> Void)?
+#endif
     var runningApplications: @Sendable () -> [RunningApp]
 
     var safariPIDs: @Sendable () -> Set<pid_t> {
@@ -430,8 +433,6 @@ actor SiteSampler {
         appliedGeneration
     }
 
-    internal private(set) var appliedSitesForTesting: [[String]] = []
-
     func setSitesForTesting(_ newSites: [String]) {
         self.sites = newSites
     }
@@ -459,7 +460,6 @@ actor SiteSampler {
     func applySites(_ newSites: [String], generation: UInt64) async {
         guard generation >= appliedGeneration else { return }
         appliedGeneration = generation
-        appliedSitesForTesting.append(newSites)
         self.sites = newSites
         self.decisions = SiteDecision()
         self.recentPendingKeys.removeAll()
@@ -480,6 +480,9 @@ actor SiteSampler {
         } else if pollTimer == nil, demanded {
             await start()
         }
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        hooks.didApplySites?(sites)
+#endif
     }
 
     func setDemand(_ needed: Bool) async {

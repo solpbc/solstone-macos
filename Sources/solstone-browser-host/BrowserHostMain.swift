@@ -66,7 +66,6 @@ enum BrowserHostMain {
     }
 
     private static func relay(stdin: Int32, socket: Int32, stop: NativeHostStopFlag) {
-        var reducer = NativeHostRelayReducer()
         var stdinDecoder = NativeHostFrameDecoder(direction: .extensionToHost, initialControl: true)
         var stdinBuffer = [UInt8](repeating: 0, count: 65536)
         guard (try? NativeHostFrameIO.makeNonblocking(stdin)) != nil else { return }
@@ -74,22 +73,15 @@ enum BrowserHostMain {
         var receivedFirstFrame = false
 
         while true {
-            if stop.value {
-                _ = reducer.reduce(.sigterm)
-                return
-            }
+            if stop.value { return }
             var descriptors = [
                 pollfd(fd: socket, events: Int16(POLLIN), revents: 0),
                 pollfd(fd: stdin, events: Int16(POLLIN), revents: 0)
             ]
             let ready = poll(&descriptors, nfds_t(descriptors.count), 250)
-            if stop.value {
-                _ = reducer.reduce(.sigterm)
-                return
-            }
+            if stop.value { return }
             if ready < 0 {
                 if errno == EINTR { continue }
-                _ = reducer.reduce(.appLoss)
                 return
             }
             do { try stdinDecoder.checkDeadline() }
@@ -109,7 +101,6 @@ enum BrowserHostMain {
                         direction: .hostToExtension,
                         shouldCancel: { stop.value }
                     ) else {
-                        _ = reducer.reduce(.appLoss)
                         return
                     }
                     try NativeHostFrameIO.writeFrame(
@@ -119,36 +110,21 @@ enum BrowserHostMain {
                         timeoutMs: BrowserHostLimits.helperFallback.handshakeMs,
                         shouldCancel: { stop.value }
                     )
-                    if isBye(response.body) {
-                        _ = reducer.reduce(.hostBye)
-                        return
-                    }
-                    if isUnsupported(response.body) {
-                        _ = reducer.reduce(.hostUnsupported)
-                        return
-                    }
-                    _ = reducer.reduce(.hostAccepted)
+                    let type = messageType(response.body)
+                    if type == "bye" || type == "unsupported" { return }
                 } catch {
-                    _ = reducer.reduce(.forwardFailure)
                     return
                 }
             }
 
-            if stop.value {
-                _ = reducer.reduce(.sigterm)
-                return
-            }
+            if stop.value { return }
             if descriptors[1].revents & (Int16(POLLIN) | Int16(POLLHUP) | Int16(POLLERR)) != 0 {
                 let amount = stdinBuffer.withUnsafeMutableBytes { raw in
                     Darwin.read(stdin, raw.baseAddress!, raw.count)
                 }
-                if amount == 0 {
-                    _ = reducer.reduce(.stdinEOF)
-                    return
-                }
+                if amount == 0 { return }
                 if amount < 0 {
                     if errno == EINTR || errno == EAGAIN { continue }
-                    _ = reducer.reduce(.forwardFailure)
                     return
                 }
                 do {
@@ -162,19 +138,13 @@ enum BrowserHostMain {
                             direction: .extensionToHost,
                             shouldCancel: { stop.value }
                         )
-                        _ = reducer.reduce(.extensionFrame)
                     }
                 } catch {
-                    _ = reducer.reduce(.forwardFailure)
                     return
                 }
             }
         }
     }
-
-    private static func isBye(_ bytes: Data) -> Bool { messageType(bytes) == "bye" }
-
-    private static func isUnsupported(_ bytes: Data) -> Bool { messageType(bytes) == "unsupported" }
 
     private static func messageType(_ bytes: Data) -> String? {
         guard let object = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any] else { return nil }
