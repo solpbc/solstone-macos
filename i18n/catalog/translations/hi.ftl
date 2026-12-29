@@ -4028,7 +4028,7 @@ macos.folders.software.onnote = टूलकिट, कोड लाइब्र
 
 macos.folders.software.showall = सभी { $count } दिखाएँ
 
-macos.folders.software.staysnote = आपके जर्नल में पहले से मौजूद डेटा वहीं रहता है।
+macos.folders.software.staysnote = आपके जर्नल में पहले से मौजूद डेटा वहीं रहेगा।
 
 macos.folders.software.toggle = सॉफ़्टवेयर पैकेज जोड़ें
 
