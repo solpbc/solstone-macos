@@ -2195,25 +2195,25 @@
 	<key>m6d61636f732e666f6c646572732e73636f70656e6f7465</key>
 	<string>Unterordner sind inbegriffen. Downloads werden erst nach Abschluss berücksichtigt. versteckte Dateien werden übersprungen.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d616374696f6e</key>
-	<string>bring them in</string>
+	<string>übernehmen</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d626f6479</key>
-	<string>anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later.</string>
+	<string>alles darin, was den gewählten Typen und dem Zeitraum entspricht, wird in dein Journal übernommen. das können tausende Dateien sein, und sie bleiben dort, wenn du das später ausschaltest.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d7469746c65</key>
-	<string>bring in software packages?</string>
+	<string>Softwarepakete übernehmen?</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e68656164696e67</key>
-	<string>software packages</string>
+	<string>Softwarepakete</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e6c6566746f7574</key>
-	<string>software packages left out</string>
+	<string>ausgelassene Softwarepakete</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e6f66666e6f7465</key>
-	<string>toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on.</string>
+	<string>Toolkits, Code-Bibliotheken und Build-Ausgaben sind meist nicht deine eigene Arbeit und bleiben daher ausgelassen, sofern du das nicht einschaltest.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e6f6e6e6f7465</key>
-	<string>toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose.</string>
+	<string>Toolkits, Code-Bibliotheken und Build-Ausgaben werden ebenfalls übernommen, aber nur, was den gewählten Typen und dem Zeitraum entspricht.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e73686f77616c6c</key>
-	<string>show all ⁨%1$@⁩</string>
+	<string>alle ⁨%1$@⁩ anzeigen</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e73746179736e6f7465</key>
-	<string>what's already in your journal stays.</string>
+	<string>was schon in deinem Journal ist, bleibt dort.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e746f67676c65</key>
-	<string>bring in software packages</string>
+	<string>Softwarepakete übernehmen</string>
 	<key>m6d61636f732e666f6c646572732e7374617973</key>
 	<string>was schon in deinem Journal ist, bleibt dort, wenn du eine Datei aus dem Ordner löschst, pausierst oder die Quelle ausschaltest.</string>
 	<key>m6d61636f732e666f6c646572732e74776f</key>

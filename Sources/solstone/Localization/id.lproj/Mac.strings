@@ -2195,25 +2195,25 @@
 	<key>m6d61636f732e666f6c646572732e73636f70656e6f7465</key>
 	<string>termasuk subfolder. unduhan yang belum selesai menunggu sampai selesai; file tersembunyi dilewati.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d616374696f6e</key>
-	<string>bring them in</string>
+	<string>masukkan paket tersebut</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d626f6479</key>
-	<string>anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later.</string>
+	<string>apa pun di dalamnya yang cocok dengan jenis dan rentang pilihan Anda akan masuk ke jurnal Anda. jumlahnya dapat mencapai ribuan file, dan file tersebut tetap ada di sana jika Anda menonaktifkan opsi ini nanti.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d7469746c65</key>
-	<string>bring in software packages?</string>
+	<string>masukkan paket perangkat lunak?</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e68656164696e67</key>
-	<string>software packages</string>
+	<string>paket perangkat lunak</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e6c6566746f7574</key>
-	<string>software packages left out</string>
+	<string>paket perangkat lunak yang tidak disertakan</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e6f66666e6f7465</key>
-	<string>toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on.</string>
+	<string>toolkit, pustaka kode, dan hasil build biasanya bukan hasil kerja Anda sendiri, jadi semuanya tidak disertakan kecuali Anda mengaktifkan opsi ini.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e6f6e6e6f7465</key>
-	<string>toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose.</string>
+	<string>toolkit, pustaka kode, dan hasil build juga masuk, tetapi hanya yang cocok dengan jenis dan rentang pilihan Anda.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e73686f77616c6c</key>
-	<string>show all ⁨%1$@⁩</string>
+	<string>tampilkan semua (⁨%1$@⁩)</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e73746179736e6f7465</key>
-	<string>what's already in your journal stays.</string>
+	<string>yang sudah ada di jurnal Anda tetap ada.</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e746f67676c65</key>
-	<string>bring in software packages</string>
+	<string>masukkan paket perangkat lunak</string>
 	<key>m6d61636f732e666f6c646572732e7374617973</key>
 	<string>yang sudah ada di jurnal Anda tetap ada jika Anda menghapus file dari folder, menjeda, atau menonaktifkan ini.</string>
 	<key>m6d61636f732e666f6c646572732e74776f</key>

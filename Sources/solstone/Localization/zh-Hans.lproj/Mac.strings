@@ -2195,25 +2195,25 @@
 	<key>m6d61636f732e666f6c646572732e73636f70656e6f7465</key>
 	<string>包括子文件夹。未完成的下载会等到完成后再导入，隐藏文件会跳过。</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d616374696f6e</key>
-	<string>bring them in</string>
+	<string>导入它们</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d626f6479</key>
-	<string>anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later.</string>
+	<string>其中符合你选择的种类和范围的内容都会进入你的 journal。这可能包含数千个文件。如果之后关闭此项，这些文件仍会留在你的 journal 里。</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e636f6e6669726d7469746c65</key>
-	<string>bring in software packages?</string>
+	<string>导入软件包？</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e68656164696e67</key>
-	<string>software packages</string>
+	<string>软件包</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e6c6566746f7574</key>
-	<string>software packages left out</string>
+	<string>已排除的软件包</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e6f66666e6f7465</key>
-	<string>toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on.</string>
+	<string>工具包、代码库和构建输出通常不是你自己的作品，除非打开此项，否则不会导入。</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e6f6e6e6f7465</key>
-	<string>toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose.</string>
+	<string>工具包、代码库和构建输出也会导入，但只限于符合你选择的种类和范围的内容。</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e73686f77616c6c</key>
-	<string>show all ⁨%1$@⁩</string>
+	<string>显示全部 ⁨%1$@⁩ 个</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e73746179736e6f7465</key>
-	<string>what's already in your journal stays.</string>
+	<string>已经在你的 journal 里的内容会留着。</string>
 	<key>m6d61636f732e666f6c646572732e736f6674776172652e746f67676c65</key>
-	<string>bring in software packages</string>
+	<string>导入软件包</string>
 	<key>m6d61636f732e666f6c646572732e7374617973</key>
 	<string>如果你从文件夹删除文件、暂停或关闭此项，已经在你的 journal 里的内容会留着。</string>
 	<key>m6d61636f732e666f6c646572732e74776f</key>

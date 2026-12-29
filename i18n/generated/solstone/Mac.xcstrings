@@ -152059,7 +152059,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring them in"
+            "value": "übernehmen"
           }
         },
         "en-US": {
@@ -152071,31 +152071,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring them in"
+            "value": "agregarlos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring them in"
+            "value": "les importer"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring them in"
+            "value": "इन्हें जोड़ें"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring them in"
+            "value": "masukkan paket tersebut"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring them in"
+            "value": "importali"
           }
         },
         "ja": {
@@ -152119,31 +152119,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring them in"
+            "value": "၎င်းတို့ကို ထည့်သွင်း"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring them in"
+            "value": "importá-los"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring them in"
+            "value": "వాటిని తీసుకురండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring them in"
+            "value": "นำเข้าแพ็กเกจเหล่านี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring them in"
+            "value": "导入它们"
           }
         }
       }
@@ -152153,7 +152153,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+            "value": "alles darin, was den gewählten Typen und dem Zeitraum entspricht, wird in dein Journal übernommen. das können tausende Dateien sein, und sie bleiben dort, wenn du das später ausschaltest."
           }
         },
         "en-US": {
@@ -152165,31 +152165,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+            "value": "todo lo que haya dentro de esos paquetes y coincida con los tipos y el período que elegiste irá a tu diario. pueden ser miles de archivos y se quedarán ahí si desactivas esto después."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+            "value": "tout ce qu’ils contiennent et qui correspond aux types et à la période que tu as choisis ira dans ton journal. cela peut représenter des milliers de fichiers, et ils y restent si tu désactives cette option plus tard."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+            "value": "इनके अंदर जो कुछ भी आपके चुने हुए प्रकार और दायरे से मेल खाता है, वह आपके जर्नल में जाएगा। ये हज़ारों फ़ाइलें हो सकती हैं, और बाद में इसे बंद करने पर भी वे वहीं रहती हैं।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+            "value": "apa pun di dalamnya yang cocok dengan jenis dan rentang pilihan Anda akan masuk ke jurnal Anda. jumlahnya dapat mencapai ribuan file, dan file tersebut tetap ada di sana jika Anda menonaktifkan opsi ini nanti."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+            "value": "tutto ciò che contengono e che corrisponde ai tipi e all'intervallo che hai scelto andrà nel tuo diario. possono essere migliaia di file e resteranno lì se in seguito disattivi questa opzione."
           }
         },
         "ja": {
@@ -152213,31 +152213,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+            "value": "ရွေးထားသည့် အမျိုးအစားများနှင့် အပိုင်းအခြားတို့နှင့် ကိုက်ညီသော ၎င်းတို့အတွင်းရှိ မည်သည့်အရာမဆို သင့်ဂျာနယ်ထဲ ရောက်သွားမည်။ ဖိုင်ပေါင်း ထောင်နှင့်ချီ ဖြစ်နိုင်ပြီး နောက်မှ ဤအရာကို ပိတ်လျှင်လည်း ထိုနေရာတွင် ဆက်ရှိနေမည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+            "value": "tudo o que estiver dentro deles e corresponder aos tipos e ao intervalo que você escolheu vai para o seu diário. podem ser milhares de arquivos, e eles continuam lá se você desativar isto depois."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+            "value": "వాటిలో మీరు ఎంచుకున్న రకాలకు, పరిధికి సరిపోయేవి ఏవైనా మీ జర్నల్‌లోకి వెళ్తాయి. అవి వేల కొద్దీ ఫైళ్లు కావచ్చు; తర్వాత దీన్ని ఆఫ్ చేసినా అవి అక్కడే ఉంటాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+            "value": "ไฟล์ใดก็ตามข้างในที่ตรงกับประเภทไฟล์และช่วงเวลาที่คุณเลือกจะเข้า journal ของคุณ ซึ่งอาจมีหลายพันไฟล์ และไฟล์เหล่านั้นจะยังอยู่หากคุณปิดตัวเลือกนี้ภายหลัง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later."
+            "value": "其中符合你选择的种类和范围的内容都会进入你的 journal。这可能包含数千个文件。如果之后关闭此项，这些文件仍会留在你的 journal 里。"
           }
         }
       }
@@ -152247,7 +152247,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages?"
+            "value": "Softwarepakete übernehmen?"
           }
         },
         "en-US": {
@@ -152259,31 +152259,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages?"
+            "value": "¿agregar paquetes de software?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages?"
+            "value": "importer les paquets logiciels ?"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages?"
+            "value": "सॉफ़्टवेयर पैकेज जोड़ें?"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages?"
+            "value": "masukkan paket perangkat lunak?"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages?"
+            "value": "importare i pacchetti software?"
           }
         },
         "ja": {
@@ -152307,31 +152307,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages?"
+            "value": "ဆော့ဖ်ဝဲ ပက်ကေ့ချ်များ ထည့်သွင်းမည်လား။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages?"
+            "value": "importar pacotes de software?"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages?"
+            "value": "సాఫ్ట్‌వేర్ ప్యాకేజీలను తీసుకురావాలా?"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages?"
+            "value": "นำเข้าแพ็กเกจซอฟต์แวร์ไหม?"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages?"
+            "value": "导入软件包？"
           }
         }
       }
@@ -152341,7 +152341,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages"
+            "value": "Softwarepakete"
           }
         },
         "en-US": {
@@ -152353,31 +152353,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages"
+            "value": "paquetes de software"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages"
+            "value": "paquets logiciels"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages"
+            "value": "सॉफ़्टवेयर पैकेज"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages"
+            "value": "paket perangkat lunak"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages"
+            "value": "pacchetti software"
           }
         },
         "ja": {
@@ -152401,31 +152401,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages"
+            "value": "ဆော့ဖ်ဝဲ ပက်ကေ့ချ်များ"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages"
+            "value": "pacotes de software"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages"
+            "value": "సాఫ్ట్‌వేర్ ప్యాకేజీలు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages"
+            "value": "แพ็กเกจซอฟต์แวร์"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages"
+            "value": "软件包"
           }
         }
       }
@@ -152435,7 +152435,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages left out"
+            "value": "ausgelassene Softwarepakete"
           }
         },
         "en-US": {
@@ -152447,31 +152447,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages left out"
+            "value": "paquetes de software excluidos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages left out"
+            "value": "paquets logiciels exclus"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages left out"
+            "value": "शामिल न किए गए सॉफ़्टवेयर पैकेज"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages left out"
+            "value": "paket perangkat lunak yang tidak disertakan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages left out"
+            "value": "pacchetti software esclusi"
           }
         },
         "ja": {
@@ -152495,31 +152495,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages left out"
+            "value": "ချန်ထားသည့် ဆော့ဖ်ဝဲ ပက်ကေ့ချ်များ"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages left out"
+            "value": "pacotes de software deixados de fora"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages left out"
+            "value": "మినహాయించిన సాఫ్ట్‌వేర్ ప్యాకేజీలు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages left out"
+            "value": "แพ็กเกจซอฟต์แวร์ที่เว้นไว้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "software packages left out"
+            "value": "已排除的软件包"
           }
         }
       }
@@ -152529,7 +152529,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+            "value": "Toolkits, Code-Bibliotheken und Build-Ausgaben sind meist nicht deine eigene Arbeit und bleiben daher ausgelassen, sofern du das nicht einschaltest."
           }
         },
         "en-US": {
@@ -152541,31 +152541,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+            "value": "los kits de herramientas, las bibliotecas de código y la salida de compilación no suelen ser trabajo tuyo, así que quedan fuera a menos que actives esto."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+            "value": "les kits de développement, les bibliothèques de code et les fichiers générés par la compilation ne sont généralement pas ton propre travail ; ils restent donc exclus sauf si tu actives cette option."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+            "value": "टूलकिट, कोड लाइब्रेरी और बिल्ड आउटपुट आमतौर पर आपका अपना काम नहीं होते, इसलिए जब तक आप इसे चालू न करें, ये शामिल नहीं रहते।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+            "value": "toolkit, pustaka kode, dan hasil build biasanya bukan hasil kerja Anda sendiri, jadi semuanya tidak disertakan kecuali Anda mengaktifkan opsi ini."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+            "value": "toolkit, librerie di codice e output di compilazione di solito non sono un tuo lavoro, quindi restano esclusi a meno che tu non attivi questa opzione."
           }
         },
         "ja": {
@@ -152589,31 +152589,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+            "value": "ကိရိယာအစုံများ၊ ကုဒ် စာကြည့်တိုက်များနှင့် ဘီလ်ဒ် အထွက်များသည် အများအားဖြင့် ကိုယ်ပိုင်လက်ရာ မဟုတ်သဖြင့် ဤအရာကို မဖွင့်မချင်း ချန်ထားမည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+            "value": "kits de ferramentas, bibliotecas de código e saída de compilação geralmente não são trabalho seu, então ficam de fora, a menos que você ative isto."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+            "value": "టూల్‌కిట్‌లు, కోడ్ లైబ్రరీలు, బిల్డ్ అవుట్‌పుట్ సాధారణంగా మీ సొంత పని కాదు, కాబట్టి మీరు దీన్ని ఆన్ చేసే వరకు అవి బయటే ఉంటాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+            "value": "ชุดเครื่องมือ ไลบรารีโค้ด และผลลัพธ์จากการบิลด์มักไม่ใช่งานของคุณเอง จึงจะเว้นไว้หากคุณไม่เปิดตัวเลือกนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output usually aren't your own work, so they stay out unless you turn this on."
+            "value": "工具包、代码库和构建输出通常不是你自己的作品，除非打开此项，否则不会导入。"
           }
         }
       }
@@ -152623,7 +152623,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+            "value": "Toolkits, Code-Bibliotheken und Build-Ausgaben werden ebenfalls übernommen, aber nur, was den gewählten Typen und dem Zeitraum entspricht."
           }
         },
         "en-US": {
@@ -152635,31 +152635,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+            "value": "los kits de herramientas, las bibliotecas de código y la salida de compilación también se reciben, pero solo lo que coincida con los tipos y el período que elegiste."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+            "value": "les kits de développement, les bibliothèques de code et les fichiers générés par la compilation sont aussi importés, mais uniquement ce qui correspond aux types et à la période que tu as choisis."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+            "value": "टूलकिट, कोड लाइब्रेरी और बिल्ड आउटपुट भी आते हैं, लेकिन सिर्फ़ वही जो आपके चुने हुए प्रकार और दायरे से मेल खाता है।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+            "value": "toolkit, pustaka kode, dan hasil build juga masuk, tetapi hanya yang cocok dengan jenis dan rentang pilihan Anda."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+            "value": "arrivano anche toolkit, librerie di codice e output di compilazione, ma solo ciò che corrisponde ai tipi e all'intervallo che hai scelto."
           }
         },
         "ja": {
@@ -152683,31 +152683,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+            "value": "ကိရိယာအစုံများ၊ ကုဒ် စာကြည့်တိုက်များနှင့် ဘီလ်ဒ် အထွက်များလည်း ဝင်လာမည်ဖြစ်သော်လည်း ရွေးထားသည့် အမျိုးအစားများနှင့် အပိုင်းအခြားတို့နှင့် ကိုက်ညီသည့်အရာများသာ ပါဝင်မည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+            "value": "kits de ferramentas, bibliotecas de código e saída de compilação também entram, mas só o que corresponde aos tipos e ao intervalo que você escolheu."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+            "value": "టూల్‌కిట్‌లు, కోడ్ లైబ్రరీలు, బిల్డ్ అవుట్‌పుట్ కూడా వస్తాయి, కానీ మీరు ఎంచుకున్న రకాలకు, పరిధికి సరిపోయేవి మాత్రమే."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+            "value": "ชุดเครื่องมือ ไลบรารีโค้ด และผลลัพธ์จากการบิลด์จะเข้ามาด้วย แต่เฉพาะที่ตรงกับประเภทไฟล์และช่วงเวลาที่คุณเลือก"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "toolkits, code libraries and build output come in too, but only what matches the kinds and range you chose."
+            "value": "工具包、代码库和构建输出也会导入，但只限于符合你选择的种类和范围的内容。"
           }
         }
       }
@@ -152717,7 +152717,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "show all ⁨%1$@⁩"
+            "value": "alle ⁨%1$@⁩ anzeigen"
           }
         },
         "en-US": {
@@ -152729,31 +152729,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "show all ⁨%1$@⁩"
+            "value": "mostrar los ⁨%1$@⁩"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "show all ⁨%1$@⁩"
+            "value": "tout afficher (⁨%1$@⁩)"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "show all ⁨%1$@⁩"
+            "value": "सभी ⁨%1$@⁩ दिखाएँ"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "show all ⁨%1$@⁩"
+            "value": "tampilkan semua (⁨%1$@⁩)"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "show all ⁨%1$@⁩"
+            "value": "mostra tutti (⁨%1$@⁩)"
           }
         },
         "ja": {
@@ -152777,31 +152777,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "show all ⁨%1$@⁩"
+            "value": "အားလုံး ⁨%1$@⁩ ခု ပြ"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "show all ⁨%1$@⁩"
+            "value": "mostrar todos os ⁨%1$@⁩"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "show all ⁨%1$@⁩"
+            "value": "అన్నీ చూపండి (⁨%1$@⁩)"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "show all ⁨%1$@⁩"
+            "value": "แสดงทั้งหมด ⁨%1$@⁩ รายการ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "show all ⁨%1$@⁩"
+            "value": "显示全部 ⁨%1$@⁩ 个"
           }
         }
       }
@@ -152811,7 +152811,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays."
+            "value": "was schon in deinem Journal ist, bleibt dort."
           }
         },
         "en-US": {
@@ -152823,31 +152823,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays."
+            "value": "lo que ya está en tu diario se queda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays."
+            "value": "ce qui est déjà dans ton journal y reste."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays."
+            "value": "आपके जर्नल में पहले से मौजूद डेटा वहीं रहता है।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays."
+            "value": "yang sudah ada di jurnal Anda tetap ada."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays."
+            "value": "quello che è già nel tuo diario resta."
           }
         },
         "ja": {
@@ -152871,31 +152871,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays."
+            "value": "သင့်ဂျာနယ်ထဲ ရောက်ပြီးသမျှ ထိုနေရာတွင် ဆက်ရှိမည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays."
+            "value": "o que já está no seu diário continua lá."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays."
+            "value": "ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అక్కడే ఉంటుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays."
+            "value": "สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays."
+            "value": "已经在你的 journal 里的内容会留着。"
           }
         }
       }
@@ -152905,7 +152905,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages"
+            "value": "Softwarepakete übernehmen"
           }
         },
         "en-US": {
@@ -152917,31 +152917,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages"
+            "value": "agregar paquetes de software"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages"
+            "value": "importer les paquets logiciels"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages"
+            "value": "सॉफ़्टवेयर पैकेज जोड़ें"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages"
+            "value": "masukkan paket perangkat lunak"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages"
+            "value": "importa pacchetti software"
           }
         },
         "ja": {
@@ -152965,31 +152965,31 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages"
+            "value": "ဆော့ဖ်ဝဲ ပက်ကေ့ချ်များ ထည့်သွင်း"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages"
+            "value": "importar pacotes de software"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages"
+            "value": "సాఫ్ట్‌వేర్ ప్యాకేజీలను తీసుకురండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages"
+            "value": "นำเข้าแพ็กเกจซอฟต์แวร์"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "bring in software packages"
+            "value": "导入软件包"
           }
         }
       }
@@ -180188,13 +180188,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ von ⁨%3$@⁩ fertig"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ von ⁨%3$@⁩ fertig"
                     }
                   }
                 }
@@ -180241,16 +180241,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ completadas"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ completada"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ completadas"
                     }
                   }
                 }
@@ -180269,16 +180275,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ sur ⁨%3$@⁩ terminées"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ sur ⁨%3$@⁩ terminée"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ sur ⁨%3$@⁩ terminées"
                     }
                   }
                 }
@@ -180300,13 +180312,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "पूरे हुए: ⁨%3$@⁩ में से ⁨%2$@⁩"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "पूरे हुए: ⁨%3$@⁩ में से ⁨%2$@⁩"
                     }
                   }
                 }
@@ -180325,16 +180337,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ dari ⁨%3$@⁩ selesai"
                     }
                   }
                 }
@@ -180353,16 +180359,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ su ⁨%3$@⁩ completati"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ su ⁨%3$@⁩ completato"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ su ⁨%3$@⁩ completati"
                     }
                   }
                 }
@@ -180465,16 +180477,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%3$@⁩ အနက် ⁨%2$@⁩ ခု ပြီးပြီ"
                     }
                   }
                 }
@@ -180493,16 +180499,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ concluídas"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ concluída"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ concluídas"
                     }
                   }
                 }
@@ -180524,13 +180536,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%3$@⁩ స్క్రీన్‌షాట్‌లో ⁨%2$@⁩ పూర్తి"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "⁨%3$@⁩ స్క్రీన్‌షాట్‌లలో ⁨%2$@⁩ పూర్తి"
                     }
                   }
                 }
@@ -180549,16 +180561,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "เสร็จแล้ว ⁨%2$@⁩ จาก ⁨%3$@⁩ ภาพ"
                     }
                   }
                 }
@@ -180577,16 +180583,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ done"
+                      "value": "已完成 ⁨%2$@⁩/⁨%3$@⁩"
                     }
                   }
                 }
