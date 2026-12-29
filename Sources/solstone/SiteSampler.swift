@@ -1016,40 +1016,13 @@ actor SiteSampler {
                     continue
                 }
 
+                // A title that couldn't be read goes through as missing. The address decides first, so
+                // a covered page is covered and its wait starts, whatever the titles did.
                 let openTitle = openingTitles[w.wid] ?? nil
-                guard let openTitle = openTitle else {
-                    if var r6 = updatedRule6[w.wid] {
-                        r6.waitStart = HostClock.seconds(ticks: nowTicks())
-                        r6.firstOrdinaryAt = nil
-                        updatedRule6[w.wid] = r6
-                    }
-                    results[w.wid] = (
-                        read: ChromiumPollRead(verdict: .cantTell, cause: .unread, host: nil, readStart: winReadStart, listGeneration: currentGeneration, browser: browser, isPending: false),
-                        completed: false,
-                        cgTitle: w.title,
-                        axTitle: nil
-                    )
-                    continue
-                }
-
-                let openingHash = ChromiumSiteRead.documentIdentityHash(doc: docStr, axTitle: openTitle)
-                updatedLastKnownKeys[w.wid] = (axTitle: openTitle, docHash: openingHash)
-
                 let closeTitle = closingTitles[w.wid] ?? nil
-                guard let closeTitle = closeTitle else {
-                    // Nil closing title is can't tell, cause .unread, completed: false
-                    if var r6 = updatedRule6[w.wid] {
-                        r6.waitStart = HostClock.seconds(ticks: nowTicks())
-                        r6.firstOrdinaryAt = nil
-                        updatedRule6[w.wid] = r6
-                    }
-                    results[w.wid] = (
-                        read: ChromiumPollRead(verdict: .cantTell, cause: .unread, host: nil, readStart: winReadStart, listGeneration: currentGeneration, browser: browser, isPending: false),
-                        completed: false,
-                        cgTitle: w.title,
-                        axTitle: nil
-                    )
-                    continue
+                let openingHash = openTitle.map { ChromiumSiteRead.documentIdentityHash(doc: docStr, axTitle: $0) }
+                if let openTitle, let openingHash {
+                    updatedLastKnownKeys[w.wid] = (axTitle: openTitle, docHash: openingHash)
                 }
 
                 let prev = localPrevTitles[w.wid]
@@ -1091,11 +1064,15 @@ actor SiteSampler {
                     now: HostClock.seconds(ticks: nowTicks()),
                     previousOrdinaryDoc: localPrevOrdinaryDocs[w.wid]
                 )
-                updatedPrevTitles[w.wid] = (cg: cgNow, ax: closeTitle)
-                updatedPrevOrdinaryDocs[w.wid] = eval.verdict == .ordinary ? docStr : nil
+                if openTitle != nil, let closeTitle {
+                    updatedPrevTitles[w.wid] = (cg: cgNow, ax: closeTitle)
+                    updatedPrevOrdinaryDocs[w.wid] = eval.verdict == .ordinary ? docStr : nil
+                } else if eval.verdict == .covered {
+                    updatedPrevOrdinaryDocs[w.wid] = nil
+                }
                 results[w.wid] = (
                     read: ChromiumPollRead(verdict: eval.verdict, cause: eval.cause, host: eval.host, readStart: winReadStart, listGeneration: currentGeneration, browser: browser, isPending: false),
-                    completed: true,
+                    completed: eval.cause != .unread,
                     cgTitle: cgNow,
                     axTitle: closeTitle
                 )

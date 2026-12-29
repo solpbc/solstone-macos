@@ -1193,6 +1193,142 @@ struct ChromiumSiteRuleTests {
         return roundResults.withLock { $0[10] }!.read
     }
 
+    // MARK: - A window title that can't be read
+
+    enum MissingTitle: String, CaseIterable, Sendable { case none, opening, closing }
+
+    struct TitleStep: Sendable {
+        let at: TimeInterval
+        let doc: String
+        var missing: MissingTitle = .none
+        var axTitle = "Page - Google Chrome"
+        var cgTitle = "Page"
+    }
+
+    /// Runs one Chrome window through the sampler, a round per step, and returns each round's read
+    /// and whether the browser had come to be read with caution by then.
+    private func runTitleSteps(_ steps: [TitleStep]) async throws -> [(read: ChromiumPollRead, caution: Bool)] {
+        let step = OSAllocatedUnfairLock(initialState: steps[0])
+        let titleReads = OSAllocatedUnfairLock(initialState: 0)
+        let reads = OSAllocatedUnfairLock(initialState: [ChromiumPollRead]())
+        let caution = OSAllocatedUnfairLock(initialState: false)
+        let reader = MockChromiumReader(windowIDs: [10])
+        reader.customReadDocument = { _, _ in (step.withLock { $0.doc }, false) }
+        reader.customReadTitle = { _, _ in
+            let isOpening = titleReads.withLock { $0 += 1; return $0 % 2 == 1 }
+            let now = step.withLock { $0 }
+            if now.missing == (isOpening ? .opening : .closing) { return nil }
+            return now.axTitle
+        }
+        var hooks = SiteSamplerHooks()
+        hooks.chromePIDs = { [100] }
+        hooks.edgePIDs = { [] }
+        hooks.bravePIDs = { [] }
+        hooks.safariPIDs = { [] }
+        hooks.pipPIDs = { [] }
+        hooks.nowTicks = { Self.makeTicks(fromSeconds: step.withLock { $0.at }) }
+        hooks.copyOnScreen = { [SiteVisibleWindow(windowID: 10, pid: 100, layer: 0, title: step.withLock { $0.cgTitle })] }
+        hooks.chromiumReader = reader
+        let sampler = SiteSampler(
+            isSnapshot: true,
+            hooks: hooks,
+            onPoll: { _ in },
+            onDecisionUpdate: { _, _, _ in },
+            onChromiumReadComplete: { _, results, _, _ in
+                if let read = results[10]?.read { reads.withLock { $0.append(read) } }
+            },
+            onChromiumCautionUpdate: { _, isOn in caution.withLock { $0 = isOn } }
+        )
+        await sampler.applySites(["bank.com"], generation: 1)
+        var seen: [(read: ChromiumPollRead, caution: Bool)] = []
+        for (index, next) in steps.enumerated() {
+            step.withLock { $0 = next }
+            await sampler.performPollForTesting()
+            try await waitUntil(timeout: .seconds(5)) { reads.withLock { $0.count } == index + 1 }
+            #expect(titleReads.withLock { $0 } == 2 * (index + 1))
+            seen.append((reads.withLock { $0[index] }, caution.withLock { $0 }))
+        }
+        return seen
+    }
+
+    private static let bankPage = "https://bank.com/a"
+    private static let newsPage = "https://news.example.com/b"
+
+    @Test(arguments: MissingTitle.allCases)
+    func aCoveredPageHoldsTheNextPageWhicheverTitleIsMissing(_ missing: MissingTitle) async throws {
+        let seen = try await runTitleSteps([
+            TitleStep(at: 10, doc: Self.bankPage, missing: missing),
+            TitleStep(at: 10.5, doc: Self.newsPage),
+            TitleStep(at: 12, doc: Self.newsPage),
+            TitleStep(at: 15.4, doc: Self.newsPage),
+            TitleStep(at: 15.6, doc: Self.newsPage),
+        ])
+        #expect(seen.map(\.read.verdict) == [.covered, .cantTell, .cantTell, .cantTell, .ordinary])
+        #expect(seen[0].read.host == "bank.com")
+        #expect(seen[0].read.cause == nil)
+    }
+
+    @Test(arguments: [MissingTitle.opening, .closing])
+    func anOrdinaryPageWithATitleMissingIsAFailedReadAndStartsNoHold(_ missing: MissingTitle) async throws {
+        let failed = (0..<10).map { TitleStep(at: 10 + Double($0) * 0.5, doc: Self.newsPage, missing: missing) }
+        let seen = try await runTitleSteps(failed + [TitleStep(at: 15, doc: Self.newsPage)])
+        #expect(seen.dropLast().allSatisfy { $0.read.verdict == .cantTell && $0.read.cause == .unread })
+        #expect(seen[8].caution == false)
+        #expect(seen[9].caution)
+        #expect(seen[10].read.verdict == .ordinary)
+        #expect(seen[10].caution == false)
+    }
+
+    @Test(arguments: [MissingTitle.opening, .closing])
+    func coveredPagesWithATitleMissingAreNotFailedReads(_ missing: MissingTitle) async throws {
+        let seen = try await runTitleSteps((0..<11).map {
+            TitleStep(at: 10 + Double($0) * 0.5, doc: Self.bankPage, missing: missing)
+        })
+        #expect(seen.allSatisfy { $0.read.verdict == .covered && !$0.caution })
+    }
+
+    @Test(arguments: [MissingTitle.opening, .closing])
+    func anUnreadPageRestartsAHoldAlreadyRunning(_ missing: MissingTitle) async throws {
+        let seen = try await runTitleSteps([
+            TitleStep(at: 10, doc: Self.bankPage),
+            TitleStep(at: 10.5, doc: Self.newsPage),
+            TitleStep(at: 14, doc: Self.newsPage, missing: missing),
+            TitleStep(at: 15.6, doc: Self.newsPage),
+            TitleStep(at: 20.5, doc: Self.newsPage),
+            TitleStep(at: 20.7, doc: Self.newsPage),
+        ])
+        #expect(seen.map(\.read.verdict) == [.covered, .cantTell, .cantTell, .cantTell, .cantTell, .ordinary])
+    }
+
+    /// The page's title changes on the same document: Chromium's own title moves first.
+    private static func titleChange(at: TimeInterval) -> TitleStep {
+        TitleStep(at: at, doc: newsPage, axTitle: "Page 2 - Google Chrome", cgTitle: "Page")
+    }
+
+    @Test(arguments: [MissingTitle.opening, .closing])
+    func aMissedTitleKeepsWhatTheLastOrdinaryPageWas(_ missing: MissingTitle) async throws {
+        let seen = try await runTitleSteps([
+            TitleStep(at: 10, doc: Self.newsPage),
+            TitleStep(at: 10.5, doc: Self.newsPage, missing: missing),
+            Self.titleChange(at: 11),
+        ])
+        #expect(seen.map(\.read.verdict) == [.ordinary, .cantTell, .ordinary])
+    }
+
+    @Test(arguments: MissingTitle.allCases)
+    func aCoveredPageForgetsWhatTheLastOrdinaryPageWas(_ missing: MissingTitle) async throws {
+        let seen = try await runTitleSteps([
+            TitleStep(at: 10, doc: Self.newsPage),
+            TitleStep(at: 10.5, doc: Self.bankPage, missing: missing),
+            Self.titleChange(at: 11),
+            TitleStep(at: 15, doc: Self.newsPage),
+            TitleStep(at: 16.1, doc: Self.newsPage),
+            TitleStep(at: 20.1, doc: Self.newsPage),
+        ])
+        // The mid-change read can't count towards the five seconds, so they start at 15.
+        #expect(seen.map(\.read.verdict) == [.ordinary, .covered, .cantTell, .cantTell, .cantTell, .ordinary])
+    }
+
     /// A title that ticks between the CG poll and the round (the poll saw "Tick 5", the AX title and the
     /// window server both say "Tick 6" by the time the window is read) reads ordinary.
     @Test func titleThatChangedSinceThePollReadsOrdinaryAgainstTheFreshCGTitle() async {
