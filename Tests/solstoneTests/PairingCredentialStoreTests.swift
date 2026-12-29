@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import JournalMarkKit
 import SolstoneSPL
 import Testing
 @testable import solstone
@@ -518,5 +519,367 @@ struct PairingCredentialStoreTests {
         #expect(coldID == expectedID2)
         #expect(drainFired.count == 1)
         #expect(lockHeld.current == false)
+    }
+
+    @Test func cachedAdmittedRevisionHandlesUnpairedVacantInvalidationAndLegacySlotInvalidation() throws {
+        // 1. Unpaired vacant slot: steady-state cachedAdmittedRevision returns nil with 0 backing reads.
+        let backing = InMemoryKeyedBacking()
+        let slot = KeyedPairingSlot(backing: backing)
+        let store = InMemoryPairingStore(keyedBacking: backing, keyedSlot: slot)
+        let cred = PairingCredentialStore(store: store)
+        let probeIdentity = TunnelPairingIdentity(instanceID: "inst-1", fingerprint: "fp-1")
+
+        #expect(try cred.load() == nil)
+        #expect(slot.cachedStateKind == .vacant)
+        let readsAfterSeed = backing.counts.reads
+        for _ in 0..<10 {
+            #expect(cred.cachedAdmittedRevision(matching: probeIdentity) == nil)
+        }
+        #expect(backing.counts.reads == readsAfterSeed)
+
+        // After invalidateCache() + external save, cachedStateKind is .uncached -> cachedAdmittedRevision
+        // falls through to .miss directly (without calling cred.load() first) and reads the new pairing.
+        let dev = try KeyedTestFixtures.directDevice(handleByte: 0x33)
+        let rawDev = try KeyedPairingSlot.encodeEnvelopeForTesting(device: dev, phase: .approved)
+        let probeBacking = InMemoryKeyedBacking(initialData: rawDev)
+        let probeSlot = KeyedPairingSlot(backing: probeBacking)
+        let probeStored = try #require(try InMemoryPairingStore(keyedBacking: probeBacking, keyedSlot: probeSlot).load())
+        let freshID = TunnelPairingIdentity(
+            instanceID: probeStored.instanceID,
+            fingerprint: probeStored.fingerprint
+        )
+        backing.seedRaw(rawDev)
+        slot.invalidateCache()
+        #expect(slot.cachedStateKind == .uncached)
+        let directRev = try #require(cred.cachedAdmittedRevision(matching: freshID))
+        #expect(!directRev.revision.isEmpty)
+
+        // 2. Unconfirmed -> approved via slot.change(snap, .approve) without cred.load() must fall through to .miss.
+        let dev2 = try KeyedTestFixtures.directDevice(handleByte: 0x44)
+        let b2 = InMemoryKeyedBacking(initialData: try KeyedPairingSlot.encodeEnvelopeForTesting(device: dev2, phase: .unconfirmed))
+        let slot2 = KeyedPairingSlot(backing: b2)
+        let store2 = InMemoryPairingStore(keyedBacking: b2, keyedSlot: slot2)
+        let cred2 = PairingCredentialStore(store: store2)
+        let p2 = try #require(try cred2.load())
+        let id2 = TunnelPairingIdentity(instanceID: p2.instanceID, fingerprint: p2.fingerprint)
+        #expect(cred2.cachedAdmittedRevision(matching: id2) == nil)
+
+        let snapUnconf = try slot2.current()
+        _ = try slot2.change(snapUnconf, .approve)
+        let approvedRev = try #require(cred2.cachedAdmittedRevision(matching: id2))
+        #expect(approvedRev == PairingCredentialRevision(from: p2))
+
+        // 3. Cached legacy pairing falls through to .miss when keyedSlot is invalidated and deleted.
+        let legacyPairing = pairing(instanceID: "legacy-inst")
+        let legacyEncoder = JSONEncoder()
+        legacyEncoder.dateEncodingStrategy = .iso8601
+        let legacyData = try legacyEncoder.encode(legacyPairing)
+        let bLegacy = InMemoryKeyedBacking(initialData: legacyData)
+        let slotLegacy = KeyedPairingSlot(backing: bLegacy)
+        let storeLegacy = InMemoryPairingStore(keyedBacking: bLegacy, keyedSlot: slotLegacy)
+        let credLegacy = PairingCredentialStore(store: storeLegacy)
+        let loadedLegacy = try #require(try credLegacy.load())
+        let legacyID = TunnelPairingIdentity(instanceID: loadedLegacy.instanceID, fingerprint: loadedLegacy.fingerprint)
+        #expect(slotLegacy.cachedStateKind == .legacy)
+        #expect(credLegacy.cachedAdmittedRevision(matching: legacyID) != nil)
+
+        bLegacy.seedRaw(nil)
+        slotLegacy.invalidateCache()
+        #expect(credLegacy.cachedAdmittedRevision(matching: legacyID) == nil)
+    }
+
+    private final class CountingPairingStore: PairingStoring, @unchecked Sendable {
+        private let lock = NSLock()
+        private let inner: InMemoryPairingStore
+        private var _loadCalls = 0
+        private var _carriedRecordReads = 0
+
+        init(inner: InMemoryPairingStore) {
+            self.inner = inner
+        }
+
+        var loadCalls: Int { lock.withLock { _loadCalls } }
+        var carriedRecordReads: Int { lock.withLock { _carriedRecordReads } }
+        var keyedSlot: KeyedPairingSlot? { inner.keyedSlot }
+
+        func load() throws -> StoredPairing? {
+            lock.withLock { _loadCalls += 1 }
+            return try inner.load()
+        }
+
+        func save(_ pairing: StoredPairing) throws { try inner.save(pairing) }
+        func delete() throws { try inner.delete() }
+
+        func loadCarriedPairingRecord() throws -> CarriedPairingRecord {
+            lock.withLock { _carriedRecordReads += 1 }
+            return try inner.loadCarriedPairingRecord()
+        }
+
+        func saveCarriedPairingRecord(_ record: CarriedPairingRecord) throws {
+            try inner.saveCarriedPairingRecord(record)
+        }
+    }
+
+    @Test @MainActor func appStateResolversAndJournalWindowUseCachedAdmissionWithZeroSteadyStateKeychainReads() async throws {
+        let dev = try KeyedTestFixtures.directDevice(handleByte: 0x55)
+        let backing = InMemoryKeyedBacking(initialData: try KeyedPairingSlot.encodeEnvelopeForTesting(device: dev, phase: .approved))
+        let slot = KeyedPairingSlot(backing: backing)
+        defer {
+            backing.setFaults(failDeletes: false)
+            try? slot.removeIfPresent(expectedHandle: dev.handle)
+        }
+        let store = CountingPairingStore(inner: InMemoryPairingStore(keyedBacking: backing, keyedSlot: slot))
+        let suiteName = "resolver-cache-test-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let webOrigins = JournalWebOriginStore(defaults: defaults)
+        let webDataStore = JournalWebDataStoreController(origins: webOrigins)
+        let cred = PairingCredentialStore(store: store, webOriginStore: webOrigins)
+        let loaded = try #require(try cred.load())
+        let identity = TunnelPairingIdentity(instanceID: loaded.instanceID, fingerprint: loaded.fingerprint)
+        let revision = PairingCredentialRevision(from: loaded).revision
+
+        let owner = TunnelLifecycleOwner.dormantForSnapshot(
+            keychainStore: store,
+            credentialStore: cred,
+            loadPairing: { loaded }
+        )
+        owner.state = .connected(localPort: 51580, via: .lan)
+
+        let state = AppState.forSnapshot(
+            config: AppConfig(serverURL: "https://fallback.example"),
+            initialTunnelPairing: loaded,
+            tunnelLifecycleOwner: owner,
+            pairingStoring: store,
+            journalWebDataStore: webDataStore
+        )
+        let homeResolver = AppState.makeHomeBaseURLResolverForTesting(state)
+        let ingestResolver = AppState.makeIngestBaseURLResolverForTesting(state)
+        let routeAuthority = JournalWindowSceneRoot.makeRouteAuthority(appState: state)
+        let storeID = try #require(state.cachedActiveJournalWebsiteDataStoreID())
+        let keptValid = JournalWebView.makeKeptPageValidity(
+            app: state,
+            webView: nil,
+            revision: revision,
+            websiteDataStoreID: storeID
+        )
+
+        // Warm once.
+        _ = try #require(cred.cachedAdmittedRevision(matching: identity))
+        let readsBefore = backing.counts.reads
+        let loadsBefore = store.loadCalls
+        let carriedBefore = store.carriedRecordReads
+
+        // Steady-state keyed approved: all 4 closures stay hot with 0 Keychain backing, load, AND carried-record reads.
+        #expect(state.isJournalMarkConfirmed)
+        for _ in 0..<10 {
+            #expect(await homeResolver.resolve() == .url("http://127.0.0.1:51580"))
+            #expect(await ingestResolver.resolve() == .url("http://127.0.0.1:51580"))
+            #expect(routeAuthority())
+            #expect(keptValid())
+            #expect(state.cachedAdmittedPairingRevision?.revision == revision)
+        }
+        #expect(backing.counts.reads == readsBefore)
+        #expect(store.loadCalls == loadsBefore)
+        #expect(store.carriedRecordReads == carriedBefore)
+
+        // Legacy pairing with unconfirmed mark: homeBase STILL resolves (mark-check path!) with 0 Keychain reads,
+        // while ingestBase is held until mark confirmation.
+        let legacyCred = pairing(instanceID: "legacy-mark-inst")
+        let legacyEncoder = JSONEncoder()
+        legacyEncoder.dateEncodingStrategy = .iso8601
+        let legacyBacking = InMemoryKeyedBacking(initialData: try legacyEncoder.encode(legacyCred))
+        let legacySlot = KeyedPairingSlot(backing: legacyBacking)
+        let legacyStore = CountingPairingStore(inner: InMemoryPairingStore(keyedBacking: legacyBacking, keyedSlot: legacySlot))
+        let legacyCredStore = PairingCredentialStore(store: legacyStore, webOriginStore: webOrigins)
+        let loadedLegacy = try #require(try legacyCredStore.load())
+        let legacyIdentity = TunnelPairingIdentity(instanceID: loadedLegacy.instanceID, fingerprint: loadedLegacy.fingerprint)
+        let legacyOwner = TunnelLifecycleOwner.dormantForSnapshot(
+            keychainStore: legacyStore,
+            credentialStore: legacyCredStore,
+            loadPairing: { loadedLegacy }
+        )
+        legacyOwner.state = .connected(localPort: 51581, via: .lan)
+        let legacyState = AppState.forSnapshot(
+            config: AppConfig(serverURL: "https://fallback.example"),
+            initialTunnelPairing: loadedLegacy,
+            tunnelLifecycleOwner: legacyOwner,
+            pairingStoring: legacyStore,
+            journalWebDataStore: webDataStore
+        )
+        let legacyHomeResolver = AppState.makeHomeBaseURLResolverForTesting(legacyState)
+        let legacyIngestResolver = AppState.makeIngestBaseURLResolverForTesting(legacyState)
+        _ = try #require(legacyCredStore.cachedAdmittedRevision(matching: legacyIdentity))
+        let legacyReadsBefore = legacyBacking.counts.reads
+        let legacyLoadsBefore = legacyStore.loadCalls
+        let legacyCarriedBefore = legacyStore.carriedRecordReads
+        #expect(!legacyState.isJournalMarkConfirmed)
+        #expect(await legacyHomeResolver.resolve() == .url("http://127.0.0.1:51581"))
+        #expect(await legacyIngestResolver.resolve() == .held)
+        #expect(legacyBacking.counts.reads == legacyReadsBefore)
+        #expect(legacyStore.loadCalls == legacyLoadsBefore)
+        #expect(legacyStore.carriedRecordReads == legacyCarriedBefore)
+
+        #expect(legacyState.recordJournalMarkConfirmed(compared: false))
+        let legacyReadsAfterConfirm = legacyBacking.counts.reads
+        let legacyLoadsAfterConfirm = legacyStore.loadCalls
+        let legacyCarriedAfterConfirm = legacyStore.carriedRecordReads
+        for _ in 0..<10 {
+            #expect(await legacyHomeResolver.resolve() == .url("http://127.0.0.1:51581"))
+            #expect(await legacyIngestResolver.resolve() == .url("http://127.0.0.1:51581"))
+        }
+        #expect(legacyBacking.counts.reads == legacyReadsAfterConfirm)
+        #expect(legacyStore.loadCalls == legacyLoadsAfterConfirm)
+        #expect(legacyStore.carriedRecordReads == legacyCarriedAfterConfirm)
+
+        // Revoking ordinaryRouteRevoked denies resolvers and JournalWindow closures immediately with 0 reads.
+        owner.beginOrdinaryTrafficFence(for: loaded)
+        #expect(await homeResolver.resolve() == .held)
+        #expect(await ingestResolver.resolve() == .held)
+        #expect(!routeAuthority())
+        #expect(!keptValid())
+        #expect(backing.counts.reads == readsBefore)
+        #expect(store.loadCalls == loadsBefore)
+        #expect(store.carriedRecordReads == carriedBefore)
+        await owner.completeOrdinaryTrafficFence()
+
+        // Failed revoked() slot fence tested against a FRESH connected, non-ordinaryRouteRevoked AppState
+        // so all 4 closures actually reach cachedAdmittedRevision -> fenced .hit(nil) with 0 Keychain reads.
+        let fenceDev = try KeyedTestFixtures.directDevice(handleByte: 0x66)
+        let fenceBacking = InMemoryKeyedBacking(initialData: try KeyedPairingSlot.encodeEnvelopeForTesting(device: fenceDev, phase: .approved))
+        let fenceSlot = KeyedPairingSlot(backing: fenceBacking)
+        defer {
+            fenceBacking.setFaults(failDeletes: false)
+            try? fenceSlot.removeIfPresent(expectedHandle: fenceDev.handle)
+        }
+        let fenceStore = CountingPairingStore(inner: InMemoryPairingStore(keyedBacking: fenceBacking, keyedSlot: fenceSlot))
+        let fenceCred = PairingCredentialStore(store: fenceStore, webOriginStore: webOrigins)
+        let fenceLoaded = try #require(try fenceCred.load())
+        let fenceIdentity = TunnelPairingIdentity(instanceID: fenceLoaded.instanceID, fingerprint: fenceLoaded.fingerprint)
+        let fenceRevision = PairingCredentialRevision(from: fenceLoaded).revision
+        let fenceOwner = TunnelLifecycleOwner.dormantForSnapshot(
+            keychainStore: fenceStore,
+            credentialStore: fenceCred,
+            loadPairing: { fenceLoaded }
+        )
+        fenceOwner.state = .connected(localPort: 51582, via: .lan)
+        let fenceState = AppState.forSnapshot(
+            config: AppConfig(serverURL: "https://fallback.example"),
+            initialTunnelPairing: fenceLoaded,
+            tunnelLifecycleOwner: fenceOwner,
+            pairingStoring: fenceStore,
+            journalWebDataStore: webDataStore
+        )
+        let fenceHome = AppState.makeHomeBaseURLResolverForTesting(fenceState)
+        let fenceIngest = AppState.makeIngestBaseURLResolverForTesting(fenceState)
+        let fenceRouteAuthority = JournalWindowSceneRoot.makeRouteAuthority(appState: fenceState)
+        let fenceStoreID = try #require(fenceState.cachedActiveJournalWebsiteDataStoreID())
+        let fenceKeptValid = JournalWebView.makeKeptPageValidity(
+            app: fenceState,
+            webView: nil,
+            revision: fenceRevision,
+            websiteDataStoreID: fenceStoreID
+        )
+        _ = try #require(fenceCred.cachedAdmittedRevision(matching: fenceIdentity))
+        #expect(!fenceOwner.ordinaryRouteRevoked)
+        #expect(fenceOwner.localPort == 51582)
+        #expect(await fenceHome.resolve() == .url("http://127.0.0.1:51582"))
+        #expect(await fenceIngest.resolve() == .url("http://127.0.0.1:51582"))
+        #expect(fenceRouteAuthority())
+        #expect(fenceKeptValid())
+
+        fenceBacking.setFaults(failDeletes: true)
+        let snap = try fenceSlot.current()
+        _ = try? fenceSlot.change(snap, .revoked)
+        let readsAfterFence = fenceBacking.counts.reads
+        let loadsAfterFence = fenceStore.loadCalls
+        let carriedAfterFence = fenceStore.carriedRecordReads
+        #expect(!fenceOwner.ordinaryRouteRevoked)
+        #expect(fenceOwner.localPort == 51582)
+        #expect(await fenceHome.resolve() == .held)
+        #expect(await fenceIngest.resolve() == .held)
+        #expect(!fenceRouteAuthority())
+        #expect(!fenceKeptValid())
+        #expect(fenceState.cachedAdmittedPairingRevision == nil)
+        #expect(fenceBacking.counts.reads == readsAfterFence)
+        #expect(fenceStore.loadCalls == loadsAfterFence)
+        #expect(fenceStore.carriedRecordReads == carriedAfterFence)
+
+        // Deleting a live connected pairing (.keyed -> .vacant) immediately denies all four closures
+        // with 0 steady-state Keychain reads afterward.
+        let delDev = try KeyedTestFixtures.directDevice(handleByte: 0x77)
+        let delBacking = InMemoryKeyedBacking(initialData: try KeyedPairingSlot.encodeEnvelopeForTesting(device: delDev, phase: .approved))
+        let delSlot = KeyedPairingSlot(backing: delBacking)
+        let delStore = CountingPairingStore(inner: InMemoryPairingStore(keyedBacking: delBacking, keyedSlot: delSlot))
+        let delCred = PairingCredentialStore(store: delStore, webOriginStore: webOrigins)
+        let delLoaded = try #require(try delCred.load())
+        let delRevision = PairingCredentialRevision(from: delLoaded).revision
+        let delOwner = TunnelLifecycleOwner.dormantForSnapshot(
+            keychainStore: delStore,
+            credentialStore: delCred,
+            loadPairing: { delLoaded }
+        )
+        delOwner.state = .connected(localPort: 51583, via: .lan)
+        let delState = AppState.forSnapshot(
+            config: AppConfig(serverURL: "https://fallback.example"),
+            initialTunnelPairing: delLoaded,
+            tunnelLifecycleOwner: delOwner,
+            pairingStoring: delStore,
+            journalWebDataStore: webDataStore
+        )
+        let delHome = AppState.makeHomeBaseURLResolverForTesting(delState)
+        let delIngest = AppState.makeIngestBaseURLResolverForTesting(delState)
+        let delRouteAuthority = JournalWindowSceneRoot.makeRouteAuthority(appState: delState)
+        let delStoreID = try #require(delState.cachedActiveJournalWebsiteDataStoreID())
+        let delKeptValid = JournalWebView.makeKeptPageValidity(
+            app: delState,
+            webView: nil,
+            revision: delRevision,
+            websiteDataStoreID: delStoreID
+        )
+        #expect(await delHome.resolve() == .url("http://127.0.0.1:51583"))
+        #expect(await delIngest.resolve() == .url("http://127.0.0.1:51583"))
+        #expect(delRouteAuthority())
+        #expect(delKeptValid())
+
+        try delCred.delete()
+        #expect(delSlot.cachedStateKind == .vacant)
+        let readsAfterDel = delBacking.counts.reads
+        let loadsAfterDel = delStore.loadCalls
+        let carriedAfterDel = delStore.carriedRecordReads
+        #expect(await delHome.resolve() == .held)
+        #expect(await delIngest.resolve() == .held)
+        #expect(!delRouteAuthority())
+        #expect(!delKeptValid())
+        #expect(delState.cachedAdmittedPairingRevision == nil)
+        #expect(delBacking.counts.reads == readsAfterDel)
+        #expect(delStore.loadCalls == loadsAfterDel)
+        #expect(delStore.carriedRecordReads == carriedAfterDel)
+
+        // Non-tunnel-managed homeBase resolver returns configured serverURL with 0 Keychain reads.
+        let emptyBacking = InMemoryKeyedBacking()
+        let emptySlot = KeyedPairingSlot(backing: emptyBacking)
+        let emptyStore = CountingPairingStore(inner: InMemoryPairingStore(keyedBacking: emptyBacking, keyedSlot: emptySlot))
+        let emptyCred = PairingCredentialStore(store: emptyStore, webOriginStore: webOrigins)
+        let unmanagedOwner = TunnelLifecycleOwner.dormantForSnapshot(
+            keychainStore: emptyStore,
+            credentialStore: emptyCred,
+            loadPairing: { nil }
+        )
+        let unmanagedState = AppState.forSnapshot(
+            config: AppConfig(serverURL: "https://fallback.example"),
+            tunnelLifecycleOwner: unmanagedOwner,
+            pairingStoring: emptyStore,
+            journalWebDataStore: webDataStore
+        )
+        let unmanagedHome = AppState.makeHomeBaseURLResolverForTesting(unmanagedState)
+        let emptyReadsBefore = emptyBacking.counts.reads
+        let emptyLoadsBefore = emptyStore.loadCalls
+        let emptyCarriedBefore = emptyStore.carriedRecordReads
+        #expect(!unmanagedOwner.isTunnelManaged)
+        #expect(await unmanagedHome.resolve() == .url("https://fallback.example"))
+        #expect(emptyBacking.counts.reads == emptyReadsBefore)
+        #expect(emptyStore.loadCalls == emptyLoadsBefore)
+        #expect(emptyStore.carriedRecordReads == emptyCarriedBefore)
     }
 }

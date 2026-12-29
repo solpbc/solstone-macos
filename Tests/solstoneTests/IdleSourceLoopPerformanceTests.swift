@@ -287,4 +287,79 @@ struct IdleSourceLoopPerformanceTests {
         appState.applyAgentSessionsStatus(changed)
         #expect(invalidations.withLock { $0 } == 1)
     }
+
+    @Test @MainActor func agentSessionControllerSkipsResolveAddressWhenOffEvenOnSettingsFocusAndHandlesIdentityDrift() async {
+        let controller = AgentSessionWorkerController()
+        var status = AgentSessionsStatus.empty
+        var currentIdentity: String? = "pair-A"
+        var clock = Date(timeIntervalSince1970: 1_750_000_000)
+        var resolveCalls = 0
+        var actions: [String] = []
+
+        func step(onStatus: (() -> Void)? = nil) async -> FolderSyncSchedule {
+            await controller.runPass(
+                currentStatus: { status },
+                isDeliverable: { true },
+                identity: { currentIdentity },
+                resolveAddress: {
+                    resolveCalls += 1
+                    return "http://127.0.0.1:5015"
+                },
+                updateStatus: { action, _, _ in
+                    actions.append(action)
+                    if action == "status" {
+                        onStatus?()
+                    }
+                    return true
+                },
+                fetchCapabilities: { _ in ["agent_sessions_v1", "agent_sessions_v2"] },
+                deliverPending: { _, _, _ in },
+                now: { clock }
+            )
+        }
+
+        // Initial pairing sync resolves address once to sync token pair-A.
+        #expect(await step() == .park)
+        #expect(resolveCalls == 1)
+        #expect(actions == ["status", "scan"])
+
+        // Settings open (pendingStatusRefresh == true) while OFF and same pairing: runs "status" once, 0 resolveAddress calls.
+        actions.removeAll()
+        resolveCalls = 0
+        controller.requestStatusRefresh()
+        #expect(await step() == .park)
+        #expect(actions == ["status"])
+        #expect(resolveCalls == 0)
+
+        // Active agent whose identity clears to nil during "status" await returns .park with 0 resolveAddress calls.
+        actions.removeAll()
+        resolveCalls = 0
+        status.codex.enabled = true
+        controller.requestStatusRefresh()
+        #expect(await step(onStatus: { currentIdentity = nil }) == .park)
+        #expect(currentIdentity == nil)
+        #expect(actions == ["status"])
+        #expect(resolveCalls == 0)
+
+        // Restore identity: enabling an agent with statusLoaded == true and askedFinals == nil runs "status" once
+        // before "scan" and resolves address.
+        currentIdentity = "pair-A"
+        actions.removeAll()
+        resolveCalls = 0
+        #expect(controller.askedFinals == nil)
+        #expect(await step() == .after(.seconds(5)))
+        #expect(actions == ["status", "scan"])
+        #expect(resolveCalls == 1)
+
+        // Advance clock >= 600s so `recheck == true` AND set `pendingStatusRefresh == true`:
+        // `!didRefreshStatus` MUST prevent a second redundant `"status"` call on the same pass!
+        clock = clock.addingTimeInterval(AgentSessionWorkerController.finalsRecheckInterval + 10)
+        actions.removeAll()
+        resolveCalls = 0
+        controller.requestStatusRefresh()
+        #expect(await step() == .after(.seconds(5)))
+        #expect(actions.filter { $0 == "status" }.count == 1)
+        #expect(actions == ["status", "scan"])
+        #expect(resolveCalls == 1)
+    }
 }

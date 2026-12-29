@@ -351,16 +351,34 @@ public final class PairingCredentialStore: @unchecked Sendable {
             case miss
         }
         let lookup: CacheLookup = lock.withLock {
-            guard let pairing = cachedPairing, let record = migrationRecordCache else { return .miss }
+            guard hasLoadedPairingCache else { return .miss }
+            guard let pairing = cachedPairing else {
+                if let slot = store.keyedSlot, slot.cachedStateKind != .vacant {
+                    return .miss
+                }
+                return .hit(nil)
+            }
+            if let keyed = pairing.keyed, let slot = store.keyedSlot {
+                // Fenced keyed revisions/handles stay denied with zero Keychain reads even
+                // when a failed delete cleared `gate.cached`.
+                if slot.isFenced(keyed.revision) || slot.isHandleFenced(keyed.handle) {
+                    return .hit(nil)
+                }
+                // Check slot revision divergence BEFORE `isAdmittedLocked` so an `.unconfirmed -> .approved`
+                // promotion via `slot.change(snap, .approve)` without an intervening `load()` falls through.
+                guard slot.cachedStateKind == .keyed(revision: keyed.revision) else {
+                    return .miss
+                }
+            } else if pairing.keyed == nil, let slot = store.keyedSlot {
+                guard slot.cachedStateKind == .legacy else {
+                    return .miss
+                }
+            }
+            guard let record = migrationRecordCache else { return .miss }
             guard pairing.instanceID == identity.instanceID,
                   pairing.fingerprint == identity.fingerprint,
                   isAdmittedLocked(pairing: pairing, record: record) == .ready else {
                 return .hit(nil)
-            }
-            if let keyed = pairing.keyed, let slot = store.keyedSlot {
-                if slot.cachedKeyedSnapshot()?.revision != keyed.revision {
-                    return .miss
-                }
             }
             return .hit(credentialRevisionLocked(for: pairing))
         }
@@ -378,14 +396,14 @@ public final class PairingCredentialStore: @unchecked Sendable {
 
     private func keyedSlotMatchesLocked(_ pairing: StoredPairing?) -> Bool {
         guard let slot = store.keyedSlot else { return true }
-        let snapshot = slot.cachedKeyedSnapshot()
+        let kind = slot.cachedStateKind
         if let keyed = pairing?.keyed {
-            return snapshot?.revision == keyed.revision
+            return kind == .keyed(revision: keyed.revision)
         }
-        if pairing == nil {
-            return snapshot == nil
+        if pairing != nil {
+            return kind == .legacy
         }
-        return true
+        return kind == .vacant
     }
 
     /// Returns the cached pairing without touching Keychain in steady state (including

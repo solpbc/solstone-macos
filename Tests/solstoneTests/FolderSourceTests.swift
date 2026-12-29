@@ -1158,8 +1158,13 @@ struct FolderSourceTests {
         private let lock = NSLock()
         var deliveredUploads: [FolderSegmentUpload] = []
         var supported: FolderSupportedList = .defaults
+        private var _capabilityCalls = 0
+        var capabilityCalls: Int { lock.withLock { _capabilityCalls } }
 
-        func capabilities(serverURL: String) async throws -> [String] { ["folder"] }
+        func capabilities(serverURL: String) async throws -> [String] {
+            lock.withLock { _capabilityCalls += 1 }
+            return ["folder"]
+        }
         func fetchSupported(serverURL: String) async throws -> FolderSupportedList { supported }
         func fetchFacets(serverURL: String) async throws -> [FolderFacet] { [] }
         func fetchEstimate(serverURL: String, request: FolderEstimateRequest) async throws -> FolderBackfillEstimate {
@@ -2448,5 +2453,79 @@ struct FolderSourceTests {
         #expect(offSource.snapshot.folders.first?.mode == .off)
         #expect(offSource.workerLastScheduleForTesting == .park)
         await offSource.shutdown()
+    }
+
+    @Test @MainActor func folderSourceTickDefersServerURLWhenAllFoldersOffAndCallsItWhenActive() async throws {
+        let base = FileManager.default.temporaryDirectory
+            .appendingPathComponent("folder-defer-url-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: base) }
+
+        let contentDir = base.appendingPathComponent("content", isDirectory: true)
+        try FileManager.default.createDirectory(at: contentDir, withIntermediateDirectories: true)
+        let stateDir = base.appendingPathComponent("state", isDirectory: true)
+        let engine = FolderSourceEngine(directory: stateDir)
+        let transport = MockFolderTransport()
+        let urlCalls = OSAllocatedUnfairLock(initialState: 0)
+        let source = FolderSource(
+            engine: engine,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: {
+                urlCalls.withLock { $0 += 1 }
+                return "http://127.0.0.1:5015"
+            },
+            runsLoop: false
+        )
+
+        // No folders -> 0 serverURL() calls and 0 /api/system/status calls.
+        #expect(await engine.hasWorkNeedingServer() == false)
+        await source.tick()
+        #expect(urlCalls.withLock { $0 } == 0)
+        #expect(transport.capabilityCalls == 0)
+
+        // Folder turned OFF -> still 0 serverURL() calls.
+        guard case .added(let id) = await engine.checkAndAddFolder(rawPath: contentDir.path, overlapContext: .init()) else {
+            Issue.record("expected add to succeed")
+            return
+        }
+        _ = await engine.confirmFolder(id: id, now: Date())
+        _ = await engine.turnOffFolder(id: id)
+        #expect(await engine.hasWorkNeedingServer() == false)
+        await source.tick()
+        #expect(urlCalls.withLock { $0 } == 0)
+        #expect(transport.capabilityCalls == 0)
+
+        // Positive twin 1: turning folder back ON calls serverURL() and capabilities().
+        _ = await engine.turnOnFolder(id: id)
+        #expect(await engine.hasWorkNeedingServer() == true)
+        await source.tick()
+        #expect(urlCalls.withLock { $0 } == 1)
+        #expect(transport.capabilityCalls == 1)
+
+        // Positive twin 2: 0 active folders with a pending photo turn-off still calls serverURL().
+        let turnOffStateDir = base.appendingPathComponent("defer-turnoff-state", isDirectory: true)
+        try FileManager.default.createDirectory(at: turnOffStateDir, withIntermediateDirectories: true)
+        try Data(#"{"v":1,"folders":[],"pendingPhotoTurnOffs":["removed-folder-1"]}"#.utf8)
+            .write(to: turnOffStateDir.appendingPathComponent("ledger.json"))
+        let turnOffEngine = FolderSourceEngine(directory: turnOffStateDir)
+        let turnOffURLCalls = OSAllocatedUnfairLock(initialState: 0)
+        let turnOffSource = FolderSource(
+            engine: turnOffEngine,
+            transport: MockFolderTransport(),
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: {
+                turnOffURLCalls.withLock { $0 += 1 }
+                return "http://127.0.0.1:5015"
+            },
+            runsLoop: false
+        )
+        #expect(await turnOffEngine.hasWorkNeedingServer() == true)
+        await turnOffSource.tick()
+        #expect(turnOffURLCalls.withLock { $0 } == 1)
     }
 }

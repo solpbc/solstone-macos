@@ -186,7 +186,13 @@ final class ScreenshotSource {
     private func canDeliver() -> Bool { !shuttingDown && !syncPaused() }
 
     private func refresh() async {
-        let url = await serverURL()
+        let needsServer: Bool
+        if paired() && !syncPaused() {
+            needsServer = await engine.needsServerURL()
+        } else {
+            needsServer = false
+        }
+        let url = needsServer ? await serverURL() : nil
         applySnapshot(await engine.tick(
             now: Date(), pause: pauseFact(),
             serverURL: url, paired: paired(), syncPaused: syncPaused(),

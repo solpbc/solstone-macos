@@ -1417,6 +1417,53 @@ struct ScreenshotEngineTests {
         #expect(await saved(in: dir).state == .off)
         await off.value
     }
+
+    @Test @MainActor func screenshotSourceDefersServerURLWhenOffOrUnconfirmed() async throws {
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let reader = FakeShots()
+        let transport = FakeShotTransport()
+        let recent = Date().addingTimeInterval(-60)
+        reader.files = [shot(path: "/Users/a/Desktop/one.png", hash: "one", when: recent)]
+        let engine = ScreenshotEngine(directory: dir, reader: reader, transport: transport, timeZone: { self.denver })
+
+        let urlCalls = OSAllocatedUnfairLock(initialState: 0)
+        let source = ScreenshotSource(
+            engine: engine,
+            pauseFact: { .running },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: {
+                urlCalls.withLock { $0 += 1 }
+                return "http://127.0.0.1:5015"
+            },
+            runsLoop: false
+        )
+
+        // OFF (never allowed): needsServerURL is false -> 0 serverURL calls.
+        #expect(await engine.needsServerURL() == false)
+        await source.retryCount()
+        #expect(urlCalls.withLock { $0 } == 0)
+
+        // Allowed but unconfirmed: still 0 serverURL calls.
+        _ = await engine.allow(now: Date(), pause: .running, paired: true)
+        #expect(await engine.needsServerURL() == false)
+        await source.retryCount()
+        #expect(urlCalls.withLock { $0 } == 0)
+
+        // Positive twin: confirmed + enabled -> serverURL IS called and screenshot delivers.
+        await source.confirm()
+        #expect(await engine.needsServerURL() == true)
+        #expect(urlCalls.withLock { $0 } >= 1)
+        #expect(transport.sent.map(\.hash) == ["one"])
+
+        // Turned off again -> needsServerURL false -> 0 additional serverURL calls.
+        let callsAfterDeliver = urlCalls.withLock { $0 }
+        await source.turnOff()
+        #expect(await engine.needsServerURL() == false)
+        await source.retryCount()
+        #expect(urlCalls.withLock { $0 } == callsAfterDeliver)
+    }
 }
 
 private actor DeliveryReports {

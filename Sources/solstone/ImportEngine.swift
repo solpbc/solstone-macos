@@ -280,10 +280,10 @@ actor ImportEngine {
     }
 
     /// Runs one delivery pass when the gate is open and none is running.
-    func tick(_ facts: ImportFacts) async -> ImportSnapshot {
+    func tick(_ facts: ImportFacts, serverURLResolved: Bool = true) async -> ImportSnapshot {
         ensureStarted()
-        noteFacts(facts)
-        guard !running, !store.unreadable, let open = gateOpen(facts) else { return snapshot(facts) }
+        noteFacts(facts, preserveServerURLIfNil: !serverURLResolved)
+        guard !running, !store.unreadable, let open = gateOpen(facts) else { return snapshot(facts, serverURLResolved: serverURLResolved) }
         guard !store.eligible(instance: open.instance, journalVersion: open.version, now: clock()).isEmpty else {
             return snapshot(facts)
         }
@@ -407,7 +407,7 @@ actor ImportEngine {
         activeDeliveryTask?.cancel()
     }
 
-    private func noteFacts(_ facts: ImportFacts) {
+    private func noteFacts(_ facts: ImportFacts, preserveServerURLIfNil: Bool = false) {
         if let hold = authHold, hold.instance != facts.instance { authHold = nil }
         if let refused = reconcileAuthRefusedInstance, refused != facts.instance { reconcileAuthRefusedInstance = nil }
         if let cache = capabilityCache, cache.instance != facts.instance || cache.version != facts.version {
@@ -417,7 +417,16 @@ actor ImportEngine {
             store.resetReviewItemsForDifferentInstance(instance)
             store.resetUploadSessionsForDifferentInstance(instance)
         }
-        latest = facts
+        var updated = facts
+        if preserveServerURLIfNil,
+           (running || reconciling),
+           !updated.offline,
+           updated.serverURL == nil,
+           updated.paired, updated.markConfirmed, !updated.pairingRefused,
+           updated.instance == latest.instance {
+            updated.serverURL = latest.serverURL
+        }
+        latest = updated
     }
 
     private func canReconcile(_ facts: ImportFacts) -> (serverURL: String, instance: String)? {
@@ -434,10 +443,12 @@ actor ImportEngine {
 
     /// Reconciles `ready to review` items and visible 24h recent receipts via `GET /app/import/api/<id>`
     /// even when `waiting == 0`.
-    func reconcile(_ facts: ImportFacts) async -> ImportSnapshot {
+    func reconcile(_ facts: ImportFacts, serverURLResolved: Bool = true) async -> ImportSnapshot {
         ensureStarted()
-        noteFacts(facts)
-        guard !reconciling, !store.unreadable, let target = canReconcile(facts) else { return snapshot(facts) }
+        noteFacts(facts, preserveServerURLIfNil: !serverURLResolved)
+        guard !reconciling, !store.unreadable, let target = canReconcile(facts) else {
+            return snapshot(facts, serverURLResolved: serverURLResolved)
+        }
         guard !store.reviewCandidates(instance: target.instance).isEmpty
             || !store.recentReceiptCandidates(instance: target.instance).isEmpty else {
             return snapshot(facts)
@@ -496,7 +507,31 @@ actor ImportEngine {
         return next.timeIntervalSince(now)
     }
 
+    func hasPendingDeliveryItems(for facts: ImportFacts) -> Bool {
+        ensureStarted()
+        return store.hasPendingDeliveryItems(instance: facts.instance, journalVersion: facts.version)
+    }
+
+    func hasEligibleDeliveryItems(for facts: ImportFacts) -> Bool {
+        ensureStarted()
+        noteFacts(facts, preserveServerURLIfNil: true)
+        guard !sleeping, !store.unreadable,
+              facts.paired, facts.markConfirmed, !facts.syncPaused, !facts.pairingRefused,
+              let instance = facts.instance, let version = facts.version,
+              importVersionGate(version) == .supported else { return false }
+        if let hold = authHold, hold.instance == instance, hold.until > clock() { return false }
+        return !store.eligible(instance: instance, journalVersion: version, now: clock()).isEmpty
+    }
+
+    func hasReconcileCandidates(instance: String?) -> Bool {
+        ensureStarted()
+        guard !store.unreadable, let instance else { return false }
+        return !store.reviewCandidates(instance: instance).isEmpty
+            || !store.recentReceiptCandidates(instance: instance).isEmpty
+    }
+
     var isRunning: Bool { running }
+    var isReconciling: Bool { reconciling }
 
     // MARK: - the owner's changes
 
@@ -540,7 +575,12 @@ actor ImportEngine {
 
     /// Cancels an active or paused resumable upload: stops in-flight transfer for `id`, removes
     /// local custody, and sends a best-effort `DELETE /app/import/api/uploads/{id}` to the journal.
-    func cancel(_ id: String, serverURL: String? = nil, instance: String? = nil) async -> ImportActionResult {
+    func cancel(
+        _ id: String,
+        serverURL: String? = nil,
+        instance: String? = nil,
+        serverURLProvided: Bool = false
+    ) async -> ImportActionResult {
         ensureStarted()
         guard !store.unreadable else { return .storeUnreadable }
         var cancelInfo = store.uploadCancelInfo(id)
@@ -559,7 +599,7 @@ actor ImportEngine {
         switch store.remove(id) {
         case .done:
             let effectiveInstance = instance ?? latest.instance
-            let effectiveURL = serverURL ?? latest.serverURL
+            let effectiveURL = serverURLProvided ? serverURL : (serverURL ?? latest.serverURL)
             if let info = cancelInfo,
                info.instanceID == effectiveInstance,
                let url = effectiveURL, !url.isEmpty {
@@ -594,7 +634,12 @@ actor ImportEngine {
         }
     }
 
-    func remove(_ id: String, serverURL: String?, instance: String?) async -> ImportActionResult {
+    func remove(
+        _ id: String,
+        serverURL: String?,
+        instance: String?,
+        serverURLProvided: Bool = false
+    ) async -> ImportActionResult {
         ensureStarted()
         guard !store.unreadable else { return .storeUnreadable }
         let saved = store.hasSavedProgress(id)
@@ -602,7 +647,7 @@ actor ImportEngine {
         switch store.remove(id) {
         case .done:
             let effectiveInstance = instance ?? latest.instance
-            let effectiveURL = serverURL ?? latest.serverURL
+            let effectiveURL = serverURLProvided ? serverURL : (serverURL ?? latest.serverURL)
             if let info = cancelInfo,
                info.instanceID == effectiveInstance,
                let url = effectiveURL, !url.isEmpty {
@@ -618,9 +663,9 @@ actor ImportEngine {
 
     // MARK: - reading
 
-    func snapshot(_ facts: ImportFacts) -> ImportSnapshot {
+    func snapshot(_ facts: ImportFacts, serverURLResolved: Bool = true) -> ImportSnapshot {
         ensureStarted()
-        noteFacts(facts)
+        noteFacts(facts, preserveServerURLIfNil: !serverURLResolved)
         var effectiveFacts = facts
         if let instance = facts.instance, reconcileAuthRefusedInstance == instance {
             effectiveFacts.pairingRefused = true

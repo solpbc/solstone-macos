@@ -553,7 +553,8 @@ final class FolderSource {
         let currentNow = now()
         let generation = pairingGeneration
         let canConnect = paired() && !shuttingDown && !ownerPaused() && !syncPaused()
-        let url = canConnect ? await serverURL() : nil
+        let needsServer = canConnect ? await engine.hasWorkNeedingServer() : false
+        let url = needsServer ? await serverURL() : nil
         var hasCapability = false
         if let url {
             hasCapability = await ensureCapability(serverURL: url)

@@ -40,6 +40,7 @@ final class ImportSource {
     private(set) var takeoutPhotosData = Data()
     @ObservationIgnored private var discoveryDirectory: URL?
     @ObservationIgnored private var discoveryLoop: Task<Void, Never>?
+    @ObservationIgnored private var discoveryLoopGeneration: UInt64 = 0
     @ObservationIgnored private var discoveryPoll: Task<Void, Never>?
     @ObservationIgnored private var discoveryLocked = false
     @ObservationIgnored private var discoveryPair = ""
@@ -67,7 +68,8 @@ final class ImportSource {
     private var activeAppleNotesRunID: UUID?
     @ObservationIgnored private let workspaceCenter: NotificationCenter
     @ObservationIgnored private let observers = ImportObserverBag()
-    private var loop: Task<Void, Never>?
+    @ObservationIgnored private let worker = FolderSyncWorker()
+    private var deliveryTask: Task<Void, Never>?
     private var retryWakeTask: Task<Void, Never>?
     private var sleepTransitionTask: Task<Void, Never>?
     private var progressRefreshTask: Task<Void, Never>?
@@ -157,23 +159,169 @@ final class ImportSource {
         await refresh(sending: false)
         await reconcileNow()
         guard runsLoop else { return }
-        loop = Task { [weak self] in
-            while let self, !Task.isCancelled {
-                let wasBusy = await self.engine.isRunning
-                if wasBusy {
-                    await self.refresh(sending: false)
-                } else {
-                    self.nudge()
-                    await Task.yield()
+        worker.start { [weak self] () -> FolderSyncSchedule in
+            guard let self, !self.isShutDown else { return .stop }
+            let isBusy = await self.isDeliveryBusy()
+            if isBusy {
+                await self.refresh(sending: false)
+            } else {
+                await self.startDeliveryIfNeededOrRefresh()
+            }
+            if self.hasActiveReadyToReview {
+                await self.reconcileNow()
+            }
+            return await self.nextWorkerSchedule()
+        }
+    }
+
+    private func isDeliveryBusy() async -> Bool {
+        if deliveryTask != nil { return true }
+        return await engine.isRunning
+    }
+
+    private func isEngineActive() async -> Bool {
+        if deliveryTask != nil { return true }
+        if await engine.isRunning { return true }
+        return await engine.isReconciling
+    }
+
+    private var hasActiveReadyToReview: Bool {
+        snapshot.rows.contains { $0.kind == .readyToReview }
+    }
+
+    private func nextWorkerSchedule() async -> FolderSyncSchedule {
+        guard !isShutDown else { return .stop }
+        if await isDeliveryBusy() {
+            return .after(.seconds(1))
+        }
+        if snapshot.countsAsWaiting > 0 || hasActiveReadyToReview {
+            return .after(.seconds(Int(Self.idlePollInterval)))
+        }
+        return .park
+    }
+
+    private func resolveLiveFacts(
+        requireUnpausedForDelivery: Bool = false
+    ) async -> (facts: ImportFacts, serverURLResolved: Bool, changedDuringAwait: Bool) {
+        let before = facts()
+        guard before.paired && before.markConfirmed && !before.pairingRefused,
+              !requireUnpausedForDelivery || !before.syncPaused else {
+            return (before, false, false)
+        }
+        let url = await serverURL()
+        let after = facts()
+        let unchanged = after.paired == before.paired
+            && after.markConfirmed == before.markConfirmed
+            && after.pairingRefused == before.pairingRefused
+            && after.instance == before.instance
+            && (!requireUnpausedForDelivery || after.syncPaused == before.syncPaused)
+        if unchanged {
+            var bound = after
+            bound.serverURL = url
+            return (bound, true, false)
+        }
+        return (after, false, true)
+    }
+
+    private func startDeliveryIfNeededOrRefresh() async {
+        guard !isShutDown else { return }
+        let probe = facts()
+        syncDiscoveryPairIfNeeded()
+        let eligible = await engine.hasEligibleDeliveryItems(for: probe)
+        guard !isShutDown else { return }
+        guard eligible else {
+            await refresh(sending: false)
+            return
+        }
+        let postProbe = facts()
+        let probeMatches = postProbe.paired == probe.paired
+            && postProbe.markConfirmed == probe.markConfirmed
+            && postProbe.pairingRefused == probe.pairingRefused
+            && postProbe.instance == probe.instance
+            && postProbe.syncPaused == probe.syncPaused
+        guard probeMatches else {
+            let next = await engine.snapshot(postProbe, serverURLResolved: false)
+            if snapshot != next {
+                snapshot = next
+            }
+            if runsLoop && !isShutDown {
+                worker.wake()
+            }
+            return
+        }
+        let resolved = await resolveLiveFacts(requireUnpausedForDelivery: true)
+        guard !isShutDown else { return }
+        if resolved.changedDuringAwait {
+            let next = await engine.snapshot(resolved.facts, serverURLResolved: false)
+            if snapshot != next {
+                snapshot = next
+            }
+            if runsLoop && !isShutDown {
+                worker.wake()
+            }
+            return
+        }
+        guard resolved.serverURLResolved, let resolvedURL = resolved.facts.serverURL, !resolvedURL.isEmpty else {
+            let next = await engine.snapshot(resolved.facts, serverURLResolved: resolved.serverURLResolved)
+            if snapshot != next {
+                snapshot = next
+            }
+            return
+        }
+        guard deliveryTask == nil else {
+            await refresh(sending: false)
+            return
+        }
+        let deliveryFacts = resolved.facts
+        deliveryTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            await self.runDelivery(with: deliveryFacts)
+            self.deliveryTask = nil
+            if !self.isShutDown {
+                self.worker.wake()
+            }
+        }
+        await Task.yield()
+    }
+
+    private func runDelivery(with initialFacts: ImportFacts) async {
+        guard !isShutDown else { return }
+        let live = facts()
+        guard live.paired == initialFacts.paired,
+              live.markConfirmed == initialFacts.markConfirmed,
+              live.pairingRefused == initialFacts.pairingRefused,
+              live.instance == initialFacts.instance,
+              live.syncPaused == initialFacts.syncPaused else {
+            let next = await engine.snapshot(live, serverURLResolved: false)
+            if snapshot != next {
+                snapshot = next
+            }
+            return
+        }
+        retryWakeTask?.cancel()
+        retryWakeTask = nil
+        let next = await engine.tick(initialFacts, serverURLResolved: true)
+        if snapshot != next {
+            snapshot = next
+        }
+        guard !isShutDown else { return }
+        let postProbe = facts()
+        if postProbe.paired && postProbe.markConfirmed && !postProbe.pairingRefused && !postProbe.syncPaused {
+            if await engine.hasPendingDeliveryItems(for: postProbe) {
+                let resolved = await resolveLiveFacts(requireUnpausedForDelivery: true)
+                if !resolved.changedDuringAwait, resolved.serverURLResolved {
+                    await scheduleRetryWakeIfNeeded(for: resolved.facts)
                 }
-                if self.snapshot.readyToReviewCount > 0 {
-                    await self.reconcileNow()
-                }
-                let busy = await self.engine.isRunning
-                try? await Task.sleep(for: busy ? .seconds(1) : .seconds(Self.idlePollInterval))
             }
         }
     }
+
+    internal var workerLastScheduleForTesting: FolderSyncSchedule? { worker.lastScheduleForTesting }
+    internal var workerTurnCountForTesting: Int { worker.turnCountForTesting }
+    internal var hasActiveDiscoveryLoopForTesting: Bool { discoveryLoop != nil }
+    internal var discoveryLoopGenerationForTesting: UInt64 { discoveryLoopGeneration }
+    @ObservationIgnored internal var discoveryInvokerForTesting: (@Sendable (Data) -> Data)?
+    internal func synchronizePairForTesting() { synchronizePair() }
 
 #if DEBUG || SOLSTONE_TEST_SUPPORT
     /// For renders: show this snapshot instead of the engine's.
@@ -183,15 +331,18 @@ final class ImportSource {
     func shutdown() {
         isShutDown = true
         discoveryLoop?.cancel()
+        discoveryLoop = nil
         discoveryPoll?.cancel()
+        discoveryPoll = nil
         if Self.liveDiscovery === self { Self.liveDiscovery = nil }
         appleNotesCancelFlag?.cancel()
         appleNotesCancelFlag = nil
         activeAppleNotesRunID = nil
         appleNotesTask?.cancel()
         appleNotesTask = nil
-        loop?.cancel()
-        loop = nil
+        worker.stop()
+        deliveryTask?.cancel()
+        deliveryTask = nil
         retryWakeTask?.cancel()
         retryWakeTask = nil
         sleepTransitionTask?.cancel()
@@ -275,12 +426,26 @@ final class ImportSource {
         guard !isShutDown else { return }
         await reconcileNow()
         guard !isShutDown else { return }
-        await refresh(sending: true)
+        if runsLoop {
+            worker.wake()
+        } else {
+            await refresh(sending: true)
+        }
     }
 
     /// Starts a delivery run if none is going; the snapshot is read again when it ends.
     func nudge() {
-        Task { await refresh(sending: true) }
+        guard !isShutDown else { return }
+        if runsLoop {
+            worker.wake()
+            if deliveryTask != nil {
+                Task { @MainActor [weak self] in
+                    await self?.refresh(sending: false)
+                }
+            }
+        } else {
+            Task { await refresh(sending: true) }
+        }
     }
 
     /// Re-reads an unreadable custody store and resumes recovery + delivery if readable again.
@@ -290,6 +455,7 @@ final class ImportSource {
         await refresh(sending: recovered)
         if recovered {
             await reconcileNow()
+            nudge()
         }
         return recovered
     }
@@ -301,12 +467,42 @@ final class ImportSource {
 
     func reconcileNow() async {
         guard !isShutDown else { return }
-        var current = facts()
-        current.serverURL = await serverURL()
+        let probe = facts()
+        let engineActive = await isEngineActive()
+        let needsURL: Bool
+        if probe.paired && probe.markConfirmed && !probe.pairingRefused {
+            if engineActive {
+                needsURL = true
+            } else {
+                needsURL = await engine.hasReconcileCandidates(instance: probe.instance)
+            }
+        } else {
+            needsURL = false
+        }
         guard !isShutDown else { return }
-        let next = await engine.reconcile(current)
-        if snapshot != next {
-            snapshot = next
+        if needsURL {
+            let resolved = await resolveLiveFacts()
+            guard !isShutDown else { return }
+            if resolved.changedDuringAwait {
+                let next = await engine.snapshot(resolved.facts, serverURLResolved: false)
+                if snapshot != next {
+                    snapshot = next
+                }
+                if runsLoop && !isShutDown {
+                    worker.wake()
+                }
+                return
+            }
+            let next = await engine.reconcile(resolved.facts, serverURLResolved: resolved.serverURLResolved)
+            if snapshot != next {
+                snapshot = next
+            }
+        } else {
+            let fresh = facts()
+            let next = await engine.reconcile(fresh, serverURLResolved: false)
+            if snapshot != next {
+                snapshot = next
+            }
         }
     }
 
@@ -316,7 +512,7 @@ final class ImportSource {
             guard !isShutDown else { return }
             await engine.tunnelReconnected()
             await reconcileNow()
-            await refresh(sending: true)
+            self.nudge()
         }
     }
 
@@ -325,7 +521,7 @@ final class ImportSource {
         Task {
             guard !isShutDown else { return }
             await engine.networkPathChanged()
-            await refresh(sending: true)
+            self.nudge()
         }
     }
 
@@ -493,9 +689,13 @@ final class ImportSource {
 
     @discardableResult
     func cancel(_ id: String) async -> ImportActionResult {
-        let current = facts()
-        let url = await serverURL()
-        let result = await engine.cancel(id, serverURL: url, instance: current.instance)
+        let resolved = await resolveLiveFacts()
+        let result = await engine.cancel(
+            id,
+            serverURL: resolved.serverURLResolved ? resolved.facts.serverURL : nil,
+            instance: resolved.facts.instance,
+            serverURLProvided: true
+        )
         await refresh(sending: false)
         nudge()
         return result
@@ -503,9 +703,13 @@ final class ImportSource {
 
     @discardableResult
     func remove(_ id: String) async -> ImportActionResult {
-        let current = facts()
-        let url = await serverURL()
-        let result = await engine.remove(id, serverURL: url, instance: current.instance)
+        let resolved = await resolveLiveFacts()
+        let result = await engine.remove(
+            id,
+            serverURL: resolved.serverURLResolved ? resolved.facts.serverURL : nil,
+            instance: resolved.facts.instance,
+            serverURLProvided: true
+        )
         await refresh(sending: false)
         return result
     }
@@ -520,24 +724,62 @@ final class ImportSource {
         await refresh(sending: false)
     }
 
-    private func refresh(sending: Bool) async {
-        guard !isShutDown else { return }
-        var current = facts()
+    private func syncDiscoveryPairIfNeeded() {
         if discoveryDirectory != nil && (discoveryIdentity != discoveryPair || discoveryGeneration != discoveryStore?.pairingGeneration) {
             synchronizePair()
         }
-        current.serverURL = await serverURL()
+    }
+
+    private func refresh(sending: Bool) async {
+        guard !isShutDown else { return }
+        let probe = facts()
+        syncDiscoveryPairIfNeeded()
+        let engineActive = await isEngineActive()
+        let needsURL: Bool
+        if probe.paired && probe.markConfirmed && !probe.pairingRefused {
+            if engineActive {
+                needsURL = true
+            } else if sending {
+                needsURL = await engine.hasPendingDeliveryItems(for: probe)
+            } else {
+                needsURL = false
+            }
+        } else {
+            needsURL = false
+        }
+        guard !isShutDown else { return }
+        let effectiveFacts: ImportFacts
+        let serverURLResolved: Bool
+        if needsURL {
+            let resolved = await resolveLiveFacts(requireUnpausedForDelivery: sending)
+            guard !isShutDown else { return }
+            if resolved.changedDuringAwait {
+                let next = await engine.snapshot(resolved.facts, serverURLResolved: false)
+                if snapshot != next {
+                    snapshot = next
+                }
+                if runsLoop && !isShutDown {
+                    worker.wake()
+                }
+                return
+            }
+            effectiveFacts = resolved.facts
+            serverURLResolved = resolved.serverURLResolved
+        } else {
+            effectiveFacts = facts()
+            serverURLResolved = false
+        }
         guard !isShutDown else { return }
         if sending {
             retryWakeTask?.cancel()
             retryWakeTask = nil
-            let next = await engine.tick(current)
+            let next = await engine.tick(effectiveFacts, serverURLResolved: serverURLResolved)
             if snapshot != next {
                 snapshot = next
             }
-            await scheduleRetryWakeIfNeeded(for: current)
+            await scheduleRetryWakeIfNeeded(for: effectiveFacts)
         } else {
-            let next = await engine.snapshot(current)
+            let next = await engine.snapshot(effectiveFacts, serverURLResolved: serverURLResolved)
             if snapshot != next {
                 snapshot = next
             }
@@ -658,6 +900,7 @@ extension ImportSource {
             discovery = ImportDiscoveryState()
             discovery.issue = .failed
             takeoutPhotosData = Data()
+            reconcileDiscoveryLoop()
             return [:]
         }
         if let dashboard = reply["dashboard"] as? Bool { photosReady = dashboard }
@@ -670,10 +913,12 @@ extension ImportSource {
             if let location = state.oneTime?.location { state.oneTime?.overlapsFolders = overlap(location) }
             if let location = state.repeatCheck?.location { state.repeatCheck?.overlapsFolders = overlap(location) }
             if state != discovery { discovery = state }
+            reconcileDiscoveryLoop()
         } else {
             discovery = ImportDiscoveryState()
             discovery.issue = .failed
             takeoutPhotosData = Data()
+            reconcileDiscoveryLoop()
             return [:]
         }
         var mark: Any = NSNull()
@@ -726,11 +971,44 @@ extension ImportSource {
         }
         discoveryLocked = CaptureLifecycleManager.defaultIsScreenLocked()
         synchronizePair()
-        discoveryLoop = Task { [weak self] in
-            while !Task.isCancelled {
-                if self?.discovery.repeatCheck != nil, self?.checkDue == true { await self?.discoveryAction("tick") }
-                try? await Task.sleep(for: .seconds(60))
+        reconcileDiscoveryLoop()
+    }
+
+    internal func setDiscoveryForTesting(_ state: ImportDiscoveryState, directory: URL? = nil, locked: Bool? = nil) {
+        if let directory { discoveryDirectory = directory }
+        discovery = state
+        if let locked { discoveryLocked = locked }
+        reconcileDiscoveryLoop()
+    }
+
+    private func reconcileDiscoveryLoop() {
+        guard discoveryDirectory != nil else { return }
+        let shouldRun = runsLoop && !isShutDown && !discoveryLocked && discovery.repeatCheck != nil
+        if shouldRun {
+            guard discoveryLoop == nil else { return }
+            discoveryLoopGeneration &+= 1
+            let token = discoveryLoopGeneration
+            discoveryLoop = Task { [weak self] in
+                while !Task.isCancelled {
+                    guard let self, !self.isShutDown, !self.discoveryLocked, self.discovery.repeatCheck != nil else {
+                        break
+                    }
+                    if self.checkDue {
+                        await self.discoveryAction("tick")
+                    }
+                    guard !Task.isCancelled, !self.isShutDown, !self.discoveryLocked, self.discovery.repeatCheck != nil else {
+                        break
+                    }
+                    try? await Task.sleep(for: .seconds(60))
+                }
+                if let self, self.discoveryLoopGeneration == token {
+                    self.discoveryLoop = nil
+                }
             }
+        } else if let loop = discoveryLoop {
+            discoveryLoopGeneration &+= 1
+            loop.cancel()
+            discoveryLoop = nil
         }
     }
 
@@ -746,6 +1024,7 @@ extension ImportSource {
         discoveryPoll = nil
         discovery = ImportDiscoveryState()
         takeoutPhotosData = Data()
+        reconcileDiscoveryLoop()
         _ = Self.invoke(message("suspend"))
     }
 
@@ -753,6 +1032,7 @@ extension ImportSource {
         guard !CaptureLifecycleManager.defaultIsScreenLocked(), discoveryDirectory != nil else { return }
         discoveryLocked = false
         synchronizePair()
+        reconcileDiscoveryLoop()
         if discovery.repeatCheck != nil { Task { await discoveryAction("wake") } }
     }
 
@@ -770,6 +1050,7 @@ extension ImportSource {
         // A temporarily unavailable mark is not an unpair. Keep the grant inaccessible
         // until the stored pairing is readable and its destination has been confirmed.
         if discoveryPair.isEmpty {
+            reconcileDiscoveryLoop()
             let offlinePhotos: [String: Any] = [
                 "destination_mark": NSNull(),
                 "service_available": true,
@@ -790,7 +1071,9 @@ extension ImportSource {
         }
         takeoutPhotosData = Data()
         let value = message("update", ["locked": discoveryLocked, "mark": facts().discoveryMark?.words.joined(separator: " · ") ?? ""])
-        renderDiscovery(Self.invoke(value))
+        let replyData = discoveryInvokerForTesting?(value) ?? Self.invoke(value)
+        renderDiscovery(replyData)
+        reconcileDiscoveryLoop()
         if !wasReady && discovery.repeatCheck != nil && !discoveryLocked {
             Task { [weak self] in await self?.discoveryAction("wake") }
         }

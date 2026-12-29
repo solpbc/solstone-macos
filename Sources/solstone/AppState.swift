@@ -1045,6 +1045,7 @@ public final class AppState {
             } else if !oldValue.contains(.settings) && openSceneIds.contains(.settings) {
                 invalidateAccessibilityCaches()
                 reconcilePrivateWindowAccessibility()
+                photosSource?.nudge()
                 nudgeSessionWorker(refreshStatus: true)
             }
         }
@@ -2320,6 +2321,8 @@ public final class AppState {
             }
         }
         folderSource?.nudge()
+        photosSource?.nudge()
+        importSource?.nudge()
         terminalSource?.reconcile()
         nudgeSessionWorker()
     }
@@ -2439,6 +2442,7 @@ public final class AppState {
             _ = pairingCoordinator.refreshPendingActions(markConfirmed: true)
             journalHomeBaseChangeToken += 1
             folderSource?.nudge()
+            photosSource?.nudge()
             importSource?.reconcile()
             importSource?.nudge()
             terminalSource?.reconcile()
@@ -2586,6 +2590,7 @@ public final class AppState {
                 self.importSource?.reconcile()
                 self.screenshotSource?.nudge()
                 if self.openSceneIds.contains(.settings) {
+                    self.photosSource?.nudge()
                     self.nudgeSessionWorker(refreshStatus: true)
                 }
                 if self.setupModel.phase != nil {
@@ -2632,15 +2637,33 @@ public final class AppState {
                     return .held
                 }
                 let owner = state.tunnelLifecycleOwner
+                if !owner.isTunnelManaged {
+                    return Self.homeBase(
+                        tunnelManaged: false,
+                        admissionReady: false,
+                        routeRevoked: false,
+                        localPort: nil,
+                        configuredServerURL: state.config.serverURL
+                    )
+                }
+                guard !owner.ordinaryRouteRevoked, let localPort = owner.localPort else {
+                    return .held
+                }
                 return Self.homeBase(
-                    tunnelManaged: owner.isTunnelManaged,
-                    admissionReady: state.currentDurablePairingAdmissionIsReady,
-                    routeRevoked: owner.ordinaryRouteRevoked,
-                    localPort: owner.localPort,
+                    tunnelManaged: true,
+                    admissionReady: state.cachedPairingAdmissionIsReady,
+                    routeRevoked: false,
+                    localPort: localPort,
                     configuredServerURL: state.config.serverURL
                 )
             }
         }
+    }
+
+    internal static func makeHomeBaseURLResolverForTesting(_ state: AppState) -> HomeBaseURLResolver {
+        let target = AppStateBridgeTarget()
+        target.state = state
+        return makeHomeBaseURLResolver(target: target)
     }
 
     internal static func homeBase(
@@ -2665,15 +2688,28 @@ public final class AppState {
             await MainActor.run {
                 guard let state = target.state else { return .held }
                 let owner = state.tunnelLifecycleOwner
+                guard case .connected = owner.state,
+                      let localPort = owner.localPort,
+                      let identity = owner.cachedPairingIdentity,
+                      !owner.ordinaryRouteRevoked,
+                      state.isJournalMarkConfirmed else {
+                    return .held
+                }
                 return Self.ingestBaseURL(
                     lifecycleState: owner.state,
-                    localPort: owner.localPort,
-                    pairingIdentity: owner.cachedPairingIdentity,
-                    journalMarkConfirmed: state.isJournalMarkConfirmed,
-                    admissionReady: state.currentDurablePairingAdmissionIsReady
+                    localPort: localPort,
+                    pairingIdentity: identity,
+                    journalMarkConfirmed: true,
+                    admissionReady: state.cachedPairingAdmissionIsReady
                 )
             }
         }
+    }
+
+    internal static func makeIngestBaseURLResolverForTesting(_ state: AppState) -> HomeBaseURLResolver {
+        let target = AppStateBridgeTarget()
+        target.state = state
+        return makeIngestBaseURLResolver(target: target)
     }
 
     internal static func ingestBaseURL(
@@ -2808,6 +2844,7 @@ public final class AppState {
             _ = pairingCoordinator.refreshPendingActions(markConfirmed: true)
             journalHomeBaseChangeToken += 1
             folderSource?.nudge()
+            photosSource?.nudge()
             importSource?.reconcile()
             importSource?.nudge()
             terminalSource?.reconcile()
@@ -2917,6 +2954,7 @@ public final class AppState {
             uploadCoordinator?.updatePairedIngestIdentity(currentPairedIngestIdentity())
             journalHomeBaseChangeToken += 1
             folderSource?.nudge()
+            photosSource?.nudge()
             importSource?.reconcile()
             importSource?.nudge()
             terminalSource?.reconcile()
@@ -2946,6 +2984,14 @@ public final class AppState {
         guard let pairing = currentDurablePairing,
               tunnelLifecycleOwner.carriedPairingAdmission == .ready else { return nil }
         return PairingCredentialRevision(from: pairing)
+    }
+
+    internal var cachedAdmittedPairingRevision: PairingCredentialRevision? {
+        if let credentialStore {
+            guard let identity = tunnelLifecycleOwner.cachedPairingIdentity else { return nil }
+            return credentialStore.cachedAdmittedRevision(matching: identity)
+        }
+        return currentDurablePairingRevision
     }
 
     internal var cachedPairingAdmissionIsReady: Bool {
@@ -3024,6 +3070,7 @@ public final class AppState {
         await screenshotSource?.restartFirstSetup()
         await photosSource?.restartFirstSetup()
         await folderSource?.restartFirstSetup()
+        importSource?.nudge()
         nudgeSessionWorker()
     }
 
@@ -3050,6 +3097,8 @@ public final class AppState {
         if !reconcileDeviceHistoryPairingAndReportChange() {
             notices.routeOrPairingChanged()
         }
+        importSource?.nudge()
+        photosSource?.nudge()
         sessionSyncController.resetForPairingChange()
     }
 
@@ -3126,11 +3175,13 @@ public final class AppState {
 
     internal func setConfirmedMark(_ mark: JournalMark) {
         confirmedMark = mark
+        importSource?.nudge()
     }
 
     internal func clearConfirmedMark() {
         pendingKeyedComparison = nil
         confirmedMark = nil
+        importSource?.nudge()
     }
 
     init(
@@ -3543,6 +3594,9 @@ public final class AppState {
         // Complete manager bridge wiring. Normal startup composition registers AppState.shared.
         homeBaseURLTarget.state = self
         fingerprintTarget.state = self
+        tunnelLifecycleOwner.journalVersion.onVersionChanged = { [weak self] _ in
+            self?.importSource?.nudge()
+        }
         uploadCoordinator.updatePairedIngestIdentity(currentPairedIngestIdentity())
         uploadCoordinator.refreshLastSuccessfulJournalContact()
         uploadCoordinator.refreshLastJournalDelivery()
@@ -3975,6 +4029,9 @@ public final class AppState {
         visitedSettingsTabs = Set(UserDefaults.standard.stringArray(forKey: visitedSettingsTabsDefaultsKey) ?? [])
         captureTarget.state = self
         fingerprintTarget.state = self
+        tunnelLifecycleOwner.journalVersion.onVersionChanged = { [weak self] _ in
+            self?.importSource?.nudge()
+        }
         setupModel.attach(self)
         configureScreenPreviewInvalidation()
         configureAccessibilityPollingObservers()
@@ -4562,6 +4619,8 @@ public final class AppState {
                 journalPage.retire()
                 dashboardLock.changeJournal()
             }
+            importSource?.nudge()
+            photosSource?.nudge()
         case .disconnected, .connecting, .error:
             break
         }

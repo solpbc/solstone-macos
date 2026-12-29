@@ -469,6 +469,26 @@ final class ImportCustodyStore: @unchecked Sendable {
         return Array(fresh.prefix(recentReceiptLimit).map(\.receipt))
     }
 
+    /// Fast check for whether the store has any item that could become deliverable for `facts`
+    /// (pending items, eligible journal-attention `.goingAgain` items, or cross-instance
+    /// `ready_to_review` items that `noteFacts` will reset back to `"pending"`).
+    func hasPendingDeliveryItems(instance: String?, journalVersion: String?) -> Bool {
+        lock.withLock {
+            guard !unreadable else { return false }
+            return ordered.contains { row in
+                if row.state == "pending" { return true }
+                if row.isJournalAttention {
+                    guard let instance, let journalVersion else { return true }
+                    return Self.isAttentionEligible(row, instance: instance, journalVersion: journalVersion)
+                }
+                if row.state == "ready_to_review", let instance {
+                    return row.reviewInstanceID != instance
+                }
+                return false
+            }
+        }
+    }
+
     func eligible(instance: String, journalVersion: String, now: Date) -> [ImportCandidate] {
         lock.withLock {
             guard !unreadable else { return [] }

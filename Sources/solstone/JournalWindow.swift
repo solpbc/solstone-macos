@@ -126,6 +126,15 @@ struct JournalWindowSceneRoot: View {
     @Environment(\.openWindow) private var openWindow
     @Environment(\.dismissWindow) private var dismissWindow
 
+    internal static func makeRouteAuthority(
+        appState: AppState
+    ) -> JournalWindowSession.RouteAuthorityProvider {
+        { [appState] in
+            !appState.tunnelLifecycleOwner.ordinaryRouteRevoked &&
+                appState.cachedPairingAdmissionIsReady
+        }
+    }
+
     internal struct JournalMarkRestoreKey: Equatable {
         let isConfirmed: Bool
         let needsMark: Bool
@@ -292,10 +301,7 @@ struct JournalWindowSceneRoot: View {
                             activate: { NSApp.activate(ignoringOtherApps: true) }
                         )
                     },
-                    routeAuthority: { [appState] in
-                        appState.currentDurablePairingAdmissionIsReady &&
-                            !appState.tunnelLifecycleOwner.ordinaryRouteRevoked
-                    },
+                    routeAuthority: Self.makeRouteAuthority(appState: appState),
                     markHeld: { [appState] in
                         appState.needsJournalMarkConfirmation
                     },
@@ -925,14 +931,12 @@ struct JournalWebView: NSViewRepresentable {
         if let app {
             app.journalPage.mount(webView, coordinator: context.coordinator, session: session,
                 store: websiteDataStoreID, revision: revision,
-                valid: { [weak app, weak webView, revision, websiteDataStoreID] in
-                    guard let app else { return false }
-                    if let port = app.tunnelLifecycleOwner.sourcePort, port != webView?.url?.port { return false }
-                    return app.tunnelLifecycleOwner.currentSourcePairing == revision
-                        && app.currentDurablePairingRevision?.revision == revision
-                        && !app.tunnelLifecycleOwner.ordinaryRouteRevoked
-                        && app.cachedActiveJournalWebsiteDataStoreID() == websiteDataStoreID
-                },
+                valid: Self.makeKeptPageValidity(
+                    app: app,
+                    webView: webView,
+                    revision: revision,
+                    websiteDataStoreID: websiteDataStoreID
+                ),
                 live: { [weak app, weak webView] in
                     guard let port = app?.tunnelLifecycleOwner.sourcePort else { return false }
                     return webView?.url?.host == "127.0.0.1" && webView?.url?.port == port
@@ -940,6 +944,22 @@ struct JournalWebView: NSViewRepresentable {
         }
         AppState.shared?.notices.attachWebView(webView)
         return webView
+    }
+
+    internal static func makeKeptPageValidity(
+        app: AppState,
+        webView: WKWebView?,
+        revision: String?,
+        websiteDataStoreID: UUID?
+    ) -> @MainActor () -> Bool {
+        { [weak app, weak webView, revision, websiteDataStoreID] in
+            guard let app else { return false }
+            if let port = app.tunnelLifecycleOwner.sourcePort, port != webView?.url?.port { return false }
+            return app.tunnelLifecycleOwner.currentSourcePairing == revision
+                && !app.tunnelLifecycleOwner.ordinaryRouteRevoked
+                && app.cachedAdmittedPairingRevision?.revision == revision
+                && app.cachedActiveJournalWebsiteDataStoreID() == websiteDataStoreID
+        }
     }
 
     func updateNSView(_ webView: WKWebView, context: Context) {

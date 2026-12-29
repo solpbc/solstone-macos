@@ -77,31 +77,34 @@ final class AgentSessionWorkerController {
         deliverPending: (_ address: String, _ identity: String, _ fetchedCapabilities: [String]??) async -> Void,
         now: () -> Date = Date.init
     ) async -> FolderSyncSchedule {
-        let currentIdentity = isDeliverable() ? identity() : nil
-        let address: String?
-        if currentIdentity != nil {
-            address = await resolveAddress()
-        } else {
-            address = nil
+        var didRefreshStatus = false
+        if !statusLoaded || pendingStatusRefresh {
+            pendingStatusRefresh = false
+            if await updateStatus("status", "", "") {
+                statusLoaded = true
+                didRefreshStatus = true
+            }
         }
 
-        guard isDeliverable(), let currentIdentity, let address else {
-            if !statusLoaded || pendingStatusRefresh {
-                pendingStatusRefresh = false
-                if await updateStatus("status", "", "") {
-                    statusLoaded = true
-                }
-            }
+        guard isDeliverable(), let currentIdentity = identity() else {
             return .park
         }
 
-        guard identity() == currentIdentity else { return .park }
         let pairingChanged = lastSyncedPairingToken != currentIdentity
         if pairingChanged { askedFinals = nil }
         let active = Self.isActiveOrPending(currentStatus())
+        if !pairingChanged && !active {
+            return .park
+        }
+
+        guard let address = await resolveAddress(),
+              isDeliverable(),
+              identity() == currentIdentity else {
+            return .park
+        }
+
         let recheck = askedFinals.map { now().timeIntervalSince($0) >= Self.finalsRecheckInterval } ?? true
-        if !statusLoaded || pendingStatusRefresh || (!pairingChanged && active && recheck) {
-            pendingStatusRefresh = false
+        if !didRefreshStatus && !pairingChanged && active && recheck {
             if await updateStatus("status", "", "") {
                 statusLoaded = true
             }

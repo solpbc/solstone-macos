@@ -83,7 +83,13 @@ final class JournalVersionMetadata {
         let resource: SolstoneCoreAbout.Resource
     }
 
-    private(set) var version: String?
+    private(set) var version: String? {
+        didSet {
+            if oldValue != version {
+                onVersionChanged?(version)
+            }
+        }
+    }
     private(set) var journalName: String?
     private(set) var isCurrent = false
     private(set) var hostBuild: String?
@@ -94,6 +100,7 @@ final class JournalVersionMetadata {
     private(set) var hostFactsAcceptedAt: Date?
     private(set) var factsGeneration: UInt64 = 0
     @ObservationIgnored var onAboutChanged: (@MainActor @Sendable (Bool) -> Void)?
+    @ObservationIgnored var onVersionChanged: (@MainActor @Sendable (String?) -> Void)?
     var displayValue: String {
         guard let version else { return MacStrings.macos_version_unknown() }
         return isCurrent ? version : MacStrings.macos_version_lastknown(version)

@@ -884,6 +884,33 @@ public final class KeyedPairingSlot: Sendable {
         }
     }
 
+    /// Wait-free cached state classification (zero backing I/O).
+    public enum CachedStateKind: Equatable, Sendable {
+        case uncached
+        case vacant
+        case legacy
+        case keyed(revision: UUID)
+    }
+
+    public var cachedStateKind: CachedStateKind {
+        coordinator.readGate { gate in
+            switch gate.cached {
+            case .none:
+                return .uncached
+            case .vacant:
+                return .vacant
+            case .legacy:
+                return .legacy
+            case .keyed(let snap):
+                guard !gate.fenced.contains(snap.revision),
+                      !gate.discarding.contains(snap.revision) else {
+                    return .uncached
+                }
+                return .keyed(revision: snap.revision)
+            }
+        }
+    }
+
     /// Wait-free cached non-secret snapshot (zero backing I/O). Returns `nil` if cold,
     /// legacy, or vacant.
     public func cachedKeyedSnapshot() -> Snapshot? {

@@ -4541,6 +4541,11 @@ actor FolderSourceEngine {
         ledger.folders.map { ($0.id, $0.path, $0.name) }
     }
 
+    func hasWorkNeedingServer() -> Bool {
+        ledger.folders.contains { $0.mode != .off || !$0.pending.isEmpty }
+            || !pendingPhotoTurnOffIDs().isEmpty
+    }
+
     func hasPendingUploads() -> Bool {
         ledger.folders.contains {
             $0.canDeliver

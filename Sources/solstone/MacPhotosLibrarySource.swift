@@ -1087,6 +1087,8 @@ final class MacPhotosLibrarySource {
     private var pendingScanAfterResume = false
     private var pendingScanGeneration: UInt64 = 0
     private var explicitRefreshPending = false
+    private var lastOffPassHadNoServer = false
+    private let hasServerURL: @Sendable () async -> Bool
 
     /// Shared active-read gate for the worker loop and direct Settings/tile actions.
     /// Passive `PHPhotoLibraryAvailabilityObserver` callbacks remain active even when false.
@@ -1098,6 +1100,9 @@ final class MacPhotosLibrarySource {
         pendingScanAfterResume
     }
 
+    internal var workerLastScheduleForTesting: FolderSyncSchedule? { worker.lastScheduleForTesting }
+    internal var workerTurnCountForTesting: Int { worker.turnCountForTesting }
+
     init(
         engine: PhotosLibraryEngine,
         media: MacPhotosMediaAdapter,
@@ -1107,6 +1112,7 @@ final class MacPhotosLibrarySource {
         ownerPaused: @escaping @MainActor () -> Bool,
         paired: @escaping @MainActor () -> Bool,
         syncPaused: @escaping @MainActor () -> Bool,
+        hasServerURL: @escaping @Sendable () async -> Bool = { true },
         runsLoop: Bool = true
     ) {
         self.engine = engine
@@ -1117,6 +1123,7 @@ final class MacPhotosLibrarySource {
         self.ownerPaused = ownerPaused
         self.paired = paired
         self.syncPaused = syncPaused
+        self.hasServerURL = hasServerURL
         self.runsLoop = runsLoop
         self.availability = media.libraryAvailability()
         self.engine.isPaired = paired
@@ -1202,7 +1209,8 @@ final class MacPhotosLibrarySource {
             allowCloudFlag: allowCloudFlag,
             ownerPaused: ownerPaused,
             paired: paired,
-            syncPaused: syncPaused
+            syncPaused: syncPaused,
+            hasServerURL: { await serverURL() != nil }
         )
         cloudPolicy.onHoldReasonChanged = { [weak source] reason in
             source?.allowCloudFlag.withLock { $0 = (reason == nil) }
@@ -1242,11 +1250,33 @@ final class MacPhotosLibrarySource {
         publishSnapshot()
 
         guard runsLoop, !shuttingDown else { return }
-        worker.start { [weak self] in
-            guard let self else { return nil }
+        worker.start { [weak self] () -> FolderSyncSchedule in
+            guard let self else { return .stop }
             await self.tick()
-            return self.snapshot.busy ? .seconds(15) : .seconds(60)
+            return self.nextWorkerSchedule
         }
+    }
+
+    private var nextWorkerSchedule: FolderSyncSchedule {
+        guard !shuttingDown else { return .stop }
+        let offWithNoPendingWork = !engine.document.enabled
+            && !pendingScanAfterResume
+            && engine.document.pendingJournalPause == nil
+            && !engine.document.pendingJournalTurnOff
+            && outboxWaitingCount == 0
+        if offWithNoPendingWork {
+            if !allowsActiveRead {
+                return .park
+            }
+            let capabilitySettled = engine.capability == .notListed
+                || (engine.capability == .listed && engine.journalSummary != nil)
+            if !explicitRefreshPending
+                && media.photosAccess() == engine.access
+                && (lastOffPassHadNoServer || capabilitySettled) {
+                return .park
+            }
+        }
+        return snapshot.busy ? .after(.seconds(15)) : .after(.seconds(60))
     }
 
     /// Adds the change listener at once (it only joins a list; PhotoKit change registration is
@@ -1287,12 +1317,14 @@ final class MacPhotosLibrarySource {
 
     func nudge() {
         explicitRefreshPending = true
+        lastOffPassHadNoServer = false
         publishSnapshot()
         guard !shuttingDown else { return }
         worker.wake()
     }
 
     func turnOnOrScan() async {
+        lastOffPassHadNoServer = false
         guard paired(), !shuttingDown else {
             publishSnapshot()
             return
@@ -1452,11 +1484,15 @@ final class MacPhotosLibrarySource {
     func restartFirstSetup() async {
         pendingScanGeneration &+= 1
         pendingScanAfterResume = false
+        lastOffPassHadNoServer = false
         media.resetPersistedIdentity()
         await outbox?.clearAll()
         engine.restartFirstSetup()
         media.setPhotosLibraryObserving(false)
         publishSnapshot()
+        if !shuttingDown {
+            worker.wake()
+        }
     }
 
     static func openSystemSettings() {
@@ -1495,6 +1531,9 @@ final class MacPhotosLibrarySource {
         // scanning, & answering WITHOUT pausing the journal's photos source, so an iPhone on the
         // same library keeps answering and passive availability notifications remain active.
         guard allowsActiveRead else {
+            if !engine.document.enabled && !pendingScanAfterResume {
+                explicitRefreshPending = false
+            }
             engine.setForegroundActive(false)
             publishSnapshot()
             return
@@ -1536,6 +1575,29 @@ final class MacPhotosLibrarySource {
             engine.setForegroundActive(false)
             publishSnapshot()
             return
+        }
+        if !engine.document.enabled
+            && !capabilitySettled
+            && engine.document.pendingJournalPause == nil
+            && !engine.document.pendingJournalTurnOff
+            && outboxWaitingCount == 0 {
+            let serverReachable = await hasServerURL()
+            guard !shuttingDown else { return }
+            if !serverReachable {
+                lastOffPassHadNoServer = true
+                if media.photosAccess() != engine.access {
+                    engine.setForegroundActive(true)
+                    defer { engine.setForegroundActive(false) }
+                    await engine.foreground()
+                } else {
+                    engine.setForegroundActive(false)
+                }
+                publishSnapshot()
+                return
+            }
+            lastOffPassHadNoServer = false
+        } else if !engine.document.enabled {
+            lastOffPassHadNoServer = false
         }
         if media.photosAccess() == .full && engine.document.enabled {
             media.setPhotosLibraryObserving(true)

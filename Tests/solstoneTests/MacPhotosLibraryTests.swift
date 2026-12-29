@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import AppKit
 import Foundation
 import MacTestSupport
 import os
 import SolstonePhotosCore
+import SolstoneSPL
 import Testing
 @testable import solstone
 
@@ -2382,5 +2384,227 @@ struct MacPhotosLibraryTests {
             #expect(snap.state == .readyToSetUp)
             #expect(!snap.showsTurnOff)
         }
+    }
+
+    @Test @MainActor func workerParksWhenOffAndSettledOrPausedOrOfflineAndWakesOnChanges() async throws {
+        let dir = try Self.makeTempDir("worker-park")
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let media = StubPhotosMedia()
+        media.accessValue = .denied
+        let transport = StubPhotosTransport()
+        transport.capabilityResult = false // .notListed -> settled immediately on first pass
+        let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+        let adapter = MacPhotosMediaAdapter(inner: media, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+        let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+
+        var paused = false
+        let paired = true
+        let serverReachable = OSAllocatedUnfairLock(initialState: true)
+        let source = MacPhotosLibrarySource(
+            engine: engine,
+            media: adapter,
+            ownerPaused: { paused },
+            paired: { paired },
+            syncPaused: { false },
+            hasServerURL: { serverReachable.withLock { $0 } },
+            runsLoop: true
+        )
+        defer { source.shutdown() }
+
+        await source.start()
+        for _ in 0..<40 where source.workerTurnCountForTesting < 1 {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .park)
+        let turnsAfterSettle = source.workerTurnCountForTesting
+
+        // Pausing + nudging (matching pauseManager.onPauseIntake) must NOT leave explicitRefreshPending stuck active.
+        paused = true
+        source.nudge()
+        for _ in 0..<40 where source.workerTurnCountForTesting <= turnsAfterSettle {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .park)
+        let turnsAfterPause = source.workerTurnCountForTesting
+
+        // Unpausing + external TCC flip (.denied -> .full) + nudge (as Settings open / didBecomeActive does) runs 1 turn, updates snapshot, and re-parks.
+        paused = false
+        media.accessValue = .full
+        source.nudge()
+        for _ in 0..<40 where source.workerTurnCountForTesting <= turnsAfterPause {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .park)
+        #expect(engine.access == .full)
+
+        // Paired + offline (hasServerURL == false, capability == .unknown) parks instead of spinning 60 s.
+        transport.capabilityResult = nil
+        serverReachable.withLock { $0 = false }
+        let turnsBeforeOffline = source.workerTurnCountForTesting
+        await source.restartFirstSetup()
+        for _ in 0..<40 where source.workerTurnCountForTesting <= turnsBeforeOffline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .park)
+
+        // Offline TCC flip AFTER parking (foregroundActive == false) MUST still update engine.access and stay parked!
+        let turnsBeforeOfflineTCC = source.workerTurnCountForTesting
+        media.accessValue = .limited
+        source.nudge()
+        for _ in 0..<40 where source.workerTurnCountForTesting <= turnsBeforeOfflineTCC {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(engine.access == .limited)
+        #expect(source.workerLastScheduleForTesting == .park)
+        media.accessValue = .full
+
+        // Paired + offline with capability == .listed and journalSummary == nil (not yet settled) ALSO parks!
+        serverReachable.withLock { $0 = true }
+        transport.capabilityResult = true
+        transport.dashboardResult = .failed
+        let turnsBeforeListedNoSummary = source.workerTurnCountForTesting
+        source.nudge()
+        for _ in 0..<40 where source.workerTurnCountForTesting <= turnsBeforeListedNoSummary {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(engine.capability == .listed)
+        #expect(engine.journalSummary == nil)
+        serverReachable.withLock { $0 = false }
+        let turnsBeforeListedOffline = source.workerTurnCountForTesting
+        source.nudge()
+        for _ in 0..<40 where source.workerTurnCountForTesting <= turnsBeforeListedOffline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .park)
+
+        // Reset to capability == .unknown while online: live HTTP failure keeps 60 s retry instead of parking.
+        transport.capabilityResult = nil
+        serverReachable.withLock { $0 = true }
+        let turnsBeforeLive503 = source.workerTurnCountForTesting
+        await source.restartFirstSetup()
+        for _ in 0..<40 where source.workerTurnCountForTesting <= turnsBeforeLive503 {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .after(.seconds(60)))
+
+        // Turning Photos ON wakes and schedules periodic 15s/60s work instead of parking.
+        transport.capabilityResult = true
+        transport.dashboardResult = .ok(PhotosJournalDashboardSummary(
+            state: "on",
+            substate: "up_to_date",
+            attentionReason: nil,
+            choice: .init(range: "last_90_days", canWiden: true),
+            progress: .init(chosenTotal: 0, arrived: 0, inJournal: 0, waitingOnPhone: 0),
+            scan: .init(itemsChecked: 0, itemsTotal: 0, paused: false)
+        ))
+        // Settle capability to .listed first, then turn on.
+        let turnsBeforeListed = source.workerTurnCountForTesting
+        source.nudge()
+        for _ in 0..<40 where source.workerTurnCountForTesting <= turnsBeforeListed {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        let turnsBeforeTurnOn = source.workerTurnCountForTesting
+        await source.turnOnOrScan()
+        for _ in 0..<40 where source.workerTurnCountForTesting <= turnsBeforeTurnOn || source.workerLastScheduleForTesting == .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .after(.seconds(15))
+            || source.workerLastScheduleForTesting == .after(.seconds(60)))
+    }
+
+    @Test @MainActor func appStateSettingsOpenActivationAndMarkConfirmationWakeParkedPhotosSource() async throws {
+        let dir = try Self.makeTempDir("worker-appstate-wake")
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let media = StubPhotosMedia()
+        media.accessValue = .denied
+        let transport = StubPhotosTransport()
+        transport.capabilityResult = false
+        let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+        let adapter = MacPhotosMediaAdapter(inner: media, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+        let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+        let source = MacPhotosLibrarySource(
+            engine: engine,
+            media: adapter,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            hasServerURL: { true },
+            runsLoop: true
+        )
+        defer { source.shutdown() }
+
+        await source.start()
+        for _ in 0..<40 where source.workerTurnCountForTesting < 1 {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .park)
+
+        let cred = StoredPairing(
+            instanceID: "inst-photos-wake",
+            homeLabel: "Test",
+            relayEndpoint: "https://relay.example",
+            fingerprint: "fp-photos-wake",
+            clientCertPEM: "",
+            clientKeyPEM: "",
+            caChainPEM: "",
+            relayEnrollment: .unavailable,
+            localEndpoints: [],
+            pairedAt: Date()
+        )
+        let pairingStore = InMemoryPairingStore(pairing: cred)
+        let appState = AppState.forSnapshot(
+            initialTunnelPairing: cred,
+            pairingStoring: pairingStore
+        )
+        appState.photosSource = source
+        appState.startObservingActivation()
+
+        // 1. Opening .settings wakes the parked Photos source, refreshes TCC, and re-parks.
+        let beforeSettings = source.workerTurnCountForTesting
+        media.accessValue = .limited
+        appState.openSceneIds.insert(.settings)
+        for _ in 0..<40 where source.workerTurnCountForTesting <= beforeSettings {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerTurnCountForTesting > beforeSettings)
+        #expect(engine.access == .limited)
+        #expect(source.workerLastScheduleForTesting == .park)
+
+        // 2. Returning from System Settings (didBecomeActive while .settings is open) wakes the parked source and picks up .full.
+        let beforeActivate = source.workerTurnCountForTesting
+        media.accessValue = .full
+        NotificationCenter.default.post(name: NSApplication.didBecomeActiveNotification, object: nil)
+        for _ in 0..<40 where source.workerTurnCountForTesting <= beforeActivate {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerTurnCountForTesting > beforeActivate)
+        #expect(engine.access == .full)
+        #expect(source.workerLastScheduleForTesting == .park)
+
+        // 3. Mark confirmation wakes the parked Photos source.
+        let beforeMark = source.workerTurnCountForTesting
+        let confirmed = appState.recordJournalMarkConfirmed(compared: false)
+        #expect(confirmed)
+        for _ in 0..<40 where source.workerTurnCountForTesting <= beforeMark {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerTurnCountForTesting > beforeMark)
+
+        // 4. Clearing mark confirmation (unpair) and tunnel revocation wake the parked Photos source.
+        let beforeClear = source.workerTurnCountForTesting
+        appState.clearJournalMarkConfirmation()
+        for _ in 0..<40 where source.workerTurnCountForTesting <= beforeClear {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerTurnCountForTesting > beforeClear)
+
+        let beforeRevoke = source.workerTurnCountForTesting
+        appState.handleTunnelLifecycleState(.error(.revoked))
+        for _ in 0..<40 where source.workerTurnCountForTesting <= beforeRevoke {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerTurnCountForTesting > beforeRevoke)
     }
 }

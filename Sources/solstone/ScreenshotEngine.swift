@@ -319,6 +319,10 @@ actor ScreenshotEngine {
         saveChoice()
     }
 
+    func needsServerURL() -> Bool {
+        ledger.enabled && ledger.confirmed
+    }
+
     func tick(
         now: Date,
         pause: ScreenshotPauseFact,

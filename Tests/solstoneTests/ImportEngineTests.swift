@@ -5,7 +5,9 @@ import AppKit
 import Darwin
 import Foundation
 import ImageIO
+import JournalMarkKit
 import Observation
+import os
 import Testing
 import UniformTypeIdentifiers
 @testable import solstone
@@ -3045,6 +3047,668 @@ struct ImportEngineTests {
         _ = await source.add([sample])
         #expect(invalidations.count == 1)
         source.shutdown()
+    }
+
+    @Test @MainActor func importSourceParksWhenIdleSkipsServerURLAndDeliversGoingAgainAndCrossInstanceReview() async throws {
+        let dir = try tempDir("source-park")
+        let root = dir.appendingPathComponent("store")
+        let transport = FakeImportTransport()
+        let engine = makeEngine(root, transport)
+        let urlCalls = OSAllocatedUnfairLock(initialState: 0)
+        var currentFacts = self.facts
+        let source = ImportSource(
+            engine: engine,
+            facts: { currentFacts },
+            serverURL: {
+                urlCalls.withLock { $0 += 1 }
+                return "http://127.0.0.1:5015"
+            },
+            runsLoop: true
+        )
+        defer { source.shutdown() }
+
+        // Empty store: 0 serverURL calls during start() and idle nudge(), parks cleanly.
+        await source.start()
+        for _ in 0..<40 where source.workerTurnCountForTesting < 1 {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .park)
+        #expect(urlCalls.withLock { $0 } == 0)
+        #expect(!source.hasActiveDiscoveryLoopForTesting)
+
+        let turnsIdle = source.workerTurnCountForTesting
+        source.nudge()
+        for _ in 0..<40 where source.workerTurnCountForTesting <= turnsIdle {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .park)
+        #expect(urlCalls.withLock { $0 } == 0)
+
+        // Adding a file wakes the parked worker, calls serverURL(), delivers, and re-parks.
+        let sample = try file(dir, "wake.txt", "hello")
+        _ = await source.add([sample])
+        for _ in 0..<60 where transport.startCalls.count < 1 || source.workerLastScheduleForTesting != .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(urlCalls.withLock { $0 } >= 1)
+        #expect(transport.startCalls.count >= 1)
+        #expect(source.workerLastScheduleForTesting == .park)
+
+        // Positive twin 1: journal-refused (.goingAgain) item on a different journal instance calls serverURL() and delivers.
+        transport.answerStart(.needsAttention(
+            error: "your journal can't take this kind of file",
+            reasonCode: "import_metadata_failed",
+            kind: nil
+        ))
+        let refusedFile = try file(dir, "retry-elsewhere.txt", "body")
+        _ = await source.add([refusedFile])
+        for _ in 0..<80 where !source.snapshot.rows.contains(where: { if case .refused = $0.kind { return true }; return false }) {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.snapshot.rows.contains(where: { if case .refused = $0.kind { return true }; return false }))
+        #expect(await engine.hasPendingDeliveryItems(for: currentFacts) == false)
+
+        // Switching journal instance makes the refused row eligible (.goingAgain) -> hasPendingDeliveryItems == true!
+        currentFacts.instance = "journal-b"
+        #expect(await engine.hasPendingDeliveryItems(for: currentFacts) == true)
+        let callsBeforeGoingAgain = urlCalls.withLock { $0 }
+        let turnsBeforeGoingAgain = source.workerTurnCountForTesting
+        source.nudge()
+        for _ in 0..<60 where source.workerTurnCountForTesting <= turnsBeforeGoingAgain || !source.snapshot.rows.isEmpty {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(urlCalls.withLock { $0 } > callsBeforeGoingAgain)
+        #expect(source.workerLastScheduleForTesting == .park)
+
+        // Positive twin 2: ready_to_review polls while active, parks cleanly on .reviewExpired with 0 serverURL calls,
+        // and re-delivers across a journal instance switch when active.
+        transport.answerStart(.readyToReview(
+            importID: "20261229_100001",
+            error: "review",
+            reasonCode: "import_preview_required",
+            kind: "body_confirmation_required"
+        ))
+        transport.answerInspect("20261229_100001", .stillPending)
+        let reviewFile = try file(dir, "review-me.zip", "zipbytes")
+        _ = await source.add([reviewFile])
+        for _ in 0..<60 where !source.snapshot.rows.contains(where: { $0.kind == .readyToReview }) {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .after(.seconds(Int(ImportSource.idlePollInterval))))
+
+        // Switching instance resets cross-instance ready_to_review back to pending -> hasPendingDeliveryItems == true -> delivers!
+        currentFacts.instance = "journal-c"
+        #expect(await engine.hasPendingDeliveryItems(for: currentFacts) == true)
+        let callsBeforeCrossInstance = urlCalls.withLock { $0 }
+        let turnsBeforeCrossInstance = source.workerTurnCountForTesting
+        source.nudge()
+        for _ in 0..<60 where source.workerTurnCountForTesting <= turnsBeforeCrossInstance || !source.snapshot.rows.isEmpty {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(urlCalls.withLock { $0 } > callsBeforeCrossInstance)
+        #expect(source.workerLastScheduleForTesting == .park)
+
+        // Expiring a ready_to_review row leaves .reviewExpired -> parks cleanly and makes 0 serverURL calls on idle nudge.
+        transport.answerStart(.readyToReview(
+            importID: "20261229_100002",
+            error: "review",
+            reasonCode: "import_preview_required",
+            kind: "body_confirmation_required"
+        ))
+        transport.answerInspect("20261229_100002", .expired)
+        let expiringFile = try file(dir, "expire-me.zip", "zipbytes2")
+        _ = await source.add([expiringFile])
+        for _ in 0..<60 where !source.snapshot.rows.contains(where: { $0.kind == .reviewExpired }) {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        let callsAfterExpired = urlCalls.withLock { $0 }
+        let turnsAfterExpired = source.workerTurnCountForTesting
+        source.nudge()
+        for _ in 0..<40 where source.workerTurnCountForTesting <= turnsAfterExpired {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .park)
+        #expect(urlCalls.withLock { $0 } == callsAfterExpired)
+    }
+
+    @Test @MainActor func runsLoopFalseNudgeDiscoveryLoopTwoWayAndAppStateWakeEdges() async throws {
+        let dir = try tempDir("source-edges")
+        let rootA = dir.appendingPathComponent("store-a")
+        let transportA = FakeImportTransport()
+        let engineA = makeEngine(rootA, transportA)
+        let manualSource = ImportSource(
+            engine: engineA,
+            facts: { self.facts },
+            serverURL: { "http://127.0.0.1:5015" },
+            runsLoop: false
+        )
+        defer { manualSource.shutdown() }
+        let manualFile = try file(dir, "manual.txt", "hi")
+        _ = await manualSource.add([manualFile])
+        for _ in 0..<60 where transportA.startCalls.count < 1 {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(transportA.startCalls.count >= 1)
+
+        // Two-directional discoveryLoop: nil -> non-nil -> nil on clear/lock/shutdown, plus AppState wake transitions.
+        let rootB = dir.appendingPathComponent("store-b")
+        let transportB = FakeImportTransport()
+        let engineB = makeEngine(rootB, transportB)
+        let parkedSource = ImportSource(
+            engine: engineB,
+            facts: { self.facts },
+            serverURL: { "http://127.0.0.1:5015" },
+            runsLoop: true
+        )
+        defer { parkedSource.shutdown() }
+        await parkedSource.start()
+        for _ in 0..<40 where parkedSource.workerTurnCountForTesting < 1 {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(parkedSource.workerLastScheduleForTesting == .park)
+
+        let discoveryDir = dir.appendingPathComponent("disc")
+        let check = ImportDiscoveryCheck(id: "chk-1", location: dir.path, phase: .complete, canRepeat: true)
+        parkedSource.setDiscoveryForTesting(ImportDiscoveryState(repeatCheck: check), directory: discoveryDir, locked: false)
+        #expect(parkedSource.hasActiveDiscoveryLoopForTesting)
+        parkedSource.setDiscoveryForTesting(ImportDiscoveryState(repeatCheck: check), locked: true)
+        #expect(!parkedSource.hasActiveDiscoveryLoopForTesting)
+        parkedSource.setDiscoveryForTesting(ImportDiscoveryState(repeatCheck: check), locked: false)
+        #expect(parkedSource.hasActiveDiscoveryLoopForTesting)
+        parkedSource.setDiscoveryForTesting(ImportDiscoveryState(repeatCheck: nil), locked: false)
+        #expect(!parkedSource.hasActiveDiscoveryLoopForTesting)
+
+        // AppState transitions wake a parked ImportSource.
+        let appState = AppState.forSnapshot()
+        appState.importSource = parkedSource
+        let mark = JournalMark(
+            icon1: .init(name: "sun", color: .init(hex: "#E8822A"), rot: 0, svg: ""),
+            icon2: .init(name: "moon", color: .init(hex: "#6B8E6B"), rot: 0, svg: ""),
+            words: ["chalice", "bolt"]
+        )
+        func expectWake(_ action: () async -> Void) async throws {
+            let before = parkedSource.workerTurnCountForTesting
+            await action()
+            for _ in 0..<40 where parkedSource.workerTurnCountForTesting <= before {
+                try await Task.sleep(for: .milliseconds(10))
+            }
+            #expect(parkedSource.workerTurnCountForTesting > before)
+        }
+        try await expectWake { appState.setConfirmedMark(mark) }
+        try await expectWake { appState.clearJournalMarkConfirmation() }
+        try await expectWake { await appState.restartSourcesFirstSetup() }
+        try await expectWake { appState.handleTunnelLifecycleState(.error(.revoked)) }
+
+        parkedSource.setDiscoveryForTesting(ImportDiscoveryState(repeatCheck: check), locked: false)
+        #expect(parkedSource.hasActiveDiscoveryLoopForTesting)
+        parkedSource.shutdown()
+        #expect(!parkedSource.hasActiveDiscoveryLoopForTesting)
+
+        // Journal version upgrade via JournalVersionMetadata wakes a parked ImportSource across BOTH
+        // `tooOld -> supported` (countsAsWaiting == 0) and `.refused -> .goingAgain` on version bump!
+        let rootV = dir.appendingPathComponent("store-ver")
+        let transportV = FakeImportTransport()
+        let engineV = makeEngine(rootV, transportV)
+        let upgradeApp = AppState.forSnapshot()
+        let verMeta = upgradeApp.tunnelLifecycleOwner.journalVersion
+        verMeta.setIdentity("ver-journal-id")
+        verMeta.applyDirectly(identity: "ver-journal-id", version: "1.0.0", name: "Old")
+        let baseFacts = self.facts
+        let verSource = ImportSource(
+            engine: engineV,
+            facts: {
+                var f = baseFacts
+                f.version = verMeta.version
+                return f
+            },
+            serverURL: { "http://127.0.0.1:5015" },
+            runsLoop: true
+        )
+        defer { verSource.shutdown() }
+        upgradeApp.importSource = verSource
+        await verSource.start()
+
+        // 1. tooOld (1.0.0): countsAsWaiting == 0 -> parks without sending.
+        let tooOldFile = try file(dir, "too-old.txt", "hello-old")
+        _ = await verSource.add([tooOldFile])
+        for _ in 0..<40 where verSource.workerLastScheduleForTesting != .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(verSource.snapshot.countsAsWaiting == 0)
+        #expect(verSource.workerLastScheduleForTesting == .park)
+        #expect(transportV.startCalls.isEmpty)
+
+        // Advancing version to 2.0.110 wakes parked ImportSource and delivers!
+        verMeta.applyDirectly(identity: "ver-journal-id", version: "2.0.110", name: "Upgraded")
+        for _ in 0..<80 where transportV.startCalls.count < 1 || verSource.workerLastScheduleForTesting != .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(transportV.startCalls.count == 1)
+        #expect(verSource.workerLastScheduleForTesting == .park)
+
+        // 2. .refused at 2.0.110 -> parked; advancing version to 2.0.124 wakes via onVersionChanged and delivers (.goingAgain)!
+        transportV.answerStart(.needsAttention(
+            error: "unsupported on 2.0.110",
+            reasonCode: "import_metadata_failed",
+            kind: nil
+        ))
+        let verRefusedFile = try file(dir, "ver-refused.txt", "hello-v2")
+        _ = await verSource.add([verRefusedFile])
+        for _ in 0..<80 where !verSource.snapshot.rows.contains(where: { if case .refused = $0.kind { return true }; return false }) {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        for _ in 0..<40 where verSource.workerLastScheduleForTesting != .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(verSource.workerLastScheduleForTesting == .park)
+        let callsBeforeBump = transportV.startCalls.count
+
+        verMeta.applyDirectly(identity: "ver-journal-id", version: "2.0.124", name: "Upgraded2")
+        for _ in 0..<80 where transportV.startCalls.count <= callsBeforeBump || verSource.workerLastScheduleForTesting != .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(transportV.startCalls.count > callsBeforeBump)
+        #expect(verSource.snapshot.rows.isEmpty)
+        #expect(verSource.workerLastScheduleForTesting == .park)
+    }
+
+    @Test @MainActor func resumableAndMultiFileBatchCompleteWithProductionNilFactsServerURL() async throws {
+        let dir = try tempDir("prod-nil-facts-url")
+        let root = dir.appendingPathComponent("store")
+        let transport = FakeImportTransport()
+        transport.defaultProbe = .supported(
+            ImportResumableCapabilities(thresholdBytes: 8 * 1024, chunkBytes: 4 * 1024, maxFileBytes: 1024 * 1024)
+        )
+        let engine = makeEngine(root, transport)
+        let prodFacts = ImportFacts(
+            paired: true,
+            markConfirmed: true,
+            syncPaused: false,
+            pairingRefused: false,
+            instance: "inst-prod-nil",
+            version: "2.0.124",
+            serverURL: nil // matches production AppState.importFacts
+        )
+        let source = ImportSource(
+            engine: engine,
+            facts: { prodFacts },
+            serverURL: { "http://127.0.0.1:5015" },
+            runsLoop: true
+        )
+        defer { source.shutdown() }
+        await source.start()
+        for _ in 0..<40 where source.workerLastScheduleForTesting != .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .park)
+
+        // 1. Multi-chunk resumable upload (16 KiB = 4 x 4 KiB chunks): onProgress() fires before hashing,
+        // after createUpload, and after every chunk, PLUS reconcileNow() runs mid-flight.
+        transport.holdChunk(at: 0, cancellable: true)
+        let big = try deterministicFile(dir, "resumable.zip", byteCount: 16 * 1024)
+        _ = await source.add([big.url])
+        await transport.waitUntilHeld()
+        await source.reconcileNow()
+        transport.release()
+
+        for _ in 0..<120 where transport.commitCalls.count < 1 || source.workerLastScheduleForTesting != .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(transport.commitCalls.count == 1)
+        #expect(transport.chunkCalls.count == 4)
+        #expect(transport.chunkCalls.allSatisfy { $0.serverURL == "http://127.0.0.1:5015" })
+        #expect(source.snapshot.rows.isEmpty)
+        #expect(source.workerLastScheduleForTesting == .park)
+
+        // 2. Multi-file batch (3 small files): onProgress() fires after each file.
+        let startsBeforeBatch = transport.startCalls.count
+        let f1 = try file(dir, "batch-1.txt", "one")
+        let f2 = try file(dir, "batch-2.txt", "two")
+        let f3 = try file(dir, "batch-3.txt", "three")
+        _ = await source.add([f1, f2, f3])
+        for _ in 0..<120 where transport.startCalls.count < startsBeforeBatch + 3 || source.workerLastScheduleForTesting != .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(transport.startCalls.count == startsBeforeBatch + 3)
+        #expect(source.snapshot.rows.isEmpty)
+        #expect(source.workerLastScheduleForTesting == .park)
+    }
+
+    @Test @MainActor func inFlightDeliveryPropagatesPortSwitchSyncPauseAndRevocationPromptly() async throws {
+        let dir = try tempDir("inflight-facts-propagation")
+        let root = dir.appendingPathComponent("store")
+        let transport = FakeImportTransport()
+        transport.defaultProbe = .supported(
+            ImportResumableCapabilities(thresholdBytes: 8 * 1024, chunkBytes: 4 * 1024, maxFileBytes: 1024 * 1024)
+        )
+        let engine = makeEngine(root, transport)
+
+        let liveURL = OSAllocatedUnfairLock<String?>(initialState: "http://127.0.0.1:5015")
+        var syncPaused = false
+        var pairingRefused = false
+        let source = ImportSource(
+            engine: engine,
+            facts: {
+                ImportFacts(
+                    paired: true,
+                    markConfirmed: true,
+                    syncPaused: syncPaused,
+                    pairingRefused: pairingRefused,
+                    instance: "inst-inflight",
+                    version: "2.0.124",
+                    serverURL: nil // production shape
+                )
+            },
+            serverURL: { liveURL.withLock { $0 } },
+            runsLoop: true
+        )
+        defer { source.shutdown() }
+        await source.start()
+        for _ in 0..<40 where source.workerLastScheduleForTesting != .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+
+        // 1. Tunnel port switch mid-upload propagates via tunnelReconnected() BEFORE chunk 0 finishes.
+        transport.holdChunk(at: 0, cancellable: true)
+        let first = try deterministicFile(dir, "port-switch.zip", byteCount: 12 * 1024)
+        _ = await source.add([first.url])
+        await transport.waitUntilHeld()
+        let turnsBeforeSwitch = source.workerTurnCountForTesting
+        liveURL.withLock { $0 = "http://127.0.0.1:5099" }
+        source.tunnelReconnected()
+        for _ in 0..<60 where source.workerTurnCountForTesting <= turnsBeforeSwitch {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerTurnCountForTesting > turnsBeforeSwitch)
+        transport.release()
+        for _ in 0..<120 where transport.commitCalls.count < 1 || source.workerLastScheduleForTesting != .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(transport.commitCalls.count == 1)
+        let firstUploadChunks = transport.chunkCalls
+        #expect(firstUploadChunks.count == 3)
+        #expect(firstUploadChunks[0].serverURL == "http://127.0.0.1:5015")
+        #expect(firstUploadChunks[1].serverURL == "http://127.0.0.1:5099")
+        #expect(firstUploadChunks[2].serverURL == "http://127.0.0.1:5099")
+
+        // 2. syncPaused mid-upload interrupts promptly on nudge() without waiting for upload completion.
+        transport.holdChunk(at: 0, cancellable: true)
+        let second = try deterministicFile(dir, "pause-revoke.zip", byteCount: 12 * 1024)
+        _ = await source.add([second.url])
+        await transport.waitUntilHeld()
+        let secondUploadID = try #require(transport.chunkCalls.last?.uploadID)
+        let turnsBeforePause = source.workerTurnCountForTesting
+        syncPaused = true
+        source.nudge()
+        for _ in 0..<60 where source.workerTurnCountForTesting <= turnsBeforePause {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerTurnCountForTesting > turnsBeforePause)
+        transport.release()
+        for _ in 0..<80 where await engine.isRunning {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(!(await engine.isRunning))
+        #expect(transport.commitCalls.count == 1)
+        let pausedChunks = transport.chunkCalls.filter { $0.uploadID == secondUploadID }
+        #expect(pausedChunks.map(\.offset) == [0])
+
+        // 3. Revocation mid-upload interrupts promptly on nudge() before the final chunk.
+        transport.holdChunk(at: 4096, cancellable: true)
+        syncPaused = false
+        source.nudge()
+        await transport.waitUntilHeld()
+        let turnsBeforeRevoke = source.workerTurnCountForTesting
+        pairingRefused = true
+        liveURL.withLock { $0 = nil }
+        source.nudge()
+        for _ in 0..<60 where source.workerTurnCountForTesting <= turnsBeforeRevoke {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerTurnCountForTesting > turnsBeforeRevoke)
+        transport.release()
+        for _ in 0..<80 where await engine.isRunning {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(!(await engine.isRunning))
+        #expect(transport.commitCalls.count == 1)
+        let revokedChunks = transport.chunkCalls.filter { $0.uploadID == secondUploadID }
+        #expect(revokedChunks.map(\.offset) == [0, 4096])
+    }
+
+    @Test @MainActor func toctouInstanceSwitchAndSyncPauseAcrossServerURLAwaitNeverSendOrReconcileWrongJournal() async throws {
+        // 1. Cross-journal switch during `serverURL()` await in `reconcileNow()` must NOT query
+        //    journal-b's URL with stale journal-a facts (and must NOT falsely expire journal-a's review item).
+        let dir = try tempDir("toctou-server-url")
+        let root = dir.appendingPathComponent("store")
+        let transport = FakeImportTransport()
+        let engine = makeEngine(root, transport)
+        var currentInstance = "inst-a"
+        var syncPaused = false
+        var switchOnReconcileURL = false
+
+        let source = ImportSource(
+            engine: engine,
+            facts: {
+                ImportFacts(
+                    paired: true,
+                    markConfirmed: true,
+                    syncPaused: syncPaused,
+                    pairingRefused: false,
+                    instance: currentInstance,
+                    version: "2.0.124",
+                    serverURL: nil
+                )
+            },
+            serverURL: {
+                await MainActor.run {
+                    if switchOnReconcileURL {
+                        switchOnReconcileURL = false
+                        currentInstance = "inst-b"
+                        return "http://127.0.0.1:5099"
+                    }
+                    return currentInstance == "inst-a" ? "http://127.0.0.1:5015" : "http://127.0.0.1:5099"
+                }
+            },
+            runsLoop: false
+        )
+        defer { source.shutdown() }
+
+        transport.answerStart(.readyToReview(
+            importID: "20261229_200001",
+            error: "review",
+            reasonCode: "import_preview_required",
+            kind: "body_confirmation_required"
+        ))
+        let f = try file(dir, "review-item.zip", "zipbytes")
+        _ = await source.add([f])
+        for _ in 0..<60 where !source.snapshot.rows.contains(where: { $0.kind == .readyToReview }) {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.snapshot.rows.contains(where: { $0.kind == .readyToReview }))
+
+        // Configure journal-b's endpoint to reply `.expired` if ever hit, then switch inst-a -> inst-b inside serverURL().
+        transport.answerInspect("20261229_200001", .expired)
+        let inspectsBefore = transport.inspectCalls.count
+        switchOnReconcileURL = true
+        await source.reconcileNow()
+        #expect(transport.inspectCalls.count == inspectsBefore)
+        #expect(!source.snapshot.rows.contains(where: { $0.kind == .reviewExpired }))
+
+        // 2. Flipping syncPaused = true during `serverURL()` await in `startDeliveryIfNeededOrRefresh()`
+        //    must NOT start a delivery with stale syncPaused == false!
+        let root2 = dir.appendingPathComponent("store-2")
+        let transport2 = FakeImportTransport()
+        let engine2 = makeEngine(root2, transport2)
+        var pauseOnURL = false
+        var paused2 = false
+        let source2 = ImportSource(
+            engine: engine2,
+            facts: {
+                ImportFacts(
+                    paired: true,
+                    markConfirmed: true,
+                    syncPaused: paused2,
+                    pairingRefused: false,
+                    instance: "inst-pause-race",
+                    version: "2.0.124",
+                    serverURL: nil
+                )
+            },
+            serverURL: {
+                await MainActor.run {
+                    if pauseOnURL {
+                        pauseOnURL = false
+                        paused2 = true
+                    }
+                    return "http://127.0.0.1:5015"
+                }
+            },
+            runsLoop: true
+        )
+        defer { source2.shutdown() }
+        await source2.start()
+        for _ in 0..<40 where source2.workerLastScheduleForTesting != .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        pauseOnURL = true
+        let f2 = try file(dir, "pause-race.txt", "hello")
+        _ = await source2.add([f2])
+        for _ in 0..<40 where !paused2 {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(paused2)
+        #expect(transport2.startCalls.isEmpty)
+        #expect(source2.snapshot.countsAsWaiting == 1)
+    }
+
+    @Test @MainActor func offlineCancelAndRemoveDoNotFallbackToStaleLatestServerURLAndSynchronizePairKeepsDiscoveryLoop() async throws {
+        // 1. After a resumable upload populates latest.serverURL, going offline (serverURL() -> nil)
+        //    and calling source.cancel / source.remove must NOT fall back to stale latest.serverURL.
+        let dir = try tempDir("offline-cancel-no-stale-url")
+        let root = dir.appendingPathComponent("store")
+        let transport = FakeImportTransport()
+        transport.defaultProbe = .supported(
+            ImportResumableCapabilities(thresholdBytes: 8 * 1024, chunkBytes: 4 * 1024, maxFileBytes: 1024 * 1024)
+        )
+        let engine = makeEngine(root, transport)
+        let liveURL = OSAllocatedUnfairLock<String?>(initialState: "http://127.0.0.1:5015")
+        var syncPaused = false
+        var offline = false
+        var binding: String? = "pair-rev-1"
+        let mark = JournalMark(
+            icon1: .init(name: "sun", color: .init(hex: "#E8822A"), rot: 0, svg: ""),
+            icon2: .init(name: "moon", color: .init(hex: "#6B8E6B"), rot: 0, svg: ""),
+            words: ["chalice", "bolt"]
+        )
+
+        let source = ImportSource(
+            engine: engine,
+            facts: {
+                ImportFacts(
+                    discoveryBinding: binding,
+                    discoveryMark: mark,
+                    paired: true,
+                    markConfirmed: true,
+                    syncPaused: syncPaused,
+                    pairingRefused: false,
+                    offline: offline,
+                    instance: "inst-offline-cancel",
+                    version: "2.0.124",
+                    serverURL: nil
+                )
+            },
+            serverURL: { liveURL.withLock { $0 } },
+            runsLoop: true
+        )
+        defer { source.shutdown() }
+        await source.start()
+        for _ in 0..<40 where source.workerLastScheduleForTesting != .park {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+
+        // Start a 12 KiB resumable upload, let chunk 0 succeed (populating latest.serverURL + upload session),
+        // then pause via syncPaused while held at chunk 0 so upload pauses cleanly with saved uploadID.
+        transport.holdChunk(at: 0, cancellable: true)
+        let first = try deterministicFile(dir, "cancel-offline.zip", byteCount: 12 * 1024)
+        let add1 = await source.add([first.url])
+        guard case .added(let id1) = add1.outcomes.first?.outcome else {
+            Issue.record("expected added outcome")
+            return
+        }
+        await transport.waitUntilHeld()
+        syncPaused = true
+        source.nudge()
+        try await Task.sleep(for: .milliseconds(30))
+        transport.release()
+        for _ in 0..<80 where await engine.isRunning {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(transport.chunkCalls.count == 1)
+
+        // Now disconnect (offline = true, serverURL -> nil), run idle refresh, then cancel: 0 abortCalls!
+        offline = true
+        liveURL.withLock { $0 = nil }
+        source.nudge()
+        try await Task.sleep(for: .milliseconds(30))
+        let cancelRes = await source.cancel(id1)
+        if case .removed = cancelRes {
+            // expected
+        } else {
+            Issue.record("expected .removed from offline cancel, got \(cancelRes)")
+        }
+        #expect(transport.abortCalls.isEmpty)
+
+        // Repeat with remove() on a second paused upload when offline: still 0 abortCalls!
+        offline = false
+        syncPaused = false
+        liveURL.withLock { $0 = "http://127.0.0.1:5015" }
+        transport.holdChunk(at: 0, cancellable: true)
+        let second = try deterministicFile(dir, "remove-offline.zip", byteCount: 12 * 1024)
+        let add2 = await source.add([second.url])
+        guard case .added(let id2) = add2.outcomes.first?.outcome else {
+            Issue.record("expected added outcome 2")
+            return
+        }
+        await transport.waitUntilHeld()
+        syncPaused = true
+        source.nudge()
+        try await Task.sleep(for: .milliseconds(30))
+        transport.release()
+        for _ in 0..<80 where await engine.isRunning {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        offline = true
+        liveURL.withLock { $0 = nil }
+        source.nudge()
+        try await Task.sleep(for: .milliseconds(30))
+        let removeRes = await source.remove(id2)
+        if case .removed = removeRes {
+            // expected
+        } else {
+            Issue.record("expected .removed from offline remove, got \(removeRes)")
+        }
+        #expect(transport.abortCalls.isEmpty)
+
+        // 2. synchronizePair() when repeatCheck remains non-nil must NOT cancel or respawn discoveryLoop!
+        let discDir = dir.appendingPathComponent("disc-sync")
+        let wireWithRepeat = Data(#"{"state":{"repeat_check":{"id":"rep-1","location":"/tmp","phase":"complete","can_repeat":true}}}"#.utf8)
+        source.discoveryInvokerForTesting = { _ in wireWithRepeat }
+        let check = ImportDiscoveryCheck(id: "rep-1", location: "/tmp", phase: .complete, canRepeat: true)
+        source.setDiscoveryForTesting(ImportDiscoveryState(repeatCheck: check), directory: discDir, locked: false)
+        #expect(source.hasActiveDiscoveryLoopForTesting)
+        let genBefore = source.discoveryLoopGenerationForTesting
+
+        // Trigger synchronizePair() while paired with active repeatCheck -> generation unchanged!
+        source.synchronizePairForTesting()
+        #expect(source.hasActiveDiscoveryLoopForTesting)
+        #expect(source.discoveryLoopGenerationForTesting == genBefore)
+
+        // Clearing pairing (discoveryPair.isEmpty) stops discoveryLoop cleanly.
+        binding = nil
+        source.synchronizePairForTesting()
+        #expect(!source.hasActiveDiscoveryLoopForTesting)
     }
 }
 
