@@ -4,9 +4,9 @@ macos.about.bysolpbc.mark = của { $company }
 
 macos.about.copied = đã sao chép
 
-macos.about.displayaged = { $line } · kết nối lần cuối { $age }
+macos.about.displayaged = { $line } · lần cuối kết nối { $age }
 
-macos.about.displayappname = ứng dụng solstone cho macOS
+macos.about.displayappname = ứng dụng solstone cho macos
 
 macos.about.displayjournalname = journal
 
@@ -48,7 +48,7 @@ macos.agents.staysinjournal = những gì đã có trong nhật ký của bạn 
 
 macos.agents.syncpausedsubline = đã tạm dừng đồng bộ
 
-macos.agents.trouble = gặp sự cố với phiên { $agent } của bạn. kiểm tra xem log phiên { $agent } có đọc được không và nhật ký của bạn có kết nối được, đã là bản mới nhất không, rồi thử lại.
+macos.agents.trouble = gặp sự cố với phiên { $agent } của bạn. kiểm tra xem log phiên { $agent } có đọc được không, nhật ký của bạn có kết nối được và đã là bản mới nhất chưa, rồi thử lại.
 
 macos.agents.troublesub = chưa hoàn tất
 
@@ -94,7 +94,7 @@ macos.app.journalappbuildistoooldfor = bản dựng ứng dụng journal quá c�
 
 macos.app.journalconnectionerror = lỗi kết nối tới nhật ký
 
-macos.app.journalhealthyonthismac = nhật ký chạy bình thường trên máy Mac này
+macos.app.journalhealthyonthismac = nhật ký chạy bình thường trên máy mac này
 
 macos.app.mago = { $value } phút trước
 
@@ -106,13 +106,13 @@ macos.app.nothingtoaddyet = chưa có gì để thêm
 
 macos.app.openjournalsettings = mở cài đặt nhật ký
 
-macos.app.openyourjournalpaneltoconnectthis = mở ngăn nhật ký của bạn để kết nối lại máy Mac này
+macos.app.openyourjournalpaneltoconnectthis = mở ngăn nhật ký của bạn để kết nối lại máy mac này
 
 macos.app.pageshuman = solstone đang tạm dừng
 
 macos.app.pairedbutthelocalconnectioncouldnt = đã ghép nối, nhưng không khởi động được kết nối trên máy
 
-macos.app.pairedbutthismaccouldntread = đã ghép nối, nhưng máy Mac này không đọc được thông tin ghép nối
+macos.app.pairedbutthismaccouldntread = đã ghép nối, nhưng máy mac này không đọc được thông tin ghép nối
 
 macos.app.pairinglinkismalformed = liên kết ghép nối sai định dạng
 
@@ -127,10 +127,10 @@ macos.app.relinkinjournalsettingstoresume = liên kết lại trong cài đặt 
 macos.app.repairedatlaunch = { $value }: đã sửa khi khởi chạy
 
 macos.app.segmentkeptonthismac.native.plural = { $count ->
-   *[other] giữ { $count } đoạn trên máy Mac này
+   *[other] giữ { $count } đoạn trên máy mac này
 }
 
-macos.app.segmentsonthismac = các đoạn trên máy Mac này
+macos.app.segmentsonthismac = các đoạn trên máy mac này
 
 macos.app.settings = cài đặt… · { $value }
 
@@ -174,31 +174,31 @@ macos.app.yourjournalrefusedthissync = nhật ký của bạn đã từ chối l
 
 macos.dashboardlock.browser = trang mở trong trình duyệt chỉ khóa khi bạn cũng đặt mã PIN cho nhật ký.
 
-macos.dashboardlock.disable = tắt khóa trang tổng quan trên máy Mac này
+macos.dashboardlock.disable = tắt khóa trang tổng quan trên máy mac này
 
-macos.dashboardlock.enable = bật khóa trang tổng quan trên máy Mac này
+macos.dashboardlock.enable = bật khóa trang tổng quan trên máy mac này
 
 macos.dashboardlock.heading = khóa trang tổng quan
 
 macos.dashboardlock.locked = trang tổng quan của nhật ký đang khóa
 
-macos.dashboardlock.note = đang bật cho cửa sổ nhật ký trong ứng dụng solstone trên máy Mac này. dùng Touch ID, Apple Watch hoặc mật khẩu máy Mac. trang mở trong trình duyệt chỉ khóa khi bạn cũng đặt mã PIN cho nhật ký.
+macos.dashboardlock.note = đang bật cho cửa sổ nhật ký trong ứng dụng solstone trên máy mac này. dùng Touch ID, apple watch hoặc mật khẩu máy mac. trang mở trong trình duyệt chỉ khóa khi bạn cũng đặt mã PIN cho nhật ký.
 
-macos.dashboardlock.note.notouchid = đang bật cho cửa sổ nhật ký trong ứng dụng solstone trên máy Mac này. dùng mật khẩu máy Mac. trang mở trong trình duyệt chỉ khóa khi bạn cũng đặt mã PIN cho nhật ký.
+macos.dashboardlock.note.notouchid = đang bật cho cửa sổ nhật ký trong ứng dụng solstone trên máy mac này. dùng mật khẩu máy mac. trang mở trong trình duyệt chỉ khóa khi bạn cũng đặt mã PIN cho nhật ký.
 
-macos.dashboardlock.password = mở khóa bằng mật khẩu máy Mac
+macos.dashboardlock.password = mở khóa bằng mật khẩu máy mac
 
-macos.dashboardlock.paused = khóa trang tổng quan đang bật, nhưng máy Mac này hiện chưa có mật khẩu đăng nhập nên ứng dụng không khóa được trang tổng quan. mã PIN của nhật ký vẫn khóa nếu bạn đã đặt. thiết lập mật khẩu trong Cài đặt hệ thống, hoặc tắt khóa trang tổng quan tại đây.
+macos.dashboardlock.paused = khóa trang tổng quan đang bật, nhưng máy mac này hiện chưa có mật khẩu đăng nhập nên ứng dụng không khóa được trang tổng quan. mã PIN của nhật ký vẫn khóa nếu bạn đã đặt. thiết lập mật khẩu trong Cài đặt hệ thống, hoặc tắt khóa trang tổng quan tại đây.
 
 macos.dashboardlock.retry = chưa mở khóa xong. thử lại.
 
 macos.dashboardlock.settings = mở cài đặt thiết bị
 
-macos.dashboardlock.setup = thiết lập mật khẩu máy Mac trong Cài đặt hệ thống để dùng mở khóa thiết bị tại đây. bạn cũng có thể đặt mã PIN trong cài đặt nhật ký của bạn.
+macos.dashboardlock.setup = thiết lập mật khẩu máy mac trong Cài đặt hệ thống để dùng mở khóa thiết bị tại đây. bạn cũng có thể đặt mã PIN trong cài đặt nhật ký của bạn.
 
 macos.dashboardlock.togglefailed = không thay đổi được khóa trang tổng quan. thử lại.
 
-macos.dashboardlock.touch = mở khóa bằng Touch ID hoặc mật khẩu máy Mac
+macos.dashboardlock.touch = mở khóa bằng Touch ID hoặc mật khẩu máy mac
 
 macos.dashboardlock.turnoff = tắt khóa trang tổng quan
 
@@ -206,7 +206,7 @@ macos.dashboardlock.unavailable = không dùng được mở khóa thiết bị.
 
 macos.dashboardlock.unlock = mở khóa trang tổng quan của nhật ký
 
-macos.deck.discovery.eyebrow = tìm thấy trên máy Mac này
+macos.deck.discovery.eyebrow = tìm thấy trên máy mac này
 
 macos.deck.discovery.obsidian.many.plural = { $count ->
    *[other] có { $count } vault sẵn sàng thêm vào nhật ký của bạn.
@@ -334,9 +334,9 @@ macos.desktop.shared.copy.replacedevice = thay thế thiết bị
 
 macos.desktop.shared.copy.replaceofferbody = bạn có thể giữ cả hai, hoặc chọn thiết bị để thiết bị này thay thế.
 
-macos.desktop.shared.copy.replaceoffertitle = thiết bị này thay thế một thiết bị của bạn?
+macos.desktop.shared.copy.replaceoffertitle = thiết bị này có thay thế một trong các thiết bị của bạn không?
 
-macos.desktop.shared.copy.settingsjournalopen = mở ứng dụng journal
+macos.desktop.shared.copy.settingsjournalopen = mở nhật ký
 
 macos.desktop.shared.copy.settingslogexportsave = lưu bản sao…
 
@@ -446,7 +446,7 @@ macos.desktop.shared.updates.textcontent = đọc ghi chú đầy đủ trực t
 
 macos.desktop.shared.updates.whatsnew = có gì mới
 
-macos.desktopactivitysource.activitycouldntbesavedcheckfreespaceonthismac = không lưu được hoạt động trên màn hình. kiểm tra dung lượng trống trên máy Mac này.
+macos.desktopactivitysource.activitycouldntbesavedcheckfreespaceonthismac = không lưu được hoạt động trên màn hình. kiểm tra dung lượng trống trên máy mac này.
 
 macos.desktopactivitysource.activityisoff = hoạt động đang tắt
 
@@ -488,13 +488,13 @@ macos.desktopimportpage.applenotes.permissiondenied = cho phép ứng dụng sol
 
 macos.desktopimportpage.applenotes.preparefailed = không chuẩn bị được bản nhập Ghi chú của Apple. thử lại.
 
-macos.desktopimportpage.applenotes.readfailed = không đọc được Ghi chú của Apple. mở Ghi chú của Apple trên máy Mac này rồi thử lại.
+macos.desktopimportpage.applenotes.readfailed = không đọc được Ghi chú của Apple. mở Ghi chú của Apple trên máy mac này rồi thử lại.
 
 macos.desktopimportpage.applenotes.reading = đang đọc Ghi chú của Apple…
 
 macos.desktopimportpage.applenotes.readingcount = đang đọc Ghi chú của Apple ({ $done } trên { $total })…
 
-macos.desktopimportpage.applenotes.subtitle = đưa ghi chú và hình ảnh bên trong từ Ghi chú của Apple trên máy Mac này vào nhật ký của bạn. ghi chú đã khóa, PDF, dấu tích và bản chép lời âm thanh không được đưa vào.
+macos.desktopimportpage.applenotes.subtitle = đưa ghi chú và hình ảnh bên trong từ Ghi chú của Apple trên máy mac này vào nhật ký của bạn. ghi chú đã khóa, PDF, dấu tích và bản chép lời âm thanh không được đưa vào.
 
 macos.desktopimportpage.applenotes.uptodate = không có thay đổi kể từ lần nhập trước.
 
@@ -588,51 +588,51 @@ macos.desktopimportpage.discovery.confirmbtnsendentire = gửi toàn bộ tệp
 
 macos.desktopimportpage.discovery.confirmdestination = đích
 
-macos.desktopimportpage.discovery.confirmhealthsized = toàn bộ tệp { $size } được gửi tới nhật ký của bạn để xử lý nhập. nhật ký giữ tệp trong một giờ để bạn xem trước và xác nhận trước khi thêm gì, và tự động gỡ bản đã tải lên khi lần chạy kết thúc.
+macos.desktopimportpage.discovery.confirmhealthsized = toàn bộ tệp { $size } đi tới nhật ký của bạn để xử lý nhập. nhật ký giữ tệp trong một giờ để bạn xem trước và xác nhận trước khi thêm gì, và tự động gỡ bản đã tải lên khi lần chạy kết thúc.
 
-macos.desktopimportpage.discovery.confirmhealthunsized = toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập. nhật ký giữ tệp trong một giờ để bạn xem trước và xác nhận trước khi thêm gì, và tự động gỡ bản đã tải lên khi lần chạy kết thúc.
+macos.desktopimportpage.discovery.confirmhealthunsized = toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập. nhật ký giữ tệp trong một giờ để bạn xem trước và xác nhận trước khi thêm gì, và tự động gỡ bản đã tải lên khi lần chạy kết thúc.
 
-macos.desktopimportpage.discovery.confirmmacjournalfolder = máy Mac này đóng gói các mục, ảnh và âm thanh trong thư mục này thành một bản xuất cho nhật ký của bạn để xử lý nhập, có chuyển đổi ảnh nếu cần. nhật ký kiểm tra bản xuất và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmmacjournalfolder = máy mac này đóng gói các mục, ảnh và âm thanh trong thư mục này thành một bản xuất cho nhật ký của bạn để xử lý nhập, có chuyển đổi ảnh nếu cần. nhật ký kiểm tra bản xuất và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = máy Mac này đóng gói các mục, ảnh và âm thanh trong tệp { $size } này thành một bản xuất cho nhật ký của bạn để xử lý nhập, có chuyển đổi ảnh nếu cần. nếu đây không phải bản xuất từ ứng dụng Nhật ký của Apple hoặc không đóng gói được, không có gì được gửi tới nhật ký của bạn. nhật ký kiểm tra bản xuất và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = máy mac này đóng gói các mục, ảnh và âm thanh trong tệp { $size } này thành một bản xuất cho nhật ký của bạn để xử lý nhập, có chuyển đổi ảnh nếu cần. nếu đây không phải bản xuất từ ứng dụng Nhật ký của Apple hoặc không đóng gói được, không có gì đi tới nhật ký của bạn. nhật ký kiểm tra bản xuất và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = máy Mac này đóng gói các mục, ảnh và âm thanh trong tệp này thành một bản xuất cho nhật ký của bạn để xử lý nhập, có chuyển đổi ảnh nếu cần. nếu đây không phải bản xuất từ ứng dụng Nhật ký của Apple hoặc không đóng gói được, không có gì được gửi tới nhật ký của bạn. nhật ký kiểm tra bản xuất và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = máy mac này đóng gói các mục, ảnh và âm thanh trong tệp này thành một bản xuất cho nhật ký của bạn để xử lý nhập, có chuyển đổi ảnh nếu cần. nếu đây không phải bản xuất từ ứng dụng Nhật ký của Apple hoặc không đóng gói được, không có gì đi tới nhật ký của bạn. nhật ký kiểm tra bản xuất và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmmixedbloggersized = toàn bộ tệp { $size } được gửi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào Blogger. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmmixedbloggersized = toàn bộ tệp { $size } đi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào Blogger. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmmixedbloggerunsized = toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào Blogger. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmmixedbloggerunsized = toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào Blogger. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmmixedgeminisized = toàn bộ tệp { $size } được gửi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào hoạt động Gemini. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong, trừ khi "giữ bản gốc" đang bật cho Gemini trong nhật ký của bạn.
+macos.desktopimportpage.discovery.confirmmixedgeminisized = toàn bộ tệp { $size } đi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào hoạt động Gemini. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong, trừ khi "giữ bản gốc" đang bật cho Gemini trong nhật ký của bạn.
 
-macos.desktopimportpage.discovery.confirmmixedgeminiunsized = toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào hoạt động Gemini. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong, trừ khi "giữ bản gốc" đang bật cho Gemini trong nhật ký của bạn.
+macos.desktopimportpage.discovery.confirmmixedgeminiunsized = toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào hoạt động Gemini. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong, trừ khi "giữ bản gốc" đang bật cho Gemini trong nhật ký của bạn.
 
-macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = toàn bộ tệp { $size } được gửi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào Google Keep và Blogger. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = toàn bộ tệp { $size } đi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào Google Keep và Blogger. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmmixedkeepbloggerunsized = toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào Google Keep và Blogger. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmmixedkeepbloggerunsized = toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào Google Keep và Blogger. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmmixedkeepsized = toàn bộ tệp { $size } được gửi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào Google Keep. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmmixedkeepsized = toàn bộ tệp { $size } đi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào Google Keep. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmmixedkeepunsized = toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào Google Keep. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmmixedkeepunsized = toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, dù bản nhập này chỉ đưa vào Google Keep. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmregularautoremovesized = tệp { $size } này được gửi tới nhật ký của bạn để xử lý nhập. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmregularautoremovesized = tệp { $size } này đi tới nhật ký của bạn để xử lý nhập. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmregularautoremoveunsized = tệp này được gửi tới nhật ký của bạn để xử lý nhập. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmregularautoremoveunsized = tệp này đi tới nhật ký của bạn để xử lý nhập. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmregularkeepablesized = tệp { $size } này được gửi tới nhật ký của bạn để xử lý nhập. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong, trừ khi "giữ bản gốc" đang bật cho định dạng này trong nhật ký của bạn.
+macos.desktopimportpage.discovery.confirmregularkeepablesized = tệp { $size } này đi tới nhật ký của bạn để xử lý nhập. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong, trừ khi "giữ bản gốc" đang bật cho định dạng này trong nhật ký của bạn.
 
-macos.desktopimportpage.discovery.confirmregularkeepableunsized = tệp này được gửi tới nhật ký của bạn để xử lý nhập. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong, trừ khi "giữ bản gốc" đang bật cho định dạng này trong nhật ký của bạn.
+macos.desktopimportpage.discovery.confirmregularkeepableunsized = tệp này đi tới nhật ký của bạn để xử lý nhập. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong, trừ khi "giữ bản gốc" đang bật cho định dạng này trong nhật ký của bạn.
 
-macos.desktopimportpage.discovery.confirmwithphotosbloggersized = toàn bộ tệp { $size } được gửi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Blogger, không bao giờ là Google Photos. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = toàn bộ tệp { $size } đi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Blogger, không bao giờ là Google Photos. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Blogger, không bao giờ là Google Photos. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Blogger, không bao giờ là Google Photos. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = toàn bộ tệp { $size } được gửi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Google Keep và Blogger, không bao giờ là Google Photos. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = toàn bộ tệp { $size } đi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Google Keep và Blogger, không bao giờ là Google Photos. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Google Keep và Blogger, không bao giờ là Google Photos. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Google Keep và Blogger, không bao giờ là Google Photos. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepsized = toàn bộ tệp { $size } được gửi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Google Keep, không bao giờ là Google Photos. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = toàn bộ tệp { $size } đi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Google Keep, không bao giờ là Google Photos. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Google Keep, không bao giờ là Google Photos. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Google Keep, không bao giờ là Google Photos. nhật ký kiểm tra tệp và tự động gỡ bản đã tải lên khi nhập xong.
 
 macos.desktopimportpage.discovery.defermark = xác nhận dấu nhận biết của nhật ký trước khi kiểm tra bản xuất. bạn vẫn có thể chọn tệp thủ công.
 
@@ -646,7 +646,7 @@ macos.desktopimportpage.discovery.detailsb1 = chỉ xem các tệp và thư mụ
 
 macos.desktopimportpage.discovery.detailsb2 = không bao giờ đọc nội dung mục, không bao giờ giải nén tệp nén, và không bao giờ gửi tên tệp, đường dẫn hay kết quả khớp ra khỏi máy tính này.
 
-macos.desktopimportpage.discovery.detailsb3 = bỏ qua tệp giữ chỗ trên đám mây, tệp đang tải xuống, tệp ẩn, liên kết, và tệp nén đã mã hóa hoặc không đọc được.
+macos.desktopimportpage.discovery.detailsb3 = bỏ qua tệp giữ chỗ chỉ có trên đám mây, tệp đang tải xuống, tệp ẩn, liên kết, và tệp nén đã mã hóa hoặc không đọc được.
 
 macos.desktopimportpage.discovery.detailsb4 = tách biệt với các thư mục đang đồng bộ; tắt kiểm tra sẽ không ảnh hưởng đến các thư mục đó.
 
@@ -664,7 +664,7 @@ macos.desktopimportpage.discovery.issueaccess = ứng dụng solstone không m�
 
 macos.desktopimportpage.discovery.issuechanged = mục này đã thay đổi từ lần kiểm tra trước. xem lại chi tiết mới rồi chọn lại.
 
-macos.desktopimportpage.discovery.issuefailed = không chuẩn bị được mục này để nhập. không có gì được gửi tới nhật ký của bạn.
+macos.desktopimportpage.discovery.issuefailed = không chuẩn bị được mục này để nhập. không có gì đi tới nhật ký của bạn.
 
 macos.desktopimportpage.discovery.issuegone = mục đó không còn trong { $folder }. kiểm tra lại để làm mới danh sách.
 
@@ -694,17 +694,17 @@ macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 
 macos.desktopimportpage.discovery.mixedcaveatgemini = ZIP hỗn hợp · chọn mục này sẽ đưa toàn bộ tệp tới nhật ký của bạn để xử lý nhập; nhật ký gỡ bản đã tải lên khi xong trừ khi "giữ bản gốc" đang bật cho Gemini.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = quét ảnh chạy tại chỗ không cần sao chép toàn bộ tệp, và chỉ đưa ảnh đáng nhớ vào. để nhập Blogger, toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos, và chỉ đưa Blogger vào.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = quét ảnh chạy tại chỗ không cần sao chép toàn bộ tệp, và chỉ đưa ảnh đáng nhớ vào. để nhập Blogger, toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos, và chỉ đưa Blogger vào.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = quét ảnh chạy tại chỗ không cần sao chép toàn bộ tệp, và chỉ đưa ảnh đáng nhớ vào. để nhập Google Keep, toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos, và chỉ đưa Google Keep vào.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = quét ảnh chạy tại chỗ không cần sao chép toàn bộ tệp, và chỉ đưa ảnh đáng nhớ vào. để nhập Google Keep, toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos, và chỉ đưa Google Keep vào.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = quét ảnh chạy tại chỗ không cần sao chép toàn bộ tệp, và chỉ đưa ảnh đáng nhớ vào. để nhập Google Keep và Blogger, toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos, và chỉ đưa Google Keep và Blogger vào.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = quét ảnh chạy tại chỗ không cần sao chép toàn bộ tệp, và chỉ đưa ảnh đáng nhớ vào. để nhập Google Keep và Blogger, toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos, và chỉ đưa Google Keep và Blogger vào.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP hỗn hợp · nếu bạn chọn mục này, toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Blogger, không bao giờ là Google Photos, và nhật ký gỡ bản đã tải lên khi xong.
+macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP hỗn hợp · nếu bạn chọn mục này, toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Blogger, không bao giờ là Google Photos, và nhật ký gỡ bản đã tải lên khi xong.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ZIP hỗn hợp · nếu bạn chọn mục này, toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Google Keep, không bao giờ là Google Photos, và nhật ký gỡ bản đã tải lên khi xong.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ZIP hỗn hợp · nếu bạn chọn mục này, toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Google Keep, không bao giờ là Google Photos, và nhật ký gỡ bản đã tải lên khi xong.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ZIP hỗn hợp · nếu bạn chọn mục này, toàn bộ tệp được gửi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Google Keep và Blogger, không bao giờ là Google Photos, và nhật ký gỡ bản đã tải lên khi xong.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ZIP hỗn hợp · nếu bạn chọn mục này, toàn bộ tệp đi tới nhật ký của bạn để xử lý nhập, gồm cả Google Photos. bản nhập này chỉ đưa vào Google Keep và Blogger, không bao giờ là Google Photos, và nhật ký gỡ bản đã tải lên khi xong.
 
 macos.desktopimportpage.discovery.mixedcaveattakeout = ZIP hỗn hợp · chọn mục này sẽ đưa toàn bộ tệp tới nhật ký của bạn để xử lý nhập; nhật ký gỡ bản đã tải lên khi xong.
 
@@ -726,9 +726,9 @@ macos.desktopimportpage.discovery.overlaprepeat = { $folder } cũng đang đồn
 
 macos.desktopimportpage.discovery.oversizechip = quá lớn
 
-macos.desktopimportpage.discovery.oversizedetailsized = { $size } · tệp này vượt giới hạn nhập { $limit }. nếu dịch vụ có bản xuất nhỏ hơn, yêu cầu bản đó thay thế.
+macos.desktopimportpage.discovery.oversizedetailsized = { $size } · tệp này vượt giới hạn nhập { $limit }. nếu dịch vụ có bản xuất nhỏ hơn, hãy yêu cầu bản đó.
 
-macos.desktopimportpage.discovery.oversizedetailunsized = tệp này vượt giới hạn nhập { $limit }. nếu dịch vụ có bản xuất nhỏ hơn, yêu cầu bản đó thay thế.
+macos.desktopimportpage.discovery.oversizedetailunsized = tệp này vượt giới hạn nhập { $limit }. nếu dịch vụ có bản xuất nhỏ hơn, hãy yêu cầu bản đó.
 
 macos.desktopimportpage.discovery.pausedaccessbody = đã ẩn đề xuất trước đó. khôi phục quyền truy cập hoặc chọn thư mục khác để kiểm tra tiếp.
 
@@ -776,19 +776,19 @@ macos.desktopimportpage.discovery.repeatmeta = kiểm tra lần cuối { $when }
 
 macos.desktopimportpage.discovery.repeatmetapartial = kiểm tra lần cuối { $when } · đã bỏ qua một số mục
 
-macos.desktopimportpage.discovery.repeatoptinempty = nếu bạn yêu cầu bản xuất chưa về, ứng dụng solstone có thể kiểm tra lại { $folder } khi khởi chạy, khi máy Mac này thức giấc, khi bạn mở mục nhập, và khoảng mỗi 15 phút trong lúc ứng dụng đang chạy. kiểm tra lặp lại cũng xem danh sách tệp bên trong tệp ZIP trên máy và thư mục bản xuất từ ứng dụng Nhật ký của Apple đã giải nén ở đây, rồi hiện số lượng ở mục nhập khi có bản xuất mới.
+macos.desktopimportpage.discovery.repeatoptinempty = nếu bạn yêu cầu bản xuất chưa về, ứng dụng solstone có thể kiểm tra lại { $folder } khi khởi chạy, khi máy mac này thức giấc, khi bạn mở mục nhập, và khoảng mỗi 15 phút trong lúc ứng dụng đang chạy. kiểm tra lặp lại cũng xem danh sách tệp bên trong tệp ZIP trên máy và thư mục bản xuất từ ứng dụng Nhật ký của Apple đã giải nén ở đây, rồi hiện số lượng ở mục nhập khi có bản xuất mới.
 
 macos.desktopimportpage.discovery.repeatoptinenable = tiếp tục kiểm tra { $folder }
 
 macos.desktopimportpage.discovery.repeatoptinheading = tiếp tục kiểm tra { $folder }?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = ứng dụng solstone có thể kiểm tra lại { $folder } khi khởi chạy, khi máy Mac này thức giấc, khi bạn mở mục nhập, và khoảng mỗi 15 phút trong lúc ứng dụng đang chạy. kiểm tra lặp lại cũng xem danh sách tệp bên trong tệp ZIP trên máy và thư mục bản xuất từ ứng dụng Nhật ký của Apple đã giải nén ở đây. kết quả lần kiểm tra này vẫn giữ nguyên; chỉ bản xuất mới đến sau mới hiện số lượng ở mục nhập.
+macos.desktopimportpage.discovery.repeatoptinmatches = ứng dụng solstone có thể kiểm tra lại { $folder } khi khởi chạy, khi máy mac này thức giấc, khi bạn mở mục nhập, và khoảng mỗi 15 phút trong lúc ứng dụng đang chạy. kiểm tra lặp lại cũng xem danh sách tệp bên trong tệp ZIP trên máy và thư mục bản xuất từ ứng dụng Nhật ký của Apple đã giải nén ở đây. kết quả lần kiểm tra này vẫn giữ nguyên; chỉ bản xuất mới đến sau mới hiện số lượng ở mục nhập.
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = để sau
 
-macos.desktopimportpage.discovery.scopedefault = kiểm tra { $folder } để tìm bản xuất mà nhật ký của bạn có thể nhập. lượt kiểm tra đọc tên tệp và danh sách tệp bên trong tệp ZIP trên máy cùng thư mục bản xuất từ ứng dụng Nhật ký của Apple đã giải nén ở đó, gồm cả tệp ZIP không liên quan; nội dung mục vẫn đóng, và không có gì gửi tới nhật ký của bạn cho đến khi bạn chọn một mục.
+macos.desktopimportpage.discovery.scopedefault = kiểm tra { $folder } để tìm bản xuất mà nhật ký của bạn có thể nhập. lượt kiểm tra đọc tên tệp và danh sách tệp bên trong tệp ZIP trên máy cùng thư mục bản xuất từ ứng dụng Nhật ký của Apple đã giải nén ở đó, gồm cả tệp ZIP không liên quan; nội dung mục vẫn đóng, và không có gì đi tới nhật ký của bạn cho đến khi bạn chọn một mục.
 
-macos.desktopimportpage.discovery.scopemanual = chọn thư mục trên máy để kiểm tra bản xuất mà nhật ký của bạn có thể nhập. lượt kiểm tra đọc tên tệp và danh sách tệp bên trong tệp ZIP trên máy cùng thư mục bản xuất từ ứng dụng Nhật ký của Apple đã giải nén ở đó, gồm cả tệp ZIP không liên quan; nội dung mục vẫn đóng, và không có gì gửi tới nhật ký của bạn cho đến khi bạn chọn một mục.
+macos.desktopimportpage.discovery.scopemanual = chọn thư mục trên máy để kiểm tra bản xuất mà nhật ký của bạn có thể nhập. lượt kiểm tra đọc tên tệp và danh sách tệp bên trong tệp ZIP trên máy cùng thư mục bản xuất từ ứng dụng Nhật ký của Apple đã giải nén ở đó, gồm cả tệp ZIP không liên quan; nội dung mục vẫn đóng, và không có gì đi tới nhật ký của bạn cho đến khi bạn chọn một mục.
 
 macos.desktopimportpage.discovery.skippedbody = ứng dụng solstone bỏ qua tệp giữ chỗ trên đám mây để không có gì tự tải xuống, cùng tệp đang tải xuống, liên kết, mục ẩn, tệp ZIP đã mã hóa hoặc không đọc được, tệp nén vượt giới hạn danh sách, và phần còn lại nếu thư mục quá lớn chạm giới hạn kiểm tra.
 
@@ -807,7 +807,7 @@ macos.desktopimportpage.discovery.splitgap.plural = { $count ->
 macos.desktopimportpage.discovery.splitguidance = để nhập gọn, yêu cầu bản xuất Google Takeout nhỏ hơn chỉ có đúng sản phẩm bạn muốn.
 
 macos.desktopimportpage.discovery.splitheading.plural = { $count ->
-   *[other] có thể là bản xuất bị tách · { $count } phần được tìm thấy
+   *[other] có thể là bản xuất bị tách · tìm thấy { $count } phần
 }
 
 macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
@@ -818,9 +818,9 @@ macos.desktopimportpage.discovery.stopped = đã dừng kiểm tra { $folder } v
 
 macos.desktopimportpage.discovery.stoppedmacnote = thao tác này quên thư mục trong ứng dụng solstone mà không thay đổi Tệp & Thư mục trong Cài đặt hệ thống.
 
-macos.desktopimportpage.discovery.switchbody = việc kiểm tra { $oldfolder } sẽ dừng và mục đã bỏ qua đã lưu sẽ xóa. các bản nhập bạn đã chọn trước đó không bị ảnh hưởng.
+macos.desktopimportpage.discovery.switchbody = việc kiểm tra { $oldfolder } sẽ dừng và mục đã bỏ qua đã lưu sẽ bị xóa. các bản nhập bạn đã chọn trước đó không bị ảnh hưởng.
 
-macos.desktopimportpage.discovery.switchconfirm = chuyển thư mục
+macos.desktopimportpage.discovery.switchconfirm = đổi thư mục
 
 macos.desktopimportpage.discovery.switchheading = chuyển kiểm tra lặp lại sang { $newfolder }?
 
@@ -874,7 +874,7 @@ macos.desktopimportpage.moreimports = nhập thêm
 
 macos.desktopimportpage.moreimportssubline = hướng dẫn, tùy chọn và lịch sử nhập trong nhật ký của bạn
 
-macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = hiện chưa gửi tới nhật ký của bạn. mỗi mục đều ghi lý do.
+macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = hiện chưa đi tới nhật ký của bạn. mỗi mục đều ghi lý do.
 
 macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = không có gì thay đổi. mục này có thể đã chuyển sang bước khác; kiểm tra danh sách.
 
@@ -988,11 +988,11 @@ macos.desktopimportpage.takeoutphotos.action.dismiss = bỏ qua
 
 macos.desktopimportpage.takeoutphotos.action.done = xong
 
-macos.desktopimportpage.takeoutphotos.action.locateexport = định vị bản xuất…
+macos.desktopimportpage.takeoutphotos.action.locateexport = tìm bản xuất…
 
 macos.desktopimportpage.takeoutphotos.action.openreview = xem lại trong nhật ký của bạn
 
-macos.desktopimportpage.takeoutphotos.action.openupdates = mở cập nhật
+macos.desktopimportpage.takeoutphotos.action.openupdates = mở mục cập nhật
 
 macos.desktopimportpage.takeoutphotos.action.remove = gỡ
 
@@ -1014,13 +1014,13 @@ macos.desktopimportpage.takeoutphotos.action.viewinjournal = xem trong nhật k�
 
 macos.desktopimportpage.takeoutphotos.availability.featuredisabled = tính năng quét ảnh từ Google Takeout chưa sẵn sàng trong bản dựng này. bản xuất của bạn vẫn ở nguyên chỗ cũ và không bị sao chép.
 
-macos.desktopimportpage.takeoutphotos.availability.markunconfirmed = xác nhận dấu nhận biết của nhật ký trước khi quét bản xuất Google Takeout. không có gì được gửi tới nhật ký của bạn cho đến khi bạn xác nhận.
+macos.desktopimportpage.takeoutphotos.availability.markunconfirmed = xác nhận dấu nhận biết của nhật ký trước khi quét bản xuất Google Takeout. không có gì đi tới nhật ký của bạn cho đến khi bạn xác nhận.
 
 macos.desktopimportpage.takeoutphotos.availability.offline = hiện không kết nối được tới nhật ký của bạn. ứng dụng solstone cần nhật ký của bạn để chọn ra ảnh đáng nhớ sẽ đưa vào. thử lại khi đã kết nối.
 
-macos.desktopimportpage.takeoutphotos.availability.serviceunavailable = tính năng quét ảnh từ Google Takeout hiện không có sẵn. bản xuất của bạn vẫn ở nguyên chỗ cũ và không bị sao chép.
+macos.desktopimportpage.takeoutphotos.availability.serviceunavailable = hiện không dùng được tính năng quét ảnh từ Google Takeout. bản xuất của bạn vẫn ở nguyên chỗ cũ và không bị sao chép.
 
-macos.desktopimportpage.takeoutphotos.availability.unpaired = kết nối nhật ký để nhập ảnh từ Google Takeout. nhật ký của bạn sẽ chọn ra ảnh đáng nhớ sẽ đưa vào.
+macos.desktopimportpage.takeoutphotos.availability.unpaired = kết nối nhật ký để nhập ảnh từ Google Takeout. nhật ký của bạn sẽ chọn những ảnh đáng nhớ để đưa vào.
 
 macos.desktopimportpage.takeoutphotos.cancelconfirm.heading = dừng đưa ảnh vào?
 
@@ -1176,9 +1176,9 @@ macos.desktopimportpage.takeoutphotos.empty.nophotos.body = ứng dụng solston
 
 macos.desktopimportpage.takeoutphotos.empty.nophotos.heading = không tìm thấy ảnh để kiểm tra
 
-macos.desktopimportpage.takeoutphotos.failed.archive.body = một hoặc nhiều phần tệp nén trông bị hỏng hoặc chưa đầy đủ. tải xuống lại phần bị ảnh hưởng hoặc yêu cầu bản xuất mới từ Google Takeout, rồi thử lại. chưa có gì được sao chép.
+macos.desktopimportpage.takeoutphotos.failed.archive.body = một hoặc nhiều phần tệp nén có vẻ bị hỏng hoặc chưa đầy đủ. tải xuống lại phần bị ảnh hưởng hoặc yêu cầu bản xuất mới từ Google Takeout, rồi thử lại. chưa có gì được sao chép.
 
-macos.desktopimportpage.takeoutphotos.failed.archive.bodypartial = một hoặc nhiều phần tệp nén trông bị hỏng hoặc chưa đầy đủ. tải xuống lại phần bị ảnh hưởng hoặc yêu cầu bản xuất mới từ Google Takeout, rồi quét lại để đưa những ảnh còn lại vào. bản xuất của bạn vẫn ở nguyên chỗ cũ.
+macos.desktopimportpage.takeoutphotos.failed.archive.bodypartial = một hoặc nhiều phần tệp nén có vẻ bị hỏng hoặc chưa đầy đủ. tải xuống lại phần bị ảnh hưởng hoặc yêu cầu bản xuất mới từ Google Takeout, rồi quét lại để đưa những ảnh còn lại vào. bản xuất của bạn vẫn ở nguyên chỗ cũ.
 
 macos.desktopimportpage.takeoutphotos.failed.archive.heading = không đọc được tệp nén này
 
@@ -1224,7 +1224,7 @@ macos.desktopimportpage.takeoutphotos.heading = ảnh từ Google Takeout
 
 macos.desktopimportpage.takeoutphotos.how.b1 = ứng dụng solstone đọc ngay trên máy ngày chụp, vị trí, mục yêu thích và việc mục đó là ảnh chụp màn hình, ảnh được chia sẻ hay nằm trong thùng rác từ các phần ZIP hoặc TGZ hoặc thư mục bản xuất đã giải nén.
 
-macos.desktopimportpage.takeoutphotos.how.b2 = nhật ký của bạn chọn ảnh đáng nhớ thuộc về các ngày của bạn chỉ từ những thông tin đó; đường dẫn tệp, tên tệp, tên album và danh sách mọi người vẫn ở trên máy Mac này.
+macos.desktopimportpage.takeoutphotos.how.b2 = nhật ký của bạn chọn ảnh đáng nhớ thuộc về các ngày của bạn chỉ từ những thông tin đó; đường dẫn tệp, tên tệp, tên album và danh sách mọi người vẫn ở trên máy mac này.
 
 macos.desktopimportpage.takeoutphotos.how.b3 = không có hình ảnh nào vào nhật ký của bạn cho đến khi bạn xác nhận, và khi đó chỉ bản sao nhỏ của những ảnh đã chọn mới đi vào.
 
@@ -1252,7 +1252,7 @@ macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoose = có sự c
 
 macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoosemsg = { $errorMessage } chọn lại bản xuất không đổi để quét lại và xác nhận đưa những ảnh còn lại vào.
 
-macos.desktopimportpage.takeoutphotos.interrupted.missingbody = kết nối lại ổ đĩa hoặc định vị bản xuất không đổi để quét lại và đưa phần còn lại vào.
+macos.desktopimportpage.takeoutphotos.interrupted.missingbody = kết nối lại ổ đĩa hoặc tìm bản xuất không đổi để quét lại và đưa phần còn lại vào.
 
 macos.desktopimportpage.takeoutphotos.interrupted.missingheading = không tiếp tục được · không tìm thấy bản xuất
 
@@ -1289,7 +1289,7 @@ macos.desktopimportpage.takeoutphotos.interrupted.scanheading = chưa quét xong
 macos.desktopimportpage.takeoutphotos.issue.cloud.body = ứng dụng solstone sẽ không mở tệp giữ chỗ chỉ có trên đám mây để không tự bắt đầu tải xuống. tải xuống toàn bộ bản xuất về máy trước, rồi chọn lại.
 
 macos.desktopimportpage.takeoutphotos.issue.cloud.heading = { $count ->
-   *[other] { $display } tệp chưa tải xuống máy Mac này
+   *[other] { $display } tệp chưa tải xuống máy mac này
 }
 
 macos.desktopimportpage.takeoutphotos.issue.gap.bodyplural = Google Takeout có thể đặt ảnh vào một phần và tệp ngày tháng vào phần khác. thêm các phần { $missing } trước khi quét để ảnh khớp với tệp ngày tháng qua các phần.
@@ -1310,11 +1310,11 @@ macos.desktopimportpage.takeoutphotos.issue.mixed.heading = các phần này kh�
 
 macos.desktopimportpage.takeoutphotos.issue.notphotos.body = ứng dụng solstone không tìm thấy bản xuất Google Photos nào trong mục bạn chọn. tệp của bạn vẫn nguyên vẹn.
 
-macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = có vẻ đây là { $kind } thay vì Google Photos. chọn mục đó bằng "chọn tệp…" thay thế.
+macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = có vẻ đây là { $kind } thay vì Google Photos. chọn mục đó bằng "chọn tệp…".
 
 macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = không tìm thấy Google Photos ở đây
 
-macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = bạn có thể chọn tối đa 128 phần tệp nén mỗi lần nên lựa chọn này đã xóa, gồm cả các phần bạn chọn trước đó. chọn lại tất cả các phần theo từng lô tối đa 128, dùng "thêm phần khác…" trước khi bắt đầu một lần quét. giới hạn này không có nghĩa bạn cần bản xuất mới, và các bản nhập trước cùng bản nhập đang tạm dừng vẫn nguyên vẹn.
+macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = bạn có thể chọn tối đa 128 phần tệp nén mỗi lần nên lựa chọn này đã bị xóa, gồm cả các phần bạn chọn trước đó. chọn lại tất cả các phần theo từng lô tối đa 128, dùng "thêm phần khác…" trước khi bắt đầu một lần quét. giới hạn này không có nghĩa bạn cần bản xuất mới, và các bản nhập trước cùng bản nhập đang tạm dừng vẫn nguyên vẹn.
 
 macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading = chọn quá nhiều phần tệp nén cùng lúc
 
@@ -1450,14 +1450,14 @@ macos.desktopimportpage.thisdevicecantconvertthisphoto = thiết bị này khôn
 
 macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = thao tác này gỡ bản sao trên thiết bị này nên bản sao sẽ không đến nhật ký của bạn.
 
-macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = thao tác này gỡ bản sao trên thiết bị này. bản đang chờ trong nhật ký của bạn vẫn ở đó cho đến khi bạn bỏ hoặc hết hạn.
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = thao tác này gỡ bản sao trên thiết bị này. bản đang chờ trong nhật ký của bạn vẫn ở đó cho đến khi bạn bỏ bản đó hoặc bản đó hết hạn.
 
 macos.desktopimportpage.tilediscovery.plural = { $count ->
-   *[other] { $count } bản xuất có thể có
+   *[other] { $count } mục có thể là bản xuất
 }
 
 macos.desktopimportpage.tilediscoverya11y.plural = { $count ->
-   *[other] nhập, { $count } bản xuất có thể có
+   *[other] nhập, { $count } mục có thể là bản xuất
 }
 
 macos.desktopimportpage.tilefiles.plural = { $count ->
@@ -1536,7 +1536,7 @@ macos.glow.guide.desktop.cta = đã hiểu
 
 macos.glow.guide.desktop.title = cách glow hoạt động
 
-macos.glow.guide.footer.desktop = gõ phím sẽ tắt tiếng micrô. chuyển đi, thu nhỏ hoặc khóa màn hình cũng kết thúc glow.
+macos.glow.guide.footer.desktop = gõ phím sẽ tắt tiếng micrô. chuyển sang cửa sổ khác, thu nhỏ hoặc khóa màn hình cũng kết thúc glow.
 
 macos.glow.guide.footer.shortcuts.desktop = bạn cũng có thể đặt phím tắt trong cài đặt glow để mở glow từ bất cứ đâu.
 
@@ -1558,7 +1558,7 @@ macos.glow.guide.tile.open.title = mở glow
 
 macos.glow.guide.tile.type.caption.desktop = nhấp vào giữa hoặc bắt đầu gõ
 
-macos.glow.guide.tile.type.title = gõ thay thế
+macos.glow.guide.tile.type.title = gõ thay vì nói
 
 macos.glow.guide.tile.voice.caption.mac = nhấp vào cạnh hoặc ⌘⇧M
 
@@ -1638,7 +1638,7 @@ macos.info.cfbundledisplayname = solstone
 
 macos.info.cfbundlename = solstone
 
-macos.info.nsappleeventsusagedescription = ứng dụng solstone đọc ghi chú của bạn từ Ghi chú của Apple trên máy Mac này khi bạn nhập, và tất cả đi vào nhật ký của bạn.
+macos.info.nsappleeventsusagedescription = ứng dụng solstone đọc ghi chú của bạn từ Ghi chú của Apple trên máy mac này khi bạn nhập, và tất cả đi vào nhật ký của bạn.
 
 macos.info.nsdesktopfolderusagedescription = ứng dụng solstone nhận ảnh chụp màn hình trên Màn hình nền khi bạn bật ảnh chụp màn hình, hoặc ghi chú và tệp từ thư mục bạn chọn, hoặc kiểm tra Màn hình nền để tìm bản xuất khi bạn yêu cầu, và chỉ những gì bạn chọn mới đi vào nhật ký của bạn.
 
@@ -1672,9 +1672,9 @@ macos.journalupdatedestinationview.openingjournal = đang mở ứng dụng jour
 
 macos.journalupdatedestinationview.openjournalapp = mở ứng dụng journal
 
-macos.journalwindow.exitfullscreen = thoát khỏi toàn màn hình
+macos.journalwindow.exitfullscreen = thoát toàn màn hình
 
-macos.logs.exportfailed = không đọc được log gần đây trên máy Mac này. thử lại.
+macos.logs.exportfailed = không đọc được log gần đây trên máy mac này. thử lại.
 
 macos.logs.previewsubset = đang hiện { $shown } mục mới nhất trên { $total } mục. lưu sẽ ghi tất cả.
 
@@ -1712,7 +1712,7 @@ macos.migration.sendingkeptsegmentstoyourjournal = đang gửi các đoạn đan
 
 macos.migration.solstonecouldntfindyourjournalfolder = solstone không tìm thấy thư mục nhật ký của bạn. mở cài đặt và chọn lại nhật ký của bạn.
 
-macos.migration.thejournalappisntavailableyet = ứng dụng journal chưa có sẵn. solstone đang giữ mọi thứ an toàn trên máy Mac này
+macos.migration.thejournalappisntavailableyet = ứng dụng journal chưa có sẵn. solstone đang giữ mọi thứ an toàn trên máy mac này
 
 macos.migration.thisjournaldidntacceptsolstones = nhật ký này không nhận khóa đã lưu của solstone. solstone không thay đổi liên kết của bạn.
 
@@ -1806,7 +1806,7 @@ macos.screenshot.screenshotsalreadyinyour = ảnh chụp màn hình đã có tro
 
 macos.screenshot.screenshotsnowsaveto = ảnh chụp màn hình giờ lưu vào { $name }. ứng dụng solstone cần quyền truy cập thư mục đó.
 
-macos.screenshot.screenshotsonthismac = ảnh chụp màn hình trên máy Mac này lưu vào { $name } của bạn. ứng dụng solstone cần quyền truy cập thư mục đó.
+macos.screenshot.screenshotsonthismac = ảnh chụp màn hình trên máy mac này lưu vào { $name } của bạn. ứng dụng solstone cần quyền truy cập thư mục đó.
 
 macos.screenshot.screenshotsyoutakewhile = ảnh chụp màn hình bạn chụp trong lúc tạm dừng không vào nhật ký.
 
@@ -1822,13 +1822,13 @@ macos.screenshot.tileprogress = { $count ->
    *[other] { $done } trên { $total } xong
 }
 
-macos.screenshot.waitingforajournal = đang chờ bản cập nhật cho nhật ký. ảnh chụp màn hình của bạn chờ trên máy Mac này.
+macos.screenshot.waitingforajournal = đang chờ bản cập nhật cho nhật ký. ảnh chụp màn hình của bạn chờ trên máy mac này.
 
 macos.screenshot.waitingtogoto = đang chờ đưa vào nhật ký của bạn
 
 macos.screenshot.whatsalreadyin = những gì đã có trong nhật ký của bạn vẫn ở lại khi bạn tạm dừng hoặc tắt mục này.
 
-macos.screenshot.whilethisison = khi mục này đang bật, ứng dụng solstone nhận ảnh chụp màn hình bạn chụp trên máy Mac này, và nhật ký của bạn giữ mỗi ảnh đúng vào phút bạn chụp.
+macos.screenshot.whilethisison = khi mục này đang bật, ứng dụng solstone nhận ảnh chụp màn hình bạn chụp trên máy mac này, và nhật ký của bạn giữ mỗi ảnh đúng vào phút bạn chụp.
 
 macos.screenshot.youllseehow = bạn sẽ thấy có bao nhiêu ảnh chụp màn hình trước khi có ảnh nào vào.
 
@@ -1868,7 +1868,7 @@ macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = bật mục n
 
 macos.settingsview.turningthisonneedsopenssystemsettings = bật mục này cần { $value0 } và sẽ mở Cài đặt hệ thống nếu các trình duyệt này chưa được cho phép. solstone dùng quyền đó để đọc tiêu đề cửa sổ của các trình duyệt này và kiểm tra xem quyền có hoạt động không. cho phép quyền này cũng để mục hoạt động thêm địa chỉ trình duyệt vào nhật ký của bạn, trừ khi bạn tắt trong mục hoạt động.
 
-macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = đang chờ{ $slot0 }{ $value0 }. cho phép solstone trong Cài đặt hệ thống; hệ thống sẽ hỏi mật khẩu máy Mac của bạn. cho đến khi đó, cửa sổ riêng tư trong Safari, Chrome, Edge và Brave vẫn đi vào nhật ký của bạn.
+macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = đang chờ{ $slot0 }{ $value0 }. cho phép solstone trong Cài đặt hệ thống; hệ thống sẽ hỏi mật khẩu máy mac của bạn. cho đến khi đó, cửa sổ riêng tư trong Safari, Chrome, Edge và Brave vẫn đi vào nhật ký của bạn.
 
 macos.settingsview.waitingforbrowsersinsystemsettings = đang chờ { $value0 }. cho phép solstone với các trình duyệt này trong Cài đặt hệ thống. cho đến khi đó, cửa sổ riêng tư trong Safari, Chrome, Edge và Brave vẫn đi vào nhật ký của bạn.
 
@@ -1911,11 +1911,11 @@ macos.status.deliveredwaitingcount = { $count ->
 }
 
 macos.status.footerattention = { $count ->
-   *[other] mọi thứ vẫn ở trên máy Mac này · quyền cần bạn xem · { $count } micrô
+   *[other] mọi thứ vẫn ở trên máy mac này · quyền cần bạn xem · { $count } micrô
 }
 
 macos.status.footergranted = { $count ->
-   *[other] mọi thứ vẫn ở trên máy Mac này · đã cấp quyền · { $count } micrô
+   *[other] mọi thứ vẫn ở trên máy mac này · đã cấp quyền · { $count } micrô
 }
 
 macos.status.neverempty = chưa thêm gì · chưa có gì đang chờ
@@ -1925,7 +1925,7 @@ macos.status.neverwaitingcount = { $count ->
 }
 
 macos.status.relinkwaiting = { $count ->
-   *[other] { $count } đoạn đang chờ trên máy Mac này. liên kết lại trong cài đặt nhật ký để tiếp tục đồng bộ.
+   *[other] { $count } đoạn đang chờ trên máy mac này. liên kết lại trong cài đặt nhật ký để tiếp tục đồng bộ.
 }
 
 macos.terminalcontinuityplan.status = trạng thái{ $slot0 }{ $value0 }
@@ -1986,7 +1986,7 @@ macos.uicopy.thingsneedattention.plural = { $count ->
 
 macos.uicopy.thisjournallinkisntvalid = liên kết nhật ký này không hợp lệ.
 
-macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = để kiểm tra, solstone đọc địa chỉ trang mà mỗi cửa sổ Safari, Chrome, Edge, Brave và Firefox đang hiện bằng{ $slot0 }{ $value0 }, rồi đối chiếu với danh sách này trên máy Mac này. địa chỉ sẽ đi vào hoạt động trừ khi bạn tắt địa chỉ trình duyệt. đọc các địa chỉ đó trong Firefox sẽ bật hỗ trợ trợ năng của chính Firefox, tốn thêm một chút bộ nhớ và giữ bật cho đến khi bạn thoát Firefox.
+macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = để kiểm tra, solstone đọc địa chỉ trang mà mỗi cửa sổ Safari, Chrome, Edge, Brave và Firefox đang hiện bằng{ $slot0 }{ $value0 }, rồi đối chiếu với danh sách này trên máy mac này. địa chỉ sẽ đi vào hoạt động trừ khi bạn tắt địa chỉ trình duyệt. đọc các địa chỉ đó trong Firefox sẽ bật hỗ trợ trợ năng của chính Firefox, tốn thêm một chút bộ nhớ và giữ bật cho đến khi bạn thoát Firefox.
 
 macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = để không đưa trang web vào, solstone cần{ $slot0 }{ $value0 }, để đọc xem mỗi cửa sổ Safari, Chrome, Edge, Brave và Firefox đang hiện trang web nào. khi đã cho phép, hoạt động cũng thêm địa chỉ trình duyệt vào nhật ký của bạn, trừ các trang web bạn không đưa vào. bạn có thể tắt địa chỉ trong mục hoạt động.
 
@@ -1996,7 +1996,7 @@ macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = cho đến khi đư
 
 macos.uicopy.websitesunchecked = solstone không kiểm tra được { $value0 } cho các trang web bạn không đưa vào, nên bất kỳ trang nào bạn mở ở đó sẽ đi vào nhật ký của bạn.
 
-macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = trong lúc trang web bạn không đưa vào đang hiện trong bất kỳ cửa sổ Safari, Chrome, Edge, Brave hoặc Firefox nào trên màn hình của bạn (Firefox từ phiên bản 162), kể cả cửa sổ nằm sau cửa sổ khác, trình duyệt đó sẽ nằm ngoài phần ứng dụng solstone nhận từ màn hình của bạn, và tiêu đề cùng địa chỉ trang web không đi vào hoạt động. phần còn lại trên màn hình vẫn tiếp tục đi vào nhật ký của bạn. không đưa bank.com vào cũng không đưa login.bank.com vào.
+macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = trong lúc trang web bạn không đưa vào đang hiện trong bất kỳ cửa sổ Safari, Chrome, Edge, Brave hoặc Firefox nào trên màn hình của bạn (Firefox từ phiên bản 162), kể cả cửa sổ nằm sau cửa sổ khác, trình duyệt đó sẽ nằm ngoài phần ứng dụng solstone nhận từ màn hình của bạn, và tiêu đề cùng địa chỉ trang web không đi vào hoạt động. phần còn lại trên màn hình vẫn tiếp tục đi vào nhật ký của bạn. khi bạn không đưa bank.com vào, login.bank.com cũng không được đưa vào.
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = với{ $slot0 }{ $value0 }, hoạt động có thể thêm địa chỉ trình duyệt vào nhật ký của bạn, và tiêu đề cửa sổ khi ghi màn hình không có sẵn. kiểm tra trình duyệt cho các trang web bạn không đưa vào dùng cùng quyền đó, dù cài đặt này đang bật hay tắt.
 
@@ -2020,7 +2020,7 @@ macos.updates.checkingforupdates = đang kiểm tra cập nhật
 
 macos.updates.chooseupdatesinthejournalapps = chọn cập nhật trong thanh bên của ứng dụng journal.
 
-macos.updates.debugreleasenotes130 = ### đã thêm{ $ws }- bạn hiện có thể chạy kiểm tra trên màn hình hoàn toàn trên máy Mac Apple Silicon của bạn. chọn tùy chọn trên thiết bị trong cài đặt, và phần việc đó chạy trên máy, không gửi khung hình đó tới nhà cung cấp đám mây nào. tính năng này không bắt buộc, tạm thời chỉ đọc hình ảnh, và cần máy Mac có ít nhất 16 GB bộ nhớ (RAM). lần đầu bật sẽ có một lượt tải xuống mô hình.{ $ws }- thanh menu giờ báo khi nhật ký của bạn cần bạn xem và mở cài đặt để khởi động lại hoặc thiết lập.{ $ws }- bạn hiện có thể chạy solstone bằng tài khoản Anthropic hoặc OpenAI của bạn mà không cần cài thêm gì riêng. bật nhà cung cấp trong cài đặt rồi dán khóa của bạn, solstone sẽ tự cài những gì cần thiết.{ $ws2 }### đã thay đổi{ $ws }- màn hình dòng thời gian đã được dựng lại. vừa với mọi chiều rộng cửa sổ, hiện nguồn gốc từng mục kèm liên kết tới ngày đó, và tự làm mới tại chỗ khi có ngày mới.{ $ws }- danh sách việc cần làm dài tải nhanh hơn. solstone giờ hiện màn hình đầu gọn hơn kèm nút "xem thêm" thay vì hiển thị cả danh sách ngay.{ $ws }- ghép nối điện thoại đáng tin hơn, và trạng thái tạm dừng trong menu giờ ghi "đã tạm dừng, còn 8 phút" để bạn thấy rõ thời gian tạm dừng còn lại trước khi solstone tiếp tục.{ $ws2 }### đã sửa{ $ws }- video và âm thanh trong nhật ký của bạn trước đây không phát được giờ đã phát đúng, kèm thông báo rõ hơn cho những tệp hiếm gặp vẫn chưa phát được.{ $ws }- khi việc chép lời gặp đoạn nói dày đặc trước đây có thể lỗi hẳn; giờ tự khôi phục, và những đoạn lỗi được hiện ra thay vì biến mất lặng lẽ.{ $ws }- các trang thỉnh thoảng bị kẹt đang tải khi mới mở, và biểu tượng thanh menu khi tạm dừng hay lỗi đã mất mặt trời ở bản 1.2.1. cả hai đã được giải quyết, cùng các cải tiến ổn định bên trong.
+macos.updates.debugreleasenotes130 = ### đã thêm{ $ws }- bạn hiện có thể chạy phân tích màn hình hoàn toàn trên máy Mac Apple Silicon của bạn. chọn tùy chọn trên thiết bị trong cài đặt, và phần việc đó chạy trên máy, không gửi khung hình đó tới nhà cung cấp đám mây nào. tính năng này không bắt buộc, tạm thời chỉ đọc hình ảnh, và cần máy Mac có ít nhất 16 GB bộ nhớ (RAM). lần đầu bật sẽ có một lượt tải xuống mô hình.{ $ws }- thanh menu giờ báo khi nhật ký của bạn cần bạn xem và mở cài đặt để khởi động lại hoặc thiết lập.{ $ws }- bạn hiện có thể chạy solstone bằng tài khoản Anthropic hoặc OpenAI của bạn mà không cần cài thêm gì riêng. bật nhà cung cấp trong cài đặt rồi dán khóa của bạn, solstone sẽ tự cài những gì cần thiết.{ $ws2 }### đã thay đổi{ $ws }- màn hình dòng thời gian đã được dựng lại. vừa với mọi chiều rộng cửa sổ, hiện nguồn gốc từng mục kèm liên kết tới ngày đó, và tự làm mới tại chỗ khi có ngày mới.{ $ws }- danh sách việc cần làm dài tải nhanh hơn. solstone giờ hiện màn hình đầu gọn hơn kèm nút "xem thêm" thay vì hiển thị cả danh sách ngay.{ $ws }- ghép nối điện thoại đáng tin hơn, và trạng thái tạm dừng trong menu giờ ghi "đã tạm dừng, còn 8 phút" để bạn thấy rõ thời gian tạm dừng còn lại trước khi solstone tiếp tục.{ $ws2 }### đã sửa{ $ws }- video và âm thanh trong nhật ký của bạn trước đây không phát được giờ đã phát đúng, kèm thông báo rõ hơn cho những tệp hiếm gặp vẫn chưa phát được.{ $ws }- khi việc chép lời gặp đoạn nói dày đặc trước đây có thể lỗi hẳn; giờ tự khôi phục, và những đoạn lỗi được hiện ra thay vì biến mất lặng lẽ.{ $ws }- các trang thỉnh thoảng bị kẹt đang tải khi mới mở, và biểu tượng thanh menu khi tạm dừng hay lỗi đã mất mặt trời ở bản 1.2.1. cả hai đã được giải quyết, cùng các cải tiến ổn định bên trong.
 
 macos.updates.debugstate = trạng thái gỡ lỗi
 
@@ -2134,6 +2134,6 @@ macos.updatescopy.later = để sau
 
 macos.version.journalunknown = không rõ phiên bản nhật ký
 
-macos.version.lastknown = { $version } (biết lần cuối)
+macos.version.lastknown = { $version } (lần cuối biết được)
 
 macos.version.unknown = không rõ
