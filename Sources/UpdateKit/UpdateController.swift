@@ -551,6 +551,10 @@ public final class UpdateController {
     }
 
     func installStagedUpdate() {
+        installStagedUpdate(attempt: 1)
+    }
+
+    private func installStagedUpdate(attempt: Int) {
         guard updateIsStaged else { return }
         guard !installFinalizationInFlight, !installFinalizationCommitted else { return }
 
@@ -559,7 +563,7 @@ public final class UpdateController {
             install()
             return
         }
-        resumeStagedInstall()
+        resumeStagedInstall(attempt: attempt)
     }
 
     func beginDownload(cancellation: @escaping () -> Void) {
@@ -994,7 +998,7 @@ public final class UpdateController {
         return true
     }
 
-    private func resumeStagedInstall(attempt: Int = 1) {
+    private func resumeStagedInstall(attempt: Int) {
         guard canCheckForUpdates else {
             log.warning("installStagedUpdate() ignored because Sparkle config gate failed")
             return
@@ -1015,8 +1019,7 @@ public final class UpdateController {
                 return
             }
             scheduleAfter(Self.installRetryDelay) { [weak self] in
-                guard let self, self.updateIsStaged, self.pendingChoiceReply == nil else { return }
-                self.resumeStagedInstall(attempt: attempt + 1)
+                self?.installStagedUpdate(attempt: attempt + 1)
             }
             return
         }

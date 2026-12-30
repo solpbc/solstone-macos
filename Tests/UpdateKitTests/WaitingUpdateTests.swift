@@ -171,6 +171,42 @@ struct WaitingUpdateTests {
         #expect(harness.spy.checkForUpdatesInBackgroundCallCount == 0)
     }
 
+    @Test func anInstallPressWaitingOutABusySessionAnswersTheScheduledReplyThatArrives() async throws {
+        let gate = LoaderGate()
+        let harness = try makeHarness(feed: try capturedFeed(), gate: gate)
+        let staged = try appcastItem(version: "2.0.73", build: "125")
+        stage(staged, in: harness)
+        harness.runScheduled()
+        harness.spy.sessionInProgress = true
+        harness.controller.installStagedUpdate()
+
+        let choices = LockedValue<[Int]>()
+        choices.set([])
+        // The feed task inherits this value and releases it when it has handled the result.
+        weak var pending: Recheck?
+        try Self.$recheck.withValue(Recheck()) {
+            pending = Self.recheck
+            harness.userDriver.showUpdateFound(with: staged, state: try state(.installing, userInitiated: false)) { choice in
+                choices.set((choices.current ?? []) + [choice.rawValue])
+            }
+        }
+        try await waitUntil(timeout: .seconds(5)) { gate.waiting }
+        #expect(choices.current == [])
+
+        harness.runScheduled()
+        try await waitUntil(timeout: .seconds(5)) { choices.current == [SPUUserUpdateChoice.install.rawValue] }
+
+        // The feed has a newer release, but the press already answered.
+        gate.release()
+        try await waitUntil(timeout: .seconds(5)) { @MainActor in pending == nil }
+        harness.spy.sessionInProgress = false
+        harness.runScheduled()
+        #expect(choices.current == [SPUUserUpdateChoice.install.rawValue])
+        #expect(harness.controller.reconciledStatus.replacedForBuild == nil)
+        #expect(harness.spy.checkForUpdatesCallCount == 0)
+        #expect(harness.spy.checkForUpdatesInBackgroundCallCount == 0)
+    }
+
     @Test func theOwnersOwnCheckIsNotAnsweredForThem() async throws {
         let harness = try makeHarness(feed: try capturedFeed())
         let staged = try appcastItem(version: "2.0.73", build: "125")
