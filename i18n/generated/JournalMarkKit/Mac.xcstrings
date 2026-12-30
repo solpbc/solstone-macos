@@ -88,6 +88,12 @@
             "value": "นี่คือ journal ของคุณ"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đây là nhật ký của bạn"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -180,6 +186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "เครื่องหมาย"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dấu nhận biết"
           }
         },
         "zh-Hans": {
@@ -276,6 +288,12 @@
             "value": "ไม่ได้ · แสดง"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "không · hiển thị"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -368,6 +386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ใช้งานไม่ได้"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "không có sẵn"
           }
         },
         "zh-Hans": {
@@ -464,6 +488,12 @@
             "value": "journal · ของคุณ"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nhật ký · của bạn"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -556,6 +586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "journal ของคุณ ยังไม่ได้อ่านเครื่องหมาย"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nhật ký của bạn, chưa đọc dấu nhận biết"
           }
         },
         "zh-Hans": {
@@ -652,6 +688,12 @@
             "value": "journal ของคุณยังไม่ได้ตั้งค่า"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nhật ký của bạn, chưa thiết lập"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -746,6 +788,12 @@
             "value": "ตอนนี้ยังแสดงเครื่องหมายของ journal ของคุณไม่ได้"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dấu nhận biết của nhật ký, hiện không có sẵn"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -838,6 +886,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ไม่ได้แสดงข้อมูลระบุตัวตน"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "không hiển thị danh tính"
           }
         },
         "zh-Hans": {

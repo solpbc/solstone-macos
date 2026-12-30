@@ -88,6 +88,12 @@
             "value": "solstone"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -177,6 +183,12 @@
           }
         },
         "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone"
@@ -276,6 +288,12 @@
             "value": "แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ứng dụng solstone nhận những gì bạn chia sẻ với ứng dụng, và tất cả đi vào nhật ký của bạn."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -368,6 +386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ứng dụng solstone nhận những gì bạn chia sẻ với ứng dụng, và tất cả đi vào nhật ký của bạn."
           }
         },
         "zh-Hans": {
@@ -464,6 +488,12 @@
             "value": "แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ứng dụng solstone nhận những gì bạn chia sẻ với ứng dụng, và tất cả đi vào nhật ký của bạn."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -556,6 +586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ứng dụng solstone nhận những gì bạn chia sẻ với ứng dụng, và tất cả đi vào nhật ký của bạn."
           }
         },
         "zh-Hans": {
@@ -652,6 +688,12 @@
             "value": "© 2026 sol pbc สงวนลิขสิทธิ์"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc. giữ mọi quyền."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -744,6 +786,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "แอป solstone อ่านโน้ตของคุณจาก Apple Notes บน mac เครื่องนี้เมื่อคุณนำเข้า และทั้งหมดจะเข้า journal ของคุณ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ứng dụng solstone đọc ghi chú của bạn từ Ghi chú của Apple trên máy mac này khi bạn nhập, và tất cả đi vào nhật ký của bạn."
           }
         },
         "zh-Hans": {
@@ -840,6 +888,12 @@
             "value": "แอป solstone อ่านรายละเอียดของรูปภาพในคลังรูปภาพของคุณ และรับสำเนาขนาดเล็กเฉพาะของรูปภาพที่ journal ของคุณเลือก แล้วเพิ่มลงใน journal ของคุณ ไม่มีอะไรในคลังรูปภาพเปลี่ยนแปลง และแอปจะไม่อ่านรูปภาพที่ซ่อนเลย"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ứng dụng solstone đọc thông tin ảnh trong thư viện ảnh của bạn và chỉ nhận bản sao nhỏ của những ảnh nhật ký chọn, đưa vào nhật ký của bạn. không có gì trong thư viện thay đổi, và không bao giờ đọc ảnh ẩn."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -932,6 +986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "แอป solstone ค้นหาไฟล์ส่งออกที่คุณขอให้ตรวจสอบใน Downloads หรือรับโน้ต ภาพหน้าจอ หรือไฟล์จากโฟลเดอร์ที่คุณเลือก และเฉพาะสิ่งที่คุณเลือกเท่านั้นที่จะเข้าสู่ journal ของคุณ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ứng dụng solstone tìm bản xuất bạn yêu cầu kiểm tra trong Tải về, hoặc nhận ghi chú, ảnh chụp màn hình hay tệp từ thư mục bạn chọn, và chỉ những gì bạn chọn mới đi vào nhật ký của bạn."
           }
         },
         "zh-Hans": {
@@ -1028,6 +1088,12 @@
             "value": "แอป solstone ค้นหาไฟล์ส่งออกที่คุณขอให้ตรวจสอบใน Documents หรือรับโน้ต ภาพหน้าจอ หรือไฟล์จากโฟลเดอร์ที่คุณเลือก และเฉพาะสิ่งที่คุณเลือกเท่านั้นที่จะเข้าสู่ journal ของคุณ"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ứng dụng solstone tìm bản xuất bạn yêu cầu kiểm tra trong Tài liệu, hoặc nhận ghi chú, ảnh chụp màn hình hay tệp từ thư mục bạn chọn, và chỉ những gì bạn chọn mới đi vào nhật ký của bạn."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1120,6 +1186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "แอป solstone รับภาพหน้าจอบน Desktop เมื่อคุณเปิดภาพหน้าจอ หรือรับโน้ตและไฟล์จากโฟลเดอร์ที่คุณเลือก หรือตรวจสอบไฟล์ส่งออกใน Desktop เมื่อคุณขอ และเฉพาะสิ่งที่คุณเลือกเท่านั้นที่จะเข้าสู่ journal ของคุณ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ứng dụng solstone nhận ảnh chụp màn hình trên Màn hình nền khi bạn bật ảnh chụp màn hình, hoặc ghi chú và tệp từ thư mục bạn chọn, hoặc kiểm tra Màn hình nền để tìm bản xuất khi bạn yêu cầu, và chỉ những gì bạn chọn mới đi vào nhật ký của bạn."
           }
         },
         "zh-Hans": {

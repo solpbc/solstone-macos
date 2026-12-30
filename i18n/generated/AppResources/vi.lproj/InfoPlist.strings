@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>solstone</string>
+	<key>CFBundleName</key>
+	<string>solstone</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>ứng dụng solstone đọc ghi chú của bạn từ Ghi chú của Apple trên máy mac này khi bạn nhập, và tất cả đi vào nhật ký của bạn.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>ứng dụng solstone nhận ảnh chụp màn hình trên Màn hình nền khi bạn bật ảnh chụp màn hình, hoặc ghi chú và tệp từ thư mục bạn chọn, hoặc kiểm tra Màn hình nền để tìm bản xuất khi bạn yêu cầu, và chỉ những gì bạn chọn mới đi vào nhật ký của bạn.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>ứng dụng solstone tìm bản xuất bạn yêu cầu kiểm tra trong Tài liệu, hoặc nhận ghi chú, ảnh chụp màn hình hay tệp từ thư mục bạn chọn, và chỉ những gì bạn chọn mới đi vào nhật ký của bạn.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>ứng dụng solstone tìm bản xuất bạn yêu cầu kiểm tra trong Tải về, hoặc nhận ghi chú, ảnh chụp màn hình hay tệp từ thư mục bạn chọn, và chỉ những gì bạn chọn mới đi vào nhật ký của bạn.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 sol pbc. giữ mọi quyền.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>ứng dụng solstone nhận những gì bạn chia sẻ với ứng dụng, và tất cả đi vào nhật ký của bạn.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>ứng dụng solstone nhận những gì bạn chia sẻ với ứng dụng, và tất cả đi vào nhật ký của bạn.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>ứng dụng solstone đọc thông tin ảnh trong thư viện ảnh của bạn và chỉ nhận bản sao nhỏ của những ảnh nhật ký chọn, đưa vào nhật ký của bạn. không có gì trong thư viện thay đổi, và không bao giờ đọc ảnh ẩn.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>ứng dụng solstone nhận những gì bạn chia sẻ với ứng dụng, và tất cả đi vào nhật ký của bạn.</string>
+	<key>NSSystemAudioRecordingUsageDescription</key>
+	<string>ứng dụng solstone nhận những gì bạn chia sẻ với ứng dụng, và tất cả đi vào nhật ký của bạn.</string>
+</dict>
+</plist>

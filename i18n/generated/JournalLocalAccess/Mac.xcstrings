@@ -88,6 +88,12 @@
             "value": "ไม่มีคำตอบ: ⁨%1$@⁩"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "không có phản hồi: ⁨%1$@⁩"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -180,6 +186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "สถานะ ⁨%1$@⁩: ⁨%2$@⁩"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trạng thái ⁨%1$@⁩: ⁨%2$@⁩"
           }
         },
         "zh-Hans": {
@@ -276,6 +288,12 @@
             "value": "คำตอบไม่มีลิงก์ที่ใช้ได้"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "phản hồi không có liên kết dùng được"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -368,6 +386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ไม่ได้ระบุสาเหตุ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "không nêu lý do"
           }
         },
         "zh-Hans": {

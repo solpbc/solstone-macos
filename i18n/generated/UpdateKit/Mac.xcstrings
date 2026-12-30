@@ -88,6 +88,12 @@
             "value": "solstone"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -177,6 +183,12 @@
           }
         },
         "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone.app"
@@ -276,6 +288,12 @@
             "value": "ตรวจสอบการอัปเดตไม่สำเร็จ"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "không kiểm tra được bản cập nhật"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -368,6 +386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "เมื่อสักครู่"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vừa xong"
           }
         },
         "zh-Hans": {
@@ -464,6 +488,12 @@
             "value": "ตรวจสอบอีกครั้ง"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kiểm tra lại"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -556,6 +586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ลองอีกครั้ง"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "thử lại"
           }
         },
         "zh-Hans": {
@@ -652,6 +688,12 @@
             "value": "การอัปเดต"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cập nhật"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -744,6 +786,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ยกเลิก"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hủy"
           }
         },
         "zh-Hans": {
@@ -840,6 +888,12 @@
             "value": "การอัปเดตอัตโนมัติ"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cập nhật tự động"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -932,6 +986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ตรวจสอบการอัปเดตอัตโนมัติ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tự động kiểm tra cập nhật"
           }
         },
         "zh-Hans": {
@@ -1028,6 +1088,12 @@
             "value": "ตรวจสอบตอนนี้"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kiểm tra ngay"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1120,6 +1186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ปิด"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bỏ qua"
           }
         },
         "zh-Hans": {
@@ -1216,6 +1288,12 @@
             "value": "ดาวน์โหลด"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tải xuống"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1308,6 +1386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ดาวน์โหลดการอัปเดตในเบื้องหลัง"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tải xuống bản cập nhật trong nền"
           }
         },
         "zh-Hans": {
@@ -1404,6 +1488,12 @@
             "value": "ทุกวัน"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hàng ngày"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1496,6 +1586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ทุกเดือน"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hàng tháng"
           }
         },
         "zh-Hans": {
@@ -1592,6 +1688,12 @@
             "value": "ทุกสัปดาห์"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hàng tuần"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1684,6 +1786,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "บ่อยแค่ไหน"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tần suất"
           }
         },
         "zh-Hans": {
@@ -1780,6 +1888,12 @@
             "value": "ยังไม่เคยตรวจสอบการอัปเดต"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "chưa bao giờ kiểm tra cập nhật"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1872,6 +1986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "อ่านบันทึกฉบับเต็มออนไลน์"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đọc ghi chú đầy đủ trực tuyến"
           }
         },
         "zh-Hans": {
@@ -1968,6 +2088,12 @@
             "value": "มีอะไรใหม่"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "có gì mới"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2060,6 +2186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "กำลังตรวจสอบ…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang kiểm tra…"
           }
         },
         "zh-Hans": {
@@ -2156,6 +2288,12 @@
             "value": "เริ่มตัวอัปเดตไม่ได้"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trình cập nhật không khởi động được."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2248,6 +2386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "เตรียมระบบอัปเดตไม่ได้"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "không chuẩn bị được hệ thống cập nhật."
           }
         },
         "zh-Hans": {
@@ -2344,6 +2488,12 @@
             "value": "กำลังดาวน์โหลดอยู่แล้ว"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang có tệp tải xuống"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2436,6 +2586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "การดาวน์โหลดใกล้เสร็จแล้ว"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tệp tải xuống đang hoàn tất"
           }
         },
         "zh-Hans": {
@@ -2532,6 +2688,12 @@
             "value": "กำลังส่งต่อการติดตั้งอยู่แล้ว"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang chuyển giao cài bản cập nhật"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2624,6 +2786,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ต้องเลือกก่อนอัปเดต"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bản cập nhật cần bạn chọn trước"
           }
         },
         "zh-Hans": {
@@ -2720,6 +2888,12 @@
             "value": "ปิดการตรวจสอบอัตโนมัติอยู่ คุณยังตรวจสอบด้วยตนเองได้"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang tắt tự động kiểm tra. bạn vẫn có thể kiểm tra thủ công."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2812,6 +2986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "กำลังตรวจสอบการอัปเดต"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang kiểm tra cập nhật"
           }
         },
         "zh-Hans": {
@@ -2908,6 +3088,12 @@
             "value": "### เพิ่ม\n- ตอนนี้คุณวิเคราะห์ภาพบนหน้าจอทั้งหมดบน Apple Silicon Mac ของคุณได้ เลือกตัวเลือกบนอุปกรณ์ในการตั้งค่า งานจะทำบนเครื่องโดยไม่ส่งข้อมูลเกี่ยวกับเฟรมเหล่านั้นให้ผู้ให้บริการคลาวด์ คุณต้องเปิดใช้เอง ตอนนี้ใช้กับภาพเท่านั้น และต้องมี Mac ที่มีหน่วยความจำอย่างน้อย 16 GB ระบบจะดาวน์โหลดโมเดลครั้งเดียวเมื่อเปิดใช้ครั้งแรก\n- ตอนนี้แถบเมนูจะแจ้งเมื่อ journal ของคุณต้องตรวจสอบ และเปิดการตั้งค่าเพื่อเริ่มใหม่หรือตั้งค่า\n- ตอนนี้คุณใช้ solstone กับบัญชี Anthropic หรือ OpenAI ได้โดยไม่ต้องติดตั้งแยก เปิดผู้ให้บริการในการตั้งค่าแล้ววางคีย์ solstone จะติดตั้งสิ่งที่ต้องใช้เอง\n\n### เปลี่ยนแปลง\n- สร้างมุมมองไทม์ไลน์ใหม่ให้พอดีกับหน้าต่างทุกขนาด แสดงที่มาของแต่ละรายการพร้อมลิงก์ไปยังวันนั้น และอัปเดตในที่เดิมเมื่อมีสรุปของวันใหม่\n- รายการสิ่งที่ต้องทำแบบยาวโหลดเร็วขึ้น solstone แสดงหน้าแรกเฉพาะรายการหลักพร้อมปุ่ม \"แสดงเพิ่มเติม\" โดยจะทยอยแสดงส่วนที่เหลือ\n- การจับคู่โทรศัพท์เสถียรขึ้น สถานะพักในเมนูจะแสดง \"พักไว้ - เหลือ 8 นาที\" เพื่อให้เห็นว่าจะทำงานต่อเมื่อไร\n\n### แก้ไข\n- วิดีโอและเสียงใน journal ของคุณที่เคยเล่นไม่ได้จะเล่นได้ และไฟล์ที่ยังเล่นไม่ได้จะแสดงข้อความชัดเจนขึ้น\n- การถอดเสียงเคยล้มเหลวทั้งหมดเมื่อเจอช่วงที่พูดต่อเนื่อง ตอนนี้จะกู้คืนเอง และจะแสดงช่วงที่ทำไม่สำเร็จ\n- แก้หน้าเว็บที่ค้างขณะโหลดเมื่อเริ่มแอปใหม่ และคืนรูปดวงอาทิตย์ให้ไอคอนพักและข้อผิดพลาดในแถบเมนูที่หายไปใน 1.2.1 พร้อมปรับความเสถียรภายใน"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### đã thêm\n- bạn hiện có thể chạy phân tích màn hình hoàn toàn trên máy Mac Apple Silicon của bạn. chọn tùy chọn trên thiết bị trong cài đặt, và phần việc đó chạy trên máy, không gửi khung hình đó tới nhà cung cấp đám mây nào. tính năng này không bắt buộc, tạm thời chỉ đọc hình ảnh, và cần máy Mac có ít nhất 16 GB bộ nhớ (RAM). lần đầu bật sẽ có một lượt tải xuống mô hình.\n- thanh menu giờ báo khi nhật ký của bạn cần bạn xem và mở cài đặt để khởi động lại hoặc thiết lập.\n- bạn hiện có thể chạy solstone bằng tài khoản Anthropic hoặc OpenAI của bạn mà không cần cài thêm gì riêng. bật nhà cung cấp trong cài đặt rồi dán khóa của bạn, solstone sẽ tự cài những gì cần thiết.\n\n### đã thay đổi\n- màn hình dòng thời gian đã được dựng lại. vừa với mọi chiều rộng cửa sổ, hiện nguồn gốc từng mục kèm liên kết tới ngày đó, và tự làm mới tại chỗ khi có ngày mới.\n- danh sách việc cần làm dài tải nhanh hơn. solstone giờ hiện màn hình đầu gọn hơn kèm nút \"xem thêm\" thay vì hiển thị cả danh sách ngay.\n- ghép nối điện thoại đáng tin hơn, và trạng thái tạm dừng trong menu giờ ghi \"đã tạm dừng, còn 8 phút\" để bạn thấy rõ thời gian tạm dừng còn lại trước khi solstone tiếp tục.\n\n### đã sửa\n- video và âm thanh trong nhật ký của bạn trước đây không phát được giờ đã phát đúng, kèm thông báo rõ hơn cho những tệp hiếm gặp vẫn chưa phát được.\n- khi việc chép lời gặp đoạn nói dày đặc trước đây có thể lỗi hẳn; giờ tự khôi phục, và những đoạn lỗi được hiện ra thay vì biến mất lặng lẽ.\n- các trang thỉnh thoảng bị kẹt đang tải khi mới mở, và biểu tượng thanh menu khi tạm dừng hay lỗi đã mất mặt trời ở bản 1.2.1. cả hai đã được giải quyết, cùng các cải tiến ổn định bên trong."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3000,6 +3186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "สถานะดีบัก"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trạng thái gỡ lỗi"
           }
         },
         "zh-Hans": {
@@ -3096,6 +3288,12 @@
             "value": "เลื่อนไว้ จะดำเนินการต่อหลังตั้งค่า journal"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "để lại sau, sẽ tiếp tục sau khi thiết lập nhật ký."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3188,6 +3386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "เลื่อนไว้ จะดำเนินการต่อเมื่อ journal ของคุณพร้อม"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "để lại sau, sẽ tiếp tục sau khi nhật ký của bạn sẵn sàng."
           }
         },
         "zh-Hans": {
@@ -3284,6 +3488,12 @@
             "value": "ดาวน์โหลดเสร็จแล้ว ⁨%1$@⁩"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tải xuống xong, ⁨%1$@⁩."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3376,6 +3586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ดาวน์โหลดแล้ว ⁨%1$@⁩"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đã tải xuống ⁨%1$@⁩."
           }
         },
         "zh-Hans": {
@@ -3472,6 +3688,12 @@
             "value": "กำลังดาวน์โหลด ⁨%1$@⁩"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang tải xuống ⁨%1$@⁩"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3564,6 +3786,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "กำลังดาวน์โหลดการอัปเดตในเบื้องหลัง…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang tải xuống bản cập nhật trong nền…"
           }
         },
         "zh-Hans": {
@@ -3660,6 +3888,12 @@
             "value": "กำลังดาวน์โหลด ⁨%1$@⁩ ในเบื้องหลัง…"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang tải xuống ⁨%1$@⁩ trong nền…"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3752,6 +3986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "เปิดการตรวจสอบอัตโนมัติ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bật tự động kiểm tra"
           }
         },
         "zh-Hans": {
@@ -3848,6 +4088,12 @@
             "value": "กำลังทำขั้นตอนสุดท้าย"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang hoàn tất"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3940,6 +4186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "กำลังทำขั้นตอนสุดท้ายของ ⁨%1$@⁩ ในเบื้องหลัง…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang hoàn tất ⁨%1$@⁩ trong nền…"
           }
         },
         "zh-Hans": {
@@ -4036,6 +4288,12 @@
             "value": "กำลังทำขั้นตอนสุดท้ายในเบื้องหลัง…"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang hoàn tất trong nền…"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4128,6 +4386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ติดตั้งแล้วเริ่ม ⁨%1$@⁩ ใหม่"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cài và khởi động lại ⁨%1$@⁩"
           }
         },
         "zh-Hans": {
@@ -4224,6 +4488,12 @@
             "value": "กำลังติดตั้ง ⁨%1$@⁩"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang cài ⁨%1$@⁩"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4316,6 +4586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ กำลังส่งต่อให้ตัวติดตั้ง"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ đang chuyển giao cho trình cài đặt."
           }
         },
         "zh-Hans": {
@@ -4412,6 +4688,12 @@
             "value": "⁨%1$@⁩ ⁨%2$@⁩ พร้อมดาวน์โหลด"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ sẵn sàng để tải xuống."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4504,6 +4786,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩ พร้อมเมื่อคุณต้องการ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ sẵn sàng khi bạn muốn"
           }
         },
         "zh-Hans": {
@@ -4600,6 +4888,12 @@
             "value": "ระบบจะติดตั้งเมื่อคุณออกจาก ⁨%1$@⁩ แล้วเปิดใหม่ครั้งถัดไป"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bản cập nhật sẽ được áp dụng lần tiếp theo bạn thoát rồi mở lại ⁨%1$@⁩."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4692,6 +4986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ตรวจสอบล่าสุดเมื่อ ⁨%1$@⁩"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kiểm tra lần cuối ⁨%1$@⁩"
           }
         },
         "zh-Hans": {
@@ -4788,6 +5088,12 @@
             "value": "ตรวจสอบล่าสุดเมื่อ ⁨%1$@⁩ · ตรวจสอบไม่สำเร็จ"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kiểm tra lần cuối ⁨%1$@⁩ · kiểm tra không thành công"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4880,6 +5186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ตรวจสอบล่าสุดเมื่อ ⁨%1$@⁩ · ไม่พบการอัปเดต"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kiểm tra lần cuối ⁨%1$@⁩ · không tìm thấy bản cập nhật"
           }
         },
         "zh-Hans": {
@@ -4976,6 +5288,12 @@
             "value": "ตรวจสอบล่าสุดเมื่อ ⁨%1$@⁩ · พบเวอร์ชัน ⁨%2$@⁩"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kiểm tra lần cuối ⁨%1$@⁩ · tìm thấy phiên bản ⁨%2$@⁩"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5068,6 +5386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ตรวจสอบล่าสุดเมื่อ ⁨%1$@⁩ · เวอร์ชัน ⁨%2$@⁩ พร้อมติดตั้ง"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kiểm tra lần cuối ⁨%1$@⁩ · phiên bản ⁨%2$@⁩ sẵn sàng để cài"
           }
         },
         "zh-Hans": {
@@ -5164,6 +5488,12 @@
             "value": "กำลังค้นหาเวอร์ชันล่าสุด"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang tìm phiên bản mới nhất."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5256,6 +5586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "การตรวจสอบการอัปเดตจะดึงไฟล์อัปเดตที่ลงลายเซ็นแล้วจาก updates.solstone.app และทิ้งบันทึกระบบของเซิร์ฟเวอร์ตามปกติเหมือนเวลาเข้าเว็บไซต์ทั่วไป ไม่มีการส่งข้อมูลการใช้งาน"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lần kiểm tra cập nhật lấy tệp cập nhật đã ký từ updates.solstone.app và để lại log máy chủ thông thường, như khi bạn vào bất kỳ trang web nào. không gửi dữ liệu sử dụng."
           }
         },
         "zh-Hans": {
@@ -5352,6 +5688,12 @@
             "value": "ดาวน์โหลดแล้ว ⁨%1$@⁩ จาก ⁨%2$@⁩"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ trên ⁨%2$@⁩ đã tải xuống."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5444,6 +5786,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "กำลังเตรียมการอัปเดตที่ดาวน์โหลดไว้"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang chuẩn bị bản cập nhật đã tải xuống"
           }
         },
         "zh-Hans": {
@@ -5540,6 +5888,12 @@
             "value": "พร้อมติดตั้ง ⁨%1$@⁩"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sẵn sàng để cài ⁨%1$@⁩"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5632,6 +5986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "พร้อมติดตั้ง v⁨%1$@⁩"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sẵn sàng để cài v⁨%1$@⁩"
           }
         },
         "zh-Hans": {
@@ -5728,6 +6088,12 @@
             "value": "เริ่ม ⁨%1$@⁩ ใหม่เพื่อติดตั้ง"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "khởi động lại ⁨%1$@⁩ để cài"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5820,6 +6186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "กำลังลองอีกครั้ง…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang thử lại…"
           }
         },
         "zh-Hans": {
@@ -5916,6 +6288,12 @@
             "value": "ดาวน์โหลดการอัปเดตแล้ว พร้อมติดตั้งเมื่อคุณต้องการ ⁨%1$@⁩"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bản cập nhật đã tải xuống và sẵn sàng khi bạn muốn. ⁨%1$@⁩"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6008,6 +6386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ดาวน์โหลดการอัปเดตแล้ว จะติดตั้งเมื่อ ⁨%1$@⁩ เริ่มทำงานใหม่ ⁨%2$@⁩"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bản cập nhật đã tải xuống và sẽ cài khi ⁨%1$@⁩ mở lại. ⁨%2$@⁩"
           }
         },
         "zh-Hans": {
@@ -6104,6 +6488,12 @@
             "value": "บิลด์นี้ตรวจสอบการอัปเดตเองไม่ได้ ดาวน์โหลดเวอร์ชันล่าสุดจาก ⁨%1$@⁩"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bản dựng này không tự kiểm tra cập nhật được. tải xuống bản mới nhất từ ⁨%1$@⁩."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6196,6 +6586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ตอนนี้ไม่มีการตรวจสอบการอัปเดต"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hiện không chạy kiểm tra cập nhật"
           }
         },
         "zh-Hans": {
@@ -6292,6 +6688,12 @@
             "value": "บิลด์นี้อัปเดตไม่ได้"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bản cập nhật không có sẵn trong bản dựng này"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6384,6 +6786,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ใช้การอัปเดตไม่ได้"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "không lấy được bản cập nhật"
           }
         },
         "zh-Hans": {
@@ -6480,6 +6888,12 @@
             "value": "เวอร์ชัน ⁨%1$@⁩ พร้อมให้ใช้งานแล้ว"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "có phiên bản ⁨%1$@⁩"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6572,6 +6986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "กำลังรอให้ตัวอัปเดตทำงานเสร็จ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đang chờ trình cập nhật hoàn tất"
           }
         },
         "zh-Hans": {
@@ -6668,6 +7088,12 @@
             "value": "ตอนนี้ตรวจสอบไม่ได้"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hiện không kiểm tra được."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6760,6 +7186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ตอนนี้ตรวจสอบไม่ได้ ก่อนหน้านี้พบเวอร์ชัน ⁨%1$@⁩"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hiện không kiểm tra được. trước đó đã tìm thấy phiên bản ⁨%1$@⁩."
           }
         },
         "zh-Hans": {
@@ -6856,6 +7288,12 @@
             "value": "⁨%1$@⁩ จะแจ้งเมื่อการอัปเดตพร้อมติดตั้ง"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ sẽ báo khi bản cập nhật sẵn sàng để cài."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6948,6 +7386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "การอัปเดตพร้อมมาสองสามวันแล้ว เริ่มแอป ⁨%1$@⁩ ใหม่ตอนนี้เพื่อติดตั้ง หรือเลือก \"ภายหลัง\" ⁨%2$@⁩"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bản cập nhật đã sẵn sàng vài ngày nay. khởi động lại ứng dụng ⁨%1$@⁩ ngay để cài, hoặc chọn để sau. ⁨%2$@⁩"
           }
         },
         "zh-Hans": {
@@ -7044,6 +7488,12 @@
             "value": "การอัปเดตที่เลื่อนไว้"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bản cập nhật để lại sau"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7136,6 +7586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "การอัปเดตที่เลื่อนไว้ ⁨%1$@⁩"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bản cập nhật để lại sau ⁨%1$@⁩"
           }
         },
         "zh-Hans": {
@@ -7232,6 +7688,12 @@
             "value": "การรับข้อมูลจะพักไว้ขณะที่แอป solstone เริ่มใหม่"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "việc tiếp nhận sẽ tạm dừng trong lúc ứng dụng solstone khởi động lại."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7324,6 +7786,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩ กำลังรอติดตั้ง"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ đang chờ cài"
           }
         },
         "zh-Hans": {
@@ -7420,6 +7888,12 @@
             "value": "journal ของคุณจะใช้งานไม่ได้ขณะที่แอป ⁨%1$@⁩ เริ่มใหม่"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nhật ký của bạn sẽ không dùng được trong lúc ứng dụng ⁨%1$@⁩ khởi động lại."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7514,6 +7988,12 @@
             "value": "ภายหลัง"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "để sau"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7606,6 +8086,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ไม่ทราบ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "không rõ"
           }
         },
         "zh-Hans": {

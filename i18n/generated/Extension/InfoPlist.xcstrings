@@ -88,6 +88,12 @@
             "value": "solstone"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -177,6 +183,12 @@
           }
         },
         "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone"

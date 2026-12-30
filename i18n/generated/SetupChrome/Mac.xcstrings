@@ -88,6 +88,12 @@
             "value": "⁨%2$@⁩ ⁨%1$@⁩"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -177,6 +183,12 @@
           }
         },
         "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, ⁨%2$@⁩"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩, ⁨%2$@⁩"
@@ -274,6 +286,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "หน้าจอ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "màn hình"
           }
         },
         "zh-Hans": {

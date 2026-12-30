@@ -88,6 +88,12 @@
             "value": "⁨%1$@⁩ · พบล่าสุดเมื่อ ⁨%2$@⁩"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ · lần cuối kết nối ⁨%2$@⁩"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -182,6 +188,12 @@
             "value": "แอป solstone สำหรับ macos"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ứng dụng solstone cho macos"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -271,6 +283,12 @@
           }
         },
         "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "journal"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "journal"
@@ -370,6 +388,12 @@
             "value": "ไม่ทราบ ⁨%1$@⁩"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩: không rõ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -459,6 +483,12 @@
           }
         },
         "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩"
@@ -558,6 +588,12 @@
             "value": "แอป solstone"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ứng dụng solstone"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -650,6 +686,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "journal ของคุณ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nhật ký của bạn"
           }
         },
         "zh-Hans": {
@@ -746,6 +788,12 @@
             "value": "ส่วนอื่นของ solstone"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "một phần khác của solstone"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -840,6 +888,12 @@
             "value": "ตัวช่วยที่ทำให้ส่วนเหล่านั้นทำงานต่อ"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trình trợ giúp giữ các tiến trình chạy"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -932,6 +986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "เครือข่ายส่วนตัว"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mạng riêng"
           }
         },
         "zh-Hans": {
