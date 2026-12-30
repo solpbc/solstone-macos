@@ -28,7 +28,7 @@ macos.addmore.journal.loading = đang tải nguồn của nhật ký…
 
 macos.addmore.journal.notready = hoàn tất kết nối máy mac này trong mục nhật ký của bạn để thêm các lượt đồng bộ.
 
-macos.addmore.journal.opensources = mở nguồn trong nhật ký của bạn
+macos.addmore.journal.opensources = mở phần nguồn trong nhật ký của bạn
 
 macos.addmore.journal.unpaired = kết nối nhật ký để thêm email và các lượt đồng bộ khác.
 
@@ -202,7 +202,7 @@ macos.copy.journalmarkconfirmaction = xác nhận dấu nhận biết của nh�
 
 macos.copy.journalmarkconfirmedline = đây là nhật ký của bạn
 
-macos.copy.journalmarkconfirmsubtext = nhật ký của bạn cũng hiện dấu nhận biết này trong màn hình mạng. hai dấu cần khớp chính xác.
+macos.copy.journalmarkconfirmsubtext = nhật ký của bạn cũng hiện dấu nhận biết này trong trang kết nối mạng. hai dấu cần khớp chính xác.
 
 macos.copy.journalmarkheld = đang chờ bạn xác nhận dấu nhận biết của nhật ký
 
@@ -230,7 +230,7 @@ macos.copy.lastseen = lần cuối kết nối { $relative }
 
 macos.copy.limitsdisclosure = đã sao chép thông tin chẩn đoán vào bảng nhớ tạm
 
-macos.copy.linkingagaintakesapairinglinkget = để liên kết lại cần một liên kết ghép nối. lấy từ màn hình mạng của nhật ký rồi dán vào bên dưới.
+macos.copy.linkingagaintakesapairinglinkget = để liên kết lại cần một liên kết ghép nối. lấy từ trang kết nối mạng của nhật ký rồi dán vào bên dưới.
 
 macos.copy.menubara11yawaitingmarkconfirmation = solstone · xác nhận dấu nhận biết của nhật ký
 
@@ -270,9 +270,9 @@ macos.copy.menubarobservingconnected = đang bật, đã kết nối
 
 macos.copy.menubarobservingofflinesavedlocally = đang bật, ngoại tuyến (đã lưu trên máy) →
 
-macos.copy.menubarsourcesoffopensettings = tất cả nguồn đang tắt · mở nguồn →
+macos.copy.menubarsourcesoffopensettings = tất cả nguồn đang tắt · mở phần nguồn →
 
-macos.copy.menubarsourcesoffopensettings2 = cả hai nguồn đang tắt · mở nguồn →
+macos.copy.menubarsourcesoffopensettings2 = cả hai nguồn đang tắt · mở phần nguồn →
 
 macos.copy.menubarsyncpaused = đang bật, đã tạm dừng đồng bộ
 
@@ -304,7 +304,7 @@ macos.copy.on = đang bật · { $host }
 
 macos.copy.pairingdisconnectconfirm = ngắt kết nối máy mac này khỏi nhật ký của bạn? nhật ký vẫn giữ mọi thứ. bạn có thể ghép nối lại bất cứ lúc nào.
 
-macos.copy.pairingjournalupdate = máy mac này vẫn đang ghép nối. cập nhật nhật ký trên máy tính đang chạy nhật ký. sau đó mở màn hình mạng trong nhật ký và kiểm tra xem mạng riêng đang bật chưa.
+macos.copy.pairingjournalupdate = máy mac này vẫn còn được ghép nối. cập nhật nhật ký trên máy tính đang chạy nhật ký. sau đó mở trang kết nối mạng trong nhật ký và kiểm tra xem mạng riêng đang bật chưa.
 
 macos.copy.pairingsavefailed = đã ghép nối nhưng máy mac này không lưu được. thử lại.
 
@@ -326,11 +326,11 @@ macos.copy.samemachinelinkcredentialsunavailable = máy mac này không đọc �
 
 macos.copy.samemachinelinkotherjournal = máy mac này đã ghép nối với nhật ký trên thiết bị khác.
 
-macos.copy.samemachinelinkrefused = nhật ký trên máy mac này không chấp nhận yêu cầu liên kết. thử lại hoặc dán liên kết ghép nối từ màn hình mạng của nhật ký bên dưới.
+macos.copy.samemachinelinkrefused = nhật ký trên máy mac này không chấp nhận yêu cầu liên kết. thử lại, hoặc lấy liên kết ghép nối từ trang kết nối mạng của nhật ký rồi dán vào bên dưới.
 
-macos.copy.samemachinelinkunexpected = nhật ký trên máy mac này trả về dữ liệu ứng dụng solstone không dùng được. thử lại hoặc dán liên kết ghép nối từ màn hình mạng của nhật ký bên dưới.
+macos.copy.samemachinelinkunexpected = nhật ký trên máy mac này trả về dữ liệu mà ứng dụng solstone không dùng được. thử lại, hoặc lấy liên kết ghép nối từ trang kết nối mạng của nhật ký rồi dán vào bên dưới.
 
-macos.copy.samemachinelinkunfinished = chưa liên kết xong. thử lại.
+macos.copy.samemachinelinkunfinished = việc liên kết không hoàn tất. thử lại.
 
 macos.copy.samemachinelinkunreachable = không kết nối được tới nhật ký trên máy mac này. đảm bảo ứng dụng journal đang mở rồi thử lại.
 
@@ -636,7 +636,7 @@ macos.copy.sourcesunavailable = nguồn bạn bật chưa khởi động đượ
 
 macos.copy.sourcesunavailablereason = thiết bị có thể đang được ứng dụng khác dùng hoặc chưa cắm.
 
-macos.copy.stepof = bước { $n } / { $m }
+macos.copy.stepof = bước { $n }/{ $m }
 
 macos.copy.theappisntavailable = ứng dụng không có sẵn
 
@@ -648,7 +648,7 @@ macos.copy.thebrowsersetupcouldntbechanged = không thay đổi được thiết
 
 macos.copy.thesetupcouldntbechecked = không kiểm tra được thiết lập
 
-macos.copy.thismacissetupfora = máy mac này được thiết lập cho nhật ký tại { $address }, nên muốn liên kết lại, bạn cần liên kết ghép nối từ nhật ký đó. lấy từ màn hình mạng của nhật ký rồi dán vào bên dưới.
+macos.copy.thismacissetupfora = máy mac này được thiết lập cho nhật ký tại { $address }, nên muốn liên kết lại, bạn cần liên kết ghép nối từ nhật ký đó. lấy từ trang kết nối mạng của nhật ký rồi dán vào bên dưới.
 
 macos.copy.tried = đã thử { $last }
 
@@ -788,7 +788,7 @@ macos.desktopshellviews.addmore = thêm nguồn
 
 macos.desktopshellviews.addmoresources = thêm nguồn
 
-macos.desktopshellviews.alreadyonhome = đang ở trang chính
+macos.desktopshellviews.alreadyonhome = đã có trên trang chính
 
 macos.desktopshellviews.close = đóng
 
@@ -1230,7 +1230,7 @@ macos.journalimporthost.filetypefilter = loại tệp
 
 macos.journalmarkgeneric.mark = dấu nhận biết
 
-macos.journalmarkgeneric.notpresented = chưa · hiển thị
+macos.journalmarkgeneric.notpresented = không · hiển thị
 
 macos.journalmarkgeneric.unavailable = không có sẵn
 
@@ -1260,7 +1260,7 @@ macos.local.create = tạo nhật ký của bạn
 
 macos.local.demodevices = thiết bị
 
-macos.local.demonetwork = mạng
+macos.local.demonetwork = kết nối mạng
 
 macos.local.demopair = ghép nối thiết bị
 
@@ -1288,7 +1288,7 @@ macos.local.save = thiết bị này không lưu được lựa chọn của b�
 
 macos.local.start = bắt đầu ghi nhớ
 
-macos.local.steps = trong màn hình mạng, cuộn đến mục thiết bị rồi chọn "ghép nối thiết bị".
+macos.local.steps = trong trang kết nối mạng, cuộn đến mục thiết bị rồi chọn "ghép nối thiết bị".
 
 macos.local.tile = kết nối nhật ký để mở ô này.
 
@@ -1306,7 +1306,7 @@ macos.menu.yourjournalneedsanewlink = nhật ký của bạn cần liên kết m
 
 macos.pairing.alreadypaired = máy mac này đã ghép nối. ghép nối hiện tại không thay đổi.
 
-macos.pairing.compare = so sánh cả hai hình, màu sắc, góc xoay và cả hai từ với dấu nhận biết trong màn hình mạng của nhật ký.
+macos.pairing.compare = so sánh cả hai hình, màu sắc, góc xoay và cả hai từ với dấu nhận biết trong trang kết nối mạng của nhật ký.
 
 macos.pairing.details = dấu nhận biết đầy đủ
 
@@ -1354,9 +1354,9 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = phiên bản liên k�
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = liên kết này dành cho một nhật ký khác. lấy liên kết mới từ nhật ký bạn muốn.
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = đã hết thời gian ghép nối. lấy liên kết mới từ màn hình mạng của nhật ký rồi thử lại.
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = hiện không có mã ghép nối nào còn hiệu lực. lấy liên kết mới từ trang kết nối mạng của nhật ký rồi thử lại.
 
-macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = nhật ký của bạn không chấp nhận liên kết ghép nối này. lấy liên kết mới từ màn hình mạng của nhật ký rồi thử lại.
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = nhật ký của bạn không chấp nhận liên kết ghép nối này. lấy liên kết mới từ trang kết nối mạng của nhật ký rồi thử lại.
 
 macos.photos.action.checknow = kiểm tra ngay
 
@@ -2004,7 +2004,7 @@ macos.ui.solstoneistheapp = solstone là ứng dụng trên thanh menu và khôn
 
 macos.ui.somenotescouldnt = một số ghi chú chưa vào được nhật ký của bạn. ứng dụng solstone sẽ thử lại vào lần khởi động lại tới.
 
-macos.ui.somethingansweredinsteadof = một nơi khác đã phản hồi thay cho nhật ký của bạn
+macos.ui.somethingansweredinsteadof = một nơi khác đã phản hồi thay vì nhật ký của bạn
 
 macos.ui.somethingansweredthismac = một nơi khác đã phản hồi máy mac này qua máy chủ chuyển tiếp, và đó không phải nhật ký đang ghép nối với máy mac này. điều này kém chắc chắn hơn kết nối trực tiếp.
 
@@ -2014,7 +2014,7 @@ macos.ui.somethingsolstonefortmux = không đọc được thứ solstone cho tm
 
 macos.ui.starting = đang khởi động…
 
-macos.ui.systemappprotectionoverride = System & App Protection Override
+macos.ui.systemappprotectionoverride = Ghi đè biện pháp bảo vệ hệ thống & ứng dụng
 
 macos.ui.takesinyourtmux = nhận các phiên tmux của bạn, và tất cả đi vào nhật ký của bạn. cần có tmux trên máy mac này, và hoạt động trong mọi phiên terminal, kể cả khi bạn SSH vào máy mac này.
 
@@ -2030,7 +2030,7 @@ macos.ui.terminaltmuxisnt = terminal: chưa cài tmux
 
 macos.ui.thatfolderisnt = thư mục đó không phải vault Obsidian nên chưa gửi gì.
 
-macos.ui.thecheckofyour = chưa kiểm tra xong dấu nhận biết của nhật ký. điều đó không có nghĩa hai dấu không khớp.
+macos.ui.thecheckofyour = việc kiểm tra dấu nhận biết của nhật ký không hoàn tất. điều đó không có nghĩa hai dấu không khớp.
 
 macos.ui.thejournalrunningon = ứng dụng solstone không xác nhận được nhật ký này là của bạn.
 
@@ -2116,7 +2116,7 @@ macos.webtile.bar.reload = tải lại
 
 macos.webtile.busy = có quá nhiều ô đang mở trên nhật ký của bạn. đóng bớt ô không dùng hoặc thử lại sau.
 
-macos.webtile.cantopen = hiện không mở được ô này. thử lại sau ít phút.
+macos.webtile.cantopen = hiện không mở được ô này. thử lại sau một lát.
 
 macos.webtile.closed = ô này đã đóng. mở lại từ trang chính nếu vẫn còn.
 

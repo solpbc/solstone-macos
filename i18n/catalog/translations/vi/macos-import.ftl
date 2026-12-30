@@ -190,7 +190,7 @@ macos.dashboardlock.password = mở khóa bằng mật khẩu máy mac
 
 macos.dashboardlock.paused = khóa trang tổng quan đang bật, nhưng máy mac này hiện chưa có mật khẩu đăng nhập nên ứng dụng không khóa được trang tổng quan. mã PIN của nhật ký vẫn khóa nếu bạn đã đặt. thiết lập mật khẩu trong Cài đặt hệ thống, hoặc tắt khóa trang tổng quan tại đây.
 
-macos.dashboardlock.retry = chưa mở khóa xong. thử lại.
+macos.dashboardlock.retry = mở khóa không hoàn tất. thử lại.
 
 macos.dashboardlock.settings = mở cài đặt thiết bị
 
@@ -258,7 +258,7 @@ macos.deck.unpinfailed = không gỡ được ô này. thử lại.
 
 macos.desktop.shared.about.opensourcelocalfirst = mã nguồn mở, ưu tiên trên máy của bạn.
 
-macos.desktop.shared.about.pendingsettingstab = journal
+macos.desktop.shared.about.pendingsettingstab = nhật ký
 
 macos.desktop.shared.about.setupwelcomebody1 = ứng dụng solstone nhận những gì bạn chia sẻ với ứng dụng, và tất cả đi vào nhật ký của bạn.
 
@@ -867,7 +867,7 @@ macos.desktopimportpage.journalreview.detail = đang chờ trong nhật ký củ
 macos.desktopimportpage.journalreview.summary = { $days } · { $thoughts }
 
 macos.desktopimportpage.journalreview.thoughts.plural = { $count ->
-   *[other] { $count } suy nghĩ
+   *[other] { $count } lượt suy nghĩ
 }
 
 macos.desktopimportpage.moreimports = nhập thêm
@@ -910,11 +910,11 @@ macos.desktopimportpage.recentcompletea11y = { $name }, nhập xong, { $relative
 
 macos.desktopimportpage.recentcompleteplaina11y = { $name }, nhập xong, { $relative }.
 
-macos.desktopimportpage.recentfailed = nhập không thành công · { $relative }
+macos.desktopimportpage.recentfailed = không nhập được · { $relative }
 
-macos.desktopimportpage.recentfaileda11y = { $name }, nhập không thành công, { $relative }. mở trong nhật ký của bạn.
+macos.desktopimportpage.recentfaileda11y = { $name }, không nhập được, { $relative }. mở trong nhật ký của bạn.
 
-macos.desktopimportpage.recentfailedplaina11y = { $name }, nhập không thành công, { $relative }.
+macos.desktopimportpage.recentfailedplaina11y = { $name }, không nhập được, { $relative }.
 
 macos.desktopimportpage.recentrowa11y = { $name }, đã đến nhật ký của bạn, { $relative }. mở trong nhật ký của bạn.
 
@@ -952,7 +952,7 @@ macos.desktopimportpage.senditemagaintoreview = gửi lại { $name } để xem 
 
 macos.desktopimportpage.setupscreenshots = thiết lập ảnh chụp màn hình
 
-macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = mục bạn đang thêm chưa lưu xong. thêm lại mục đó.
+macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = việc lưu mục bạn đang thêm không hoàn tất. thêm lại mục đó.
 
 macos.desktopimportpage.stateannouncement = { $name }, { $state }
 
@@ -1230,7 +1230,7 @@ macos.desktopimportpage.takeoutphotos.how.b3 = không có hình ảnh nào vào 
 
 macos.desktopimportpage.takeoutphotos.how.b4 = ảnh được chia sẻ không đưa vào trừ khi bạn đánh dấu yêu thích.
 
-macos.desktopimportpage.takeoutphotos.how.b5 = phiên bản này đọc ảnh JPEG và PNG; video được bỏ qua, và định dạng ảnh khác như HEIC được bỏ qua và có đếm lại.
+macos.desktopimportpage.takeoutphotos.how.b5 = phiên bản này đọc ảnh JPEG và PNG; video được bỏ qua, và định dạng ảnh khác như HEIC được bỏ qua và được đếm.
 
 macos.desktopimportpage.takeoutphotos.how.b6 = tệp nén TGZ cần đọc lại lần thứ hai trên máy cho các ảnh đã chọn sau khi bạn xác nhận.
 
@@ -1284,7 +1284,7 @@ macos.desktopimportpage.takeoutphotos.interrupted.restartheadingplain = đã t�
 
 macos.desktopimportpage.takeoutphotos.interrupted.scanbody = chưa có gì đi vào nhật ký của bạn. bản xuất của bạn vẫn ở nguyên chỗ cũ.
 
-macos.desktopimportpage.takeoutphotos.interrupted.scanheading = chưa quét xong
+macos.desktopimportpage.takeoutphotos.interrupted.scanheading = quét không hoàn tất
 
 macos.desktopimportpage.takeoutphotos.issue.cloud.body = ứng dụng solstone sẽ không mở tệp giữ chỗ chỉ có trên đám mây để không tự bắt đầu tải xuống. tải xuống toàn bộ bản xuất về máy trước, rồi chọn lại.
 
@@ -1300,7 +1300,7 @@ macos.desktopimportpage.takeoutphotos.issue.gap.headingplural = thiếu các ph�
 
 macos.desktopimportpage.takeoutphotos.issue.gap.headingsingular = thiếu phần { $missing }
 
-macos.desktopimportpage.takeoutphotos.issue.location.body = chọn tệp hoặc thư mục trên ổ đĩa trên máy, không chọn lối tắt, bí danh hay thư mục mạng. chưa sao chép gì.
+macos.desktopimportpage.takeoutphotos.issue.location.body = chọn tệp hoặc thư mục trên ổ đĩa của máy, không chọn lối tắt, bí danh hay thư mục mạng. chưa sao chép gì.
 
 macos.desktopimportpage.takeoutphotos.issue.location.heading = vị trí bản xuất không được hỗ trợ
 
@@ -1318,7 +1318,7 @@ macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = bạn có thể c
 
 macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading = chọn quá nhiều phần tệp nén cùng lúc
 
-macos.desktopimportpage.takeoutphotos.issue.unreadable.body = ứng dụng solstone không mở được bản xuất trên máy này. kiểm tra xem các tệp có đọc được trên ổ đĩa trên máy không rồi thử lại. chưa có gì được sao chép.
+macos.desktopimportpage.takeoutphotos.issue.unreadable.body = ứng dụng solstone không mở được bản xuất trên máy này. kiểm tra xem các tệp có đọc được trên ổ đĩa của máy không rồi thử lại. chưa có gì được sao chép.
 
 macos.desktopimportpage.takeoutphotos.issue.unreadable.heading = không đọc được mục bạn chọn
 
@@ -1592,7 +1592,7 @@ macos.glow.settings.mic.selectedmissing = { $name } chưa kết nối
 
 macos.glow.settings.openossettings = mở cài đặt
 
-macos.glow.settings.savefailed = không lưu được cài đặt glow. thử lại sau ít phút.
+macos.glow.settings.savefailed = không lưu được cài đặt glow. thử lại sau một lát.
 
 macos.glow.settings.scene.garden = khu vườn
 
@@ -1624,9 +1624,9 @@ macos.glow.state.micunavailable = micrô không có sẵn · chỉ gõ
 
 macos.glow.state.notready = glow chưa sẵn sàng trên thiết bị này. còn cần thiết lập xong từ nhật ký của bạn.
 
-macos.glow.state.openfailed = hiện không mở được glow. thử lại sau ít phút.
+macos.glow.state.openfailed = hiện không mở được glow. thử lại sau một lát.
 
-macos.glow.state.savefailed.generic = không lưu được glow trên thiết bị này. thử lại sau ít phút.
+macos.glow.state.savefailed.generic = không lưu được glow trên thiết bị này. thử lại sau một lát.
 
 macos.glow.state.savefailed.storagefull = không lưu được glow vì dung lượng lưu trữ đã đầy. giải phóng dung lượng trên thiết bị này rồi thử lại.
 
@@ -1692,7 +1692,7 @@ macos.migration.gettingthejournalapp = đang tải ứng dụng journal
 
 macos.migration.installingthejournalapp = đang cài ứng dụng journal
 
-macos.migration.journaldidntfinishsetupintime = ứng dụng journal chưa thiết lập xong kịp lúc. solstone không thay đổi liên kết nhật ký của bạn.
+macos.migration.journaldidntfinishsetupintime = ứng dụng journal không thiết lập xong kịp lúc. solstone không thay đổi liên kết nhật ký của bạn.
 
 macos.migration.journalhandoffcouldntfinishsolstonedid = không hoàn tất được việc chuyển sang ứng dụng journal. solstone không thay đổi liên kết nhật ký của bạn.
 
@@ -1784,7 +1784,7 @@ macos.screenshot.frombeforetoday = từ trước hôm nay
 
 macos.screenshot.lastchecked = kiểm tra lần cuối
 
-macos.screenshot.moreaboutthis = thêm về mục này
+macos.screenshot.moreaboutthis = tìm hiểu thêm về mục này
 
 macos.screenshot.nothingfrombeforetoday = chưa có gì từ trước hôm nay
 
@@ -1848,7 +1848,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = tên gõ vào
 
 macos.settingsview.calculating = đang tính
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = đã kiểm tra trên Safari 27, Chrome 154, Edge 154 và Brave 1.96 đặt tiếng Anh; bản cập nhật trình duyệt hoặc ngôn ngữ khác có thể làm đổi tiêu đề, và khi đó cửa sổ riêng tư ở đó có thể đi vào nhật ký của bạn. cửa sổ mới từ các trình duyệt này tạm nằm ngoài nhật ký của bạn một lúc trong khi kiểm tra. tắt mục này sẽ dừng việc đọc; để gỡ luôn quyền truy cập, gỡ solstone khỏi{ $slot0 }{ $value0 } trong Cài đặt hệ thống, mục Quyền riêng tư & Bảo mật.
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = đã kiểm tra trên Safari 27, Chrome 154, Edge 154 và Brave 1.96 để ngôn ngữ tiếng Anh; bản cập nhật trình duyệt hoặc ngôn ngữ khác có thể làm đổi tiêu đề, và khi đó cửa sổ riêng tư ở đó có thể đi vào nhật ký của bạn. cửa sổ mới từ các trình duyệt này tạm nằm ngoài nhật ký của bạn một lúc trong khi kiểm tra. tắt mục này sẽ dừng việc đọc; để gỡ luôn quyền truy cập, gỡ solstone khỏi{ $slot0 }{ $value0 } trong Cài đặt hệ thống, mục Quyền riêng tư & Bảo mật.
 
 macos.settingsview.disablemicrophone = tắt micrô
 
@@ -1890,7 +1890,7 @@ macos.social.join.feedback.needsupdate = vừa kiểm tra xong. nhật ký của
 
 macos.social.join.feedback.notready = vừa kiểm tra xong. nhật ký của bạn vẫn đang thiết lập hoặc khôi phục.
 
-macos.social.join.feedback.unreachable = hiện không kiểm tra được nhật ký của bạn. lời mời vẫn được lưu trên thiết bị này. thử lại sau ít phút.
+macos.social.join.feedback.unreachable = hiện không kiểm tra được nhật ký của bạn. lời mời vẫn được lưu trên thiết bị này. thử lại sau một lát.
 
 macos.social.join.needsupdate.body = lời mời này cần phiên bản nhật ký mới hơn có hỗ trợ chia sẻ. lời mời vẫn được lưu trên thiết bị này nên bạn không cần người khác gửi lại. khi nhật ký của bạn đã cập nhật, thử lại.
 
@@ -1930,11 +1930,11 @@ macos.status.relinkwaiting = { $count ->
 
 macos.terminalcontinuityplan.status = trạng thái{ $slot0 }{ $value0 }
 
-macos.uicopy.allowbrowsershelp = trong Cài đặt hệ thống, nhấp +, chọn solstone, rồi chọn Chọn ứng dụng. thêm { $value0 }, và chọn Luôn cho phép thay vì Hỏi trước.
+macos.uicopy.allowbrowsershelp = trong Cài đặt hệ thống, nhấp +, chọn solstone, rồi chọn Chọn ứng dụng. thêm { $value0 }, và chọn Luôn luôn thay vì Hỏi trước.
 
 macos.uicopy.allowfirstsosolstonecantellwhichwebsiteawindo = cho phép{ $slot0 }{ $value0 }{ $slot1 }trước, để solstone biết cửa sổ đang hiện trang web nào.
 
-macos.uicopy.allowmorebrowsershelp = trong Cài đặt hệ thống, nhấp ⓘ bên cạnh solstone, thêm { $value0 } nếu còn thiếu, và chọn Luôn cho phép thay vì Hỏi trước.
+macos.uicopy.allowmorebrowsershelp = trong Cài đặt hệ thống, nhấp ⓘ bên cạnh solstone, thêm { $value0 } nếu còn thiếu, và chọn Luôn luôn thay vì Hỏi trước.
 
 macos.uicopy.and = { $value0 }{ $slot0 }và{ $slot1 }{ $value1 }
 
