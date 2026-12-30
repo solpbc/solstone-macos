@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.113] - 2026-12-30
+
 ### Added
 
 - the solstone app on your mac and the solstone extension in Safari now come in Vietnamese. the journal dashboard inside the app stays in English.
@@ -14,36 +16,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- after the solstone app quit unexpectedly, it could say "all caught up" while part of what you shared hadn't reached your journal yet. now it just says "connected" while that part is unfinished.
-- the address and key fields in settings couldn't connect your journal. we've removed them. you can still connect on this mac or paste a pairing link from another device.
-- after you finished setting up your journal on this mac, settings could show your journal's mark and still say setup was in progress. that message now clears when the mark appears.
-- while this mac was reconnecting to your journal, "open journal settings" could do nothing. it now opens settings.
-- when you were choosing whether to replace a device, "technical details" could open a blank report. it now loads the report each time you open it.
-- if your browser couldn't open for sign-in, the journal window could leave you waiting. it now reports the failure right away.
-- if an update failed just as the solstone app was about to quit, some sources on your mac could stop sending to your journal. active sources now resume. anything you paused stays paused.
-- if you discarded waiting browser pages and the solstone app couldn't finish cleaning up, the discarded pages could come back and go into your journal in place of newer ones. now the newer pages are kept.
-- if you discarded waiting browser pages while others were going into your journal, the solstone app could stop taking in browser pages, and none reached your journal, until you reopened it. now it skips the discarded ones and carries on.
-- if the app quit unexpectedly or was force-quit just as browser pages reached your journal, it could later stop taking in browser pages, even after you reopened it. now it starts taking in pages again when you open the updated app.
-- if you paused at certain moments, such as just as intake was starting, a few seconds of screen, sound or microphone from after the pause could still go into your journal. now none of that is kept.
+- if you paused at certain moments, such as the moment intake was starting, a few seconds of screen, sound or microphone from after the pause could still go into your journal. now none of that goes into your journal.
 - when your mac was locked before intake had started, the solstone app kept starting microphone, screen and computer sound intake for a moment every few seconds, and those moments could go into your journal later. now it waits until you unlock.
 - if you resumed right after pausing, the solstone app could stay paused. if you paused right after unlocking your mac and then resumed, the app could stay paused with no resume button. now it picks up again when you resume.
-- when you moved on from a website you leave out in Chrome, Edge or Brave, and the window's title couldn't be read, that browser could come back too soon, so a moment of that website could go into your journal. now it stays out a few seconds longer.
+- when you moved on from a website you leave out in Chrome, Edge or Brave, and the window's title couldn't be read, the solstone app could take that browser back in too soon, so a moment of that website could go into your journal. now it waits a few seconds longer.
 - just as a new segment started, every five minutes, a moment of an app or window you leave out could sometimes go into your journal. now the solstone app checks that it's kept out before screen intake starts, and waits when macos can't tell what's open.
 - when protected video is on screen, the solstone app pauses and adds a short note to your journal with the video's title and times. a title that was on screen only while you had paused, or while your mac was locked or asleep, could end up in that note, and its times could cover that stretch too. now the note leaves out anything from those times.
 - if you paused while the solstone app was scanning your photo library or syncing photos, details of your photos, and sometimes small copies of them, could keep going to your journal. now anything not already on its way waits until you resume, and a scan usually picks up where it stopped.
 - if you connected the solstone app to a different journal, or turned photos off, small copies of photos waiting to sync could sometimes still go to a journal later, even the new one. now a waiting copy only goes to the journal that asked for it, and none go while photos is off. the waiting count can drop once after you update, then climb as your journal asks for those photos again.
+- if an update failed just as the solstone app was about to quit, some sources on your mac could stop reaching your journal. active sources now resume. anything you paused stays paused.
+- if you discarded waiting browser pages and the solstone app couldn't finish cleaning up, the discarded pages could come back and go into your journal in place of newer ones. now the newer pages go into your journal.
+- if you discarded waiting browser pages while others were going into your journal, the solstone app could stop taking in browser pages, and none reached your journal, until you reopened it. now it skips the discarded ones and carries on.
+- if the solstone app quit unexpectedly or was force-quit just as browser pages reached your journal, it could later stop taking in browser pages, even after you reopened it. now intake starts again when you open the updated app.
 - if the solstone app quit unexpectedly or was force-quit, about the last 30 seconds of your screen could be lost. now it's usually only the last few seconds.
 - if you paused sync just as the solstone app on your mac was getting a file ready for import, the file could still start syncing. it now waits until you resume sync.
-- if you start a new export while the first save dialog is still open, the solstone app on your mac now ignores your choice in the older dialog.
-- when the settings or setup window is open at night, the night-sky background now uses less CPU when it updates each minute.
-- the solstone app no longer keeps checking browser access in System Settings while its settings window is closed, the solstone extension isn't connected, and no feature that needs it is on.
-- when nothing is waiting in import and photos is turned off, the solstone app does less background work while idle or showing settings or the journal window.
+- after the solstone app quit unexpectedly, it could say "all caught up" while part of what you shared hadn't reached your journal yet. now it just says "connected" while that part is unfinished.
+- the address and key fields in settings couldn't connect your journal. we've removed them. you can still connect on this mac or paste a pairing link from another device.
+- after you finished setting up your journal on this mac, settings could show your journal's mark and still say setup was in progress. that message now clears when the mark appears.
+- while this mac was reconnecting to your journal, "open journal settings" could do nothing. it now opens settings.
+- when settings showed "choice needs attention" or "saved connection unavailable", "technical details" could open a blank report. it now loads the report each time you open it.
+- if your browser couldn't open for sign-in, the journal window could leave you waiting. it now reports the failure right away.
+- if you start a new export while the first save dialog is still open, choosing a place in the older dialog could still start saving the older export alongside the new one. the solstone app on your mac now ignores your choice in the older dialog.
 - when sync is paused or your mac isn't paired with a journal, the solstone app now includes newly saved desktop activity in the count of what's waiting to sync.
-- the solstone app does less work when you turn on a large folder, when you rename or remove many files in one, or when you turn on screenshots with a long history.
-- the solstone app writes to disk less often while checking your folders and Obsidian vault, and spaces out background retries when your journal can't be reached.
+- the solstone app does less background work. it writes to disk less often while checking the folders and Obsidian vault you chose, and spaces out retries when your journal can't be reached.
 - in Burmese, numbers, dates, times and file sizes in the solstone app could show Myanmar digits instead of the 0-9 digits used in the surrounding text. they now use 0-9 digits.
-- in tile names and page titles, some letters in Vietnamese names and words, like the "Đ" in "Đặng", could show in a different typeface from the rest of the word. now the whole word matches.
-- before you connect a journal, the "connect your journal" button in technical details could be cut off, and in some languages so could source names in "add more". both now show in full.
+- in the solstone extension in Safari, in some languages the link for managing your sites could break onto a second line. it now stays on one line with its arrow.
+- in Burmese, numbers in the popup and settings of the solstone extension in Safari could show Myanmar digits instead of the 0-9 digits used in the surrounding text. they now use 0-9 digits.
+- in tile names and page titles, some letters in Vietnamese names, like the "Đ" in "Đặng", could show in a different typeface from the rest of the name. now the whole name matches.
+- before you connect a journal, in some languages the "connect your journal" button in technical details and a source name in the "on this mac" list under "add more" could be cut off. both now show in full.
 - the solstone logo at the top of the setup window was hard to read at night in light mode. now it's easy to read at any hour.
 
 ## [2.0.112] - 2026-12-29
