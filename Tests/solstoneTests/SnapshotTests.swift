@@ -1255,6 +1255,11 @@ struct SnapshotTests {
         fixedDate: Date(timeIntervalSince1970: 1_790_190_000),
         timeZone: TimeZone(identifier: "America/Denver")!
     )
+    /// 9 pm the same day, when the sky behind setup is dark in light mode too.
+    private let onboardingNightSun = SunArcBackgroundView(
+        fixedDate: Date(timeIntervalSince1970: 1_790_218_800),
+        timeZone: TimeZone(identifier: "America/Denver")!
+    )
 
     @Test func switchNotChangedPane() throws {
         try render(
@@ -1386,12 +1391,12 @@ struct SnapshotTests {
         )
     }
 
-    private func renderOnboarding(model: SetupModel, state: AppState, to baseFilename: String) throws {
+    private func renderOnboarding(model: SetupModel, state: AppState, sun: SunArcBackgroundView? = nil, to baseFilename: String) throws {
         JournalMarkFont.register()
         for (name, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
             try render(
                 SetupView(model: model, appState: state, journalMarkDriver: JournalMarkConfirmationDriver(),
-                          sun: onboardingSun, welcomeFrameTime: baseFilename == "journal-transfer" ? 2.35 : 4.2,
+                          sun: sun ?? onboardingSun, welcomeFrameTime: baseFilename == "journal-transfer" ? 2.35 : 4.2,
                           connectChoiceRevealed: ["journal-create-revealed", "connect", "connect-guide"].contains(baseFilename),
                           guideExpanded: baseFilename == "connect-guide")
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -1553,6 +1558,9 @@ struct SnapshotTests {
                 state.capture.refreshMicrophoneAuthorization()
             }
             try renderOnboarding(model: model, state: state, to: "microphone-\(mode)")
+            if mode == "on" {
+                try renderOnboarding(model: model, state: state, sun: onboardingNightSun, to: "microphone-on-night")
+            }
         }
     }
 

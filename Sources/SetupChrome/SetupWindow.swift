@@ -94,43 +94,49 @@ public struct SetupWindow<Content: View>: View {
             background
                 .ignoresSafeArea()
 
+            // One sheet holds the lockup, the app's label and the step. The sun arc's ground
+            // goes dark at night in light mode too, where the lockup can't be read on it.
             VStack(spacing: 0) {
-                // Top band ~56 pt
-                HStack(spacing: 0) {
+                HStack(spacing: 14) {
                     if let image = lockupImage {
                         Image(nsImage: image)
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .frame(height: 26)
+
+                        Rectangle()
+                            .fill(SetupChromeColor.hairline2(for: colorScheme))
+                            .frame(width: 1, height: 18)
+                            .accessibilityHidden(true)
                     }
 
-                    Spacer().frame(width: 12)
+                    Text(appLabel)
+                        .font(.system(size: 12))
+                        .foregroundStyle(SetupChromeColor.faintInk(for: colorScheme))
+                        .lineLimit(1)
 
-                    SetupBandLabel(appLabel)
-
-                    Spacer()
+                    Spacer(minLength: 0)
                 }
-                .padding(.leading, 40)
+                .padding(.horizontal, 32)
                 .frame(height: 56)
 
-                // Sheet directly under the band. The content is wrapped first so the sheet is
-                // one panel even when the caller passes several views (modifiers on a group
-                // apply to each child).
+                // The content is wrapped so it stays one view even when the caller passes
+                // several (modifiers on a group apply to each child).
                 ZStack(alignment: .topLeading) {
                     content
                 }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(
-                        RoundedRectangle(cornerRadius: 16)
-                            .fill(SetupChromeColor.sheet(for: colorScheme))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16)
-                            .stroke(SetupChromeColor.hairline(for: colorScheme), lineWidth: 1)
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
-                    .padding([.leading, .trailing, .bottom], 18)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(SetupChromeColor.sheet(for: colorScheme))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 16)
+                    .stroke(SetupChromeColor.hairline(for: colorScheme), lineWidth: 1)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .padding([.leading, .trailing, .bottom], 18)
         }
     }
 }
@@ -144,33 +150,5 @@ private struct SetupWindowTitle: ViewModifier {
         } else {
             content
         }
-    }
-}
-
-/// The app's label in the top band: 12 pt faint ink on a chip of the sheet's own fill with
-/// the sheet's hairline, so the label never sits on the sun. The lockup stays on the ground.
-public struct SetupBandLabel: View {
-    @Environment(\.colorScheme) private var colorScheme
-    private let text: String
-
-    public init(_ text: String) {
-        self.text = text
-    }
-
-    public var body: some View {
-        Text(text)
-            .font(.system(size: 12))
-            .foregroundStyle(SetupChromeColor.faintInk(for: colorScheme))
-            .lineLimit(1)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 4)
-            .background(
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(SetupChromeColor.sheet(for: colorScheme))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 10)
-                    .stroke(SetupChromeColor.hairline(for: colorScheme), lineWidth: 1)
-            )
     }
 }
