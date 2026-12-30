@@ -64,6 +64,7 @@ enum AXID {
         static func importJournalReview(_ id: String) -> String {
             "settings.deck.import.journalReview.\(sanitizedSegment(id, prefix: "r"))"
         }
+        static func statusSource(_ source: DeckSource) -> String { "settings.deck.status.source.\(source.rawValue)" }
         static func quietRow(_ source: DeckSource) -> String { "settings.deck.quietFold.\(source.rawValue)" }
         /// A pinned tile on home. Kept apart from the sources' `settings.deck.tile.*` ids, whose
         /// `.state` companions carry a source's state word.

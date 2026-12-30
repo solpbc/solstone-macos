@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - when an update was ready and the solstone app happened to be checking for a newer one, your first click to restart and install could do nothing. now one click installs it.
+- clicking a source in the status list did nothing. now it opens that source's page.
 
 ## [2.0.113] - 2026-12-30
 

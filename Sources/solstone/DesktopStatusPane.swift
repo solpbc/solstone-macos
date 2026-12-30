@@ -205,7 +205,7 @@ extension SettingsView {
                 .accessibilityIdentifier(AXID.Deck.importStatusRow)
             }
 
-            StatusSourceRows(appState: appState)
+            StatusSourceRows(appState: appState) { openPane(.source($0)) }
 
             let journalSection = DesktopStatusJournalSectionPresentation.resolve(
                 hasJournal: appState.deckHasJournal,
@@ -404,9 +404,13 @@ extension SettingsView {
 
 /// One row per source with `so far` and `last taken in`, the iPad's status rows, for every source on
 /// the deck. A row carries those two facts only: the tile beside it says the source's state. A source
-/// with nothing recorded, or a record that can't be read, reads `nothing yet` under `so far`.
+/// with nothing recorded, or a record that can't be read, reads `nothing yet` under `so far`. A row
+/// opens its source's page, as the tile does.
 struct StatusSourceRows: View {
     let appState: AppState
+    let onOpen: (DeckSource) -> Void
+    @State private var hovered: DeckSource?
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
@@ -428,21 +432,36 @@ struct StatusSourceRows: View {
                     .foregroundStyle(.secondary)
                     ForEach(statusSources, id: \.self) { source in
                         let row = statusSourceRow(view, source: source, now: context.date)
-                        HStack {
-                            Image(systemName: source.systemImage)
-                                .font(.system(size: 12))
-                                .frame(width: 18)
-                                .accessibilityHidden(true)
-                            Text(source.label)
-                            Spacer()
-                            Text(row.soFar)
-                                .foregroundStyle(row.lastTakenIn == nil ? .secondary : .primary)
-                                .frame(width: 92, alignment: .trailing)
-                            Text(row.lastTakenIn ?? "")
-                                .frame(width: 92, alignment: .trailing)
+                        Button { onOpen(source) } label: {
+                            HStack {
+                                Image(systemName: source.systemImage)
+                                    .font(.system(size: 12))
+                                    .frame(width: 18)
+                                    .accessibilityHidden(true)
+                                Text(source.label)
+                                Spacer()
+                                Text(row.soFar)
+                                    .foregroundStyle(row.lastTakenIn == nil ? .secondary : .primary)
+                                    .frame(width: 92, alignment: .trailing)
+                                Text(row.lastTakenIn ?? "")
+                                    .frame(width: 92, alignment: .trailing)
+                            }
+                            // Drawn past the row's edges, so the columns stay where they are.
+                            .background {
+                                RoundedRectangle(cornerRadius: 6)
+                                    .fill(SetupChromeColor.ink(for: scheme).opacity(hovered == source ? 0.06 : 0))
+                                    .padding(.horizontal, -6)
+                                    .padding(.vertical, -3)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .onHover { inside in
+                            if inside { hovered = source } else if hovered == source { hovered = nil }
                         }
                         .font(.callout)
                         .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier(AXID.Deck.statusSource(source))
                     }
                 }
             }

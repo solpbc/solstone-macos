@@ -56,6 +56,8 @@ extension SettingsView {
                 .padding(20)
                 .frame(maxWidth: .infinity, alignment: .topLeading)
         }
+        // Each pane opens at its top, however far down the last one was scrolled.
+        .id(pane)
         // The pane's sheet runs to the window's top edge, like the ground beside it.
         .background(DeckPaneGround().ignoresSafeArea(edges: .top))
     }
