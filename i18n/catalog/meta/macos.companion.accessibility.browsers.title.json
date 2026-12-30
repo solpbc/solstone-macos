@@ -1,0 +1,21 @@
+{
+  "description": "set {browsers} to Always",
+  "context": "Title in the floating companion panel on macOS 27.3+ listing browsers not yet set to Always. browsers is a localized formatted list of browser names (e.g. Safari and Chrome). source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "browsers",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "33cd955b9739bffcdefcdfd8f3f9a59b8baef605890c5969bf9fa1862f53b573",
+  "risk": "routine",
+  "auto_merge": true
+}

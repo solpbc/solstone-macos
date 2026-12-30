@@ -1,0 +1,16 @@
+{
+  "description": "back to solstone",
+  "context": "Accessibility label and tooltip for the back chevron button in the floating companion panel beside macOS System Settings. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 60,
+  "source_revision": "bb5b9b6d6f9a25e6e7bd96bcd16636f388f0bc4406b47d7080705abbf66e7289",
+  "risk": "routine",
+  "auto_merge": true
+}

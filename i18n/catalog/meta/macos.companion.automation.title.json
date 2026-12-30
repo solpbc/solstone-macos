@@ -1,0 +1,16 @@
+{
+  "description": "turn on Notes under solstone",
+  "context": "Compact one-line reminder in the floating companion panel beside macOS System Settings > Automation for Apple Notes import. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 100,
+  "source_revision": "4ed03659aebbb81794d590e826872a32356c448d576af6e40cccbb33b7a8979c",
+  "risk": "routine",
+  "auto_merge": true
+}

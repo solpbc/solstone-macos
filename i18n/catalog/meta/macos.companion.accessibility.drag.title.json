@@ -1,0 +1,16 @@
+{
+  "description": "drag solstone into the list above",
+  "context": "Title in the floating companion panel on macOS 15-27.2 docked beneath System Settings Accessibility / Device Control and Data Access. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 100,
+  "source_revision": "80c2e82cc440c33a880a49eba4bda867a49bc0f61df2c8d4d7412d5dd991b38f",
+  "risk": "routine",
+  "auto_merge": true
+}

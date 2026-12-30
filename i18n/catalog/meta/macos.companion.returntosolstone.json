@@ -1,0 +1,16 @@
+{
+  "description": "return to solstone",
+  "context": "Primary button label in the floating companion panel once a permission is allowed and no restart is needed. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 60,
+  "source_revision": "abb37673b918f7b5cf95afc46932f103c38d322e9bc7dbc59e4ebe074dbde959",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -143,7 +143,6 @@ enum AppleNotesTrashNames {
 
 final class LiveAppleNotesBackend: AppleNotesBackend, @unchecked Sendable {
     static let notesBundleID = "com.apple.Notes"
-    static let automationSettingsURL = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")!
 
     private let scriptQueue = DispatchQueue(label: "app.solstone.observer.apple-notes", qos: .userInitiated)
     private let trashSet: Set<String>

@@ -1,0 +1,16 @@
+{
+  "description": "return to solstone to continue.",
+  "context": "Subtitle in the floating companion panel once a permission is allowed without requiring a restart. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 100,
+  "source_revision": "10d6887d4ab70ea750e21ab05c5be9dd965647088b818537002e06e8036a664a",
+  "risk": "routine",
+  "auto_merge": true
+}

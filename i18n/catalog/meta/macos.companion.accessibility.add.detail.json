@@ -1,0 +1,16 @@
+{
+  "description": "add your browsers and choose Always instead of Ask First.",
+  "context": "Subtitle in the floating companion panel beside macOS 27.3+ System Settings > System & App Protection Override before solstone has been added. Keep Apple's UI labels Always and Ask First in the local macOS spelling. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 160,
+  "source_revision": "0fe49c43d5fa0d53aa98befd4153df9472e112818a2daa7ad50b6e05da8aa68c",
+  "risk": "routine",
+  "auto_merge": true
+}

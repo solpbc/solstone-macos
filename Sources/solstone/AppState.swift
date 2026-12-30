@@ -362,7 +362,7 @@ public final class AppState {
     @ObservationIgnored private var lastNotifiedNoticePairingState: DeviceHistoryPairingState?
     private let recorder: DiagnosticEvidenceRecorder
     private let logAdapter: DiagnosticEvidenceLoggingAdapter
-    private let isSnapshot: Bool
+    internal let isSnapshot: Bool
     private let automaticObservationPipelineEnabled: Bool
     public private(set) var config: AppConfig
     internal var privateWindowAccessibilityMonitor = PrivateWindowAccessibilityMonitor()
@@ -686,7 +686,10 @@ public final class AppState {
     }
 
     internal var requestPrivateWindowAccessibility: @MainActor () -> Void = {
-        AccessibilityTitleReader.ask(unless: { $0.coversPrivateWindows })
+        AccessibilityTitleReader.ask(
+            requiredBrowsers: PrivateBrowser.accessibilityBrowsers,
+            unless: { $0.coversPrivateWindows }
+        )
     }
 
     internal func requestPrivateWindowSettingsRecovery() {
@@ -2635,6 +2638,89 @@ public final class AppState {
         capture.refreshMicrophoneAuthorization()
     }
 
+    /// Starts the guided microphone grant flow from Home or the audio pane.
+    /// Fires the native OS dialog on first ask, or opens System Settings with the floating
+    /// companion reminder when previously denied.
+    internal func beginGuidedMicrophonePermission() {
+        capture.clearOwnerStop()
+        if !isSnapshot {
+            refreshMicrophoneAuthorization()
+        }
+        if microphoneGranted {
+            guard !isSnapshot else { return }
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                if !(self.capture.isExplicitlyStopped || self.capture.isUserStopped) {
+                    await self.applySelectedSourcesToRunningSession()
+                }
+            }
+            return
+        }
+        switch microphoneAuthorizationCause {
+        case .notDetermined:
+            guard !isSnapshot else { return }
+            Task { @MainActor [weak self] in
+                await PermissionChecker().requestMicrophone()
+                guard let self else { return }
+                self.refreshMicrophoneAuthorization()
+                if !(self.capture.isExplicitlyStopped || self.capture.isUserStopped) {
+                    await self.applySelectedSourcesToRunningSession()
+                }
+            }
+        case .denied, .unknown:
+            guard !isSnapshot else { return }
+            PermissionCompanionCoordinator.shared.openSystemSettings(
+                for: .microphone,
+                appState: self
+            )
+        case .restricted, .authorized:
+            break
+        }
+    }
+
+    /// Single shared Screen Recording grant poll used by the Home screen pane, Setup Step 6, and
+    /// the floating companion HUD. Routes through `capture.screenPermissionProvider` and immediately
+    /// reconciles capture when an in-process live grant succeeds without needing a restart.
+    @discardableResult
+    internal func pollScreenRecordingGrantProgress() async -> Bool {
+        let grantedLive = await capture.pollScreenRecordingGrantProgress()
+        if grantedLive, !(capture.isExplicitlyStopped || capture.isUserStopped) {
+            await applySelectedSourcesToRunningSession()
+        }
+        return grantedLive
+    }
+
+    /// Starts the guided Screen Recording flow from Home, the screen pane, or Setup.
+    /// On first prompt (`!hasPrompted && !openSettingsImmediately`), triggers Apple's native
+    /// sheet and arms the floating companion HUD silently so it docks the moment System Settings
+    /// appears. On repeat clicks (where macOS silently ignores `SCShareableContent`), opens
+    /// Screen & System Audio Recording directly with the docked companion HUD.
+    internal func beginGuidedScreenRecordingPermission(
+        openSettingsImmediately: Bool = false,
+        onReopenScreen: (@MainActor () -> Void)? = nil
+    ) {
+        capture.clearOwnerStop()
+        capture.noteApplicationDidBecomeActive()
+        guard !screenRecordingGranted else { return }
+        guard !isSnapshot else { return }
+        let shouldOpenDirectly = openSettingsImmediately || capture.screenRecordingHasPrompted()
+        if shouldOpenDirectly {
+            PermissionChecker().promptScreenRecording()
+            PermissionCompanionCoordinator.shared.openSystemSettings(
+                for: .screenRecording,
+                appState: self,
+                onReopenScreen: onReopenScreen
+            )
+        } else {
+            PermissionCompanionCoordinator.shared.arm(
+                for: .screenRecording,
+                appState: self,
+                onReopenScreen: onReopenScreen
+            )
+            PermissionChecker().promptScreenRecording()
+        }
+    }
+
     /// Auto-adds any newly detected microphones to the priority list
     public func syncMicrophonePriorityList() {
         let available = audioDeviceMonitor.availableDevices
@@ -3264,6 +3350,21 @@ public final class AppState {
             continuationStore: SetupContinuationStore(),
             mailboxStore: SetupMailboxStore(),
             freshFlow: FreshJournalFlow(dependencies: .live()),
+            requestScreen: { [homeBaseURLTarget] in
+                guard let state = homeBaseURLTarget.state else {
+                    PermissionChecker().promptScreenRecording()
+                    return
+                }
+                state.beginGuidedScreenRecordingPermission(
+                    openSettingsImmediately: false,
+                    onReopenScreen: { [weak state] in
+                        guard let state else { return }
+                        state.setupModel.prepareScreenRestart {
+                            state.appQuitCoordinator.requestSettingsRestart()
+                        }
+                    }
+                )
+            },
             bringSolstoneToFront: orderSolstoneSettingsWindowFront,
             appState: nil
         )

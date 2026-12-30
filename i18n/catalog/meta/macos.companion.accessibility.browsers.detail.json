@@ -1,0 +1,16 @@
+{
+  "description": "click ⓘ beside solstone, add any missing browsers, and choose Always instead of Ask First.",
+  "context": "Subtitle in the floating companion panel on macOS 27.3+ when solstone is already in System & App Protection Override but one or more browsers still need Always. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 180,
+  "source_revision": "1e653441e0eeb220ac29f0c06eb87dea5570e2a3bec815fb9fe7097336ed013a",
+  "risk": "routine",
+  "auto_merge": true
+}

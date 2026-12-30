@@ -1,0 +1,16 @@
+{
+  "description": "reopen solstone so what's on your screen can go into your journal.",
+  "context": "Subtitle in the floating companion panel once Screen Recording is allowed in System Settings and solstone needs to reopen. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 160,
+  "source_revision": "c6678cd0832b94b505e6312c5f053ef61ecfdda51b8b1fe43efb7aff0ec2b0f4",
+  "risk": "routine",
+  "auto_merge": true
+}

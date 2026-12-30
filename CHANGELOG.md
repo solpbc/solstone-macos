@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- when audio or screen doesn't have permission yet, turning it on from home now starts the macos permission step right away and opens that source's page with the permission button at the top.
+- when the solstone app sends you to System Settings for privacy access, a small companion card docks under System Settings with what to do next and a button to return to or reopen the solstone app.
+
 ### Fixed
 
 - when an update was ready and the solstone app happened to be checking for a newer one, your first click to restart and install could do nothing. now one click installs it.

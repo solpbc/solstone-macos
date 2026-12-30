@@ -619,6 +619,7 @@ public final class CaptureCoordinator {
             storedScreenRecordingGranted = evidence == .granted
         }
         if evidence == .granted {
+            screenRecordingNeedsRestart = false
             markScreenRecordingEverGranted()
         }
         guard lastScreenPermissionEvidence != evidence else { return }
@@ -765,6 +766,25 @@ public final class CaptureCoordinator {
 
     internal func screenRecordingHasPrompted() -> Bool {
         screenPermissionProvider.hasPrompted()
+    }
+
+    /// Single shared Screen Recording grant poll routed through `screenPermissionProvider`
+    /// (safe for snapshot and test doubles). Checks both in-process preflight + SCK (no restart
+    /// needed) and the child-process grant probe (sets `screenRecordingNeedsRestart`).
+    /// Returns `false` immediately when already granted or before the owner has prompted.
+    @discardableResult
+    internal func pollScreenRecordingGrantProgress() async -> Bool {
+        guard !screenRecordingGranted else { return false }
+        guard screenPermissionProvider.hasPrompted() else { return false }
+        if screenPermissionProvider.preflight() {
+            if !protectedVideoBlocksAutomaticScreenCaptureRead(),
+               await screenPermissionProvider.checkScreenRecording() {
+                publishScreenRecordingPermission(.granted)
+                return true
+            }
+        }
+        await probeScreenRecordingGrantIfWaiting()
+        return false
     }
 
     internal func runInstalledScreenRecordingProbe() async -> ScreenCaptureProbeResult {

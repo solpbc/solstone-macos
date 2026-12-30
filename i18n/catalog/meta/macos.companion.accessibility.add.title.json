@@ -1,0 +1,16 @@
+{
+  "description": "click +, choose solstone, then Choose Apps",
+  "context": "Title in the floating companion panel beside macOS 27.3+ System Settings > System & App Protection Override telling the owner how to add solstone. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "4a82d7509d5aed0459d3a2f7beba48dfafe88adcf346f5aef5399bd20b127d2c",
+  "risk": "routine",
+  "auto_merge": true
+}

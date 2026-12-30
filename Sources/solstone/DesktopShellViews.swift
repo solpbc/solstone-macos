@@ -288,6 +288,8 @@ extension SettingsView {
     }
 
     /// The tile switch. Turning Obsidian on needs a folder, so that opens its page instead.
+    /// Turning unpermitted audio or screen on acts immediately ("the permission is the switch"):
+    /// opens the source's pane and triggers the native prompt or docked System Settings HUD.
     func switchSource(_ source: DeckSource, on: Bool) {
         if source == .obsidian, on {
             openPane(.source(.obsidian))
@@ -297,6 +299,45 @@ extension SettingsView {
             openPane(.source(.screenshots))
             guard appState.canChooseJournalRange else { return }
             Task { await appState.screenshotSource?.turnOn() }
+            return
+        }
+        if source == .audio || source == .screen {
+            if source == .audio, on, !appState.isSnapshot {
+                appState.refreshMicrophoneAuthorization()
+            }
+            let action = HomeMediaSwitchAction.resolve(
+                source: source,
+                on: on,
+                microphoneGranted: appState.microphoneGranted,
+                microphoneCause: appState.microphoneAuthorizationCause,
+                screenGranted: appState.screenRecordingGranted,
+                screenNeedsRestart: appState.capture.screenRecordingNeedsRestart,
+                screenHasPrompted: appState.capture.screenRecordingHasPrompted()
+            )
+            switch action {
+            case .turnOff:
+                appState.setDeckSource(source, on: false)
+            case .turnOnAlreadyPermitted:
+                appState.capture.clearOwnerStop()
+                appState.setDeckSource(source, on: true)
+            case .openPaneAndRequestMicrophone, .openPaneAndOpenMicrophoneSettings:
+                appState.setDeckSource(.audio, on: true)
+                openPane(.source(.audio))
+                appState.beginGuidedMicrophonePermission()
+            case .openPaneOnly:
+                appState.setDeckSource(source, on: true)
+                openPane(.source(source))
+            case .openPaneAndPromptScreenFirstTime:
+                appState.setDeckSource(.screen, on: true)
+                openPane(.source(.screen))
+                screenRecordingPrompted = true
+                appState.beginGuidedScreenRecordingPermission(openSettingsImmediately: false)
+            case .openPaneAndOpenScreenSettings:
+                appState.setDeckSource(.screen, on: true)
+                openPane(.source(.screen))
+                screenRecordingPrompted = true
+                appState.beginGuidedScreenRecordingPermission(openSettingsImmediately: true)
+            }
             return
         }
         appState.setDeckSource(source, on: on)

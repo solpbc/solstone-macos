@@ -1,0 +1,16 @@
+{
+  "description": "drag up",
+  "context": "Short cue on the right side of the draggable solstone app chip in the floating companion panel on macOS 15-27.2. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 40,
+  "source_revision": "e28f3d30122f08a9eb74c441b5dd50de938ca24d0b699999118c6058f56cca14",
+  "risk": "routine",
+  "auto_merge": true
+}

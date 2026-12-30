@@ -122,11 +122,35 @@ struct DiagnosticEvidenceWireUpTests {
 
     @Test func captureCallbackAndSettingsWriterUsePublicationSeam() throws {
         let coordinator = try readWireUpSource("Sources/solstone/CaptureCoordinator.swift")
+        let appState = try readWireUpSource("Sources/solstone/AppState.swift")
         let settings = try readWireUpSource("Sources/solstone/SettingsView.swift")
+
+        func methodSlice(in source: String, startingAt start: String, endingBefore end: String) -> String? {
+            guard let startRange = source.range(of: start),
+                  let endRange = source[startRange.upperBound...].range(of: end) else {
+                return nil
+            }
+            return String(source[startRange.lowerBound..<endRange.lowerBound])
+        }
 
         #expect(wireUpContains(coordinator, "captureManager.onStateChanged = { [weak self] state in"))
         #expect(wireUpContains(coordinator, "self?.handleCaptureStateChange(state)"))
-        #expect(wireUpContains(settings, "appState.capture.publishScreenRecordingPermission(.granted)"))
+
+        let coordinatorPoll = try #require(methodSlice(
+            in: coordinator,
+            startingAt: "internal func pollScreenRecordingGrantProgress() async -> Bool",
+            endingBefore: "internal func runInstalledScreenRecordingProbe()"
+        ))
+        #expect(wireUpContains(coordinatorPoll, "publishScreenRecordingPermission(.granted)"))
+
+        let appStatePoll = try #require(methodSlice(
+            in: appState,
+            startingAt: "internal func pollScreenRecordingGrantProgress() async -> Bool",
+            endingBefore: "internal func beginGuidedScreenRecordingPermission("
+        ))
+        #expect(wireUpContains(appStatePoll, "capture.pollScreenRecordingGrantProgress()"))
+
+        #expect(wireUpContains(settings, "appState.pollScreenRecordingGrantProgress()"))
     }
 
     @Test @MainActor func terminationAndDeliveryEvidenceUseStateOwnedDependencies() throws {

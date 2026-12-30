@@ -776,6 +776,156 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_companion_accessibility_add_detail() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6164642e64657461696c", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_accessibility_add_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6164642e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_accessibility_allowed_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e616c6c6f7765642e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_accessibility_browsers_detail() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e62726f77736572732e64657461696c", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_accessibility_browsers_title(_ browsers: String) -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e62726f77736572732e7469746c65", [browsers])
+    }
+
+    @usableFromInline
+    static func macos_companion_accessibility_drag_detail(_ list: String) -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e64657461696c", [list])
+    }
+
+    @usableFromInline
+    static func macos_companion_accessibility_drag_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_accessibility_legacy_allowed_title(_ list: String) -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6c65676163792e616c6c6f7765642e7469746c65", [list])
+    }
+
+    @usableFromInline
+    static func macos_companion_automation_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e6175746f6d6174696f6e2e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_back() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e6261636b", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_browser_allowed_a11y(_ browser: String) -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e62726f777365722e616c6c6f7765642e61313179", [browser])
+    }
+
+    @usableFromInline
+    static func macos_companion_browser_pending_a11y(_ browser: String) -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e62726f777365722e70656e64696e672e61313179", [browser])
+    }
+
+    @usableFromInline
+    static func macos_companion_continue_detail() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e636f6e74696e75652e64657461696c", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_copyapppath() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e636f707961707070617468", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_copyapppath_hint() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e636f7079617070706174682e68696e74", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_dragchip_a11y() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e64726167636869702e61313179", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_dragchip_hint() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e64726167636869702e68696e74", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_files_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e66696c65732e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_mic_allowed_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e6d69632e616c6c6f7765642e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_mic_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e6d69632e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_photos_allowed_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e70686f746f732e616c6c6f7765642e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_photos_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e70686f746f732e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_reopensolstone() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e72656f70656e736f6c73746f6e65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_returntosolstone() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e72657475726e746f736f6c73746f6e65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_screen_allowed_detail() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e64657461696c", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_screen_allowed_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_screen_drag_detail() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e64657461696c", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_screen_drag_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_screen_picker_detail() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e64657461696c", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_screen_picker_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e7469746c65", [])
+    }
+
+    @usableFromInline
     static func macos_connection_samemac() -> String {
         render("m6d61636f732e636f6e6e656374696f6e2e73616d656d6163", [])
     }

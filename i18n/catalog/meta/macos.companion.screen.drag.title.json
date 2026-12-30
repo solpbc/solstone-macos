@@ -1,0 +1,16 @@
+{
+  "description": "drag solstone into the upper list",
+  "context": "Title in the floating companion panel on macOS 15-27.2 docked beneath System Settings > Screen & System Audio Recording (which has two lists). source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 100,
+  "source_revision": "84a89902e16e25aaa93014d8b610e614051cdd3d403d6bdf5328b194d536a142",
+  "risk": "routine",
+  "auto_merge": true
+}

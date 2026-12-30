@@ -1,0 +1,16 @@
+{
+  "description": "use the upper + if solstone isn't listed yet.",
+  "context": "Subtitle in the floating companion panel on macOS 27.3+ docked beside System Settings > Screen & System Audio Recording. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "6c280c725ac447d4b0c8117c612e67cb60ec602fd3a6f11ae593ecd10cea1c06",
+  "risk": "routine",
+  "auto_merge": true
+}

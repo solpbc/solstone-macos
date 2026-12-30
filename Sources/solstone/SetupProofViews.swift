@@ -105,6 +105,9 @@ struct SetupMicrophoneProofView: View {
                 cause: appState.microphoneAuthorizationCause,
                 onRequestAccess: {
                     model.turnOnMicrophone()
+                },
+                onOpenSettings: {
+                    appState.beginGuidedMicrophonePermission()
                 }
             )
         } else {
@@ -207,13 +210,30 @@ struct SetupScreenProofView: View {
 
     var body: some View {
         let isRepair = appState.config.isScreenCaptureEnabled && !appState.screenRecordingGranted
+        let repairPhase = ScreenRecordingWaitPhase.resolve(
+            screenRecordingGranted: appState.screenRecordingGranted,
+            needsRestart: appState.capture.screenRecordingNeedsRestart,
+            hasPrompted: appState.capture.screenRecordingHasPrompted(),
+            activelyWaiting: PermissionCompanionCoordinator.shared.isActive(for: .screenRecording)
+        )
+        let shouldPollGrant = isRepair && appState.capture.screenRecordingHasPrompted()
         VStack(alignment: .leading, spacing: 14) {
             if isRepair {
                 ScreenRecordingPermissionRepairView(
-                    isWaiting: appState.capture.screenRecordingNeedsRestart,
+                    phase: repairPhase,
                     showResetHint: false,
                     onEnable: {
                         model.turnOnScreen()
+                    },
+                    onOpenSettings: {
+                        appState.beginGuidedScreenRecordingPermission(
+                            openSettingsImmediately: true,
+                            onReopenScreen: {
+                                model.prepareScreenRestart(requestRestart: {
+                                    appState.appQuitCoordinator.requestSettingsRestart()
+                                })
+                            }
+                        )
                     },
                     onRestart: {
                         model.prepareScreenRestart(requestRestart: {
@@ -221,6 +241,16 @@ struct SetupScreenProofView: View {
                         })
                     }
                 )
+                .task(id: shouldPollGrant) {
+                    guard shouldPollGrant else { return }
+                    while !Task.isCancelled {
+                        _ = await appState.pollScreenRecordingGrantProgress()
+                        if appState.capture.screenRecordingNeedsRestart || appState.screenRecordingGranted {
+                            return
+                        }
+                        try? await Task.sleep(for: .seconds(1.5))
+                    }
+                }
             } else {
                 let liveState = appState.permissionSourceLiveState(for: .screen)
                 let controls = appState.permissionSourceLiveControls(for: .screen)

@@ -681,8 +681,12 @@ final class ImportSource {
         await task.value
     }
 
+    @MainActor
     func openAppleNotesAutomationSettings() {
-        NSWorkspace.shared.open(LiveAppleNotesBackend.automationSettingsURL)
+        PermissionCompanionCoordinator.shared.openSystemSettings(
+            for: .automation,
+            appState: AppState.shared
+        )
     }
 
     func handoffStatus(_ id: String) async -> ImportHandoffStatus {

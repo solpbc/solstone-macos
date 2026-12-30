@@ -133,6 +133,66 @@ macos.appplacementrepair.solstonecouldntmoveitself = solstone couldn't move itse
 
 macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone is running from a location it might not find again next launch, so macOS may not remember its screen recording permission. install solstone in Applications, a reliable spot, and it will reopen.
 
+macos.companion.accessibility.add.detail = add your browsers and choose Always instead of Ask First.
+
+macos.companion.accessibility.add.title = click +, choose solstone, then Choose Apps
+
+macos.companion.accessibility.allowed.title = browser access is allowed
+
+macos.companion.accessibility.browsers.detail = click ⓘ beside solstone, add any missing browsers, and choose Always instead of Ask First.
+
+macos.companion.accessibility.browsers.title = set { $browsers } to Always
+
+macos.companion.accessibility.drag.detail = drop it in { $list } to add and turn it on.
+
+macos.companion.accessibility.drag.title = drag solstone into the list above
+
+macos.companion.accessibility.legacy.allowed.title = { $list } is allowed
+
+macos.companion.automation.title = turn on Notes under solstone
+
+macos.companion.back = back to solstone
+
+macos.companion.browser.allowed.a11y = { $browser }, allowed
+
+macos.companion.browser.pending.a11y = { $browser }, not allowed yet
+
+macos.companion.continue.detail = return to solstone to continue.
+
+macos.companion.copyapppath = copy app path
+
+macos.companion.copyapppath.hint = in the app chooser, press ⇧⌘G and paste.
+
+macos.companion.dragchip.a11y = drag solstone into the list above
+
+macos.companion.dragchip.hint = drag up
+
+macos.companion.files.title = turn on the folders you want under solstone
+
+macos.companion.mic.allowed.title = microphone is allowed
+
+macos.companion.mic.title = turn on solstone under Microphone
+
+macos.companion.photos.allowed.title = photo access is allowed
+
+macos.companion.photos.title = allow Full Access for solstone under Photos
+
+macos.companion.reopensolstone = reopen solstone
+
+macos.companion.returntosolstone = return to solstone
+
+macos.companion.screen.allowed.detail = reopen solstone so what's on your screen can go into your journal.
+
+macos.companion.screen.allowed.title = screen recording is allowed
+
+macos.companion.screen.drag.detail = drop it in Screen & System Audio Recording to add and turn it on.
+
+macos.companion.screen.drag.title = drag solstone into the upper list
+
+macos.companion.screen.picker.detail = use the upper + if solstone isn't listed yet.
+
+macos.companion.screen.picker.title = turn on solstone in the upper list
+
 macos.copy.accessibilitycaution = couldn't copy diagnostics
 
 macos.copy.accessibilityexplanation = microphone

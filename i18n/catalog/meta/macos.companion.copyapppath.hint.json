@@ -1,0 +1,16 @@
+{
+  "description": "in the app chooser, press ⇧⌘G and paste.",
+  "context": "Short hint beside the copy app path button explaining how to paste the copied path in macOS's Open dialog. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "cf5fb32df1cb7f50c3e70fc2631dadddfd23ccf263f58a8b184780428297ab9e",
+  "risk": "routine",
+  "auto_merge": true
+}

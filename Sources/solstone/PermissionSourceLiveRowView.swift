@@ -2,8 +2,29 @@
 // Copyright (c) 2026 sol pbc
 
 import AppKit
+import SetupChrome
 import SwiftUI
 import SolstoneCore
+
+/// Warm flat permission repair card container matching the desktop shell palette in light and dark mode.
+struct PermissionRepairCardContainer<Content: View>: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        content()
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(SetupChromeColor.card(for: colorScheme))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .stroke(SetupChromeColor.hairline2(for: colorScheme), lineWidth: 1)
+            )
+    }
+}
 
 struct PermissionSourceLiveRowView: View {
     let source: CaptureSources
@@ -118,95 +139,131 @@ struct PermissionSourceLiveRowView: View {
 struct MicrophonePermissionRepairView: View {
     let cause: MicrophoneAuthorizationCause
     let onRequestAccess: () -> Void
+    let onOpenSettings: () -> Void
 
     var body: some View {
-        HStack {
-            Spacer()
+        VStack(alignment: .leading, spacing: 8) {
             switch cause {
             case .authorized:
                 EmptyView()
             case .denied:
                 microphoneSettingsButton(message: UICopy.SETTINGS_PERMISSIONS_MIC_DENIED)
             case .restricted:
-                microphoneSettingsButton(message: UICopy.SETTINGS_PERMISSIONS_MIC_RESTRICTED)
+                Text(UICopy.SETTINGS_PERMISSIONS_MIC_RESTRICTED)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             case .notDetermined:
                 Button(UICopy.SETTINGS_PERMISSIONS_ENABLE_MICROPHONE) {
                     onRequestAccess()
                 }
+                .buttonStyle(SetupPrimaryButtonStyle())
                 .accessibilityIdentifier(AXID.Settings.Permissions.microphoneGrantAccess)
             case .unknown:
                 microphoneSettingsButton(message: UICopy.SETTINGS_SETUP_SHARED_COULD_NOT_CHECK)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func microphoneSettingsButton(message: String) -> some View {
-        VStack(alignment: .trailing, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             Text(message)
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             Button(UICopy.SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS) {
-                NSWorkspace.shared.open(
-                    URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone")!
-                )
+                onOpenSettings()
             }
+            .buttonStyle(SetupPrimaryButtonStyle())
             .accessibilityIdentifier(AXID.Settings.Permissions.microphoneGrantAccess)
         }
     }
 }
 
 struct ScreenRecordingPermissionRepairView: View {
-    let isWaiting: Bool
+    let phase: ScreenRecordingWaitPhase
     let showResetHint: Bool
     let onEnable: () -> Void
+    let onOpenSettings: () -> Void
     let onRestart: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(UICopy.SETTINGS_PERMISSIONS_SCREEN_EXPLAINER)
-                .font(.body)
-                .foregroundStyle(.secondary)
-            if showResetHint {
-                Text(UICopy.SETTINGS_PERMISSIONS_SCREEN_RECORDING_RESET_HINT)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingResetHint)
-            }
-            HStack {
-                if isWaiting {
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack(spacing: 6) {
-                            ProgressView()
-                                .controlSize(.small)
-                            Text(UICopy.SETTINGS_PERMISSIONS_SCREEN_WAITING)
-                                .foregroundStyle(.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                            Spacer()
-                        }
-                        ViewThatFits(in: .horizontal) {
-                            HStack { waitingButtons }
-                            VStack(alignment: .leading, spacing: 8) { waitingButtons }
-                        }
-                    }
-                } else {
-                    Spacer()
-                    Button(UICopy.SETTINGS_PERMISSIONS_ENABLE_SCREEN_RECORDING) {
-                        onEnable()
-                    }
-                    .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingEnable)
+        VStack(alignment: .leading, spacing: 10) {
+            switch phase {
+            case .needsRestart:
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(SetupChromeColor.solOrange)
+                    Text(UICopy.SOURCES_RESTART_READY)
+                        .font(.callout)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                Button(UICopy.SOURCES_RESTART) {
+                    onRestart()
+                }
+                .buttonStyle(SetupPrimaryButtonStyle())
+                .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingRestartNow)
+
+            case .waitingForSettings:
+                Text(UICopy.SETTINGS_PERMISSIONS_SCREEN_EXPLAINER)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                resetHintIfNeeded
+                HStack(spacing: 6) {
+                    ProgressView()
+                        .controlSize(.small)
+                    Text(UICopy.SETTINGS_PERMISSIONS_SCREEN_WAITING)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { waitingButtons }
+                    VStack(alignment: .leading, spacing: 8) { waitingButtons }
+                }
+
+            case .idleRetry:
+                Text(UICopy.SETTINGS_PERMISSIONS_SCREEN_EXPLAINER)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                resetHintIfNeeded
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { waitingButtons }
+                    VStack(alignment: .leading, spacing: 8) { waitingButtons }
+                }
+
+            case .notPrompted, .granted:
+                Text(UICopy.SETTINGS_PERMISSIONS_SCREEN_EXPLAINER)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                resetHintIfNeeded
+                Button(UICopy.SETTINGS_PERMISSIONS_ENABLE_SCREEN_RECORDING) {
+                    onEnable()
+                }
+                .buttonStyle(SetupPrimaryButtonStyle())
+                .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingEnable)
             }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private var resetHintIfNeeded: some View {
+        if showResetHint {
+            Text(UICopy.SETTINGS_PERMISSIONS_SCREEN_RECORDING_RESET_HINT)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingResetHint)
         }
     }
 
     @ViewBuilder
     private var waitingButtons: some View {
         Button(UICopy.SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS) {
-            PermissionChecker().promptScreenRecording()
-            NSWorkspace.shared.open(
-                URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!
-            )
+            onOpenSettings()
         }
+        .buttonStyle(SetupPrimaryButtonStyle())
         .accessibilityIdentifier(AXID.Settings.Permissions.screenRecordingOpenSystemSettings)
         Button(UICopy.SETTINGS_PERMISSIONS_SCREEN_REOPEN) {
             onRestart()

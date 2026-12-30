@@ -1218,10 +1218,6 @@ actor MacPhotosOutbox: PhotosOutbox {
 /// `ProcessInfo.beginActivity`.
 @MainActor @Observable
 final class MacPhotosLibrarySource {
-    private static let privacyPhotosURL = URL(
-        string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Photos"
-    )!
-
     private(set) var snapshot = MacPhotosSnapshot.notSetUp
     private(set) var availability: PhotosLibraryAvailabilityState = .available
     private var outboxWaitingCount: Int = 0
@@ -1739,8 +1735,12 @@ final class MacPhotosLibrarySource {
         }
     }
 
+    @MainActor
     static func openSystemSettings() {
-        NSWorkspace.shared.open(privacyPhotosURL)
+        PermissionCompanionCoordinator.shared.openSystemSettings(
+            for: .photos,
+            appState: AppState.shared
+        )
     }
 
     /// Exposed for unit tests to drive availability transitions deterministically.

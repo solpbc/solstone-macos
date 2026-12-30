@@ -1,0 +1,16 @@
+{
+  "description": "turn on solstone under Microphone",
+  "context": "Compact one-line reminder in the floating companion panel beside macOS System Settings > Microphone. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 100,
+  "source_revision": "2b9a3e9e2cb089ab632f267801cf6a717d17c9a1ce3fc3af2443f6de9f30f5d8",
+  "risk": "routine",
+  "auto_merge": true
+}

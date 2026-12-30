@@ -28,6 +28,12 @@ extension SettingsView {
                 if !peers.isEmpty && tile.state == .off { SharedSourceCard(devices: peers) }
                 pageVerdict(tile)
                 pageReason(tile)
+                if source == .audio, appState.config.isMicrophoneCaptureEnabled, !appState.microphoneGranted {
+                    microphonePermissionCard
+                }
+                if source == .screen, appState.config.isScreenCaptureEnabled, !appState.screenRecordingGranted {
+                    screenRecordingPermissionCard
+                }
                 if appState.canOfferLocalJournal {
                     if source != .browsers || tile.reason != DeckCopy.browsersNeedJournal {
                         Text(MacStrings.macos_local_waiting()).font(.callout)
@@ -118,7 +124,7 @@ extension SettingsView {
         case .audio:
             return appState.config.isMicrophoneCaptureEnabled && !appState.microphoneGranted
         case .screen:
-            return appState.config.isScreenCaptureEnabled && (!appState.screenRecordingGranted || screenRestartPending)
+            return appState.config.isScreenCaptureEnabled && !appState.screenRecordingGranted
         default:
             return false
         }
@@ -157,11 +163,12 @@ extension SettingsView {
             .accessibilityIdentifier(AXID.Settings.Status.tryAgain)
         case .restartApp:
             Button(UICopy.SETTINGS_PERMISSIONS_SCREEN_REOPEN) {
+                PendingRestartReturnRoute.save(route: "source:screen")
                 appState.appQuitCoordinator.requestSettingsRestart()
             }
         case .openAccessibilitySettings:
             Button(UICopy.SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS) {
-                AccessibilityTitleReader.openSystemSettings()
+                AccessibilityTitleReader.openSystemSettings(requiredBrowsers: PrivateBrowser.accessibilityBrowsers)
             }
         case .retryActivity:
             Button(UICopy.SETTINGS_TRY_AGAIN) {
@@ -220,9 +227,6 @@ extension SettingsView {
         switch source {
         case .audio:
             VStack(alignment: .leading, spacing: 14) {
-                if appState.config.isMicrophoneCaptureEnabled, !appState.microphoneGranted {
-                    microphonePermissionCard
-                }
                 audioHealthNoteView(for: .microphone)
                 pageSection(MacStrings.macos_desktopsource_microphones())
                 microphoneTab
@@ -236,9 +240,6 @@ extension SettingsView {
         case .screen:
             screenRecordingGrantWatcher(
                 VStack(alignment: .leading, spacing: 14) {
-                    if appState.config.isScreenCaptureEnabled, !appState.screenRecordingGranted || screenRestartPending {
-                        screenRecordingPermissionCard
-                    }
                     audioHealthNoteView(for: .screen)
                     ForEach(appState.siteIntakeNotes, id: \.self) { note in
                         switch note {

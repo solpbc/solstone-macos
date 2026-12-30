@@ -259,7 +259,10 @@ final class GlowWindow: NSWindow {
 
     @objc private func microphoneSettings() {
         opening?.end()
-        NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone")!)
+        PermissionCompanionCoordinator.shared.openSystemSettings(
+            for: .microphone,
+            appState: AppState.shared
+        )
     }
 
     func status(_ message: String?) {

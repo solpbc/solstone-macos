@@ -1,0 +1,21 @@
+{
+  "description": "{list} is allowed",
+  "context": "Success title in the floating companion panel on macOS 15-27.2 once Mac-wide Accessibility / Device Control and Data Access is granted. list is the localized System Settings pane name. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "list",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 100,
+  "source_revision": "c242772609b6f269bcdaeb882cf2be9da7349f919721c2c6df534172c1487a25",
+  "risk": "routine",
+  "auto_merge": true
+}

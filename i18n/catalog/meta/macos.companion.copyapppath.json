@@ -1,0 +1,16 @@
+{
+  "description": "copy app path",
+  "context": "Button label in the floating companion panel on macOS 27.3+ that copies /Applications/solstone.app to the clipboard. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 60,
+  "source_revision": "c7d27e90d6014564c5d1e27cafe654ae4ee7183658bfeda5d986f46bc97758d7",
+  "risk": "routine",
+  "auto_merge": true
+}

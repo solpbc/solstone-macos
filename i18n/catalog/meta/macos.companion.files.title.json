@@ -1,0 +1,16 @@
+{
+  "description": "turn on the folders you want under solstone",
+  "context": "Compact one-line reminder in the floating companion panel beside macOS System Settings > Files & Folders. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "67bd598c4d931d8b0d24ce36121bc26a15dec545445b29d7ed92d1e978cdbec5",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -52,15 +52,12 @@ enum ScreenshotMac {
         )
     }
 
+    @MainActor
     static func openFilesSettings() {
-        let urls = [
-            "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_FilesAndFolders",
-            "x-apple.systempreferences:com.apple.preference.security?Privacy_FilesAndFolders",
-        ]
-        for text in urls {
-            guard let url = URL(string: text) else { continue }
-            if NSWorkspace.shared.open(url) { return }
-        }
+        PermissionCompanionCoordinator.shared.openSystemSettings(
+            for: .filesAndFolders,
+            appState: AppState.shared
+        )
     }
 
     /// A boolean stored as a property-list xattr value.

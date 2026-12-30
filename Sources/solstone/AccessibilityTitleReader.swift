@@ -193,13 +193,31 @@ struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
     /// nothing and only puts solstone under + in that list, so the list is opened too, unless the
     /// owner has already allowed enough.
     @MainActor
-    static func ask(unless isEnough: @escaping @Sendable (BrowserAccess) -> Bool) {
+    static func ask(
+        requiredBrowsers: [PrivateBrowser]? = nil,
+        unless isEnough: @escaping @Sendable (BrowserAccess) -> Bool
+    ) {
         request()
         PrivateBrowser.invalidateInstalledCache()
-        guard #available(macOS 27.3, *) else { return }
-        Task {
-            let enough = await Task.detached { isEnough(AccessibilityTitleReader().browserAccess(bypassCache: true)) }.value
-            if !enough { openList() }
+        if #available(macOS 27.3, *) {
+            Task {
+                let enough = await Task.detached { isEnough(AccessibilityTitleReader().browserAccess(bypassCache: true)) }.value
+                if !enough { openList(requiredBrowsers: requiredBrowsers) }
+            }
+        } else {
+            // Through macOS 27.2, `request()` raises Apple's native [Open System Settings / Deny]
+            // sheet. Arm the drag-and-drop companion HUD silently if not yet allowed so clicking
+            // Open System Settings docks the chip right beneath Accessibility.
+            Task {
+                let enough = await Task.detached { isEnough(AccessibilityTitleReader().browserAccess(bypassCache: true)) }.value
+                if !enough {
+                    PermissionCompanionCoordinator.shared.arm(
+                        for: .accessibility,
+                        appState: AppState.shared,
+                        requiredBrowsers: requiredBrowsers
+                    )
+                }
+            }
         }
     }
 
@@ -213,26 +231,28 @@ struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
 
     /// Asks and opens the list, whatever the macOS version.
     @MainActor
-    static func askInSystemSettings() {
+    static func askInSystemSettings(requiredBrowsers: [PrivateBrowser]? = nil) {
         request()
-        openList()
+        openList(requiredBrowsers: requiredBrowsers)
     }
 
     /// Opens the list solstone is allowed in. From macOS 27.3 it asks first, because the list offers
     /// solstone under + only after it has asked.
     @MainActor
-    static func openSystemSettings() {
+    static func openSystemSettings(requiredBrowsers: [PrivateBrowser]? = nil) {
         if #available(macOS 27.3, *) { request() }
-        openList()
+        openList(requiredBrowsers: requiredBrowsers)
     }
 
     /// `UICopy.Websites.accessibilityName` is what this list is called. The link kept its name when
     /// the list was renamed. The separate Accessibility list in macOS 27.3 is for assistive apps.
     @MainActor
-    private static func openList() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-            NSWorkspace.shared.open(url)
-        }
+    private static func openList(requiredBrowsers: [PrivateBrowser]? = nil) {
+        PermissionCompanionCoordinator.shared.openSystemSettings(
+            for: .accessibility,
+            appState: AppState.shared,
+            requiredBrowsers: requiredBrowsers
+        )
     }
 }
 

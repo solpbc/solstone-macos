@@ -1,0 +1,16 @@
+{
+  "description": "photo access is allowed",
+  "context": "Success title in the floating companion panel once Full Access is enabled for solstone under Photos. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "b285d1bdf855bc6d4af171f3876014ee623b7e7717eaab4d2d78061e1dbdc12f",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -389,6 +389,12 @@ extension AppState {
     func setDeckSource(_ source: DeckSource, on: Bool) {
         switch source {
         case .audio, .screen:
+            if !on {
+                PermissionCompanionCoordinator.shared.dismissIfActive(
+                    for: source == .audio ? .microphone : .screenRecording,
+                    reason: .sourceTurnedOff
+                )
+            }
             var next = config
             if source == .audio { next.isMicrophoneCaptureEnabled = on } else { next.isScreenCaptureEnabled = on }
             updateConfig(next)

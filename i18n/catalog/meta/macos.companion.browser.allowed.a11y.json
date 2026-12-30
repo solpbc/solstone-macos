@@ -1,0 +1,21 @@
+{
+  "description": "{browser}, allowed",
+  "context": "VoiceOver accessibility label for an allowed browser pill in the macOS 27.3+ live browser checklist. browser is a browser name such as Safari or Chrome. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "browser",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "90a475fc661ce9dbb6882bc1f65828ae862c20a0b55e5caf6ebfd0a2ccbee48b",
+  "risk": "routine",
+  "auto_merge": true
+}

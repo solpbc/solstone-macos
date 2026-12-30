@@ -1,0 +1,21 @@
+{
+  "description": "drop it in {list} to add and turn it on.",
+  "context": "Subtitle in the floating companion panel on macOS 15-27.2 explaining that dropping solstone into the System Settings list adds and enables it. list is the localized System Settings pane name (Accessibility or Device Control and Data Access). source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "list",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 140,
+  "source_revision": "17f33cccce0a14493b92629a4b9c8983a6d6983910634801d107f5a9b0a7c7bf",
+  "risk": "routine",
+  "auto_merge": true
+}

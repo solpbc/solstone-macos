@@ -39,7 +39,13 @@ struct DesktopShellSnapshotTests {
         return dir
     }
 
-    private func render<V: View>(_ view: V, size: CGSize, to name: String, dark: Bool) throws {
+    private func render<V: View>(
+        _ view: V,
+        size: CGSize,
+        to name: String,
+        dark: Bool,
+        minBytes: Int = 10_000
+    ) throws {
         let host = NSHostingView(rootView: view.environment(\.colorScheme, dark ? .dark : .light))
         host.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
         host.frame = NSRect(origin: .zero, size: size)
@@ -48,7 +54,7 @@ struct DesktopShellSnapshotTests {
         host.cacheDisplay(in: host.bounds, to: rep)
         let png = try #require(rep.representation(using: .png, properties: [:]))
         try png.write(to: try outputDir().appendingPathComponent("\(name)-\(dark ? "dark" : "light").png"))
-        #expect(png.count > 10_000, "\(name) rendered almost nothing")
+        #expect(png.count > minBytes, "\(name) rendered almost nothing (\(png.count) bytes)")
     }
 
     private func updateController() -> UpdateController {
@@ -712,6 +718,157 @@ struct DesktopShellSnapshotTests {
                 size: CGSize(width: 1160, height: 900),
                 to: "agent-claude-busy",
                 dark: dark
+            )
+        }
+    }
+
+    @Test func permissionCompanionAndPaneStates() async throws {
+        // 1. Upgraded Home -> audio pane (unpermitted mic, top-of-pane flat Sol Orange CTA)
+        let micApp = state(.good)
+        micApp.microphoneAuthorizationCause = .notDetermined
+        var micDeck = Self.inputs(.good).0
+        micDeck.microphoneOn = true
+        micDeck.microphoneAccess = .notAsked
+        micApp.snapshotDeckInputs = micDeck
+
+        // 2. Upgraded Home -> screen pane (idleRetry: no eternal spinner, top-of-pane orange CTA)
+        let screenRetryApp = AppState.forSnapshot(
+            config: AppConfig(isScreenCaptureEnabled: true, isMicrophoneCaptureEnabled: true),
+            screenPermissionProvider: ScreenRecordingPermissionProvider(
+                hasPrompted: { true },
+                preflight: { false },
+                checkScreenRecording: { false },
+                resetPromptedFlag: {}
+            )
+        )
+        screenRetryApp.initialPermissionCheckComplete = true
+        var screenRetryDeck = Self.inputs(.attn).0
+        screenRetryDeck.screenOn = true
+        screenRetryDeck.screenAccess = .denied
+        screenRetryApp.snapshotDeckInputs = screenRetryDeck
+        screenRetryApp.snapshotJournalPillInputs = Self.inputs(.attn).1
+
+        // 3. Upgraded Home -> screen pane (needsRestart: flat Sol Orange restart CTA)
+        let screenRestartApp = AppState.forSnapshot(
+            config: AppConfig(isScreenCaptureEnabled: true, isMicrophoneCaptureEnabled: true),
+            screenPermissionProvider: ScreenRecordingPermissionProvider(
+                hasPrompted: { true },
+                preflight: { false },
+                checkScreenRecording: { false },
+                resetPromptedFlag: {}
+            )
+        )
+        screenRestartApp.initialPermissionCheckComplete = true
+        screenRestartApp.capture.screenRecordingNeedsRestart = true
+        var screenRestartDeck = Self.inputs(.attn).0
+        screenRestartDeck.screenOn = true
+        screenRestartDeck.screenAccess = .needsRestart
+        screenRestartApp.snapshotDeckInputs = screenRestartDeck
+        screenRestartApp.snapshotJournalPillInputs = Self.inputs(.attn).1
+
+        // 4. Floating Companion HUD across macOS 15-27.2, 27.3+, live browser checklist, granted, and compact
+        func makeHUDCoordinator(
+            major: Int,
+            minor: Int,
+            probeAccess: BrowserAccess = .none(listed: false)
+        ) -> PermissionCompanionCoordinator {
+            let deps = PermissionCompanionCoordinator.Dependencies(
+                now: { Date(timeIntervalSince1970: 50_000) },
+                osMode: { PermissionCompanionOSMode.resolve(version: OperatingSystemVersion(majorVersion: major, minorVersion: minor, patchVersion: 0)) },
+                openURL: { _ in true },
+                findSettingsPID: { 1000 },
+                frontmostBundleID: { SystemSettingsWindowLocator.systemSettingsBundleID },
+                solstoneBundleID: "app.solstone.observer",
+                settingsWindowBounds: { _ in CGRect(x: 200, y: 100, width: 720, height: 500) },
+                visibleScreenFrames: { [CGRect(x: 0, y: 70, width: 1440, height: 805)] },
+                primaryScreenHeight: { 900 },
+                copyToPasteboard: { _ in true },
+                bringSolstoneFront: {},
+                appBundleURL: { URL(fileURLWithPath: "/Applications/solstone.app") },
+                installedBrowsers: { PrivateBrowser.allCases },
+                probeAccessibility: { (probeAccess, PrivateBrowser.allCases) },
+                microphoneAuthorized: { false },
+                photosAuthorized: { false }
+            )
+            return PermissionCompanionCoordinator(dependencies: deps, startBackgroundLoops: false)
+        }
+
+        let dragCoord = makeHUDCoordinator(major: 26, minor: 2)
+        dragCoord.arm(for: .screenRecording, appState: nil)
+
+        let picker273Coord = makeHUDCoordinator(major: 27, minor: 3)
+        picker273Coord.arm(for: .screenRecording, appState: nil)
+
+        let ax273Coord = makeHUDCoordinator(major: 27, minor: 3, probeAccess: .some(missing: [.chrome, .brave, .firefox]))
+        ax273Coord.arm(for: .accessibility, appState: nil, requiredBrowsers: PrivateBrowser.allCases)
+        await ax273Coord.performProbeTick()
+
+        let allowedLiveCoord = makeHUDCoordinator(major: 27, minor: 3)
+        allowedLiveCoord.arm(for: .screenRecording, appState: nil)
+        allowedLiveCoord.updateGrantState(.granted(requiresRestart: true))
+
+        let micCompactCoord = makeHUDCoordinator(major: 27, minor: 3)
+        micCompactCoord.arm(for: .microphone, appState: nil)
+
+        for dark in [false, true] {
+            try render(
+                SettingsView(
+                    appState: micApp, updateController: updateController(), selectedTab: .home,
+                    initialHomePane: .source(.audio), initialStorageUsedMB: 42
+                ),
+                size: CGSize(width: 1160, height: 900),
+                to: "perm-pane-audio-not-asked",
+                dark: dark
+            )
+            try render(
+                SettingsView(
+                    appState: screenRetryApp, updateController: updateController(), selectedTab: .home,
+                    initialHomePane: .source(.screen), initialStorageUsedMB: 42
+                ),
+                size: CGSize(width: 1160, height: 900),
+                to: "perm-pane-screen-idle-retry",
+                dark: dark
+            )
+            try render(
+                SettingsView(
+                    appState: screenRestartApp, updateController: updateController(), selectedTab: .home,
+                    initialHomePane: .source(.screen), initialStorageUsedMB: 42
+                ),
+                size: CGSize(width: 1160, height: 900),
+                to: "perm-pane-screen-needs-restart",
+                dark: dark
+            )
+            try render(
+                PermissionCompanionHUDView(coordinator: dragCoord).padding(12),
+                size: CGSize(width: 464, height: 164),
+                to: "perm-hud-screen-drag-26",
+                dark: dark
+            )
+            try render(
+                PermissionCompanionHUDView(coordinator: picker273Coord).padding(12),
+                size: CGSize(width: 464, height: 152),
+                to: "perm-hud-screen-picker-273",
+                dark: dark
+            )
+            try render(
+                PermissionCompanionHUDView(coordinator: ax273Coord).padding(12),
+                size: CGSize(width: 464, height: 196),
+                to: "perm-hud-ax-273-browsers",
+                dark: dark
+            )
+            try render(
+                PermissionCompanionHUDView(coordinator: allowedLiveCoord).padding(12),
+                size: CGSize(width: 464, height: 132),
+                to: "perm-hud-screen-allowed",
+                dark: dark,
+                minBytes: 6_000
+            )
+            try render(
+                PermissionCompanionHUDView(coordinator: micCompactCoord).padding(12),
+                size: CGSize(width: 400, height: 96),
+                to: "perm-hud-mic-compact",
+                dark: dark,
+                minBytes: 4_000
             )
         }
     }

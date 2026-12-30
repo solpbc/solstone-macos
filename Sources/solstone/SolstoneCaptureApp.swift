@@ -925,6 +925,14 @@ private struct StatusIcon: View {
                     appState.didOpenWindow(.settings)
                     NSApp.activate(ignoringOtherApps: true)
                 case .established:
+                    if appState.journalOpenIntent == nil,
+                       let returnRoute = PendingRestartReturnRoute.consume() {
+                        appState.pendingSettingsTab = returnRoute
+                        openWindow(id: SolstoneSceneID.settings.rawValue)
+                        appState.didOpenWindow(.settings)
+                        NSApp.activate(ignoringOtherApps: true)
+                        return
+                    }
                     let config = appState.config
                     let openPermissions = { @MainActor in
                         guard appState.journalOpenIntent == nil else { return }
