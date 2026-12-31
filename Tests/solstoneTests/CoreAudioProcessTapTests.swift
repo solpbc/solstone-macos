@@ -793,6 +793,15 @@ struct CoreAudioProcessTapTests {
         #expect(excluded(AppEntry(bundleID: "com.apple.mobilephone", name: "Phone")) == [7])
         #expect(excluded(AppEntry(bundleID: "user.excluded.facetime", name: "FaceTime")) == [7])
         #expect(excluded(AppEntry(bundleID: "com.apple.Music", name: "Music")).isEmpty)
+
+        // On a German Mac an added Phone app is recorded only as "Telefon".
+        let telefon = [AppEntry(bundleID: "user.excluded.telefon", name: "Telefon")]
+        let german = SystemAudioExclusionPolicy.from(
+            excludedApps: telefon, ownBundleID: "app.solstone.observer", localCallAppNames: ["FaceTime", "Telefon"])
+        #expect(CoreAudioProcessExclusionResolver.excludedObjectIDs(from: [daemon], policy: german, ownPID: 99) == [7])
+        let english = SystemAudioExclusionPolicy.from(
+            excludedApps: telefon, ownBundleID: "app.solstone.observer", localCallAppNames: ["FaceTime", "Phone"])
+        #expect(CoreAudioProcessExclusionResolver.excludedObjectIDs(from: [daemon], policy: english, ownPID: 99).isEmpty)
     }
 
     @Test func systemAudioExclusionUpdateFailsClosedWhenTransportUpdateThrows() async throws {
