@@ -3215,6 +3215,30 @@ public final class AppState {
         return .confirmed
     }
 
+    /// True while a new pairing with this Mac's own journal is being approved, so nothing opens the
+    /// question about it meanwhile.
+    @ObservationIgnored internal var isApprovingOwnJournal = false
+
+    /// Approves the mark of a pairing just made with this account's own journal, without asking.
+    /// `socketJID` is the id that journal gave over the account's own socket in this attempt, and it
+    /// has to be the id this pairing's key derives. The mark is drawn from that id, so the owner's
+    /// answer could add nothing. Anything short of that leaves the pairing unanswered, sending
+    /// nothing, and the app asks. A saved handoff or a loopback address never reaches here alone.
+    internal func approveOwnJournal(socketJID: String, handoff: SetupAcceptedStep5Snapshot?) async {
+        let key = UUID().uuidString
+        guard !Task.isCancelled, matchesKeyedHandoff(handoff),
+              let mark = await markForAnswer(questionKey: key) else { return }
+        guard !Task.isCancelled, matchesKeyedHandoff(handoff),
+              pendingKeyedComparison?.questionKey == key,
+              pendingKeyedComparison?.snapshot.binding?.jid == socketJID else {
+            if hasPendingKeyedComparison(for: key) { clearPendingKeyedComparison() }
+            return
+        }
+        if await confirmKeyedPairing(questionKey: key, mark: mark) {
+            Logger.journalMark.info("journal-mark approved: this account's own journal named itself over its socket")
+        }
+    }
+
     internal func confirmKeyedPairing(questionKey: String, mark: JournalMark) async -> Bool {
         await confirmKeyedPairingOutcome(questionKey: questionKey, mark: mark) == .confirmed
     }

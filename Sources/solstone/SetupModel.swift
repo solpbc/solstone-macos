@@ -56,33 +56,38 @@ final class SetupModel {
         }
     }
 
-    private func requestKeyedComparison(for accepted: SetupAcceptedStep5Snapshot) async {
+    /// Pairs with this Mac's own journal and asks about its mark if the pairing isn't approved. A
+    /// pairing left unanswered earlier is asked about: only its saved handoff vouches for it here.
+    /// Returns whether the pairing came back approved.
+    private func requestKeyedComparison(for accepted: SetupAcceptedStep5Snapshot) async -> Bool {
         if appState?.currentDurablePairing == nil, let appState {
             guard appState.tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld else {
                 publishConnectionStepState(.failed(UICopy.SAME_MACHINE_LINK_CREDENTIALS_UNAVAILABLE))
-                return
+                return false
             }
             switch await appState.startLocalKeyedPairing() {
             case .success(let response):
                 let state = await appState.submitLocalKeyedInvitation(response, handoff: accepted)
-                guard !Task.isCancelled, accepted == appState.currentKeyedHandoff else { return }
+                guard !Task.isCancelled, accepted == appState.currentKeyedHandoff else { return false }
                 guard state == .paired else {
                     let failure = sameMachineLinkOutcome(for: .failed(.ceremony(state)), failedAddress: nil)
                     publishConnectionStepState(.failed(failure.message ?? UICopy.SETUP_COULDNT_VERIFY_MARK))
-                    return
+                    return false
                 }
+                if appState.isCurrentPairingKeyed, appState.isJournalMarkConfirmed { return true }
             case .failure(let error):
-                guard !Task.isCancelled, accepted == appState.currentKeyedHandoff else { return }
+                guard !Task.isCancelled, accepted == appState.currentKeyedHandoff else { return false }
                 let failure = sameMachineLinkOutcome(for: .failed(.pairStart(error.kind)), failedAddress: nil)
                 publishConnectionStepState(.failed(failure.message ?? UICopy.SETUP_COULDNT_VERIFY_MARK))
-                return
+                return false
             }
         }
         guard appState?.matchesKeyedHandoff(accepted) == true else {
             publishConnectionStepState(.failed(UICopy.SETUP_COULDNT_VERIFY_MARK))
-            return
+            return false
         }
         keyedComparisonRequest = UUID()
+        return false
     }
     internal(set) var journalPollingText: String?
     internal(set) var journalPollingError: String?
@@ -594,8 +599,10 @@ final class SetupModel {
             }
             let existing = appState.currentDurablePairing
             if existing == nil || existing?.keyed?.phase == .unconfirmed {
-                await self.requestKeyedComparison(for: accepted)
-                return
+                guard await self.requestKeyedComparison(for: accepted) else { return }
+                // Approved already. The step finishes when the journal connects, which can be before
+                // this returns: `handleTunnelConnected` only starts the step again once this ends.
+                guard case .connected = appState.tunnelLifecycleOwner.state else { return }
             }
             let outcome = await appState.verifySupportingConnectionFromHandoff(
                 expectedHandoffID: accepted.handoffID,

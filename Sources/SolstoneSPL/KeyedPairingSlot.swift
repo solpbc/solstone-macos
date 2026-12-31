@@ -810,12 +810,36 @@ public final class KeyedPairingSlot: Sendable {
     private let now: @Sendable () -> UInt64
     private let routeChecker: @Sendable (KeyedBinding, WipedBytes?, UInt64) -> Bool
 
-    public init(
+    /// The library call that meets the journal, verifies it and hands back a credential to keep.
+    typealias Enroll = @Sendable (
+        UnsafePointer<UInt8>?, Int, UnsafePointer<UInt8>?, Int, UnsafeMutableRawPointer?, SolstoneSave?
+    ) -> Int32
+    private let enroll: Enroll
+
+    public convenience init(
         backing: any KeyedSlotBacking,
         initialRevocationNotice: Bool = false,
         persistRevocationNotice: @escaping @Sendable (Bool) -> Void = { _ in },
         now: @escaping @Sendable () -> UInt64 = { UInt64(max(0, Int64(Date().timeIntervalSince1970))) },
         routeChecker: (@Sendable (KeyedBinding, WipedBytes?, UInt64) -> Bool)? = nil
+    ) {
+        self.init(
+            backing: backing,
+            initialRevocationNotice: initialRevocationNotice,
+            persistRevocationNotice: persistRevocationNotice,
+            now: now,
+            routeChecker: routeChecker,
+            enroll: { solstone_enroll($0, $1, $2, $3, $4, $5) }
+        )
+    }
+
+    init(
+        backing: any KeyedSlotBacking,
+        initialRevocationNotice: Bool = false,
+        persistRevocationNotice: @escaping @Sendable (Bool) -> Void = { _ in },
+        now: @escaping @Sendable () -> UInt64 = { UInt64(max(0, Int64(Date().timeIntervalSince1970))) },
+        routeChecker: (@Sendable (KeyedBinding, WipedBytes?, UInt64) -> Bool)? = nil,
+        enroll: @escaping Enroll
     ) {
         self.backing = backing
         self.revocationNotice = OSAllocatedUnfairLock(initialState: initialRevocationNotice)
@@ -823,6 +847,7 @@ public final class KeyedPairingSlot: Sendable {
         self.coordinator = KeyedSlotCoordinator.coordinator(for: backing.gateID)
         self.now = now
         self.routeChecker = routeChecker ?? Self.defaultRouteChecker
+        self.enroll = enroll
     }
 
     public convenience init(store: SPLKeychainStore) {
@@ -1152,7 +1177,7 @@ public final class KeyedPairingSlot: Sendable {
         let commitCode: Int32 = withExtendedLifetime(context) {
             let ctxPtr = Unmanaged.passUnretained(context).toOpaque()
             return labelBytes.withUnsafeBufferPointer { labelBuf in
-                solstone_enroll(
+                enroll(
                     wipedLink.baseAddress,
                     wipedLink.count,
                     labelBuf.baseAddress,

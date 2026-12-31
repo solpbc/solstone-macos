@@ -4,6 +4,7 @@
 import CryptoKit
 import Darwin
 import Foundation
+import ImportArchiveBridge
 @testable import JournalLocalAccess
 import JournalMarkKit
 import MacTestSupport
@@ -60,6 +61,33 @@ internal enum KeyedTestFixtures {
             origin: origin,
             relayBundle: bundle
         )
+    }
+
+    /// Stands in for the library meeting `device`'s journal. Everything after it is the app's own:
+    /// the checks on the journal it met, the stored record, and the approval.
+    static func enroll(_ device: KeyedDevice, then: @escaping @Sendable () -> Void = {}) -> KeyedPairingSlot.Enroll {
+        let values = [
+            Data(device.jid.utf8), device.handle, device.cid, device.ca, device.leaf, device.spki,
+            device.privateKey, device.deviceKey, Data((device.addresses ?? []).joined(separator: ",").utf8),
+        ]
+        let port = device.port ?? 0
+        return { _, _, _, _, context, save in
+            let fields = values.map { $0 as NSData }
+            let spans = fields.map { SolstoneSpan(ptr: $0.bytes.assumingMemoryBound(to: UInt8.self), len: $0.length) }
+            let none = SolstoneSpan(ptr: nil, len: 0)
+            var stage = SolstoneStage(
+                jid: spans[0], handle: spans[1], cid: spans[2], ca: spans[3], leaf: spans[4], spki: spans[5],
+                private_key: spans[6], device_key: spans[7], move_key: none,
+                addresses: spans[8], origin: none, bundle: none, port: port
+            )
+            let code = withExtendedLifetime(fields) { save?(context, &stage) ?? 0 }
+            then()
+            return code
+        }
+    }
+
+    static func socketAnswer(jid: String) -> SameMachineKeyedPairStartResponse {
+        SameMachineKeyedPairStartResponse(expectedJID: jid, fragment: WipedBytes(copying: Data(loopback07.utf8)))
     }
 
     /// Frozen literal legacy StoredPairing JSON fixture predating SPL/2 support.
@@ -1074,6 +1102,8 @@ struct KeyedPairingMacTests {
             setupModel: model, tunnelLifecycleOwner: owner, triggerTunnelConnectedSync: { _ in },
             pairingStoring: store, pairingLoad: { try store.load() }, pairingSave: { try store.save($0) }
         )
+        // Another journal answers on the socket now. Only the saved handoff vouches for this pairing.
+        state.startLocalKeyedPairing = { .success(KeyedTestFixtures.socketAnswer(jid: KeyedTestFixtures.otherJID)) }
         state.startTunnelLifecycleOwner()
         try await waitUntil { state.isCurrentPairingKeyed }
         model.startConnectionPhase()
@@ -1082,6 +1112,7 @@ struct KeyedPairingMacTests {
             return model.keyedComparisonRequest != nil
         }
         #expect(!state.isPairedIngestReady)
+        #expect(!state.isJournalMarkConfirmed)
         #expect(transport.connectAttempts == 0)
         if matches {
             let key = try #require(model.keyedComparisonRequest).uuidString
@@ -1114,6 +1145,176 @@ struct KeyedPairingMacTests {
             #expect(await state.markForAnswer(questionKey: "stale") == nil)
         }
         await owner.stop()
+    }
+
+    @MainActor
+    private struct OwnJournalRig {
+        let backing = InMemoryKeyedBacking()
+        let store: InMemoryPairingStore
+        let transport = FakeTunnelTransport(connectionMode: .plDirect, connection: .init(localPort: 19445, via: .lan))
+        let owner: TunnelLifecycleOwner
+        let state: AppState
+        let driver = JournalMarkConfirmationDriver()
+
+        init(setupModel: SetupModel? = nil, approvalFailsToSave: Bool = false) throws {
+            let backing = backing
+            let store = InMemoryPairingStore(keyedBacking: backing, keyedSlot: KeyedPairingSlot(
+                backing: backing,
+                enroll: KeyedTestFixtures.enroll(try KeyedTestFixtures.directDevice(addresses: ["127.0.0.1"])) {
+                    if approvalFailsToSave { backing.setFaults(failWrites: true) }
+                }
+            ))
+            let transport = transport
+            self.store = store
+            owner = TunnelLifecycleOwner(
+                keychainStore: store, loadPairing: { try store.load() },
+                tokenRefresher: FakeTokenRefresher().seam, makeTransport: { transport },
+                pathMonitoringSource: NoopPathMonitoringSource(), probe: { _, _ in true },
+                unlockNotificationCenter: NotificationCenter()
+            )
+            if let setupModel {
+                state = AppState.forSnapshot(
+                    setupModel: setupModel, tunnelLifecycleOwner: owner, triggerTunnelConnectedSync: { _ in },
+                    pairingStoring: store, pairingLoad: { try store.load() }, pairingSave: { try store.save($0) }
+                )
+            } else {
+                state = AppState.forSnapshot(
+                    tunnelLifecycleOwner: owner, triggerTunnelConnectedSync: { _ in },
+                    pairingStoring: store, pairingLoad: { try store.load() }, pairingSave: { try store.save($0) }
+                )
+            }
+            state.startTunnelLifecycleOwner()
+        }
+
+        func answers(_ jid: String) {
+            state.startLocalKeyedPairing = { .success(KeyedTestFixtures.socketAnswer(jid: jid)) }
+        }
+
+        func expectVerifiedWithoutAsking() async throws {
+            #expect(state.isJournalMarkConfirmed)
+            #expect(state.isJournalMarkCompared)
+            #expect(state.confirmedMark != nil)
+            #expect(!state.needsJournalMarkConfirmation)
+            driver.startIfNeeded(for: .paired, appState: state)
+            driver.startIfUnconfirmed(appState: state)
+            #expect(!driver.isPresented)
+            try await waitUntil { transport.connectAttempts == 1 }
+        }
+
+        func expectNothingKept() throws {
+            #expect(try store.load() == nil)
+            #expect(!state.isJournalMarkConfirmed)
+            #expect(state.confirmedMark == nil)
+            #expect(!state.canResumeKeyedComparison)
+            driver.startIfUnconfirmed(appState: state)
+            driver.reaskUnconfirmed(appState: state)
+            #expect(!driver.isPresented)
+            #expect(transport.connectAttempts == 0)
+        }
+    }
+
+    @MainActor
+    @Test(arguments: [true, false])
+    func settingsApprovesThisMacsJournalOnlyWhenItsSocketNamedIt(matches: Bool) async throws {
+        let rig = try OwnJournalRig()
+        rig.answers(matches ? try KeyedTestFixtures.derivedJID() : KeyedTestFixtures.otherJID)
+        let outcome = await runOwnerSameMachineLink(appState: rig.state, journalMarkDriver: rig.driver)
+        if matches {
+            #expect(outcome.evidence == .pairingSameMachinePaired)
+            try await rig.expectVerifiedWithoutAsking()
+        } else {
+            #expect(outcome.tone == .error)
+            #expect(rig.state.pairingCoordinator.state == .failed(.instanceMismatch))
+            try rig.expectNothingKept()
+        }
+        await rig.owner.stop()
+    }
+
+    @MainActor
+    @Test(arguments: [true, false])
+    func setupApprovesTheJournalItFindsOnlyWhenItsSocketNamedIt(matches: Bool) async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let model = SetupModel(enabled: true, mailboxDirectory: dir)
+        let rig = try OwnJournalRig(setupModel: model)
+        try #require(model.setPhase(.journal))
+        rig.answers(matches ? try KeyedTestFixtures.derivedJID() : KeyedTestFixtures.otherJID)
+        let outcome = try #require(await model.connectDiscoveredJournal(driver: rig.driver))
+        if matches {
+            #expect(outcome.evidence == .pairingSameMachinePaired)
+            try await rig.expectVerifiedWithoutAsking()
+        } else {
+            #expect(outcome.tone == .error)
+            try rig.expectNothingKept()
+        }
+        await rig.owner.stop()
+    }
+
+    @MainActor
+    @Test(arguments: [true, false])
+    func setupAfterCreatingAJournalApprovesItOnlyWhenItsSocketNamedIt(matches: Bool) async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        try SetupContinuationStore(directory: dir).save(SetupContinuation(
+            phase: .connection,
+            accepted: SetupAcceptedStep5Snapshot(
+                handoffID: UUID(), journalRootPath: dir.path,
+                expectedInstanceID: try KeyedTestFixtures.derivedJID(),
+                expectedCAFingerprint: CertChain.sha256Fingerprint(
+                    of: try #require(CertChain.certificates(fromPEM: KeyedTestFixtures.caPEM).first)
+                )
+            ),
+            mode: .supporting
+        ))
+        let model = SetupModel(enabled: true, mailboxDirectory: dir)
+        defer { model.stopSupportingTasks() }
+        let rig = try OwnJournalRig(setupModel: model)
+        rig.answers(matches ? try KeyedTestFixtures.derivedJID() : KeyedTestFixtures.otherJID)
+        model.startConnectionPhase()
+        try await waitUntil {
+            switch model.connectionStepState {
+            case .connected, .failed: return true
+            case .idle, .connecting: return model.keyedComparisonRequest != nil
+            }
+        }
+        #expect(model.keyedComparisonRequest == nil)
+        if matches {
+            #expect(model.connectionStepState == .connected(try #require(rig.state.confirmedMark)))
+            try await rig.expectVerifiedWithoutAsking()
+        } else {
+            guard case .failed = model.connectionStepState else {
+                Issue.record("expected the step to fail, got \(model.connectionStepState)")
+                return
+            }
+            try rig.expectNothingKept()
+        }
+        await rig.owner.stop()
+    }
+
+    @MainActor
+    @Test func aPastedLinkStillAsksEvenForThisMacsJournal() async throws {
+        let rig = try OwnJournalRig()
+        await rig.state.pairingCoordinator.submitKeyedPairingLink(Data(KeyedTestFixtures.loopback07.utf8))
+        #expect(rig.state.pairingCoordinator.state == .paired)
+        #expect(!rig.state.isJournalMarkConfirmed)
+        rig.driver.startIfNeeded(for: .paired, appState: rig.state)
+        #expect(rig.driver.isPresented)
+        #expect(rig.transport.connectAttempts == 0)
+        await rig.owner.stop()
+    }
+
+    @MainActor
+    @Test func anApprovalThatCannotBeSavedAsksInstead() async throws {
+        let rig = try OwnJournalRig(approvalFailsToSave: true)
+        rig.answers(try KeyedTestFixtures.derivedJID())
+        _ = await runOwnerSameMachineLink(appState: rig.state, journalMarkDriver: rig.driver)
+        #expect(!rig.state.isJournalMarkConfirmed)
+        #expect(!rig.state.isApprovingOwnJournal)
+        rig.driver.startIfNeeded(for: .paired, appState: rig.state)
+        #expect(rig.driver.isPresented)
+        #expect(rig.transport.connectAttempts == 0)
+        await rig.owner.stop()
     }
 
     @MainActor

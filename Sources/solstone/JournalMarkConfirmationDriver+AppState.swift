@@ -94,6 +94,7 @@ extension JournalMarkConfirmationDriver {
     func startIfUnconfirmed(appState: AppState) {
         guard !appState.setupModel.isPeerSupportingSetup else { return }
         guard !isPresented,
+              !appState.isApprovingOwnJournal,
               appState.needsJournalMarkConfirmation,
               let journal = appState.tunnelLifecycleOwner.cachedJournalMarkIdentity else {
             return
@@ -188,6 +189,9 @@ extension JournalMarkConfirmationDriver {
             Logger.journalMark.info("journal-mark skipped: automatic same-machine adoption of an already-linked journal")
             return
         }
+        // This Mac's own journal can arrive already approved (`AppState.approveOwnJournal`). Any
+        // other keyed pairing arrives unanswered, and asks.
+        guard !(appState.isCurrentPairingKeyed && appState.isJournalMarkConfirmed) else { return }
         // Settings' link to the journal on this Mac verifies over the tunnel instead: there is
         // nothing independent to compare. This keys on the ceremony that path ran, never on what a
         // pairing looks like, so a pasted link to a loopback address still asks.

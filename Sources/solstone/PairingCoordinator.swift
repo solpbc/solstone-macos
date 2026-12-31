@@ -357,11 +357,14 @@ final class PairingCoordinator {
         }
     }
 
+    /// `beforePaired` runs once the new credential is stored and in use, and before anything hears
+    /// about the pairing, so an answer it records is there before a question could open.
     func submitKeyedPairingLink(
         _ rawLink: Data,
         sameComputer: Bool = false,
         expectedJID: String? = nil,
-        expectedCAFingerprint: String? = nil
+        expectedCAFingerprint: String? = nil,
+        beforePaired: @MainActor () async -> Void = {}
     ) async {
         guard state != .pairing else { return }
         lastSubmissionWasSameComputer = sameComputer
@@ -443,6 +446,7 @@ final class PairingCoordinator {
             return
         }
         await reactivate()
+        await beforePaired()
         state = .paired
     }
 

@@ -497,12 +497,18 @@ extension AppState {
             linkData = Data()
         }
         defer { wipeDataInPlace(&linkData) }
-        // Leave sameComputer = false so the owner confirms the journal mark before any dial.
+        // `sameComputer` stays false: it says where a link came from, which approves nothing. The id
+        // the journal gave over this account's own socket, just now, is what does.
+        isApprovingOwnJournal = true
+        defer { isApprovingOwnJournal = false }
         await pairingCoordinator.submitKeyedPairingLink(
             linkData,
             sameComputer: false,
             expectedJID: response.expectedJID,
-            expectedCAFingerprint: handoff?.expectedCAFingerprint
+            expectedCAFingerprint: handoff?.expectedCAFingerprint,
+            beforePaired: {
+                await approveOwnJournal(socketJID: response.expectedJID, handoff: handoff)
+            }
         )
         return pairingCoordinator.state
     }
