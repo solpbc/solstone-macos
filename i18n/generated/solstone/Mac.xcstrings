@@ -2107,97 +2107,97 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "verbinde dein Journal, um E-Mail und andere Journal-Abgleiche hinzuzufügen."
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal to add email and other journal syncs."
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "conecta tu diario para agregar correo y otras sincronizaciones del diario."
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "connecte ton journal pour ajouter les e-mails et autres synchronisations du journal."
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ईमेल और दूसरे जर्नल सिंक जोड़ने के लिए अपने जर्नल से कनेक्ट करें।"
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "hubungkan jurnal Anda untuk menambahkan email dan sinkronisasi jurnal lainnya."
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "connetti il tuo diario per aggiungere email e altre sincronizzazioni del diario."
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "メールとそのほかのジャーナルの同期を追加するには、ジャーナルを接続してください。"
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이메일과 다른 저널 동기화를 추가하려면 내 저널을 연결하세요."
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ईमेल आणि जर्नलचे इतर सिंक जोडण्यासाठी तुमचे जर्नल कनेक्ट करा."
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "အီးမေးလ်နှင့် အခြား ဂျာနယ် ထပ်တူညှိမှုများ ထည့်ရန် သင့်ဂျာနယ်ကို ချိတ်ဆက်ပါ။"
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "conecte o seu diário para adicionar e-mail e outras sincronizações do diário."
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈమెయిల్, ఇతర జర్నల్ సింక్‌లను చేర్చడానికి మీ జర్నల్‌ను కనెక్ట్ చేయండి."
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เชื่อมต่อกับ journal ของคุณเพื่อเพิ่มอีเมลและการซิงก์อื่น ๆ ของ journal"
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "kết nối nhật ký để thêm email và các lượt đồng bộ khác."
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接你的 journal 即可添加电子邮件和其他 journal 同步。"
+            "value": "email, AI chats and imports from other apps need a journal."
           }
         }
       }

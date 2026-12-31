@@ -118,6 +118,8 @@ extension AppState {
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
         i.browsersOn = config.isBrowserIntakeEnabled
         i.browserState = deckBrowserState
+        i.browserEverSetUp = !browserHostSnapshot.value.profiles.all.isEmpty
+            || (sourceTotalsView.map { $0.browsersTotal > 0 || $0.browsersLast != nil } ?? true)
 #else
         i.browsersOn = false
 #endif
@@ -251,6 +253,11 @@ extension AppState {
         let inputs = deckInputs
         return deriveDeck(inputs, sources: visibleDeckSources(inputs))
     }
+
+    /// Nothing has been delivered to the connected journal yet, so status can't say it's caught up.
+    /// Notes and coding-agent sessions don't record a delivery; what status says instead is true of
+    /// them too.
+    var hasNoDeliveryYet: Bool { uploadCoordinator.lastJournalDeliveryOutcome == .noDeliveryYet }
 
     /// What each source has taken in on this install, or nil when the record can't be read.
     var sourceTotalsView: SourceTotals.View? {

@@ -280,6 +280,9 @@ struct DeckInputs: Equatable, Sendable {
 
     var browsersOn = true
     var browserState: DeckBrowserState = .running(connected: [])
+    /// Whether a browser has connected since launch, or ever sent a page. Intake listens from the
+    /// start, so the switch alone can't say a browser is set up.
+    var browserEverSetUp = true
 
     var obsidianState: DeckObsidianState = .off
     var obsidianVaultName: String?
@@ -643,6 +646,15 @@ private func deriveTerminalTile(_ i: DeckInputs) -> DeckTile {
 
 private func deriveBrowsersTile(_ i: DeckInputs) -> DeckTile {
     guard i.browsersOn else { return offTile(.browsers, i) }
+    if !i.browserEverSetUp {
+        // Waiting to be set up holds through a pause and while the app starts.
+        switch i.browserState {
+        case .running(let connected) where !connected.isEmpty: break
+        case .fault, .notPaired: break
+        case .running, .paused, .checking, .starting:
+            return DeckTile(source: .browsers, state: .readyToSetUp, subline: nil, reason: nil, action: nil, switchOn: true)
+        }
+    }
     switch i.browserState {
     case .fault(let line, let action):
         return DeckTile(source: .browsers, state: .needsAttention, subline: line, reason: line, action: action, switchOn: true)
@@ -1680,13 +1692,14 @@ func shellMenuRows(
     hasJournal: Bool,
     canOpenJournal: Bool,
     update: DurableUpdateStatus = .idle,
-    importHasFault: Bool = false
+    importHasFault: Bool = false,
+    noDeliveryYet: Bool = false
 ) -> [ShellMenuRow] {
     var rows: [ShellMenuRow] = tiles.filter { $0.state == .needsAttention }.map { .attention($0.source) }
     if importHasFault { rows.append(.importAttention) }
     let notice = ShellMenuUpdateNotice(update)
     if let notice { rows.append(.update(notice)) }
-    rows.append(.status(pausedLine ?? menuStatusLine(pill)))
+    rows.append(.status(pausedLine ?? menuStatusLine(pill, noDeliveryYet: noDeliveryYet)))
     if canPause { rows.append(.pause) } else if canResume { rows.append(.resume) }
     rows.append(.divider)
     rows.append(.openSettings)

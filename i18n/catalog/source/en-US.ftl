@@ -3032,7 +3032,7 @@ macos.addmore.local.folders = documents, notes, transcripts, and images in chose
 
 macos.addmore.journal.loading = loading journal sources…
 
-macos.addmore.journal.unpaired = connect your journal to add email and other journal syncs.
+macos.addmore.journal.unpaired = email, AI chats and imports from other apps need a journal.
 
 macos.addmore.journal.notready = finish connecting this mac under your journal to add journal syncs.
 

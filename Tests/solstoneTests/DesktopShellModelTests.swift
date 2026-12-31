@@ -261,6 +261,19 @@ struct DesktopShellModelTests {
         #expect(deriveDeckTile(.browsers, inputs).state == none.state)
     }
 
+    @Test func browsersWaitToBeSetUpUntilOneHasConnected() {
+        var inputs = DeckInputs()
+        inputs.browserEverSetUp = false
+        for waiting: DeckBrowserState in [.running(connected: []), .paused, .checking, .starting] {
+            inputs.browserState = waiting
+            #expect(deriveDeckTile(.browsers, inputs).state == .readyToSetUp)
+        }
+        inputs.browserState = .running(connected: ["Chrome"])
+        #expect(deriveDeckTile(.browsers, inputs).state == .on)
+        inputs.browsersOn = false
+        #expect(deriveDeckTile(.browsers, inputs).state == .off)
+    }
+
     @Test func runningTerminalIsNeverOff() {
         var inputs = DeckInputs()
         inputs.microphoneOn = false
@@ -506,6 +519,9 @@ struct DesktopShellModelTests {
     @Test func menuStatusLineAddsTheLeadOnlyWhenCaughtUp() {
         #expect(menuStatusLine(.connected) != JournalPill.connected.text)
         #expect(menuStatusLine(.connected).hasPrefix(JournalPill.connected.text))
+        // Nothing delivered to this journal yet: connected, never caught up.
+        #expect(menuStatusLine(.connected, noDeliveryYet: true) == JournalPill.connected.text)
+        #expect(menuStatusLine(.waiting(3), noDeliveryYet: true) == menuStatusLine(.waiting(3)))
         #expect(menuStatusLine(.offline(waiting: 12)) == JournalPill.offline(waiting: 12).text)
     }
 

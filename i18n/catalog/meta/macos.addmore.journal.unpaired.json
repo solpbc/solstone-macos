@@ -1,6 +1,6 @@
 {
-  "description": "connect your journal to add email and other journal syncs.",
-  "context": "Fallback note in Section 2 of + add more when this mac is not yet paired with a journal.",
+  "description": "email, AI chats and imports from other apps need a journal.",
+  "context": "Note in + add more when this mac is not yet paired with a journal, also shown when a search finds nothing there. AI chats are conversations with assistants such as ChatGPT.",
   "surfaces": [
     "native-app"
   ],
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "71a7e9a69ade5eb94bbdec6fbc922d64d78435c63ccf33f847e5c7e654eaea5c",
+  "source_revision": "8033ec9a124e81c72582da3234f0ab9881b14172a5833d09492ffd9fd28680c6",
   "risk": "routine",
   "auto_merge": true
 }

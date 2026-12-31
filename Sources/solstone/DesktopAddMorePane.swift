@@ -45,7 +45,11 @@ struct DesktopAddMorePane: View {
 
             searchField
 
-            if filtered.isSearching && filtered.isEmpty {
+            if filtered.isSearching && filtered.isEmpty && catalogState == .unpaired {
+                // Email and other apps come from the journal's catalog, so without a journal a search
+                // can't say they don't exist.
+                journalSyncsSection(syncs: [], catalogState: catalogState, canOpenJournal: canOpenJournal, isSearching: false)
+            } else if filtered.isSearching && filtered.isEmpty {
                 emptySearchCard(canOpenJournal: canOpenJournal, isUnsupported: catalogState == .unsupported)
             } else {
                 if !filtered.local.isEmpty {

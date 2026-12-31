@@ -295,6 +295,9 @@ extension SettingsView {
                 Text(MacStrings.number(lead.count)).font(DeckStyle.name(34))
             }
             switch pill {
+            case .connected where appState.hasNoDeliveryYet:
+                DeckStyle.title(pill.text, 26)
+                Text(MacStrings.macos_desktopstatuspane_nothingwaitingtosync()).foregroundStyle(.secondary)
             case .connected:
                 DeckStyle.title(MacStrings.macos_desktopstatuspane_allcaughtup(), 26)
                 Text(MacStrings.macos_desktopstatuspane_everythingisinyour()).foregroundStyle(.secondary)

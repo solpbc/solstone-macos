@@ -42,7 +42,8 @@ struct ShellMenuContent: View {
             hasJournal: appState.deckHasJournal,
             canOpenJournal: appState.canOpenJournal,
             update: updateController.durableUpdateStatus,
-            importHasFault: appState.importHasFault
+            importHasFault: appState.importHasFault,
+            noDeliveryYet: appState.hasNoDeliveryYet
         )
     }
 
@@ -119,8 +120,9 @@ struct ShellMenuContent: View {
 }
 
 /// The menu's status line for a pill: caught up gets its lead beside the pill's word.
-func menuStatusLine(_ pill: JournalPill) -> String {
+func menuStatusLine(_ pill: JournalPill, noDeliveryYet: Bool = false) -> String {
     switch pill {
+    case .connected where noDeliveryYet: return pill.text
     case .connected: return MacStrings.macos_desktopglance_connectedallcaughtup()
     case .waiting, .readyToReview: return MacStrings.macos_desktopglance_connected("\(pill.text)")
     case .syncing(0): return MacStrings.macos_app_syncingtoyourjournal2()

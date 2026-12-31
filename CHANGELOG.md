@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - on macos 27.2 and earlier, opening the solstone app for the first time could bring up a macos dialog asking to control your mac before you'd chosen anything. now macos asks only when you turn on something that needs it.
 - when an update was ready and the solstone app happened to be checking for a newer one, your first click to restart and install could do nothing. now one click installs it.
 - clicking a source in the status list did nothing. now it opens that source's page. thanks @dvanduzer.
+- right after you connected a journal, status said "all caught up" and "everything is in your journal" before anything had gone in. now it says you're connected, with nothing waiting to sync.
+- browsers looked turned on before you'd set one up. now the browsers source says "ready to set up" until a browser connects.
+- searching "add more" for email or AI chats without a journal said "no matching sources". now it says those need a journal, and you can create or connect one from there.
 
 ## [2.0.113] - 2026-12-30
 
