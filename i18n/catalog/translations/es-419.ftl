@@ -984,7 +984,7 @@ macos.desktopshellmodel.updateready = actualización lista · se instala al cerr
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = mientras esto está activado, la app de solstone recibe el sonido de tus micrófonos y el sonido que reproduce tu mac, y todo va a tu diario.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = mientras esto está activado, la app de solstone recibe lo que hay en tu pantalla y qué apps y ventanas usas, y todo va a tu diario.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = mientras esto está activado, la app de solstone recibe lo que hay en tu pantalla y las apps y ventanas que usas, y todo va a tu diario.
 
 macos.desktopshellmodel.withcomputersound = con el sonido de la computadora
 
@@ -4288,7 +4288,7 @@ macos.desktopsource.leftoutappliestocomputersound = las apps que dejas fuera en 
 
 macos.local.createmenu = crear tu diario…
 
-macos.local.home = dale un hogar a tus recuerdos
+macos.local.home = dales un hogar a tus recuerdos
 
 macos.local.homeconnected = tu diario está conectado
 

@@ -2315,4 +2315,4 @@ macos.uicopy.microphoneandcomputersound = microfone e som do computador
 
 macos.uicopy.screenandcomputersound = tela e som do computador
 
-macos.uicopy.sourceunavailableformat = { $unavailable } indisponível. { $running } em execução.
+macos.uicopy.sourceunavailableformat = indisponível: { $unavailable }. em execução: { $running }.

@@ -2441,7 +2441,7 @@ macos.ui.couldntopenyour = dein Journal ließ sich im Browser nicht öffnen. ver
 
 macos.ui.devicecontrolanddata = Gerätesteuerung und Datenzugriff
 
-macos.ui.systemappprotectionoverride = Umgehen von Schutzfunktionen für System und Apps
+macos.ui.systemappprotectionoverride = "Umgehen von Schutzfunktionen für System und Apps"
 
 macos.ui.diagnostics = Diagnose
 
@@ -4096,7 +4096,7 @@ macos.companion.mic.title = schalte solstone unter "Mikrofon" ein
 
 macos.companion.photos.allowed.title = Fotozugriff ist erlaubt
 
-macos.companion.photos.title = erlaube solstone unter "Fotos" den Vollzugriff
+macos.companion.photos.title = wähle unter "Fotos" für solstone "Voller Zugriff"
 
 macos.companion.reopensolstone = solstone neu öffnen
 

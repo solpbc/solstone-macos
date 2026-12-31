@@ -1989,7 +1989,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e736f756e6466726f6d796f</key>
 	<string>mentre questo è attivo, l'app di solstone prende il suono dai tuoi microfoni e il suono che il tuo mac riproduce, e tutto va nel tuo diario.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e77686174736f6e796f7572</key>
-	<string>mentre questo è attivo, l'app di solstone prende ciò che c'è sul tuo schermo e quali app e finestre stai usando, e tutto va nel tuo diario.</string>
+	<string>mentre questo è attivo, l'app di solstone prende ciò che c'è sul tuo schermo e le app e le finestre che stai usando, e tutto va nel tuo diario.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e776974686163746976697479</key>
 	<string>con attività</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64</key>
@@ -3462,7 +3462,7 @@ per i comandi del diario, scegli "apri il terminale di amministrazione" nel menu
 	<key>m6d61636f732e7569636f70792e736f6c73746f6e6563616e747265616470616765616464726573736573696e72696768746e6f77736f73746179</key>
 	<string>solstone non può leggere gli indirizzi delle pagine in ⁨%1$@⁩ in questo momento, così ⁨%2$@⁩ resta fuori da ciò che prende dal tuo schermo finché non può farlo.</string>
 	<key>m6d61636f732e7569636f70792e736f75726365756e617661696c61626c65666f726d6174</key>
-	<string>⁨%1$@⁩ non disponibile. ⁨%2$@⁩ in esecuzione.</string>
+	<string>fonti non disponibili: ⁨%1$@⁩. in esecuzione: ⁨%2$@⁩.</string>
 	<key>m6d61636f732e7569636f70792e746869736a6f75726e616c6c696e6b69736e7476616c6964</key>
 	<string>questo link del diario non è valido.</string>
 	<key>m6d61636f732e7569636f70792e746f636865636b736f6c73746f6e657265616473746865616464726573736f6674686570616765656163687361</key>

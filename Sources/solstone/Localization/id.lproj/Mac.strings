@@ -3050,9 +3050,9 @@ kode sumber: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
 	<string>kenangan Anda hanya dikirim ke jurnal yang Anda konfigurasikan. tidak ada yang lain, tidak ke tempat lain.</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
-	<string>aktivitas layar tetap berjalan saat Anda menjeda, dan saat layar nonaktif.</string>
+	<string>aktivitas layar tetap berjalan saat Anda menjeda, dan saat sumber layar nonaktif.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616464736170706e616d657377696e646f777469746c6573616e646163746976656f7269646c6574696d65746f</key>
-	<string>aplikasi menambahkan nama aplikasi, judul jendela, serta waktu aktif atau tanpa aktivitas ke jurnal Anda, dan alamat browser jika Anda mengizinkan ⁨%1$@⁩. dimulai dan dijeda bersama layar.</string>
+	<string>aplikasi menambahkan nama aplikasi, judul jendela, serta waktu aktif atau tanpa aktivitas ke jurnal Anda, dan alamat browser jika Anda mengizinkan ⁨%1$@⁩. opsi ini dimulai dan dijeda bersama layar.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616c6c6f77666f726163746976697479</key>
 	<string>izinkan ⁨%1$@⁩ untuk aktivitas layar</string>
 	<key>m6d61636f732e73657474696e6773766965772e6170706e616d65</key>

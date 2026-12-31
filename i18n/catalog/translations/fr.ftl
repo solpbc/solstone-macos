@@ -408,7 +408,7 @@ macos.copy.settingspermissionsmicdenied = l’accès au microphone est désactiv
 
 macos.copy.settingspermissionsmicrestricted = micro restreint par ce mac.
 
-macos.copy.settingspermissionsmicrophonebreadcrumb = Réglages Système › Confidentialité et sécurité › Microphone
+macos.copy.settingspermissionsmicrophonebreadcrumb = Réglages Système › Confidentialité et sécurité › Micro
 
 macos.copy.settingspermissionsopensystemsettings = ouvrir Réglages Système →
 
@@ -4231,7 +4231,7 @@ macos.companion.continue.detail = reviens dans solstone pour continuer.
 
 macos.companion.copyapppath = copier le chemin de l’app
 
-macos.companion.copyapppath.hint = dans la fenêtre où tu choisis l'app, appuie sur ⇧⌘G et colle.
+macos.companion.copyapppath.hint = dans la fenêtre où tu choisis l’app, appuie sur ⇧⌘G et colle.
 
 macos.companion.dragchip.a11y = fais glisser solstone dans la liste ci-dessus
 
@@ -4241,7 +4241,7 @@ macos.companion.files.title = active les dossiers que tu veux sous solstone
 
 macos.companion.mic.allowed.title = le microphone est autorisé
 
-macos.companion.mic.title = active solstone sous Microphone
+macos.companion.mic.title = active solstone sous Micro
 
 macos.companion.photos.allowed.title = l’accès aux photos est autorisé
 

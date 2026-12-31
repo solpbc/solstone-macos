@@ -756,7 +756,7 @@ macos.desktopshellmodel.updateready = atualização pronta · instala quando voc
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = enquanto isto está ativado, o app solstone recebe o som dos seus microfones e o som que o seu mac reproduz, e tudo isso entra no seu diário.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = enquanto isto está ativado, o app solstone recebe o que está na sua tela e quais apps e janelas você está usando, e tudo isso entra no seu diário.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = enquanto isto está ativado, o app solstone recebe o que está na sua tela e os apps e janelas que você está usando, e tudo isso entra no seu diário.
 
 macos.desktopshellmodel.withcomputersound = com som do computador
 
@@ -2292,7 +2292,7 @@ macos.companion.accessibility.drag.title = arraste o solstone para a lista acima
 
 macos.companion.accessibility.legacy.allowed.title = o acesso a { $list } está permitido
 
-macos.companion.automation.title = ative Notas no solstone
+macos.companion.automation.title = ative Notas abaixo do solstone
 
 macos.companion.back = voltar para o solstone
 
@@ -2310,7 +2310,7 @@ macos.companion.dragchip.a11y = arraste o solstone para a lista acima
 
 macos.companion.dragchip.hint = arraste para cima
 
-macos.companion.files.title = ative as pastas que você quer no solstone
+macos.companion.files.title = ative as pastas que você quer abaixo do solstone
 
 macos.companion.mic.allowed.title = o acesso ao microfone está permitido
 

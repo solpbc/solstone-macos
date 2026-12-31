@@ -1353,7 +1353,7 @@ macos.desktopshellmodel.updateready = การอัปเดตพร้อม
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = เมื่อเปิดไว้ แอป solstone จะรับเสียงจากไมโครโฟนของคุณและเสียงที่ mac เล่น แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = เมื่อเปิดไว้ แอป solstone จะรับภาพบนหน้าจอและข้อมูลว่าใช้แอปกับหน้าต่างใด แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = เมื่อเปิดไว้ แอป solstone จะรับสิ่งที่อยู่บนหน้าจอและข้อมูลว่าใช้แอปกับหน้าต่างใด แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
 
 macos.desktopshellmodel.withcomputersound = พร้อมเสียงจากคอมพิวเตอร์
 
@@ -2145,7 +2145,7 @@ macos.settings.yourmemoriesaresentonlytoyour = ความทรงจำขอ
 
 macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = กิจกรรมบนเดสก์ท็อปจะทำงานต่อเมื่อคุณพัก และเมื่อปิดหน้าจอ
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = เพิ่มชื่อแอป ชื่อหน้าต่าง และเวลาที่ใช้งานหรือไม่ได้ใช้งานใน journal ของคุณ รวมถึงที่อยู่เบราว์เซอร์ หากคุณอนุญาต{ $slot0 }{ $value0 } การทำงานจะเริ่มและพักพร้อมหน้าจอ
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = เพิ่มชื่อแอป ชื่อหน้าต่าง และเวลาที่ใช้งานหรือไม่ได้ใช้งานลงใน journal ของคุณ รวมถึงที่อยู่เบราว์เซอร์ หากคุณอนุญาต{ $slot0 }{ $value0 } การทำงานจะเริ่มและพักพร้อมหน้าจอ
 
 macos.settingsview.allowforactivity = อนุญาต{ $slot0 }{ $value0 }{ $slot1 }สำหรับกิจกรรมบนหน้าจอ
 
@@ -3893,7 +3893,7 @@ macos.companion.accessibility.drag.title = ลาก solstone ขึ้นไป
 
 macos.companion.accessibility.legacy.allowed.title = อนุญาต { $list } แล้ว
 
-macos.companion.automation.title = เปิด "โน้ต" ใต้ solstone
+macos.companion.automation.title = เปิดสวิตช์ "โน้ต" ใต้ solstone
 
 macos.companion.back = กลับไปที่ solstone
 
@@ -3911,7 +3911,7 @@ macos.companion.dragchip.a11y = ลาก solstone ขึ้นไปวาง�
 
 macos.companion.dragchip.hint = ลากขึ้น
 
-macos.companion.files.title = เปิดโฟลเดอร์ที่ต้องการใต้ solstone
+macos.companion.files.title = เปิดสวิตช์ของโฟลเดอร์ที่ต้องการใต้ solstone
 
 macos.companion.mic.allowed.title = อนุญาตไมโครโฟนแล้ว
 
@@ -3949,7 +3949,7 @@ macos.companion.systemaudio.picker.title = เปิด solstone ในราย
 
 macos.copy.settingspermissionsenablesystemaudio = เปิดเสียงจากคอมพิวเตอร์
 
-macos.copy.settingspermissionssystemaudiodenied = ปิดเสียงจากคอมพิวเตอร์อยู่ในการตั้งค่าระบบ ให้อนุญาต solstone ใต้ "การบันทึกเสียงระบบเท่านั้น"
+macos.copy.settingspermissionssystemaudiodenied = เสียงจากคอมพิวเตอร์ปิดอยู่ในการตั้งค่าระบบ ให้อนุญาต solstone ใต้ "การบันทึกเสียงระบบเท่านั้น"
 
 macos.copy.settingspermissionssystemaudioexplainer = ให้สิทธิ์เพื่อให้เสียงที่ mac เล่นเข้าสู่ journal ของคุณได้
 
@@ -3985,7 +3985,7 @@ macos.local.homewaiting = { $count ->
        *[other] ความทรงจำ { $count } รายการกำลังรอ journal ของคุณ
     }
 
-macos.local.homewaitingline = เมื่อเชื่อมต่อกับ journal ของคุณแล้ว ข้อมูลที่รออยู่จะเข้าสู่ journal และ journal ที่คุณสร้างที่นี่จะอยู่บน mac เครื่องนี้
+macos.local.homewaitingline = เมื่อเชื่อมต่อกับ journal ของคุณแล้ว ข้อมูลที่รออยู่จะเข้าสู่ journal ส่วน journal ที่คุณสร้างที่นี่จะอยู่บน mac เครื่องนี้
 
 macos.uicopy.microphoneandcomputersound = ไมโครโฟนและเสียงจากคอมพิวเตอร์
 

@@ -323,7 +323,7 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e70686f746f732e616c6c6f7765642e7469746c65</key>
 	<string>Fotozugriff ist erlaubt</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e70686f746f732e7469746c65</key>
-	<string>erlaube solstone unter "Fotos" den Vollzugriff</string>
+	<string>wähle unter "Fotos" für solstone "Voller Zugriff"</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e72656f70656e736f6c73746f6e65</key>
 	<string>solstone neu öffnen</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e72657475726e746f736f6c73746f6e65</key>
@@ -3344,7 +3344,7 @@ für Befehle des Journals wähle "Admin-Terminal öffnen" im Menü der Journal-A
 	<key>m6d61636f732e75692e7374617274696e67</key>
 	<string>wird gestartet…</string>
 	<key>m6d61636f732e75692e73797374656d61707070726f74656374696f6e6f76657272696465</key>
-	<string>Umgehen von Schutzfunktionen für System und Apps</string>
+	<string>"Umgehen von Schutzfunktionen für System und Apps"</string>
 	<key>m6d61636f732e75692e74616b6573696e796f7572746d7578</key>
 	<string>nimmt deine tmux-Sitzungen entgegen, und all das geht in dein Journal. braucht tmux auf diesem Mac und funktioniert in jeder Terminalsitzung, auch wenn du per SSH auf diesen Mac kommst.</string>
 	<key>m6d61636f732e75692e7465726d696e616c</key>

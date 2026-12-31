@@ -1981,9 +1981,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ अभी जाना बाकी है</string>
+			<string>⁨%2$@⁩ अभी जानी बाकी है</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ अभी जाना बाकी है</string>
+			<string>⁨%2$@⁩ अभी जानी बाकी हैं</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6c6f63616c2e686f6d6577616974696e67</key>

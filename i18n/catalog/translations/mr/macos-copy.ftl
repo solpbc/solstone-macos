@@ -2212,7 +2212,7 @@ macos.companion.accessibility.browsers.title = { $browsers } साठी Always
 
 macos.companion.accessibility.drag.detail = solstone आधीच { $list } मध्ये असल्यास ते चालू करा, किंवा तिथे सोडा.
 
-macos.companion.accessibility.drag.title = solstone वरील सूचीमध्ये ड्रॅग करा
+macos.companion.accessibility.drag.title = वरील सूचीमध्ये solstone ड्रॅग करा
 
 macos.companion.accessibility.legacy.allowed.title = { $list } ला अनुमती दिली आहे
 
@@ -2230,7 +2230,7 @@ macos.companion.copyapppath = ॲप पाथ कॉपी करा
 
 macos.companion.copyapppath.hint = ॲप निवडण्याच्या विंडोमध्ये ⇧⌘G दाबा आणि पेस्ट करा.
 
-macos.companion.dragchip.a11y = solstone वरील सूचीमध्ये ड्रॅग करा
+macos.companion.dragchip.a11y = वरील सूचीमध्ये solstone ड्रॅग करा
 
 macos.companion.dragchip.hint = वर ड्रॅग करा
 
@@ -2254,7 +2254,7 @@ macos.companion.screen.allowed.title = स्क्रीन रेकॉर्�
 
 macos.companion.screen.drag.detail = solstone आधीच Screen & System Audio Recording मध्ये असल्यास ते चालू करा, किंवा तिथे सोडा.
 
-macos.companion.screen.drag.title = solstone वरील सूचीमध्ये ड्रॅग करा
+macos.companion.screen.drag.title = वरील सूचीमध्ये solstone ड्रॅग करा
 
 macos.companion.screen.picker.detail = solstone अजून सूचीमध्ये नसल्यास वरील + वापरा.
 
@@ -2264,7 +2264,7 @@ macos.companion.systemaudio.allowed.title = कॉम्प्युटरच्
 
 macos.companion.systemaudio.drag.detail = solstone आधीच System Audio Recording Only मध्ये असल्यास ते चालू करा, किंवा तिथे सोडा.
 
-macos.companion.systemaudio.drag.title = solstone खालच्या सूचीमध्ये ड्रॅग करा
+macos.companion.systemaudio.drag.title = खालच्या सूचीमध्ये solstone ड्रॅग करा
 
 macos.companion.systemaudio.picker.detail = solstone अजून सूचीमध्ये नसल्यास खालचा + वापरा.
 

@@ -2128,7 +2128,7 @@ macos.webtile.offline = hiện chưa kết nối được tới nhật ký của
 
 macos.companion.accessibility.add.detail = thêm trình duyệt của bạn và chọn Luôn luôn thay vì Hỏi trước.
 
-macos.companion.accessibility.add.title = nhấp +, chọn solstone, rồi chọn Chọn ứng dụng
+macos.companion.accessibility.add.title = nhấp +, chọn solstone, rồi chọn "Chọn ứng dụng"
 
 macos.companion.accessibility.allowed.title = đã cho phép truy cập trình duyệt
 
@@ -2220,7 +2220,7 @@ macos.local.homeconnected = nhật ký của bạn đã kết nối
 
 macos.local.homefilling = ký ức của bạn đang vào nhật ký
 
-macos.local.homeinvite = bật nguồn lúc nào cũng được. những gì đi vào sẽ chờ trên máy mac này cho đến khi bạn có nhật ký.
+macos.local.homeinvite = bật một nguồn lúc nào cũng được. những gì đi vào sẽ chờ trên máy mac này cho đến khi bạn có nhật ký.
 
 macos.local.homeleft = { $count ->
    *[other] còn { $count } mục chưa vào nhật ký

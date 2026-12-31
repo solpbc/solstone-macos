@@ -17129,7 +17129,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "nhấp +, chọn solstone, rồi chọn Chọn ứng dụng"
+            "value": "nhấp +, chọn solstone, rồi chọn \"Chọn ứng dụng\""
           }
         },
         "zh-Hans": {
@@ -17599,7 +17599,7 @@
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone वरील सूचीमध्ये ड्रॅग करा"
+            "value": "वरील सूचीमध्ये solstone ड्रॅग करा"
           }
         },
         "my": {
@@ -17811,7 +17811,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ative Notas no solstone"
+            "value": "ative Notas abaixo do solstone"
           }
         },
         "te": {
@@ -17823,7 +17823,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด \"โน้ต\" ใต้ solstone"
+            "value": "เปิดสวิตช์ \"โน้ต\" ใต้ solstone"
           }
         },
         "vi": {
@@ -17835,7 +17835,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 solstone 下打开“备忘录”"
+            "value": "在 solstone 下打开“备忘录”的开关"
           }
         }
       }
@@ -18363,7 +18363,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "dans la fenêtre où tu choisis l'app, appuie sur ⇧⌘G et colle."
+            "value": "dans la fenêtre où tu choisis l’app, appuie sur ⇧⌘G et colle."
           }
         },
         "hi": {
@@ -18499,7 +18499,7 @@
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone वरील सूचीमध्ये ड्रॅग करा"
+            "value": "वरील सूचीमध्ये solstone ड्रॅग करा"
           }
         },
         "my": {
@@ -18711,7 +18711,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ative as pastas que você quer no solstone"
+            "value": "ative as pastas que você quer abaixo do solstone"
           }
         },
         "te": {
@@ -18723,7 +18723,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิดโฟลเดอร์ที่ต้องการใต้ solstone"
+            "value": "เปิดสวิตช์ของโฟลเดอร์ที่ต้องการใต้ solstone"
           }
         },
         "vi": {
@@ -18735,7 +18735,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 solstone 下打开你需要的文件夹"
+            "value": "在 solstone 下为你想要的文件夹打开开关"
           }
         }
       }
@@ -18863,7 +18863,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "active solstone sous Microphone"
+            "value": "active solstone sous Micro"
           }
         },
         "hi": {
@@ -19045,7 +19045,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "erlaube solstone unter \"Fotos\" den Vollzugriff"
+            "value": "wähle unter \"Fotos\" für solstone \"Voller Zugriff\""
           }
         },
         "en-US": {
@@ -19699,7 +19699,7 @@
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone वरील सूचीमध्ये ड्रॅग करा"
+            "value": "वरील सूचीमध्ये solstone ड्रॅग करा"
           }
         },
         "my": {
@@ -20199,7 +20199,7 @@
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone खालच्या सूचीमध्ये ड्रॅग करा"
+            "value": "खालच्या सूचीमध्ये solstone ड्रॅग करा"
           }
         },
         "my": {
@@ -35731,7 +35731,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réglages Système › Confidentialité et sécurité › Microphone"
+            "value": "Réglages Système › Confidentialité et sécurité › Micro"
           }
         },
         "hi": {
@@ -36491,7 +36491,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ปิดเสียงจากคอมพิวเตอร์อยู่ในการตั้งค่าระบบ ให้อนุญาต solstone ใต้ \"การบันทึกเสียงระบบเท่านั้น\""
+            "value": "เสียงจากคอมพิวเตอร์ปิดอยู่ในการตั้งค่าระบบ ให้อนุญาต solstone ใต้ \"การบันทึกเสียงระบบเท่านั้น\""
           }
         },
         "vi": {
@@ -136555,7 +136555,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इसके चालू रहने पर solstone ऐप आपके माइक्रोफ़ोन की आवाज़ और आपके Mac पर चलने वाली आवाज़ लेता है, और वह सब आपके जर्नल में जाती है।"
+            "value": "इसके चालू रहने पर solstone ऐप आपके माइक्रोफ़ोन की आवाज़ और आपके Mac पर चलने वाली आवाज़ लेता है, और वह सब आपके जर्नल में जाता है।"
           }
         },
         "id": {
@@ -136643,7 +136643,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "mientras esto está activado, la app de solstone recibe lo que hay en tu pantalla y qué apps y ventanas usas, y todo va a tu diario."
+            "value": "mientras esto está activado, la app de solstone recibe lo que hay en tu pantalla y las apps y ventanas que usas, y todo va a tu diario."
           }
         },
         "fr": {
@@ -136667,7 +136667,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "mentre questo è attivo, l'app di solstone prende ciò che c'è sul tuo schermo e quali app e finestre stai usando, e tutto va nel tuo diario."
+            "value": "mentre questo è attivo, l'app di solstone prende ciò che c'è sul tuo schermo e le app e le finestre che stai usando, e tutto va nel tuo diario."
           }
         },
         "ja": {
@@ -136697,7 +136697,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "enquanto isto está ativado, o app solstone recebe o que está na sua tela e quais apps e janelas você está usando, e tudo isso entra no seu diário."
+            "value": "enquanto isto está ativado, o app solstone recebe o que está na sua tela e os apps e janelas que você está usando, e tudo isso entra no seu diário."
           }
         },
         "te": {
@@ -136709,7 +136709,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เมื่อเปิดไว้ แอป solstone จะรับภาพบนหน้าจอและข้อมูลว่าใช้แอปกับหน้าต่างใด แล้วทั้งหมดจะเข้าสู่ journal ของคุณ"
+            "value": "เมื่อเปิดไว้ แอป solstone จะรับสิ่งที่อยู่บนหน้าจอและข้อมูลว่าใช้แอปกับหน้าต่างใด แล้วทั้งหมดจะเข้าสู่ journal ของคุณ"
           }
         },
         "vi": {
@@ -136721,7 +136721,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此项开启时，solstone 应用收下你屏幕上的内容，以及你正在使用哪些应用和窗口，全部进入你的 journal。"
+            "value": "此项开启时，solstone 应用收下你屏幕上的内容，以及你正在使用的应用和窗口信息，全部进入你的 journal。"
           }
         }
       }
@@ -137755,7 +137755,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके Mac पर चलने वाली आवाज़ लेता है, जिसमें कॉल और मीडिया भी शामिल हैं, और वह सब आपके जर्नल में जाती है।"
+            "value": "आपके Mac पर चलने वाली आवाज़ लेता है, जिसमें कॉल और मीडिया भी शामिल हैं, और वह सब आपके जर्नल में जाता है।"
           }
         },
         "id": {
@@ -176701,7 +176701,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "dale un hogar a tus recuerdos"
+            "value": "dales un hogar a tus recuerdos"
           }
         },
         "fr": {
@@ -177073,7 +177073,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "bật nguồn lúc nào cũng được. những gì đi vào sẽ chờ trên máy mac này cho đến khi bạn có nhật ký."
+            "value": "bật một nguồn lúc nào cũng được. những gì đi vào sẽ chờ trên máy mac này cho đến khi bạn có nhật ký."
           }
         },
         "zh-Hans": {
@@ -177224,13 +177224,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ अभी जाना बाकी है"
+                      "value": "⁨%2$@⁩ अभी जानी बाकी है"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ अभी जाना बाकी है"
+                      "value": "⁨%2$@⁩ अभी जानी बाकी हैं"
                     }
                   }
                 }
@@ -178035,7 +178035,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เมื่อเชื่อมต่อกับ journal ของคุณแล้ว ข้อมูลที่รออยู่จะเข้าสู่ journal และ journal ที่คุณสร้างที่นี่จะอยู่บน mac เครื่องนี้"
+            "value": "เมื่อเชื่อมต่อกับ journal ของคุณแล้ว ข้อมูลที่รออยู่จะเข้าสู่ journal ส่วน journal ที่คุณสร้างที่นี่จะอยู่บน mac เครื่องนี้"
           }
         },
         "vi": {
@@ -213565,7 +213565,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "aktivitas layar tetap berjalan saat Anda menjeda, dan saat layar nonaktif."
+            "value": "aktivitas layar tetap berjalan saat Anda menjeda, dan saat sumber layar nonaktif."
           }
         },
         "it": {
@@ -213625,7 +213625,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你暂停时，以及屏幕关闭时，屏幕活动仍会继续。"
+            "value": "你暂停时，以及屏幕来源关闭时，屏幕活动仍会继续。"
           }
         }
       }
@@ -213665,7 +213665,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "aplikasi menambahkan nama aplikasi, judul jendela, serta waktu aktif atau tanpa aktivitas ke jurnal Anda, dan alamat browser jika Anda mengizinkan ⁨%1$@⁩. dimulai dan dijeda bersama layar."
+            "value": "aplikasi menambahkan nama aplikasi, judul jendela, serta waktu aktif atau tanpa aktivitas ke jurnal Anda, dan alamat browser jika Anda mengizinkan ⁨%1$@⁩. opsi ini dimulai dan dijeda bersama layar."
           }
         },
         "it": {
@@ -213689,7 +213689,7 @@
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "तुमच्या जर्नलमध्ये ॲप्सची नावे, विंडोची शीर्षके आणि वापरलेली किंवा वापरात नसलेली वेळ जोडते, आणि तुम्ही ⁨%1$@⁩ ला अनुमती दिल्यास ब्राउझरचे पत्तेही जोडते. हे स्क्रीनसोबत सुरू होते आणि पॉज होते."
+            "value": "तुमच्या जर्नलमध्ये ॲप्सची नावे, विंडोची शीर्षके आणि वापरलेला किंवा वापरात नसलेला वेळ जोडते, आणि तुम्ही ⁨%1$@⁩ ला अनुमती दिल्यास ब्राउझरचे पत्तेही जोडते. हे स्क्रीनसोबत सुरू होते आणि पॉज होते."
           }
         },
         "my": {
@@ -213713,7 +213713,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เพิ่มชื่อแอป ชื่อหน้าต่าง และเวลาที่ใช้งานหรือไม่ได้ใช้งานใน journal ของคุณ รวมถึงที่อยู่เบราว์เซอร์ หากคุณอนุญาต ⁨%1$@⁩ การทำงานจะเริ่มและพักพร้อมหน้าจอ"
+            "value": "เพิ่มชื่อแอป ชื่อหน้าต่าง และเวลาที่ใช้งานหรือไม่ได้ใช้งานลงใน journal ของคุณ รวมถึงที่อยู่เบราว์เซอร์ หากคุณอนุญาต ⁨%1$@⁩ การทำงานจะเริ่มและพักพร้อมหน้าจอ"
           }
         },
         "vi": {
@@ -213725,7 +213725,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "把应用名称、窗口标题和活跃或空闲时间添加到你的 journal，并在你允许 ⁨%1$@⁩时添加浏览器地址。它随屏幕一起启动和暂停。"
+            "value": "把应用名称、窗口标题和活跃或空闲时间添加到你的 journal，并在你允许“⁨%1$@⁩”时添加浏览器地址。它随屏幕来源一起启动和暂停。"
           }
         }
       }
@@ -235079,7 +235079,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Umgehen von Schutzfunktionen für System und Apps"
+            "value": "\"Umgehen von Schutzfunktionen für System und Apps\""
           }
         },
         "en-US": {
@@ -241871,7 +241871,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ उपलब्ध नहीं। ⁨%2$@⁩ चल रहा है।"
+            "value": "⁨%1$@⁩ उपलब्ध नहीं। चालू: ⁨%2$@⁩।"
           }
         },
         "id": {
@@ -241883,7 +241883,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ non disponibile. ⁨%2$@⁩ in esecuzione."
+            "value": "fonti non disponibili: ⁨%1$@⁩. in esecuzione: ⁨%2$@⁩."
           }
         },
         "ja": {
@@ -241901,7 +241901,7 @@
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ उपलब्ध नाही. ⁨%2$@⁩ सुरू आहे."
+            "value": "उपलब्ध नाही: ⁨%1$@⁩. सुरू: ⁨%2$@⁩."
           }
         },
         "my": {
@@ -241913,7 +241913,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ indisponível. ⁨%2$@⁩ em execução."
+            "value": "indisponível: ⁨%1$@⁩. em execução: ⁨%2$@⁩."
           }
         },
         "te": {

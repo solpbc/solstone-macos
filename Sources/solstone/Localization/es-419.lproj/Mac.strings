@@ -1989,7 +1989,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e736f756e6466726f6d796f</key>
 	<string>mientras esto está activado, la app de solstone recibe el sonido de tus micrófonos y el sonido que reproduce tu mac, y todo va a tu diario.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e77686174736f6e796f7572</key>
-	<string>mientras esto está activado, la app de solstone recibe lo que hay en tu pantalla y qué apps y ventanas usas, y todo va a tu diario.</string>
+	<string>mientras esto está activado, la app de solstone recibe lo que hay en tu pantalla y las apps y ventanas que usas, y todo va a tu diario.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e776974686163746976697479</key>
 	<string>con actividad</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64</key>
@@ -2469,7 +2469,7 @@
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
 	<string>abre el panel de tu diario en la computadora donde funciona o en cualquier dispositivo ya vinculado con tu diario.</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d65</key>
-	<string>dale un hogar a tus recuerdos</string>
+	<string>dales un hogar a tus recuerdos</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d65636f6e6e6563746564</key>
 	<string>tu diario está conectado</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d6566696c6c696e67</key>

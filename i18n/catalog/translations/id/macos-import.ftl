@@ -1831,9 +1831,9 @@ macos.screenshotcopy.screenshots.plural = { $count ->
     *[other] { $display } tangkapan layar
 }
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = aktivitas layar tetap berjalan saat Anda menjeda, dan saat layar nonaktif.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = aktivitas layar tetap berjalan saat Anda menjeda, dan saat sumber layar nonaktif.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = aplikasi menambahkan nama aplikasi, judul jendela, serta waktu aktif atau tanpa aktivitas ke jurnal Anda, dan alamat browser jika Anda mengizinkan{ $slot0 }{ $value0 }. dimulai dan dijeda bersama layar.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = aplikasi menambahkan nama aplikasi, judul jendela, serta waktu aktif atau tanpa aktivitas ke jurnal Anda, dan alamat browser jika Anda mengizinkan{ $slot0 }{ $value0 }. opsi ini dimulai dan dijeda bersama layar.
 
 macos.settingsview.allowforactivity = izinkan{ $slot0 }{ $value0 }{ $slot1 }untuk aktivitas layar
 

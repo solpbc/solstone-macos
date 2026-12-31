@@ -982,7 +982,7 @@ macos.desktopshellmodel.turnitonanytime = इसे किसी भी सम�
 
 macos.desktopshellmodel.updateready = अपडेट तैयार है · ऐप बंद करके फिर खोलने पर इंस्टॉल होगा
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = इसके चालू रहने पर solstone ऐप आपके माइक्रोफ़ोन की आवाज़ और आपके Mac पर चलने वाली आवाज़ लेता है, और वह सब आपके जर्नल में जाती है।
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = इसके चालू रहने पर solstone ऐप आपके माइक्रोफ़ोन की आवाज़ और आपके Mac पर चलने वाली आवाज़ लेता है, और वह सब आपके जर्नल में जाता है।
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = इसके चालू रहने पर solstone ऐप आपकी स्क्रीन पर दिख रही चीज़ें और इस्तेमाल हो रहे ऐप और विंडो की जानकारी लेता है। यह सब आपके जर्नल में जाता है।
 
@@ -4123,7 +4123,7 @@ macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = solstone ऐप
 
 macos.desktopshellmodel.withactivity = स्क्रीन गतिविधि के साथ
 
-macos.desktopsource.computersoundtakesin = आपके Mac पर चलने वाली आवाज़ लेता है, जिसमें कॉल और मीडिया भी शामिल हैं, और वह सब आपके जर्नल में जाती है।
+macos.desktopsource.computersoundtakesin = आपके Mac पर चलने वाली आवाज़ लेता है, जिसमें कॉल और मीडिया भी शामिल हैं, और वह सब आपके जर्नल में जाता है।
 
 macos.desktopsource.leftoutappliestocomputersound = स्क्रीन के नीचे आप जिन ऐप को शामिल नहीं करते, वे कंप्यूटर की आवाज़ में भी शामिल नहीं होते।
 
@@ -4138,8 +4138,8 @@ macos.local.homefilling = आपकी यादें जर्नल में
 macos.local.homeinvite = किसी भी समय कोई डेटा स्रोत चालू करें। जो कुछ आता है, वह इस mac पर तब तक प्रतीक्षा करता है जब तक आपका जर्नल न हो।
 
 macos.local.homeleft = { $count ->
-    [one] { $count } अभी जाना बाकी है
-   *[other] { $count } अभी जाना बाकी है
+    [one] { $count } अभी जानी बाकी है
+   *[other] { $count } अभी जानी बाकी हैं
 }
 
 macos.local.homewaiting = { $count ->
@@ -4153,4 +4153,4 @@ macos.uicopy.microphoneandcomputersound = माइक्रोफ़ोन औ�
 
 macos.uicopy.screenandcomputersound = स्क्रीन और कंप्यूटर की आवाज़
 
-macos.uicopy.sourceunavailableformat = { $unavailable } उपलब्ध नहीं। { $running } चल रहा है।
+macos.uicopy.sourceunavailableformat = { $unavailable } उपलब्ध नहीं। चालू: { $running }।

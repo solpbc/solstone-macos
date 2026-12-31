@@ -984,7 +984,7 @@ macos.desktopshellmodel.updateready = 更新已就绪 · 退出并重新打开�
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = 此项开启时，solstone 应用收下你的麦克风声音和你的 mac 播放的声音，全部进入你的 journal。
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = 此项开启时，solstone 应用收下你屏幕上的内容，以及你正在使用哪些应用和窗口，全部进入你的 journal。
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = 此项开启时，solstone 应用收下你屏幕上的内容，以及你正在使用的应用和窗口信息，全部进入你的 journal。
 
 macos.desktopshellmodel.withcomputersound = 带电脑声音
 
@@ -1470,9 +1470,9 @@ macos.settings.yourjournalisgettingitsownapp = 你的 journal 正在获得自己
 
 macos.settings.yourmemoriesaresentonlytoyour = 你的记忆只发送到你配置的 journal。没有别的，也不发往别处。
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = 你暂停时，以及屏幕关闭时，屏幕活动仍会继续。
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = 你暂停时，以及屏幕来源关闭时，屏幕活动仍会继续。
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = 把应用名称、窗口标题和活跃或空闲时间添加到你的 journal，并在你允许{ $slot0 }{ $value0 }时添加浏览器地址。它随屏幕一起启动和暂停。
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = 把应用名称、窗口标题和活跃或空闲时间添加到你的{ $slot0 }journal，并在你允许“{ $value0 }”时添加浏览器地址。它随屏幕来源一起启动和暂停。
 
 macos.settingsview.allowforactivity = 允许{ $slot0 }{ $value0 }{ $slot1 }用于屏幕活动
 
@@ -3893,7 +3893,7 @@ macos.companion.accessibility.drag.title = 将 solstone 拖到上方列表中
 
 macos.companion.accessibility.legacy.allowed.title = “{ $list }”已允许
 
-macos.companion.automation.title = 在 solstone 下打开“备忘录”
+macos.companion.automation.title = 在 solstone 下打开“备忘录”的开关
 
 macos.companion.back = 返回 solstone
 
@@ -3911,7 +3911,7 @@ macos.companion.dragchip.a11y = 将 solstone 拖到上方列表中
 
 macos.companion.dragchip.hint = 向上拖动
 
-macos.companion.files.title = 在 solstone 下打开你需要的文件夹
+macos.companion.files.title = 在 solstone 下为你想要的文件夹打开开关
 
 macos.companion.mic.allowed.title = 麦克风已允许
 

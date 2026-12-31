@@ -297,7 +297,7 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6c65676163792e616c6c6f7765642e7469746c65</key>
 	<string>o acesso a ⁨%1$@⁩ está permitido</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6175746f6d6174696f6e2e7469746c65</key>
-	<string>ative Notas no solstone</string>
+	<string>ative Notas abaixo do solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6261636b</key>
 	<string>voltar para o solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e62726f777365722e616c6c6f7765642e61313179</key>
@@ -315,7 +315,7 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e64726167636869702e68696e74</key>
 	<string>arraste para cima</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e66696c65732e7469746c65</key>
-	<string>ative as pastas que você quer no solstone</string>
+	<string>ative as pastas que você quer abaixo do solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6d69632e616c6c6f7765642e7469746c65</key>
 	<string>o acesso ao microfone está permitido</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6d69632e7469746c65</key>
@@ -1989,7 +1989,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e736f756e6466726f6d796f</key>
 	<string>enquanto isto está ativado, o app solstone recebe o som dos seus microfones e o som que o seu mac reproduz, e tudo isso entra no seu diário.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e77686174736f6e796f7572</key>
-	<string>enquanto isto está ativado, o app solstone recebe o que está na sua tela e quais apps e janelas você está usando, e tudo isso entra no seu diário.</string>
+	<string>enquanto isto está ativado, o app solstone recebe o que está na sua tela e os apps e janelas que você está usando, e tudo isso entra no seu diário.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e776974686163746976697479</key>
 	<string>com atividade na tela</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64</key>
@@ -3462,7 +3462,7 @@ para comandos do diário, escolha "abrir o terminal de administrador" no menu do
 	<key>m6d61636f732e7569636f70792e736f6c73746f6e6563616e747265616470616765616464726573736573696e72696768746e6f77736f73746179</key>
 	<string>o solstone não consegue ler endereços de página no ⁨%1$@⁩ agora, então o ⁨%2$@⁩ fica de fora do que ele recebe da sua tela até conseguir.</string>
 	<key>m6d61636f732e7569636f70792e736f75726365756e617661696c61626c65666f726d6174</key>
-	<string>⁨%1$@⁩ indisponível. ⁨%2$@⁩ em execução.</string>
+	<string>indisponível: ⁨%1$@⁩. em execução: ⁨%2$@⁩.</string>
 	<key>m6d61636f732e7569636f70792e746869736a6f75726e616c6c696e6b69736e7476616c6964</key>
 	<string>este link do diário não é válido.</string>
 	<key>m6d61636f732e7569636f70792e746f636865636b736f6c73746f6e657265616473746865616464726573736f6674686570616765656163687361</key>

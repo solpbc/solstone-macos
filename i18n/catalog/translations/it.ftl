@@ -1186,7 +1186,7 @@ macos.desktopshellmodel.updateready = aggiornamento pronto · si installa quando
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = mentre questo è attivo, l'app di solstone prende il suono dai tuoi microfoni e il suono che il tuo mac riproduce, e tutto va nel tuo diario.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = mentre questo è attivo, l'app di solstone prende ciò che c'è sul tuo schermo e quali app e finestre stai usando, e tutto va nel tuo diario.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = mentre questo è attivo, l'app di solstone prende ciò che c'è sul tuo schermo e le app e le finestre che stai usando, e tutto va nel tuo diario.
 
 macos.desktopshellmodel.withcomputersound = con audio del computer
 
@@ -4323,4 +4323,4 @@ macos.uicopy.microphoneandcomputersound = microfono e audio del computer
 
 macos.uicopy.screenandcomputersound = schermo e audio del computer
 
-macos.uicopy.sourceunavailableformat = { $unavailable } non disponibile. { $running } in esecuzione.
+macos.uicopy.sourceunavailableformat = fonti non disponibili: { $unavailable }. in esecuzione: { $running }.

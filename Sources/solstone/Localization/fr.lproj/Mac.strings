@@ -309,7 +309,7 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e636f707961707070617468</key>
 	<string>copier le chemin de l’app</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e636f7079617070706174682e68696e74</key>
-	<string>dans la fenêtre où tu choisis l'app, appuie sur ⇧⌘G et colle.</string>
+	<string>dans la fenêtre où tu choisis l’app, appuie sur ⇧⌘G et colle.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e64726167636869702e61313179</key>
 	<string>fais glisser solstone dans la liste ci-dessus</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e64726167636869702e68696e74</key>
@@ -319,7 +319,7 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e6d69632e616c6c6f7765642e7469746c65</key>
 	<string>le microphone est autorisé</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6d69632e7469746c65</key>
-	<string>active solstone sous Microphone</string>
+	<string>active solstone sous Micro</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e70686f746f732e616c6c6f7765642e7469746c65</key>
 	<string>l’accès aux photos est autorisé</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e70686f746f732e7469746c65</key>
@@ -639,7 +639,7 @@
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736d696372657374726963746564</key>
 	<string>micro restreint par ce mac.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736d6963726f70686f6e6562726561646372756d62</key>
-	<string>Réglages Système › Confidentialité et sécurité › Microphone</string>
+	<string>Réglages Système › Confidentialité et sécurité › Micro</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736f70656e73797374656d73657474696e6773</key>
 	<string>ouvrir Réglages Système →</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e6578706c61696e6572</key>
