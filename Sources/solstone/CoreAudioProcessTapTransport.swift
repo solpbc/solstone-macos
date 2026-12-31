@@ -66,7 +66,8 @@ public struct SystemAudioExclusionPolicy: Equatable, Sendable {
     /// and always includes solstone's own bundle identifier so solstone never feeds back its own audio.
     public static func from(
         excludedApps: [AppEntry],
-        ownBundleID: String? = Bundle.main.bundleIdentifier
+        ownBundleID: String? = Bundle.main.bundleIdentifier,
+        localCallAppNames: Set<String>? = nil
     ) -> SystemAudioExclusionPolicy {
         var bundleIDs: Set<String> = []
         var names: Set<String> = []
@@ -88,8 +89,10 @@ public struct SystemAudioExclusionPolicy: Equatable, Sendable {
         }
         // FaceTime and Phone play call sound through a system service that no app is responsible for.
         // They share it, so leaving out either one leaves out the call sound of both.
+        // An app the owner added carries only the name this Mac shows for it, which may be translated.
+        let localNames = (localCallAppNames ?? installedCallAppNames()).map { $0.lowercased() }
         if bundleIDs.contains(where: { callAppBundleIDs.contains($0.lowercased()) })
-            || !names.isDisjoint(with: callAppNames) {
+            || !names.isDisjoint(with: callAppNames.union(localNames)) {
             bundleIDs.insert(callAudioServiceBundleID)
         }
         return SystemAudioExclusionPolicy(excludedBundleIDs: bundleIDs, excludedAppNames: names)
@@ -98,6 +101,15 @@ public struct SystemAudioExclusionPolicy: Equatable, Sendable {
     private static let callAppBundleIDs: Set<String> = ["com.apple.facetime", "com.apple.mobilephone"]
     private static let callAppNames: Set<String> = ["facetime", "phone"]
     private static let callAudioServiceBundleID = "com.apple.avconferenced"
+
+    /// The names this Mac shows for FaceTime and Phone, in the owner's language.
+    private static func installedCallAppNames() -> Set<String> {
+        Set(["com.apple.FaceTime", "com.apple.mobilephone"].compactMap { bundleID in
+            guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) else { return nil }
+            let name = FileManager.default.displayName(atPath: url.path)
+            return name.hasSuffix(".app") ? String(name.dropLast(4)) : name
+        })
+    }
 }
 
 /// Pure helpers for RT IOProc timestamp safety and multi-buffer `AudioBufferList` slicing
