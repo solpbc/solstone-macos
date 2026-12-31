@@ -2155,7 +2155,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "email, AI chats and imports from other apps need a journal."
+            "value": "이메일, AI 채팅, 다른 앱에서 가져오기에는 저널이 필요합니다."
           }
         },
         "mr": {
@@ -2255,7 +2255,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "sound from your microphones and computer sound"
+            "value": "마이크로 들어오는 소리와 컴퓨터 소리"
           }
         },
         "mr": {
@@ -2955,7 +2955,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's on your screen and activity"
+            "value": "화면에 있는 것과 활동"
           }
         },
         "mr": {
@@ -16993,7 +16993,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "add your browsers and choose Always instead of Ask First."
+            "value": "브라우저를 추가하고 \"먼저 물어보기\" 대신 \"항상\"을 선택하세요."
           }
         },
         "mr": {
@@ -17093,7 +17093,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "click +, choose solstone, then Choose Apps"
+            "value": "+ 버튼을 클릭하고 solstone을 선택한 다음 \"앱 선택\"을 클릭하세요"
           }
         },
         "mr": {
@@ -17193,7 +17193,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser access is allowed"
+            "value": "브라우저 접근이 허용되었습니다"
           }
         },
         "mr": {
@@ -17293,7 +17293,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "click ⓘ beside solstone, add any missing browsers, and choose Always instead of Ask First."
+            "value": "solstone 옆의 ⓘ 버튼을 클릭하고, 빠진 브라우저가 있으면 추가한 다음 \"먼저 물어보기\" 대신 \"항상\"을 선택하세요."
           }
         },
         "mr": {
@@ -17393,7 +17393,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "set ⁨%1$@⁩ to Always"
+            "value": "⁨%1$@⁩ 앱을 \"항상\"으로 설정하세요"
           }
         },
         "mr": {
@@ -17493,7 +17493,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "switch on solstone if it's already in ⁨%1$@⁩, or drop it there."
+            "value": "solstone이 이미 ⁨%1$@⁩ 목록에 있으면 켜고, 없으면 그 목록에 끌어다 놓으세요."
           }
         },
         "mr": {
@@ -17593,7 +17593,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "drag solstone into the list above"
+            "value": "solstone을 위의 목록으로 끌어다 놓으세요"
           }
         },
         "mr": {
@@ -17693,7 +17693,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ is allowed"
+            "value": "⁨%1$@⁩ 권한이 허용되었습니다"
           }
         },
         "mr": {
@@ -17793,7 +17793,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on Notes under solstone"
+            "value": "solstone 아래에서 \"메모\"를 켜세요"
           }
         },
         "mr": {
@@ -17893,7 +17893,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "back to solstone"
+            "value": "solstone으로 돌아가기"
           }
         },
         "mr": {
@@ -17993,7 +17993,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, allowed"
+            "value": "⁨%1$@⁩, 허용됨"
           }
         },
         "mr": {
@@ -18093,7 +18093,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, not allowed yet"
+            "value": "⁨%1$@⁩, 아직 허용되지 않음"
           }
         },
         "mr": {
@@ -18193,7 +18193,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "return to solstone to continue."
+            "value": "계속하려면 solstone으로 돌아가세요."
           }
         },
         "mr": {
@@ -18293,7 +18293,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy app path"
+            "value": "앱 경로 복사"
           }
         },
         "mr": {
@@ -18393,7 +18393,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "in the app chooser, press ⇧⌘G and paste."
+            "value": "앱 선택 창에서 ⇧⌘G를 누르고 붙여넣으세요."
           }
         },
         "mr": {
@@ -18493,7 +18493,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "drag solstone into the list above"
+            "value": "solstone을 위의 목록으로 끌어다 놓으세요"
           }
         },
         "mr": {
@@ -18593,7 +18593,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "drag up"
+            "value": "위로 끌기"
           }
         },
         "mr": {
@@ -18693,7 +18693,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on the folders you want under solstone"
+            "value": "solstone 아래에서 원하는 폴더를 켜세요"
           }
         },
         "mr": {
@@ -18793,7 +18793,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone is allowed"
+            "value": "마이크가 허용되었습니다"
           }
         },
         "mr": {
@@ -18893,7 +18893,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on solstone under Microphone"
+            "value": "마이크 목록에서 solstone을 켜세요"
           }
         },
         "mr": {
@@ -18993,7 +18993,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is allowed"
+            "value": "사진 접근이 허용되었습니다"
           }
         },
         "mr": {
@@ -19093,7 +19093,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "allow Full Access for solstone under Photos"
+            "value": "사진 목록에서 solstone에 전체 접근을 허용하세요"
           }
         },
         "mr": {
@@ -19193,7 +19193,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone"
+            "value": "solstone 다시 열기"
           }
         },
         "mr": {
@@ -19293,7 +19293,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "return to solstone"
+            "value": "solstone으로 돌아가기"
           }
         },
         "mr": {
@@ -19393,7 +19393,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so what's on your screen can go into your journal."
+            "value": "화면에 있는 것이 내 저널에 들어갈 수 있도록 solstone을 다시 여세요."
           }
         },
         "mr": {
@@ -19493,7 +19493,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "screen recording is allowed"
+            "value": "화면 기록이 허용되었습니다"
           }
         },
         "mr": {
@@ -19593,7 +19593,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "switch on solstone if it's already in Screen & System Audio Recording, or drop it there."
+            "value": "solstone이 이미 화면 및 시스템 오디오 녹음 목록에 있으면 켜고, 없으면 그 목록에 끌어다 놓으세요."
           }
         },
         "mr": {
@@ -19693,7 +19693,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "drag solstone into the upper list"
+            "value": "solstone을 위쪽 목록으로 끌어다 놓으세요"
           }
         },
         "mr": {
@@ -19793,7 +19793,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "use the upper + if solstone isn't listed yet."
+            "value": "아직 solstone이 목록에 없으면 위쪽 + 버튼을 사용하세요."
           }
         },
         "mr": {
@@ -19893,7 +19893,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on solstone in the upper list"
+            "value": "위쪽 목록에서 solstone을 켜세요"
           }
         },
         "mr": {
@@ -19993,7 +19993,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "computer sound is allowed"
+            "value": "컴퓨터 소리가 허용되었습니다"
           }
         },
         "mr": {
@@ -20093,7 +20093,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "switch on solstone if it's already in System Audio Recording Only, or drop it there."
+            "value": "solstone이 이미 \"시스템 오디오 녹음만\" 목록에 있으면 켜고, 없으면 그 목록에 끌어다 놓으세요."
           }
         },
         "mr": {
@@ -20193,7 +20193,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "drag solstone into the lower list"
+            "value": "solstone을 아래쪽 목록으로 끌어다 놓으세요"
           }
         },
         "mr": {
@@ -20293,7 +20293,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "use the lower + if solstone isn't listed yet."
+            "value": "아직 solstone이 목록에 없으면 아래쪽 + 버튼을 사용하세요."
           }
         },
         "mr": {
@@ -20393,7 +20393,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on solstone in the lower list"
+            "value": "아래쪽 목록에서 solstone을 켜세요"
           }
         },
         "mr": {
@@ -34961,7 +34961,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "enable computer sound"
+            "value": "컴퓨터 소리 켜기"
           }
         },
         "mr": {
@@ -36461,7 +36461,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "computer sound is turned off in System Settings. allow solstone under System Audio Recording Only."
+            "value": "시스템 설정에서 컴퓨터 소리가 꺼져 있습니다. \"시스템 오디오 녹음만\" 목록에서 solstone을 허용하세요."
           }
         },
         "mr": {
@@ -36561,7 +36561,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "grant it so the sound your mac plays can go into your journal."
+            "value": "mac에서 재생되는 소리가 내 저널에 들어갈 수 있도록 허용하세요."
           }
         },
         "mr": {
@@ -38661,7 +38661,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "your microphones and computer sound stay off until you turn them on. what you turn on goes into your journal."
+            "value": "마이크와 컴퓨터 소리는 직접 켤 때까지 꺼져 있습니다. 켠 것은 내 저널에 들어갑니다."
           }
         },
         "mr": {
@@ -38761,7 +38761,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on audio"
+            "value": "오디오 켜기"
           }
         },
         "mr": {
@@ -40461,7 +40461,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "your screen goes into your journal, with the apps you use and their window titles. it stays off until you turn it on."
+            "value": "화면이 내 저널에 들어가며, 사용하는 앱과 그 창 제목도 함께 들어갑니다. 직접 켤 때까지는 꺼져 있습니다."
           }
         },
         "mr": {
@@ -40561,7 +40561,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "share your screen"
+            "value": "내 화면 공유"
           }
         },
         "mr": {
@@ -41261,7 +41261,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on screen"
+            "value": "화면 켜기"
           }
         },
         "mr": {
@@ -128471,7 +128471,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "computer sound is off for the solstone app."
+            "value": "solstone 앱의 컴퓨터 소리 권한이 꺼져 있습니다."
           }
         },
         "mr": {
@@ -135445,7 +135445,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app needs computer sound access."
+            "value": "solstone 앱에 컴퓨터 소리 권한이 필요합니다."
           }
         },
         "mr": {
@@ -136579,7 +136579,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app takes in sound from your microphones and the sound your mac plays, and all of it goes into your journal."
+            "value": "이 소스가 켜져 있는 동안 solstone 앱은 마이크로 들어오는 소리와 mac에서 재생되는 소리를 받으며, 그 모두가 내 저널에 들어갑니다."
           }
         },
         "mr": {
@@ -136679,7 +136679,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app takes in what's on your screen and which apps and windows you're using, and all of it goes into your journal."
+            "value": "이 소스가 켜져 있는 동안 solstone 앱은 화면에 있는 것, 사용 중인 앱과 창을 받으며, 그 모두가 내 저널에 들어갑니다."
           }
         },
         "mr": {
@@ -136779,7 +136779,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "with activity"
+            "value": "활동 포함"
           }
         },
         "mr": {
@@ -137779,7 +137779,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "takes in the sound your mac plays, including calls and media, and all of it goes into your journal."
+            "value": "통화와 미디어를 포함해 mac에서 재생되는 소리를 받으며, 그 모두가 내 저널에 들어갑니다."
           }
         },
         "mr": {
@@ -138179,7 +138179,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "apps you leave out under screen stay out of computer sound too."
+            "value": "화면 소스에서 제외한 앱은 컴퓨터 소리에서도 제외됩니다."
           }
         },
         "mr": {
@@ -175737,7 +175737,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "create your journal…"
+            "value": "내 저널 만들기…"
           }
         },
         "mr": {
@@ -176737,7 +176737,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "give your memories a home"
+            "value": "기억이 머물 곳을 마련하세요"
           }
         },
         "mr": {
@@ -176837,7 +176837,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal is connected"
+            "value": "내 저널이 연결되었습니다"
           }
         },
         "mr": {
@@ -176937,7 +176937,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "your memories are going in"
+            "value": "기억이 내 저널에 들어가고 있습니다"
           }
         },
         "mr": {
@@ -177037,7 +177037,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on a source any time. what comes in waits on this mac until you have a journal."
+            "value": "언제든 소스를 켜세요. 들어오는 것은 내 저널이 생길 때까지 이 mac에서 대기합니다."
           }
         },
         "mr": {
@@ -177315,16 +177315,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ still to go in"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ still to go in"
+                      "value": "들어갈 기억 ⁨%2$@⁩개 남음"
                     }
                   }
                 }
@@ -177761,16 +177755,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ memory is waiting for your journal"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ memories are waiting for your journal"
+                      "value": "기억 ⁨%2$@⁩개가 내 저널을 기다리고 있습니다"
                     }
                   }
                 }
@@ -178029,7 +178017,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "once your journal is connected, what's waiting goes in. a journal you create here lives on this mac."
+            "value": "내 저널이 연결되면 대기 중인 것이 들어갑니다. 여기에서 만드는 저널은 이 mac에 있습니다."
           }
         },
         "mr": {
@@ -213607,7 +213595,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "activity keeps going when you pause, and when screen is off."
+            "value": "일시 중지하거나 화면 소스가 꺼져 있어도 활동은 계속됩니다."
           }
         },
         "mr": {
@@ -213707,7 +213695,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "adds app names, window titles and active or idle time to your journal, and browser addresses if you allow ⁨%1$@⁩. it starts and pauses with screen."
+            "value": "앱 이름, 창 제목, 활동 중인 시간과 활동이 없는 시간을 내 저널에 추가하며, ⁨%1$@⁩ 권한을 허용하면 브라우저 주소도 추가합니다. 화면 소스와 함께 시작되고 일시 중지됩니다."
           }
         },
         "mr": {
@@ -240619,7 +240607,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone and computer sound"
+            "value": "마이크와 컴퓨터 소리"
           }
         },
         "mr": {
@@ -241619,7 +241607,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "screen and computer sound"
+            "value": "화면과 컴퓨터 소리"
           }
         },
         "mr": {
@@ -241919,7 +241907,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ unavailable. ⁨%2$@⁩ running."
+            "value": "사용할 수 없음: ⁨%1$@⁩. 실행 중: ⁨%2$@⁩."
           }
         },
         "mr": {

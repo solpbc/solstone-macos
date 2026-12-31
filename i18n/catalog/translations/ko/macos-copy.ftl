@@ -28,9 +28,9 @@ macos.addmore.journal.notready = 저널 동기화를 추가하려면 "내 저널
 
 macos.addmore.journal.opensources = 내 저널에서 소스 열기
 
-macos.addmore.journal.unpaired = 이메일과 다른 저널 동기화를 추가하려면 내 저널을 연결하세요.
+macos.addmore.journal.unpaired = 이메일, AI 채팅, 다른 앱에서 가져오기에는 저널이 필요합니다.
 
-macos.addmore.local.audio = 마이크로 들어오는 소리
+macos.addmore.local.audio = 마이크로 들어오는 소리와 컴퓨터 소리
 
 macos.addmore.local.browsers = 허용한 사이트에서 방문하는 페이지
 
@@ -44,7 +44,7 @@ macos.addmore.local.obsidian = 이 mac에 있는 보관함의 Markdown 메모
 
 macos.addmore.local.photos = 사진 보관함에서 내 저널이 고르는 사진
 
-macos.addmore.local.screen = 화면에 있는 것, 컴퓨터 소리, 활동
+macos.addmore.local.screen = 화면에 있는 것과 활동
 
 macos.addmore.local.screenshots = 이 mac에 저장된 스크린샷
 
@@ -87,6 +87,66 @@ macos.appplacementrepair.openapplications = 응용 프로그램 폴더 열기
 macos.appplacementrepair.solstonecouldntmoveitself = solstone이 스스로 이동하지 못했습니다
 
 macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone이 다음에 실행할 때 다시 찾지 못할 수 있는 위치에서 실행되고 있어, macOS가 화면 기록 권한을 기억하지 못할 수 있습니다. 안정적인 위치인 응용 프로그램 폴더에 solstone을 설치하면 다시 열립니다.
+
+macos.companion.accessibility.add.detail = 브라우저를 추가하고 "먼저 물어보기" 대신 "항상"을 선택하세요.
+
+macos.companion.accessibility.add.title = + 버튼을 클릭하고 solstone을 선택한 다음 "앱 선택"을 클릭하세요
+
+macos.companion.accessibility.allowed.title = 브라우저 접근이 허용되었습니다
+
+macos.companion.accessibility.browsers.detail = solstone 옆의 ⓘ 버튼을 클릭하고, 빠진 브라우저가 있으면 추가한 다음 "먼저 물어보기" 대신 "항상"을 선택하세요.
+
+macos.companion.accessibility.browsers.title = { $browsers } 앱을 "항상"으로 설정하세요
+
+macos.companion.accessibility.drag.detail = solstone이 이미 { $list } 목록에 있으면 켜고, 없으면 그 목록에 끌어다 놓으세요.
+
+macos.companion.accessibility.drag.title = solstone을 위의 목록으로 끌어다 놓으세요
+
+macos.companion.accessibility.legacy.allowed.title = { $list } 권한이 허용되었습니다
+
+macos.companion.automation.title = solstone 아래에서 "메모"를 켜세요
+
+macos.companion.back = solstone으로 돌아가기
+
+macos.companion.browser.allowed.a11y = { $browser }, 허용됨
+
+macos.companion.browser.pending.a11y = { $browser }, 아직 허용되지 않음
+
+macos.companion.continue.detail = 계속하려면 solstone으로 돌아가세요.
+
+macos.companion.copyapppath = 앱 경로 복사
+
+macos.companion.copyapppath.hint = 앱 선택 창에서 ⇧⌘G를 누르고 붙여넣으세요.
+
+macos.companion.dragchip.a11y = solstone을 위의 목록으로 끌어다 놓으세요
+
+macos.companion.dragchip.hint = 위로 끌기
+
+macos.companion.files.title = solstone 아래에서 원하는 폴더를 켜세요
+
+macos.companion.mic.allowed.title = 마이크가 허용되었습니다
+
+macos.companion.mic.title = 마이크 목록에서 solstone을 켜세요
+
+macos.companion.photos.allowed.title = 사진 접근이 허용되었습니다
+
+macos.companion.photos.title = 사진 목록에서 solstone에 전체 접근을 허용하세요
+
+macos.companion.reopensolstone = solstone 다시 열기
+
+macos.companion.returntosolstone = solstone으로 돌아가기
+
+macos.companion.screen.allowed.detail = 화면에 있는 것이 내 저널에 들어갈 수 있도록 solstone을 다시 여세요.
+
+macos.companion.screen.allowed.title = 화면 기록이 허용되었습니다
+
+macos.companion.screen.drag.detail = solstone이 이미 화면 및 시스템 오디오 녹음 목록에 있으면 켜고, 없으면 그 목록에 끌어다 놓으세요.
+
+macos.companion.screen.drag.title = solstone을 위쪽 목록으로 끌어다 놓으세요
+
+macos.companion.screen.picker.detail = 아직 solstone이 목록에 없으면 위쪽 + 버튼을 사용하세요.
+
+macos.companion.screen.picker.title = 위쪽 목록에서 solstone을 켜세요
 
 macos.audio.recovered = { $count ->
    *[other] { $names }: 앞서 끊겼다가 다시 들어오고 있습니다. 이 구간의 일부가 빠져 있을 수 있습니다.
@@ -524,9 +584,9 @@ macos.copy.setupopenthejournalapptocontinue = 계속하려면 저널 앱을 여�
 
 macos.copy.setupscreenandcomputersound = 화면과 컴퓨터 소리
 
-macos.copy.setupscreenexplainer = 화면과 컴퓨터 소리가 내 저널에 들어가며, 사용하는 앱과 그 창 제목도 함께 들어갑니다. 직접 켤 때까지는 꺼져 있습니다.
+macos.copy.setupscreenexplainer = 화면이 내 저널에 들어가며, 사용하는 앱과 그 창 제목도 함께 들어갑니다. 직접 켤 때까지는 꺼져 있습니다.
 
-macos.copy.setupscreenheadline = 화면과 컴퓨터 소리 공유
+macos.copy.setupscreenheadline = 내 화면 공유
 
 macos.copy.setupscreenleftout = 1Password, Bitwarden을 비롯해 설정에 나열된 비밀번호 관리자 앱은 제외되지만, 브라우저 안의 비밀번호 관리자는 제외되지 않습니다.
 
@@ -540,7 +600,7 @@ macos.copy.setupscreenstatuspaused = 화면 일시 중지됨
 
 macos.copy.setupscreenstorage = 공유한 것은 내 기기에 있는 내 저널에 들어갈 때까지 이 mac에 남아 있습니다. 내 저널은 언제나 비공개이며, 오직 나만의 것입니다.
 
-macos.copy.setupturnonscreen = 화면과 컴퓨터 소리 켜기
+macos.copy.setupturnonscreen = 화면 켜기
 
 macos.copy.setupwelcomeheadline = solstone에 오신 것을 환영합니다.
 
@@ -770,9 +830,9 @@ macos.desktopshellmodel.waitingcount = { $count ->
    *[other] { $count }개 대기 중
 }
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = 이 소스가 켜져 있는 동안 solstone 앱은 마이크로 들어오는 소리를 받으며, 그 모두가 내 저널에 들어갑니다.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = 이 소스가 켜져 있는 동안 solstone 앱은 마이크로 들어오는 소리와 mac에서 재생되는 소리를 받으며, 그 모두가 내 저널에 들어갑니다.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = 이 소스가 켜져 있는 동안 solstone 앱은 화면에 있는 것, mac에서 재생되는 소리, 사용 중인 앱과 창을 받으며, 그 모두가 내 저널에 들어갑니다.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = 이 소스가 켜져 있는 동안 solstone 앱은 화면에 있는 것, 사용 중인 앱과 창을 받으며, 그 모두가 내 저널에 들어갑니다.
 
 macos.desktopshellmodel.withcomputersound = 컴퓨터 소리 포함
 
@@ -1223,6 +1283,26 @@ macos.list.orpair = { $first } 또는 { $last }
 macos.local.accept = 확인하면 대기 중인 기억이 이 저널로 들어갑니다.
 
 macos.local.added = 추가됨: { $time }
+
+macos.local.home = 기억이 머물 곳을 마련하세요
+
+macos.local.homeinvite = 언제든 소스를 켜세요. 들어오는 것은 내 저널이 생길 때까지 이 mac에서 대기합니다.
+
+macos.local.homewaiting = { $count ->
+    *[other] 기억 { $count }개가 내 저널을 기다리고 있습니다
+}
+
+macos.local.homewaitingline = 내 저널이 연결되면 대기 중인 것이 들어갑니다. 여기에서 만드는 저널은 이 mac에 있습니다.
+
+macos.local.homefilling = 기억이 내 저널에 들어가고 있습니다
+
+macos.local.homeconnected = 내 저널이 연결되었습니다
+
+macos.local.homeleft = { $count ->
+    *[other] 들어갈 기억 { $count }개 남음
+}
+
+macos.local.createmenu = 내 저널 만들기…
 
 macos.local.connect = 내 저널 연결
 
@@ -2107,6 +2187,32 @@ macos.accessibility.deleteitem = { $name } 삭제
 macos.desktopshellmodel.goodlateafternoon = 안녕하세요
 
 macos.folders.software.confirmaction = 가져오기
+
+macos.companion.systemaudio.drag.title = solstone을 아래쪽 목록으로 끌어다 놓으세요
+
+macos.companion.systemaudio.drag.detail = solstone이 이미 "시스템 오디오 녹음만" 목록에 있으면 켜고, 없으면 그 목록에 끌어다 놓으세요.
+
+macos.companion.systemaudio.picker.title = 아래쪽 목록에서 solstone을 켜세요
+
+macos.companion.systemaudio.picker.detail = 아직 solstone이 목록에 없으면 아래쪽 + 버튼을 사용하세요.
+
+macos.companion.systemaudio.allowed.title = 컴퓨터 소리가 허용되었습니다
+
+macos.copy.settingspermissionsenablesystemaudio = 컴퓨터 소리 켜기
+
+macos.copy.settingspermissionssystemaudioexplainer = mac에서 재생되는 소리가 내 저널에 들어갈 수 있도록 허용하세요.
+
+macos.copy.settingspermissionssystemaudiodenied = 시스템 설정에서 컴퓨터 소리가 꺼져 있습니다. "시스템 오디오 녹음만" 목록에서 solstone을 허용하세요.
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = solstone 앱의 컴퓨터 소리 권한이 꺼져 있습니다.
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = solstone 앱에 컴퓨터 소리 권한이 필요합니다.
+
+macos.desktopshellmodel.withactivity = 활동 포함
+
+macos.copy.setupaudioexplainer = 마이크와 컴퓨터 소리는 직접 켤 때까지 꺼져 있습니다. 켠 것은 내 저널에 들어갑니다.
+
+macos.copy.setupaudioturnon = 오디오 켜기
 
 macos.folders.software.confirmbody = 패키지 안에서 선택한 종류와 범위에 맞는 것은 모두 내 저널로 들어갑니다. 파일이 수천 개에 이를 수 있으며, 나중에 이 옵션을 꺼도 그 파일들은 내 저널에 그대로 남습니다.
 

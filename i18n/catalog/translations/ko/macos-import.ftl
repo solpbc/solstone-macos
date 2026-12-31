@@ -1662,6 +1662,16 @@ macos.journalauth.callback.received = 이 탭을 닫고 내 저널로 돌아가 
 
 macos.journalauth.callback.rejected = 이 페이지에서 로그인을 완료하지 못했습니다. 내 저널로 돌아가 진행 상태를 확인하거나, 거기에서 다시 시작하세요.
 
+macos.desktopsource.computersoundtakesin = 통화와 미디어를 포함해 mac에서 재생되는 소리를 받으며, 그 모두가 내 저널에 들어갑니다.
+
+macos.desktopsource.leftoutappliestocomputersound = 화면 소스에서 제외한 앱은 컴퓨터 소리에서도 제외됩니다.
+
+macos.uicopy.microphoneandcomputersound = 마이크와 컴퓨터 소리
+
+macos.uicopy.screenandcomputersound = 화면과 컴퓨터 소리
+
+macos.uicopy.sourceunavailableformat = 사용할 수 없음: { $unavailable }. 실행 중: { $running }.
+
 macos.journallocalhttpclient.noanswer = 응답 없음:{ $slot0 }{ $value0 }
 
 macos.journallocalhttpclient.status = 상태 코드{ $slot0 }{ $value0 }:{ $slot1 }{ $value1 }
@@ -1832,9 +1842,9 @@ macos.screenshotcopy.screenshots.plural = { $count ->
    *[other] 스크린샷 { $display }장
 }
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = 일시 중지하거나 화면과 컴퓨터 소리가 꺼져 있어도 활동은 계속됩니다.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = 일시 중지하거나 화면 소스가 꺼져 있어도 활동은 계속됩니다.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = 앱 이름, 창 제목, 활동 중인 시간과 활동이 없는 시간을 내 저널에 추가하며,{ $slot0 }{ $value0 } 권한을 허용하면 브라우저 주소도 추가합니다. 화면 및 컴퓨터 소리와 함께 시작되고 일시 중지됩니다.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = 앱 이름, 창 제목, 활동 중인 시간과 활동이 없는 시간을 내 저널에 추가하며,{ $slot0 }{ $value0 } 권한을 허용하면 브라우저 주소도 추가합니다. 화면 소스와 함께 시작되고 일시 중지됩니다.
 
 macos.settingsview.allowforactivity = 활동에{ $slot0 }{ $value0 }{ $slot1 }허용
 
