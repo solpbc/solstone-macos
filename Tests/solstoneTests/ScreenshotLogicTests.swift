@@ -175,8 +175,16 @@ struct ScreenshotLogicTests {
         #expect(unpaired.pageNotice == nil)
 
         facts.paired = true
+        facts.waiting = 7
+        #expect(!presentScreenshots(facts).holdsUncounted)
         facts.waitingForJournal = true
         let waiting = presentScreenshots(facts)
+        #expect(waiting.waiting == 0)
+        #expect(waiting.holdsUncounted)
+        // After a new pairing they wait for the owner to confirm again.
+        facts.confirmed = false
+        #expect(presentScreenshots(facts).holdsUncounted)
+        facts.confirmed = true
         #expect(waiting.state == .on)
         #expect(waiting.subline == "from Desktop")
         #expect(waiting.pageNotice == ScreenshotCopy.waitingForJournal)

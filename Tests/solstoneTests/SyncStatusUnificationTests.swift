@@ -714,6 +714,7 @@ struct SyncStatusUnificationTests {
             outboxWaitingCount: 5
         )
         #expect(active.photosWaiting == 5)
+        #expect(!active.holdsUncounted)
 
         // Global owner pause still preserves sealed queued waiting items.
         let globalPaused = MacPhotosSnapshot.resolve(
@@ -736,33 +737,41 @@ struct SyncStatusUnificationTests {
         // Inactive / old journal / turned off / revoked access / unavailable drive all yield 0.
         var disabledDoc = enabledDoc
         disabledDoc.enabled = false
-        #expect(MacPhotosSnapshot.resolve(
+        let disabled = MacPhotosSnapshot.resolve(
             paired: true, access: .full, capability: .listed, availability: .available,
             document: disabledDoc, isScanning: false, isSyncingCopies: false,
             scanChecked: 0, scanTotal: 0, journal: nil, lastPromptResult: nil,
             ownerPaused: false, outboxWaitingCount: 5
-        ).photosWaiting == 0)
+        )
+        #expect(disabled.photosWaiting == 0)
+        #expect(!disabled.holdsUncounted)
 
-        #expect(MacPhotosSnapshot.resolve(
+        let oldJournal = MacPhotosSnapshot.resolve(
             paired: true, access: .full, capability: .notListed, availability: .available,
             document: enabledDoc, isScanning: false, isSyncingCopies: false,
             scanChecked: 0, scanTotal: 0, journal: nil, lastPromptResult: nil,
             ownerPaused: false, outboxWaitingCount: 5
-        ).photosWaiting == 0)
+        )
+        #expect(oldJournal.photosWaiting == 0)
+        #expect(oldJournal.holdsUncounted)
 
-        #expect(MacPhotosSnapshot.resolve(
+        let noAccess = MacPhotosSnapshot.resolve(
             paired: true, access: .denied, capability: .listed, availability: .available,
             document: enabledDoc, isScanning: false, isSyncingCopies: false,
             scanChecked: 0, scanTotal: 0, journal: nil, lastPromptResult: nil,
             ownerPaused: false, outboxWaitingCount: 5
-        ).photosWaiting == 0)
+        )
+        #expect(noAccess.photosWaiting == 0)
+        #expect(noAccess.holdsUncounted)
 
-        #expect(MacPhotosSnapshot.resolve(
+        let unplugged = MacPhotosSnapshot.resolve(
             paired: true, access: .full, capability: .listed, availability: .unavailable(code: 1),
             document: enabledDoc, isScanning: false, isSyncingCopies: false,
             scanChecked: 0, scanTotal: 0, journal: nil, lastPromptResult: nil,
             ownerPaused: false, outboxWaitingCount: 5
-        ).photosWaiting == 0)
+        )
+        #expect(unplugged.photosWaiting == 0)
+        #expect(unplugged.holdsUncounted)
     }
 
     @Test func takeoutPhotosWaitingGating() {
@@ -1533,17 +1542,21 @@ struct SyncStatusUnificationTests {
         // Immediately at t0, the 5-minute window is still open -> sealedWaiting == 0.
         let openSnap = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: t0)
         #expect(openSnap.sealedWaiting == 0)
+        #expect(!openSnap.holdsUncounted)
 
+        // Files the count leaves out are still here, so nothing may say everything is in.
         // Once the window closes, sealedWaiting == 1 (even when ownerPaused == true).
         let closedTime = Date(timeIntervalSince1970: (floor(t0.timeIntervalSince1970 / 300) + 1) * 300)
         let closedSnap = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: closedTime)
         #expect(closedSnap.sealedWaiting == 1)
+        #expect(!closedSnap.holdsUncounted)
         let ownerPausedSnap = await engine.snapshot(paired: true, ownerPaused: true, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: closedTime)
         #expect(ownerPausedSnap.sealedWaiting == 1)
 
         // Journal needs update (unsupported capability) -> 0.
         let unsupportedSnap = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: true, facets: [], facetsState: .ready, now: closedTime)
         #expect(unsupportedSnap.sealedWaiting == 0)
+        #expect(unsupportedSnap.holdsUncounted)
 
         // Read the same confirmed change during setup, with and without access.
         let state = base.appendingPathComponent("state")
@@ -1559,15 +1572,18 @@ struct SyncStatusUnificationTests {
             let snap = await returning.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: closedTime)
             #expect(snap.folders.first?.waiting == 1)
             #expect(snap.sealedWaiting == (fault == nil ? 1 : 0))
+            #expect(snap.holdsUncounted == (fault != nil))
         }
 
         // Individually paused folder -> 0.
         #expect(await engine.pauseFolder(id: id))
         let individuallyPausedSnap = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: closedTime)
         #expect(individuallyPausedSnap.sealedWaiting == 0)
+        #expect(individuallyPausedSnap.holdsUncounted)
         await engine.restartFirstSetup()
         let returning = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: closedTime)
         #expect(returning.sealedWaiting == 0)
+        #expect(returning.holdsUncounted)
     }
 
     @Test func macPhotosOutboxColdStartLoadsWithoutZeroFlicker() async throws {

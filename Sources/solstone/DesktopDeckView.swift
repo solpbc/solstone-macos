@@ -211,6 +211,8 @@ struct SyncingPulseDot: View {
 /// The status pill: whether what was taken in reached the journal. Never a source's state.
 struct JournalPillButton: View {
     let pill: JournalPill
+    /// Something is here that the pill's count leaves out, so the dot can't be green.
+    var holdsUncounted = false
     var selected = false
     let action: () -> Void
     @Environment(\.colorScheme) private var scheme
@@ -218,7 +220,7 @@ struct JournalPillButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                if pill.isCaughtUp {
+                if pill.isCaughtUp && !holdsUncounted {
                     Circle().fill(SetupChromeColor.successDot(for: scheme)).frame(width: 7, height: 7)
                 } else if pill.shouldPulse {
                     SyncingPulseDot()

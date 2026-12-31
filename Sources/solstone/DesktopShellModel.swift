@@ -1199,7 +1199,8 @@ enum JournalPill: Equatable, Sendable {
         }
     }
 
-    /// Green only when the last sync pass said everything reached the journal.
+    /// Nothing the count covers is left to send. `JournalPillButton` keeps the dot from going green
+    /// while something the count leaves out is still here.
     var isCaughtUp: Bool { self == .connected }
 
     /// Pulsing orange indicator applies only while actively syncing or lingering after active transfer.
@@ -1698,13 +1699,13 @@ func shellMenuRows(
     offersJournal: Bool = false,
     update: DurableUpdateStatus = .idle,
     importHasFault: Bool = false,
-    noDeliveryYet: Bool = false
+    caughtUpUnknown: Bool = false
 ) -> [ShellMenuRow] {
     var rows: [ShellMenuRow] = tiles.filter { $0.state == .needsAttention }.map { .attention($0.source) }
     if importHasFault { rows.append(.importAttention) }
     let notice = ShellMenuUpdateNotice(update)
     if let notice { rows.append(.update(notice)) }
-    rows.append(.status(pausedLine ?? menuStatusLine(pill, noDeliveryYet: noDeliveryYet)))
+    rows.append(.status(pausedLine ?? menuStatusLine(pill, caughtUpUnknown: caughtUpUnknown)))
     if offersJournal { rows.append(.createJournal) }
     if canPause { rows.append(.pause) } else if canResume { rows.append(.resume) }
     rows.append(.divider)

@@ -519,9 +519,9 @@ struct DesktopShellModelTests {
     @Test func menuStatusLineAddsTheLeadOnlyWhenCaughtUp() {
         #expect(menuStatusLine(.connected) != JournalPill.connected.text)
         #expect(menuStatusLine(.connected).hasPrefix(JournalPill.connected.text))
-        // Nothing delivered to this journal yet: connected, never caught up.
-        #expect(menuStatusLine(.connected, noDeliveryYet: true) == JournalPill.connected.text)
-        #expect(menuStatusLine(.waiting(3), noDeliveryYet: true) == menuStatusLine(.waiting(3)))
+        // Nothing delivered yet, or something held back: connected, never caught up.
+        #expect(menuStatusLine(.connected, caughtUpUnknown: true) == JournalPill.connected.text)
+        #expect(menuStatusLine(.waiting(3), caughtUpUnknown: true) == menuStatusLine(.waiting(3)))
         #expect(menuStatusLine(.offline(waiting: 12)) == JournalPill.offline(waiting: 12).text)
     }
 

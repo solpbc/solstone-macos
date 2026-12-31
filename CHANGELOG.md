@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - when an update was ready and the solstone app happened to be checking for a newer one, your first click to restart and install could do nothing. now one click installs it.
 - clicking a source in the status list did nothing. now it opens that source's page. thanks @dvanduzer.
 - right after you connected a journal, status said "all caught up" and "everything is in your journal" before anything had gone in. now it says you're connected, with nothing waiting to sync.
+- status and the menu bar could say "all caught up" while files, notes, photos or screenshots were still waiting on your mac for something like a journal update. now they say you're connected. open the source, or the folder, to see what it's waiting for.
 - browsers looked turned on before you'd set one up. now the browsers source says "ready to set up" until a browser connects.
 - if you started without a journal and created one later, you could be left on a settings page with setup unfinished. now the solstone app takes you through the last steps.
 - searching "add more" for email or AI chats without a journal said "no matching sources". now it says those need a journal, and you can create or connect one from there.

@@ -519,6 +519,8 @@ struct FolderSummary: Identifiable, Equatable, Sendable {
     var waiting: Int
     /// Sealed closed-window events + local folder-photo queue genuinely deliverable for this folder.
     var sealedWaiting: Int = 0
+    /// Files are here that `sealedWaiting` leaves out, because the folder or the journal can't send them yet.
+    var holdsBack: Bool = false
     var deliveredTotal: Int
     var lastAddedAt: Date?
     var lastCheckedAt: Date?
@@ -569,6 +571,8 @@ struct FoldersSnapshot: Equatable, Sendable {
     var isChoiceUnsaved = false
 
     static let empty = FoldersSnapshot()
+
+    var holdsUncounted: Bool { folders.contains(where: \.holdsBack) }
 
     var hasRunningOrPaused: Bool {
         folders.contains { $0.mode == .on || $0.mode == .paused }

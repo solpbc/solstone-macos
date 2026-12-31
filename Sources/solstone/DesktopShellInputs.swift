@@ -424,6 +424,17 @@ extension AppState {
         if next != firstFill { firstFill = next }
     }
 
+    /// Memories this Mac still has that the waiting counts leave out, such as notes the journal is
+    /// too old to take. While there are any, nothing may say everything is in.
+    var holdsUncountedMemories: Bool {
+        if let obsidianSource, obsidianSource.isOn, obsidianSource.snapshot.sealedOutboxFiles > 0,
+           obsidianSource.phase == .needsConfirmation || obsidianSource.phase == .waitingForJournalUpdate {
+            return true
+        }
+        return folderSource?.snapshot.holdsUncounted == true || screenshotSource?.snapshot.holdsUncounted == true
+            || photosSource?.snapshot.holdsUncounted == true
+    }
+
     /// Setup has its own create step while it's open, so the menu leaves it to that.
     var menuOffersJournal: Bool { canOfferLocalJournal && setupModel.phase == nil }
 

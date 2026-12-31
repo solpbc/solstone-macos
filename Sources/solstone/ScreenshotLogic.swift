@@ -398,6 +398,8 @@ struct ScreenshotSnapshot: Equatable, Sendable {
     var folderPath: String?
     var lastChecked: Date?
     var waiting = 0
+    /// Screenshots are here that `waiting` leaves out, because they can't go in yet.
+    var holdsUncounted = false
     var busy = false
     /// True when screenshots have never been consented, enabled, or confirmed on this Mac.
     var neverEnabled = true
@@ -474,6 +476,7 @@ func presentScreenshots(_ facts: ScreenshotFacts) -> ScreenshotSnapshot {
         && !facts.waitingForJournal
         && !facts.folderUnreadable
     snapshot.waiting = screenshotDeliverable ? facts.waiting : 0
+    snapshot.holdsUncounted = facts.enabled && !screenshotDeliverable && facts.waiting > 0
     snapshot.showReturnNote = facts.showReturnNote && !facts.confirmed
     snapshot.refusedLine = facts.confirmed ? ScreenshotCopy.refusedLine(facts.refused) : nil
     snapshot.unreadableLine = facts.confirmed ? ScreenshotCopy.unreadableLine(facts.unreadable) : nil

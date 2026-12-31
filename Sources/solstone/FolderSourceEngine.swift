@@ -4577,6 +4577,8 @@ actor FolderSourceEngine {
             let sealedPhotoWaiting = (folderDeliverable && f.mode == .on && folderPhotosCapabilityListed == true)
                 ? (pState?.pendingWanted.count ?? 0)
                 : 0
+            let photosHeld = holdsPhotos(f) ? photosWaitingForAnswer[f.id] ?? 0 : 0
+            let waiting = f.pending.count + photosHeld
             return FolderSummary(
                 id: f.id,
                 name: f.name,
@@ -4594,8 +4596,9 @@ actor FolderSourceEngine {
                 preview: preview,
                 backfillDone: backfillRemaining > 0 ? f.backfillDone : 0,
                 backfillTotal: backfillRemaining > 0 ? f.backfillDone + backfillRemaining : nil,
-                waiting: f.pending.count + (holdsPhotos(f) ? photosWaitingForAnswer[f.id] ?? 0 : 0),
+                waiting: waiting,
                 sealedWaiting: sealedPending + sealedPhotoWaiting,
+                holdsBack: f.mode != .off && (photosHeld > 0 || (!folderDeliverable && waiting > 0)),
                 deliveredTotal: f.deliveredTotal,
                 lastAddedAt: f.lastAddedMs.map { Date(timeIntervalSince1970: Double($0) / 1000.0) },
                 lastCheckedAt: f.lastCheckedMs.map { Date(timeIntervalSince1970: Double($0) / 1000.0) },

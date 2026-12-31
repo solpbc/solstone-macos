@@ -231,7 +231,7 @@ extension SettingsView {
         if paused, appState.deckPauseControls.resume {
             DeckResumeButton(appState: appState)
         }
-        JournalPillButton(pill: appState.journalPill, selected: shellLayout != .phone && pane == .status) {
+        JournalPillButton(pill: appState.journalPill, holdsUncounted: appState.holdsUncountedMemories, selected: shellLayout != .phone && pane == .status) {
             openPane(.status)
         }
     }
