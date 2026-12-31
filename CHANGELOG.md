@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- on macos 27.2 and earlier, opening the solstone app for the first time could bring up a macos dialog asking to control your mac before you'd chosen anything. now macos asks only when you turn on something that needs it.
 - when an update was ready and the solstone app happened to be checking for a newer one, your first click to restart and install could do nothing. now one click installs it.
 - clicking a source in the status list did nothing. now it opens that source's page. thanks @dvanduzer.
 

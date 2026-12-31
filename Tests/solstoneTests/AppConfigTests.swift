@@ -511,6 +511,35 @@ struct AppConfigTests {
         #expect(!FileManager.default.fileExists(atPath: SetupContinuationStore(directory: existContDir).fileURL.path))
     }
 
+    /// Through macOS 27.2 the first Accessibility read raises Apple's dialog. A new owner's waits
+    /// until they ask, on every launch. An owner from an earlier version keeps the read, so access
+    /// they give while the app is running is still noticed.
+    @Test func onlyAnEarlierInstallReadsAccessibilityBeforeTheOwnerAsks() throws {
+        let dir = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let absent = dir.appendingPathComponent("absent.json")
+        func launch(_ defaults: UserDefaults) throws -> Bool {
+            _ = try AppConfig.loadOrCreateDefault(legacyConfigPaths: [absent], continuationDirectory: dir, defaults: defaults)
+            return AccessibilityTitleReader.readStaysQuiet(
+                trusted: false, asked: defaults.bool(forKey: AccessibilityTitleReader.askedKey)
+            )
+        }
+
+        let newSuite = "test.appconfig.newowner.\(UUID().uuidString)"
+        let newOwner = try #require(UserDefaults(suiteName: newSuite))
+        defer { newOwner.removePersistentDomain(forName: newSuite) }
+        #expect(try !launch(newOwner))
+        #expect(try !launch(newOwner))
+        newOwner.set(true, forKey: AccessibilityTitleReader.askedKey)
+        #expect(try launch(newOwner))
+
+        let earlierSuite = "test.appconfig.earlier.\(UUID().uuidString)"
+        let earlier = try #require(UserDefaults(suiteName: earlierSuite))
+        defer { earlier.removePersistentDomain(forName: earlierSuite) }
+        earlier.set(true, forKey: "didRecordConfigPresence")
+        #expect(try launch(earlier))
+    }
+
     @Test func mixedDomainKeepsNondefaultsAndUnreadable() throws {
         let dir = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: dir) }

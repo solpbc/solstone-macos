@@ -31,6 +31,13 @@ struct PrivateWindowAccessibilityMonitorTests {
         monitor.stop()
     }
 
+    /// Through macOS 27.2 a read before the owner has asked is what raises Apple's dialog.
+    @Test func nothingReadsUntilTheOwnerHasAskedOrAllowed() {
+        #expect(!AccessibilityTitleReader.readStaysQuiet(trusted: false, asked: false))
+        #expect(AccessibilityTitleReader.readStaysQuiet(trusted: false, asked: true))
+        #expect(AccessibilityTitleReader.readStaysQuiet(trusted: true, asked: false))
+    }
+
     @Test func disabledDoesNotScheduleOrRead() async {
         let polling = ManualAccessibilityPolling()
         let reader = AccessibilitySampleReader(false)
@@ -380,7 +387,9 @@ struct PrivateWindowAccessibilityMonitorTests {
         #expect(!monitor.hasSeedTaskForTesting)
 
         await reader.finish(true)
-        await Task.yield()
+        for _ in 0..<20 where monitor.lastReadWorks == nil {
+            await Task.yield()
+        }
         #expect(await reader.count == 1)
         #expect(monitor.lastReadWorks == true)
         monitor.stop()

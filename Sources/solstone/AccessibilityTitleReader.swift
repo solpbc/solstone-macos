@@ -87,6 +87,7 @@ final class ExpiringProbeCache<Value: Sendable>: Sendable {
 /// Whether reads work is judged by doing one. `AXIsProcessTrusted()` was measured to stay stale in a
 /// running process in both directions on macOS 27 (still `true` after access was removed, still
 /// `false` after it was given), while real reads followed the switch within a second.
+/// So the flag may let a read go ahead, but `false` alone never means access is missing.
 /// From macOS 27.3 macOS is also asked about each app by name before it is read. Measured there, that
 /// answer followed each change within two seconds in a running process.
 struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
@@ -128,6 +129,7 @@ struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
     /// that succeeds counts as working: refused, timed out or unreadable all mean the setting is
     /// not doing its job, whatever System Settings shows.
     func health() -> Health {
+        guard Self.readStaysQuiet() else { return .notPermitted }
         guard let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first else {
             return .notPermitted
         }
@@ -164,11 +166,30 @@ struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
 
     /// Whether macOS lets solstone read this app without asking the owner. Every read of another app
     /// checks this first: from macOS 27.3, reading one set to Ask First puts up a prompt, and the
-    /// reads repeat every second or two. Before 27.3 there is nothing to check per app.
+    /// reads repeat every second or two. Before 27.3 access is all or nothing.
     static func mayRead(pid: pid_t) -> Bool {
-        guard #available(macOS 27.3, *),
-              let bundleIdentifier = NSRunningApplication(processIdentifier: pid)?.bundleIdentifier else { return true }
+        guard #available(macOS 27.3, *) else { return readStaysQuiet() }
+        guard let bundleIdentifier = NSRunningApplication(processIdentifier: pid)?.bundleIdentifier else { return true }
         return isAllowed(bundleIdentifier)
+    }
+
+    static let askedKey = "accessibilityAsked"
+
+    /// Written once at launch. An earlier version read at its first launch, so its owner has met
+    /// macOS's dialog already and reads carry on as before. A new owner's wait until they ask.
+    static func recordInstall(existing: Bool, in defaults: UserDefaults) {
+        guard defaults.object(forKey: askedKey) == nil else { return }
+        defaults.set(existing, forKey: askedKey)
+    }
+
+    /// Whether a read can go ahead without macOS putting up its own dialog. Through macOS 27.2 the
+    /// first read by an app that has never asked raises "would like to control this Mac", so on a
+    /// new install nothing reads until the owner asks from a setting, or has already allowed solstone.
+    static func readStaysQuiet(
+        trusted: Bool = AXIsProcessTrusted(),
+        asked: Bool = UserDefaults.standard.bool(forKey: askedKey)
+    ) -> Bool {
+        trusted || asked
     }
 
     /// True for an app set to Always, and for every app when solstone may control the whole mac.
@@ -225,6 +246,7 @@ struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
     private static func request() {
         // The value of `kAXTrustedCheckOptionPrompt`, which Swift 6 will not read as a global var.
         let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
+        UserDefaults.standard.set(true, forKey: askedKey)
         _ = AXIsProcessTrustedWithOptions(options)
         Logger.capture.info("Asked for Accessibility access")
     }
@@ -236,11 +258,15 @@ struct AccessibilityTitleReader: AccessibilityTitleReading, Sendable {
         openList(requiredBrowsers: requiredBrowsers)
     }
 
-    /// Opens the list solstone is allowed in. From macOS 27.3 it asks first, because the list offers
-    /// solstone under + only after it has asked.
+    /// Opens the list solstone is allowed in. The list offers solstone only after it has asked, so
+    /// from macOS 27.3 it asks first, and before that it asks if it never has.
     @MainActor
     static func openSystemSettings(requiredBrowsers: [PrivateBrowser]? = nil) {
-        if #available(macOS 27.3, *) { request() }
+        if #available(macOS 27.3, *) {
+            request()
+        } else if !UserDefaults.standard.bool(forKey: askedKey) {
+            request()
+        }
         openList(requiredBrowsers: requiredBrowsers)
     }
 

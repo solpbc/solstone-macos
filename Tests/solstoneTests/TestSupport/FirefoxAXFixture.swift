@@ -230,6 +230,7 @@ final class FakeFirefoxTree: @unchecked Sendable {
 
     func makeReader(recorder: AXReadRecorder? = nil) -> LiveFirefoxWindowReader {
         let reader = LiveFirefoxWindowReader(recorder: recorder)
+        reader.mayRead = { _ in true }
         reader.copyAttribute = { [unowned self] element, attribute in
             self.copy(element, attribute as String)
         }

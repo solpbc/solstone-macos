@@ -34,6 +34,7 @@ public final class LiveFirefoxWindowReader: FirefoxWindowReading, @unchecked Sen
     private let permit: DesktopActivityReadPermit?
     public var copyAttribute: @Sendable (AXUIElement, CFString) -> (AXError, CFTypeRef?)
     public var pairWindow: @Sendable (AXUIElement) -> CGWindowID?
+    var mayRead: @Sendable (pid_t) -> Bool = { AccessibilityTitleReader.mayRead(pid: $0) }
     public var windowServerTitle: @Sendable (CGWindowID) -> String?
 
     public convenience init(recorder: AXReadRecorder? = nil) {
@@ -69,7 +70,7 @@ public final class LiveFirefoxWindowReader: FirefoxWindowReading, @unchecked Sen
     }
 
     public func triggerEngine(pid: pid_t) {
-        guard AccessibilityTitleReader.mayRead(pid: pid) else { return }
+        guard mayRead(pid) else { return }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.05)
         recorder?.recordApplicationRead(pid: pid, attribute: kAXRoleAttribute as String)
@@ -77,7 +78,7 @@ public final class LiveFirefoxWindowReader: FirefoxWindowReading, @unchecked Sen
     }
 
     public func copyWindows(for pid: pid_t) -> [AXUIElement]? {
-        guard AccessibilityTitleReader.mayRead(pid: pid) else { return nil }
+        guard mayRead(pid) else { return nil }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.05)
         recorder?.recordApplicationRead(pid: pid, attribute: kAXWindowsAttribute as String)

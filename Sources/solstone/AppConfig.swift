@@ -704,7 +704,9 @@ public struct AppConfig: Sendable, Equatable {
         }
 
         // Recognize an existing install: presence marker, or legacy sentinel until conversion finishes.
-        if migratedConfig != nil || isExistingDomain {
+        let isExistingInstall = migratedConfig != nil || isExistingDomain
+        AccessibilityTitleReader.recordInstall(existing: isExistingInstall, in: defaults)
+        if isExistingInstall {
             convertMaterializedScalarDefaultsIfNeeded(defaults)
             return load(from: defaults)
         }
