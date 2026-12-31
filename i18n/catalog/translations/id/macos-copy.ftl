@@ -28,9 +28,9 @@ macos.addmore.journal.notready = selesaikan koneksi mac ini di bagian jurnal And
 
 macos.addmore.journal.opensources = buka sumber di jurnal Anda
 
-macos.addmore.journal.unpaired = hubungkan jurnal Anda untuk menambahkan email dan sinkronisasi jurnal lainnya.
+macos.addmore.journal.unpaired = email, obrolan AI, dan impor dari aplikasi lain memerlukan jurnal.
 
-macos.addmore.local.audio = suara dari mikrofon Anda
+macos.addmore.local.audio = suara dari mikrofon Anda dan suara komputer
 
 macos.addmore.local.browsers = halaman yang Anda kunjungi di situs yang Anda izinkan
 
@@ -44,7 +44,7 @@ macos.addmore.local.obsidian = catatan Markdown dari vault di mac ini
 
 macos.addmore.local.photos = foto yang dipilih jurnal Anda dari perpustakaan Foto Anda
 
-macos.addmore.local.screen = apa yang ada di layar Anda, suara komputer, dan aktivitas desktop
+macos.addmore.local.screen = apa yang ada di layar Anda dan aktivitas desktop
 
 macos.addmore.local.screenshots = tangkapan layar yang disimpan di mac ini
 
@@ -522,9 +522,9 @@ macos.copy.setupopenthejournalapptocontinue = buka aplikasi jurnal untuk melanju
 
 macos.copy.setupscreenandcomputersound = layar dan suara komputer
 
-macos.copy.setupscreenexplainer = layar dan suara komputer Anda masuk ke jurnal Anda, bersama aplikasi yang Anda gunakan dan judul jendelanya. keduanya tetap nonaktif sampai Anda mengaktifkannya.
+macos.copy.setupscreenexplainer = layar Anda masuk ke jurnal Anda, bersama aplikasi yang Anda gunakan dan judul jendelanya. layar tetap nonaktif sampai Anda mengaktifkannya.
 
-macos.copy.setupscreenheadline = bagikan layar dan suara komputer Anda
+macos.copy.setupscreenheadline = bagikan layar Anda
 
 macos.copy.setupscreenleftout = 1Password, Bitwarden, dan aplikasi pengelola kata sandi lainnya yang tercantum di pengaturan dikecualikan, tetapi pengelola kata sandi di dalam browser Anda tidak.
 
@@ -538,7 +538,7 @@ macos.copy.setupscreenstatuspaused = layar dijeda
 
 macos.copy.setupscreenstorage = apa yang Anda bagikan tetap di mac ini sampai masuk ke jurnal Anda di perangkat Anda sendiri. jurnal Anda selalu pribadi, hanya milik Anda.
 
-macos.copy.setupturnonscreen = aktifkan layar dan suara komputer
+macos.copy.setupturnonscreen = aktifkan layar
 
 macos.copy.setupwelcomeheadline = selamat datang di solstone.
 
@@ -768,9 +768,9 @@ macos.desktopshellmodel.waitingcount = { $count ->
    *[other] { $count } menunggu
 }
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = selama sumber ini aktif, aplikasi solstone menerima suara dari mikrofon Anda, dan semuanya masuk ke jurnal Anda.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = selama sumber ini aktif, aplikasi solstone menerima suara dari mikrofon Anda dan suara yang diputar mac Anda, dan semuanya masuk ke jurnal Anda.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = selama sumber ini aktif, aplikasi solstone menerima apa yang ada di layar Anda, suara yang diputar mac Anda, serta aplikasi dan jendela yang Anda gunakan, dan semuanya masuk ke jurnal Anda.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = selama sumber ini aktif, aplikasi solstone menerima apa yang ada di layar Anda serta aplikasi dan jendela yang Anda gunakan, dan semuanya masuk ke jurnal Anda.
 
 macos.desktopshellmodel.withcomputersound = dengan suara komputer
 
@@ -2127,3 +2127,109 @@ macos.folders.software.showall = tampilkan semua ({ $count })
 macos.folders.software.staysnote = yang sudah ada di jurnal Anda tetap ada.
 
 macos.folders.software.toggle = masukkan paket perangkat lunak
+
+macos.companion.accessibility.add.detail = tambahkan browser Anda dan pilih "Selalu", bukan "Tanya Dulu".
+
+macos.companion.accessibility.add.title = klik +, pilih solstone, lalu "Pilih App"
+
+macos.companion.accessibility.allowed.title = akses browser diizinkan
+
+macos.companion.accessibility.browsers.detail = klik ⓘ di samping solstone, tambahkan browser yang belum ada, dan pilih "Selalu", bukan "Tanya Dulu".
+
+macos.companion.accessibility.browsers.title = atur { $browsers } ke "Selalu"
+
+macos.companion.accessibility.drag.detail = nyalakan solstone jika sudah ada di { $list }, atau lepaskan di sana.
+
+macos.companion.accessibility.drag.title = seret solstone ke daftar di atas
+
+macos.companion.accessibility.legacy.allowed.title = { $list } diizinkan
+
+macos.companion.automation.title = nyalakan Catatan di bawah solstone
+
+macos.companion.back = kembali ke solstone
+
+macos.companion.browser.allowed.a11y = { $browser }, diizinkan
+
+macos.companion.browser.pending.a11y = { $browser }, belum diizinkan
+
+macos.companion.continue.detail = kembali ke solstone untuk melanjutkan.
+
+macos.companion.copyapppath = salin jalur aplikasi
+
+macos.companion.copyapppath.hint = di pemilih aplikasi, tekan ⇧⌘G lalu tempel.
+
+macos.companion.dragchip.a11y = seret solstone ke daftar di atas
+
+macos.companion.dragchip.hint = seret ke atas
+
+macos.companion.files.title = nyalakan folder yang Anda inginkan di bawah solstone
+
+macos.companion.mic.allowed.title = mikrofon diizinkan
+
+macos.companion.mic.title = nyalakan solstone di bawah Mikrofon
+
+macos.companion.photos.allowed.title = akses foto diizinkan
+
+macos.companion.photos.title = izinkan Akses Penuh untuk solstone di bawah Foto
+
+macos.companion.reopensolstone = buka ulang solstone
+
+macos.companion.returntosolstone = kembali ke solstone
+
+macos.companion.screen.allowed.detail = buka ulang solstone agar apa yang ada di layar Anda dapat masuk ke jurnal Anda.
+
+macos.companion.screen.allowed.title = perekaman layar diizinkan
+
+macos.companion.screen.drag.detail = nyalakan solstone jika sudah ada di Rekaman Layar & Audio Sistem, atau lepaskan di sana.
+
+macos.companion.screen.drag.title = seret solstone ke daftar atas
+
+macos.companion.screen.picker.detail = gunakan tombol + atas jika solstone belum tercantum.
+
+macos.companion.screen.picker.title = nyalakan solstone di daftar atas
+
+macos.companion.systemaudio.allowed.title = suara komputer diizinkan
+
+macos.companion.systemaudio.drag.detail = nyalakan solstone jika sudah ada di Hanya Rekaman Audio Sistem, atau lepaskan di sana.
+
+macos.companion.systemaudio.drag.title = seret solstone ke daftar bawah
+
+macos.companion.systemaudio.picker.detail = gunakan tombol + bawah jika solstone belum tercantum.
+
+macos.companion.systemaudio.picker.title = nyalakan solstone di daftar bawah
+
+macos.copy.settingspermissionsenablesystemaudio = aktifkan suara komputer
+
+macos.copy.settingspermissionssystemaudiodenied = suara komputer dinonaktifkan di Pengaturan Sistem. izinkan solstone di bawah Hanya Rekaman Audio Sistem.
+
+macos.copy.settingspermissionssystemaudioexplainer = berikan izin agar suara yang diputar mac Anda dapat masuk ke jurnal Anda.
+
+macos.copy.setupaudioexplainer = mikrofon dan suara komputer Anda tetap nonaktif sampai Anda mengaktifkannya. apa yang Anda aktifkan masuk ke jurnal Anda.
+
+macos.copy.setupaudioturnon = aktifkan audio
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = suara komputer nonaktif untuk aplikasi solstone.
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = aplikasi solstone perlu akses suara komputer.
+
+macos.desktopshellmodel.withactivity = dengan aktivitas layar
+
+macos.local.createmenu = buat jurnal Anda…
+
+macos.local.home = beri tempat bagi kenangan Anda
+
+macos.local.homeconnected = jurnal Anda sudah terhubung
+
+macos.local.homefilling = kenangan Anda sedang masuk ke jurnal
+
+macos.local.homeinvite = aktifkan sumber kapan saja. apa yang masuk akan menunggu di mac ini sampai Anda memiliki jurnal.
+
+macos.local.homeleft = { $count ->
+       *[other] { $count } lagi yang belum masuk ke jurnal
+    }
+
+macos.local.homewaiting = { $count ->
+       *[other] { $count } kenangan menunggu jurnal Anda
+    }
+
+macos.local.homewaitingline = setelah jurnal Anda terhubung, apa yang menunggu akan masuk ke jurnal. jurnal yang Anda buat di sini tersimpan di mac ini.

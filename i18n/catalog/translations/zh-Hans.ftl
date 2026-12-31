@@ -494,9 +494,9 @@ macos.copy.setupopenthejournalapptocontinue = 打开 journal 应用以继续。
 
 macos.copy.setupscreenandcomputersound = 屏幕和电脑声音
 
-macos.copy.setupscreenexplainer = 屏幕画面、电脑声音、所用应用的名称及其窗口标题会一同进入你的 journal。屏幕和电脑声音来源在你打开前会保持关闭。
+macos.copy.setupscreenexplainer = 屏幕画面、所用应用的名称及其窗口标题会一同进入你的 journal。屏幕来源在你打开前会保持关闭。
 
-macos.copy.setupscreenheadline = 分享你的屏幕和电脑声音
+macos.copy.setupscreenheadline = 分享你的屏幕
 
 macos.copy.setupscreenleftout = 设置里列出的 1Password、Bitwarden 和其他密码管理器应用已排除，但你的浏览器里的密码管理器没有被排除。
 
@@ -510,7 +510,7 @@ macos.copy.setupscreenstatuspaused = 屏幕已暂停
 
 macos.copy.setupscreenstorage = 你分享的内容会留在这台 mac 上，直到进入你自己的设备上的 journal。你的 journal 始终是私密的，而且只属于你。
 
-macos.copy.setupturnonscreen = 打开屏幕和电脑声音
+macos.copy.setupturnonscreen = 打开屏幕
 
 macos.copy.setupwelcomeheadline = 欢迎使用 solstone。
 
@@ -982,9 +982,9 @@ macos.desktopshellmodel.turnitonanytime = 你可以随时打开。
 
 macos.desktopshellmodel.updateready = 更新已就绪 · 退出并重新打开时会安装
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = 此项开启时，solstone 应用从你的麦克风收下声音，全部进入你的 journal。
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = 此项开启时，solstone 应用收下来自你麦克风的声音和你的 mac 播放的声音，全部进入你的 journal。
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = 此项开启时，solstone 应用收下你屏幕上的内容、你的 mac 播放的声音，以及你正在使用哪些应用和窗口，全部进入你的 journal。
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = 此项开启时，solstone 应用收下你屏幕上的内容，以及你正在使用哪些应用和窗口，全部进入你的 journal。
 
 macos.desktopshellmodel.withcomputersound = 带电脑声音
 
@@ -1470,9 +1470,9 @@ macos.settings.yourjournalisgettingitsownapp = 你的 journal 正在获得自己
 
 macos.settings.yourmemoriesaresentonlytoyour = 你的记忆只发送到你配置的 journal。没有别的，也不发往别处。
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = 你暂停时，以及屏幕和电脑声音关闭时，屏幕活动仍会继续。
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = 你暂停时，以及屏幕关闭时，屏幕活动仍会继续。
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = 把应用名称、窗口标题和活跃或空闲时间添加到你的 journal，并在你允许{ $slot0 }{ $value0 }时添加浏览器地址。它随屏幕和电脑声音一起启动和暂停。
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = 把应用名称、窗口标题和活跃或空闲时间添加到你的 journal，并在你允许{ $slot0 }{ $value0 }时添加浏览器地址。它随屏幕一起启动和暂停。
 
 macos.settingsview.allowforactivity = 允许{ $slot0 }{ $value0 }{ $slot1 }用于屏幕活动
 
@@ -2688,9 +2688,9 @@ macos.addmore.setup = 设置
 
 macos.addmore.opensinjournal = 在你的 journal 里打开
 
-macos.addmore.local.audio = 来自麦克风的声音
+macos.addmore.local.audio = 来自麦克风的声音和电脑声音
 
-macos.addmore.local.screen = 屏幕上的内容、电脑声音和屏幕活动
+macos.addmore.local.screen = 屏幕上的内容和屏幕活动
 
 macos.addmore.local.terminal = 你的 tmux 会话
 
@@ -2704,7 +2704,7 @@ macos.addmore.local.folders = 所选文件夹中的文档、笔记、转写和�
 
 macos.addmore.journal.loading = 正在加载 journal 来源…
 
-macos.addmore.journal.unpaired = 连接你的 journal 即可添加电子邮件和其他 journal 同步。
+macos.addmore.journal.unpaired = 电子邮件、AI 聊天以及从其他应用导入的内容都需要 journal。
 
 macos.addmore.journal.notready = 在你的 journal 里完成这台 mac 的连接，来添加 journal 同步。
 
@@ -3876,3 +3876,119 @@ macos.folders.software.toggle = 导入软件包
 macos.screenshot.tileprogress = { $count ->
     *[other] 已完成 { $done }/{ $total }
 }
+
+macos.companion.accessibility.add.detail = 添加你的浏览器，并选择“始终”，而不是“先请求许可”。
+
+macos.companion.accessibility.add.title = 点按 +，选择 solstone，再点按“选取App”
+
+macos.companion.accessibility.allowed.title = 浏览器访问已允许
+
+macos.companion.accessibility.browsers.detail = 点按 solstone 旁边的 ⓘ，添加缺失的浏览器，并选择“始终”，而不是“先请求许可”。
+
+macos.companion.accessibility.browsers.title = 将 { $browsers } 设为“始终”
+
+macos.companion.accessibility.drag.detail = 如果 solstone 已在“{ $list }”中，直接打开开关；否则将它拖到那里。
+
+macos.companion.accessibility.drag.title = 将 solstone 拖到上方列表中
+
+macos.companion.accessibility.legacy.allowed.title = “{ $list }”已允许
+
+macos.companion.automation.title = 在 solstone 下打开“备忘录”
+
+macos.companion.back = 返回 solstone
+
+macos.companion.browser.allowed.a11y = { $browser }，已允许
+
+macos.companion.browser.pending.a11y = { $browser }，尚未允许
+
+macos.companion.continue.detail = 返回 solstone 继续。
+
+macos.companion.copyapppath = 复制应用路径
+
+macos.companion.copyapppath.hint = 在应用选取器中按 ⇧⌘G 并粘贴。
+
+macos.companion.dragchip.a11y = 将 solstone 拖到上方列表中
+
+macos.companion.dragchip.hint = 向上拖动
+
+macos.companion.files.title = 在 solstone 下打开你需要的文件夹
+
+macos.companion.mic.allowed.title = 麦克风已允许
+
+macos.companion.mic.title = 在“麦克风”下打开 solstone
+
+macos.companion.photos.allowed.title = 照片访问已允许
+
+macos.companion.photos.title = 在“照片”下为 solstone 允许“完全访问”
+
+macos.companion.reopensolstone = 重新打开 solstone
+
+macos.companion.returntosolstone = 返回 solstone
+
+macos.companion.screen.allowed.detail = 重新打开 solstone，让屏幕上的内容可以进入你的 journal。
+
+macos.companion.screen.allowed.title = 屏幕录制已允许
+
+macos.companion.screen.drag.detail = 如果 solstone 已在“录屏与系统录音”中，直接打开开关；否则将它拖到那里。
+
+macos.companion.screen.drag.title = 将 solstone 拖到上方列表中
+
+macos.companion.screen.picker.detail = 如果 solstone 尚未列出，使用上方的 +。
+
+macos.companion.screen.picker.title = 在上方列表中打开 solstone
+
+macos.companion.systemaudio.allowed.title = 电脑声音已允许
+
+macos.companion.systemaudio.drag.detail = 如果 solstone 已在“仅系统录音”中，直接打开开关；否则将它拖到那里。
+
+macos.companion.systemaudio.drag.title = 将 solstone 拖到下方列表中
+
+macos.companion.systemaudio.picker.detail = 如果 solstone 尚未列出，使用下方的 +。
+
+macos.companion.systemaudio.picker.title = 在下方列表中打开 solstone
+
+macos.copy.settingspermissionsenablesystemaudio = 启用电脑声音
+
+macos.copy.settingspermissionssystemaudiodenied = 系统设置中已关闭电脑声音。在“仅系统录音”下允许 solstone。
+
+macos.copy.settingspermissionssystemaudioexplainer = 授予此权限，让 mac 播放的声音可以进入你的 journal。
+
+macos.copy.setupaudioexplainer = 麦克风和电脑声音在你打开之前会保持关闭。你打开的来源所收下的内容会进入你的 journal。
+
+macos.copy.setupaudioturnon = 打开音频
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = solstone 应用的电脑声音权限已关闭。
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = solstone 应用需要电脑声音访问权限。
+
+macos.desktopshellmodel.withactivity = 含屏幕活动
+
+macos.desktopsource.computersoundtakesin = 收下你的 mac 播放的声音，包括通话和媒体，全部进入你的 journal。
+
+macos.desktopsource.leftoutappliestocomputersound = 在“屏幕”下排除的应用，也会排除在电脑声音之外。
+
+macos.local.createmenu = 创建你的 journal…
+
+macos.local.home = 为你的记忆安个家
+
+macos.local.homeconnected = 你的 journal 已连接
+
+macos.local.homefilling = 你的记忆正在进入 journal
+
+macos.local.homeinvite = 你可以随时打开来源。收下的内容会先留在这台 mac 上等待，直到你有了 journal。
+
+macos.local.homeleft = { $count ->
+    *[other] 还有 { $count } 条待进入
+}
+
+macos.local.homewaiting = { $count ->
+    *[other] { $count } 条记忆正等待你的 journal
+}
+
+macos.local.homewaitingline = 连接 journal 后，等待中的内容就会进入。在这里创建的 journal 保存在这台 mac 上。
+
+macos.uicopy.microphoneandcomputersound = 麦克风和电脑声音
+
+macos.uicopy.screenandcomputersound = 屏幕和电脑声音
+
+macos.uicopy.sourceunavailableformat = { $unavailable }不可用。{ $running }正在运行。

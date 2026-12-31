@@ -30,9 +30,9 @@ macos.addmore.journal.notready = hoàn tất kết nối máy mac này trong m�
 
 macos.addmore.journal.opensources = mở phần nguồn trong nhật ký của bạn
 
-macos.addmore.journal.unpaired = kết nối nhật ký để thêm email và các lượt đồng bộ khác.
+macos.addmore.journal.unpaired = email, trò chuyện AI và bản nhập từ ứng dụng khác cần có nhật ký.
 
-macos.addmore.local.audio = âm thanh từ micrô của bạn
+macos.addmore.local.audio = âm thanh từ micrô của bạn và âm thanh máy tính
 
 macos.addmore.local.browsers = trang bạn mở trên các trang web bạn cho phép
 
@@ -46,7 +46,7 @@ macos.addmore.local.obsidian = ghi chú markdown từ vault trên máy mac này
 
 macos.addmore.local.photos = ảnh mà nhật ký của bạn chọn từ thư viện Ảnh
 
-macos.addmore.local.screen = nội dung trên màn hình, âm thanh máy tính và hoạt động
+macos.addmore.local.screen = nội dung trên màn hình và hoạt động
 
 macos.addmore.local.screenshots = ảnh chụp màn hình đã lưu trên máy mac này
 
@@ -526,9 +526,9 @@ macos.copy.setupopenthejournalapptocontinue = mở ứng dụng journal để ti
 
 macos.copy.setupscreenandcomputersound = màn hình và âm thanh máy tính
 
-macos.copy.setupscreenexplainer = màn hình và âm thanh máy tính đi vào nhật ký của bạn, kèm ứng dụng bạn dùng và tiêu đề cửa sổ. cả hai vẫn tắt cho đến khi bạn bật.
+macos.copy.setupscreenexplainer = màn hình đi vào nhật ký của bạn, kèm ứng dụng bạn dùng và tiêu đề cửa sổ. mục này vẫn tắt cho đến khi bạn bật.
 
-macos.copy.setupscreenheadline = chia sẻ màn hình và âm thanh máy tính
+macos.copy.setupscreenheadline = chia sẻ màn hình
 
 macos.copy.setupscreenleftout = 1Password, Bitwarden và các ứng dụng quản lý mật khẩu khác trong cài đặt được bỏ qua, nhưng trình quản lý mật khẩu trong trình duyệt thì không bị bỏ qua.
 
@@ -542,7 +542,7 @@ macos.copy.setupscreenstatuspaused = màn hình đã tạm dừng
 
 macos.copy.setupscreenstorage = những gì bạn chia sẻ ở lại trên máy mac này cho đến khi đi vào nhật ký trên thiết bị của bạn. nhật ký của bạn luôn riêng tư, chỉ là của bạn.
 
-macos.copy.setupturnonscreen = bật màn hình và âm thanh máy tính
+macos.copy.setupturnonscreen = bật màn hình
 
 macos.copy.setupwelcomeheadline = chào mừng bạn đến với solstone.
 
@@ -774,9 +774,9 @@ macos.desktopshellmodel.waitingcount = { $count ->
    *[other] { $count } mục đang chờ
 }
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = khi mục này đang bật, ứng dụng solstone nhận âm thanh từ micrô của bạn, và tất cả đi vào nhật ký của bạn.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = khi mục này đang bật, ứng dụng solstone nhận âm thanh từ micrô của bạn và âm thanh máy mac phát, và tất cả đi vào nhật ký của bạn.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = khi mục này đang bật, ứng dụng solstone nhận nội dung trên màn hình, âm thanh máy mac phát, cùng ứng dụng và cửa sổ bạn đang dùng, và tất cả đi vào nhật ký của bạn.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = khi mục này đang bật, ứng dụng solstone nhận nội dung trên màn hình cùng ứng dụng và cửa sổ bạn đang dùng, và tất cả đi vào nhật ký của bạn.
 
 macos.desktopshellmodel.withcomputersound = kèm âm thanh máy tính
 
@@ -2125,3 +2125,109 @@ macos.webtile.menu.manage = quản lý trong mục ô
 macos.webtile.menu.reload = tải lại ô
 
 macos.webtile.offline = hiện chưa kết nối được tới nhật ký của bạn. kết nối lại để mở ô này.
+
+macos.companion.accessibility.add.detail = thêm trình duyệt của bạn và chọn Luôn luôn thay vì Hỏi trước.
+
+macos.companion.accessibility.add.title = nhấp +, chọn solstone, rồi chọn Chọn ứng dụng
+
+macos.companion.accessibility.allowed.title = đã cho phép truy cập trình duyệt
+
+macos.companion.accessibility.browsers.detail = nhấp ⓘ bên cạnh solstone, thêm trình duyệt còn thiếu, và chọn Luôn luôn thay vì Hỏi trước.
+
+macos.companion.accessibility.browsers.title = đặt { $browsers } thành Luôn luôn
+
+macos.companion.accessibility.drag.detail = bật solstone nếu đã có trong { $list }, hoặc thả ứng dụng vào đó.
+
+macos.companion.accessibility.drag.title = kéo solstone vào danh sách ở trên
+
+macos.companion.accessibility.legacy.allowed.title = đã cho phép { $list }
+
+macos.companion.automation.title = bật Ghi chú bên dưới solstone
+
+macos.companion.back = quay lại solstone
+
+macos.companion.browser.allowed.a11y = { $browser }, đã cho phép
+
+macos.companion.browser.pending.a11y = { $browser }, chưa cho phép
+
+macos.companion.continue.detail = quay lại solstone để tiếp tục.
+
+macos.companion.copyapppath = sao chép đường dẫn ứng dụng
+
+macos.companion.copyapppath.hint = trong hộp chọn ứng dụng, nhấn ⇧⌘G rồi dán.
+
+macos.companion.dragchip.a11y = kéo solstone vào danh sách ở trên
+
+macos.companion.dragchip.hint = kéo lên
+
+macos.companion.files.title = bật các thư mục bạn muốn bên dưới solstone
+
+macos.companion.mic.allowed.title = đã cho phép micrô
+
+macos.companion.mic.title = bật solstone bên dưới Micrô
+
+macos.companion.photos.allowed.title = đã cho phép truy cập ảnh
+
+macos.companion.photos.title = cho phép Truy cập đầy đủ cho solstone bên dưới Ảnh
+
+macos.companion.reopensolstone = mở lại solstone
+
+macos.companion.returntosolstone = quay lại solstone
+
+macos.companion.screen.allowed.detail = mở lại solstone để nội dung trên màn hình đi vào nhật ký của bạn.
+
+macos.companion.screen.allowed.title = đã cho phép ghi màn hình
+
+macos.companion.screen.drag.detail = bật solstone nếu đã có trong Bản ghi âm thanh hệ thống & màn hình, hoặc thả ứng dụng vào đó.
+
+macos.companion.screen.drag.title = kéo solstone vào danh sách phía trên
+
+macos.companion.screen.picker.detail = dùng nút + phía trên nếu solstone chưa có trong danh sách.
+
+macos.companion.screen.picker.title = bật solstone trong danh sách phía trên
+
+macos.companion.systemaudio.allowed.title = đã cho phép âm thanh máy tính
+
+macos.companion.systemaudio.drag.detail = bật solstone nếu đã có trong Chỉ ghi âm thanh hệ thống, hoặc thả ứng dụng vào đó.
+
+macos.companion.systemaudio.drag.title = kéo solstone vào danh sách phía dưới
+
+macos.companion.systemaudio.picker.detail = dùng nút + phía dưới nếu solstone chưa có trong danh sách.
+
+macos.companion.systemaudio.picker.title = bật solstone trong danh sách phía dưới
+
+macos.copy.settingspermissionsenablesystemaudio = bật âm thanh máy tính
+
+macos.copy.settingspermissionssystemaudiodenied = âm thanh máy tính đang tắt trong Cài đặt hệ thống. cho phép solstone bên dưới Chỉ ghi âm thanh hệ thống.
+
+macos.copy.settingspermissionssystemaudioexplainer = cấp quyền để âm thanh máy mac phát đi vào nhật ký của bạn.
+
+macos.copy.setupaudioexplainer = micrô và âm thanh máy tính vẫn tắt cho đến khi bạn bật. những gì bạn bật sẽ đi vào nhật ký của bạn.
+
+macos.copy.setupaudioturnon = bật âm thanh
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = âm thanh máy tính đang tắt cho ứng dụng solstone.
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = ứng dụng solstone cần quyền truy cập âm thanh máy tính.
+
+macos.desktopshellmodel.withactivity = kèm hoạt động
+
+macos.local.createmenu = tạo nhật ký của bạn…
+
+macos.local.home = cho ký ức của bạn một mái nhà
+
+macos.local.homeconnected = nhật ký của bạn đã kết nối
+
+macos.local.homefilling = ký ức của bạn đang vào nhật ký
+
+macos.local.homeinvite = bật nguồn lúc nào cũng được. những gì đi vào sẽ chờ trên máy mac này cho đến khi bạn có nhật ký.
+
+macos.local.homeleft = { $count ->
+   *[other] còn { $count } mục chưa vào nhật ký
+}
+
+macos.local.homewaiting = { $count ->
+   *[other] { $count } ký ức đang chờ nhật ký của bạn
+}
+
+macos.local.homewaitingline = khi nhật ký của bạn đã kết nối, những gì đang chờ sẽ đi vào. nhật ký bạn tạo tại đây sẽ nằm trên máy mac này.

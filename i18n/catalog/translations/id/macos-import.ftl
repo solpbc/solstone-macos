@@ -1831,9 +1831,9 @@ macos.screenshotcopy.screenshots.plural = { $count ->
     *[other] { $display } tangkapan layar
 }
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = aktivitas layar tetap berjalan saat Anda menjeda, dan saat layar serta suara komputer nonaktif.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = aktivitas layar tetap berjalan saat Anda menjeda, dan saat layar nonaktif.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = aplikasi menambahkan nama aplikasi, judul jendela, serta waktu aktif atau tanpa aktivitas ke jurnal Anda, dan alamat browser jika Anda mengizinkan{ $slot0 }{ $value0 }. dimulai dan dijeda bersama layar dan suara komputer.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = aplikasi menambahkan nama aplikasi, judul jendela, serta waktu aktif atau tanpa aktivitas ke jurnal Anda, dan alamat browser jika Anda mengizinkan{ $slot0 }{ $value0 }. dimulai dan dijeda bersama layar.
 
 macos.settingsview.allowforactivity = izinkan{ $slot0 }{ $value0 }{ $slot1 }untuk aktivitas layar
 
@@ -2136,3 +2136,13 @@ macos.settingsview.waitingforbrowsersinsystemsettings = menunggu { $value0 }. iz
 macos.screenshot.tileprogress = { $count ->
    *[other] { $done } dari { $total } selesai
 }
+
+macos.desktopsource.computersoundtakesin = aplikasi menerima suara yang diputar mac Anda, termasuk panggilan dan media, dan semuanya masuk ke jurnal Anda.
+
+macos.desktopsource.leftoutappliestocomputersound = aplikasi yang Anda kecualikan di bagian layar juga tidak disertakan dalam suara komputer.
+
+macos.uicopy.microphoneandcomputersound = mikrofon dan suara komputer
+
+macos.uicopy.screenandcomputersound = layar dan suara komputer
+
+macos.uicopy.sourceunavailableformat = { $unavailable } tidak tersedia. { $running } berjalan.

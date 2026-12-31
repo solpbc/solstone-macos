@@ -494,9 +494,9 @@ macos.copy.setupopenthejournalapptocontinue = కొనసాగించడా�
 
 macos.copy.setupscreenandcomputersound = స్క్రీన్, కంప్యూటర్ ధ్వని
 
-macos.copy.setupscreenexplainer = మీ స్క్రీన్, కంప్యూటర్ ధ్వని, మీరు వాడే యాప్‌లు, వాటి విండో టైటిళ్లు మీ జర్నల్‌లోకి వెళ్తాయి. మీరు ఆన్ చేసే వరకు అవి ఆఫ్‌లో ఉంటాయి.
+macos.copy.setupscreenexplainer = మీ స్క్రీన్, మీరు వాడే యాప్‌లు, వాటి విండో టైటిళ్లు మీ జర్నల్‌లోకి వెళ్తాయి. మీరు ఆన్ చేసే వరకు అది ఆఫ్‌లో ఉంటుంది.
 
-macos.copy.setupscreenheadline = మీ స్క్రీన్‌ను, కంప్యూటర్ ధ్వనిని పంచుకోండి
+macos.copy.setupscreenheadline = మీ స్క్రీన్‌ను పంచుకోండి
 
 macos.copy.setupscreenleftout = సెట్టింగ్‌ల జాబితాలో ఉన్న 1Password, Bitwarden, ఇతర పాస్‌వర్డ్ మేనేజర్ యాప్‌లు మినహాయించబడ్డాయి, కానీ మీ బ్రౌజర్‌లోపలి పాస్‌వర్డ్ మేనేజర్ మినహాయించబడదు.
 
@@ -510,7 +510,7 @@ macos.copy.setupscreenstatuspaused = స్క్రీన్ పాజ్
 
 macos.copy.setupscreenstorage = మీరు పంచుకున్నది మీ సొంత పరికరాల్లోని మీ జర్నల్‌లోకి వెళ్లే వరకు ఈ mac‌లోనే ఉంటుంది. మీ జర్నల్ ఎప్పుడూ ప్రైవేట్, మీదే.
 
-macos.copy.setupturnonscreen = స్క్రీన్‌ను, కంప్యూటర్ ధ్వనిని ఆన్ చేయండి
+macos.copy.setupturnonscreen = స్క్రీన్‌ను ఆన్ చేయండి
 
 macos.copy.setupwelcomeheadline = solstone‌కు స్వాగతం.
 
@@ -982,9 +982,9 @@ macos.desktopshellmodel.turnitonanytime = ఎప్పుడైనా ఆన్ 
 
 macos.desktopshellmodel.updateready = అప్‌డేట్ సిద్ధం · యాప్‌ను మూసి మళ్ళీ తెరిచినప్పుడు ఇన్‌స్టాల్ అవుతుంది
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = ఇది ఆన్‌లో ఉన్నప్పుడు, solstone యాప్ మీ మైక్రోఫోన్‌ల నుండి ధ్వనిని స్వీకరిస్తుంది, మరియు అంతా మీ జర్నల్‌లోకి వెళుతుంది.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = ఇది ఆన్‌లో ఉన్నప్పుడు, solstone యాప్ మీ మైక్రోఫోన్‌ల నుండి ధ్వనిని, మీ mac వినిపించే ధ్వనిని స్వీకరిస్తుంది; అంతా మీ జర్నల్‌లోకి వెళుతుంది.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = ఇది ఆన్‌లో ఉన్నప్పుడు, solstone యాప్ మీ స్క్రీన్‌పై ఉన్నదాన్ని, మీ mac వినిపించే ధ్వనిని, మీరు వాడే యాప్‌లను మరియు విండోలను స్వీకరిస్తుంది, మరియు అంతా మీ జర్నల్‌లోకి వెళుతుంది.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = ఇది ఆన్‌లో ఉన్నప్పుడు, solstone యాప్ మీ స్క్రీన్‌పై ఉన్నదాన్ని, మీరు వాడే యాప్‌లను, విండోలను స్వీకరిస్తుంది; అంతా మీ జర్నల్‌లోకి వెళుతుంది.
 
 macos.desktopshellmodel.withcomputersound = కంప్యూటర్ ధ్వనితో
 
@@ -1470,9 +1470,9 @@ macos.settings.yourjournalisgettingitsownapp = మీ జర్నల్‌క�
 
 macos.settings.yourmemoriesaresentonlytoyour = మీ జ్ఞాపకాలు మీరు కాన్ఫిగర్ చేసిన జర్నల్‌కు మాత్రమే పంపబడతాయి. మరేదీ కాదు, మరెక్కడా కాదు.
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = మీరు పాజ్ చేసినా, స్క్రీన్ మరియు కంప్యూటర్ శబ్దం ఆఫ్‌లో ఉన్నా, స్క్రీన్ కార్యకలాపం కొనసాగుతుంది.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = మీరు పాజ్ చేసినా, స్క్రీన్ ఆఫ్‌లో ఉన్నా, స్క్రీన్ కార్యకలాపం కొనసాగుతుంది.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = మీ జర్నల్‌కు యాప్ పేర్లు, విండో టైటిల్‌లు, పనిలో ఉన్న లేదా పని లేని సమయాన్ని చేర్చుతుంది. మీరు{ $slot0 }{ $value0 } అనుమతిస్తే బ్రౌజర్ చిరునామాలను కూడా చేర్చుతుంది. స్క్రీన్‌, కంప్యూటర్ ధ్వనితో పాటే స్టార్ట్ అవుతుంది, పాజ్ అవుతుంది.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = మీ జర్నల్‌కు యాప్ పేర్లు, విండో టైటిల్‌లు, పనిలో ఉన్న లేదా పని లేని సమయాన్ని చేర్చుతుంది. మీరు{ $slot0 }{ $value0 } అనుమతిస్తే బ్రౌజర్ చిరునామాలను కూడా చేర్చుతుంది. స్క్రీన్‌తో పాటే స్టార్ట్ అవుతుంది, పాజ్ అవుతుంది.
 
 macos.settingsview.allowforactivity = స్క్రీన్ కార్యకలాపం కోసం{ $slot0 }{ $value0 }{ $slot1 }అనుమతించండి
 
@@ -2651,9 +2651,9 @@ macos.addmore.journal.notready = జర్నల్ సింక్‌లను 
 
 macos.addmore.journal.opensources = మీ జర్నల్‌లో మూలాలు తెరవండి
 
-macos.addmore.journal.unpaired = ఈమెయిల్, ఇతర జర్నల్ సింక్‌లను చేర్చడానికి మీ జర్నల్‌ను కనెక్ట్ చేయండి.
+macos.addmore.journal.unpaired = ఈమెయిల్, AI చాట్‌లు, ఇతర యాప్‌ల నుండి దిగుమతుల కోసం జర్నల్ అవసరం.
 
-macos.addmore.local.audio = మీ మైక్రోఫోన్ నుండి ధ్వని
+macos.addmore.local.audio = మీ మైక్రోఫోన్‌ల నుండి ధ్వని, కంప్యూటర్ ధ్వని
 
 macos.addmore.local.browsers = మీరు అనుమతించిన సైట్‌లలో మీరు వెళ్ళే పేజీలు
 
@@ -2661,7 +2661,7 @@ macos.addmore.local.folders = ఎంచుకున్న ఫోల్డర్�
 
 macos.addmore.local.obsidian = ఈ mac లో ఉన్న వాల్ట్ నుండి మార్క్‌డౌన్ నోట్‌లు
 
-macos.addmore.local.screen = మీ స్క్రీన్‌పై ఉన్నది, కంప్యూటర్ ధ్వని, కార్యకలాపం
+macos.addmore.local.screen = మీ స్క్రీన్‌పై ఉన్నది, స్క్రీన్ కార్యకలాపం
 
 macos.addmore.local.screenshots = ఈ mac లో సేవ్ చేసిన స్క్రీన్‌షాట్‌లు
 
@@ -4071,3 +4071,121 @@ macos.screenshot.tileprogress = { $count ->
     [one] { $total } స్క్రీన్‌షాట్‌లో { $done } పూర్తి
    *[other] { $total } స్క్రీన్‌షాట్‌లలో { $done } పూర్తి
 }
+
+macos.companion.accessibility.add.detail = మీ బ్రౌజర్‌లను చేర్చి, "Ask First" బదులు "Always" ఎంచుకోండి.
+
+macos.companion.accessibility.add.title = + నొక్కి, solstone ను ఎంచుకుని, ఆపై "Choose Apps" నొక్కండి
+
+macos.companion.accessibility.allowed.title = బ్రౌజర్ యాక్సెస్‌కు అనుమతి ఉంది
+
+macos.companion.accessibility.browsers.detail = solstone పక్కన ఉన్న ⓘ నొక్కి, లేని బ్రౌజర్‌లను చేర్చి, "Ask First" బదులు "Always" ఎంచుకోండి.
+
+macos.companion.accessibility.browsers.title = { $browsers } కోసం "Always" ఎంచుకోండి
+
+macos.companion.accessibility.drag.detail = solstone ఇప్పటికే { $list } జాబితాలో ఉంటే ఆన్ చేయండి, లేదా అక్కడ డ్రాప్ చేయండి.
+
+macos.companion.accessibility.drag.title = solstone ను పైన ఉన్న జాబితాలోకి లాగండి
+
+macos.companion.accessibility.legacy.allowed.title = { $list } కు అనుమతి ఉంది
+
+macos.companion.automation.title = solstone కింద Notes ను ఆన్ చేయండి
+
+macos.companion.back = తిరిగి solstone కు
+
+macos.companion.browser.allowed.a11y = { $browser }, అనుమతి ఉంది
+
+macos.companion.browser.pending.a11y = { $browser }, ఇంకా అనుమతి లేదు
+
+macos.companion.continue.detail = కొనసాగించడానికి solstone కు తిరిగి వెళ్ళండి.
+
+macos.companion.copyapppath = యాప్ పాత్ కాపీ చేయండి
+
+macos.companion.copyapppath.hint = యాప్ ఎంపిక విండోలో, ⇧⌘G నొక్కి పేస్ట్ చేయండి.
+
+macos.companion.dragchip.a11y = solstone ను పైన ఉన్న జాబితాలోకి లాగండి
+
+macos.companion.dragchip.hint = పైకి లాగండి
+
+macos.companion.files.title = solstone కింద మీకు కావలసిన ఫోల్డర్‌లను ఆన్ చేయండి
+
+macos.companion.mic.allowed.title = మైక్రోఫోన్‌కు అనుమతి ఉంది
+
+macos.companion.mic.title = Microphone కింద solstone ను ఆన్ చేయండి
+
+macos.companion.photos.allowed.title = ఫోటో యాక్సెస్‌కు అనుమతి ఉంది
+
+macos.companion.photos.title = Photos కింద solstone కు "Full Access" అనుమతించండి
+
+macos.companion.reopensolstone = solstone ను మళ్ళీ తెరవండి
+
+macos.companion.returntosolstone = solstone కు తిరిగి వెళ్ళండి
+
+macos.companion.screen.allowed.detail = మీ స్క్రీన్‌పై ఉన్నది మీ జర్నల్‌లోకి వెళ్ళేలా solstone ను మళ్ళీ తెరవండి.
+
+macos.companion.screen.allowed.title = స్క్రీన్ రికార్డింగ్‌కు అనుమతి ఉంది
+
+macos.companion.screen.drag.detail = solstone ఇప్పటికే Screen & System Audio Recording లో ఉంటే ఆన్ చేయండి, లేదా అక్కడ డ్రాప్ చేయండి.
+
+macos.companion.screen.drag.title = solstone ను పై జాబితాలోకి లాగండి
+
+macos.companion.screen.picker.detail = solstone ఇంకా జాబితాలో లేకపోతే పై + వాడండి.
+
+macos.companion.screen.picker.title = పై జాబితాలో solstone ను ఆన్ చేయండి
+
+macos.companion.systemaudio.allowed.title = కంప్యూటర్ ధ్వనికి అనుమతి ఉంది
+
+macos.companion.systemaudio.drag.detail = solstone ఇప్పటికే System Audio Recording Only లో ఉంటే ఆన్ చేయండి, లేదా అక్కడ డ్రాప్ చేయండి.
+
+macos.companion.systemaudio.drag.title = solstone ను కింది జాబితాలోకి లాగండి
+
+macos.companion.systemaudio.picker.detail = solstone ఇంకా జాబితాలో లేకపోతే కింది + వాడండి.
+
+macos.companion.systemaudio.picker.title = కింది జాబితాలో solstone ను ఆన్ చేయండి
+
+macos.copy.settingspermissionsenablesystemaudio = కంప్యూటర్ ధ్వని ఆన్ చేయండి
+
+macos.copy.settingspermissionssystemaudiodenied = System Settings లో కంప్యూటర్ ధ్వని ఆఫ్‌లో ఉంది. System Audio Recording Only కింద solstone ను అనుమతించండి.
+
+macos.copy.settingspermissionssystemaudioexplainer = మీ mac వినిపించే ధ్వని మీ జర్నల్‌లోకి వెళ్ళేలా దీనికి అనుమతి ఇవ్వండి.
+
+macos.copy.setupaudioexplainer = మీరు ఆన్ చేసే వరకు మీ మైక్రోఫోన్‌లు, కంప్యూటర్ ధ్వని ఆఫ్‌లోనే ఉంటాయి. మీరు ఆన్ చేసేది మీ జర్నల్‌లోకి వెళ్తుంది.
+
+macos.copy.setupaudioturnon = ఆడియో ఆన్ చేయండి
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = solstone యాప్‌కు కంప్యూటర్ ధ్వని ఆఫ్‌లో ఉంది.
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = solstone యాప్‌కు కంప్యూటర్ ధ్వని యాక్సెస్ కావాలి.
+
+macos.desktopshellmodel.withactivity = స్క్రీన్ కార్యకలాపంతో
+
+macos.desktopsource.computersoundtakesin = కాల్స్, మీడియాతో సహా మీ mac వినిపించే ధ్వనిని స్వీకరిస్తుంది; అంతా మీ జర్నల్‌లోకి వెళుతుంది.
+
+macos.desktopsource.leftoutappliestocomputersound = స్క్రీన్ కింద మీరు మినహాయించిన యాప్‌లు కంప్యూటర్ ధ్వనిలో కూడా చేరవు.
+
+macos.local.createmenu = మీ జర్నల్‌ను సృష్టించండి…
+
+macos.local.home = మీ జ్ఞాపకాలకు ఒక ఇల్లు ఇవ్వండి
+
+macos.local.homeconnected = మీ జర్నల్ కనెక్ట్ అయి ఉంది
+
+macos.local.homefilling = మీ జ్ఞాపకాలు జర్నల్‌లోకి వెళ్తున్నాయి
+
+macos.local.homeinvite = ఎప్పుడైనా ఏ మూలాన్నైనా ఆన్ చేయండి. మీకు జర్నల్ ఉండే వరకు లోపలికి వచ్చేది ఈ mac లోనే వేచి ఉంటుంది.
+
+macos.local.homeleft = { $count ->
+    [one] ఇంకా { $count } వెళ్ళాల్సి ఉంది
+   *[other] ఇంకా { $count } వెళ్ళాల్సి ఉన్నాయి
+}
+
+macos.local.homewaiting = { $count ->
+    [one] { $count } జ్ఞాపకం మీ జర్నల్ కోసం వేచి ఉంది
+   *[other] { $count } జ్ఞాపకాలు మీ జర్నల్ కోసం వేచి ఉన్నాయి
+}
+
+macos.local.homewaitingline = మీ జర్నల్ కనెక్ట్ అయ్యాక, వేచి ఉన్నవి లోపలికి వెళ్తాయి. ఇక్కడ మీరు సృష్టించే జర్నల్ ఈ mac లోనే ఉంటుంది.
+
+macos.uicopy.microphoneandcomputersound = మైక్రోఫోన్, కంప్యూటర్ ధ్వని
+
+macos.uicopy.screenandcomputersound = స్క్రీన్, కంప్యూటర్ ధ్వని
+
+macos.uicopy.sourceunavailableformat = { $unavailable }: అందుబాటులో లేదు. { $running }: నడుస్తోంది.

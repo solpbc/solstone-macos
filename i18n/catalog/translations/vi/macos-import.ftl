@@ -1836,9 +1836,9 @@ macos.screenshotcopy.screenshots.plural = { $count ->
    *[other] { $display } ảnh chụp màn hình
 }
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = hoạt động vẫn tiếp tục khi bạn tạm dừng, và khi màn hình cùng âm thanh máy tính đang tắt.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = hoạt động vẫn tiếp tục khi bạn tạm dừng, và khi nguồn màn hình đang tắt.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = thêm tên ứng dụng, tiêu đề cửa sổ và thời gian hoạt động hay rảnh vào nhật ký của bạn, cùng địa chỉ trình duyệt nếu bạn cho phép{ $slot0 }{ $value0 }. mục này bắt đầu và tạm dừng cùng màn hình và âm thanh máy tính.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = thêm tên ứng dụng, tiêu đề cửa sổ và thời gian hoạt động hay rảnh vào nhật ký của bạn, cùng địa chỉ trình duyệt nếu bạn cho phép{ $slot0 }{ $value0 }. mục này bắt đầu và tạm dừng cùng màn hình.
 
 macos.settingsview.allowforactivity = cho phép{ $slot0 }{ $value0 }{ $slot1 }cho hoạt động
 
@@ -2137,3 +2137,13 @@ macos.version.journalunknown = không rõ phiên bản nhật ký
 macos.version.lastknown = { $version } (lần cuối biết được)
 
 macos.version.unknown = không rõ
+
+macos.desktopsource.computersoundtakesin = nhận âm thanh máy mac phát, gồm cuộc gọi và tệp phương tiện, và tất cả đi vào nhật ký của bạn.
+
+macos.desktopsource.leftoutappliestocomputersound = ứng dụng bạn không đưa vào ở mục màn hình cũng không được đưa vào âm thanh máy tính.
+
+macos.uicopy.microphoneandcomputersound = micrô và âm thanh máy tính
+
+macos.uicopy.screenandcomputersound = màn hình và âm thanh máy tính
+
+macos.uicopy.sourceunavailableformat = { $unavailable } không có sẵn. { $running } đang chạy.

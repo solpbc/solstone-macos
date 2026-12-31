@@ -1914,9 +1914,9 @@ macos.screenshotcopy.screenshots.plural = { $count ->
    *[other] { $display } स्क्रीनशॉट
 }
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = तुम्ही पॉज केल्यावरही, तसेच स्क्रीन आणि कॉम्प्युटरचा आवाज बंद असतानाही ॲक्टिव्हिटी सुरू राहते.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = तुम्ही पॉज केल्यावरही, तसेच स्क्रीन बंद असतानाही ॲक्टिव्हिटी सुरू राहते.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = तुमच्या जर्नलमध्ये ॲप्सची नावे, विंडोची शीर्षके आणि वापरलेला किंवा वापरात नसलेला वेळ जोडते, आणि तुम्ही{ $slot0 }{ $value0 } ला अनुमती दिल्यास ब्राउझरचे पत्तेही जोडते. हे स्क्रीन आणि कॉम्प्युटरच्या आवाजासोबत सुरू होते आणि पॉज होते.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = तुमच्या जर्नलमध्ये ॲप्सची नावे, विंडोची शीर्षके आणि वापरलेला किंवा वापरात नसलेला वेळ जोडते, आणि तुम्ही{ $slot0 }{ $value0 } ला अनुमती दिल्यास ब्राउझरचे पत्तेही जोडते. हे स्क्रीनसोबत सुरू होते आणि पॉज होते.
 
 macos.settingsview.allowforactivity = ॲक्टिव्हिटीसाठी{ $slot0 }{ $value0 }{ $slot1 }ला अनुमती द्या
 
@@ -2222,3 +2222,13 @@ macos.version.journalunknown = जर्नलची आवृत्ती अ�
 macos.version.lastknown = { $version } (शेवटचे ज्ञात)
 
 macos.version.unknown = अज्ञात
+
+macos.desktopsource.computersoundtakesin = तुमचा mac वाजवत असलेला आवाज घेते, ज्यात कॉल आणि मीडिया समाविष्ट आहेत, आणि तो सर्व तुमच्या जर्नलमध्ये जातो.
+
+macos.desktopsource.leftoutappliestocomputersound = स्क्रीन विभागात तुम्ही वगळलेली ॲप्स कॉम्प्युटरच्या आवाजातूनही वगळली जातात.
+
+macos.uicopy.microphoneandcomputersound = मायक्रोफोन आणि कॉम्प्युटरचा आवाज
+
+macos.uicopy.screenandcomputersound = स्क्रीन आणि कॉम्प्युटरचा आवाज
+
+macos.uicopy.sourceunavailableformat = { $unavailable } उपलब्ध नाही. { $running } सुरू आहे.

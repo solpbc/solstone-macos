@@ -494,9 +494,9 @@ macos.copy.setupopenthejournalapptocontinue = ouvre l’app journal pour continu
 
 macos.copy.setupscreenandcomputersound = écran et son de l’ordinateur
 
-macos.copy.setupscreenexplainer = ton écran et le son de ton ordinateur vont dans ton journal, avec les apps que tu utilises et les titres de leurs fenêtres. ces sources restent désactivées jusqu’à ce que tu les actives.
+macos.copy.setupscreenexplainer = ton écran va dans ton journal, avec les apps que tu utilises et les titres de leurs fenêtres. il reste désactivé jusqu’à ce que tu l’actives.
 
-macos.copy.setupscreenheadline = partage ton écran et le son de ton ordinateur
+macos.copy.setupscreenheadline = partage ton écran
 
 macos.copy.setupscreenleftout = 1Password, Bitwarden et les autres gestionnaires de mots de passe listés dans les paramètres sont exclus. un gestionnaire de mots de passe dans ton navigateur ne l’est pas.
 
@@ -510,7 +510,7 @@ macos.copy.setupscreenstatuspaused = écran en pause
 
 macos.copy.setupscreenstorage = ce que tu partages reste sur ce mac jusqu’à son arrivée dans ton journal sur tes propres appareils. ton journal est toujours privé, rien qu’à toi.
 
-macos.copy.setupturnonscreen = activer l’écran et le son de l’ordinateur
+macos.copy.setupturnonscreen = activer l’écran
 
 macos.copy.setupwelcomeheadline = bienvenue dans solstone.
 
@@ -982,9 +982,9 @@ macos.desktopshellmodel.turnitonanytime = tu peux l’activer à tout moment.
 
 macos.desktopshellmodel.updateready = mise à jour prête · s’installe quand tu quittes et rouvres l’app
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = tant que cette source est activée, l’app solstone reçoit le son de tes microphones, et tout va dans ton journal.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = tant que cette source est activée, l’app solstone reçoit le son de tes microphones et le son joué par ton mac, et tout va dans ton journal.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = tant que cette source est activée, l’app solstone reçoit le contenu de ton écran, le son que joue ton mac et les apps et fenêtres que tu utilises. tout va dans ton journal.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = tant que cette source est activée, l’app solstone reçoit le contenu de ton écran et les apps et fenêtres que tu utilises. tout va dans ton journal.
 
 macos.desktopshellmodel.withcomputersound = avec le son de l’ordinateur
 
@@ -1470,9 +1470,9 @@ macos.settings.yourjournalisgettingitsownapp = ton journal va avoir sa propre ap
 
 macos.settings.yourmemoriesaresentonlytoyour = tes souvenirs sont envoyés uniquement au journal que tu as configuré. rien d’autre ne part, et rien ne va ailleurs.
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = l’activité continue pendant la pause et quand l’écran et le son de l’ordinateur sont désactivés.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = l’activité continue pendant la pause et quand l’écran est désactivé.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = l’app ajoute à ton journal les noms des apps, les titres des fenêtres et les durées d’activité ou d’inactivité, ainsi que les adresses du navigateur si tu autorises{ $slot0 }{ $value0 }. cette source démarre et se met en pause avec l’écran et le son de l’ordinateur.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = l’app ajoute à ton journal les noms des apps, les titres des fenêtres et les durées d’activité ou d’inactivité, ainsi que les adresses du navigateur si tu autorises{ $slot0 }{ $value0 }. cette source démarre et se met en pause avec l’écran.
 
 macos.settingsview.allowforactivity = autoriser{ $slot0 }{ $value0 }{ $slot1 }pour l’activité
 
@@ -2818,9 +2818,9 @@ macos.addmore.setup = configurer
 
 macos.addmore.opensinjournal = s’ouvre dans ton journal
 
-macos.addmore.local.audio = son de ton microphone
+macos.addmore.local.audio = son de tes microphones et son de l’ordinateur
 
-macos.addmore.local.screen = contenu de ton écran, son de l’ordinateur et activité
+macos.addmore.local.screen = contenu de ton écran et activité
 
 macos.addmore.local.terminal = tes sessions tmux
 
@@ -2834,7 +2834,7 @@ macos.addmore.local.folders = documents, notes, transcriptions et images de doss
 
 macos.addmore.journal.loading = chargement des sources du journal…
 
-macos.addmore.journal.unpaired = connecte ton journal pour ajouter les e-mails et autres synchronisations du journal.
+macos.addmore.journal.unpaired = les e-mails, les discussions avec une IA et les importations d’autres apps nécessitent un journal.
 
 macos.addmore.journal.notready = termine la connexion de ce mac dans "ton journal" pour ajouter des synchronisations du journal.
 
@@ -4202,3 +4202,123 @@ macos.screenshot.tileprogress = { $count ->
     [many] { $done } sur { $total } terminées
    *[other] { $done } sur { $total } terminées
 }
+
+macos.companion.accessibility.add.detail = ajoute tes navigateurs et choisis "Toujours" au lieu de "Demander d’abord".
+
+macos.companion.accessibility.add.title = clique sur +, choisis solstone, puis "Choisir des apps"
+
+macos.companion.accessibility.allowed.title = l’accès aux navigateurs est autorisé
+
+macos.companion.accessibility.browsers.detail = clique sur ⓘ à côté de solstone, ajoute les navigateurs manquants et choisis "Toujours" au lieu de "Demander d’abord".
+
+macos.companion.accessibility.browsers.title = règle { $browsers } sur "Toujours"
+
+macos.companion.accessibility.drag.detail = active solstone si l’app figure déjà dans { $list }, ou dépose-la dans la liste.
+
+macos.companion.accessibility.drag.title = fais glisser solstone dans la liste ci-dessus
+
+macos.companion.accessibility.legacy.allowed.title = autorisation accordée pour { $list }
+
+macos.companion.automation.title = active Notes sous solstone
+
+macos.companion.back = retour à solstone
+
+macos.companion.browser.allowed.a11y = { $browser }, autorisé
+
+macos.companion.browser.pending.a11y = { $browser }, pas encore autorisé
+
+macos.companion.continue.detail = reviens dans solstone pour continuer.
+
+macos.companion.copyapppath = copier le chemin de l’app
+
+macos.companion.copyapppath.hint = dans le sélecteur d’app, appuie sur ⇧⌘G et colle.
+
+macos.companion.dragchip.a11y = fais glisser solstone dans la liste ci-dessus
+
+macos.companion.dragchip.hint = glisser vers le haut
+
+macos.companion.files.title = active les dossiers que tu veux sous solstone
+
+macos.companion.mic.allowed.title = le microphone est autorisé
+
+macos.companion.mic.title = active solstone sous Microphone
+
+macos.companion.photos.allowed.title = l’accès aux photos est autorisé
+
+macos.companion.photos.title = autorise "Accès complet" pour solstone sous Photos
+
+macos.companion.reopensolstone = rouvrir solstone
+
+macos.companion.returntosolstone = revenir dans solstone
+
+macos.companion.screen.allowed.detail = rouvre solstone pour que le contenu de ton écran puisse aller dans ton journal.
+
+macos.companion.screen.allowed.title = l’enregistrement de l’écran est autorisé
+
+macos.companion.screen.drag.detail = active solstone si l’app figure déjà dans Enregistrement de l’écran et des sons du système, ou dépose-la dans la liste.
+
+macos.companion.screen.drag.title = fais glisser solstone dans la liste du haut
+
+macos.companion.screen.picker.detail = utilise le bouton + du haut si solstone n’est pas encore dans la liste.
+
+macos.companion.screen.picker.title = active solstone dans la liste du haut
+
+macos.companion.systemaudio.allowed.title = le son de l’ordinateur est autorisé
+
+macos.companion.systemaudio.drag.detail = active solstone si l’app figure déjà dans Enregistrement de l’audio du système uniquement, ou dépose-la dans la liste.
+
+macos.companion.systemaudio.drag.title = fais glisser solstone dans la liste du bas
+
+macos.companion.systemaudio.picker.detail = utilise le bouton + du bas si solstone n’est pas encore dans la liste.
+
+macos.companion.systemaudio.picker.title = active solstone dans la liste du bas
+
+macos.copy.settingspermissionsenablesystemaudio = activer le son de l’ordinateur
+
+macos.copy.settingspermissionssystemaudiodenied = le son de l’ordinateur est désactivé dans Réglages Système. autorise solstone sous Enregistrement de l’audio du système uniquement.
+
+macos.copy.settingspermissionssystemaudioexplainer = accorde cette autorisation pour que le son joué par ton mac puisse aller dans ton journal.
+
+macos.copy.setupaudioexplainer = tes microphones et le son de ton ordinateur restent désactivés jusqu’à ce que tu les actives. ce que tu actives va dans ton journal.
+
+macos.copy.setupaudioturnon = activer l’audio
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = le son de l’ordinateur est désactivé pour l’app solstone.
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = l’app solstone a besoin d’accéder au son de l’ordinateur.
+
+macos.desktopshellmodel.withactivity = avec l’activité
+
+macos.desktopsource.computersoundtakesin = l’app reçoit le son joué par ton mac, y compris les appels et les médias, et tout va dans ton journal.
+
+macos.desktopsource.leftoutappliestocomputersound = les apps que tu exclus sous écran restent aussi exclues du son de l’ordinateur.
+
+macos.local.createmenu = créer ton journal…
+
+macos.local.home = donne un foyer à tes souvenirs
+
+macos.local.homeconnected = ton journal est connecté
+
+macos.local.homefilling = tes souvenirs entrent dans ton journal
+
+macos.local.homeinvite = active une source à tout moment. ce qui arrive attend sur ce mac jusqu’à ce que tu aies un journal.
+
+macos.local.homeleft = { $count ->
+    [one] { $count } encore à intégrer
+    [many] { $count } encore à intégrer
+   *[other] { $count } encore à intégrer
+}
+
+macos.local.homewaiting = { $count ->
+    [one] { $count } souvenir attend ton journal
+    [many] { $count } de souvenirs attendent ton journal
+   *[other] { $count } souvenirs attendent ton journal
+}
+
+macos.local.homewaitingline = une fois ton journal connecté, ce qui attend y entre. un journal créé ici se trouve sur ce mac.
+
+macos.uicopy.microphoneandcomputersound = microphone et son de l’ordinateur
+
+macos.uicopy.screenandcomputersound = écran et son de l’ordinateur
+
+macos.uicopy.sourceunavailableformat = { $unavailable } : indisponible. { $running } : en cours.

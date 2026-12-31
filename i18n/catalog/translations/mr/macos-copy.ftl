@@ -30,9 +30,9 @@ macos.addmore.journal.notready = जर्नलचे सिंक जोडण
 
 macos.addmore.journal.opensources = तुमच्या जर्नलमधील स्रोत उघडा
 
-macos.addmore.journal.unpaired = ईमेल आणि जर्नलचे इतर सिंक जोडण्यासाठी तुमचे जर्नल कनेक्ट करा.
+macos.addmore.journal.unpaired = ईमेल, AI चॅट आणि इतर ॲप्समधील इंपोर्टसाठी जर्नल आवश्यक आहे.
 
-macos.addmore.local.audio = तुमच्या मायक्रोफोनमधील आवाज
+macos.addmore.local.audio = तुमच्या मायक्रोफोनमधील आवाज आणि कॉम्प्युटरचा आवाज
 
 macos.addmore.local.browsers = तुम्ही अनुमती दिलेल्या साइटवर तुम्ही पाहता ती पेज
 
@@ -46,7 +46,7 @@ macos.addmore.local.obsidian = या mac वरील vault मधील Markdo
 
 macos.addmore.local.photos = तुमचे जर्नल तुमच्या Photos लायब्ररीतून निवडते ते फोटो
 
-macos.addmore.local.screen = तुमच्या स्क्रीनवर जे आहे ते, कॉम्प्युटरचा आवाज आणि ॲक्टिव्हिटी
+macos.addmore.local.screen = तुमच्या स्क्रीनवर जे आहे ते आणि ॲक्टिव्हिटी
 
 macos.addmore.local.screenshots = या mac वर सेव्ह केलेले स्क्रीनशॉट
 
@@ -532,9 +532,9 @@ macos.copy.setupopenthejournalapptocontinue = पुढे सुरू ठे�
 
 macos.copy.setupscreenandcomputersound = स्क्रीन आणि कॉम्प्युटरचा आवाज
 
-macos.copy.setupscreenexplainer = तुमची स्क्रीन आणि तिच्यासोबतचा कॉम्प्युटरचा आवाज तुमच्या जर्नलमध्ये जातो, तसेच तुम्ही वापरता ती ॲप्स आणि त्यांच्या विंडोंची शीर्षकेही जातात. तुम्ही चालू करेपर्यंत हे सर्व बंद राहते.
+macos.copy.setupscreenexplainer = तुमची स्क्रीन, तुम्ही वापरता ती ॲप्स आणि त्यांच्या विंडोंची शीर्षके तुमच्या जर्नलमध्ये जातात. तुम्ही चालू करेपर्यंत हे बंद राहते.
 
-macos.copy.setupscreenheadline = तुमची स्क्रीन आणि कॉम्प्युटरचा आवाज शेअर करा
+macos.copy.setupscreenheadline = तुमची स्क्रीन शेअर करा
 
 macos.copy.setupscreenleftout = 1Password, Bitwarden आणि सेटिंग्जमध्ये दिलेली इतर पासवर्ड मॅनेजर ॲप्स वगळली जातात, पण तुमच्या ब्राउझरमधील पासवर्ड मॅनेजर वगळला जात नाही.
 
@@ -548,7 +548,7 @@ macos.copy.setupscreenstatuspaused = स्क्रीन पॉज केल�
 
 macos.copy.setupscreenstorage = तुम्ही जे शेअर करता ते तुमच्या स्वतःच्या डिव्हाइसवरील तुमच्या जर्नलमध्ये जाईपर्यंत या mac वर राहते. तुमचे जर्नल नेहमी खाजगी असते, फक्त तुमचे.
 
-macos.copy.setupturnonscreen = स्क्रीन आणि कॉम्प्युटरचा आवाज चालू करा
+macos.copy.setupturnonscreen = स्क्रीन चालू करा
 
 macos.copy.setupwelcomeheadline = solstone मध्ये तुमचे स्वागत आहे.
 
@@ -792,9 +792,9 @@ macos.desktopshellmodel.waitingcount = { $count ->
    *[other] { $count } प्रतीक्षेत
 }
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = हे चालू असताना, solstone ॲप तुमच्या मायक्रोफोनमधील आवाज घेते आणि तो सर्व तुमच्या जर्नलमध्ये जातो.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = हे चालू असताना, solstone ॲप तुमच्या मायक्रोफोनमधील आवाज आणि तुमचा mac वाजवत असलेला आवाज घेते आणि तो सर्व तुमच्या जर्नलमध्ये जातो.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = हे चालू असताना, solstone ॲप तुमच्या स्क्रीनवर जे आहे ते, तुमचा mac वाजवत असलेला आवाज आणि तुम्ही कोणती ॲप्स आणि विंडो वापरत आहात ते घेते. ते सर्व तुमच्या जर्नलमध्ये जाते.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = हे चालू असताना, solstone ॲप तुमच्या स्क्रीनवर जे आहे ते आणि तुम्ही कोणती ॲप्स आणि विंडो वापरत आहात ते घेते. ते सर्व तुमच्या जर्नलमध्ये जाते.
 
 macos.desktopshellmodel.withcomputersound = कॉम्प्युटरच्या आवाजासह
 
@@ -2199,3 +2199,111 @@ macos.webtile.menu.manage = "टाइल" मध्ये व्यवस्थ
 macos.webtile.menu.reload = टाइल पुन्हा लोड करा
 
 macos.webtile.offline = आत्ता तुमच्या जर्नलशी संपर्क होत नाही. ही टाइल उघडण्यासाठी पुन्हा कनेक्ट करा.
+
+macos.companion.accessibility.add.detail = तुमचे ब्राउझर जोडा आणि Ask First ऐवजी Always निवडा.
+
+macos.companion.accessibility.add.title = + वर क्लिक करा, solstone निवडा, नंतर Choose Apps निवडा
+
+macos.companion.accessibility.allowed.title = ब्राउझर ॲक्सेसला अनुमती दिली आहे
+
+macos.companion.accessibility.browsers.detail = solstone च्या बाजूला असलेल्या ⓘ वर क्लिक करा, राहिलेले कोणतेही ब्राउझर जोडा आणि Ask First ऐवजी Always निवडा.
+
+macos.companion.accessibility.browsers.title = { $browsers } साठी Always सेट करा
+
+macos.companion.accessibility.drag.detail = solstone आधीच { $list } मध्ये असल्यास ते चालू करा, किंवा तिथे सोडा.
+
+macos.companion.accessibility.drag.title = solstone वरील सूचीमध्ये ड्रॅग करा
+
+macos.companion.accessibility.legacy.allowed.title = { $list } ला अनुमती दिली आहे
+
+macos.companion.automation.title = solstone अंतर्गत Notes चालू करा
+
+macos.companion.back = solstone कडे परत
+
+macos.companion.browser.allowed.a11y = { $browser }, अनुमती दिली
+
+macos.companion.browser.pending.a11y = { $browser }, अजून अनुमती दिलेली नाही
+
+macos.companion.continue.detail = पुढे सुरू ठेवण्यासाठी solstone वर परत जा.
+
+macos.companion.copyapppath = ॲप पाथ कॉपी करा
+
+macos.companion.copyapppath.hint = ॲप निवडण्याच्या विंडोमध्ये ⇧⌘G दाबा आणि पेस्ट करा.
+
+macos.companion.dragchip.a11y = solstone वरील सूचीमध्ये ड्रॅग करा
+
+macos.companion.dragchip.hint = वर ड्रॅग करा
+
+macos.companion.files.title = solstone अंतर्गत तुम्हाला हवी ती फोल्डर चालू करा
+
+macos.companion.mic.allowed.title = मायक्रोफोनला अनुमती दिली आहे
+
+macos.companion.mic.title = Microphone मध्ये solstone चालू करा
+
+macos.companion.photos.allowed.title = फोटो ॲक्सेसला अनुमती दिली आहे
+
+macos.companion.photos.title = Photos मध्ये solstone ला Full Access ची अनुमती द्या
+
+macos.companion.reopensolstone = solstone पुन्हा उघडा
+
+macos.companion.returntosolstone = solstone वर परत जा
+
+macos.companion.screen.allowed.detail = तुमच्या स्क्रीनवर जे आहे ते तुमच्या जर्नलमध्ये जाऊ शकेल यासाठी solstone पुन्हा उघडा.
+
+macos.companion.screen.allowed.title = स्क्रीन रेकॉर्डिंगला अनुमती दिली आहे
+
+macos.companion.screen.drag.detail = solstone आधीच Screen & System Audio Recording मध्ये असल्यास ते चालू करा, किंवा तिथे सोडा.
+
+macos.companion.screen.drag.title = solstone वरील सूचीमध्ये ड्रॅग करा
+
+macos.companion.screen.picker.detail = solstone अजून सूचीमध्ये नसल्यास वरील + वापरा.
+
+macos.companion.screen.picker.title = वरील सूचीमध्ये solstone चालू करा
+
+macos.companion.systemaudio.allowed.title = कॉम्प्युटरच्या आवाजाला अनुमती दिली आहे
+
+macos.companion.systemaudio.drag.detail = solstone आधीच System Audio Recording Only मध्ये असल्यास ते चालू करा, किंवा तिथे सोडा.
+
+macos.companion.systemaudio.drag.title = solstone खालच्या सूचीमध्ये ड्रॅग करा
+
+macos.companion.systemaudio.picker.detail = solstone अजून सूचीमध्ये नसल्यास खालचा + वापरा.
+
+macos.companion.systemaudio.picker.title = खालच्या सूचीमध्ये solstone चालू करा
+
+macos.copy.settingspermissionsenablesystemaudio = कॉम्प्युटरचा आवाज चालू करा
+
+macos.copy.settingspermissionssystemaudiodenied = System Settings मध्ये कॉम्प्युटरचा आवाज बंद केला आहे. System Audio Recording Only मध्ये solstone ला अनुमती द्या.
+
+macos.copy.settingspermissionssystemaudioexplainer = तुमचा mac वाजवत असलेला आवाज तुमच्या जर्नलमध्ये जाऊ शकेल यासाठी ही अनुमती द्या.
+
+macos.copy.setupaudioexplainer = तुम्ही चालू करेपर्यंत तुमचे मायक्रोफोन आणि कॉम्प्युटरचा आवाज बंद राहतात. तुम्ही जे चालू करता ते तुमच्या जर्नलमध्ये जाते.
+
+macos.copy.setupaudioturnon = ऑडिओ चालू करा
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = solstone ॲपसाठी कॉम्प्युटरचा आवाज बंद आहे.
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = solstone ॲपला कॉम्प्युटरच्या आवाजाच्या ॲक्सेसची गरज आहे.
+
+macos.desktopshellmodel.withactivity = ॲक्टिव्हिटीसह
+
+macos.local.createmenu = तुमचे जर्नल तयार करा…
+
+macos.local.home = तुमच्या आठवणींना घर द्या
+
+macos.local.homeconnected = तुमचे जर्नल कनेक्ट झाले आहे
+
+macos.local.homefilling = तुमच्या आठवणी जर्नलमध्ये जात आहेत
+
+macos.local.homeinvite = कोणताही स्रोत कधीही चालू करा. जर्नल तयार होईपर्यंत जे येईल ते या mac वर प्रतीक्षेत राहते.
+
+macos.local.homeleft = { $count ->
+    [one] अजून जर्नलमध्ये जायचे बाकी: { $count }
+   *[other] अजून जर्नलमध्ये जायचे बाकी: { $count }
+}
+
+macos.local.homewaiting = { $count ->
+    [one] { $count } आठवण तुमच्या जर्नलच्या प्रतीक्षेत आहे
+   *[other] { $count } आठवणी तुमच्या जर्नलच्या प्रतीक्षेत आहेत
+}
+
+macos.local.homewaitingline = तुमचे जर्नल कनेक्ट होताच, प्रतीक्षेत असलेले सर्व जर्नलमध्ये जाईल. तुम्ही येथे तयार केलेले जर्नल या mac वर राहते.

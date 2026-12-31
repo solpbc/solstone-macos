@@ -1948,9 +1948,9 @@ macos.screenshotcopy.screenshots.plural = { $count ->
    *[other] { $display } capturas de tela
 }
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = a atividade na tela continua quando você pausa, e quando a tela e o som do computador estão desativados.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = a atividade na tela continua quando você pausa, e quando a tela está desativada.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = adiciona nomes de app, títulos de janela e tempo ativo ou inativo ao seu diário, e endereços de navegador se você permitir{ $slot0 }{ $value0 }. começa e fica em pausa junto com a tela e o som do computador.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = adiciona nomes de app, títulos de janela e tempo ativo ou inativo ao seu diário, e endereços de navegador se você permitir{ $slot0 }{ $value0 }. começa e fica em pausa junto com a tela.
 
 macos.settingsview.allowforactivity = permitir{ $slot0 }{ $value0 }{ $slot1 }para a atividade na tela
 
@@ -2306,3 +2306,13 @@ macos.screenshot.tileprogress = { $count ->
     [many] { $done } de { $total } concluídas
    *[other] { $done } de { $total } concluídas
 }
+
+macos.desktopsource.computersoundtakesin = recebe o som que o seu mac reproduz, incluindo chamadas e mídia, e tudo isso entra no seu diário.
+
+macos.desktopsource.leftoutappliestocomputersound = os apps que você deixa de fora em tela também ficam de fora do som do computador.
+
+macos.uicopy.microphoneandcomputersound = microfone e som do computador
+
+macos.uicopy.screenandcomputersound = tela e som do computador
+
+macos.uicopy.sourceunavailableformat = { $unavailable } indisponível. { $running } em execução.

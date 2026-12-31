@@ -52,9 +52,9 @@ macos.addmore.journal.notready = เชื่อมต่อ mac เครื่
 
 macos.addmore.journal.opensources = เปิดแหล่งข้อมูลใน journal ของคุณ
 
-macos.addmore.journal.unpaired = เชื่อมต่อกับ journal ของคุณเพื่อเพิ่มอีเมลและการซิงก์อื่น ๆ ของ journal
+macos.addmore.journal.unpaired = อีเมล แชต AI และการนำเข้าจากแอปอื่นต้องใช้ journal
 
-macos.addmore.local.audio = เสียงจากไมโครโฟนของคุณ
+macos.addmore.local.audio = เสียงจากไมโครโฟนของคุณและเสียงจากคอมพิวเตอร์
 
 macos.addmore.local.browsers = หน้าที่คุณเปิดดูในเว็บไซต์ที่คุณอนุญาต
 
@@ -62,7 +62,7 @@ macos.addmore.local.folders = เอกสาร โน้ต ข้อควา
 
 macos.addmore.local.obsidian = โน้ต Markdown จาก vault บน mac เครื่องนี้
 
-macos.addmore.local.screen = สิ่งที่อยู่บนหน้าจอ เสียงจากคอมพิวเตอร์ และกิจกรรม
+macos.addmore.local.screen = สิ่งที่อยู่บนหน้าจอและกิจกรรมบนเดสก์ท็อป
 
 macos.addmore.local.screenshots = ภาพหน้าจอที่บันทึกไว้บน mac เครื่องนี้
 
@@ -636,9 +636,9 @@ macos.copy.setupopenthejournalapptocontinue = เปิดแอป journal เ�
 
 macos.copy.setupscreenandcomputersound = หน้าจอและเสียงจากคอมพิวเตอร์
 
-macos.copy.setupscreenexplainer = ภาพหน้าจอและเสียงจากคอมพิวเตอร์จะเข้าสู่ journal ของคุณพร้อมชื่อแอปที่ใช้และชื่อหน้าต่าง ทั้งสองจะปิดไว้จนกว่าคุณจะเปิดใช้
+macos.copy.setupscreenexplainer = หน้าจอจะเข้าสู่ journal ของคุณพร้อมชื่อแอปที่ใช้และชื่อหน้าต่าง และจะปิดไว้จนกว่าคุณจะเปิดใช้
 
-macos.copy.setupscreenheadline = แชร์หน้าจอและเสียงจากคอมพิวเตอร์
+macos.copy.setupscreenheadline = แชร์หน้าจอของคุณ
 
 macos.copy.setupscreenleftout = จะเว้น 1Password, Bitwarden และแอปจัดการรหัสผ่านอื่นที่ระบุในการตั้งค่า ส่วนตัวจัดการรหัสผ่านในเบราว์เซอร์จะไม่ถูกเว้น
 
@@ -652,7 +652,7 @@ macos.copy.setupscreenstatuspaused = พักหน้าจอไว้
 
 macos.copy.setupscreenstorage = สิ่งที่คุณแชร์จะอยู่บน mac เครื่องนี้จนกว่าจะเข้าสู่ journal บนอุปกรณ์ของคุณเอง journal ของคุณเป็นส่วนตัวและเป็นของคุณคนเดียวเสมอ
 
-macos.copy.setupturnonscreen = เปิดหน้าจอและเสียงจากคอมพิวเตอร์
+macos.copy.setupturnonscreen = เปิดหน้าจอ
 
 macos.copy.setupwelcomeheadline = ยินดีต้อนรับสู่ solstone
 
@@ -1351,9 +1351,9 @@ macos.desktopshellmodel.turnitonanytime = คุณเปิดใช้ได�
 
 macos.desktopshellmodel.updateready = การอัปเดตพร้อมแล้ว · จะติดตั้งเมื่อปิดแล้วเปิดแอปอีกครั้ง
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = เมื่อเปิดไว้ แอป solstone จะรับเสียงจากไมโครโฟนของคุณ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = เมื่อเปิดไว้ แอป solstone จะรับเสียงจากไมโครโฟนของคุณและเสียงที่ mac เล่น แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = เมื่อเปิดไว้ แอป solstone จะรับภาพบนหน้าจอ เสียงที่ mac เล่น และข้อมูลว่าใช้แอปกับหน้าต่างใด แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = เมื่อเปิดไว้ แอป solstone จะรับภาพบนหน้าจอและข้อมูลว่าใช้แอปกับหน้าต่างใด แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
 
 macos.desktopshellmodel.withcomputersound = พร้อมเสียงจากคอมพิวเตอร์
 
@@ -2143,9 +2143,9 @@ macos.settings.yourjournalisgettingitsownapp = journal ของคุณกำ�
 
 macos.settings.yourmemoriesaresentonlytoyour = ความทรงจำของคุณจะถูกส่งไปยัง journal ที่คุณตั้งค่าไว้เท่านั้น จะไม่ส่งข้อมูลอื่นหรือส่งไปที่อื่น
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = กิจกรรมบนหน้าจอจะทำงานต่อเมื่อคุณพัก และเมื่อปิดหน้าจอกับเสียงจากคอมพิวเตอร์
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = กิจกรรมบนเดสก์ท็อปจะทำงานต่อเมื่อคุณพัก และเมื่อปิดหน้าจอ
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = เพิ่มชื่อแอป ชื่อหน้าต่าง และเวลาที่ใช้งานหรือไม่ได้ใช้งานใน journal ของคุณ รวมถึงที่อยู่เบราว์เซอร์หากคุณอนุญาต{ $slot0 }{ $value0 } การทำงานจะเริ่มและพักพร้อมหน้าจอกับเสียงจากคอมพิวเตอร์
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = เพิ่มชื่อแอป ชื่อหน้าต่าง และเวลาที่ใช้งานหรือไม่ได้ใช้งานใน journal ของคุณ รวมถึงที่อยู่เบราว์เซอร์หากคุณอนุญาต{ $slot0 }{ $value0 } การทำงานจะเริ่มและพักพร้อมหน้าจอ
 
 macos.settingsview.allowforactivity = อนุญาต{ $slot0 }{ $value0 }{ $slot1 }สำหรับกิจกรรมบนหน้าจอ
 
@@ -3876,3 +3876,119 @@ macos.folders.software.toggle = นำเข้าแพ็กเกจซอฟ
 macos.screenshot.tileprogress = { $count ->
    *[other] เสร็จแล้ว { $done } จาก { $total } ภาพ
 }
+
+macos.companion.accessibility.add.detail = เพิ่มเบราว์เซอร์ของคุณ แล้วเลือก "ตลอดเวลา" แทน "ถามก่อน"
+
+macos.companion.accessibility.add.title = คลิก + เลือก solstone แล้วคลิก "เลือกแอป"
+
+macos.companion.accessibility.allowed.title = อนุญาตการเข้าถึงเบราว์เซอร์แล้ว
+
+macos.companion.accessibility.browsers.detail = คลิก ⓘ ข้าง solstone เพิ่มเบราว์เซอร์ที่ยังไม่มี แล้วเลือก "ตลอดเวลา" แทน "ถามก่อน"
+
+macos.companion.accessibility.browsers.title = ตั้งค่า { $browsers } เป็น "ตลอดเวลา"
+
+macos.companion.accessibility.drag.detail = เปิด solstone หากมีอยู่ใน { $list } แล้ว หรือวางลงในรายการนั้น
+
+macos.companion.accessibility.drag.title = ลาก solstone ขึ้นไปวางในรายการด้านบน
+
+macos.companion.accessibility.legacy.allowed.title = อนุญาต { $list } แล้ว
+
+macos.companion.automation.title = เปิด "โน้ต" ใต้ solstone
+
+macos.companion.back = กลับไปที่ solstone
+
+macos.companion.browser.allowed.a11y = { $browser } อนุญาตแล้ว
+
+macos.companion.browser.pending.a11y = { $browser } ยังไม่ได้อนุญาต
+
+macos.companion.continue.detail = กลับไปที่ solstone เพื่อดำเนินการต่อ
+
+macos.companion.copyapppath = คัดลอกพาธของแอป
+
+macos.companion.copyapppath.hint = ในหน้าต่างเลือกแอป ให้กด ⇧⌘G แล้ววาง
+
+macos.companion.dragchip.a11y = ลาก solstone ขึ้นไปวางในรายการด้านบน
+
+macos.companion.dragchip.hint = ลากขึ้น
+
+macos.companion.files.title = เปิดโฟลเดอร์ที่ต้องการใต้ solstone
+
+macos.companion.mic.allowed.title = อนุญาตไมโครโฟนแล้ว
+
+macos.companion.mic.title = เปิด solstone ใต้ "ไมโครโฟน"
+
+macos.companion.photos.allowed.title = อนุญาตการเข้าถึงรูปภาพแล้ว
+
+macos.companion.photos.title = ให้สิทธิ์ "การเข้าถึงแบบเต็ม" สำหรับ solstone ใต้ "รูปภาพ"
+
+macos.companion.reopensolstone = เปิด solstone อีกครั้ง
+
+macos.companion.returntosolstone = กลับไปที่ solstone
+
+macos.companion.screen.allowed.detail = เปิด solstone อีกครั้งเพื่อให้สิ่งที่อยู่บนหน้าจอเข้าสู่ journal ของคุณได้
+
+macos.companion.screen.allowed.title = อนุญาตการบันทึกหน้าจอแล้ว
+
+macos.companion.screen.drag.detail = เปิด solstone หากมีอยู่ใน "การบันทึกหน้าจอและเสียงระบบ" แล้ว หรือวางลงในรายการนั้น
+
+macos.companion.screen.drag.title = ลาก solstone ขึ้นไปวางในรายการด้านบน
+
+macos.companion.screen.picker.detail = ใช้ปุ่ม + ด้านบนหากยังไม่มี solstone ในรายการ
+
+macos.companion.screen.picker.title = เปิด solstone ในรายการด้านบน
+
+macos.companion.systemaudio.allowed.title = อนุญาตเสียงจากคอมพิวเตอร์แล้ว
+
+macos.companion.systemaudio.drag.detail = เปิด solstone หากมีอยู่ใน "การบันทึกเสียงระบบเท่านั้น" แล้ว หรือวางลงในรายการนั้น
+
+macos.companion.systemaudio.drag.title = ลาก solstone ลงไปวางในรายการด้านล่าง
+
+macos.companion.systemaudio.picker.detail = ใช้ปุ่ม + ด้านล่างหากยังไม่มี solstone ในรายการ
+
+macos.companion.systemaudio.picker.title = เปิด solstone ในรายการด้านล่าง
+
+macos.copy.settingspermissionsenablesystemaudio = เปิดเสียงจากคอมพิวเตอร์
+
+macos.copy.settingspermissionssystemaudiodenied = ปิดเสียงจากคอมพิวเตอร์อยู่ในการตั้งค่าระบบ ให้อนุญาต solstone ใต้ "การบันทึกเสียงระบบเท่านั้น"
+
+macos.copy.settingspermissionssystemaudioexplainer = ให้สิทธิ์เพื่อให้เสียงที่ mac เล่นเข้าสู่ journal ของคุณได้
+
+macos.copy.setupaudioexplainer = ไมโครโฟนและเสียงจากคอมพิวเตอร์จะปิดไว้จนกว่าคุณจะเปิดใช้ สิ่งที่คุณเปิดใช้จะเข้าสู่ journal ของคุณ
+
+macos.copy.setupaudioturnon = เปิดเสียง
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = เสียงจากคอมพิวเตอร์ปิดอยู่สำหรับแอป solstone
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = แอป solstone ต้องใช้สิทธิ์เสียงจากคอมพิวเตอร์
+
+macos.desktopshellmodel.withactivity = พร้อมกิจกรรมบนหน้าจอ
+
+macos.desktopsource.computersoundtakesin = รับเสียงที่ mac เล่น รวมถึงการโทรและสื่อ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+
+macos.desktopsource.leftoutappliestocomputersound = แอปที่คุณเว้นไว้ใต้หน้าจอจะเว้นไว้จากเสียงจากคอมพิวเตอร์ด้วย
+
+macos.local.createmenu = สร้าง journal ของคุณ…
+
+macos.local.home = มอบบ้านให้ความทรงจำของคุณ
+
+macos.local.homeconnected = เชื่อมต่อ journal ของคุณแล้ว
+
+macos.local.homefilling = ความทรงจำของคุณกำลังเข้าสู่ journal
+
+macos.local.homeinvite = เปิดแหล่งข้อมูลได้ทุกเมื่อ ข้อมูลที่เข้ามาจะรออยู่บน mac เครื่องนี้จนกว่าคุณจะมี journal
+
+macos.local.homeleft = { $count ->
+       *[other] ยังรอเข้า journal อีก { $count } รายการ
+    }
+
+macos.local.homewaiting = { $count ->
+       *[other] ความทรงจำ { $count } รายการกำลังรอ journal ของคุณ
+    }
+
+macos.local.homewaitingline = เมื่อเชื่อมต่อกับ journal ของคุณแล้ว ข้อมูลที่รออยู่จะเข้าสู่ journal โดย journal ที่คุณสร้างที่นี่จะอยู่บน mac เครื่องนี้
+
+macos.uicopy.microphoneandcomputersound = ไมโครโฟนและเสียงจากคอมพิวเตอร์
+
+macos.uicopy.screenandcomputersound = หน้าจอและเสียงจากคอมพิวเตอร์
+
+macos.uicopy.sourceunavailableformat = { $unavailable } ใช้งานไม่ได้ { $running } กำลังทำงานอยู่

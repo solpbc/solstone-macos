@@ -494,9 +494,9 @@ macos.copy.setupopenthejournalapptocontinue = जारी रखने के �
 
 macos.copy.setupscreenandcomputersound = स्क्रीन और कंप्यूटर की आवाज़
 
-macos.copy.setupscreenexplainer = आपकी स्क्रीन, कंप्यूटर की आवाज़, इस्तेमाल किए गए ऐप और उनकी विंडो के शीर्षक आपके जर्नल में जाते हैं। ये तब तक बंद रहते हैं जब तक आप इन्हें चालू नहीं करते।
+macos.copy.setupscreenexplainer = आपकी स्क्रीन, इस्तेमाल किए गए ऐप और उनकी विंडो के शीर्षक आपके जर्नल में जाते हैं। यह तब तक बंद रहती है जब तक आप इसे चालू नहीं करते।
 
-macos.copy.setupscreenheadline = अपनी स्क्रीन और कंप्यूटर की आवाज़ साझा करें
+macos.copy.setupscreenheadline = अपनी स्क्रीन साझा करें
 
 macos.copy.setupscreenleftout = 1Password, Bitwarden और सेटिंग में दिए गए दूसरे पासवर्ड मैनेजर ऐप शामिल नहीं होते। ब्राउज़र के अंदर का पासवर्ड मैनेजर शामिल होता है।
 
@@ -510,7 +510,7 @@ macos.copy.setupscreenstatuspaused = स्क्रीन रुकी है
 
 macos.copy.setupscreenstorage = आप जो साझा करते हैं, वह इस Mac पर तब तक रहता है जब तक आपके अपने डिवाइस पर आपके जर्नल में न पहुँच जाए। आपका जर्नल हमेशा निजी है, सिर्फ़ आपका।
 
-macos.copy.setupturnonscreen = स्क्रीन और कंप्यूटर की आवाज़ चालू करें
+macos.copy.setupturnonscreen = स्क्रीन चालू करें
 
 macos.copy.setupwelcomeheadline = solstone में आपका स्वागत है।
 
@@ -982,9 +982,9 @@ macos.desktopshellmodel.turnitonanytime = इसे किसी भी सम�
 
 macos.desktopshellmodel.updateready = अपडेट तैयार है · ऐप बंद करके फिर खोलने पर इंस्टॉल होगा
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = इसके चालू रहने पर solstone ऐप आपके माइक्रोफ़ोन की आवाज़ लेता है और वह सब आपके जर्नल में जाती है।
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = इसके चालू रहने पर solstone ऐप आपके माइक्रोफ़ोन की आवाज़ और आपके Mac पर चलने वाली आवाज़ लेता है, और वह सब आपके जर्नल में जाती है।
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = इसके चालू रहने पर solstone ऐप आपकी स्क्रीन पर दिख रही चीज़ें, Mac की आवाज़ और इस्तेमाल हो रहे ऐप और विंडो की जानकारी लेता है। यह सब आपके जर्नल में जाता है।
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = इसके चालू रहने पर solstone ऐप आपकी स्क्रीन पर दिख रही चीज़ें और इस्तेमाल हो रहे ऐप और विंडो की जानकारी लेता है। यह सब आपके जर्नल में जाता है।
 
 macos.desktopshellmodel.withcomputersound = कंप्यूटर की आवाज़ के साथ
 
@@ -1470,9 +1470,9 @@ macos.settings.yourjournalisgettingitsownapp = आपके जर्नल क�
 
 macos.settings.yourmemoriesaresentonlytoyour = आपकी यादें सिर्फ़ आपके सेट किए हुए जर्नल में भेजी जाती हैं। न कुछ और भेजा जाता है, न कहीं और।
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = रोकने पर और स्क्रीन व कंप्यूटर की आवाज़ बंद होने पर भी स्क्रीन गतिविधि जारी रहती है।
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = रोकने पर और स्क्रीन बंद होने पर भी स्क्रीन गतिविधि जारी रहती है।
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = आपके जर्नल में ऐप के नाम, विंडो के शीर्षक और सक्रिय या निष्क्रिय समय जोड़ता है।{ $slot0 }{ $value0 } की अनुमति देने पर ब्राउज़र के पते भी जोड़ता है। यह स्क्रीन और कंप्यूटर की आवाज़ के साथ शुरू होता और रुकता है।
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = आपके जर्नल में ऐप के नाम, विंडो के शीर्षक और सक्रिय या निष्क्रिय समय जोड़ता है।{ $slot0 }{ $value0 } की अनुमति देने पर ब्राउज़र के पते भी जोड़ता है। यह स्क्रीन के साथ शुरू होता और रुकता है।
 
 macos.settingsview.allowforactivity = स्क्रीन गतिविधि के लिए{ $slot0 }{ $value0 }{ $slot1 }की अनुमति दें
 
@@ -2755,9 +2755,9 @@ macos.addmore.setup = सेट अप करें
 
 macos.addmore.opensinjournal = आपके जर्नल में खुलता है
 
-macos.addmore.local.audio = आपके माइक्रोफ़ोन की आवाज़
+macos.addmore.local.audio = आपके माइक्रोफ़ोन की आवाज़ और कंप्यूटर की आवाज़
 
-macos.addmore.local.screen = आपकी स्क्रीन की सामग्री, कंप्यूटर की आवाज़ और गतिविधि
+macos.addmore.local.screen = आपकी स्क्रीन की सामग्री और गतिविधि
 
 macos.addmore.local.terminal = आपके tmux सत्र
 
@@ -2771,7 +2771,7 @@ macos.addmore.local.folders = चुने गए फ़ोल्डरों �
 
 macos.addmore.journal.loading = जर्नल के डेटा स्रोत लोड हो रहे हैं…
 
-macos.addmore.journal.unpaired = ईमेल और दूसरे जर्नल सिंक जोड़ने के लिए अपने जर्नल से कनेक्ट करें।
+macos.addmore.journal.unpaired = ईमेल, AI चैट और दूसरे ऐप से इंपोर्ट के लिए जर्नल चाहिए।
 
 macos.addmore.journal.notready = जर्नल सिंक जोड़ने के लिए अपने जर्नल में इस Mac का कनेक्शन पूरा करें।
 
@@ -4036,3 +4036,121 @@ macos.screenshot.tileprogress = { $count ->
     [one] पूरे हुए: { $total } में से { $done }
    *[other] पूरे हुए: { $total } में से { $done }
 }
+
+macos.companion.accessibility.add.detail = अपने ब्राउज़र जोड़ें और "पहले पूछें" की जगह "हमेशा" चुनें।
+
+macos.companion.accessibility.add.title = + पर क्लिक करें, solstone चुनें, फिर "ऐप्स चुनें"
+
+macos.companion.accessibility.allowed.title = ब्राउज़र ऐक्सेस की अनुमति है
+
+macos.companion.accessibility.browsers.detail = solstone के बगल में ⓘ पर क्लिक करें, जो ब्राउज़र छूटे हों उन्हें जोड़ें और "पहले पूछें" की जगह "हमेशा" चुनें।
+
+macos.companion.accessibility.browsers.title = { $browsers } को "हमेशा" पर सेट करें
+
+macos.companion.accessibility.drag.detail = अगर solstone पहले से { $list } में है तो उसे चालू करें, या वहाँ खींचकर छोड़ें।
+
+macos.companion.accessibility.drag.title = solstone को ऊपर वाली सूची में खींचकर छोड़ें
+
+macos.companion.accessibility.legacy.allowed.title = { $list } की अनुमति है
+
+macos.companion.automation.title = solstone के नीचे "नोट्स" चालू करें
+
+macos.companion.back = solstone पर वापस जाएँ
+
+macos.companion.browser.allowed.a11y = { $browser }, अनुमति है
+
+macos.companion.browser.pending.a11y = { $browser }, अभी अनुमति नहीं है
+
+macos.companion.continue.detail = आगे बढ़ने के लिए solstone पर वापस लौटें।
+
+macos.companion.copyapppath = ऐप पाथ कॉपी करें
+
+macos.companion.copyapppath.hint = ऐप चुनने की विंडो में ⇧⌘G दबाएँ और पेस्ट करें।
+
+macos.companion.dragchip.a11y = solstone को ऊपर वाली सूची में खींचकर छोड़ें
+
+macos.companion.dragchip.hint = ऊपर खींचें
+
+macos.companion.files.title = solstone के नीचे वे फ़ोल्डर चालू करें जिन्हें जोड़ना है
+
+macos.companion.mic.allowed.title = माइक्रोफ़ोन की अनुमति है
+
+macos.companion.mic.title = "माइक्रोफ़ोन" के नीचे solstone चालू करें
+
+macos.companion.photos.allowed.title = फ़ोटो ऐक्सेस की अनुमति है
+
+macos.companion.photos.title = "फ़ोटो" के नीचे solstone को "पूर्ण ऐक्सेस" दें
+
+macos.companion.reopensolstone = solstone फिर खोलें
+
+macos.companion.returntosolstone = solstone पर वापस लौटें
+
+macos.companion.screen.allowed.detail = solstone फिर खोलें ताकि आपकी स्क्रीन पर दिख रही चीज़ें आपके जर्नल में जा सकें।
+
+macos.companion.screen.allowed.title = स्क्रीन रिकॉर्डिंग की अनुमति है
+
+macos.companion.screen.drag.detail = अगर solstone पहले से "स्क्रीन और सिस्टम ऑडियो रिकॉर्डिंग" में है तो उसे चालू करें, या वहाँ खींचकर छोड़ें।
+
+macos.companion.screen.drag.title = solstone को ऊपर वाली सूची में खींचकर छोड़ें
+
+macos.companion.screen.picker.detail = अगर solstone अभी सूची में नहीं है, तो ऊपर वाले + का इस्तेमाल करें।
+
+macos.companion.screen.picker.title = ऊपर वाली सूची में solstone चालू करें
+
+macos.companion.systemaudio.allowed.title = कंप्यूटर की आवाज़ की अनुमति है
+
+macos.companion.systemaudio.drag.detail = अगर solstone पहले से "केवल सिस्टम ऑडियो रिकॉर्डिंग" में है तो उसे चालू करें, या वहाँ खींचकर छोड़ें।
+
+macos.companion.systemaudio.drag.title = solstone को नीचे वाली सूची में खींचकर छोड़ें
+
+macos.companion.systemaudio.picker.detail = अगर solstone अभी सूची में नहीं है, तो नीचे वाले + का इस्तेमाल करें।
+
+macos.companion.systemaudio.picker.title = नीचे वाली सूची में solstone चालू करें
+
+macos.copy.settingspermissionsenablesystemaudio = कंप्यूटर की आवाज़ की अनुमति दें
+
+macos.copy.settingspermissionssystemaudiodenied = सिस्टम सेटिंग्ज़ में कंप्यूटर की आवाज़ बंद है। "केवल सिस्टम ऑडियो रिकॉर्डिंग" के नीचे solstone को अनुमति दें।
+
+macos.copy.settingspermissionssystemaudioexplainer = अनुमति दें ताकि आपके Mac पर चलने वाली आवाज़ आपके जर्नल में जा सके।
+
+macos.copy.setupaudioexplainer = आपके माइक्रोफ़ोन और कंप्यूटर की आवाज़ तब तक बंद रहते हैं जब तक आप इन्हें चालू नहीं करते। आप जो चालू करते हैं, वह आपके जर्नल में जाता है।
+
+macos.copy.setupaudioturnon = ऑडियो चालू करें
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = solstone ऐप के लिए कंप्यूटर की आवाज़ बंद है।
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = solstone ऐप को कंप्यूटर की आवाज़ की अनुमति चाहिए।
+
+macos.desktopshellmodel.withactivity = स्क्रीन गतिविधि के साथ
+
+macos.desktopsource.computersoundtakesin = आपके Mac पर चलने वाली आवाज़ लेता है, जिसमें कॉल और मीडिया भी शामिल हैं, और वह सब आपके जर्नल में जाती है।
+
+macos.desktopsource.leftoutappliestocomputersound = स्क्रीन के नीचे आप जिन ऐप को शामिल नहीं करते, वे कंप्यूटर की आवाज़ में भी शामिल नहीं होते।
+
+macos.local.createmenu = अपना जर्नल बनाएँ…
+
+macos.local.home = अपनी यादों को एक घर दें
+
+macos.local.homeconnected = आपका जर्नल कनेक्ट है
+
+macos.local.homefilling = आपकी यादें जर्नल में जा रही हैं
+
+macos.local.homeinvite = किसी भी समय कोई डेटा स्रोत चालू करें। जो कुछ आता है, वह आपके जर्नल बनने तक इस Mac पर प्रतीक्षा करता है।
+
+macos.local.homeleft = { $count ->
+    [one] { $count } अभी जाना बाकी है
+   *[other] { $count } अभी जाना बाकी है
+}
+
+macos.local.homewaiting = { $count ->
+    [one] { $count } याद आपके जर्नल की प्रतीक्षा में है
+   *[other] { $count } यादें आपके जर्नल की प्रतीक्षा में हैं
+}
+
+macos.local.homewaitingline = आपका जर्नल कनेक्ट होते ही, प्रतीक्षा में मौजूद डेटा उसमें चला जाएगा। यहाँ बनाया गया जर्नल इसी Mac पर रहता है।
+
+macos.uicopy.microphoneandcomputersound = माइक्रोफ़ोन और कंप्यूटर की आवाज़
+
+macos.uicopy.screenandcomputersound = स्क्रीन और कंप्यूटर की आवाज़
+
+macos.uicopy.sourceunavailableformat = { $unavailable } उपलब्ध नहीं। { $running } चल रहा है।

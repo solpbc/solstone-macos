@@ -586,9 +586,9 @@ macos.copy.setupopenthejournalapptocontinue = apri l'app del diario per continua
 
 macos.copy.setupscreenandcomputersound = schermo e audio del computer
 
-macos.copy.setupscreenexplainer = nel tuo diario vanno il tuo schermo e l'audio del computer, insieme alle app che usi e ai titoli delle loro finestre. restano disattivati finché non li attivi.
+macos.copy.setupscreenexplainer = nel tuo diario va il tuo schermo, insieme alle app che usi e ai titoli delle loro finestre. resta disattivato finché non lo attivi.
 
-macos.copy.setupscreenheadline = condividi il tuo schermo e l'audio del computer
+macos.copy.setupscreenheadline = condividi il tuo schermo
 
 macos.copy.setupscreenleftout = 1Password, Bitwarden e le altre app di gestione delle password elencate nelle impostazioni sono escluse, ma un gestore di password dentro il tuo browser no.
 
@@ -602,7 +602,7 @@ macos.copy.setupscreenstatuspaused = schermo in pausa
 
 macos.copy.setupscreenstorage = ciò che condividi resta su questo mac finché non va nel tuo diario sui tuoi dispositivi. il tuo diario è sempre privato, solo tuo.
 
-macos.copy.setupturnonscreen = attiva lo schermo e l'audio del computer
+macos.copy.setupturnonscreen = attiva lo schermo
 
 macos.copy.setupwelcomeheadline = ti diamo il benvenuto in solstone.
 
@@ -1184,9 +1184,9 @@ macos.desktopshellmodel.turnitonanytime = attivalo quando vuoi.
 
 macos.desktopshellmodel.updateready = aggiornamento pronto · si installa quando esci e riapri
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = mentre questo è attivo, l'app di solstone prende il suono dai tuoi microfoni, e tutto va nel tuo diario.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = mentre questo è attivo, l'app di solstone prende il suono dai tuoi microfoni e il suono che il tuo mac riproduce, e tutto va nel tuo diario.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = mentre questo è attivo, l'app di solstone prende ciò che c'è sul tuo schermo, il suono che il tuo mac riproduce e quali app e finestre stai usando, e tutto va nel tuo diario.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = mentre questo è attivo, l'app di solstone prende ciò che c'è sul tuo schermo e quali app e finestre stai usando, e tutto va nel tuo diario.
 
 macos.desktopshellmodel.withcomputersound = con audio del computer
 
@@ -1728,9 +1728,9 @@ macos.settings.yourjournalisgettingitsownapp = il tuo diario avrà una sua app
 
 macos.settings.yourmemoriesaresentonlytoyour = i tuoi ricordi vengono inviati solo al diario che hai configurato. nient'altro, in nessun altro posto.
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = l'attività continua anche quando metti in pausa o quando lo schermo e l'audio del computer sono disattivati.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = l'attività continua anche quando metti in pausa o quando lo schermo è disattivato.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = aggiunge i nomi delle app, i titoli delle finestre e il tempo attivo o inattivo al tuo diario, e gli indirizzi del browser se consenti{ $slot0 }{ $value0 }. si avvia e si mette in pausa insieme allo schermo e al suono del computer.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = aggiunge i nomi delle app, i titoli delle finestre e il tempo attivo o inattivo al tuo diario, e gli indirizzi del browser se consenti{ $slot0 }{ $value0 }. si avvia e si mette in pausa insieme allo schermo.
 
 macos.settingsview.allowforactivity = consenti{ $slot0 }{ $value0 }{ $slot1 }per l'attività
 
@@ -2686,9 +2686,9 @@ macos.addmore.journal.notready = termina di connettere questo mac al tuo diario 
 
 macos.addmore.journal.opensources = apri fonti nel tuo diario
 
-macos.addmore.journal.unpaired = connetti il tuo diario per aggiungere email e altre sincronizzazioni del diario.
+macos.addmore.journal.unpaired = email, chat con l'IA e importazioni da altre app richiedono un diario.
 
-macos.addmore.local.audio = audio dal tuo microfono
+macos.addmore.local.audio = suono dai tuoi microfoni e audio del computer
 
 macos.addmore.local.browsers = pagine che visiti sui siti che consenti
 
@@ -2696,7 +2696,7 @@ macos.addmore.local.folders = documenti, note, trascrizioni e immagini nelle car
 
 macos.addmore.local.obsidian = note markdown da un vault su questo mac
 
-macos.addmore.local.screen = cosa c'è sullo schermo, audio del computer e attività
+macos.addmore.local.screen = cosa c'è sullo schermo e attività
 
 macos.addmore.local.screenshots = screenshot salvati su questo mac
 
@@ -4204,3 +4204,123 @@ macos.screenshot.tileprogress = { $count ->
     [many] { $done } su { $total } completati
    *[other] { $done } su { $total } completati
 }
+
+macos.companion.accessibility.add.detail = aggiungi i tuoi browser e scegli "Sempre" invece di "Chiedi prima".
+
+macos.companion.accessibility.add.title = fai clic su +, scegli solstone, poi "Scegli app"
+
+macos.companion.accessibility.allowed.title = l'accesso ai browser è consentito
+
+macos.companion.accessibility.browsers.detail = fai clic su ⓘ accanto a solstone, aggiungi eventuali browser mancanti e scegli "Sempre" invece di "Chiedi prima".
+
+macos.companion.accessibility.browsers.title = imposta { $browsers } su "Sempre"
+
+macos.companion.accessibility.drag.detail = attiva solstone se è già in { $list }, oppure rilascialo lì.
+
+macos.companion.accessibility.drag.title = trascina solstone nell'elenco qui sopra
+
+macos.companion.accessibility.legacy.allowed.title = accesso consentito: { $list }
+
+macos.companion.automation.title = attiva Note sotto solstone
+
+macos.companion.back = torna a solstone
+
+macos.companion.browser.allowed.a11y = { $browser }, consentito
+
+macos.companion.browser.pending.a11y = { $browser }, non ancora consentito
+
+macos.companion.continue.detail = torna a solstone per continuare.
+
+macos.companion.copyapppath = copia percorso app
+
+macos.companion.copyapppath.hint = nel selettore delle app, premi ⇧⌘G e incolla.
+
+macos.companion.dragchip.a11y = trascina solstone nell'elenco qui sopra
+
+macos.companion.dragchip.hint = trascina su
+
+macos.companion.files.title = attiva le cartelle che vuoi sotto solstone
+
+macos.companion.mic.allowed.title = il microfono è consentito
+
+macos.companion.mic.title = attiva solstone in Microfono
+
+macos.companion.photos.allowed.title = l'accesso alle foto è consentito
+
+macos.companion.photos.title = consenti "Accesso completo" per solstone in Foto
+
+macos.companion.reopensolstone = riapri solstone
+
+macos.companion.returntosolstone = torna a solstone
+
+macos.companion.screen.allowed.detail = riapri solstone così ciò che c'è sul tuo schermo può andare nel tuo diario.
+
+macos.companion.screen.allowed.title = la registrazione dello schermo è consentita
+
+macos.companion.screen.drag.detail = attiva solstone se è già in "Registrazione schermo e audio di sistema", oppure rilascialo lì.
+
+macos.companion.screen.drag.title = trascina solstone nell'elenco in alto
+
+macos.companion.screen.picker.detail = usa il + in alto se solstone non è ancora nell'elenco.
+
+macos.companion.screen.picker.title = attiva solstone nell'elenco in alto
+
+macos.companion.systemaudio.allowed.title = l'audio del computer è consentito
+
+macos.companion.systemaudio.drag.detail = attiva solstone se è già in "Solo registrazione audio di sistema", oppure rilascialo lì.
+
+macos.companion.systemaudio.drag.title = trascina solstone nell'elenco in basso
+
+macos.companion.systemaudio.picker.detail = usa il + in basso se solstone non è ancora nell'elenco.
+
+macos.companion.systemaudio.picker.title = attiva solstone nell'elenco in basso
+
+macos.copy.settingspermissionsenablesystemaudio = attiva l'audio del computer
+
+macos.copy.settingspermissionssystemaudiodenied = l'audio del computer è disattivato in Impostazioni di Sistema. consenti solstone in "Solo registrazione audio di sistema".
+
+macos.copy.settingspermissionssystemaudioexplainer = concedilo così il suono che il tuo mac riproduce può andare nel tuo diario.
+
+macos.copy.setupaudioexplainer = i tuoi microfoni e l'audio del computer restano disattivati finché non li attivi. ciò che attivi va nel tuo diario.
+
+macos.copy.setupaudioturnon = attiva l'audio
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = l'audio del computer è disattivato per l'app di solstone.
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = l'app di solstone ha bisogno dell'accesso all'audio del computer.
+
+macos.desktopshellmodel.withactivity = con attività
+
+macos.desktopsource.computersoundtakesin = prende il suono che il tuo mac riproduce, tra cui chiamate e contenuti multimediali, e tutto va nel tuo diario.
+
+macos.desktopsource.leftoutappliestocomputersound = le app che lasci fuori sotto schermo restano fuori anche dall'audio del computer.
+
+macos.local.createmenu = crea il tuo diario…
+
+macos.local.home = dai una casa ai tuoi ricordi
+
+macos.local.homeconnected = il tuo diario è connesso
+
+macos.local.homefilling = i tuoi ricordi stanno entrando
+
+macos.local.homeinvite = attiva una fonte quando vuoi. ciò che arriva resta in attesa su questo mac finché non hai un diario.
+
+macos.local.homeleft = { $count ->
+    [one] { $count } deve ancora entrare
+    [many] { $count } devono ancora entrare
+   *[other] { $count } devono ancora entrare
+}
+
+macos.local.homewaiting = { $count ->
+    [one] { $count } ricordo è in attesa del tuo diario
+    [many] { $count } di ricordi sono in attesa del tuo diario
+   *[other] { $count } ricordi sono in attesa del tuo diario
+}
+
+macos.local.homewaitingline = una volta connesso il tuo diario, ciò che è in attesa entra. un diario creato qui vive su questo mac.
+
+macos.uicopy.microphoneandcomputersound = microfono e audio del computer
+
+macos.uicopy.screenandcomputersound = schermo e audio del computer
+
+macos.uicopy.sourceunavailableformat = { $unavailable } non disponibile. { $running } in esecuzione.

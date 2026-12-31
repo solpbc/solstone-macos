@@ -52,9 +52,9 @@ macos.addmore.journal.notready = schließ die Verbindung dieses Macs unter "dein
 
 macos.addmore.journal.opensources = Quellen in deinem Journal öffnen
 
-macos.addmore.journal.unpaired = verbinde dein Journal, um E-Mail und andere Journal-Abgleiche hinzuzufügen.
+macos.addmore.journal.unpaired = E-Mail, KI-Chats und Importe aus anderen Apps brauchen ein Journal.
 
-macos.addmore.local.audio = Ton von deinem Mikrofon
+macos.addmore.local.audio = Ton von deinen Mikrofonen und Computerton
 
 macos.addmore.local.browsers = Seiten, die du auf erlaubten Websites besuchst
 
@@ -62,7 +62,7 @@ macos.addmore.local.folders = Dokumente, Notizen, Transkripte und Bilder in ausg
 
 macos.addmore.local.obsidian = Markdown-Notizen aus einem Vault auf diesem Mac
 
-macos.addmore.local.screen = was auf deinem Bildschirm ist, Computerton und Bildschirmaktivität
+macos.addmore.local.screen = was auf deinem Bildschirm ist und Bildschirmaktivität
 
 macos.addmore.local.screenshots = auf diesem Mac gespeicherte Bildschirmfotos
 
@@ -641,9 +641,9 @@ macos.copy.setupopenthejournalapptocontinue = öffne die Journal-App, um fortzuf
 
 macos.copy.setupscreenandcomputersound = Bildschirm und Computerton
 
-macos.copy.setupscreenexplainer = dein Bildschirm und der Computerton gehen in dein Journal, samt genutzten Apps und ihren Fenstertiteln. beides bleibt aus, bis du es einschaltest.
+macos.copy.setupscreenexplainer = dein Bildschirm geht in dein Journal, samt genutzten Apps und ihren Fenstertiteln. er bleibt aus, bis du ihn einschaltest.
 
-macos.copy.setupscreenheadline = deinen Bildschirm und den Computerton teilen
+macos.copy.setupscreenheadline = deinen Bildschirm teilen
 
 macos.copy.setupscreenleftout = 1Password, Bitwarden und die anderen in den Einstellungen aufgeführten Passwortmanager werden ausgelassen, ein Passwortmanager in deinem Browser aber nicht.
 
@@ -657,7 +657,7 @@ macos.copy.setupscreenstatuspaused = Bildschirm pausiert
 
 macos.copy.setupscreenstorage = was du teilst, bleibt auf diesem Mac, bis es in dein Journal auf deinen eigenen Geräten geht. dein Journal ist immer privat, nur deins.
 
-macos.copy.setupturnonscreen = Bildschirm und Computerton einschalten
+macos.copy.setupturnonscreen = Bildschirm einschalten
 
 macos.copy.setupwelcomeheadline = willkommen bei solstone.
 
@@ -1369,9 +1369,9 @@ macos.desktopshellmodel.turnitonanytime = schalte es jederzeit ein.
 
 macos.desktopshellmodel.updateready = Aktualisierung bereit · wird beim Beenden und erneuten Öffnen der App installiert
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = solange das an ist, nimmt die solstone-App Ton von deinen Mikrofonen entgegen, und all das geht in dein Journal.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = solange das an ist, nimmt die solstone-App Ton von deinen Mikrofonen und den Ton entgegen, den dein Mac abspielt, und all das geht in dein Journal.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = solange das an ist, nimmt die solstone-App das, was auf deinem Bildschirm ist, den Ton, den dein Mac abspielt, und welche Apps und Fenster du nutzt, entgegen, und all das geht in dein Journal.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = solange das an ist, nimmt die solstone-App entgegen, was auf deinem Bildschirm ist und welche Apps und Fenster du nutzt, und all das geht in dein Journal.
 
 macos.desktopshellmodel.withcomputersound = mit Ton des Computers
 
@@ -2216,9 +2216,9 @@ macos.settings.yourjournalisgettingitsownapp = dein Journal bekommt seine eigene
 
 macos.settings.yourmemoriesaresentonlytoyour = deine Erinnerungen werden nur an dein konfiguriertes Journal gesendet. nichts anderes, nirgendwo sonst.
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = die Bildschirmaktivität läuft weiter, wenn du pausierst und wenn Bildschirm und Computerton aus sind.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = die Bildschirmaktivität läuft weiter, wenn du pausierst und wenn der Bildschirm aus ist.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = fügt deinem Journal App-Namen, Fenstertitel und aktive Zeit oder Zeit im Leerlauf hinzu, und Browseradressen, wenn du{ $slot0 }{ $value0 } erlaubst. die Bildschirmaktivität startet und pausiert mit Bildschirm und Computerton.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = fügt deinem Journal App-Namen, Fenstertitel und aktive Zeit oder Zeit im Leerlauf hinzu, und Browseradressen, wenn du{ $slot0 }{ $value0 } erlaubst. die Bildschirmaktivität startet und pausiert mit Bildschirm.
 
 macos.settingsview.allowforactivity = erlauben{ $slot0 }{ $value0 }{ $slot1 }für die Bildschirmaktivität
 
@@ -4053,3 +4053,121 @@ macos.screenshot.tileprogress = { $count ->
     [one] { $done } von { $total } fertig
    *[other] { $done } von { $total } fertig
 }
+
+macos.companion.accessibility.add.detail = füge deine Browser hinzu und wähle "Immer" statt "Erst fragen".
+
+macos.companion.accessibility.add.title = klicke auf +, wähle solstone und dann "Apps"
+
+macos.companion.accessibility.allowed.title = Browserzugriff ist erlaubt
+
+macos.companion.accessibility.browsers.detail = klicke neben solstone auf ⓘ, füge fehlende Browser hinzu und wähle "Immer" statt "Erst fragen".
+
+macos.companion.accessibility.browsers.title = stelle { $browsers } auf "Immer"
+
+macos.companion.accessibility.drag.detail = schalte solstone ein, falls es schon in "{ $list }" steht, oder ziehe es dorthin.
+
+macos.companion.accessibility.drag.title = ziehe solstone in die Liste oben
+
+macos.companion.accessibility.legacy.allowed.title = { $list } ist erlaubt
+
+macos.companion.automation.title = schalte "Notizen" unter solstone ein
+
+macos.companion.back = zurück zu solstone
+
+macos.companion.browser.allowed.a11y = { $browser }, erlaubt
+
+macos.companion.browser.pending.a11y = { $browser }, noch nicht erlaubt
+
+macos.companion.continue.detail = kehre zu solstone zurück, um fortzufahren.
+
+macos.companion.copyapppath = App-Pfad kopieren
+
+macos.companion.copyapppath.hint = drücke in der App-Auswahl ⇧⌘G und füge ihn ein.
+
+macos.companion.dragchip.a11y = ziehe solstone in die Liste oben
+
+macos.companion.dragchip.hint = nach oben ziehen
+
+macos.companion.files.title = schalte unter solstone die gewünschten Ordner ein
+
+macos.companion.mic.allowed.title = Mikrofon ist erlaubt
+
+macos.companion.mic.title = schalte solstone unter "Mikrofon" ein
+
+macos.companion.photos.allowed.title = Fotozugriff ist erlaubt
+
+macos.companion.photos.title = erlaube solstone unter "Fotos" den Vollzugriff
+
+macos.companion.reopensolstone = solstone neu öffnen
+
+macos.companion.returntosolstone = zurück zu solstone
+
+macos.companion.screen.allowed.detail = öffne solstone neu, damit das, was auf deinem Bildschirm ist, in dein Journal gehen kann.
+
+macos.companion.screen.allowed.title = Bildschirmaufnahme ist erlaubt
+
+macos.companion.screen.drag.detail = schalte solstone ein, falls es schon unter "Aufnahme von Bildschirm & Systemaudio" steht, oder ziehe es dorthin.
+
+macos.companion.screen.drag.title = ziehe solstone in die obere Liste
+
+macos.companion.screen.picker.detail = nutze das obere +, falls solstone noch nicht aufgeführt ist.
+
+macos.companion.screen.picker.title = schalte solstone in der oberen Liste ein
+
+macos.companion.systemaudio.allowed.title = Computerton ist erlaubt
+
+macos.companion.systemaudio.drag.detail = schalte solstone ein, falls es schon unter "Nur Systemaudioaufnahme" steht, oder ziehe es dorthin.
+
+macos.companion.systemaudio.drag.title = ziehe solstone in die untere Liste
+
+macos.companion.systemaudio.picker.detail = nutze das untere +, falls solstone noch nicht aufgeführt ist.
+
+macos.companion.systemaudio.picker.title = schalte solstone in der unteren Liste ein
+
+macos.copy.settingspermissionsenablesystemaudio = Computerton aktivieren
+
+macos.copy.settingspermissionssystemaudiodenied = Computerton ist in den Systemeinstellungen ausgeschaltet. erlaube solstone unter "Nur Systemaudioaufnahme".
+
+macos.copy.settingspermissionssystemaudioexplainer = gewähre den Zugriff, damit der Ton, den dein Mac abspielt, in dein Journal gehen kann.
+
+macos.copy.setupaudioexplainer = deine Mikrofone und der Computerton bleiben aus, bis du sie einschaltest. was du einschaltest, geht in dein Journal.
+
+macos.copy.setupaudioturnon = Audio einschalten
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = Computerton ist für die solstone-App aus.
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = die solstone-App braucht Zugriff auf den Computerton.
+
+macos.desktopshellmodel.withactivity = mit Bildschirmaktivität
+
+macos.desktopsource.computersoundtakesin = nimmt den Ton entgegen, den dein Mac abspielt, einschließlich Anrufen und Medien, und all das geht in dein Journal.
+
+macos.desktopsource.leftoutappliestocomputersound = Apps, die du unter Bildschirm auslässt, werden auch beim Computerton ausgelassen.
+
+macos.local.createmenu = dein Journal erstellen…
+
+macos.local.home = gib deinen Erinnerungen ein Zuhause
+
+macos.local.homeconnected = dein Journal ist verbunden
+
+macos.local.homefilling = deine Erinnerungen gehen ins Journal
+
+macos.local.homeinvite = schalte jederzeit eine Quelle ein. was hereinkommt, wartet auf diesem Mac, bis du ein Journal hast.
+
+macos.local.homeleft = { $count ->
+    [one] { $count } geht noch ins Journal
+   *[other] { $count } gehen noch ins Journal
+}
+
+macos.local.homewaiting = { $count ->
+    [one] { $count } Erinnerung wartet auf dein Journal
+   *[other] { $count } Erinnerungen warten auf dein Journal
+}
+
+macos.local.homewaitingline = sobald dein Journal verbunden ist, geht alles, was wartet, hinein. ein Journal, das du hier erstellst, liegt auf diesem Mac.
+
+macos.uicopy.microphoneandcomputersound = Mikrofon und Computerton
+
+macos.uicopy.screenandcomputersound = Bildschirm und Computerton
+
+macos.uicopy.sourceunavailableformat = { $unavailable } nicht verfügbar. { $running } aktiv.

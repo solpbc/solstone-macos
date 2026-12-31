@@ -494,9 +494,9 @@ macos.copy.setupopenthejournalapptocontinue = ဆက်လုပ်ရန် ဂ
 
 macos.copy.setupscreenandcomputersound = မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံ
 
-macos.copy.setupscreenexplainer = မျက်နှာပြင်၊ ကွန်ပျူတာအသံ၊ သုံးသည့် အက်ပ်များနှင့် ၎င်းတို့၏ ဝင်းဒိုးခေါင်းစဉ်များ ဂျာနယ်ထဲ ရောက်သည်။ မဖွင့်မချင်း ပိတ်ထားသည်။
+macos.copy.setupscreenexplainer = မျက်နှာပြင်၊ သုံးသည့် အက်ပ်များနှင့် ၎င်းတို့၏ ဝင်းဒိုးခေါင်းစဉ်များ ဂျာနယ်ထဲ ရောက်သည်။ မဖွင့်မချင်း ပိတ်ထားသည်။
 
-macos.copy.setupscreenheadline = မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံ မျှဝေ
+macos.copy.setupscreenheadline = မျက်နှာပြင် မျှဝေ
 
 macos.copy.setupscreenleftout = 1Password၊ Bitwarden နှင့် ဆက်တင်များထဲ ဖော်ပြထားသည့် အခြား စကားဝှက် စီမံကိရိယာအက်ပ်များကို ချန်ထားသည်။ ဘရောက်ဇာထဲရှိ စကားဝှက် စီမံကိရိယာကို မချန်ထားပါ။
 
@@ -510,7 +510,7 @@ macos.copy.setupscreenstatuspaused = မျက်နှာပြင် ခဏရ
 
 macos.copy.setupscreenstorage = မျှဝေသည့်အရာသည် ကိုယ်ပိုင်စက်များပေါ်ရှိ ဂျာနယ်ထဲ မရောက်မချင်း ဤ mac ပေါ်တွင်သာ ရှိသည်။ ဂျာနယ်သည် အမြဲ သီးသန့်ဖြစ်ပြီး သင်တစ်ဦးတည်းသာ ပိုင်ဆိုင်သည်။
 
-macos.copy.setupturnonscreen = မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံ ဖွင့်
+macos.copy.setupturnonscreen = မျက်နှာပြင် ဖွင့်
 
 macos.copy.setupwelcomeheadline = solstone မှ ကြိုဆိုပါသည်။
 
@@ -982,9 +982,9 @@ macos.desktopshellmodel.turnitonanytime = အချိန်မရွေး ဖ�
 
 macos.desktopshellmodel.updateready = အပ်ဒိတ် အဆင်သင့် · ပိတ်ပြီး ပြန်ဖွင့်ချိန်တွင် ထည့်သွင်းမည်
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = ယင်းကို ဖွင့်ထားစဉ် solstone အက်ပ်က မိုက်ခရိုဖုန်းများမှ အသံကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = ယင်းကို ဖွင့်ထားစဉ် solstone အက်ပ်က မိုက်ခရိုဖုန်းများမှ အသံနှင့် mac က ဖွင့်သည့်အသံကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = ယင်းကို ဖွင့်ထားစဉ် solstone အက်ပ်က မျက်နှာပြင်ပေါ်ရှိ အကြောင်းအရာ၊ mac က ဖွင့်သည့်အသံ၊ သုံးနေသည့် အက်ပ်နှင့် ဝင်းဒိုးအချက်အလက်များကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = ယင်းကို ဖွင့်ထားစဉ် solstone အက်ပ်က မျက်နှာပြင်ပေါ်ရှိ အကြောင်းအရာ၊ သုံးနေသည့် အက်ပ်နှင့် ဝင်းဒိုးအချက်အလက်များကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
 
 macos.desktopshellmodel.withcomputersound = ကွန်ပျူတာအသံ အပါအဝင်
 
@@ -1470,9 +1470,9 @@ macos.settings.yourjournalisgettingitsownapp = ဂျာနယ်အတွက်
 
 macos.settings.yourmemoriesaresentonlytoyour = အမှတ်တရများကို သတ်မှတ်ထားသည့် ဂျာနယ်ဆီသာ ပို့သည်။ အခြားအရာ မပို့ပါ။ အခြားနေရာကိုလည်း မပို့ပါ။
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = ခဏရပ်ချိန်နှင့် မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံ ပိတ်ထားချိန်တွင် မျက်နှာပြင်အသုံးပြုမှု ဆက်လုပ်သည်။
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = ခဏရပ်ချိန်နှင့် မျက်နှာပြင် ပိတ်ထားချိန်တွင် မျက်နှာပြင်အသုံးပြုမှု ဆက်လုပ်သည်။
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = အက်ပ်အမည်များ၊ ဝင်းဒိုးခေါင်းစဉ်များနှင့် သုံးနေချိန် သို့မဟုတ် မသုံးဘဲနေချိန်ကို ဂျာနယ်ထဲ ထည့်သည်။{ $slot0 }{ $value0 } ကို ခွင့်ပြုလျှင် ဘရောက်ဇာလိပ်စာများကိုပါ ထည့်သည်။ မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံတို့နှင့်အတူ စတင်ပြီး ခဏရပ်သည်။
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = အက်ပ်အမည်များ၊ ဝင်းဒိုးခေါင်းစဉ်များနှင့် သုံးနေချိန် သို့မဟုတ် မသုံးဘဲနေချိန်ကို ဂျာနယ်ထဲ ထည့်သည်။{ $slot0 }{ $value0 } ကို ခွင့်ပြုလျှင် ဘရောက်ဇာလိပ်စာများကိုပါ ထည့်သည်။ မျက်နှာပြင်နှင့်အတူ စတင်ပြီး ခဏရပ်သည်။
 
 macos.settingsview.allowforactivity = မျက်နှာပြင်အသုံးပြုမှုအတွက်{ $slot0 }{ $value0 }{ $slot1 }ကို ခွင့်ပြု
 
@@ -2748,9 +2748,9 @@ macos.addmore.setup = စီစဉ်သတ်မှတ်
 
 macos.addmore.opensinjournal = ဂျာနယ်ထဲတွင် ပွင့်မည်
 
-macos.addmore.local.audio = မိုက်ခရိုဖုန်းမှ အသံ
+macos.addmore.local.audio = မိုက်ခရိုဖုန်းများမှ အသံနှင့် ကွန်ပျူတာအသံ
 
-macos.addmore.local.screen = မျက်နှာပြင်ပေါ်ရှိ အရာ၊ ကွန်ပျူတာ အသံနှင့် လုပ်ဆောင်ချက်
+macos.addmore.local.screen = မျက်နှာပြင်ပေါ်ရှိ အရာနှင့် မျက်နှာပြင်အသုံးပြုမှု
 
 macos.addmore.local.terminal = tmux ဆက်ရှင်များ
 
@@ -2764,7 +2764,7 @@ macos.addmore.local.folders = ရွေးထားသည့် ဖိုင်�
 
 macos.addmore.journal.loading = ဂျာနယ် ရင်းမြစ်များ ဖွင့်နေသည်…
 
-macos.addmore.journal.unpaired = အီးမေးလ်နှင့် အခြား ဂျာနယ် ထပ်တူညှိမှုများ ထည့်ရန် သင့်ဂျာနယ်ကို ချိတ်ဆက်ပါ။
+macos.addmore.journal.unpaired = အီးမေးလ်၊ AI စကားဝိုင်းများနှင့် အခြားအက်ပ်များမှ ထည့်သွင်းမှုများအတွက် ဂျာနယ် လိုအပ်သည်။
 
 macos.addmore.journal.notready = ဂျာနယ် ထပ်တူညှိမှုများ ထည့်ရန် ဂျာနယ်အောက်တွင် ဤ mac ချိတ်ဆက်ခြင်းကို အပြီးသတ်ပါ။
 
@@ -3946,3 +3946,119 @@ macos.folders.software.toggle = ဆော့ဖ်ဝဲ ပက်ကေ့ခ�
 macos.screenshot.tileprogress = { $count ->
    *[other] { $total } အနက် { $done } ခု ပြီးပြီ
 }
+
+macos.companion.accessibility.add.detail = ဘရောက်ဇာများကို ထည့်ပြီး "Ask First" အစား "Always" ကို ရွေးပါ။
+
+macos.companion.accessibility.add.title = + ကို နှိပ်ပြီး solstone ကို ရွေးပါ၊ ထို့နောက် "Choose Apps" ကို ရွေးပါ
+
+macos.companion.accessibility.allowed.title = ဘရောက်ဇာ အသုံးပြုခွင့် ခွင့်ပြုပြီး
+
+macos.companion.accessibility.browsers.detail = solstone ဘေးရှိ ⓘ ကို နှိပ်ပါ၊ လိုနေသည့် ဘရောက်ဇာများကို ထည့်ပြီး "Ask First" အစား "Always" ကို ရွေးပါ။
+
+macos.companion.accessibility.browsers.title = { $browsers } ကို "Always" ဟု သတ်မှတ်ပါ
+
+macos.companion.accessibility.drag.detail = { $list } ထဲတွင် ရှိပြီးဖြစ်ပါက solstone ကို ဖွင့်ပါ၊ သို့မဟုတ် ထိုနေရာသို့ ဆွဲထည့်ပါ။
+
+macos.companion.accessibility.drag.title = solstone ကို အပေါ်ရှိ စာရင်းထဲသို့ ဆွဲထည့်ပါ
+
+macos.companion.accessibility.legacy.allowed.title = { $list } ကို ခွင့်ပြုပြီး
+
+macos.companion.automation.title = solstone အောက်ရှိ Notes ကို ဖွင့်ပါ
+
+macos.companion.back = solstone သို့ ပြန်သွား
+
+macos.companion.browser.allowed.a11y = { $browser }၊ ခွင့်ပြုပြီး
+
+macos.companion.browser.pending.a11y = { $browser }၊ ခွင့်မပြုရသေးပါ
+
+macos.companion.continue.detail = ဆက်လုပ်ရန် solstone သို့ ပြန်သွားပါ။
+
+macos.companion.copyapppath = အက်ပ်လမ်းကြောင်း ကူးယူ
+
+macos.companion.copyapppath.hint = အက်ပ်ရွေးရာ ဝင်းဒိုးတွင် ⇧⌘G ကို နှိပ်ပြီး ကူးထည့်ပါ။
+
+macos.companion.dragchip.a11y = solstone ကို အပေါ်ရှိ စာရင်းထဲသို့ ဆွဲထည့်ပါ
+
+macos.companion.dragchip.hint = အပေါ်သို့ ဆွဲထည့်
+
+macos.companion.files.title = solstone အောက်ရှိ အလိုရှိသည့် ဖိုင်တွဲများကို ဖွင့်ပါ
+
+macos.companion.mic.allowed.title = မိုက်ခရိုဖုန်းကို ခွင့်ပြုပြီး
+
+macos.companion.mic.title = Microphone အောက်ရှိ solstone ကို ဖွင့်ပါ
+
+macos.companion.photos.allowed.title = ဓာတ်ပုံ အသုံးပြုခွင့် ခွင့်ပြုပြီး
+
+macos.companion.photos.title = Photos အောက်ရှိ solstone အတွက် Full Access ကို ခွင့်ပြုပါ
+
+macos.companion.reopensolstone = solstone ပြန်ဖွင့်
+
+macos.companion.returntosolstone = solstone သို့ ပြန်သွား
+
+macos.companion.screen.allowed.detail = မျက်နှာပြင်ပေါ်ရှိ အရာများ သင့်ဂျာနယ်ထဲ ရောက်နိုင်ရန် solstone ကို ပြန်ဖွင့်ပါ။
+
+macos.companion.screen.allowed.title = မျက်နှာပြင်မှတ်တမ်းကို ခွင့်ပြုပြီး
+
+macos.companion.screen.drag.detail = Screen & System Audio Recording ထဲတွင် ရှိပြီးဖြစ်ပါက solstone ကို ဖွင့်ပါ၊ သို့မဟုတ် ထိုနေရာသို့ ဆွဲထည့်ပါ။
+
+macos.companion.screen.drag.title = solstone ကို အပေါ်စာရင်းထဲသို့ ဆွဲထည့်ပါ
+
+macos.companion.screen.picker.detail = solstone စာရင်းထဲတွင် မရှိသေးပါက အပေါ်ရှိ + ကို သုံးပါ။
+
+macos.companion.screen.picker.title = အပေါ်စာရင်းတွင် solstone ကို ဖွင့်ပါ
+
+macos.companion.systemaudio.allowed.title = ကွန်ပျူတာအသံကို ခွင့်ပြုပြီး
+
+macos.companion.systemaudio.drag.detail = System Audio Recording Only ထဲတွင် ရှိပြီးဖြစ်ပါက solstone ကို ဖွင့်ပါ၊ သို့မဟုတ် ထိုနေရာသို့ ဆွဲထည့်ပါ။
+
+macos.companion.systemaudio.drag.title = solstone ကို အောက်စာရင်းထဲသို့ ဆွဲထည့်ပါ
+
+macos.companion.systemaudio.picker.detail = solstone စာရင်းထဲတွင် မရှိသေးပါက အောက်ရှိ + ကို သုံးပါ။
+
+macos.companion.systemaudio.picker.title = အောက်စာရင်းတွင် solstone ကို ဖွင့်ပါ
+
+macos.copy.settingspermissionsenablesystemaudio = ကွန်ပျူတာအသံ ဖွင့်သုံး
+
+macos.copy.settingspermissionssystemaudiodenied = System Settings တွင် ကွန်ပျူတာအသံကို ပိတ်ထားသည်။ System Audio Recording Only အောက်တွင် solstone ကို ခွင့်ပြုပါ။
+
+macos.copy.settingspermissionssystemaudioexplainer = mac မှ ဖွင့်သည့်အသံ သင့်ဂျာနယ်ထဲ ရောက်နိုင်ရန် ယင်းကို ခွင့်ပြုပါ။
+
+macos.copy.setupaudioexplainer = မိုက်ခရိုဖုန်းများနှင့် ကွန်ပျူတာအသံကို မဖွင့်မချင်း ပိတ်ထားသည်။ ဖွင့်ထားသည့်အရာ သင့်ဂျာနယ်ထဲ ရောက်သည်။
+
+macos.copy.setupaudioturnon = အသံ ဖွင့်
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = solstone အက်ပ်အတွက် ကွန်ပျူတာအသံ ပိတ်ထားသည်။
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = solstone အက်ပ်အတွက် ကွန်ပျူတာအသံ အသုံးပြုခွင့် လိုသည်။
+
+macos.desktopshellmodel.withactivity = မျက်နှာပြင်အသုံးပြုမှု အပါအဝင်
+
+macos.desktopsource.computersoundtakesin = ဖုန်းခေါ်ဆိုမှုများနှင့် မီဒီယာအပါအဝင် mac က ဖွင့်သည့်အသံကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်သည်။
+
+macos.desktopsource.leftoutappliestocomputersound = မျက်နှာပြင်အောက်တွင် ချန်ထားသည့် အက်ပ်များကို ကွန်ပျူတာအသံတွင်လည်း ချန်ထားသည်။
+
+macos.local.createmenu = သင့်ဂျာနယ် ဖန်တီး…
+
+macos.local.home = သင့်အမှတ်တရများအတွက် နေရာတစ်ခု ပေးပါ
+
+macos.local.homeconnected = သင့်ဂျာနယ်ကို ချိတ်ဆက်ပြီးပါပြီ
+
+macos.local.homefilling = သင့်အမှတ်တရများ ဝင်ရောက်နေသည်
+
+macos.local.homeinvite = ရင်းမြစ်တစ်ခုကို အချိန်မရွေး ဖွင့်နိုင်သည်။ ဂျာနယ် ရှိလာသည်အထိ ဝင်လာသမျှသည် ဤ mac ပေါ်တွင် စောင့်နေမည်။
+
+macos.local.homeleft = { $count ->
+   *[other] ဝင်ရောက်ရန် { $count } ခု ကျန်သေးသည်
+}
+
+macos.local.homewaiting = { $count ->
+   *[other] အမှတ်တရ { $count } ခု သင့်ဂျာနယ်ကို စောင့်နေသည်
+}
+
+macos.local.homewaitingline = သင့်ဂျာနယ် ချိတ်ဆက်ပြီးသည်နှင့် စောင့်နေသမျှ ဝင်ရောက်မည်။ ဤနေရာတွင် ဖန်တီးသည့် ဂျာနယ်သည် ဤ mac ပေါ်တွင် ရှိသည်။
+
+macos.uicopy.microphoneandcomputersound = မိုက်ခရိုဖုန်းနှင့် ကွန်ပျူတာအသံ
+
+macos.uicopy.screenandcomputersound = မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံ
+
+macos.uicopy.sourceunavailableformat = { $unavailable } မရနိုင်ပါ။ { $running } လည်ပတ်နေသည်။

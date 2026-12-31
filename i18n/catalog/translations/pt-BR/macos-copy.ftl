@@ -28,9 +28,9 @@ macos.addmore.journal.notready = termine de conectar este mac em "seu diário" p
 
 macos.addmore.journal.opensources = abrir fontes no seu diário
 
-macos.addmore.journal.unpaired = conecte o seu diário para adicionar e-mail e outras sincronizações do diário.
+macos.addmore.journal.unpaired = e-mail, conversas com IA e importações de outros apps precisam de um diário.
 
-macos.addmore.local.audio = som do seu microfone
+macos.addmore.local.audio = som dos seus microfones e som do computador
 
 macos.addmore.local.browsers = páginas que você visita em sites que você permite
 
@@ -44,7 +44,7 @@ macos.addmore.local.obsidian = notas em Markdown de um cofre neste mac
 
 macos.addmore.local.photos = fotos que seu diário escolhe na sua biblioteca de fotos
 
-macos.addmore.local.screen = o que está na sua tela, o som do computador e a atividade na tela
+macos.addmore.local.screen = o que está na sua tela e a atividade na tela
 
 macos.addmore.local.screenshots = capturas de tela salvas neste mac
 
@@ -520,9 +520,9 @@ macos.copy.setupopenthejournalapptocontinue = abra o app do diário e continue.
 
 macos.copy.setupscreenandcomputersound = tela e som do computador
 
-macos.copy.setupscreenexplainer = a sua tela e o som do computador entram no seu diário, com os apps que você usa e os títulos das janelas. eles ficam desativados até você ativar.
+macos.copy.setupscreenexplainer = a sua tela entra no seu diário, com os apps que você usa e os títulos das janelas. ela fica desativada até você ativar.
 
-macos.copy.setupscreenheadline = compartilhe a sua tela e o som do computador
+macos.copy.setupscreenheadline = compartilhe a sua tela
 
 macos.copy.setupscreenleftout = 1Password, Bitwarden e os outros apps gerenciadores de senhas listados nas configurações ficam de fora, mas um gerenciador de senhas dentro do navegador não fica.
 
@@ -536,7 +536,7 @@ macos.copy.setupscreenstatuspaused = tela em pausa
 
 macos.copy.setupscreenstorage = o que você compartilha fica neste mac até entrar no seu diário, nos seus próprios dispositivos. o seu diário continua sempre privado, e só seu.
 
-macos.copy.setupturnonscreen = ativar a tela e o som do computador
+macos.copy.setupturnonscreen = ativar a tela
 
 macos.copy.setupwelcomeheadline = boas-vindas ao solstone.
 
@@ -754,9 +754,9 @@ macos.desktopshellmodel.turnitonanytime = você pode ativar quando quiser.
 
 macos.desktopshellmodel.updateready = atualização pronta · instala quando você encerrar e reabrir
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = enquanto isto está ativado, o app solstone recebe o som dos seus microfones, e tudo isso entra no seu diário.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = enquanto isto está ativado, o app solstone recebe o som dos seus microfones e o som que o seu mac reproduz, e tudo isso entra no seu diário.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = enquanto isto está ativado, o app solstone recebe o que está na sua tela, o som que o seu mac reproduz e quais apps e janelas você está usando, e tudo isso entra no seu diário.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = enquanto isto está ativado, o app solstone recebe o que está na sua tela e quais apps e janelas você está usando, e tudo isso entra no seu diário.
 
 macos.desktopshellmodel.withcomputersound = com som do computador
 
@@ -2275,3 +2275,113 @@ macos.folders.software.showall = mostrar todos os { $count }
 macos.folders.software.staysnote = o que já está no seu diário continua lá.
 
 macos.folders.software.toggle = importar pacotes de software
+
+macos.companion.accessibility.add.detail = adicione seus navegadores e escolha "Sempre" em vez de "Perguntar Primeiro".
+
+macos.companion.accessibility.add.title = clique em +, escolha o solstone e depois "Escolher Apps"
+
+macos.companion.accessibility.allowed.title = o acesso aos navegadores está permitido
+
+macos.companion.accessibility.browsers.detail = clique em ⓘ ao lado do solstone, adicione os navegadores que faltam e escolha "Sempre" em vez de "Perguntar Primeiro".
+
+macos.companion.accessibility.browsers.title = defina { $browsers } como "Sempre"
+
+macos.companion.accessibility.drag.detail = ative o solstone se ele já estiver em { $list }, ou solte-o lá.
+
+macos.companion.accessibility.drag.title = arraste o solstone para a lista acima
+
+macos.companion.accessibility.legacy.allowed.title = o acesso a { $list } está permitido
+
+macos.companion.automation.title = ative Notas em solstone
+
+macos.companion.back = voltar para o solstone
+
+macos.companion.browser.allowed.a11y = { $browser }, permitido
+
+macos.companion.browser.pending.a11y = { $browser }, ainda não permitido
+
+macos.companion.continue.detail = volte para o solstone para continuar.
+
+macos.companion.copyapppath = copiar caminho do app
+
+macos.companion.copyapppath.hint = no seletor de apps, pressione ⇧⌘G e cole.
+
+macos.companion.dragchip.a11y = arraste o solstone para a lista acima
+
+macos.companion.dragchip.hint = arraste para cima
+
+macos.companion.files.title = ative as pastas que você quer em solstone
+
+macos.companion.mic.allowed.title = o acesso ao microfone está permitido
+
+macos.companion.mic.title = ative o solstone em Microfone
+
+macos.companion.photos.allowed.title = o acesso às fotos está permitido
+
+macos.companion.photos.title = permita o Acesso Total para o solstone em Fotos
+
+macos.companion.reopensolstone = reabrir o solstone
+
+macos.companion.returntosolstone = voltar para o solstone
+
+macos.companion.screen.allowed.detail = reabra o solstone para que o que está na sua tela possa entrar no seu diário.
+
+macos.companion.screen.allowed.title = a gravação da tela está permitida
+
+macos.companion.screen.drag.detail = ative o solstone se ele já estiver em Gravação do Áudio do Sistema e da Tela, ou solte-o lá.
+
+macos.companion.screen.drag.title = arraste o solstone para a lista superior
+
+macos.companion.screen.picker.detail = use o + superior se o solstone ainda não estiver na lista.
+
+macos.companion.screen.picker.title = ative o solstone na lista superior
+
+macos.companion.systemaudio.allowed.title = o acesso ao som do computador está permitido
+
+macos.companion.systemaudio.drag.detail = ative o solstone se ele já estiver em Somente Gravação do Áudio do Sistema, ou solte-o lá.
+
+macos.companion.systemaudio.drag.title = arraste o solstone para a lista inferior
+
+macos.companion.systemaudio.picker.detail = use o + inferior se o solstone ainda não estiver na lista.
+
+macos.companion.systemaudio.picker.title = ative o solstone na lista inferior
+
+macos.copy.settingspermissionsenablesystemaudio = ativar o som do computador
+
+macos.copy.settingspermissionssystemaudiodenied = o som do computador está desativado nos Ajustes do Sistema. permita o solstone em Somente Gravação do Áudio do Sistema.
+
+macos.copy.settingspermissionssystemaudioexplainer = permita o acesso para que o som que o seu mac reproduz possa entrar no seu diário.
+
+macos.copy.setupaudioexplainer = seus microfones e o som do computador ficam desativados até você ativar. o que você ativa entra no seu diário.
+
+macos.copy.setupaudioturnon = ativar o áudio
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = o som do computador está desativado para o app solstone.
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = o app solstone precisa de acesso ao som do computador.
+
+macos.desktopshellmodel.withactivity = com atividade na tela
+
+macos.local.createmenu = criar seu diário…
+
+macos.local.home = dê um lar para as suas lembranças
+
+macos.local.homeconnected = seu diário está conectado
+
+macos.local.homefilling = suas lembranças estão entrando
+
+macos.local.homeinvite = ative uma fonte quando quiser. o que entrar fica aguardando neste mac até você ter um diário.
+
+macos.local.homeleft = { $count ->
+    [one] ainda falta { $count } para entrar
+    [many] ainda faltam { $count } para entrar
+   *[other] ainda faltam { $count } para entrar
+}
+
+macos.local.homewaiting = { $count ->
+    [one] { $count } lembrança está aguardando o seu diário
+    [many] { $count } de lembranças estão aguardando o seu diário
+   *[other] { $count } lembranças estão aguardando o seu diário
+}
+
+macos.local.homewaitingline = assim que seu diário estiver conectado, o que está aguardando entra. um diário que você criar aqui fica neste mac.
