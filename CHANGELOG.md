@@ -7,11 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.114] - 2026-12-31
+
 ### Changed
 
-- computer sound now lives under audio alongside microphones and no longer needs screen recording or reopening the solstone app. if you already have audio on when you update, macos asks once for computer sound access. apps you leave out under screen stay out of computer sound too.
+- computer sound now lives under audio alongside microphones and no longer needs screen recording or reopening the solstone app. if you have screen on and audio off, computer sound stops going into your journal until you turn audio on, which turns on your microphones too. if you already have audio on when you update, macos asks once for computer sound access. allow it and what your mac plays goes into your journal, calls and media included. apps you leave out under screen are now left out of computer sound too.
 - when audio or screen doesn't have permission yet, turning it on from home now starts the macos permission step right away and opens that source's page with the permission button at the top.
-- when the solstone app sends you to System Settings for privacy access, a small companion card docks under System Settings with what to do next and a button to return to or reopen the solstone app.
+- when the solstone app sends you to System Settings for privacy access, a small card appears by the System Settings window with what to do next and a button to return to or reopen the solstone app.
 
 ### Fixed
 
@@ -19,8 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - when an update was ready and the solstone app happened to be checking for a newer one, your first click to restart and install could do nothing. now one click installs it.
 - clicking a source in the status list did nothing. now it opens that source's page. thanks @dvanduzer.
 - right after you connected a journal, status said "all caught up" and "everything is in your journal" before anything had gone in. now it says you're connected, with nothing waiting to sync.
-- browsers looked turned on before you'd set one up. now the browsers source says "ready to set up" until a browser connects.
-- searching "add more" for email or AI chats without a journal said "no matching sources". now it says those need a journal, and you can create or connect one from there.
+- the browsers source looked turned on before you'd set a browser up. now it says "ready to set up" until a browser connects.
+- without a journal, searching "add more" for email or AI chats showed "no matching sources". now it says those need a journal, and you can create or connect one from there.
 
 ## [2.0.113] - 2026-12-30
 
