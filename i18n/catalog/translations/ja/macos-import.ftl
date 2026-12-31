@@ -1510,11 +1510,15 @@ macos.desktopshellchrome.open = 開いています
 
 macos.desktopshellchrome.sidebar = サイドバー
 
+macos.desktopsource.computersoundtakesin = 通話とメディアを含む、macが再生する音を受け取り、そのすべてがジャーナルに入ります。
+
 macos.desktopsource.goesalongwithit = 一緒に入るもの
 
 macos.desktopsource.lasttakenin = 最終受け取り
 
 macos.desktopsource.leftout = 含めないもの
+
+macos.desktopsource.leftoutappliestocomputersound = 画面で除外したアプリは、コンピューターの音からも除外されます。
 
 macos.desktopsource.microphones = マイク
 
@@ -1832,9 +1836,9 @@ macos.screenshotcopy.screenshots.plural = { $count ->
    *[other] スクリーンショット{ $display }枚
 }
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = アクティビティは、一時停止しても、画面とコンピューターの音がオフでも続きます。
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = アクティビティは、一時停止しても、画面がオフでも続きます。
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = アプリ名、ウィンドウのタイトル、操作中または操作なしの時間をジャーナルに追加します。{ $value0 }を許可すると、ブラウザのアドレスも追加します。画面とコンピューターの音に合わせて、開始、一時停止します。{ $slot0 }
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = アプリ名、ウィンドウのタイトル、操作中または操作なしの時間をジャーナルに追加します。{ $value0 }を許可すると、ブラウザのアドレスも追加します。画面に合わせて、開始、一時停止します。{ $slot0 }
 
 macos.settingsview.allowforactivity = アクティビティに{ $value0 }を許可{ $slot0 }{ $slot1 }
 
@@ -1951,6 +1955,8 @@ macos.uicopy.firefox = Firefox
 
 macos.uicopy.leftoutofscreen = { $value0 }を画面から除外中{ $slot0 }→
 
+macos.uicopy.microphoneandcomputersound = マイクとコンピューターの音
+
 macos.uicopy.microphonepermissionnotgrantedscreenandcomput = マイクの権限が許可されていません。画面とコンピューターの音だけでも動作します。
 
 macos.uicopy.microphonescreenandcomputersound = マイク、画面、コンピューターの音
@@ -1969,9 +1975,13 @@ macos.uicopy.screenandaudiocouldntstartcheckpermissionsins = 画面と音声を�
 
 macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = 画面と音声が停止し、自動で再開できませんでした。
 
+macos.uicopy.screenandcomputersound = 画面とコンピューターの音
+
 macos.uicopy.screenandcomputersoundunavailablemicrophoneis = 画面とコンピューターの音は利用できません。マイクはオンになっています。
 
 macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = 現在、solstoneは{ $value0 }のページのアドレスを読み取れません。読み取れるようになるまで、{ $value1 }はsolstoneが画面から受け取るものから除外されます。{ $slot0 }{ $slot1 }{ $slot2 }{ $slot3 }
+
+macos.uicopy.sourceunavailableformat = { $unavailable }は利用できません。{ $running }はオンになっています。
 
 macos.uicopy.thingsneedattention.plural = { $count ->
    *[other] { $count }件の確認が必要です

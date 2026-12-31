@@ -2149,7 +2149,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "email, AI chats and imports from other apps need a journal."
+            "value": "メール、AIチャット、ほかのアプリからのインポートには、ジャーナルが必要です。"
           }
         },
         "ko": {
@@ -2249,7 +2249,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "sound from your microphones and computer sound"
+            "value": "マイクからの音とコンピューターの音"
           }
         },
         "ko": {
@@ -2949,7 +2949,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's on your screen and activity"
+            "value": "画面に表示されているものとアクティビティ"
           }
         },
         "ko": {
@@ -16987,7 +16987,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "add your browsers and choose Always instead of Ask First."
+            "value": "ブラウザを追加し、「最初に尋ねる」ではなく「常に許可」を選んでください。"
           }
         },
         "ko": {
@@ -17087,7 +17087,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "click +, choose solstone, then Choose Apps"
+            "value": "+をクリックし、solstoneを選んでから「アプリを選択」をクリック"
           }
         },
         "ko": {
@@ -17187,7 +17187,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser access is allowed"
+            "value": "ブラウザへのアクセスは許可されています"
           }
         },
         "ko": {
@@ -17287,7 +17287,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "click ⓘ beside solstone, add any missing browsers, and choose Always instead of Ask First."
+            "value": "solstoneの横のⓘをクリックし、足りないブラウザを追加して、「最初に尋ねる」ではなく「常に許可」を選んでください。"
           }
         },
         "ko": {
@@ -17387,7 +17387,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "set ⁨%1$@⁩ to Always"
+            "value": "⁨%1$@⁩を「常に許可」に設定"
           }
         },
         "ko": {
@@ -17487,7 +17487,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "switch on solstone if it's already in ⁨%1$@⁩, or drop it there."
+            "value": "solstoneがすでに「⁨%1$@⁩」にある場合はオンにし、ない場合はそこにドロップしてください。"
           }
         },
         "ko": {
@@ -17587,7 +17587,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "drag solstone into the list above"
+            "value": "上のリストにsolstoneをドラッグ"
           }
         },
         "ko": {
@@ -17687,7 +17687,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ is allowed"
+            "value": "⁨%1$@⁩は許可されています"
           }
         },
         "ko": {
@@ -17787,7 +17787,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on Notes under solstone"
+            "value": "solstoneの下の「メモ」をオンにする"
           }
         },
         "ko": {
@@ -17887,7 +17887,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "back to solstone"
+            "value": "solstoneに戻る"
           }
         },
         "ko": {
@@ -17987,7 +17987,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, allowed"
+            "value": "⁨%1$@⁩、許可済み"
           }
         },
         "ko": {
@@ -18087,7 +18087,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, not allowed yet"
+            "value": "⁨%1$@⁩、まだ許可されていません"
           }
         },
         "ko": {
@@ -18187,7 +18187,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "return to solstone to continue."
+            "value": "続けるには、solstoneに戻ってください。"
           }
         },
         "ko": {
@@ -18287,7 +18287,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "copy app path"
+            "value": "アプリのパスをコピー"
           }
         },
         "ko": {
@@ -18387,7 +18387,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "in the app chooser, press ⇧⌘G and paste."
+            "value": "アプリの選択画面で⇧⌘Gを押し、ペーストしてください。"
           }
         },
         "ko": {
@@ -18487,7 +18487,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "drag solstone into the list above"
+            "value": "上のリストにsolstoneをドラッグ"
           }
         },
         "ko": {
@@ -18587,7 +18587,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "drag up"
+            "value": "上にドラッグ"
           }
         },
         "ko": {
@@ -18687,7 +18687,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on the folders you want under solstone"
+            "value": "solstoneの下にある、使いたいフォルダをオンにする"
           }
         },
         "ko": {
@@ -18787,7 +18787,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone is allowed"
+            "value": "マイクは許可されています"
           }
         },
         "ko": {
@@ -18887,7 +18887,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on solstone under Microphone"
+            "value": "「マイク」でsolstoneをオンにする"
           }
         },
         "ko": {
@@ -18987,7 +18987,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is allowed"
+            "value": "写真へのアクセスは許可されています"
           }
         },
         "ko": {
@@ -19087,7 +19087,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "allow Full Access for solstone under Photos"
+            "value": "「写真」でsolstoneに「フルアクセス」を許可"
           }
         },
         "ko": {
@@ -19187,7 +19187,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone"
+            "value": "solstoneを開き直す"
           }
         },
         "ko": {
@@ -19287,7 +19287,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "return to solstone"
+            "value": "solstoneに戻る"
           }
         },
         "ko": {
@@ -19387,7 +19387,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so what's on your screen can go into your journal."
+            "value": "画面に表示されているものがジャーナルに入るように、solstoneを開き直してください。"
           }
         },
         "ko": {
@@ -19487,7 +19487,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "screen recording is allowed"
+            "value": "画面収録は許可されています"
           }
         },
         "ko": {
@@ -19587,7 +19587,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "switch on solstone if it's already in Screen & System Audio Recording, or drop it there."
+            "value": "solstoneがすでに「画面収録とシステムオーディオ録音」にある場合はオンにし、ない場合はそこにドロップしてください。"
           }
         },
         "ko": {
@@ -19687,7 +19687,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "drag solstone into the upper list"
+            "value": "上側のリストにsolstoneをドラッグ"
           }
         },
         "ko": {
@@ -19787,7 +19787,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "use the upper + if solstone isn't listed yet."
+            "value": "solstoneがまだリストにない場合は、上側の+を使ってください。"
           }
         },
         "ko": {
@@ -19887,7 +19887,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on solstone in the upper list"
+            "value": "上側のリストでsolstoneをオンにする"
           }
         },
         "ko": {
@@ -19987,7 +19987,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "computer sound is allowed"
+            "value": "コンピューターの音は許可されています"
           }
         },
         "ko": {
@@ -20087,7 +20087,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "switch on solstone if it's already in System Audio Recording Only, or drop it there."
+            "value": "solstoneがすでに「システムオーディオ録音のみ」にある場合はオンにし、ない場合はそこにドロップしてください。"
           }
         },
         "ko": {
@@ -20187,7 +20187,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "drag solstone into the lower list"
+            "value": "下側のリストにsolstoneをドラッグ"
           }
         },
         "ko": {
@@ -20287,7 +20287,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "use the lower + if solstone isn't listed yet."
+            "value": "solstoneがまだリストにない場合は、下側の+を使ってください。"
           }
         },
         "ko": {
@@ -20387,7 +20387,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on solstone in the lower list"
+            "value": "下側のリストでsolstoneをオンにする"
           }
         },
         "ko": {
@@ -34955,7 +34955,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "enable computer sound"
+            "value": "コンピューターの音をオンにする"
           }
         },
         "ko": {
@@ -36455,7 +36455,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "computer sound is turned off in System Settings. allow solstone under System Audio Recording Only."
+            "value": "コンピューターの音は、システム設定でオフになっています。「システムオーディオ録音のみ」でsolstoneを許可してください。"
           }
         },
         "ko": {
@@ -36555,7 +36555,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "grant it so the sound your mac plays can go into your journal."
+            "value": "macが再生する音がジャーナルに入るように、許可してください。"
           }
         },
         "ko": {
@@ -38655,7 +38655,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "your microphones and computer sound stay off until you turn them on. what you turn on goes into your journal."
+            "value": "マイクとコンピューターの音は、オンにするまでオフのままです。オンにしたものはジャーナルに入ります。"
           }
         },
         "ko": {
@@ -38755,7 +38755,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on audio"
+            "value": "音声をオンにする"
           }
         },
         "ko": {
@@ -40455,7 +40455,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "your screen goes into your journal, with the apps you use and their window titles. it stays off until you turn it on."
+            "value": "画面が、使っているアプリとそのウィンドウのタイトルとともに、ジャーナルに入ります。オンにするまではオフのままです。"
           }
         },
         "ko": {
@@ -40555,7 +40555,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "share your screen"
+            "value": "画面を共有"
           }
         },
         "ko": {
@@ -41255,7 +41255,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on screen"
+            "value": "画面をオンにする"
           }
         },
         "ko": {
@@ -128465,7 +128465,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "computer sound is off for the solstone app."
+            "value": "solstoneアプリでは、コンピューターの音がオフです。"
           }
         },
         "ko": {
@@ -135439,7 +135439,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app needs computer sound access."
+            "value": "solstoneアプリには、コンピューターの音へのアクセスが必要です。"
           }
         },
         "ko": {
@@ -136573,7 +136573,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app takes in sound from your microphones and the sound your mac plays, and all of it goes into your journal."
+            "value": "オンの間、solstoneアプリはマイクからの音とmacが再生する音を受け取り、そのすべてがジャーナルに入ります。"
           }
         },
         "ko": {
@@ -136673,7 +136673,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app takes in what's on your screen and which apps and windows you're using, and all of it goes into your journal."
+            "value": "オンの間、solstoneアプリは画面に表示されているものと、どのアプリとウィンドウを使っているかを受け取り、そのすべてがジャーナルに入ります。"
           }
         },
         "ko": {
@@ -136773,7 +136773,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "with activity"
+            "value": "アクティビティを含む"
           }
         },
         "ko": {
@@ -137773,7 +137773,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "takes in the sound your mac plays, including calls and media, and all of it goes into your journal."
+            "value": "通話とメディアを含む、macが再生する音を受け取り、そのすべてがジャーナルに入ります。"
           }
         },
         "ko": {
@@ -138173,7 +138173,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "apps you leave out under screen stay out of computer sound too."
+            "value": "画面で除外したアプリは、コンピューターの音からも除外されます。"
           }
         },
         "ko": {
@@ -175731,7 +175731,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "create your journal…"
+            "value": "ジャーナルを作成…"
           }
         },
         "ko": {
@@ -176731,7 +176731,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "give your memories a home"
+            "value": "記憶の居場所を作る"
           }
         },
         "ko": {
@@ -176831,7 +176831,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal is connected"
+            "value": "ジャーナルは接続済みです"
           }
         },
         "ko": {
@@ -176931,7 +176931,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "your memories are going in"
+            "value": "記憶をジャーナルに入れています"
           }
         },
         "ko": {
@@ -177031,7 +177031,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on a source any time. what comes in waits on this mac until you have a journal."
+            "value": "ソースはいつでもオンにできます。入ってきたものは、ジャーナルができるまで、このmacで待機します。"
           }
         },
         "ko": {
@@ -177293,16 +177293,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ still to go in"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ still to go in"
+                      "value": "あと⁨%2$@⁩件がジャーナルに入ります"
                     }
                   }
                 }
@@ -177745,16 +177739,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ memory is waiting for your journal"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ memories are waiting for your journal"
+                      "value": "⁨%2$@⁩件の記憶がジャーナルを待っています"
                     }
                   }
                 }
@@ -178035,7 +178023,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "once your journal is connected, what's waiting goes in. a journal you create here lives on this mac."
+            "value": "ジャーナルを接続すると、待機中のものがジャーナルに入ります。ここで作成するジャーナルは、このmacにあります。"
           }
         },
         "ko": {
@@ -213613,7 +213601,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "activity keeps going when you pause, and when screen is off."
+            "value": "アクティビティは、一時停止しても、画面がオフでも続きます。"
           }
         },
         "ko": {
@@ -213713,7 +213701,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "adds app names, window titles and active or idle time to your journal, and browser addresses if you allow ⁨%1$@⁩. it starts and pauses with screen."
+            "value": "アプリ名、ウィンドウのタイトル、操作中または操作なしの時間をジャーナルに追加します。⁨%1$@⁩を許可すると、ブラウザのアドレスも追加します。画面に合わせて、開始、一時停止します。 "
           }
         },
         "ko": {
@@ -240625,7 +240613,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone and computer sound"
+            "value": "マイクとコンピューターの音"
           }
         },
         "ko": {
@@ -241625,7 +241613,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "screen and computer sound"
+            "value": "画面とコンピューターの音"
           }
         },
         "ko": {
@@ -241925,7 +241913,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ unavailable. ⁨%2$@⁩ running."
+            "value": "⁨%1$@⁩は利用できません。⁨%2$@⁩はオンになっています。"
           }
         },
         "ko": {

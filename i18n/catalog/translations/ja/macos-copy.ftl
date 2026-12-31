@@ -28,9 +28,9 @@ macos.addmore.journal.notready = ジャーナルの同期を追加するには�
 
 macos.addmore.journal.opensources = ジャーナルでソース画面を開く
 
-macos.addmore.journal.unpaired = メールとそのほかのジャーナルの同期を追加するには、ジャーナルを接続してください。
+macos.addmore.journal.unpaired = メール、AIチャット、ほかのアプリからのインポートには、ジャーナルが必要です。
 
-macos.addmore.local.audio = マイクからの音
+macos.addmore.local.audio = マイクからの音とコンピューターの音
 
 macos.addmore.local.browsers = 許可したサイトで見たページ
 
@@ -44,7 +44,7 @@ macos.addmore.local.obsidian = このmacの保管庫（Vault）にあるMarkdown
 
 macos.addmore.local.photos = 写真ライブラリからジャーナルが選んだ写真
 
-macos.addmore.local.screen = 画面に表示されているもの、コンピューターの音、アクティビティ
+macos.addmore.local.screen = 画面に表示されているものとアクティビティ
 
 macos.addmore.local.screenshots = このmacに保存されたスクリーンショット
 
@@ -141,6 +141,76 @@ macos.capture.resumewake = スリープ解除
 macos.capture.rotationtimeout = 区間の切り替えがタイムアウトしました
 
 macos.capture.screenshot = ディスプレイ{ $display }のスクリーンショット処理の作成に失敗しました
+
+macos.companion.accessibility.add.detail = ブラウザを追加し、「最初に尋ねる」ではなく「常に許可」を選んでください。
+
+macos.companion.accessibility.add.title = +をクリックし、solstoneを選んでから「アプリを選択」をクリック
+
+macos.companion.accessibility.allowed.title = ブラウザへのアクセスは許可されています
+
+macos.companion.accessibility.browsers.detail = solstoneの横のⓘをクリックし、足りないブラウザを追加して、「最初に尋ねる」ではなく「常に許可」を選んでください。
+
+macos.companion.accessibility.browsers.title = { $browsers }を「常に許可」に設定
+
+macos.companion.accessibility.drag.detail = solstoneがすでに「{ $list }」にある場合はオンにし、ない場合はそこにドロップしてください。
+
+macos.companion.accessibility.drag.title = 上のリストにsolstoneをドラッグ
+
+macos.companion.accessibility.legacy.allowed.title = { $list }は許可されています
+
+macos.companion.automation.title = solstoneの下の「メモ」をオンにする
+
+macos.companion.back = solstoneに戻る
+
+macos.companion.browser.allowed.a11y = { $browser }、許可済み
+
+macos.companion.browser.pending.a11y = { $browser }、まだ許可されていません
+
+macos.companion.continue.detail = 続けるには、solstoneに戻ってください。
+
+macos.companion.copyapppath = アプリのパスをコピー
+
+macos.companion.copyapppath.hint = アプリの選択画面で⇧⌘Gを押し、ペーストしてください。
+
+macos.companion.dragchip.a11y = 上のリストにsolstoneをドラッグ
+
+macos.companion.dragchip.hint = 上にドラッグ
+
+macos.companion.files.title = solstoneの下にある、使いたいフォルダをオンにする
+
+macos.companion.mic.allowed.title = マイクは許可されています
+
+macos.companion.mic.title = 「マイク」でsolstoneをオンにする
+
+macos.companion.photos.allowed.title = 写真へのアクセスは許可されています
+
+macos.companion.photos.title = 「写真」でsolstoneに「フルアクセス」を許可
+
+macos.companion.reopensolstone = solstoneを開き直す
+
+macos.companion.returntosolstone = solstoneに戻る
+
+macos.companion.screen.allowed.detail = 画面に表示されているものがジャーナルに入るように、solstoneを開き直してください。
+
+macos.companion.screen.allowed.title = 画面収録は許可されています
+
+macos.companion.screen.drag.detail = solstoneがすでに「画面収録とシステムオーディオ録音」にある場合はオンにし、ない場合はそこにドロップしてください。
+
+macos.companion.screen.drag.title = 上側のリストにsolstoneをドラッグ
+
+macos.companion.screen.picker.detail = solstoneがまだリストにない場合は、上側の+を使ってください。
+
+macos.companion.screen.picker.title = 上側のリストでsolstoneをオンにする
+
+macos.companion.systemaudio.allowed.title = コンピューターの音は許可されています
+
+macos.companion.systemaudio.drag.detail = solstoneがすでに「システムオーディオ録音のみ」にある場合はオンにし、ない場合はそこにドロップしてください。
+
+macos.companion.systemaudio.drag.title = 下側のリストにsolstoneをドラッグ
+
+macos.companion.systemaudio.picker.detail = solstoneがまだリストにない場合は、下側の+を使ってください。
+
+macos.companion.systemaudio.picker.title = 下側のリストでsolstoneをオンにする
 
 macos.connection.samemac = このmacのジャーナルに接続済み
 
@@ -423,6 +493,8 @@ macos.copy.settingspermissionsenablemicrophone = マイクをオンにする
 
 macos.copy.settingspermissionsenablescreenrecording = 画面収録をオンにする →
 
+macos.copy.settingspermissionsenablesystemaudio = コンピューターの音をオンにする
+
 macos.copy.settingspermissionslivenotrunning = 許可済み、現在はオンになっていません
 
 macos.copy.settingspermissionsliveoffhint = ソース画面でオフになっています。
@@ -450,6 +522,10 @@ macos.copy.settingspermissionsscreenrecordingresethint = solstoneがすでに「
 macos.copy.settingspermissionsscreenreopen = すでにオンにしましたか？ solstoneを開き直す
 
 macos.copy.settingspermissionsscreenwaiting = システム設定でsolstoneがオンになるのを待っています…
+
+macos.copy.settingspermissionssystemaudiodenied = コンピューターの音は、システム設定でオフになっています。「システムオーディオ録音のみ」でsolstoneを許可してください。
+
+macos.copy.settingspermissionssystemaudioexplainer = macが再生する音がジャーナルに入るように、許可してください。
 
 macos.copy.settingsprereqpermissions = 権限の許可も必要です →
 
@@ -491,6 +567,10 @@ macos.copy.settingstryagaininflight = 再試行しています…
 
 macos.copy.setupacknowledgementfailed = ジャーナルに応答が届きませんでした。もう一度お試しください。
 
+macos.copy.setupaudioexplainer = マイクとコンピューターの音は、オンにするまでオフのままです。オンにしたものはジャーナルに入ります。
+
+macos.copy.setupaudioturnon = 音声をオンにする
+
 macos.copy.setupconnectedexplanation = このmacのsolstoneアプリとジャーナルは接続されています。オンにしたものはジャーナルに入ります。
 
 macos.copy.setupconnectjournalchoice = すでにあるジャーナルに接続
@@ -523,9 +603,9 @@ macos.copy.setupopenthejournalapptocontinue = 続けるには、journalアプリ
 
 macos.copy.setupscreenandcomputersound = 画面とコンピューターの音
 
-macos.copy.setupscreenexplainer = 画面とそのコンピューターの音が、使っているアプリとそのウィンドウのタイトルとともに、ジャーナルに入ります。オンにするまでは、すべてオフのままです。
+macos.copy.setupscreenexplainer = 画面が、使っているアプリとそのウィンドウのタイトルとともに、ジャーナルに入ります。オンにするまではオフのままです。
 
-macos.copy.setupscreenheadline = 画面とコンピューターの音を共有
+macos.copy.setupscreenheadline = 画面を共有
 
 macos.copy.setupscreenleftout = 1Password、Bitwarden、そのほか設定の一覧にあるパスワードマネージャーのアプリは除外されますが、ブラウザ内のパスワードマネージャーは除外されません。
 
@@ -539,7 +619,7 @@ macos.copy.setupscreenstatuspaused = 画面は一時停止中
 
 macos.copy.setupscreenstorage = 共有したものは、自分のデバイスにあるジャーナルに入るまで、このmacに残ります。ジャーナルはいつも非公開で、自分だけのものです。
 
-macos.copy.setupturnonscreen = 画面とコンピューターの音をオンにする
+macos.copy.setupturnonscreen = 画面をオンにする
 
 macos.copy.setupwelcomeheadline = solstoneへようこそ。
 
@@ -669,6 +749,8 @@ macos.desktopshellmodel.checkforupdates = アップデートを確認…
 
 macos.desktopshellmodel.chooseavaulttostart = 始めるには、保管庫（Vault）を選んでください。
 
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = solstoneアプリでは、コンピューターの音がオフです。
+
 macos.desktopshellmodel.confirmmarkcount = { $count ->
    *[other] しるしを確認 · { $count }件待機中
 }
@@ -753,6 +835,8 @@ macos.desktopshellmodel.syncpausedcount = { $count ->
    *[other] 同期は一時停止中 · { $count }件待機中
 }
 
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = solstoneアプリには、コンピューターの音へのアクセスが必要です。
+
 macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = solstoneアプリには、マイクへのアクセスが必要です。
 
 macos.desktopshellmodel.thesolstoneappneedsscreenrecordingaccess = solstoneアプリには、画面収録へのアクセスが必要です。
@@ -769,9 +853,11 @@ macos.desktopshellmodel.waitingcount = { $count ->
    *[other] { $count }件待機中
 }
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = オンの間、solstoneアプリはマイクからの音を受け取り、そのすべてがジャーナルに入ります。
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = オンの間、solstoneアプリはマイクからの音とmacが再生する音を受け取り、そのすべてがジャーナルに入ります。
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = オンの間、solstoneアプリは画面に表示されているもの、macが再生する音、どのアプリとウィンドウを使っているかを受け取り、そのすべてがジャーナルに入ります。
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = オンの間、solstoneアプリは画面に表示されているものと、どのアプリとウィンドウを使っているかを受け取り、そのすべてがジャーナルに入ります。
+
+macos.desktopshellmodel.withactivity = アクティビティを含む
 
 macos.desktopshellmodel.withcomputersound = コンピューターの音を含む
 
@@ -1231,6 +1317,8 @@ macos.local.count = { $count ->
 
 macos.local.create = ジャーナルを作成
 
+macos.local.createmenu = ジャーナルを作成…
+
 macos.local.demodevices = デバイス
 
 macos.local.demonetwork = ネットワーク
@@ -1248,6 +1336,24 @@ macos.local.doorhaveonesub = ジャーナルのペアリングリンクを貼り
 macos.local.existing = ジャーナルをすでに持っています
 
 macos.local.find = ジャーナルを実行しているコンピューターか、すでにペアリング済みのデバイスで、ジャーナルのダッシュボードを開いてください。
+
+macos.local.home = 記憶の居場所を作る
+
+macos.local.homeconnected = ジャーナルは接続済みです
+
+macos.local.homefilling = 記憶をジャーナルに入れています
+
+macos.local.homeinvite = ソースはいつでもオンにできます。入ってきたものは、ジャーナルができるまで、このmacで待機します。
+
+macos.local.homeleft = { $count ->
+   *[other] あと{ $count }件がジャーナルに入ります
+}
+
+macos.local.homewaiting = { $count ->
+   *[other] { $count }件の記憶がジャーナルを待っています
+}
+
+macos.local.homewaitingline = ジャーナルを接続すると、待機中のものがジャーナルに入ります。ここで作成するジャーナルは、このmacにあります。
 
 macos.local.injournal = ジャーナル内
 

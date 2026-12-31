@@ -45,9 +45,9 @@
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573</key>
 	<string>ジャーナルでソース画面を開く</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
-	<string>email, AI chats and imports from other apps need a journal.</string>
+	<string>メール、AIチャット、ほかのアプリからのインポートには、ジャーナルが必要です。</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f</key>
-	<string>sound from your microphones and computer sound</string>
+	<string>マイクからの音とコンピューターの音</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
 	<string>許可したサイトで見たページ</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636c61756465636f6465</key>
@@ -61,7 +61,7 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e70686f746f73</key>
 	<string>写真ライブラリからジャーナルが選んだ写真</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e</key>
-	<string>what's on your screen and activity</string>
+	<string>画面に表示されているものとアクティビティ</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e73686f7473</key>
 	<string>このmacに保存されたスクリーンショット</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c</key>
@@ -281,75 +281,75 @@
 	<key>m6d61636f732e636170747572652e73637265656e73686f74</key>
 	<string>ディスプレイ⁨%1$@⁩のスクリーンショット処理の作成に失敗しました</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6164642e64657461696c</key>
-	<string>add your browsers and choose Always instead of Ask First.</string>
+	<string>ブラウザを追加し、「最初に尋ねる」ではなく「常に許可」を選んでください。</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6164642e7469746c65</key>
-	<string>click +, choose solstone, then Choose Apps</string>
+	<string>+をクリックし、solstoneを選んでから「アプリを選択」をクリック</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e616c6c6f7765642e7469746c65</key>
-	<string>browser access is allowed</string>
+	<string>ブラウザへのアクセスは許可されています</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e62726f77736572732e64657461696c</key>
-	<string>click ⓘ beside solstone, add any missing browsers, and choose Always instead of Ask First.</string>
+	<string>solstoneの横のⓘをクリックし、足りないブラウザを追加して、「最初に尋ねる」ではなく「常に許可」を選んでください。</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e62726f77736572732e7469746c65</key>
-	<string>set ⁨%1$@⁩ to Always</string>
+	<string>⁨%1$@⁩を「常に許可」に設定</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e64657461696c</key>
-	<string>switch on solstone if it's already in ⁨%1$@⁩, or drop it there.</string>
+	<string>solstoneがすでに「⁨%1$@⁩」にある場合はオンにし、ない場合はそこにドロップしてください。</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e7469746c65</key>
-	<string>drag solstone into the list above</string>
+	<string>上のリストにsolstoneをドラッグ</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6c65676163792e616c6c6f7765642e7469746c65</key>
-	<string>⁨%1$@⁩ is allowed</string>
+	<string>⁨%1$@⁩は許可されています</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6175746f6d6174696f6e2e7469746c65</key>
-	<string>turn on Notes under solstone</string>
+	<string>solstoneの下の「メモ」をオンにする</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6261636b</key>
-	<string>back to solstone</string>
+	<string>solstoneに戻る</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e62726f777365722e616c6c6f7765642e61313179</key>
-	<string>⁨%1$@⁩, allowed</string>
+	<string>⁨%1$@⁩、許可済み</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e62726f777365722e70656e64696e672e61313179</key>
-	<string>⁨%1$@⁩, not allowed yet</string>
+	<string>⁨%1$@⁩、まだ許可されていません</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e636f6e74696e75652e64657461696c</key>
-	<string>return to solstone to continue.</string>
+	<string>続けるには、solstoneに戻ってください。</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e636f707961707070617468</key>
-	<string>copy app path</string>
+	<string>アプリのパスをコピー</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e636f7079617070706174682e68696e74</key>
-	<string>in the app chooser, press ⇧⌘G and paste.</string>
+	<string>アプリの選択画面で⇧⌘Gを押し、ペーストしてください。</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e64726167636869702e61313179</key>
-	<string>drag solstone into the list above</string>
+	<string>上のリストにsolstoneをドラッグ</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e64726167636869702e68696e74</key>
-	<string>drag up</string>
+	<string>上にドラッグ</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e66696c65732e7469746c65</key>
-	<string>turn on the folders you want under solstone</string>
+	<string>solstoneの下にある、使いたいフォルダをオンにする</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6d69632e616c6c6f7765642e7469746c65</key>
-	<string>microphone is allowed</string>
+	<string>マイクは許可されています</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6d69632e7469746c65</key>
-	<string>turn on solstone under Microphone</string>
+	<string>「マイク」でsolstoneをオンにする</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e70686f746f732e616c6c6f7765642e7469746c65</key>
-	<string>photo access is allowed</string>
+	<string>写真へのアクセスは許可されています</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e70686f746f732e7469746c65</key>
-	<string>allow Full Access for solstone under Photos</string>
+	<string>「写真」でsolstoneに「フルアクセス」を許可</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e72656f70656e736f6c73746f6e65</key>
-	<string>reopen solstone</string>
+	<string>solstoneを開き直す</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e72657475726e746f736f6c73746f6e65</key>
-	<string>return to solstone</string>
+	<string>solstoneに戻る</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e64657461696c</key>
-	<string>reopen solstone so what's on your screen can go into your journal.</string>
+	<string>画面に表示されているものがジャーナルに入るように、solstoneを開き直してください。</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e7469746c65</key>
-	<string>screen recording is allowed</string>
+	<string>画面収録は許可されています</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e64657461696c</key>
-	<string>switch on solstone if it's already in Screen &amp; System Audio Recording, or drop it there.</string>
+	<string>solstoneがすでに「画面収録とシステムオーディオ録音」にある場合はオンにし、ない場合はそこにドロップしてください。</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e7469746c65</key>
-	<string>drag solstone into the upper list</string>
+	<string>上側のリストにsolstoneをドラッグ</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e64657461696c</key>
-	<string>use the upper + if solstone isn't listed yet.</string>
+	<string>solstoneがまだリストにない場合は、上側の+を使ってください。</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e7469746c65</key>
-	<string>turn on solstone in the upper list</string>
+	<string>上側のリストでsolstoneをオンにする</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e616c6c6f7765642e7469746c65</key>
-	<string>computer sound is allowed</string>
+	<string>コンピューターの音は許可されています</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e64657461696c</key>
-	<string>switch on solstone if it's already in System Audio Recording Only, or drop it there.</string>
+	<string>solstoneがすでに「システムオーディオ録音のみ」にある場合はオンにし、ない場合はそこにドロップしてください。</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e7469746c65</key>
-	<string>drag solstone into the lower list</string>
+	<string>下側のリストにsolstoneをドラッグ</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e64657461696c</key>
-	<string>use the lower + if solstone isn't listed yet.</string>
+	<string>solstoneがまだリストにない場合は、下側の+を使ってください。</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e7469746c65</key>
-	<string>turn on solstone in the lower list</string>
+	<string>下側のリストでsolstoneをオンにする</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e73616d656d6163</key>
 	<string>このmacのジャーナルに接続済み</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e7468726f7567686a6f75726e616c</key>
@@ -623,7 +623,7 @@
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573637265656e7265636f7264696e67</key>
 	<string>画面収録をオンにする →</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573797374656d617564696f</key>
-	<string>enable computer sound</string>
+	<string>コンピューターの音をオンにする</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656e6f7472756e6e696e67</key>
 	<string>許可済み、現在はオンになっていません</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656f666668696e74</key>
@@ -653,9 +653,9 @@
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e77616974696e67</key>
 	<string>システム設定でsolstoneがオンになるのを待っています…</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f64656e696564</key>
-	<string>computer sound is turned off in System Settings. allow solstone under System Audio Recording Only.</string>
+	<string>コンピューターの音は、システム設定でオフになっています。「システムオーディオ録音のみ」でsolstoneを許可してください。</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f6578706c61696e6572</key>
-	<string>grant it so the sound your mac plays can go into your journal.</string>
+	<string>macが再生する音がジャーナルに入るように、許可してください。</string>
 	<key>m6d61636f732e636f70792e73657474696e67737072657265717065726d697373696f6e73</key>
 	<string>権限の許可も必要です →</string>
 	<key>m6d61636f732e636f70792e73657474696e6773736574757067726f75707469746c65</key>
@@ -697,9 +697,9 @@
 	<key>m6d61636f732e636f70792e736574757061636b6e6f776c656467656d656e746661696c6564</key>
 	<string>ジャーナルに応答が届きませんでした。もう一度お試しください。</string>
 	<key>m6d61636f732e636f70792e7365747570617564696f6578706c61696e6572</key>
-	<string>your microphones and computer sound stay off until you turn them on. what you turn on goes into your journal.</string>
+	<string>マイクとコンピューターの音は、オンにするまでオフのままです。オンにしたものはジャーナルに入ります。</string>
 	<key>m6d61636f732e636f70792e7365747570617564696f7475726e6f6e</key>
-	<string>turn on audio</string>
+	<string>音声をオンにする</string>
 	<key>m6d61636f732e636f70792e7365747570636f6e6e65637465646578706c616e6174696f6e</key>
 	<string>このmacのsolstoneアプリとジャーナルは接続されています。オンにしたものはジャーナルに入ります。</string>
 	<key>m6d61636f732e636f70792e7365747570636f6e6e6563746a6f75726e616c63686f696365</key>
@@ -733,9 +733,9 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e616e64636f6d7075746572736f756e64</key>
 	<string>画面とコンピューターの音</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e6578706c61696e6572</key>
-	<string>your screen goes into your journal, with the apps you use and their window titles. it stays off until you turn it on.</string>
+	<string>画面が、使っているアプリとそのウィンドウのタイトルとともに、ジャーナルに入ります。オンにするまではオフのままです。</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e686561646c696e65</key>
-	<string>share your screen</string>
+	<string>画面を共有</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e6c6566746f7574</key>
 	<string>1Password、Bitwarden、そのほか設定の一覧にあるパスワードマネージャーのアプリは除外されますが、ブラウザ内のパスワードマネージャーは除外されません。</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e73686f777368657265</key>
@@ -749,7 +749,7 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e73746f72616765</key>
 	<string>共有したものは、自分のデバイスにあるジャーナルに入るまで、このmacに残ります。ジャーナルはいつも非公開で、自分だけのものです。</string>
 	<key>m6d61636f732e636f70792e73657475707475726e6f6e73637265656e</key>
-	<string>turn on screen</string>
+	<string>画面をオンにする</string>
 	<key>m6d61636f732e636f70792e736574757077656c636f6d65686561646c696e65</key>
 	<string>solstoneへようこそ。</string>
 	<key>m6d61636f732e636f70792e73686f72746375746572726f72636d646f726374726c</key>
@@ -1929,7 +1929,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e63686f6f7365617661756c74746f7374617274</key>
 	<string>始めるには、保管庫（Vault）を選んでください。</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6d7075746572736f756e6469736f6666666f72746865736f6c73746f6e65617070</key>
-	<string>computer sound is off for the solstone app.</string>
+	<string>solstoneアプリでは、コンピューターの音がオフです。</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6e6563746564</key>
 	<string>接続済み</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f6461667465726e6f6f6e</key>
@@ -1973,7 +1973,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
 	<string>同期中</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e65656473636f6d7075746572736f756e64616363657373</key>
-	<string>the solstone app needs computer sound access.</string>
+	<string>solstoneアプリには、コンピューターの音へのアクセスが必要です。</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
 	<string>solstoneアプリには、マイクへのアクセスが必要です。</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e6565647373637265656e7265636f7264696e67616363657373</key>
@@ -1987,11 +1987,11 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7570646174657265616479</key>
 	<string>アップデートの準備完了 · 終了して開き直すとインストールされます</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e736f756e6466726f6d796f</key>
-	<string>while this is on, the solstone app takes in sound from your microphones and the sound your mac plays, and all of it goes into your journal.</string>
+	<string>オンの間、solstoneアプリはマイクからの音とmacが再生する音を受け取り、そのすべてがジャーナルに入ります。</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e77686174736f6e796f7572</key>
-	<string>while this is on, the solstone app takes in what's on your screen and which apps and windows you're using, and all of it goes into your journal.</string>
+	<string>オンの間、solstoneアプリは画面に表示されているものと、どのアプリとウィンドウを使っているかを受け取り、そのすべてがジャーナルに入ります。</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e776974686163746976697479</key>
-	<string>with activity</string>
+	<string>アクティビティを含む</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64</key>
 	<string>コンピューターの音を含む</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64616e646163746976697479</key>
@@ -2011,7 +2011,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c76696577732e686f6d6532</key>
 	<string>ホーム</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e636f6d7075746572736f756e6474616b6573696e</key>
-	<string>takes in the sound your mac plays, including calls and media, and all of it goes into your journal.</string>
+	<string>通話とメディアを含む、macが再生する音を受け取り、そのすべてがジャーナルに入ります。</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e676f6573616c6f6e67776974686974</key>
 	<string>一緒に入るもの</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6c61737474616b656e696e</key>
@@ -2019,7 +2019,7 @@
 	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f7574</key>
 	<string>含めないもの</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f75746170706c696573746f636f6d7075746572736f756e64</key>
-	<string>apps you leave out under screen stay out of computer sound too.</string>
+	<string>画面で除外したアプリは、コンピューターの音からも除外されます。</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6d6963726f70686f6e6573</key>
 	<string>マイク</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e736f666172</key>
@@ -2449,7 +2449,7 @@
 	<key>m6d61636f732e6c6f63616c2e637265617465</key>
 	<string>ジャーナルを作成</string>
 	<key>m6d61636f732e6c6f63616c2e6372656174656d656e75</key>
-	<string>create your journal…</string>
+	<string>ジャーナルを作成…</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f64657669636573</key>
 	<string>デバイス</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b</key>
@@ -2469,15 +2469,15 @@
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
 	<string>ジャーナルを実行しているコンピューターか、すでにペアリング済みのデバイスで、ジャーナルのダッシュボードを開いてください。</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d65</key>
-	<string>give your memories a home</string>
+	<string>記憶の居場所を作る</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d65636f6e6e6563746564</key>
-	<string>your journal is connected</string>
+	<string>ジャーナルは接続済みです</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d6566696c6c696e67</key>
-	<string>your memories are going in</string>
+	<string>記憶をジャーナルに入れています</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d65696e76697465</key>
-	<string>turn on a source any time. what comes in waits on this mac until you have a journal.</string>
+	<string>ソースはいつでもオンにできます。入ってきたものは、ジャーナルができるまで、このmacで待機します。</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d6577616974696e676c696e65</key>
-	<string>once your journal is connected, what's waiting goes in. a journal you create here lives on this mac.</string>
+	<string>ジャーナルを接続すると、待機中のものがジャーナルに入ります。ここで作成するジャーナルは、このmacにあります。</string>
 	<key>m6d61636f732e6c6f63616c2e696e6a6f75726e616c</key>
 	<string>ジャーナル内</string>
 	<key>m6d61636f732e6c6f63616c2e6d6f7265</key>
@@ -3050,9 +3050,9 @@ solstoneアプリは共有したものを受け取り、そのすべてがジャ
 	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
 	<string>記憶は、設定したジャーナルだけに送信されます。ほかのものは何も、ほかのどこにも送信されません。</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
-	<string>activity keeps going when you pause, and when screen is off.</string>
+	<string>アクティビティは、一時停止しても、画面がオフでも続きます。</string>
 	<key>m6d61636f732e73657474696e6773766965772e616464736170706e616d657377696e646f777469746c6573616e646163746976656f7269646c6574696d65746f</key>
-	<string>adds app names, window titles and active or idle time to your journal, and browser addresses if you allow ⁨%1$@⁩. it starts and pauses with screen.</string>
+	<string>アプリ名、ウィンドウのタイトル、操作中または操作なしの時間をジャーナルに追加します。⁨%1$@⁩を許可すると、ブラウザのアドレスも追加します。画面に合わせて、開始、一時停止します。 </string>
 	<key>m6d61636f732e73657474696e6773766965772e616c6c6f77666f726163746976697479</key>
 	<string>アクティビティに⁨%1$@⁩を許可  </string>
 	<key>m6d61636f732e73657474696e6773766965772e6170706e616d65</key>
@@ -3436,7 +3436,7 @@ solstoneアプリは共有したものを受け取り、そのすべてがジャ
 	<key>m6d61636f732e7569636f70792e6c6566746f75746f6673637265656e</key>
 	<string>⁨%1$@⁩を画面から除外中 →</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e65616e64636f6d7075746572736f756e64</key>
-	<string>microphone and computer sound</string>
+	<string>マイクとコンピューターの音</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e657065726d697373696f6e6e6f746772616e74656473637265656e616e64636f6d707574</key>
 	<string>マイクの権限が許可されていません。画面とコンピューターの音だけでも動作します。</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e6573637265656e616e64636f6d7075746572736f756e64</key>
@@ -3456,13 +3456,13 @@ solstoneアプリは共有したものを受け取り、そのすべてがジャ
 	<key>m6d61636f732e7569636f70792e73637265656e616e64617564696f73746f70706564616e64636f756c646e747374617274616761696e6f6e7468</key>
 	<string>画面と音声が停止し、自動で再開できませんでした。</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64</key>
-	<string>screen and computer sound</string>
+	<string>画面とコンピューターの音</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64756e617661696c61626c656d6963726f70686f6e656973</key>
 	<string>画面とコンピューターの音は利用できません。マイクはオンになっています。</string>
 	<key>m6d61636f732e7569636f70792e736f6c73746f6e6563616e747265616470616765616464726573736573696e72696768746e6f77736f73746179</key>
 	<string>現在、solstoneは⁨%1$@⁩のページのアドレスを読み取れません。読み取れるようになるまで、⁨%2$@⁩はsolstoneが画面から受け取るものから除外されます。    </string>
 	<key>m6d61636f732e7569636f70792e736f75726365756e617661696c61626c65666f726d6174</key>
-	<string>⁨%1$@⁩ unavailable. ⁨%2$@⁩ running.</string>
+	<string>⁨%1$@⁩は利用できません。⁨%2$@⁩はオンになっています。</string>
 	<key>m6d61636f732e7569636f70792e746869736a6f75726e616c6c696e6b69736e7476616c6964</key>
 	<string>このジャーナルのリンクは無効です。</string>
 	<key>m6d61636f732e7569636f70792e746f636865636b736f6c73746f6e657265616473746865616464726573736f6674686570616765656163687361</key>
