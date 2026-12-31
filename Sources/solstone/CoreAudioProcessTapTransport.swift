@@ -48,6 +48,19 @@ public struct SystemAudioExclusionPolicy: Equatable, Sendable {
 
     public static let empty = SystemAudioExclusionPolicy()
 
+    /// Whether an app with this bundle identifier or name is one the owner left out.
+    func leavesOut(bundleID: String?, appName: String?) -> Bool {
+        if let bid = bundleID?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+           !bid.isEmpty, excludedBundleIDs.contains(bid) {
+            return true
+        }
+        if let name = appName?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+           !name.isEmpty, excludedAppNames.contains(name) {
+            return true
+        }
+        return false
+    }
+
     /// Builds a system-audio exclusion policy from `AppConfig.excludedApps`.
     /// Omits synthetic `"user.excluded.*"` placeholder bundle IDs (kept in `excludedAppNames` only)
     /// and always includes solstone's own bundle identifier so solstone never feeds back its own audio.
@@ -151,12 +164,43 @@ public struct CoreAudioProcessSnapshot: Equatable, Sendable {
     public let pid: pid_t
     public let bundleID: String?
     public let appName: String?
+    /// The app macOS holds responsible for this process, when that is a different process.
+    /// Browsers and many other apps play sound from a helper with its own bundle identifier.
+    public let responsibleBundleID: String?
+    public let responsibleAppName: String?
 
-    public init(objectID: AudioObjectID, pid: pid_t, bundleID: String?, appName: String?) {
+    public init(
+        objectID: AudioObjectID,
+        pid: pid_t,
+        bundleID: String?,
+        appName: String?,
+        responsibleBundleID: String? = nil,
+        responsibleAppName: String? = nil
+    ) {
         self.objectID = objectID
         self.pid = pid
         self.bundleID = bundleID
         self.appName = appName
+        self.responsibleBundleID = responsibleBundleID
+        self.responsibleAppName = responsibleAppName
+    }
+}
+
+/// The process macOS attributes another process to (the same attribution privacy permissions use).
+/// Looked up at runtime so a macOS without the symbol falls back to the process's own identity.
+enum ResponsibleProcess {
+    private typealias LookupFn = @convention(c) (pid_t) -> pid_t
+
+    private static let lookup: LookupFn? = dlsym(
+        UnsafeMutableRawPointer(bitPattern: -2), // RTLD_DEFAULT
+        "responsibility_get_pid_responsible_for_pid"
+    ).map { unsafeBitCast($0, to: LookupFn.self) }
+
+    /// The responsible process, or nil when it is the process itself or cannot be read.
+    static func pid(for pid: pid_t) -> pid_t? {
+        guard let lookup else { return nil }
+        let responsible = lookup(pid)
+        return responsible > 0 && responsible != pid ? responsible : nil
     }
 }
 
@@ -175,17 +219,9 @@ public enum CoreAudioProcessExclusionResolver {
                 excluded.append(process.objectID)
                 continue
             }
-            if let bid = process.bundleID?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
-               !bid.isEmpty,
-               policy.excludedBundleIDs.contains(bid) {
+            if policy.leavesOut(bundleID: process.bundleID, appName: process.appName)
+                || policy.leavesOut(bundleID: process.responsibleBundleID, appName: process.responsibleAppName) {
                 excluded.append(process.objectID)
-                continue
-            }
-            if let name = process.appName?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
-               !name.isEmpty,
-               policy.excludedAppNames.contains(name) {
-                excluded.append(process.objectID)
-                continue
             }
         }
         return excluded.sorted()
@@ -243,11 +279,15 @@ public enum CoreAudioProcessExclusionResolver {
             let runningApp = NSRunningApplication(processIdentifier: pid)
             let effectiveBundleID = bundleID ?? runningApp?.bundleIdentifier
             let appName = runningApp?.localizedName
+            let responsibleApp = ResponsibleProcess.pid(for: pid)
+                .flatMap { NSRunningApplication(processIdentifier: $0) }
             result.append(CoreAudioProcessSnapshot(
                 objectID: objectID,
                 pid: pid,
                 bundleID: effectiveBundleID,
-                appName: appName
+                appName: appName,
+                responsibleBundleID: responsibleApp?.bundleIdentifier,
+                responsibleAppName: responsibleApp?.localizedName
             ))
         }
         return result
