@@ -1510,7 +1510,7 @@ macos.desktopshellchrome.open = 開いています
 
 macos.desktopshellchrome.sidebar = サイドバー
 
-macos.desktopsource.computersoundtakesin = 通話とメディアを含む、macが再生する音を受け取り、そのすべてがジャーナルに入ります。
+macos.desktopsource.computersoundtakesin = macが再生する音（通話とメディアの音を含みます）を受け取り、そのすべてがジャーナルに入ります。
 
 macos.desktopsource.goesalongwithit = 一緒に入るもの
 
@@ -1838,7 +1838,7 @@ macos.screenshotcopy.screenshots.plural = { $count ->
 
 macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = アクティビティは、一時停止しても、画面がオフでも続きます。
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = アプリ名、ウィンドウのタイトル、操作中または操作なしの時間をジャーナルに追加します。{ $value0 }を許可すると、ブラウザのアドレスも追加します。画面に合わせて、開始、一時停止します。{ $slot0 }
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = アプリ名、ウィンドウのタイトル、操作中または操作なしの時間をジャーナルに追加します。{ $value0 }を許可すると、ブラウザのアドレスも追加します。画面の受け取りと同時に開始し、一時停止も連動します。{ $slot0 }
 
 macos.settingsview.allowforactivity = アクティビティに{ $value0 }を許可{ $slot0 }{ $slot1 }
 
@@ -1981,7 +1981,7 @@ macos.uicopy.screenandcomputersoundunavailablemicrophoneis = 画面とコンピ�
 
 macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = 現在、solstoneは{ $value0 }のページのアドレスを読み取れません。読み取れるようになるまで、{ $value1 }はsolstoneが画面から受け取るものから除外されます。{ $slot0 }{ $slot1 }{ $slot2 }{ $slot3 }
 
-macos.uicopy.sourceunavailableformat = { $unavailable }は利用できません。{ $running }はオンになっています。
+macos.uicopy.sourceunavailableformat = { $unavailable }は利用できません。{ $running }は受け取り中です。
 
 macos.uicopy.thingsneedattention.plural = { $count ->
    *[other] { $count }件の確認が必要です

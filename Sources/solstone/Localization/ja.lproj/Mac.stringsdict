@@ -1735,7 +1735,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>あと⁨%2$@⁩件がジャーナルに入ります</string>
+			<string>まだジャーナルに届いていない記憶が⁨%2$@⁩件あります</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6c6f63616c2e686f6d6577616974696e67</key>

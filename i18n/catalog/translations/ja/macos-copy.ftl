@@ -176,7 +176,7 @@ macos.companion.dragchip.a11y = 上のリストにsolstoneをドラッグ
 
 macos.companion.dragchip.hint = 上にドラッグ
 
-macos.companion.files.title = solstoneの下にある、使いたいフォルダをオンにする
+macos.companion.files.title = solstoneの下にある使いたいフォルダをオンにする
 
 macos.companion.mic.allowed.title = マイクは許可されています
 
@@ -1346,7 +1346,7 @@ macos.local.homefilling = 記憶をジャーナルに入れています
 macos.local.homeinvite = ソースはいつでもオンにできます。入ってきたものは、ジャーナルができるまで、このmacで待機します。
 
 macos.local.homeleft = { $count ->
-   *[other] あと{ $count }件がジャーナルに入ります
+   *[other] まだジャーナルに届いていない記憶が{ $count }件あります
 }
 
 macos.local.homewaiting = { $count ->
