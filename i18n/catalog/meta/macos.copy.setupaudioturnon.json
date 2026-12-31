@@ -1,0 +1,16 @@
+{
+  "description": "turn on audio",
+  "context": "Primary button label on Setup Step 5 to turn on microphones and computer sound. source: Sources/solstone/SetupProofViews.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 60,
+  "source_revision": "9c55c4d501157b874a8a771625249caf0808a27368ff99801bc223c954f755e4",
+  "risk": "routine",
+  "auto_merge": true
+}

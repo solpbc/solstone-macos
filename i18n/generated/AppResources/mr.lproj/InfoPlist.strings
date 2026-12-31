@@ -8,6 +8,8 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>तुम्ही या mac वरील Apple Notes मधून नोट्स इंपोर्ट करता तेव्हा solstone ॲप त्या वाचते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>तुम्ही solstone ॲपसोबत जे शेअर करता ते हे ॲप घेते, आणि ते सर्व तुमच्या जर्नलमध्ये जाते.</string>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>तुम्ही स्क्रीनशॉट चालू करता तेव्हा Desktop वरील स्क्रीनशॉट, किंवा तुम्ही निवडलेल्या फोल्डरमधील नोट्स आणि फाइल solstone ॲप घेते, किंवा तुम्ही सांगितल्यावर एक्सपोर्टसाठी Desktop तपासते, आणि फक्त तुम्ही निवडलेलेच तुमच्या जर्नलमध्ये जाते.</string>
 	<key>NSDocumentsFolderUsageDescription</key>

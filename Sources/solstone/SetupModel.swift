@@ -21,6 +21,7 @@ final class SetupModel {
     private let resolveIdentityOverride: (@Sendable (String, String?) async -> JournalIdentityResolution)?
     private let sleepDuration: Duration
     private let requestMicrophone: @MainActor () async -> Void
+    private let requestSystemAudio: @MainActor () async -> Void
     private let requestScreen: @MainActor () -> Void
     private let bringSolstoneToFront: @MainActor () -> Void
 
@@ -201,6 +202,7 @@ final class SetupModel {
         resolveIdentity: (@Sendable (String, String?) async -> JournalIdentityResolution)? = nil,
         sleepDuration: Duration = .seconds(2),
         requestMicrophone: @escaping @MainActor () async -> Void = { await PermissionChecker().requestMicrophone() },
+        requestSystemAudio: @escaping @MainActor () async -> Void = {},
         requestScreen: @escaping @MainActor () -> Void = { PermissionChecker().promptScreenRecording() },
         bringSolstoneToFront: @escaping @MainActor () -> Void = {},
         downloadProgress: SetupDownloadProgress? = nil,
@@ -213,6 +215,7 @@ final class SetupModel {
         self.resolveIdentityOverride = resolveIdentity
         self.sleepDuration = sleepDuration
         self.requestMicrophone = requestMicrophone
+        self.requestSystemAudio = requestSystemAudio
         self.requestScreen = requestScreen
         self.bringSolstoneToFront = bringSolstoneToFront
         self.appState = appState
@@ -232,6 +235,7 @@ final class SetupModel {
         resolveIdentity: (@Sendable (String, String?) async -> JournalIdentityResolution)? = nil,
         sleepDuration: Duration = .seconds(2),
         requestMicrophone: @escaping @MainActor () async -> Void = { await PermissionChecker().requestMicrophone() },
+        requestSystemAudio: @escaping @MainActor () async -> Void = {},
         requestScreen: @escaping @MainActor () -> Void = { PermissionChecker().promptScreenRecording() },
         bringSolstoneToFront: @escaping @MainActor () -> Void = {},
         downloadProgress: SetupDownloadProgress? = nil,
@@ -248,6 +252,7 @@ final class SetupModel {
             resolveIdentity: resolveIdentity,
             sleepDuration: sleepDuration,
             requestMicrophone: requestMicrophone,
+            requestSystemAudio: requestSystemAudio,
             requestScreen: requestScreen,
             bringSolstoneToFront: bringSolstoneToFront,
             downloadProgress: downloadProgress,
@@ -423,7 +428,7 @@ final class SetupModel {
         guard enabled, let appState else { return }
         await appState.capture.checkPermissionsAndAutoStart()
         // Turn-on clears the old stop before prompting. A newer Stop during either await wins.
-        if appState.capture.isExplicitlyStopped || appState.capture.isUserStopped { return }
+        if appState.capture.isExplicitlyStopped { return }
         await appState.applySelectedSourcesToRunningSession()
     }
 
@@ -431,13 +436,19 @@ final class SetupModel {
     public func turnOnMicrophone() -> Task<Void, Never> {
         guard enabled else { return Task {} }
         if let appState {
-            appState.capture.clearOwnerStop()
+            appState.capture.clearExplicitStop()
             var config = appState.config
             config.isMicrophoneCaptureEnabled = true
+            if !config.isSystemAudioCaptureEnabled {
+                config.isSystemAudioCaptureEnabled = true
+            }
             appState.updateConfig(config)
         }
         return Task {
             await requestMicrophone()
+            if appState?.config.selectedSources.contains(.systemAudio) == true {
+                await requestSystemAudio()
+            }
             await reconcileSourcePermissions()
         }
     }

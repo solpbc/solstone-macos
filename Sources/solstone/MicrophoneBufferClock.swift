@@ -14,6 +14,12 @@ internal struct MicrophoneBufferTime: Sendable {
         sample = time.isSampleTimeValid ? time.sampleTime : nil
         rate = time.sampleRate
     }
+
+    init(host: UInt64?, sample: Int64?, rate: Double) {
+        self.host = host
+        self.sample = sample
+        self.rate = rate
+    }
 }
 
 /// Owned by the conversion queue. Sample continuity wins over host jitter;

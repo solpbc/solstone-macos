@@ -14,28 +14,31 @@ struct ScreenshotCapturerStreamGenerationFenceTests {
     private let proceedingTrace = "restart proceeding"
 
     @Test func systemAudioRestartSuppressedAfterStopDoesNotResurrect() async throws {
-        let oldStream = FakeCaptureStream()
+        let oldTap = FakeSystemAudioTap()
         let restartStartGate = OneShotContinuationGate()
-        let restartingStream = FakeCaptureStream(startGates: [restartStartGate])
-        let factory = FakeCaptureStreamFactory([oldStream, restartingStream])
-        let manager = SystemAudioCaptureManager(streamFactory: factory.factory)
-        try await manager.start(filter: SCContentFilter())
+        let restartingTap = FakeSystemAudioTap(startGates: [restartStartGate])
+        let factory = FakeSystemAudioTapFactory([oldTap, restartingTap])
+        let manager = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: factory.factory
+        )
+        try await manager.start()
         manager._restartParkHookForTesting = {}
 
         let restartTask = Task { @MainActor in
             await manager._restartStreamForTesting()
         }
-        await restartingStream.startCount.waitUntilCount(1)
+        await restartingTap.startCount.waitUntilCount(1)
 
         await manager.stop()
         restartStartGate.release()
         await restartTask.value
 
         #expect(manager.isRunning == false)
-        #expect(factory.createdStreams.count == 2)
+        #expect(factory.createdTaps.count == 2)
         // Stop before start completes cannot establish final native quiescence.
         // The late successful start must be stopped again before retirement.
-        #expect(restartingStream.stopCount.count == 2)
+        #expect(restartingTap.stopCount.count == 2)
         #expect(manager._restartDecisionTraceForTesting.contains(suppressedTrace))
         #expect(manager._restartDecisionTraceForTesting.contains(proceedingTrace))
     }
@@ -71,12 +74,15 @@ struct ScreenshotCapturerStreamGenerationFenceTests {
     }
 
     @Test func systemAudioStaleRestartDoesNotTouchHealthyNewStream() async throws {
-        let oldStream = FakeCaptureStream()
-        let newStream = FakeCaptureStream()
-        let staleStream = FakeCaptureStream()
-        let factory = FakeCaptureStreamFactory([oldStream, newStream, staleStream])
-        let manager = SystemAudioCaptureManager(streamFactory: factory.factory)
-        try await manager.start(filter: SCContentFilter())
+        let oldTap = FakeSystemAudioTap()
+        let newTap = FakeSystemAudioTap()
+        let staleTap = FakeSystemAudioTap()
+        let factory = FakeSystemAudioTapFactory([oldTap, newTap, staleTap])
+        let manager = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: factory.factory
+        )
+        try await manager.start()
 
         let parkGate = OneShotContinuationGate()
         let parkCount = LockedCounter()
@@ -91,16 +97,16 @@ struct ScreenshotCapturerStreamGenerationFenceTests {
         await parkCount.waitUntilCount(1)
 
         await manager.stop()
-        try await manager.start(filter: SCContentFilter())
+        try await manager.start()
         #expect(manager.isRunning)
-        #expect(factory.createdStreams.count == 2)
+        #expect(factory.createdTaps.count == 2)
 
         parkGate.release()
         await restartTask.value
 
         #expect(manager.isRunning)
-        #expect(factory.createdStreams.count == 2)
-        #expect(newStream.stopCount.count == 0)
+        #expect(factory.createdTaps.count == 2)
+        #expect(newTap.stopCount.count == 0)
         #expect(manager._restartDecisionTraceForTesting.contains(suppressedTrace))
     }
 
@@ -143,10 +149,13 @@ struct ScreenshotCapturerStreamGenerationFenceTests {
         let restartStopGate = OneShotContinuationGate()
         let hookGate = OneShotContinuationGate()
         let hookCount = LockedCounter()
-        let oldStream = FakeCaptureStream(stopGates: [restartStopGate])
-        let factory = FakeCaptureStreamFactory([oldStream, FakeCaptureStream()])
-        let manager = SystemAudioCaptureManager(streamFactory: factory.factory)
-        try await manager.start(filter: SCContentFilter())
+        let oldTap = FakeSystemAudioTap(stopGates: [restartStopGate])
+        let factory = FakeSystemAudioTapFactory([oldTap, FakeSystemAudioTap()])
+        let manager = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: factory.factory
+        )
+        try await manager.start()
         manager._restartParkHookForTesting = {
             hookCount.increment()
             await hookGate.wait()
@@ -155,12 +164,12 @@ struct ScreenshotCapturerStreamGenerationFenceTests {
         let restartTask = Task { @MainActor in
             await manager._restartStreamForTesting()
         }
-        await oldStream.stopCount.waitUntilCount(1)
+        await oldTap.stopCount.waitUntilCount(1)
 
         let generationBeforeStop = manager._streamGenerationForTesting
         await manager.stop()
         #expect(manager._streamGenerationForTesting == generationBeforeStop + 1)
-        #expect(oldStream.stopCount.count == 1)
+        #expect(oldTap.stopCount.count == 1)
 
         restartStopGate.release()
         try await waitUntil(timeout: .seconds(2)) {
@@ -178,11 +187,14 @@ struct ScreenshotCapturerStreamGenerationFenceTests {
     }
 
     @Test func systemAudioStopTimeoutDropsRefsAndAdmitsFollowup() async throws {
-        let oldStream = FakeCaptureStream()
-        let followupStream = FakeCaptureStream()
-        let factory = FakeCaptureStreamFactory([oldStream, followupStream])
-        let manager = SystemAudioCaptureManager(streamFactory: factory.factory)
-        try await manager.start(filter: SCContentFilter())
+        let oldTap = FakeSystemAudioTap()
+        let followupTap = FakeSystemAudioTap()
+        let factory = FakeSystemAudioTapFactory([oldTap, followupTap])
+        let manager = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: factory.factory
+        )
+        try await manager.start()
         let generationBeforeStop = manager._streamGenerationForTesting
 
         let parkGate = OneShotContinuationGate()
@@ -203,64 +215,72 @@ struct ScreenshotCapturerStreamGenerationFenceTests {
 
         parkGate.release()
         await Task.yield()
-        try await manager.start(filter: SCContentFilter())
+        try await manager.start()
 
         #expect(manager.isRunning)
-        #expect(factory.createdStreams.count == 2)
-        #expect(followupStream.startCount.count == 1)
+        #expect(factory.createdTaps.count == 2)
+        #expect(followupTap.startCount.count == 1)
     }
 
-    @Test func repeatedSegmentStartKeepsRecoveryGenerationAndLatestFilter() async throws {
-        let factory = FakeCaptureStreamFactory([FakeCaptureStream(), FakeCaptureStream()])
-        let manager = SystemAudioCaptureManager(streamFactory: factory.factory)
-        try await manager.start(filter: SCContentFilter())
+    @Test func repeatedSegmentStartKeepsRecoveryGenerationAndLatestExclusions() async throws {
+        let factory = FakeSystemAudioTapFactory([FakeSystemAudioTap(), FakeSystemAudioTap()])
+        let manager = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: factory.factory
+        )
+        try await manager.start()
         let generation = manager._streamGenerationForTesting
         let gate = OneShotContinuationGate(), parked = LockedCounter()
         manager._restartParkHookForTesting = { parked.increment(); await gate.wait() }
         let recovery = Task { await manager._restartStreamForTesting() }
         await parked.waitUntilCount(1)
-        let latest = SCContentFilter()
-        try await manager.start(filter: latest)
-        #expect(manager._streamGenerationForTesting == generation && factory.createdStreams.count == 1)
+        let latest = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.vault"], excludedAppNames: ["Vault"])
+        try await manager.start(exclusions: latest)
+        #expect(manager._streamGenerationForTesting == generation && factory.createdTaps.count == 1)
         gate.release(); await recovery.value
-        #expect(manager.isRunning && factory.createdStreams.count == 2)
-        #expect(factory.createdFilters.last === latest)
+        #expect(manager.isRunning && factory.createdTaps.count == 2)
+        #expect(factory.createdTaps.last?.startedExclusions.last == latest)
         await manager.stop()
     }
 
-    @Test func systemAudioRestartUsesLiveFilterOnProceed() async throws {
+    @Test func systemAudioRestartUsesLiveExclusionsOnProceed() async throws {
         let restartStopGate = OneShotContinuationGate()
-        let oldStream = FakeCaptureStream(stopGates: [restartStopGate])
-        let restartedStream = FakeCaptureStream()
-        let factory = FakeCaptureStreamFactory([oldStream, restartedStream])
-        let manager = SystemAudioCaptureManager(streamFactory: factory.factory)
-        let oldFilter = SCContentFilter()
-        let newFilter = SCContentFilter()
-        try await manager.start(filter: oldFilter)
+        let oldTap = FakeSystemAudioTap(stopGates: [restartStopGate])
+        let restartedTap = FakeSystemAudioTap()
+        let factory = FakeSystemAudioTapFactory([oldTap, restartedTap])
+        let manager = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: factory.factory
+        )
+        let oldPolicy = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.old"], excludedAppNames: ["Old"])
+        let newPolicy = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.new"], excludedAppNames: ["New"])
+        try await manager.start(exclusions: oldPolicy)
         manager._restartParkHookForTesting = {}
 
         let restartTask = Task { @MainActor in
             await manager._restartStreamForTesting()
         }
-        await oldStream.stopCount.waitUntilCount(1)
+        await oldTap.stopCount.waitUntilCount(1)
 
-        try await manager.updateContentFilter(newFilter)
+        try await manager.updateExclusions(newPolicy)
         restartStopGate.release()
         await restartTask.value
 
-        #expect(factory.createdStreams.count == 2)
-        #expect(factory.createdFilters.count == 2)
-        #expect(factory.createdFilters[0] === oldFilter)
-        #expect(factory.createdFilters[1] === newFilter)
+        #expect(factory.createdTaps.count == 2)
+        #expect(factory.createdTaps[0].startedExclusions.first == oldPolicy)
+        #expect(factory.createdTaps[1].startedExclusions.first == newPolicy)
         #expect(manager._restartDecisionTraceForTesting.contains(proceedingTrace))
         #expect(!manager._restartDecisionTraceForTesting.contains(suppressedTrace))
     }
 
     @Test func systemAudioErrorRestartSuppressedAfterStop() async throws {
-        let oldStream = FakeCaptureStream()
-        let factory = FakeCaptureStreamFactory([oldStream, FakeCaptureStream()])
-        let manager = SystemAudioCaptureManager(streamFactory: factory.factory)
-        try await manager.start(filter: SCContentFilter())
+        let oldTap = FakeSystemAudioTap()
+        let factory = FakeSystemAudioTapFactory([oldTap, FakeSystemAudioTap()])
+        let manager = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: factory.factory
+        )
+        try await manager.start()
 
         let parkGate = OneShotContinuationGate()
         let parkCount = LockedCounter()
@@ -278,7 +298,7 @@ struct ScreenshotCapturerStreamGenerationFenceTests {
         parkGate.release()
         await errorTask.value
 
-        #expect(factory.createdStreams.count == 1)
+        #expect(factory.createdTaps.count == 1)
         #expect(manager._restartDecisionTraceForTesting.contains(suppressedTrace))
     }
 
@@ -377,29 +397,27 @@ struct ScreenshotCapturerStreamGenerationFenceTests {
         #expect(terminalStopCount.count == 1)
     }
 
-    @Test func systemAudioStreamUserStoppedDoesNotRestartAndCleansUp() async throws {
-        let initialStream = FakeCaptureStream()
-        let factory = FakeCaptureStreamFactory([initialStream, FakeCaptureStream()])
-        let manager = SystemAudioCaptureManager(verbose: false, streamFactory: factory.factory)
-        try await manager.start(filter: SCContentFilter())
+    @Test func systemAudioPermissionDeniedDoesNotRestartAndNotifiesRevocation() async throws {
+        let initialTap = FakeSystemAudioTap()
+        let factory = FakeSystemAudioTapFactory([initialTap, FakeSystemAudioTap()])
+        let manager = SystemAudioCaptureManager(
+            verbose: false,
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: factory.factory
+        )
+        try await manager.start()
 
-        let terminalStopCount = LockedCounter()
-        manager.onTerminalStop = {
-            terminalStopCount.increment()
+        let revocationCount = LockedCounter()
+        manager.onPermissionRevoked = {
+            revocationCount.increment()
         }
 
-        let error = NSError(
-            domain: SCStreamErrorDomain,
-            code: SCStreamError.Code.userStopped.rawValue,
-            userInfo: [NSLocalizedDescriptionKey: "Stream stopped by user"]
-        )
+        await manager._handleStreamErrorForTesting(CoreAudioTapError.permissionDenied)
 
-        await manager._handleStreamErrorForTesting(error)
-
-        #expect(factory.createdStreams.count == 1)
+        #expect(factory.createdTaps.count == 1)
         #expect(!manager._restartDecisionTraceForTesting.contains(proceedingTrace))
         #expect(manager.isRunning == false)
-        #expect(terminalStopCount.count == 1)
+        #expect(revocationCount.count == 1)
     }
 
     private func makeScreenshotCapturer(

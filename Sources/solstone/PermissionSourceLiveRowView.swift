@@ -37,13 +37,16 @@ struct PermissionSourceLiveRowView: View {
         let liveState = appState.permissionSourceLiveState(for: source)
         let controls = appState.permissionSourceLiveControls(for: source)
         let isScreen = source.contains(.screen)
-        let liveStateAXID = isScreen ? AXID.Settings.Permissions.screenRecordingLiveState : AXID.Settings.Permissions.microphoneLiveState
-        let pauseAXID = isScreen ? AXID.Settings.Permissions.screenRecordingPause : AXID.Settings.Permissions.microphonePause
-        let resumeAXID = isScreen ? AXID.Settings.Permissions.screenRecordingResume : AXID.Settings.Permissions.microphoneResume
-        let openSourcesAXID = isScreen ? AXID.Settings.Permissions.screenRecordingOpenSources : AXID.Settings.Permissions.microphoneOpenSources
-        let checkStatusAXID = isScreen ? AXID.Settings.Permissions.screenRecordingCheckStatus : AXID.Settings.Permissions.microphoneCheckStatus
+        let isMicrophone = source.contains(.microphone)
+        let liveStateAXID = isScreen ? AXID.Settings.Permissions.screenRecordingLiveState : (isMicrophone ? AXID.Settings.Permissions.microphoneLiveState : nil)
+        let pauseAXID = isScreen ? AXID.Settings.Permissions.screenRecordingPause : (isMicrophone ? AXID.Settings.Permissions.microphonePause : nil)
+        let resumeAXID = isScreen ? AXID.Settings.Permissions.screenRecordingResume : (isMicrophone ? AXID.Settings.Permissions.microphoneResume : nil)
+        let openSourcesAXID = isScreen ? AXID.Settings.Permissions.screenRecordingOpenSources : (isMicrophone ? AXID.Settings.Permissions.microphoneOpenSources : nil)
+        let checkStatusAXID = isScreen ? AXID.Settings.Permissions.screenRecordingCheckStatus : (isMicrophone ? AXID.Settings.Permissions.microphoneCheckStatus : nil)
 
-        AXStateCompanion(id: liveStateAXID, value: liveState.axState.axToken)
+        if let liveStateAXID {
+            AXStateCompanion(id: liveStateAXID, value: liveState.axState.axToken)
+        }
 
         HStack(spacing: 6) {
             if liveState == .on {
@@ -68,7 +71,7 @@ struct PermissionSourceLiveRowView: View {
                 }
             }
 
-            if !isScreen, liveState == .on {
+            if isMicrophone, liveState == .on {
                 TimelineView(.periodic(from: .now, by: 0.1)) { _ in
                     MicrophoneLevelMeter(peak: appState.microphoneInputPeak)
                 }
@@ -92,25 +95,25 @@ struct PermissionSourceLiveRowView: View {
                     }
                 }
                 .fixedSize()
-                .accessibilityIdentifier(pauseAXID)
+                .accessibilityIdentifier(pauseAXID ?? "")
             } else if controls.resume {
                 Button(MacStrings.macos_desktop_shared_setup_wizardpausefailure2()) {
                     appState.pauseManager.resume()
                 }
-                .accessibilityIdentifier(resumeAXID)
+                .accessibilityIdentifier(resumeAXID ?? "")
             } else if controls.openSources {
                 if let onOpenSources {
                     Button(UICopy.SOURCES_OPEN_ACTION) {
                         onOpenSources()
                     }
-                    .accessibilityIdentifier(openSourcesAXID)
+                    .accessibilityIdentifier(openSourcesAXID ?? "")
                 }
             } else if controls.checkStatus {
                 if let onCheckStatus {
                     Button(UICopy.SETTINGS_PERMISSIONS_CHECK_STATUS) {
                         onCheckStatus()
                     }
-                    .accessibilityIdentifier(checkStatusAXID)
+                    .accessibilityIdentifier(checkStatusAXID ?? "")
                 }
             }
         }

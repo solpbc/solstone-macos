@@ -2845,7 +2845,7 @@
     },
     {
       "id": "macos.addmore.local.audio",
-      "source": "52a6f6e6aaadec7de57ffcfc92dfbe1fadf09c58afc0a06470f20d6c17f9b5a1",
+      "source": "3bfe39b9cdc1610eaa79acad8f3766a8a8e3e1fb54225b929c670e7ac468dbf7",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -3531,7 +3531,7 @@
     },
     {
       "id": "macos.addmore.local.screen",
-      "source": "cb184da24e0e7736700a602805799ab8d0e382b0f80235d95fc41e6a263daeab",
+      "source": "871d33cecd6f0c0e997682d7ce459725502f1925007b4174a3d1b9fa7daed967",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -15032,7 +15032,7 @@
     },
     {
       "id": "macos.companion.accessibility.drag.detail",
-      "source": "17f33cccce0a14493b92629a4b9c8983a6d6983910634801d107f5a9b0a7c7bf",
+      "source": "084d5bff3642017c8b828f87f64c021a27743cd132a85ba0a0966b9be8695108",
       "contract": "f505edf1f7ccf0c2430a70b70a96bb3f111250e5fa836bf3d2d86edc06d0b4cd",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": []
@@ -15179,7 +15179,7 @@
     },
     {
       "id": "macos.companion.screen.drag.detail",
-      "source": "35af85142990bd0b32e64e9b1615cf2d3b23eab144f92b21be5d8ca0280f37cb",
+      "source": "87c6aef60b04a11b4f3ed42f1e5dedcb579fd790b5f085f906b08bb25e1b4afb",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": []
@@ -15201,6 +15201,41 @@
     {
       "id": "macos.companion.screen.picker.title",
       "source": "357c3c152b7124bf8484c46d26fc1b262d9195348dff478557e161a0d4a15f9b",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.companion.systemaudio.allowed.title",
+      "source": "2586efda297e2ca333db15114a1682793e50350659ba30bf278bb362038696b8",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.companion.systemaudio.drag.detail",
+      "source": "085d4d23a8fa3d475d6de711f6db8640271e466ab1fbc89261270d2a786ae8d1",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.companion.systemaudio.drag.title",
+      "source": "6b26c6f258363f3289f35288abd8238b1b5349497c6e26279dadbca6c90b9500",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.companion.systemaudio.picker.detail",
+      "source": "50c1d1afd916e8025b57cc79b084685101f30f099517168692d9752108bf4e09",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.companion.systemaudio.picker.title",
+      "source": "0af350dd27c6444cc9e5631ad934eb54cb951271d404d260fe2641c4c03de66d",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": []
@@ -28828,6 +28863,13 @@
       ]
     },
     {
+      "id": "macos.copy.settingspermissionsenablesystemaudio",
+      "source": "266c294be6499e8e9f110570a3d52fc9f4589523576a1e58c0c7d4273c8b3158",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.copy.settingspermissionslivenotrunning",
       "source": "f588306f298d534a31392306104835f5907b3d5b6cf8c281b296a7f298a992db",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -30198,6 +30240,20 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.copy.settingspermissionssystemaudiodenied",
+      "source": "ce082a1b9587756aaba503e1a278ec5575a7f1029e79502664646a12c66b39ac",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.copy.settingspermissionssystemaudioexplainer",
+      "source": "bbeaab77afdb338c163ececd14bb0faabf2ef4dd0a5b6f21562a62b682be90e4",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.copy.settingsprereqpermissions",
@@ -32160,6 +32216,20 @@
       ]
     },
     {
+      "id": "macos.copy.setupaudioexplainer",
+      "source": "6963ddecb93bbf701610c55541f1e8dcb6a615d568ff79b3186b3dd82004923c",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.copy.setupaudioturnon",
+      "source": "9c55c4d501157b874a8a771625249caf0808a27368ff99801bc223c954f755e4",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.copy.setupconnectedexplanation",
       "source": "de202c14359fb7b2ed7916ae26d71f8002835abdf3d3eeb3c5a6bbeb98c41c43",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -33729,7 +33799,7 @@
     },
     {
       "id": "macos.copy.setupscreenexplainer",
-      "source": "e4292c4ceda87c56d878ebef3b001c6d9ac335bb2dc8e9b02636e92a3f5bd2eb",
+      "source": "a67accb0dcb377c42b2efed1d8f0945e5569ae7e359a3c69405061af06a66b9a",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -33827,7 +33897,7 @@
     },
     {
       "id": "macos.copy.setupscreenheadline",
-      "source": "1ffba09f9dbaff8d42efed12b9f28ee25188f85d414a9a9dbe571026f52a84a5",
+      "source": "af4431956f95b6866c092a33c016f5a0776cc81495e1aa34a4a43c600e774b44",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -34513,7 +34583,7 @@
     },
     {
       "id": "macos.copy.setupturnonscreen",
-      "source": "a5f7b1d06b3904279c9cde6f5c7e98347c11d5ebc666a19f7aee08fa0804eb99",
+      "source": "808922eeaa13bf591fa1a34c94901973f1d0fc4385a7d1e8ac7e29fac3078af2",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -100074,6 +100144,13 @@
       ]
     },
     {
+      "id": "macos.desktopshellmodel.computersoundisoffforthesolstoneapp",
+      "source": "1ab0e6e75a10fc8ec4136ee1b8cf381e7b03bec2d78770ef4f5ba43e001caaf5",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.desktopshellmodel.confirmmarkcount",
       "source": "c0aa5cd4f83b30b17f8bde2b4a55fe8a2e4a3ca2dcbcadf35cfd51208602fd1e",
       "contract": "e22d6d7545584e9888c94fe309dd2b067b8abd37839d85dba255137f1d1e2c91",
@@ -103210,6 +103287,13 @@
       ]
     },
     {
+      "id": "macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess",
+      "source": "69fc8d563863d40dfc28897233b0c221fae269065a6520c0352191c647396a35",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess",
       "source": "71a7a8070a8485ad5b29fbc74c520bb0b74532eea538dce74168174c99b8d55b",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -103897,7 +103981,7 @@
     },
     {
       "id": "macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo",
-      "source": "d57c1e09418af255326dfb02e21759838dd4b480045240165f8217b863626e25",
+      "source": "5005846e927549eac2433cdfcf835d408074d24b0fec986069d41349896d2edc",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -103995,7 +104079,7 @@
     },
     {
       "id": "macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour",
-      "source": "fb0e9210948760d54dfb55d7a8618e1956784899f63cf5751d0d545632d08418",
+      "source": "95921d3250444db0a43f905866f6f3c2d728ae69c3147b48adb33b6051e41935",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -104090,6 +104174,13 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.desktopshellmodel.withactivity",
+      "source": "37a90e81deb9dd28acf8030e9b719e5d433d2919886a9d80f98ab2c1a291a6f9",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.desktopshellmodel.withcomputersound",
@@ -104974,6 +105065,13 @@
       ]
     },
     {
+      "id": "macos.desktopsource.computersoundtakesin",
+      "source": "a6e7c2c6cb46272310129a6b4406c5bbddd14059c1f085b3d22db293e0a08cd9",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.desktopsource.goesalongwithit",
       "source": "874c149c59a6061e7b0a47e3aac7d60b8824d6ae908af3180163e4eb39c9803c",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -105266,6 +105364,13 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.desktopsource.leftoutappliestocomputersound",
+      "source": "2afc1609deda364b807ea6e185657cdd58697130eb8b70850ba249a8bf478138",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.desktopsource.microphones",
@@ -162207,7 +162312,7 @@
     },
     {
       "id": "macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan",
-      "source": "d4a62d9159309ab58d3a2dbd2f0c1e9b8169e93159a6ee7d55c5a03b545b46c6",
+      "source": "a1824993ae28e5df634aa472695e88b523f872316860fba1e56afb09264d4ec8",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -162305,7 +162410,7 @@
     },
     {
       "id": "macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto",
-      "source": "38515c235e7ff34eacec3de672e12ce3d62e2d0883c4027561727e6b6c114f06",
+      "source": "a3c61f8206a6deedb45000ebfb85bb254e98949fe86d7289b03d3fe3ffb701ff",
       "contract": "d926b99bb102c78f47a16d2ce8499a34219bb9aa37d1b0c713a485338f630926",
       "protected": "ccf9e50c7c88a6d452e65b0bb51cb95329333dc38e160296a936c677a027d86f",
       "locales": [
@@ -183080,6 +183185,13 @@
       ]
     },
     {
+      "id": "macos.uicopy.microphoneandcomputersound",
+      "source": "5564d7572f0670875f366f5ba59fb92da9d3a1ac6458ca9db5c8c7d9f58936db",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.uicopy.microphonepermissionnotgrantedscreenandcomput",
       "source": "2b9cfe82ce9d45aca373dd5a00f8ffb5bb8f7d4bd95a159ffa84f2ae74d8899b",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -183962,6 +184074,13 @@
       ]
     },
     {
+      "id": "macos.uicopy.screenandcomputersound",
+      "source": "56448a2945b0c466ec8e6a70de51287ce65a0f4ed3bbcd41d27f27da7908526a",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.uicopy.screenandcomputersoundunavailablemicrophoneis",
       "source": "2c9d53b2ce2fab3d45269dcae19faaa5475db7d1fb9bc079c1e27d94d3d22442",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -184156,6 +184275,13 @@
           "protected": "b6d546e9ef9427ef29bdaee79917b473e85a7a28f41e7218593fedda1e4a30ed"
         }
       ]
+    },
+    {
+      "id": "macos.uicopy.sourceunavailableformat",
+      "source": "9d12f581bf3e1863a99d9ed0aa1c297f9be5b87a248102dc47313af78334688c",
+      "contract": "bb53ba072c91910a0a0f22a7aba92d0c8d3aaaa4608db5efb034b4b8f75bf9d1",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.uicopy.thingsneedattention.plural",

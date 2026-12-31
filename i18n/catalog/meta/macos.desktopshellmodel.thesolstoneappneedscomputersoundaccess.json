@@ -1,0 +1,16 @@
+{
+  "description": "the solstone app needs computer sound access.",
+  "context": "Reason shown on the audio page when computer sound has not been granted macOS System Audio Recording Only access yet. source: Sources/solstone/DesktopShellModel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 140,
+  "source_revision": "69fc8d563863d40dfc28897233b0c221fae269065a6520c0352191c647396a35",
+  "risk": "routine",
+  "auto_merge": true
+}

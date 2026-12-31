@@ -62,7 +62,11 @@ private final class TestHarness {
         let logSink = RecordingClassifiedLogSink()
 
         let coordinator = CaptureCoordinator(
-            captureManager: CaptureManager(storageManager: StorageManager(baseDirectory: tempDir)),
+            captureManager: CaptureManager(
+                storageManager: StorageManager(baseDirectory: tempDir),
+                systemAudioPermissionProvider: .constant(cause: .denied),
+                systemAudioTapFactory: FakeSystemAudioTapFactory().factory
+            ),
             pauseManager: PauseManager(),
             audioDeviceMonitor: AudioDeviceMonitor(startListening: false),
             isTerminating: { false },
@@ -72,6 +76,7 @@ private final class TestHarness {
             startOperation: startOperation,
             recorder: recorder,
             screenPermissionProvider: screenPermissionProvider,
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: scheduler.scheduler,
             logAdapter: DiagnosticEvidenceLoggingAdapter(),
             classifiedLog: logSink,

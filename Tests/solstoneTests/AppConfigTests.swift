@@ -210,7 +210,8 @@ struct AppConfigTests {
         let config = AppConfig()
         #expect(config.isScreenCaptureEnabled)
         #expect(config.isMicrophoneCaptureEnabled)
-        #expect(config.selectedSources == [.screen, .microphone])
+        #expect(config.isSystemAudioCaptureEnabled)
+        #expect(config.selectedSources == [.screen, .microphone, .systemAudio])
     }
 
     @Test func captureSourcesReflectExplicitConfiguration() {
@@ -220,9 +221,12 @@ struct AppConfigTests {
         #expect(config.selectedSources == [.screen])
 
         config.isMicrophoneCaptureEnabled = true
-        #expect(config.selectedSources == [.screen, .microphone])
+        #expect(config.selectedSources == [.screen, .microphone, .systemAudio])
 
         config.isScreenCaptureEnabled = false
+        #expect(config.selectedSources == [.microphone, .systemAudio])
+
+        config.isSystemAudioCaptureEnabled = false
         #expect(config.selectedSources == [.microphone])
     }
 

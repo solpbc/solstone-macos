@@ -926,6 +926,31 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_companion_systemaudio_allowed_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e616c6c6f7765642e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_systemaudio_drag_detail() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e64657461696c", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_systemaudio_drag_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_systemaudio_picker_detail() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e64657461696c", [])
+    }
+
+    @usableFromInline
+    static func macos_companion_systemaudio_picker_title() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e7469746c65", [])
+    }
+
+    @usableFromInline
     static func macos_connection_samemac() -> String {
         render("m6d61636f732e636f6e6e656374696f6e2e73616d656d6163", [])
     }
@@ -1616,6 +1641,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_copy_settingspermissionsenablesystemaudio() -> String {
+        render("m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573797374656d617564696f", [])
+    }
+
+    @usableFromInline
     static func macos_copy_settingspermissionslivenotrunning() -> String {
         render("m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656e6f7472756e6e696e67", [])
     }
@@ -1683,6 +1713,16 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_copy_settingspermissionsscreenwaiting() -> String {
         render("m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e77616974696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_copy_settingspermissionssystemaudiodenied() -> String {
+        render("m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f64656e696564", [])
+    }
+
+    @usableFromInline
+    static func macos_copy_settingspermissionssystemaudioexplainer() -> String {
+        render("m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f6578706c61696e6572", [])
     }
 
     @usableFromInline
@@ -1783,6 +1823,16 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_copy_setupacknowledgementfailed() -> String {
         render("m6d61636f732e636f70792e736574757061636b6e6f776c656467656d656e746661696c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_copy_setupaudioexplainer() -> String {
+        render("m6d61636f732e636f70792e7365747570617564696f6578706c61696e6572", [])
+    }
+
+    @usableFromInline
+    static func macos_copy_setupaudioturnon() -> String {
+        render("m6d61636f732e636f70792e7365747570617564696f7475726e6f6e", [])
     }
 
     @usableFromInline
@@ -5181,6 +5231,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_desktopshellmodel_computersoundisoffforthesolstoneapp() -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6d7075746572736f756e6469736f6666666f72746865736f6c73746f6e65617070", [])
+    }
+
+    @usableFromInline
     static func macos_desktopshellmodel_confirmmarkcount(_ count: Int) -> String {
         render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6669726d6d61726b636f756e74", [Int64(count), String(count)])
     }
@@ -5341,6 +5396,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_desktopshellmodel_thesolstoneappneedscomputersoundaccess() -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e65656473636f6d7075746572736f756e64616363657373", [])
+    }
+
+    @usableFromInline
     static func macos_desktopshellmodel_thesolstoneappneedsmicrophoneaccess() -> String {
         render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373", [])
     }
@@ -5383,6 +5443,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_desktopshellmodel_whilethisisonthesolstoneapptakesinwhatsonyour() -> String {
         render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e77686174736f6e796f7572", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopshellmodel_withactivity() -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e776974686163746976697479", [])
     }
 
     @usableFromInline
@@ -5431,6 +5496,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_desktopsource_computersoundtakesin() -> String {
+        render("m6d61636f732e6465736b746f70736f757263652e636f6d7075746572736f756e6474616b6573696e", [])
+    }
+
+    @usableFromInline
     static func macos_desktopsource_goesalongwithit() -> String {
         render("m6d61636f732e6465736b746f70736f757263652e676f6573616c6f6e67776974686974", [])
     }
@@ -5443,6 +5513,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_desktopsource_leftout() -> String {
         render("m6d61636f732e6465736b746f70736f757263652e6c6566746f7574", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopsource_leftoutappliestocomputersound() -> String {
+        render("m6d61636f732e6465736b746f70736f757263652e6c6566746f75746170706c696573746f636f6d7075746572736f756e64", [])
     }
 
     @usableFromInline
@@ -9286,6 +9361,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_uicopy_microphoneandcomputersound() -> String {
+        render("m6d61636f732e7569636f70792e6d6963726f70686f6e65616e64636f6d7075746572736f756e64", [])
+    }
+
+    @usableFromInline
     static func macos_uicopy_microphonepermissionnotgrantedscreenandcomput() -> String {
         render("m6d61636f732e7569636f70792e6d6963726f70686f6e657065726d697373696f6e6e6f746772616e74656473637265656e616e64636f6d707574", [])
     }
@@ -9331,6 +9411,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_uicopy_screenandcomputersound() -> String {
+        render("m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64", [])
+    }
+
+    @usableFromInline
     static func macos_uicopy_screenandcomputersoundunavailablemicrophoneis() -> String {
         render("m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64756e617661696c61626c656d6963726f70686f6e656973", [])
     }
@@ -9338,6 +9423,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_uicopy_solstonecantreadpageaddressesinrightnowsostay(_ value0: String, _ value1: String) -> String {
         render("m6d61636f732e7569636f70792e736f6c73746f6e6563616e747265616470616765616464726573736573696e72696768746e6f77736f73746179", [value0, value1])
+    }
+
+    @usableFromInline
+    static func macos_uicopy_sourceunavailableformat(_ unavailable: String, _ running: String) -> String {
+        render("m6d61636f732e7569636f70792e736f75726365756e617661696c61626c65666f726d6174", [unavailable, running])
     }
 
     @usableFromInline

@@ -180,7 +180,7 @@ struct SegmentWriterTimeoutTests {
             height: 100,
             bounds: CGRect(x: 0, y: 0, width: 100, height: 100)
         )
-        try await writer.start(displayInfos: [display], filters: [:], audioFilter: nil)
+        try await writer.start(displayInfos: [display], filters: [:])
     }
 
 }

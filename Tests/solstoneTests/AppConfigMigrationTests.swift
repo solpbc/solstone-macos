@@ -277,7 +277,8 @@ struct AppConfigMigrationTests {
         let loaded = AppConfig.load()
         #expect(loaded.isScreenCaptureEnabled)
         #expect(loaded.isMicrophoneCaptureEnabled)
-        #expect(loaded.selectedSources == [.screen, .microphone])
+        #expect(loaded.isSystemAudioCaptureEnabled)
+        #expect(loaded.selectedSources == .all)
     }
 
     @Test func explicitlyDisabledCaptureSourcesSurviveLoad() throws {
@@ -308,7 +309,7 @@ struct AppConfigMigrationTests {
         repaired.reseedCaptureSourcesOnIfNeeded()
         #expect(repaired.isScreenCaptureEnabled)
         #expect(repaired.isMicrophoneCaptureEnabled)
-        #expect(AppConfig.load().selectedSources == [.screen, .microphone])
+        #expect(AppConfig.load().selectedSources == .all)
 
         // A later deliberate both-off choice is the owner's, and the repair never fires again.
         var ownerChoice = AppConfig.load()

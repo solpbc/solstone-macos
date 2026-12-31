@@ -1,5 +1,5 @@
 {
-  "description": "what's on your screen, computer sound, and activity",
+  "description": "what's on your screen and activity",
   "context": "Short description for the screen source row in the + add more pane.",
   "surfaces": [
     "native-app"
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "cb184da24e0e7736700a602805799ab8d0e382b0f80235d95fc41e6a263daeab",
+  "source_revision": "871d33cecd6f0c0e997682d7ce459725502f1925007b4174a3d1b9fa7daed967",
   "risk": "routine",
   "auto_merge": true
 }

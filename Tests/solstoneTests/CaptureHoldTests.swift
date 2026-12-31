@@ -119,15 +119,15 @@ struct CaptureHoldTests {
 
     @Test func aRejectedFolderIsSetAsideBeforeTheAudioTeardown() async throws {
         let start = OneShotContinuationGate(), teardown = OneShotContinuationGate()
-        let stream = FakeCaptureStream(stopGates: [teardown])
+        let tap = FakeSystemAudioTap(stopGates: [teardown])
         let scene = try CaptureScene("hold-order", plans: [0: Plan(startGate: start, startsSystemAudio: true)],
-                                     streams: { _, _, _ in stream })
+                                     taps: { _, _ in tap })
         defer { start.release(); teardown.release(); scene.cleanUp() }
         scene.requestStart()
         try await scene.untilStarted(0)
         try await scene.begin(.lock)
         start.release()
-        try await scene.until("the audio teardown never began") { stream.stopCount.count == 1 }
+        try await scene.until("the audio teardown never began") { tap.stopCount.count == 1 }
         #expect(try scene.folders(".failed").count == 1)
         #expect(try scene.folders(".incomplete").isEmpty)
         teardown.release()
@@ -324,7 +324,7 @@ struct CaptureHoldTests {
 
         rig.audio.appendSystemAudio(try await systemSound())
         rig.showFrame(on: 0)
-        #expect(active == (closes ? .screen : .all))
+        #expect(active == (closes ? .screen : [.screen, .microphone]))
         #expect(rig.audio.activeMicrophoneUIDs() == (closes ? [] : [microphone.uid]))
         #expect(rig.capturers[0]._submittedVideoFrameCountForTesting == (closes ? 0 : 1))
         #expect(rig.streams[0].stopCount.count == (closes ? 1 : 0))
@@ -372,9 +372,12 @@ struct CaptureHoldTests {
         let gate = OneShotContinuationGate()
         let rig = WriterRig(root: root, timePrefix: "120000", streams: [FakeCaptureStream(stopGates: [gate])])
         defer { gate.release() }
-        let system = SystemAudioCaptureManager(streamFactory: { _, _, _ in FakeCaptureStream() },
-                                               restartListenerFactory: { _ in {} })
-        _ = try await rig.writer.start(sources: .screen, displayInfos: rig.displays, audioFilter: SCContentFilter(),
+        let system = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: { _, _ in FakeSystemAudioTap() },
+            restartListenerFactory: { _ in {} }
+        )
+        _ = try await rig.writer.start(sources: [.screen, .systemAudio], displayInfos: rig.displays,
                                        systemAudioCaptureManager: system)
         rig.audio.appendSystemAudio(try await systemSound())
         let handoff = AudioRotationHandoff()
@@ -428,7 +431,7 @@ struct CaptureHoldTests {
 
     @Test func realSoundAndScreenFromARejectedStartAreNeverRecovered() async throws {
         let gate = OneShotContinuationGate()
-        let scene = try CaptureScene("hold-real-media")
+        let scene = try CaptureScene("hold-real-media", sources: [.screen, .systemAudio])
         defer { gate.release(); scene.cleanUp() }
         let made = LockedValue<WriterRig>()
         scene.cast.writers[0] = { directory, timePrefix in

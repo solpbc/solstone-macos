@@ -8,6 +8,8 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>solstone 앱은 메모를 가져올 때 이 mac의 Apple 메모에서 메모를 읽으며, 그 모두가 내 저널에 들어갑니다.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>solstone 앱은 앱에 공유한 것을 받고, 그 모두가 내 저널에 들어갑니다.</string>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>solstone 앱은 스크린샷을 켜면 데스크탑 폴더의 스크린샷을 받고, 폴더를 선택하면 그 폴더의 메모와 파일을 받으며, 요청하면 데스크탑 폴더에 내보내기 파일이 있는지 확인합니다. 선택한 것만 내 저널에 들어갑니다.</string>
 	<key>NSDocumentsFolderUsageDescription</key>

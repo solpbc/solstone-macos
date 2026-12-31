@@ -86,7 +86,7 @@ struct ScreenshotPreviewTests {
                                   bounds: CGRect(x: 0, y: 0, width: 1920, height: 1080))
         let starting = Task {
             try await segment.start(sources: .screen, displayInfos: [display],
-                                    filters: [42: SCContentFilter()], audioFilter: nil,
+                                    filters: [42: SCContentFilter()],
                                     mics: [], micCaptureManager: nil, systemAudioCaptureManager: nil)
         }
         do {
@@ -202,7 +202,7 @@ struct ScreenshotPreviewTests {
                                   bounds: CGRect(x: 0, y: 0, width: 1920, height: 1080))
         _ = try await segment.start(
             sources: .screen, displayInfos: [display],
-            filters: [42: SCContentFilter()], audioFilter: nil,
+            filters: [42: SCContentFilter()],
             mics: [], micCaptureManager: nil, systemAudioCaptureManager: nil
         )
         do {

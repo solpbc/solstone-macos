@@ -23,7 +23,7 @@ struct MicrophoneRecoveryTests {
         })
         let manager = CaptureManager(storageManager: StorageManager(baseDirectory: root), finalizer: FakeFinalizer(),
             microphoneDevices: { [device()] }, layoutReader: { _ in testOneChannelLayout },
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler, isScreenLocked: { false }, microphoneCaptureManager: shared)
         _ = await manager.enqueueTransition(.start(reason: .user, sources: .microphone, disabledMicUIDs: [], enabledMicUIDs: []))
         _ = await manager.enqueueTransition(.pause(reason: .user, stopAudio: true))
@@ -88,6 +88,7 @@ struct MicrophoneRecoveryTests {
         let coordinator = CaptureCoordinator(captureManager: manager, pauseManager: pause,
             audioDeviceMonitor: AudioDeviceMonitor(startListening: false), isTerminating: { false },
             configProvider: { (sources: .microphone, disabled: [], enabled: []) }, bannerSink: { _ in },
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler)
         coordinator.microphoneAuthorizationCause = .authorized
         coordinator.microphoneAuthorizationReader = { .authorized }
@@ -201,7 +202,7 @@ struct MicrophoneRecoveryTests {
         })
         let manager = CaptureManager(storageManager: StorageManager(baseDirectory: root), finalizer: FakeFinalizer(),
             microphoneDevices: { devices ?? [self.device()] }, layoutReader: { _ in testOneChannelLayout },
-            inputDevicesQuery: { devices ?? [self.device()] }, streamFactory: defaultCaptureStreamFactory,
+            inputDevicesQuery: { devices ?? [self.device()] }, systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler, isScreenLocked: { false },
             microphoneCaptureManager: shared)
         if let clock { manager.useAudioRecoveryForTesting(recovery(clock)) }
@@ -297,7 +298,7 @@ struct MicrophoneRecoveryTests {
                 return testOneChannelLayout
             },
             inputDevicesQuery: { devices },
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler,
             microphoneCaptureManager: shared
         )
@@ -575,7 +576,7 @@ struct MicrophoneRecoveryTests {
             })
         let manager = CaptureManager(storageManager: StorageManager(baseDirectory: root), finalizer: FakeFinalizer(),
             microphoneDevices: { available }, layoutReader: { _ in testOneChannelLayout },
-            inputDevicesQuery: { available }, streamFactory: defaultCaptureStreamFactory,
+            inputDevicesQuery: { available }, systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler, microphoneCaptureManager: shared)
         manager.updateMicrophoneSelection(disabled: ["excluded"], enabled: [])
         _ = try await writer.start(sources: .microphone, mics: [available[0], available[1]], micCaptureManager: shared)
@@ -636,7 +637,7 @@ struct MicrophoneRecoveryTests {
         })
         let manager = CaptureManager(storageManager: StorageManager(baseDirectory: root), finalizer: FakeFinalizer(),
             microphoneDevices: { [self.device()] }, layoutReader: { _ in testOneChannelLayout },
-            inputDevicesQuery: { [self.device()] }, streamFactory: defaultCaptureStreamFactory,
+            inputDevicesQuery: { [self.device()] }, systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler, microphoneCaptureManager: shared)
         manager.useAudioRecoveryForTesting(recovery(clock, wakes: wakes))
         manager.updateMicrophoneSelection(disabled: [], enabled: [])
@@ -803,7 +804,7 @@ struct MicrophoneRecoveryTests {
         })
         let manager = CaptureManager(storageManager: StorageManager(baseDirectory: root), finalizer: FakeFinalizer(),
             microphoneDevices: { devices }, layoutReader: { _ in testOneChannelLayout },
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler, microphoneCaptureManager: shared)
         _ = await manager.enqueueTransition(.start(reason: .user, sources: .microphone, disabledMicUIDs: [], enabledMicUIDs: []))
         #expect(Set(devices.map(\.uid)).allSatisfy { shared.getCapture(for: $0)?.isCapturing == true })
@@ -820,7 +821,7 @@ struct MicrophoneRecoveryTests {
         })
         let manager = CaptureManager(storageManager: StorageManager(baseDirectory: root), finalizer: FakeFinalizer(),
             microphoneDevices: { [self.device(), headset] }, layoutReader: { _ in testOneChannelLayout },
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler, microphoneCaptureManager: shared)
         let inUse = LockedValue<Set<String>>(); inUse.set([])
         manager.inputInUseElsewhere = { inUse.current! }
@@ -873,7 +874,7 @@ struct MicrophoneRecoveryTests {
         })
         let manager = CaptureManager(storageManager: StorageManager(baseDirectory: root), finalizer: FakeFinalizer(),
             microphoneDevices: { available.current! }, layoutReader: { _ in testOneChannelLayout },
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler, microphoneCaptureManager: shared)
         let writer = SegmentWriter(outputDirectory: root, timePrefix: "120000")
         manager.updateMicrophoneSelection(disabled: [], enabled: [])

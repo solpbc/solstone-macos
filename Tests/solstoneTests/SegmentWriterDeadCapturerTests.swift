@@ -51,8 +51,7 @@ struct SegmentWriterDeadCapturerTests {
         do {
             try await writer.start(
                 displayInfos: [display],
-                filters: [display.displayID: SCContentFilter()],
-                audioFilter: nil
+                filters: [display.displayID: SCContentFilter()]
             )
             Issue.record("expected SegmentWriter.start to throw")
         } catch {

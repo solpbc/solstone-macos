@@ -52,7 +52,6 @@ struct CaptureSegmentNamingTests {
             sources: CaptureSources,
             displayInfos: [DisplayInfo],
             filters: [CGDirectDisplayID: SCContentFilter],
-            audioFilter: SCContentFilter?,
             mics: [AudioInputDevice],
             micCaptureManager: MicrophoneCaptureManager?,
             systemAudioCaptureManager: SystemAudioCaptureManager?
@@ -91,7 +90,6 @@ struct CaptureSegmentNamingTests {
             sources: CaptureSources,
             displayInfos: [DisplayInfo],
             filters: [CGDirectDisplayID: SCContentFilter],
-            audioFilter: SCContentFilter?,
             mics: [AudioInputDevice],
             micCaptureManager: MicrophoneCaptureManager?,
             systemAudioCaptureManager: SystemAudioCaptureManager?

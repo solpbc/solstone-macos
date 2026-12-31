@@ -554,6 +554,7 @@ struct PermissionCompanionHUDView: View {
         case .granted:
             switch target {
             case .screenRecording: return MacStrings.macos_companion_screen_allowed_title()
+            case .systemAudio: return MacStrings.macos_companion_systemaudio_allowed_title()
             case .accessibility:
                 if coordinator.osMode.usesPerAppAccessibilityOverride {
                     return MacStrings.macos_companion_accessibility_allowed_title()
@@ -583,6 +584,10 @@ struct PermissionCompanionHUDView: View {
                 return coordinator.osMode.supportsPrivacyListDrag
                     ? MacStrings.macos_companion_screen_drag_title()
                     : MacStrings.macos_companion_screen_picker_title()
+            case .systemAudio:
+                return coordinator.osMode.supportsPrivacyListDrag
+                    ? MacStrings.macos_companion_systemaudio_drag_title()
+                    : MacStrings.macos_companion_systemaudio_picker_title()
             case .accessibility:
                 return coordinator.osMode.supportsPrivacyListDrag
                     ? MacStrings.macos_companion_accessibility_drag_title()
@@ -607,7 +612,7 @@ struct PermissionCompanionHUDView: View {
                 return requiresRestart
                     ? MacStrings.macos_companion_screen_allowed_detail()
                     : MacStrings.macos_companion_continue_detail()
-            case .accessibility:
+            case .systemAudio, .accessibility:
                 return MacStrings.macos_companion_continue_detail()
             case .microphone, .photos, .filesAndFolders, .automation:
                 return nil
@@ -622,6 +627,10 @@ struct PermissionCompanionHUDView: View {
                 return coordinator.osMode.supportsPrivacyListDrag
                     ? MacStrings.macos_companion_screen_drag_detail()
                     : MacStrings.macos_companion_screen_picker_detail()
+            case .systemAudio:
+                return coordinator.osMode.supportsPrivacyListDrag
+                    ? MacStrings.macos_companion_systemaudio_drag_detail()
+                    : MacStrings.macos_companion_systemaudio_picker_detail()
             case .accessibility:
                 if coordinator.osMode.supportsPrivacyListDrag {
                     let listName = UICopy.Websites.accessibilityName(

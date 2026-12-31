@@ -21,22 +21,24 @@ description: >
 
 ### Info.plist usage descriptions
 
-All four declared in `Sources/SolstoneCapture/Info.plist`:
+Declared in `Sources/solstone/Info.plist`:
 
 | Key | Trigger |
 |-----|---------|
-| `NSScreenCaptureUsageDescription` | First `SCStream` capture request |
+| `NSScreenCaptureUsageDescription` | First `SCStream` visual display capture request |
 | `NSMicrophoneUsageDescription` | `AVCaptureDevice.requestAccess(for: .audio)` |
-| `NSSystemAudioRecordingUsageDescription` | System audio capture via SCStream |
+| `NSAudioCaptureUsageDescription` | Core Audio Process Tap (`AudioHardwareCreateProcessTap` / `kTCCServiceAudioCapture`) for computer sound |
 | `NSSpeechRecognitionUsageDescription` | `SoundAnalysis` request |
 
 ### How permissions work
 
-**Screen recording:** No `requestAccess()`. Prompts on first `SCShareableContent.current` or `SCStream.startCapture()`. Grant in System Settings > Privacy & Security > Screen Recording. May need app restart. `CGPreflightScreenCaptureAccess()` / `CGRequestScreenCaptureAccess()` exist but aren't used.
+**Screen recording:** No `requestAccess()`. Prompts on first `SCShareableContent.current` or `SCStream.startCapture()`. Grant in System Settings > Privacy & Security > Screen & System Audio Recording (upper list). May need app restart.
 
 **Microphone:** `PermissionChecker.requestMicrophone()` explicitly calls `AVCaptureDevice.requestAccess(for: .audio)` to request access.
 
-**System audio / Speech recognition:** Prompted via framework calls. Plist keys required.
+**Computer sound (`kTCCServiceAudioCapture`):** `SystemAudioPermission` preflights via `TCCAccessPreflight` (never prompts) and requests via `AudioHardwareCreateProcessTap` / `TCCAccessRequest`. Grant lives in System Settings > Privacy & Security > Screen & System Audio Recording under the lower **System Audio Recording Only** list and takes effect immediately without restarting the app.
+
+**Speech recognition:** Prompted via framework calls. Plist key required.
 
 ### Error handling
 

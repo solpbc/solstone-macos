@@ -426,7 +426,7 @@ struct FirstFrameExclusionTests {
         writer.onScreenFailure = { failures.append($0) }
 
         let started = try await writer.start(
-            sources: [.screen, .microphone],
+            sources: .all,
             displayInfos: [DisplayInfo(displayID: 1, width: 16, height: 16, bounds: CGRect(x: 0, y: 0, width: 16, height: 16))],
             filters: [1: Self.unlisted],
             mics: [AudioInputDevice(id: 1, name: "Test Microphone", uid: "test-mic-uid", manufacturer: nil, sampleRate: 48000, transportType: .builtin)])

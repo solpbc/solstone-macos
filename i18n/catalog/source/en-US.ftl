@@ -143,7 +143,7 @@ macos.companion.accessibility.browsers.detail = click ⓘ beside solstone, add a
 
 macos.companion.accessibility.browsers.title = set { $browsers } to Always
 
-macos.companion.accessibility.drag.detail = drop it in { $list } to add and turn it on.
+macos.companion.accessibility.drag.detail = switch on solstone if it's already in { $list }, or drop it there.
 
 macos.companion.accessibility.drag.title = drag solstone into the list above
 
@@ -185,7 +185,7 @@ macos.companion.screen.allowed.detail = reopen solstone so what's on your screen
 
 macos.companion.screen.allowed.title = screen recording is allowed
 
-macos.companion.screen.drag.detail = drop it in Screen & System Audio Recording to add and turn it on.
+macos.companion.screen.drag.detail = switch on solstone if it's already in Screen & System Audio Recording, or drop it there.
 
 macos.companion.screen.drag.title = drag solstone into the upper list
 
@@ -563,9 +563,9 @@ macos.copy.setupopenthejournalapptocontinue = open the journal app to continue.
 
 macos.copy.setupscreenandcomputersound = screen and computer sound
 
-macos.copy.setupscreenexplainer = your screen and its computer sound go into your journal, with the apps you use and their window titles. they stay off until you turn them on.
+macos.copy.setupscreenexplainer = your screen goes into your journal, with the apps you use and their window titles. it stays off until you turn it on.
 
-macos.copy.setupscreenheadline = share your screen and computer sound
+macos.copy.setupscreenheadline = share your screen
 
 macos.copy.setupscreenleftout = 1Password, Bitwarden and the other password manager apps listed in settings are left out, but a password manager inside your browser isn't.
 
@@ -579,7 +579,7 @@ macos.copy.setupscreenstatuspaused = screen paused
 
 macos.copy.setupscreenstorage = what you share stays on this mac until it goes into your journal on your own devices. your journal is always private, only yours.
 
-macos.copy.setupturnonscreen = turn on screen and computer sound
+macos.copy.setupturnonscreen = turn on screen
 
 macos.copy.setupwelcomeheadline = welcome to solstone.
 
@@ -1090,9 +1090,9 @@ macos.desktopshellmodel.waitingcount = { $count ->
    *[other] { $count } waiting
 }
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = while this is on, the solstone app takes in sound from your microphones, and all of it goes into your journal.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = while this is on, the solstone app takes in sound from your microphones and the sound your mac plays, and all of it goes into your journal.
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = while this is on, the solstone app takes in what's on your screen, the sound your mac plays, and which apps and windows you're using, and all of it goes into your journal.
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = while this is on, the solstone app takes in what's on your screen and which apps and windows you're using, and all of it goes into your journal.
 
 macos.desktopshellmodel.withcomputersound = with computer sound
 
@@ -1631,9 +1631,9 @@ macos.settings.yourjournalisgettingitsownapp = your journal is getting its own a
 macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = your journal isn't reachable right now. your local alert preference below is still saved.
 macos.settings.yourmemoriesaresentonlytoyour = your memories are sent only to your configured journal. nothing else, nowhere else.
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = activity keeps going when you pause, and when screen and computer sound are off.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = activity keeps going when you pause, and when screen is off.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = adds app names, window titles and active or idle time to your journal, and browser addresses if you allow{ $slot0 }{ $value0 }. it starts and pauses with screen and computer sound.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = adds app names, window titles and active or idle time to your journal, and browser addresses if you allow{ $slot0 }{ $value0 }. it starts and pauses with screen.
 
 macos.settingsview.allowforactivity = allow{ $slot0 }{ $value0 }{ $slot1 }for activity
 
@@ -3016,9 +3016,9 @@ macos.addmore.needsjournal = needs a journal
 
 macos.addmore.opensinjournal = opens in your journal
 
-macos.addmore.local.audio = sound from your microphone
+macos.addmore.local.audio = sound from your microphones and computer sound
 
-macos.addmore.local.screen = what's on your screen, computer sound, and activity
+macos.addmore.local.screen = what's on your screen and activity
 
 macos.addmore.local.terminal = your tmux sessions
 
@@ -4228,3 +4228,39 @@ macos.folders.software.staysnote = what's already in your journal stays.
 macos.folders.software.confirmtitle = bring in software packages?
 macos.folders.software.confirmbody = anything inside them that matches the kinds and range you chose will go into your journal. that can be thousands of files, and they stay there if you turn this off later.
 macos.folders.software.confirmaction = bring them in
+
+macos.companion.systemaudio.drag.title = drag solstone into the lower list
+
+macos.companion.systemaudio.drag.detail = switch on solstone if it's already in System Audio Recording Only, or drop it there.
+
+macos.companion.systemaudio.picker.title = turn on solstone in the lower list
+
+macos.companion.systemaudio.picker.detail = use the lower + if solstone isn't listed yet.
+
+macos.companion.systemaudio.allowed.title = computer sound is allowed
+
+macos.copy.settingspermissionsenablesystemaudio = enable computer sound
+
+macos.copy.settingspermissionssystemaudioexplainer = grant it so the sound your mac plays can go into your journal.
+
+macos.copy.settingspermissionssystemaudiodenied = computer sound is turned off in System Settings. allow solstone under System Audio Recording Only.
+
+macos.desktopshellmodel.computersoundisoffforthesolstoneapp = computer sound is off for the solstone app.
+
+macos.desktopshellmodel.thesolstoneappneedscomputersoundaccess = the solstone app needs computer sound access.
+
+macos.desktopshellmodel.withactivity = with activity
+
+macos.desktopsource.computersoundtakesin = takes in the sound your mac plays, including calls and media, and all of it goes into your journal.
+
+macos.desktopsource.leftoutappliestocomputersound = apps you leave out under screen stay out of computer sound too.
+
+macos.uicopy.microphoneandcomputersound = microphone and computer sound
+
+macos.uicopy.screenandcomputersound = screen and computer sound
+
+macos.uicopy.sourceunavailableformat = { $unavailable } unavailable. { $running } running.
+
+macos.copy.setupaudioexplainer = your microphones and computer sound stay off until you turn them on. what you turn on goes into your journal.
+
+macos.copy.setupaudioturnon = turn on audio

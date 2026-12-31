@@ -30,6 +30,7 @@ final class PermissionCompanionCoordinator {
         var installedBrowsers: @MainActor () -> [PrivateBrowser]
         var probeAccessibility: @Sendable () async -> (BrowserAccess, [PrivateBrowser])
         var microphoneAuthorized: @MainActor () -> Bool
+        var systemAudioAuthorized: @MainActor () -> Bool = { SystemAudioTCCBridge.preflight() == .authorized }
         var photosAuthorized: @MainActor () -> Bool
 
         static func live() -> Dependencies {
@@ -86,6 +87,9 @@ final class PermissionCompanionCoordinator {
                 },
                 microphoneAuthorized: {
                     AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
+                },
+                systemAudioAuthorized: {
+                    SystemAudioTCCBridge.preflight() == .authorized
                 },
                 photosAuthorized: {
                     PHPhotoLibrary.authorizationStatus(for: .readWrite) == .authorized
@@ -365,7 +369,17 @@ final class PermissionCompanionCoordinator {
                 updateGrantState(.granted(requiresRestart: false))
                 if let state = boundAppState {
                     state.refreshMicrophoneAuthorization()
-                    if !(state.capture.isExplicitlyStopped || state.capture.isUserStopped) {
+                    if !state.capture.isExplicitlyStopped {
+                        await state.applySelectedSourcesToRunningSession()
+                    }
+                }
+            }
+        case .systemAudio:
+            if dependencies.systemAudioAuthorized() {
+                updateGrantState(.granted(requiresRestart: false))
+                if let state = boundAppState {
+                    _ = state.capture.refreshSystemAudioAuthorization(notifyChange: false)
+                    if !state.capture.isExplicitlyStopped {
                         await state.applySelectedSourcesToRunningSession()
                     }
                 }
@@ -415,6 +429,8 @@ final class PermissionCompanionCoordinator {
             return .pending
         case .microphone:
             return dependencies.microphoneAuthorized() ? .granted(requiresRestart: false) : .pending
+        case .systemAudio:
+            return dependencies.systemAudioAuthorized() ? .granted(requiresRestart: false) : .pending
         case .photos:
             return dependencies.photosAuthorized() ? .granted(requiresRestart: false) : .pending
         case .filesAndFolders, .automation:
@@ -438,7 +454,7 @@ final class PermissionCompanionCoordinator {
         switch target {
         case .filesAndFolders, .automation:
             return
-        case .screenRecording, .accessibility, .microphone, .photos:
+        case .screenRecording, .systemAudio, .accessibility, .microphone, .photos:
             break
         }
         probeTask = Task { @MainActor [weak self] in

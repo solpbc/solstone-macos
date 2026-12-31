@@ -1,6 +1,6 @@
 {
-  "description": "drop it in {list} to add and turn it on.",
-  "context": "Subtitle in the floating companion panel on macOS 15-27.2 explaining that dropping solstone into the System Settings list adds and enables it. list is the localized System Settings pane name (Accessibility or Device Control and Data Access). source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "description": "switch on solstone if it's already in {list}, or drop it there.",
+  "context": "Subtitle in the floating companion panel on macOS 15-27.2 explaining that the owner can flip solstone's existing switch or drop solstone into the System Settings list. list is the localized System Settings pane name (Accessibility or Device Control and Data Access). source: Sources/solstone/PermissionCompanionPanel.swift.",
   "surfaces": [
     "settings"
   ],
@@ -15,7 +15,7 @@
   ],
   "format_intent": "text",
   "max_length": 140,
-  "source_revision": "17f33cccce0a14493b92629a4b9c8983a6d6983910634801d107f5a9b0a7c7bf",
+  "source_revision": "084d5bff3642017c8b828f87f64c021a27743cd132a85ba0a0966b9be8695108",
   "risk": "routine",
   "auto_merge": true
 }

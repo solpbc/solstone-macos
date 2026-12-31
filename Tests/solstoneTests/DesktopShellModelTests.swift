@@ -133,10 +133,12 @@ struct DesktopShellModelTests {
             #expect(!(tile.subline ?? "").contains("you paused this"), "\(tile.source)")
         }
         #expect(deriveDeckTile(.screen, inputs).subline == DeckCopy.screenWithActivity)
-        #expect(deriveDeckTile(.audio, inputs).subline == nil)
+        #expect(deriveDeckTile(.audio, inputs).subline == DeckCopy.audioWithComputerSound)
         #expect(deriveDeckTile(.obsidian, inputs).subline == "field notes")
+        inputs.systemAudioOn = false
+        #expect(deriveDeckTile(.audio, inputs).subline == nil)
         inputs.activityEnabled = false
-        #expect(deriveDeckTile(.screen, inputs).subline == DeckCopy.screenWithoutActivity)
+        #expect(deriveDeckTile(.screen, inputs).subline == nil)
 
         // Activity kept on through the pause says so, because it really is still going in.
         inputs.activityEnabled = true
@@ -238,7 +240,7 @@ struct DesktopShellModelTests {
         var inputs = DeckInputs()
         #expect(deriveDeckTile(.screen, inputs).subline == DeckCopy.screenWithActivity)
         inputs.activityEnabled = false
-        #expect(deriveDeckTile(.screen, inputs).subline == DeckCopy.screenWithoutActivity)
+        #expect(deriveDeckTile(.screen, inputs).subline == nil)
     }
 
     @Test func audioUnderProtectedVideoIsPausedWithItsOwnReason() {

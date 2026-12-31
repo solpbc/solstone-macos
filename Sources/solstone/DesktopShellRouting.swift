@@ -73,8 +73,9 @@ struct ShellRoute: Equatable {
     @MainActor
     init(tab: SettingsView.Tab, appState: AppState) {
         let screenMissing = appState.config.isScreenCaptureEnabled && !appState.screenRecordingGranted
-        let microphoneMissing = appState.config.isMicrophoneCaptureEnabled && !appState.microphoneGranted
-        self.init(tab: tab, screenPermissionMissing: screenMissing, microphonePermissionMissing: microphoneMissing)
+        let audioMissing = appState.config.isMicrophoneCaptureEnabled
+            && (!appState.microphoneGranted || (appState.config.isSystemAudioCaptureEnabled && !appState.systemAudioGranted))
+        self.init(tab: tab, screenPermissionMissing: screenMissing, microphonePermissionMissing: audioMissing)
     }
 
     init(tab: SettingsView.Tab, screenPermissionMissing: Bool, microphonePermissionMissing: Bool) {

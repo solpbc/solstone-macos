@@ -153,7 +153,7 @@ public struct AppConfig: Sendable, Equatable {
     // MARK: - UserDefaults Keys
 
     public static let knownKeys: [String] = [
-        "isScreenCaptureEnabled", "isMicrophoneCaptureEnabled", "isBrowserIntakeEnabled", "isTerminalEnabled",
+        "isScreenCaptureEnabled", "isMicrophoneCaptureEnabled", "isSystemAudioCaptureEnabled", "isBrowserIntakeEnabled", "isTerminalEnabled",
         "isActivityEnabled", "activityTitlesEnabled", "activityURLsEnabled", "activityAccessibilityEnabled",
         "activityContinuesThroughPause",
         "microphonePriority", "excludedApps", "excludedTitlePatterns", "excludedSites", "excludedSitesState",
@@ -173,6 +173,7 @@ public struct AppConfig: Sendable, Equatable {
         static let activityContinuesThroughPause = "activityContinuesThroughPause"
         static let isScreenCaptureEnabled = "isScreenCaptureEnabled"
         static let isMicrophoneCaptureEnabled = "isMicrophoneCaptureEnabled"
+        static let isSystemAudioCaptureEnabled = "isSystemAudioCaptureEnabled"
         static let isBrowserIntakeEnabled = "isBrowserIntakeEnabled"
         static let isTerminalEnabled = "isTerminalEnabled"
         static let microphonePriority = "microphonePriority"
@@ -266,8 +267,15 @@ public struct AppConfig: Sendable, Equatable {
     /// When true, screen capture is enabled by the owner
     public var isScreenCaptureEnabled: Bool
 
-    /// When true, microphone capture is enabled by the owner
+    /// When true, microphone capture is enabled by the owner (audio tile switch).
     public var isMicrophoneCaptureEnabled: Bool
+
+    private var systemAudioChoice: Bool?
+    /// When true (the default), computer sound is taken in alongside microphones whenever `audio` is on.
+    public var isSystemAudioCaptureEnabled: Bool {
+        get { systemAudioChoice ?? true }
+        set { systemAudioChoice = newValue }
+    }
 
     private var isTerminalChoice: Bool?
     /// When true, the owner's tmux sessions are taken in. Off until they turn it on.
@@ -291,6 +299,9 @@ public struct AppConfig: Sendable, Equatable {
         }
         if isMicrophoneCaptureEnabled {
             sources.insert(.microphone)
+            if isSystemAudioCaptureEnabled {
+                sources.insert(.systemAudio)
+            }
         }
         return sources
     }
@@ -423,6 +434,7 @@ public struct AppConfig: Sendable, Equatable {
     public init(
         isScreenCaptureEnabled: Bool = true,
         isMicrophoneCaptureEnabled: Bool = true,
+        isSystemAudioCaptureEnabled: Bool? = nil,
         isBrowserIntakeEnabled: Bool? = nil,
         isTerminalEnabled: Bool? = nil,
         microphonePriority: [MicrophoneEntry] = [],
@@ -449,6 +461,7 @@ public struct AppConfig: Sendable, Equatable {
     ) {
         self.isScreenCaptureEnabled = isScreenCaptureEnabled
         self.isMicrophoneCaptureEnabled = isMicrophoneCaptureEnabled
+        self.systemAudioChoice = isSystemAudioCaptureEnabled
         self.isBrowserIntakeChoice = isBrowserIntakeEnabled
         self.isTerminalChoice = isTerminalEnabled
         self.microphonePriority = microphonePriority
@@ -561,6 +574,7 @@ public struct AppConfig: Sendable, Equatable {
         let config = AppConfig(
             isScreenCaptureEnabled: defaults.object(forKey: Keys.isScreenCaptureEnabled) as? Bool ?? true,
             isMicrophoneCaptureEnabled: defaults.object(forKey: Keys.isMicrophoneCaptureEnabled) as? Bool ?? true,
+            isSystemAudioCaptureEnabled: defaults.object(forKey: Keys.isSystemAudioCaptureEnabled) as? Bool,
             isBrowserIntakeEnabled: defaults.object(forKey: Keys.isBrowserIntakeEnabled) as? Bool,
             isTerminalEnabled: defaults.object(forKey: Keys.isTerminalEnabled) as? Bool,
             microphonePriority: microphonePriority,
@@ -752,6 +766,7 @@ public struct AppConfig: Sendable, Equatable {
         saveScalarChoice(activityAccessibilityChoice, forKey: Keys.activityAccessibilityEnabled, in: defaults)
         defaults.set(isScreenCaptureEnabled, forKey: Keys.isScreenCaptureEnabled)
         defaults.set(isMicrophoneCaptureEnabled, forKey: Keys.isMicrophoneCaptureEnabled)
+        saveScalarChoice(systemAudioChoice, forKey: Keys.isSystemAudioCaptureEnabled, in: defaults)
         saveScalarChoice(isBrowserIntakeChoice, forKey: Keys.isBrowserIntakeEnabled, in: defaults)
         saveScalarChoice(isTerminalChoice, forKey: Keys.isTerminalEnabled, in: defaults)
 

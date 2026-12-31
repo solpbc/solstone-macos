@@ -8,6 +8,8 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>solstone 应用会在你导入时，从这台 mac 上的备忘录读取你的笔记，全部进入你的 journal。</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>solstone 应用收下你分享给它的内容，全部进入你的 journal。</string>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>当你开启截屏时，solstone 应用会收下“桌面”上的截屏，或从你选择的文件夹收下笔记和文件，或在你的要求下检查“桌面”中的导出，且只有你选择的内容会进入你的 journal。</string>
 	<key>NSDocumentsFolderUsageDescription</key>

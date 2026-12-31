@@ -1,5 +1,5 @@
 {
-  "description": "sound from your microphone",
+  "description": "sound from your microphones and computer sound",
   "context": "Short description for the audio source row in the + add more pane.",
   "surfaces": [
     "native-app"
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "52a6f6e6aaadec7de57ffcfc92dfbe1fadf09c58afc0a06470f20d6c17f9b5a1",
+  "source_revision": "3bfe39b9cdc1610eaa79acad8f3766a8a8e3e1fb54225b929c670e7ac468dbf7",
   "risk": "routine",
   "auto_merge": true
 }

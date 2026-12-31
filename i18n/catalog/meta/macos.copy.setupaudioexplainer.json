@@ -1,0 +1,16 @@
+{
+  "description": "your microphones and computer sound stay off until you turn them on. what you turn on goes into your journal.",
+  "context": "Explainer on Setup Step 5 (audio: microphones and computer sound). source: Sources/solstone/SetupView.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "6963ddecb93bbf701610c55541f1e8dcb6a615d568ff79b3186b3dd82004923c",
+  "risk": "routine",
+  "auto_merge": true
+}

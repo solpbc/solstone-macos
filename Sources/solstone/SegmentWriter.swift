@@ -261,6 +261,11 @@ public final class SegmentWriter {
     private var audioManager: (any SegmentAudioManaging)?
     private var audioDiagnostics: AudioCaptureRecorder?
     private var systemAudioCaptureManager: SystemAudioCaptureManager?
+    /// True when `.systemAudio` was requested for this segment and failed with a TCC permission error.
+    public private(set) var systemAudioPermissionDenied = false
+    /// True while a persistent `SystemAudioCaptureManager` callback is attached to this segment
+    /// (either actively running or retained across a transient start failure for recovery).
+    public var hasSystemAudioCallbackAttached: Bool { systemAudioCaptureManager != nil }
     private let verbose: Bool
     private let capturerStopTimeoutSeconds: TimeInterval
     private let audioFinishTimeoutSeconds: TimeInterval
@@ -364,19 +369,17 @@ public final class SegmentWriter {
 
     /// Starts recording to this segment
     /// - Parameters:
-    ///   - sources: Capture sources to record (.screen, .microphone, or both)
+    ///   - sources: Capture sources to record (.screen, .microphone, .systemAudio, or combinations)
     ///   - displayInfos: Information about displays to capture
     ///   - filters: Content filters keyed by display ID
-    ///   - audioFilter: Content filter to use for persistent system audio
     ///   - mics: Initial microphone devices to start recording (optional)
     ///   - micCaptureManager: Shared capture manager for persistent mic engines (optional)
-    ///   - systemAudioCaptureManager: Shared capture manager for persistent system audio stream (optional)
+    ///   - systemAudioCaptureManager: Shared capture manager for persistent Core Audio process tap (optional)
     @discardableResult
     public func start(
         sources: CaptureSources = .all,
         displayInfos: [DisplayInfo] = [],
         filters: [CGDirectDisplayID: SCContentFilter] = [:],
-        audioFilter: SCContentFilter? = nil,
         mics: [AudioInputDevice] = [],
         micCaptureManager: MicrophoneCaptureManager? = nil,
         systemAudioCaptureManager: SystemAudioCaptureManager? = nil
@@ -384,8 +387,10 @@ public final class SegmentWriter {
         var constructedCapturers: [CGDirectDisplayID: any SegmentScreenshotCapturing] = [:]
         var successfulSources: CaptureSources = []
         var screenError: Error?
+        var systemAudioError: Error?
         var micError: Error?
         var micAwaitingRecovery = false
+        var systemAudioAwaitingRecovery = false
         // A rotated segment starts at the previous segment's cutoff, and the audio
         // held since then fills it. An implausibly old cutoff starts fresh instead.
         let now = CMClockGetTime(CMClockGetHostTimeClock())
@@ -399,7 +404,7 @@ public final class SegmentWriter {
 
         let initialMics = micCaptureManager?.microphonesForStartup(fallback: mics) ?? mics
         var expected: [(id: String, kind: String)] = []
-        if sources.contains(.screen) { expected.append(("system", "system")) }
+        if sources.contains(.systemAudio) { expected.append(("system", "system")) }
         if sources.contains(.microphone) {
             expected += initialMics.map { ($0.uid, "microphone") }
             if initialMics.isEmpty && micCaptureManager?.hasEmptySelection != true {
@@ -413,7 +418,7 @@ public final class SegmentWriter {
         audioDiagnostics = diagnostics
 
         var manager: (any SegmentAudioManaging)?
-        if sources.contains(.microphone) || sources.contains(.screen) {
+        if sources.intersects(.audio) {
             manager = audioManagerFactory(outputDirectory, timePrefix, micCaptureManager, verbose)
             self.audioManager = manager
             manager?.bindDiagnostics(diagnostics)
@@ -427,32 +432,71 @@ public final class SegmentWriter {
 
         var screenFailureToReport: ScreenFailureKind?
 
-        // Screen capture subsystem
-        if sources.contains(.screen) {
+        // System audio subsystem (independent Core Audio Process Tap — starts before screen so
+        // computer sound never waits on ScreenCaptureKit display setup)
+        if sources.contains(.systemAudio), !isIntakeClosed {
+            do {
+                guard let manager else {
+                    throw SegmentError.failedToCreateAudioOutput
+                }
+                _ = try manager.startSystemAudio()
+                if let sysAudioManager = systemAudioCaptureManager {
+                    self.systemAudioCaptureManager = sysAudioManager
+                    // System audio held since the previous segment's cutoff goes first.
+                    if let stream = handoff?.claim(AudioTrackType.systemSourceID),
+                       stream.attach(sample: { [weak manager] buffer in manager?.appendSystemAudio(buffer) }) > 0 {
+                        diagnostics.failure("system", stage: "handoff", error: NSError(domain: "SolstoneAudioHandoff", code: 1))
+                    }
+                    sysAudioManager.setCallback(onError: { diagnostics.failure("system", stage: "capture", error: $0) }) { [weak manager] buffer in
+                        manager?.appendSystemAudio(buffer)
+                    }
+                    if handoff == nil {
+                        sysAudioManager.reanchorTimeline()
+                    }
+                    try await sysAudioManager.start()
+                    if sysAudioManager.hasPermissionDenial {
+                        throw CoreAudioTapError.permissionDenied
+                    }
+                    if sysAudioManager.isRunning
+                        && !sysAudioManager.hasUnresolvedInterruption
+                        && !sysAudioManager.isRecoveringTransport {
+                        diagnostics.started("system")
+                        successfulSources.insert(.systemAudio)
+                    } else if sysAudioManager.hasUnresolvedInterruption || sysAudioManager.isRecoveringTransport {
+                        // Persistent tap is already in a session and mid-recovery or awaiting
+                        // first valid audio / liveness rearm: keep the callback attached across
+                        // rotation without falsely claiming .systemAudio is actively capturing.
+                        systemAudioAwaitingRecovery = true
+                    }
+                } else {
+                    let missingError = NSError(domain: "SolstoneAudioCapture", code: 2)
+                    systemAudioError = missingError
+                    diagnostics.failure("system", stage: "start", error: missingError)
+                }
+            } catch {
+                systemAudioError = error
+                diagnostics.failure("system", stage: "start", error: error)
+                Logger.capture.error("System audio failed to start: \(error, privacy: .public)")
+                if isPermissionError(error) || sources.subtracting([.systemAudio]).isEmpty {
+                    if isPermissionError(error) {
+                        systemAudioPermissionDenied = true
+                    }
+                    // Permission denied ends session admission, and a system-audio-only segment
+                    // rolls back completely; drop the callback immediately.
+                    self.systemAudioCaptureManager?.clearCallback()
+                    self.systemAudioCaptureManager = nil
+                }
+                // On a transient (non-permission) start failure alongside mic/screen, keep the
+                // callback and manager wired so health-check/rearm recovery delivers recovered
+                // PCM into this segment's already-opened "system" writer and rotation handoff
+                // stays intact.
+            }
+        }
+
+        // Screen capture subsystem (visual screen only)
+        if sources.contains(.screen), !isIntakeClosed {
             do {
                 guard !displayInfos.isEmpty else { throw CaptureManager.CaptureError.noDisplaysAvailable }
-                // Audio failure must not tear down otherwise healthy screenshots.
-                do {
-                    if let manager { _ = try manager.startSystemAudio() }
-                    if let sysAudioManager = systemAudioCaptureManager, let audioFilter {
-                        self.systemAudioCaptureManager = sysAudioManager
-                        // System audio held since the previous segment's cutoff goes first.
-                        if let stream = handoff?.claim(AudioTrackType.systemSourceID),
-                           stream.attach(sample: { [weak manager] buffer in manager?.appendSystemAudio(buffer) }) > 0 {
-                            diagnostics.failure("system", stage: "handoff", error: NSError(domain: "SolstoneAudioHandoff", code: 1))
-                        }
-                        sysAudioManager.setCallback(onError: { diagnostics.failure("system", stage: "capture", error: $0) }) { [weak manager] buffer in
-                            manager?.appendSystemAudio(buffer)
-                        }
-                        try await sysAudioManager.start(filter: audioFilter)
-                        diagnostics.started("system")
-                    } else {
-                        diagnostics.failure("system", stage: "start", error: NSError(domain: "SolstoneAudioCapture", code: 2))
-                    }
-                } catch {
-                    diagnostics.failure("system", stage: "start", error: error)
-                    Logger.capture.error("System audio failed to start; continuing screenshot capture")
-                }
 
                 var anyDisplayStarted = false
                 var displayStartFailed = false
@@ -534,38 +578,25 @@ public final class SegmentWriter {
                 }
             } catch {
                 screenError = error
-                diagnostics.failure("system", stage: "screen_start", error: error)
                 Logger.capture.error("Failed to start screen capture subsystem: \(error, privacy: .public)")
-                // Use the same bounded cleanup as a failed whole-segment start.
-                await self.systemAudioCaptureManager?.stop()
-                if let failedManager = manager {
-                    await rollbackStart(manager: failedManager, capturers: constructedCapturers)
+                // Roll back only screen capturers; audio subsystems remain independent.
+                for (displayID, capturer) in constructedCapturers {
+                    capturer.discardPendingSiteFrames()
+                    do {
+                        try await withTimeout(seconds: 5) {
+                            await capturer.stop()
+                        }
+                    } catch {
+                        Logger.capture.warning("Failed to stop capturer during screen rollback for display \(displayID, privacy: .public): \(error, privacy: .public)")
+                    }
                 }
                 constructedCapturers.removeAll()
                 screenshotCapturers.removeAll()
-                manager = nil
-                var fellBackToMicrophone = false
-                if sources.contains(.microphone) && !(micCaptureManager?.microphonesForStartup(fallback: mics) ?? mics).isEmpty {
-                    let microphoneManager = audioManagerFactory(outputDirectory, timePrefix, micCaptureManager, verbose)
-                    microphoneManager.bindDiagnostics(diagnostics)
-                    // Screen rollback clears state; the microphone fallback is
-                    // still part of this same segment and keeps its origin.
-                    captureStartHostTime = segmentStartTime
-                    microphoneManager.setSegmentStartTime(segmentStartTime)
-                    if let handoff { microphoneManager.bindRotationHandoff(handoff) }
-                    manager = microphoneManager
-                    self.audioManager = microphoneManager
-                    fellBackToMicrophone = true
-                }
                 for info in displayInfos {
                     let url = outputDirectory.appendingPathComponent("\(timePrefix)_display_\(info.displayID)_screen.mp4")
                     try? FileManager.default.removeItem(at: url)
                 }
-                let systemURL = outputDirectory.appendingPathComponent("\(timePrefix)_audio_\(AudioTrackType.systemSourceID).m4a")
-                try? FileManager.default.removeItem(at: systemURL)
-                self.systemAudioCaptureManager = nil
-
-                if fellBackToMicrophone {
+                if sources.intersects(.audio) {
                     screenFailureToReport = .couldNotStart
                 }
             }
@@ -597,20 +628,31 @@ public final class SegmentWriter {
                     successfulSources.insert(.microphone)
                 }
                 // A selected microphone that failed to start is retried by recovery
-                // into this segment; a microphone-only segment still begins.
+                // into this segment; an audio-only segment with mic enabled still begins.
                 micAwaitingRecovery = micStartFailed
             } else {
                 micError = SegmentError.failedToCreateAudioOutput
             }
         }
 
-        if successfulSources.isEmpty && !isIntakeClosed && !(sources == .microphone && (micCaptureManager?.hasEmptySelection == true || micAwaitingRecovery)) {
+        // Allow an empty start only when microphone is enabled (and no screen is requested) so
+        // mic recovery or hot-plug can attach into the live segment, or when a persistent
+        // system-audio-only session rotates while recovering / awaiting liveness rearm.
+        // Never allow a failed initial system-audio-only segment to report success with zero started sources.
+        let allowsEmptyAudioStartup = (sources.contains(.microphone)
+            && sources.isSubset(of: .audio)
+            && (micCaptureManager?.hasEmptySelection == true || micAwaitingRecovery))
+            || (sources == [.systemAudio] && systemAudioAwaitingRecovery)
+        if successfulSources.isEmpty && !isIntakeClosed && !allowsEmptyAudioStartup {
             if let manager {
                 await rollbackStart(manager: manager, capturers: constructedCapturers)
             }
             try diagnostics.seal(failed: true)
             if let screenError {
                 throw screenError
+            }
+            if let systemAudioError {
+                throw systemAudioError
             }
             if let micError {
                 throw micError
@@ -740,18 +782,21 @@ public final class SegmentWriter {
 
     /// Redirects system audio into the handoff first, then splits every source at the cutoff.
     private func performHandoff(_ handoff: AudioRotationHandoff) -> CMTime {
+        let cutoff = CMClockGetTime(CMClockGetHostTimeClock())
+        handoff.setCutoff(cutoff)
         if let system = systemAudioCaptureManager, let stream = handoff.stream(for: AudioTrackType.systemSourceID) {
             system.onCaptureError = nil
             system.onAudioBuffer = { stream.receive(sample: $0) }
+            system.reanchorTimeline(after: cutoff, unless: { stream.hasPostCutoffAudio })
             // Undo only this redirect: a newer segment may already own the callback.
             let revision = system.audioCallbackRevision
             handoff.setRelease(for: AudioTrackType.systemSourceID) { [weak system] in system?.clearCallback(ifRevision: revision) }
         } else {
             systemAudioCaptureManager?.clearCallback()
         }
-        let cutoff = audioManager?.prepareToFinishCapture(handoff: handoff) ?? CMClockGetTime(CMClockGetHostTimeClock())
-        handoff.setCutoff(cutoff)
-        return handoff.cutoff ?? cutoff
+        let resolvedCutoff = audioManager?.prepareToFinishCapture(handoff: handoff) ?? cutoff
+        handoff.setCutoff(resolvedCutoff)
+        return handoff.cutoff ?? resolvedCutoff
     }
 
     /// Rotation: continue from the previous segment's cutoff. Call before `start`.

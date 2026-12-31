@@ -47,7 +47,7 @@
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
 	<string>连接你的 journal 即可添加电子邮件和其他 journal 同步。</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f</key>
-	<string>来自麦克风的声音</string>
+	<string>sound from your microphones and computer sound</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
 	<string>你在允许的网站上浏览过的页面</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636c61756465636f6465</key>
@@ -61,7 +61,7 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e70686f746f73</key>
 	<string>你的 journal 从照片图库中选取的照片</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e</key>
-	<string>屏幕上的内容、电脑声音和屏幕活动</string>
+	<string>what's on your screen and activity</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e73686f7473</key>
 	<string>保存在这台 mac 上的截图</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c</key>
@@ -291,7 +291,7 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e62726f77736572732e7469746c65</key>
 	<string>set ⁨%1$@⁩ to Always</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e64657461696c</key>
-	<string>drop it in ⁨%1$@⁩ to add and turn it on.</string>
+	<string>switch on solstone if it's already in ⁨%1$@⁩, or drop it there.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e7469746c65</key>
 	<string>drag solstone into the list above</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6c65676163792e616c6c6f7765642e7469746c65</key>
@@ -333,13 +333,23 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e7469746c65</key>
 	<string>screen recording is allowed</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e64657461696c</key>
-	<string>drop it in Screen &amp; System Audio Recording to add and turn it on.</string>
+	<string>switch on solstone if it's already in Screen &amp; System Audio Recording, or drop it there.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e7469746c65</key>
 	<string>drag solstone into the upper list</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e64657461696c</key>
 	<string>use the upper + if solstone isn't listed yet.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e7469746c65</key>
 	<string>turn on solstone in the upper list</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e616c6c6f7765642e7469746c65</key>
+	<string>computer sound is allowed</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e64657461696c</key>
+	<string>switch on solstone if it's already in System Audio Recording Only, or drop it there.</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e7469746c65</key>
+	<string>drag solstone into the lower list</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e64657461696c</key>
+	<string>use the lower + if solstone isn't listed yet.</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e7469746c65</key>
+	<string>turn on solstone in the lower list</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e73616d656d6163</key>
 	<string>已连接到你在这台 mac 上的 journal</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e7468726f7567686a6f75726e616c</key>
@@ -612,6 +622,8 @@
 	<string>启用麦克风</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573637265656e7265636f7264696e67</key>
 	<string>启用屏幕录制 →</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573797374656d617564696f</key>
+	<string>enable computer sound</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656e6f7472756e6e696e67</key>
 	<string>已授予，当前未开启</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656f666668696e74</key>
@@ -640,6 +652,10 @@
 	<string>已经打开了？重新打开 solstone</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e77616974696e67</key>
 	<string>正在等你在系统设置中打开 solstone…</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f64656e696564</key>
+	<string>computer sound is turned off in System Settings. allow solstone under System Audio Recording Only.</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f6578706c61696e6572</key>
+	<string>grant it so the sound your mac plays can go into your journal.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737072657265717065726d697373696f6e73</key>
 	<string>你还需要授予权限 →</string>
 	<key>m6d61636f732e636f70792e73657474696e6773736574757067726f75707469746c65</key>
@@ -680,6 +696,10 @@
 	<string>正在重试…</string>
 	<key>m6d61636f732e636f70792e736574757061636b6e6f776c656467656d656e746661696c6564</key>
 	<string>你的 journal 没有收到回复。重试。</string>
+	<key>m6d61636f732e636f70792e7365747570617564696f6578706c61696e6572</key>
+	<string>your microphones and computer sound stay off until you turn them on. what you turn on goes into your journal.</string>
+	<key>m6d61636f732e636f70792e7365747570617564696f7475726e6f6e</key>
+	<string>turn on audio</string>
 	<key>m6d61636f732e636f70792e7365747570636f6e6e65637465646578706c616e6174696f6e</key>
 	<string>这台 mac 上的 solstone 应用已连接到你的 journal。你打开的来源所收下的内容会进入你的 journal。</string>
 	<key>m6d61636f732e636f70792e7365747570636f6e6e6563746a6f75726e616c63686f696365</key>
@@ -713,9 +733,9 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e616e64636f6d7075746572736f756e64</key>
 	<string>屏幕和电脑声音</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e6578706c61696e6572</key>
-	<string>屏幕画面、电脑声音、所用应用的名称及其窗口标题会一同进入你的 journal。屏幕和电脑声音来源在你打开前会保持关闭。</string>
+	<string>your screen goes into your journal, with the apps you use and their window titles. it stays off until you turn it on.</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e686561646c696e65</key>
-	<string>分享你的屏幕和电脑声音</string>
+	<string>share your screen</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e6c6566746f7574</key>
 	<string>设置里列出的 1Password、Bitwarden 和其他密码管理器应用已排除，但你的浏览器里的密码管理器没有被排除。</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e73686f777368657265</key>
@@ -729,7 +749,7 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e73746f72616765</key>
 	<string>你分享的内容会留在这台 mac 上，直到进入你自己的设备上的 journal。你的 journal 始终是私密的，而且只属于你。</string>
 	<key>m6d61636f732e636f70792e73657475707475726e6f6e73637265656e</key>
-	<string>打开屏幕和电脑声音</string>
+	<string>turn on screen</string>
 	<key>m6d61636f732e636f70792e736574757077656c636f6d65686561646c696e65</key>
 	<string>欢迎使用 solstone。</string>
 	<key>m6d61636f732e636f70792e73686f72746375746572726f72636d646f726374726c</key>
@@ -1908,6 +1928,8 @@
 	<string>检查更新…</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e63686f6f7365617661756c74746f7374617274</key>
 	<string>选择仓库以开始。</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6d7075746572736f756e6469736f6666666f72746865736f6c73746f6e65617070</key>
+	<string>computer sound is off for the solstone app.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6e6563746564</key>
 	<string>已连接</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f6461667465726e6f6f6e</key>
@@ -1950,6 +1972,8 @@
 	<string>你的 journal 目前不接收新内容</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
 	<string>正在同步</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e65656473636f6d7075746572736f756e64616363657373</key>
+	<string>the solstone app needs computer sound access.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
 	<string>solstone 应用需要麦克风访问权限。</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e6565647373637265656e7265636f7264696e67616363657373</key>
@@ -1963,9 +1987,11 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7570646174657265616479</key>
 	<string>更新已就绪 · 退出并重新打开时会安装</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e736f756e6466726f6d796f</key>
-	<string>此项开启时，solstone 应用从你的麦克风收下声音，全部进入你的 journal。</string>
+	<string>while this is on, the solstone app takes in sound from your microphones and the sound your mac plays, and all of it goes into your journal.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e77686174736f6e796f7572</key>
-	<string>此项开启时，solstone 应用收下你屏幕上的内容、你的 mac 播放的声音，以及你正在使用哪些应用和窗口，全部进入你的 journal。</string>
+	<string>while this is on, the solstone app takes in what's on your screen and which apps and windows you're using, and all of it goes into your journal.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e776974686163746976697479</key>
+	<string>with activity</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64</key>
 	<string>带电脑声音</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64616e646163746976697479</key>
@@ -1984,12 +2010,16 @@
 	<string>‹ 主页</string>
 	<key>m6d61636f732e6465736b746f707368656c6c76696577732e686f6d6532</key>
 	<string>主页</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e636f6d7075746572736f756e6474616b6573696e</key>
+	<string>takes in the sound your mac plays, including calls and media, and all of it goes into your journal.</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e676f6573616c6f6e67776974686974</key>
 	<string>随它一起</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6c61737474616b656e696e</key>
 	<string>最近收下</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f7574</key>
 	<string>已排除</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f75746170706c696573746f636f6d7075746572736f756e64</key>
+	<string>apps you leave out under screen stay out of computer sound too.</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6d6963726f70686f6e6573</key>
 	<string>麦克风</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e736f666172</key>
@@ -3008,9 +3038,9 @@ solstone 应用收下你分享给它的内容，全部进入你的 journal。
 	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
 	<string>你的记忆只发送到你配置的 journal。没有别的，也不发往别处。</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
-	<string>你暂停时，以及屏幕和电脑声音关闭时，屏幕活动仍会继续。</string>
+	<string>activity keeps going when you pause, and when screen is off.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616464736170706e616d657377696e646f777469746c6573616e646163746976656f7269646c6574696d65746f</key>
-	<string>把应用名称、窗口标题和活跃或空闲时间添加到你的 journal，并在你允许 ⁨%1$@⁩时添加浏览器地址。它随屏幕和电脑声音一起启动和暂停。</string>
+	<string>adds app names, window titles and active or idle time to your journal, and browser addresses if you allow ⁨%1$@⁩. it starts and pauses with screen.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616c6c6f77666f726163746976697479</key>
 	<string>允许 ⁨%1$@⁩ 用于屏幕活动</string>
 	<key>m6d61636f732e73657474696e6773766965772e6170706e616d65</key>
@@ -3393,6 +3423,8 @@ solstone 应用收下你分享给它的内容，全部进入你的 journal。
 	<string>Firefox</string>
 	<key>m6d61636f732e7569636f70792e6c6566746f75746f6673637265656e</key>
 	<string>屏幕来源已排除 ⁨%1$@⁩ →</string>
+	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e65616e64636f6d7075746572736f756e64</key>
+	<string>microphone and computer sound</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e657065726d697373696f6e6e6f746772616e74656473637265656e616e64636f6d707574</key>
 	<string>未授予麦克风权限。屏幕和电脑声音可以各自运行。</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e6573637265656e616e64636f6d7075746572736f756e64</key>
@@ -3411,10 +3443,14 @@ solstone 应用收下你分享给它的内容，全部进入你的 journal。
 	<string>屏幕和音频无法启动。在设置中检查权限，然后重试。</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64617564696f73746f70706564616e64636f756c646e747374617274616761696e6f6e7468</key>
 	<string>屏幕和音频已停止，且无法自行再次启动。</string>
+	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64</key>
+	<string>screen and computer sound</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64756e617661696c61626c656d6963726f70686f6e656973</key>
 	<string>屏幕和电脑声音不可用。麦克风正在运行。</string>
 	<key>m6d61636f732e7569636f70792e736f6c73746f6e6563616e747265616470616765616464726573736573696e72696768746e6f77736f73746179</key>
 	<string>solstone 目前无法读取 ⁨%1$@⁩ 中的页面地址，因此暂时不会从屏幕收下 ⁨%2$@⁩ 的画面，直到地址可以读取。</string>
+	<key>m6d61636f732e7569636f70792e736f75726365756e617661696c61626c65666f726d6174</key>
+	<string>⁨%1$@⁩ unavailable. ⁨%2$@⁩ running.</string>
 	<key>m6d61636f732e7569636f70792e746869736a6f75726e616c6c696e6b69736e7476616c6964</key>
 	<string>这个 journal 链接无效。</string>
 	<key>m6d61636f732e7569636f70792e746f636865636b736f6c73746f6e657265616473746865616464726573736f6674686570616765656163687361</key>

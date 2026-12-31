@@ -341,11 +341,10 @@ public enum UICopy {
     public static let SETUP_COULDNT_SAVE_PROGRESS = MacStrings.macos_copy_journalmarkunverifiedbody()
     public static let SETUP_TRY_AGAIN = MacStrings.macos_desktop_shared_copy_tryagain()
     public static let SETUP_MICROPHONE = MacStrings.macos_copy_accessibilityexplanation()
-    public static let SETUP_MICROPHONE_EXPLAINER = MacStrings.macos_copy_journalmarkmismatchtitle()
-    public static let SETUP_TURN_ON_MICROPHONE = MacStrings.macos_copy_journalmarkmismatchbody()
+    public static let SETUP_AUDIO_EXPLAINER = MacStrings.macos_copy_setupaudioexplainer()
+    public static let SETUP_TURN_ON_AUDIO = MacStrings.macos_copy_setupaudioturnon()
     public static let SETUP_NOT_NOW = MacStrings.macos_desktop_shared_copy_deferchoice()
     public static let SETUP_CONTINUE = MacStrings.macos_desktop_shared_copy_setupcontinue()
-    public static let SETUP_SCREEN_AND_COMPUTER_SOUND = MacStrings.macos_copy_setupscreenandcomputersound()
     public static let SETUP_SCREEN_EXPLAINER = MacStrings.macos_copy_setupscreenexplainer()
     public static let SETUP_SCREEN_STORAGE = MacStrings.macos_copy_setupscreenstorage()
     public static let SETUP_SCREEN_LEFT_OUT = MacStrings.macos_copy_setupscreenleftout()
@@ -387,7 +386,8 @@ public enum UICopy {
 
     public static let SOURCES_SEGMENTS_EXPLAINER = MacStrings.macos_copy_sourcessegmentsexplainer()
     public static let SOURCES_MICROPHONE = MacStrings.macos_copy_accessibilityexplanation()
-    public static let SOURCES_SCREEN = MacStrings.macos_copy_setupscreenandcomputersound()
+    public static let SOURCES_SYSTEM_AUDIO = MacStrings.macos_uicopy_computersound()
+    public static let SOURCES_SCREEN = MacStrings.macos_setupscreenframe_screen()
     public static let SOURCES_OFF = MacStrings.macos_desktop_shared_app_microphonemodeoff()
     public static let SOURCES_STARTING = MacStrings.macos_ui_starting()
     public static let SOURCES_OPEN_ACTION = MacStrings.macos_copy_sourcesopenaction()
@@ -399,22 +399,30 @@ public enum UICopy {
     public static let SOURCES_NONE_GRANTED = MacStrings.macos_copy_sourcesnonegranted()
     public static let SOURCES_GRANT_OR_CHANGE = MacStrings.macos_copy_sourcesgrantorchange()
 
-    // Per-source notices, shown beside a session that is running on the other source.
-    public static let SOURCES_MIC_DENIED = MacStrings.macos_uicopy_microphonepermissionnotgrantedscreenandcomput()
-    public static let SOURCES_SCREEN_DENIED = MacStrings.macos_copy_sourcesscreendenied()
-    public static let SOURCES_MIC_UNAVAILABLE = MacStrings.macos_uicopy_microphoneunavailablescreenandcomputersoundar()
-    public static let SOURCES_SCREEN_UNAVAILABLE = MacStrings.macos_uicopy_screenandcomputersoundunavailablemicrophoneis()
-
     public static let SOURCES_RESTART_READY = MacStrings.macos_copy_sourcesrestartready()
     public static let SOURCES_RESTART = MacStrings.macos_copy_sourcesrestart()
 
     public static func sourceNames(_ sources: CaptureSources) -> String {
-        switch (sources.contains(.microphone), sources.contains(.screen)) {
-        case (true, true): return MacStrings.macos_uicopy_microphonescreenandcomputersound()
-        case (true, false): return SOURCES_MICROPHONE
-        case (false, true): return SOURCES_SCREEN
-        case (false, false): return SOURCES_OFF
+        switch (sources.contains(.microphone), sources.contains(.systemAudio), sources.contains(.screen)) {
+        case (true, true, true): return MacStrings.macos_uicopy_microphonescreenandcomputersound()
+        case (true, true, false): return MacStrings.macos_uicopy_microphoneandcomputersound()
+        case (true, false, true):
+            if MacStrings.language != "en-US" {
+                let formatter = ListFormatter()
+                formatter.locale = Locale(identifier: MacStrings.language)
+                return formatter.string(from: [SOURCES_MICROPHONE, SOURCES_SCREEN]) ?? "\(SOURCES_MICROPHONE), \(SOURCES_SCREEN)"
+            }
+            return MacStrings.macos_list_andpair(SOURCES_MICROPHONE, SOURCES_SCREEN)
+        case (false, true, true): return MacStrings.macos_uicopy_screenandcomputersound()
+        case (true, false, false): return SOURCES_MICROPHONE
+        case (false, true, false): return SOURCES_SYSTEM_AUDIO
+        case (false, false, true): return SOURCES_SCREEN
+        case (false, false, false): return SOURCES_OFF
         }
+    }
+
+    public static func sourceUnavailable(unavailable: CaptureSources, running: CaptureSources) -> String {
+        MacStrings.macos_uicopy_sourceunavailableformat(sourceNames(unavailable), sourceNames(running))
     }
 
     public static func sourceStatus(_ sources: CaptureSources, isPaused: Bool = false) -> String {
@@ -673,6 +681,9 @@ public enum UICopy {
     public static let SETTINGS_PERMISSIONS_MIC_EXPLAINER = MacStrings.macos_copy_settingspermissionsscreenexplainer()
     public static let SETTINGS_PERMISSIONS_MIC_DENIED = MacStrings.macos_copy_settingspermissionsmicdenied()
     public static let SETTINGS_PERMISSIONS_MIC_RESTRICTED = MacStrings.macos_copy_settingspermissionsmicrestricted()
+    public static let SETTINGS_PERMISSIONS_SYSTEM_AUDIO_EXPLAINER = MacStrings.macos_copy_settingspermissionssystemaudioexplainer()
+    public static let SETTINGS_PERMISSIONS_SYSTEM_AUDIO_DENIED = MacStrings.macos_copy_settingspermissionssystemaudiodenied()
+    public static let SETTINGS_PERMISSIONS_ENABLE_SYSTEM_AUDIO = MacStrings.macos_copy_settingspermissionsenablesystemaudio()
     public static let SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS = MacStrings.macos_copy_settingspermissionsopensystemsettings()
     public static let SETTINGS_PERMISSIONS_LIVE_ON = MacStrings.macos_desktop_shared_app_settingsdiagnosticson()
     public static let SETTINGS_PERMISSIONS_LIVE_ON_HINT = MacStrings.macos_copy_settingspermissionsliveonhint()

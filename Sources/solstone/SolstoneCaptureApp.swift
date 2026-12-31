@@ -510,7 +510,15 @@ private func accessibilitySourceStatus(
     for observation: MenubarStatusRowState
 ) -> String? {
     guard let sourceStatus else { return nil }
-    let mediaSources: [CaptureSources] = [.microphone, .screen, [.microphone, .screen]]
+    let mediaSources: [CaptureSources] = [
+        .microphone,
+        .systemAudio,
+        .screen,
+        [.microphone, .systemAudio],
+        [.microphone, .screen],
+        [.systemAudio, .screen],
+        .all,
+    ]
     switch observation {
     case .paused, .protectedVideo:
         for sources in mediaSources where sourceStatus == UICopy.sourceStatus(sources, isPaused: true) {

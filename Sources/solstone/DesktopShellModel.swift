@@ -122,6 +122,8 @@ enum DeckStateWord: String, Equatable, Sendable, CaseIterable {
 enum DeckSourceAction: Equatable, Sendable {
     case openMicrophoneSettings
     case askMicrophone
+    case openSystemAudioSettings
+    case askSystemAudio
     case openScreenRecordingSettings
     case askScreenRecording
     case openAccessibilitySettings
@@ -171,12 +173,14 @@ struct DeckTile: Equatable, Sendable {
 }
 
 enum DeckCopy {
-    static let screenWithActivity = MacStrings.macos_desktopshellmodel_withcomputersoundandactivity()
-    static let screenWithoutActivity = MacStrings.macos_desktopshellmodel_withcomputersound()
+    static let audioWithComputerSound = MacStrings.macos_desktopshellmodel_withcomputersound()
+    static let screenWithActivity = MacStrings.macos_desktopshellmodel_withactivity()
     static let activityStillOn = MacStrings.macos_desktopshellmodel_activityisstillon()
     static let microphoneDenied = MacStrings.macos_desktopshellmodel_microphoneaccessisoffforthesolstoneapp()
     static let microphoneRestricted = MacStrings.macos_copy_settingspermissionsmicrestricted()
     static let microphoneNeeded = MacStrings.macos_desktopshellmodel_thesolstoneappneedsmicrophoneaccess()
+    static let systemAudioDenied = MacStrings.macos_desktopshellmodel_computersoundisoffforthesolstoneapp()
+    static let systemAudioNeeded = MacStrings.macos_desktopshellmodel_thesolstoneappneedscomputersoundaccess()
     static let screenDenied = MacStrings.macos_desktopshellmodel_screenrecordingisoffforthesolstoneapp()
     static let screenNeeded = MacStrings.macos_desktopshellmodel_thesolstoneappneedsscreenrecordingaccess()
     static let screenStopped = MacStrings.macos_desktopshellmodel_ascreenisntcomingthrough()
@@ -199,6 +203,10 @@ enum DeckCopy {
 
 enum DeckMicrophoneAccess: Equatable, Sendable {
     case granted, notAsked, denied, restricted, unknown
+}
+
+enum DeckSystemAudioAccess: Equatable, Sendable {
+    case granted, notAsked, denied, unknown
 }
 
 enum DeckScreenAccess: Equatable, Sendable {
@@ -240,6 +248,11 @@ struct DeckInputs: Equatable, Sendable {
     /// states remain unchanged; live `AppState.deckInputs` populates this from persistent history.
     var microphoneEverGranted = true
     var microphoneLive: DeckMediaLive = .on
+
+    var systemAudioOn = true
+    var systemAudioAccess: DeckSystemAudioAccess = .granted
+    var systemAudioEverGranted = true
+    var systemAudioLive: DeckMediaLive = .on
 
     var screenOn = true
     var screenAccess: DeckScreenAccess = .granted
@@ -481,20 +494,61 @@ private func deriveAudioTile(_ i: DeckInputs) -> DeckTile {
     case .granted:
         break
     }
+    if i.systemAudioOn {
+        switch i.systemAudioAccess {
+        case .denied, .unknown:
+            // Fail closed when TCC preflight is unavailable (.unknown) so the audio tile
+            // offers System Settings repair rather than hanging in `.checking`.
+            let state: DeckStateWord = i.systemAudioEverGranted ? .needsAttention : .readyToSetUp
+            return DeckTile(
+                source: .audio,
+                state: state,
+                subline: i.systemAudioEverGranted ? DeckCopy.systemAudioDenied : nil,
+                reason: DeckCopy.systemAudioDenied,
+                action: .openSystemAudioSettings,
+                switchOn: true
+            )
+        case .notAsked:
+            return DeckTile(
+                source: .audio,
+                state: .readyToSetUp,
+                subline: nil,
+                reason: DeckCopy.systemAudioNeeded,
+                action: .askSystemAudio,
+                switchOn: true
+            )
+        case .granted:
+            break
+        }
+    }
     if let error = i.audioCaptureError ?? i.captureError {
         return DeckTile(source: .audio, state: .needsAttention, subline: error, reason: error, action: .tryAgain, switchOn: true)
     }
-    switch i.microphoneLive {
+    let ownLine: String? = i.systemAudioOn ? DeckCopy.audioWithComputerSound : nil
+    let combinedLive: DeckMediaLive = {
+        guard i.systemAudioOn else { return i.microphoneLive }
+        if i.microphoneLive == .protectedVideo || i.systemAudioLive == .protectedVideo {
+            return .protectedVideo
+        }
+        if i.microphoneLive == .ownerPaused || i.systemAudioLive == .ownerPaused {
+            return .ownerPaused
+        }
+        if i.microphoneLive == .on || i.systemAudioLive == .on {
+            return .on
+        }
+        return .notRunning
+    }()
+    switch combinedLive {
     case .protectedVideo:
         return DeckTile(source: .audio, state: .paused, subline: DeckCopy.protectedVideo, reason: DeckCopy.protectedVideo, action: nil, switchOn: true)
     case .ownerPaused:
         // The window's header says how long is left and holds resume, so the tile keeps its own line.
-        return DeckTile(source: .audio, state: .paused, subline: nil, reason: nil, action: nil, switchOn: true)
+        return DeckTile(source: .audio, state: .paused, subline: ownLine, reason: nil, action: nil, switchOn: true)
     case .on:
-        return DeckTile(source: .audio, state: .on, subline: nil, reason: nil, action: nil, switchOn: true)
+        return DeckTile(source: .audio, state: .on, subline: ownLine, reason: nil, action: nil, switchOn: true)
     case .notRunning:
         if i.ownerPaused {
-            return DeckTile(source: .audio, state: .paused, subline: nil, reason: nil, action: nil, switchOn: true)
+            return DeckTile(source: .audio, state: .paused, subline: ownLine, reason: nil, action: nil, switchOn: true)
         }
         return DeckTile(source: .audio, state: .settingUp, subline: nil, reason: nil, action: nil, switchOn: true)
     }
@@ -502,7 +556,7 @@ private func deriveAudioTile(_ i: DeckInputs) -> DeckTile {
 
 private func deriveScreenTile(_ i: DeckInputs) -> DeckTile {
     let activityLine: String? = i.activityGoingIn && i.activityEnabled ? DeckCopy.activityStillOn : nil
-    let ownLine = i.activityEnabled ? DeckCopy.screenWithActivity : DeckCopy.screenWithoutActivity
+    let ownLine: String? = i.activityEnabled ? DeckCopy.screenWithActivity : nil
     guard i.screenOn else {
         // Off never hides a fault in activity intake still running under the tile.
         if i.activityEnabled, i.activityFailed {

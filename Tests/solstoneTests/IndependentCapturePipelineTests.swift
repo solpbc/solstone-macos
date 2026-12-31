@@ -407,24 +407,21 @@ struct IndependentCapturePipelineTests {
         let screen = FakeScreenshotCapturer(behavior: .throwOnStart)
         let writer = SegmentWriter(outputDirectory: root, timePrefix: "120000",
             screenshotCapturerFactory: { _, videoURL, _, _, _, _, _, _ in
-                // A failed SCK start can leave partial media behind.
+                // A failed SCK start can leave partial screen media behind.
                 try Data("partial screen".utf8).write(to: videoURL)
-                try Data("partial system audio".utf8).write(to: root.appendingPathComponent("120000_audio_system.m4a"))
                 return screen
             },
             audioManagerFactory: { _, _, _, _ in audio })
-        let active = try await writer.start(sources: .all, displayInfos: [testDisplay], mics: [testMicrophone])
+        var reportedScreenFailures: [ScreenFailureKind] = []
+        writer.onScreenFailure = { reportedScreenFailures.append($0) }
+        let active = try await writer.start(sources: [.screen, .microphone], displayInfos: [testDisplay], mics: [testMicrophone])
         #expect(active == .microphone)
+        #expect(reportedScreenFailures == [.couldNotStart])
         #expect(screen.stopCount.count > 0)
         #expect(audio.addMicrophoneCount.count == 1)
         #expect(await writer.finishCapture() != nil)
         let files = try FileManager.default.contentsOfDirectory(atPath: root.path)
         #expect(!files.contains { $0.hasSuffix(".mp4") || $0.hasSuffix(".m4a") })
-        let metadata = try JSONSerialization.jsonObject(with: Data(contentsOf: root.appendingPathComponent("120000_meta.json"))) as? [String: Any]
-        let capture = try #require(metadata?["audio_capture"] as? [String: Any])
-        #expect(capture["state"] as? String == "partial")
-        let system = try #require((capture["sources"] as? [[String: Any]])?.first { $0["source_id"] as? String == "system" })
-        #expect((system["failures"] as? [[String: Any]])?.contains { $0["stage"] as? String == "screen_start" } == true)
     }
 
     @Test func rotatedSegmentStartsAtThePreviousCutoffAndAStaleCutoffStartsFresh() async throws {
@@ -576,10 +573,15 @@ struct IndependentCapturePipelineTests {
         bannerSink: @escaping CaptureCoordinator.BannerSink = { _ in },
         startOperation: CaptureCoordinator.StartOperation? = nil,
         screenPermissionProvider: ScreenRecordingPermissionProvider = .live,
+        systemAudioPermissionProvider: SystemAudioPermissionProvider = .constant(cause: .denied),
         permissionPollScheduler: PermissionPollScheduler? = nil
     ) throws -> (CaptureCoordinator, URL) {
         let root = try makeTempDirectory("capture-coordinator-independent")
-        let captureManager = CaptureManager(storageManager: StorageManager(baseDirectory: root))
+        let captureManager = CaptureManager(
+            storageManager: StorageManager(baseDirectory: root),
+            systemAudioPermissionProvider: systemAudioPermissionProvider,
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory
+        )
         let coordinator = CaptureCoordinator(
             captureManager: captureManager,
             pauseManager: pauseManager,
@@ -589,6 +591,7 @@ struct IndependentCapturePipelineTests {
             bannerSink: bannerSink,
             startOperation: startOperation,
             screenPermissionProvider: screenPermissionProvider,
+            systemAudioPermissionProvider: systemAudioPermissionProvider,
             permissionPollScheduler: permissionPollScheduler ?? PermissionPollTestScheduler().scheduler
         )
         return (coordinator, root)

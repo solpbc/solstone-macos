@@ -57,6 +57,8 @@
 	<string>the solstone app takes in what you share with it, and all of it goes into your journal.</string>
 	<key>NSSystemAudioRecordingUsageDescription</key>
 	<string>the solstone app takes in what you share with it, and all of it goes into your journal.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>the solstone app takes in what you share with it, and all of it goes into your journal.</string>
 	<key>SUAllowsAutomaticUpdates</key>
 	<true/>
 	<key>SUAutomaticallyUpdate</key>

@@ -50,6 +50,7 @@ struct PermissionCompanionTests {
             #expect(!target.systemSettingsURLs.isEmpty)
         }
         #expect(!PermissionCompanionTarget.screenRecording.isCompactReminder)
+        #expect(!PermissionCompanionTarget.systemAudio.isCompactReminder)
         #expect(!PermissionCompanionTarget.accessibility.isCompactReminder)
         #expect(PermissionCompanionTarget.microphone.isCompactReminder)
         #expect(PermissionCompanionTarget.filesAndFolders.isCompactReminder)
@@ -57,7 +58,10 @@ struct PermissionCompanionTests {
         #expect(PermissionCompanionTarget.automation.isCompactReminder)
 
         #expect(PermissionCompanionTarget.screenRecording.supportsCopyAppPathOn273)
+        #expect(PermissionCompanionTarget.systemAudio.supportsCopyAppPathOn273)
+        #expect(PermissionCompanionTarget.systemAudio.supportsLegacyDrag)
         #expect(!PermissionCompanionTarget.accessibility.supportsCopyAppPathOn273)
+        #expect(PermissionCompanionTarget.systemAudio.systemSettingsURLs == PermissionCompanionTarget.screenRecording.systemSettingsURLs)
     }
 
     @Test func geometryConvertsQuartzToAppKitAndDocksBelowWhenRoomExists() {
@@ -423,6 +427,34 @@ struct PermissionCompanionTests {
         #expect(HomeMediaSwitchAction.resolve(
             source: .audio, on: true,
             microphoneGranted: true, microphoneCause: .authorized,
+            screenGranted: false, screenNeedsRestart: false, screenHasPrompted: false
+        ) == .turnOnAlreadyPermitted)
+
+        #expect(HomeMediaSwitchAction.resolve(
+            source: .audio, on: true,
+            microphoneGranted: true, microphoneCause: .authorized,
+            systemAudioOn: true, systemAudioGranted: false, systemAudioCause: .notDetermined,
+            screenGranted: false, screenNeedsRestart: false, screenHasPrompted: false
+        ) == .openPaneAndRequestSystemAudio)
+
+        #expect(HomeMediaSwitchAction.resolve(
+            source: .audio, on: true,
+            microphoneGranted: true, microphoneCause: .authorized,
+            systemAudioOn: true, systemAudioGranted: false, systemAudioCause: .denied,
+            screenGranted: false, screenNeedsRestart: false, screenHasPrompted: false
+        ) == .openPaneAndOpenSystemAudioSettings)
+
+        #expect(HomeMediaSwitchAction.resolve(
+            source: .audio, on: true,
+            microphoneGranted: true, microphoneCause: .authorized,
+            systemAudioOn: true, systemAudioGranted: false, systemAudioCause: .unknown,
+            screenGranted: false, screenNeedsRestart: false, screenHasPrompted: false
+        ) == .openPaneAndOpenSystemAudioSettings)
+
+        #expect(HomeMediaSwitchAction.resolve(
+            source: .audio, on: true,
+            microphoneGranted: true, microphoneCause: .authorized,
+            systemAudioOn: true, systemAudioGranted: true, systemAudioCause: .authorized,
             screenGranted: false, screenNeedsRestart: false, screenHasPrompted: false
         ) == .turnOnAlreadyPermitted)
 
@@ -872,5 +904,100 @@ struct PermissionCompanionTests {
         probeAccess.withLock { $0 = .every }
         await coordinator.performProbeTick()
         #expect(coordinator.grantState == .granted(requiresRestart: false))
+    }
+
+    @Test @MainActor func systemAudioCompanionProbesLiveGrantAndRespectsExplicitStopWithoutBlockingOnScreenUserStop() async {
+        let mockHost = MockPanelHost()
+        let allowed = OSAllocatedUnfairLock(initialState: false)
+        let deps = PermissionCompanionCoordinator.Dependencies(
+            now: { Date(timeIntervalSince1970: 60_000) },
+            osMode: { PermissionCompanionOSMode.resolve(version: OperatingSystemVersion(majorVersion: 27, minorVersion: 3, patchVersion: 1)) },
+            openURL: { _ in true },
+            findSettingsPID: { 6262 },
+            frontmostBundleID: { SystemSettingsWindowLocator.systemSettingsBundleID },
+            solstoneBundleID: "app.solstone.observer",
+            settingsWindowBounds: { _ in CGRect(x: 300, y: 100, width: 720, height: 500) },
+            visibleScreenFrames: { [CGRect(x: 0, y: 70, width: 1440, height: 805)] },
+            primaryScreenHeight: { 900 },
+            copyToPasteboard: { _ in true },
+            bringSolstoneFront: {},
+            appBundleURL: { URL(fileURLWithPath: "/Applications/solstone.app") },
+            installedBrowsers: { [] },
+            probeAccessibility: { (.none(listed: false), []) },
+            microphoneAuthorized: { true },
+            systemAudioAuthorized: { allowed.withLock { $0 } },
+            photosAuthorized: { false }
+        )
+        let coordinator = PermissionCompanionCoordinator(
+            dependencies: deps,
+            panelHostFactory: { _ in mockHost },
+            startBackgroundLoops: false
+        )
+
+        let started = LockedArray<CaptureSources>([])
+        let appState = AppState.forLoginItemTest(
+            config: AppConfig(isScreenCaptureEnabled: false, isMicrophoneCaptureEnabled: true, isSystemAudioCaptureEnabled: true),
+            loginService: FakeLoginItemService(watchdogStatus: .notRegistered, mainAppStatus: .notRegistered),
+            systemAudioPermissionProvider: SystemAudioPermissionProvider(
+                readAuthorization: { allowed.withLock { $0 } ? .authorized : .denied },
+                requestAuthorization: { allowed.withLock { $0 } },
+                hasPrompted: { true },
+                markPrompted: {}
+            ),
+            captureStartOperation: { _, sources, _ in
+                started.append(sources)
+                return .committed
+            }
+        )
+        appState.isTerminating = false
+        appState.microphoneAuthorizationCause = .authorized
+        appState.capture.isUserStopped = true // screen-only stop must NOT block audio grant reconciliation
+
+        #expect(coordinator.openSystemSettings(for: .systemAudio, appState: appState))
+        #expect(coordinator.grantState == .pending)
+
+        await coordinator.performProbeTick()
+        #expect(coordinator.grantState == .pending)
+
+        allowed.withLock { $0 = true }
+        await coordinator.performProbeTick()
+        #expect(coordinator.grantState == .granted(requiresRestart: false))
+        #expect(appState.systemAudioGranted)
+        #expect(started.all == [[.microphone, .systemAudio]])
+
+        // Negative twin: explicit owner stop (`isExplicitlyStopped == true`) suppresses auto-start
+        // even when the companion probe sees kTCCServiceAudioCapture transition to granted.
+        allowed.withLock { $0 = false }
+        let stoppedCoordinator = PermissionCompanionCoordinator(
+            dependencies: deps,
+            panelHostFactory: { _ in MockPanelHost() },
+            startBackgroundLoops: false
+        )
+        let stoppedStarts = LockedArray<CaptureSources>([])
+        let stoppedAppState = AppState.forLoginItemTest(
+            config: AppConfig(isScreenCaptureEnabled: false, isMicrophoneCaptureEnabled: true, isSystemAudioCaptureEnabled: true),
+            loginService: FakeLoginItemService(watchdogStatus: .notRegistered, mainAppStatus: .notRegistered),
+            systemAudioPermissionProvider: SystemAudioPermissionProvider(
+                readAuthorization: { allowed.withLock { $0 } ? .authorized : .denied },
+                requestAuthorization: { allowed.withLock { $0 } },
+                hasPrompted: { true },
+                markPrompted: {}
+            ),
+            captureStartOperation: { _, sources, _ in
+                stoppedStarts.append(sources)
+                return .committed
+            }
+        )
+        stoppedAppState.isTerminating = false
+        stoppedAppState.microphoneAuthorizationCause = .authorized
+        _ = await stoppedAppState.capture.stopRecording(reason: .user)
+        #expect(stoppedAppState.capture.isExplicitlyStopped)
+
+        #expect(stoppedCoordinator.openSystemSettings(for: .systemAudio, appState: stoppedAppState))
+        allowed.withLock { $0 = true }
+        await stoppedCoordinator.performProbeTick()
+        #expect(stoppedCoordinator.grantState == .granted(requiresRestart: false))
+        #expect(stoppedAppState.systemAudioGranted)
+        #expect(stoppedStarts.all.isEmpty)
     }
 }

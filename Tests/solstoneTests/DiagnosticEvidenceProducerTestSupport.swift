@@ -266,6 +266,7 @@ func makeScreenPermissionProvider(
 func makeEvidenceCoordinator(
     recorder: DiagnosticEvidenceRecorder,
     screenPermissionProvider: ScreenRecordingPermissionProvider,
+    systemAudioPermissionProvider: SystemAudioPermissionProvider = .constant(cause: .denied),
     permissionPollScheduler: PermissionPollScheduler = PermissionPollTestScheduler().scheduler,
     isTerminating: @escaping CaptureCoordinator.IsTerminatingProvider = { false },
     sources: CaptureSources = .all,
@@ -276,7 +277,11 @@ func makeEvidenceCoordinator(
         .appendingPathComponent("solstone-evidence-\(UUID().uuidString)", isDirectory: true)
     try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
     let coordinator = CaptureCoordinator(
-        captureManager: CaptureManager(storageManager: StorageManager(baseDirectory: root)),
+        captureManager: CaptureManager(
+            storageManager: StorageManager(baseDirectory: root),
+            systemAudioPermissionProvider: systemAudioPermissionProvider,
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory
+        ),
         pauseManager: PauseManager(),
         audioDeviceMonitor: AudioDeviceMonitor(startListening: false),
         isTerminating: isTerminating,
@@ -287,6 +292,7 @@ func makeEvidenceCoordinator(
         startOperation: startOperation ?? { _, _, _ in .committed },
         recorder: recorder,
         screenPermissionProvider: screenPermissionProvider,
+        systemAudioPermissionProvider: systemAudioPermissionProvider,
         permissionPollScheduler: permissionPollScheduler,
         logAdapter: logAdapter
     )

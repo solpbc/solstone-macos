@@ -8,23 +8,17 @@ description: >
 
 # ScreenCaptureKit Patterns
 
-Continuous 1fps screen + system audio capture in solstone-macos. macOS 15.0+.
+Continuous 1fps visual screen capture in solstone-macos. macOS 15.0+. (Computer sound no longer uses `SCStream`; it runs independently on Core Audio Process Taps in `CoreAudioProcessTapTransport.swift` + `SystemAudioCaptureManager.swift`.)
 
-## 1. Architecture: Persistent Streams
+## 1. Architecture: Per-Segment Video, Persistent Core Audio Tap
 
-**The core design decision: SCStream instances survive segment rotations. Only output callbacks change.**
+**Video** (`ScreenshotCapturer.swift`): Video streams are per-segment (`capturesAudio = false`, recreated each rotation). Each `ScreenshotCapturer` owns its own visual-only `SCStream` for one display.
 
-Why: Recreating an SCStream with `capturesAudio = true` causes audible interference with system audio. Music stutters. Call audio drops. Preserve it across normal rotations where possible; confirmed interruption and terminal stop have separate recovery policies.
-
-**System audio** (`SystemAudioCaptureManager.swift`): One SCStream lives for the entire recording session. `SystemAudioStreamOutput` holds a mutable `onAudioBuffer` callback. At rotation, `clearCallback()` detaches the old segment, then `setCallback()` wires to the new segment's `PerSourceAudioManager`. Normal rotation keeps the transport alive. Callback detachment/attachment can leave a capture interval; persistence does not guarantee zero gaps. Production destinations copy/admit bounded PCM promptly and execute native writer calls outside the output routing lock.
-
-**Video** (`ScreenshotCapturer.swift`): Video streams are per-segment (recreated each rotation) because video-only SCStreams (`capturesAudio = false`) don't interfere with system audio. Each `ScreenshotCapturer` owns its own SCStream for one display.
-
-The asymmetry is intentional. Audio needs persistence; video doesn't.
+**System audio** (`SystemAudioCaptureManager.swift`, `CoreAudioProcessTapTransport.swift`): Decoupled from `SCStream` and from Screen Recording permission. One persistent Core Audio Process Tap (`AudioHardwareCreateProcessTap` + `CATapDescription`) lives for the recording session; `SystemAudioStreamOutput` holds a mutable `onAudioBuffer` callback detached/reattached across rotations.
 
 ## 2. SCStream Lifecycle
 
-Correct order from `ScreenshotCapturer.start()` and `SystemAudioCaptureManager.startStream()`:
+Correct order from `ScreenshotCapturer.start()`:
 
 1. **Enumerate**: `SCShareableContent.current` (async): TCC permission checked here. Throws if denied.
 2. **Filter**: `SCContentFilter(display:excludingApplications:exceptingWindows:)`: always display-based.
@@ -56,7 +50,7 @@ This implementation adds outputs before starting. The delegate is supplied at cr
 
 **Every segment starts excluded.** Video streams are per segment, so `CaptureManager` asks `filtersForNewSegment` for the start filter. ⛔ Never start a segment's stream with the nothing-excluded base filter and update it afterwards: the first frame lands before any update, and it kept excluded apps and private windows.
 
-**Dynamic updates:** a 1 s tick (`tolerance = 0.25`), plus app launch, activate and deactivate notifications. `updateContentFilter` runs only when the plan changes. **Video only:** the system-audio stream keeps the display's base filter, because keeping an application out of the audio filter would silence that app's audio.
+**Dynamic updates:** a 1 s tick (`tolerance = 0.25`), plus app launch, activate and deactivate notifications. `updateContentFilter` runs only when the plan changes. **Video-only SCContentFilter:** private windows and website rules stay screen-only; apps in the owner's left-out list are excluded natively from computer sound via `CATapDescription` in `CoreAudioProcessTapTransport`.
 
 **500ms stabilization delay**: after `startCapture()`, `isStreamReady` is false for 500ms, and every filter *update* checks this flag. Without it, updates during startup fail silently or drop frames. The start filter is not an update, so a segment is excluded from its first frame regardless.
 
@@ -73,17 +67,9 @@ SCStream delivers frames at configured rate regardless of content changes. Check
 
 Must pass `createIfNecessary: false`. Passing `true` creates empty attachments: never what you want for reading. The key is `SCStreamFrameInfo.status` (typed key, not string).
 
-## 5. Audio Capture via SCStream
+## 5. Audio Capture (Moved to Core Audio Process Taps)
 
-From `SystemAudioCaptureManager.startStream()`. System audio captured through SCStream, separate from mic capture (AUHAL).
-
-Config: `sampleRate = 48_000`, `channelCount = 1`, `capturesAudio = true`, `captureMicrophone = false`, `width = 2`, `height = 2`, `queueDepth = 1`, `minimumFrameInterval = CMTime(value: 1, timescale: 1)`.
-
-- **width/height = 2**: Minimum valid video dimensions. Even audio-only SCStreams require valid video config. Zero or 1 fails silently.
-- **captureMicrophone = false**: All mic capture via `MicrophoneCaptureManager` (AUHAL) for per-device gain control.
-- **48kHz**: Standardized across all sources for remix compatibility.
-- **queueDepth = 1**: Minimize buffered video frames we'll discard anyway.
-- **Output type `.audio` only**: Stream still produces video internally but frames are discarded by `SystemAudioStreamOutput`.
+Computer sound is no longer captured via `SCStream`. See `CoreAudioProcessTapTransport.swift`, `SystemAudioPermission.swift`, and `SystemAudioCaptureManager.swift` (`AudioHardwareCreateProcessTap` + `CATapDescription` + private aggregate device + IOProc -> 48 kHz mono Float32 `CMSampleBuffer` -> `SingleTrackAudioWriter`). All microphones continue to run via `MicrophoneCaptureManager` (AUHAL).
 
 ## 6. Display Change Detection
 
@@ -110,13 +96,13 @@ Persistent system audio and per-segment video remain separate policies. None of 
 
 **Error -3808**: `com.apple.ScreenCaptureKit.SCStreamErrorDomain`, code `-3808`: stream already stopped. Always catch this on `stopCapture()`. Streams can self-stop (errors, sleep) before you call stop.
 
-**Audio-only streams need video config**: `width = 2, height = 2` minimum. Zero dimensions fail silently at stream creation.
+**Audio-only streams**: No longer use `SCStream`; computer sound uses `CoreAudioProcessTapTransport`.
 
-**Queue selection**: Both video and audio outputs use `.global(qos: .userInitiated)`. Not `.main` (blocks UI with high-frequency callbacks). Not `.background` (frames delayed, timing issues).
+**Queue selection**: Video output uses `.global(qos: .userInitiated)`. Not `.main` (blocks UI with high-frequency callbacks). Not `.background` (frames delayed, timing issues).
 
 **Weak self in callbacks**: `VideoStreamOutput` and `SystemAudioStreamOutput` hold closures referencing owners. Always `[weak self]` or `[weak manager]` to prevent retain cycles.
 
-**SCShareableContent.current = permission check**: This is where TCC authorization is verified. Handle the throw at recording start, before any stream setup.
+**SCShareableContent.current = permission check**: This is where Screen Recording TCC authorization is verified. Handle the throw at visual screen recording start, before any stream setup. Computer sound authorization is checked independently via `SystemAudioPermission`.
 
 **500ms stabilization is load-bearing**: `isStreamReady` in `WindowExclusionManager` gates every `updateContentFilter` call. Without the delay, updates made during startup fail silently. That is why the start filter carries the exclusions.
 

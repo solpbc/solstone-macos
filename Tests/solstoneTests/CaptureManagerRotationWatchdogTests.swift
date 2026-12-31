@@ -48,7 +48,7 @@ struct CaptureManagerRotationWatchdogTests {
             rotationTimeoutSeconds: 1.0,
             now: { now.current ?? firstNow },
             allowsEmptyDisplayConfigurationForTesting: true,
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: { delay, fire in
                 scheduler.schedule(delay: delay, fire: fire)
             },
@@ -566,7 +566,7 @@ struct CaptureManagerRotationWatchdogTests {
             rotationTimeoutSeconds: 1.0,
             now: { now.current ?? firstNow },
             allowsEmptyDisplayConfigurationForTesting: true,
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: { delay, fire in
                 scheduler.schedule(delay: delay, fire: fire)
             },
@@ -613,8 +613,8 @@ struct CaptureManagerRotationWatchdogTests {
         let oldDir = try makeSegmentDir(root: root, name: "555551.incomplete")
         let current = FakeCaptureSegment(outputDirectory: oldDir, finishBehaviors: [.normal(oldDir)])
         let startGate = OneShotContinuationGate()
-        let stream = FakeCaptureStream()
-        let streamFactory = FakeCaptureStreamFactory([stream])
+        let tap = FakeSystemAudioTap()
+        let tapFactory = FakeSystemAudioTapFactory([tap])
         let scheduler = FakeRecoveryScheduler()
 
         let manager = CaptureManager(
@@ -628,7 +628,8 @@ struct CaptureManagerRotationWatchdogTests {
             },
             rotationTimeoutSeconds: 1.0,
             allowsEmptyDisplayConfigurationForTesting: true,
-            streamFactory: streamFactory.factory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
+            systemAudioTapFactory: tapFactory.factory,
             recoveryScheduler: { delay, fire in
                 scheduler.schedule(delay: delay, fire: fire)
             }
@@ -642,7 +643,7 @@ struct CaptureManagerRotationWatchdogTests {
             await MainActor.run { manager.isSystemAudioRunningForTesting }
         }
         #expect(manager.isSystemAudioRunningForTesting)
-        #expect(stream.stopCount.count == 0)
+        #expect(tap.stopCount.count == 0)
 
         let timeoutOutcome = await rotateTask.value
         guard case .threw(let timeoutFailure) = timeoutOutcome else {
@@ -650,7 +651,7 @@ struct CaptureManagerRotationWatchdogTests {
             return
         }
         #expect(timeoutFailure.message == "Segment rotation timed out")
-        #expect(stream.stopCount.count == 1)
+        #expect(tap.stopCount.count == 1)
         #expect(!manager.isSystemAudioRunningForTesting)
         startGate.release()
     }
@@ -675,7 +676,7 @@ struct CaptureManagerRotationWatchdogTests {
             finalizer: finalizer,
             rotationTimeoutSeconds: 0.2,
             allowsEmptyDisplayConfigurationForTesting: true,
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: { delay, fire in
                 scheduler.schedule(delay: delay, fire: fire)
             }
@@ -700,9 +701,9 @@ struct CaptureManagerRotationWatchdogTests {
         let oldDir = try makeSegmentDir(root: root, name: "555553.incomplete")
         let current = FakeCaptureSegment(outputDirectory: oldDir, finishBehaviors: [.normal(oldDir)])
         let startGate = OneShotContinuationGate()
-        let firstStream = FakeCaptureStream()
-        let secondStream = FakeCaptureStream()
-        let streamFactory = FakeCaptureStreamFactory([firstStream, secondStream])
+        let firstTap = FakeSystemAudioTap()
+        let secondTap = FakeSystemAudioTap()
+        let tapFactory = FakeSystemAudioTapFactory([firstTap, secondTap])
         let scheduler = FakeRecoveryScheduler()
 
         let manager = CaptureManager(
@@ -716,7 +717,8 @@ struct CaptureManagerRotationWatchdogTests {
             },
             rotationTimeoutSeconds: 1.0,
             allowsEmptyDisplayConfigurationForTesting: true,
-            streamFactory: streamFactory.factory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
+            systemAudioTapFactory: tapFactory.factory,
             recoveryScheduler: { delay, fire in
                 scheduler.schedule(delay: delay, fire: fire)
             }
@@ -729,7 +731,7 @@ struct CaptureManagerRotationWatchdogTests {
         try await waitUntil(timeout: .seconds(5)) {
             await MainActor.run { manager.isSystemAudioRunningForTesting }
         }
-        #expect(streamFactory.createdStreams.count == 1)
+        #expect(tapFactory.createdTaps.count == 1)
 
         let timeoutOutcome = await rotateTask.value
         guard case .threw = timeoutOutcome else {
@@ -738,17 +740,17 @@ struct CaptureManagerRotationWatchdogTests {
         }
         #expect(manager.state.isError)
         #expect(!manager.isSystemAudioRunningForTesting)
-        #expect(firstStream.stopCount.count == 1)
+        #expect(firstTap.stopCount.count == 1)
 
         startGate.release()
         try await waitUntil(timeout: .seconds(5)) {
             await MainActor.run {
-                secondStream.startCount.count == 1 && secondStream.stopCount.count == 1
+                secondTap.startCount.count == 1 && secondTap.stopCount.count == 1
                     && !manager.isSystemAudioRunningForTesting
             }
         }
-        #expect(streamFactory.createdStreams.count == 2)
-        #expect(secondStream.startCount.count == 1)
+        #expect(tapFactory.createdTaps.count == 2)
+        #expect(secondTap.startCount.count == 1)
         #expect(manager.state.isError)
         #expect(manager.currentSegmentForTesting == nil)
         #expect(!manager.isSystemAudioRunningForTesting)
@@ -760,8 +762,8 @@ struct CaptureManagerRotationWatchdogTests {
 
         let oldDir = try makeSegmentDir(root: root, name: "555554.incomplete")
         let current = FakeCaptureSegment(outputDirectory: oldDir, finishBehaviors: [.normal(oldDir)])
-        let stream = FakeCaptureStream()
-        let streamFactory = FakeCaptureStreamFactory([stream])
+        let tap = FakeSystemAudioTap()
+        let tapFactory = FakeSystemAudioTapFactory([tap])
         let finalizer = FakeFinalizer()
         let scheduler = FakeRecoveryScheduler()
 
@@ -776,7 +778,8 @@ struct CaptureManagerRotationWatchdogTests {
             },
             finalizer: finalizer,
             allowsEmptyDisplayConfigurationForTesting: true,
-            streamFactory: streamFactory.factory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
+            systemAudioTapFactory: tapFactory.factory,
             recoveryScheduler: { delay, fire in
                 scheduler.schedule(delay: delay, fire: fire)
             }
@@ -789,7 +792,7 @@ struct CaptureManagerRotationWatchdogTests {
             return
         }
         #expect(failure.message == FakeCaptureError.startFailed.localizedDescription)
-        #expect(stream.stopCount.count == 1)
+        #expect(tap.stopCount.count == 1)
         #expect(!manager.isSystemAudioRunningForTesting)
         #expect(manager.currentSegmentForTesting == nil)
         #expect(finalizer.enqueuedDirectories.all == [oldDir])
@@ -964,7 +967,7 @@ struct CaptureManagerRotationWatchdogTests {
             finalizer: finalizer,
             rotationTimeoutSeconds: 1.0,
             allowsEmptyDisplayConfigurationForTesting: true,
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: { delay, fire in
                 scheduler.schedule(delay: delay, fire: fire)
             },
@@ -1098,7 +1101,7 @@ struct CaptureManagerRotationWatchdogTests {
             finalizer: finalizer,
             rotationTimeoutSeconds: 1.0,
             allowsEmptyDisplayConfigurationForTesting: true,
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: { delay, fire in
                 scheduler.schedule(delay: delay, fire: fire)
             },
@@ -1237,7 +1240,7 @@ struct CaptureManagerRotationWatchdogTests {
             finalizer: finalizer,
             rotationTimeoutSeconds: 1.0,
             allowsEmptyDisplayConfigurationForTesting: true,
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: { delay, fire in
                 scheduler.schedule(delay: delay, fire: fire)
             },
@@ -1368,7 +1371,7 @@ struct CaptureManagerRotationWatchdogTests {
             finalizer: finalizer,
             rotationTimeoutSeconds: 5.0,
             allowsEmptyDisplayConfigurationForTesting: true,
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: { delay, fire in
                 scheduler.schedule(delay: delay, fire: fire)
             },

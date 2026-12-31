@@ -4,11 +4,10 @@
 import CoreMedia
 import Foundation
 import os
-@preconcurrency import ScreenCaptureKit
 
-/// Routes system audio from SCStream to a callback
+/// Routes system audio from Core Audio Process Taps to a callback
 /// Used for routing system audio to PerSourceAudioManager
-public final class SystemAudioStreamOutput: NSObject, SCStreamOutput, @unchecked Sendable {
+public final class SystemAudioStreamOutput: @unchecked Sendable {
     /// Callback for system audio sample buffers
     public var onAudioBuffer: ((CMSampleBuffer) -> Void)? {
         get {
@@ -51,17 +50,6 @@ public final class SystemAudioStreamOutput: NSObject, SCStreamOutput, @unchecked
     internal init(verbose: Bool = false, onValidAudio: (@Sendable (SystemAudioStreamOutput) -> Void)?) {
         self.verbose = verbose
         self.onValidAudio = onValidAudio
-        super.init()
-    }
-
-    /// SCStreamOutput callback for handling captured audio
-    public func stream(_: SCStream, didOutputSampleBuffer sb: CMSampleBuffer, of outputType: SCStreamOutputType) {
-        switch outputType {
-        case .audio:
-            deliverAudio(sb)
-        default:
-            return
-        }
     }
 
     /// Detaching waits for admitted buffers to enqueue on their segment writer.

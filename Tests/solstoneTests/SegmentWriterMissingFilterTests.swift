@@ -26,8 +26,7 @@ struct SegmentWriterMissingFilterTests {
         do {
             try await writer.start(
                 displayInfos: [displayInfo],
-                filters: [:],
-                audioFilter: nil
+                filters: [:]
             )
             Issue.record("expected missingContentFilter")
         } catch let error as SegmentWriter.SegmentError {

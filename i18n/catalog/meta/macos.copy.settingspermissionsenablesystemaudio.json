@@ -1,0 +1,16 @@
+{
+  "description": "enable computer sound",
+  "context": "Primary button label to request macOS System Audio Recording Only permission for computer sound. source: Sources/solstone/SettingsView.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "266c294be6499e8e9f110570a3d52fc9f4589523576a1e58c0c7d4273c8b3158",
+  "risk": "routine",
+  "auto_merge": true
+}

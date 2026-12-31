@@ -111,10 +111,10 @@ struct SetupMicrophoneProofView: View {
                 }
             )
         } else {
-            let liveState = appState.permissionSourceLiveState(for: .microphone)
-            let controls = appState.permissionSourceLiveControls(for: .microphone)
+            let liveState = appState.permissionSourceLiveState(for: .audio)
+            let controls = appState.permissionSourceLiveControls(for: .audio)
             let decision = SetupProofDecisionResolver.resolve(
-                source: .microphone,
+                source: .audio,
                 liveState: liveState,
                 controls: controls,
                 timeRemaining: { _ = appState.pauseManager.refreshTick; return appState.pauseManager.remainingTime }(),
@@ -150,9 +150,42 @@ struct SetupMicrophoneProofView: View {
                         .foregroundStyle(SetupChromeColor.faintInk(for: colorScheme))
                 }
 
+                if appState.config.isMicrophoneCaptureEnabled,
+                   appState.config.isSystemAudioCaptureEnabled,
+                   !appState.systemAudioGranted {
+                    Divider()
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(MacStrings.macos_uicopy_computersound())
+                            .font(.subheadline.weight(.semibold))
+                        Text(
+                            {
+                                switch appState.systemAudioAuthorizationCause {
+                                case .notDetermined:
+                                    return UICopy.SETTINGS_PERMISSIONS_SYSTEM_AUDIO_EXPLAINER
+                                case .unknown:
+                                    return UICopy.SETTINGS_SETUP_SHARED_COULD_NOT_CHECK
+                                case .denied, .authorized:
+                                    return UICopy.SETTINGS_PERMISSIONS_SYSTEM_AUDIO_DENIED
+                                }
+                            }()
+                        )
+                        .font(.caption)
+                        .foregroundStyle(SetupChromeColor.softInk(for: colorScheme))
+                        .fixedSize(horizontal: false, vertical: true)
+                        Button(
+                            appState.systemAudioAuthorizationCause == .notDetermined
+                                ? UICopy.SETTINGS_PERMISSIONS_ENABLE_SYSTEM_AUDIO
+                                : UICopy.SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS
+                        ) {
+                            appState.beginGuidedSystemAudioPermission()
+                        }
+                        .buttonStyle(SetupSecondaryButtonStyle())
+                    }
+                }
+
                 if !appState.config.isMicrophoneCaptureEnabled {
                     HStack(spacing: 8) {
-                        Button(UICopy.SETUP_TURN_ON_MICROPHONE) {
+                        Button(UICopy.SETUP_TURN_ON_AUDIO) {
                             model.turnOnMicrophone()
                         }
                         .buttonStyle(SetupPrimaryButtonStyle())

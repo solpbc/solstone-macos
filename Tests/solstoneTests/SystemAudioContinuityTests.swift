@@ -13,10 +13,14 @@ import Testing
 @MainActor
 struct SystemAudioContinuityTests {
     private var failure: Error { NSError(domain: "ContinuityTest", code: 1) }
-    private func manager(_ factory: FakeCaptureStreamFactory, _ observer: RestartObserverDouble,
+    private func manager(_ factory: FakeSystemAudioTapFactory, _ observer: RestartObserverDouble,
                          timeout: Double = 2) -> SystemAudioCaptureManager {
-        let manager = SystemAudioCaptureManager(streamFactory: factory.factory, operationTimeoutSeconds: timeout,
-            restartListenerFactory: observer.factory)
+        let manager = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: factory.factory,
+            operationTimeoutSeconds: timeout,
+            restartListenerFactory: observer.factory
+        )
         manager._restartParkHookForTesting = {}
         return manager
     }
@@ -36,14 +40,14 @@ struct SystemAudioContinuityTests {
     }
 
     @Test func resetIsPromptCoalescedAndReplayedUntilCurrentPCM() async throws {
-        let factory = FakeCaptureStreamFactory(), observer = RestartObserverDouble()
+        let factory = FakeSystemAudioTapFactory(), observer = RestartObserverDouble()
         let manager = manager(factory, observer), first = LockedCounter(), second = LockedCounter()
-        try await manager.start(filter: SCContentFilter())
+        try await manager.start()
         manager.setCallback(onError: { _ in first.increment() }) { _ in }
         let staleObserver = observer.callbacks[0]
         for _ in 0..<30 { staleObserver() }
         #expect(first.count == 1 && observer.callbacks.count == 2 && observer.invalidations == 1)
-        try await settled { factory.createdStreams.count == 2 && manager.isRunning }
+        try await settled { factory.createdTaps.count == 2 && manager.isRunning }
         manager.clearCallback()
         manager.setCallback(onError: { _ in second.increment() }) { _ in }
         #expect(second.count == 1)
@@ -62,12 +66,12 @@ struct SystemAudioContinuityTests {
         #expect(second.count == 2)
         await manager.stop(); staleObserver(); observer.callbacks.last?()
         await manager._performHealthCheckForTesting()
-        #expect(factory.createdStreams.count == 2)
+        #expect(factory.createdTaps.count == 2)
     }
 
     @Test func validAudioBurstCoalescesAcknowledgementWhileMainActorWorkIsPending() async throws {
-        let factory = FakeCaptureStreamFactory(), observer = RestartObserverDouble(), manager = manager(factory, observer)
-        try await manager.start(filter: SCContentFilter())
+        let factory = FakeSystemAudioTapFactory(), observer = RestartObserverDouble(), manager = manager(factory, observer)
+        try await manager.start()
         let gate = OneShotContinuationGate(), parked = LockedCounter()
         manager._ackParkHookForTesting = { parked.increment(); await gate.wait() }
         let output = try #require(manager._streamOutputForTesting), pcm = try makeSilentAudioSampleBuffer(seconds: 0.02)
@@ -84,30 +88,30 @@ struct SystemAudioContinuityTests {
     }
 
     @Test func queuedResetCannotRebuildAReplacementSession() async throws {
-        let factory = FakeCaptureStreamFactory(), observer = RestartObserverDouble(), manager = manager(factory, observer)
-        try await manager.start(filter: SCContentFilter())
+        let factory = FakeSystemAudioTapFactory(), observer = RestartObserverDouble(), manager = manager(factory, observer)
+        try await manager.start()
         let gate = OneShotContinuationGate(), parked = LockedCounter()
         manager._resetAdmissionParkHookForTesting = { parked.increment(); await gate.wait() }
         observer.callbacks.last?()
         try await withTimeout(seconds: 1) { await parked.waitUntilCount(1) }
         await manager.stop()
-        try await manager.start(filter: SCContentFilter())
-        #expect(manager.isRunning && factory.createdStreams.count == 2)
+        try await manager.start()
+        #expect(manager.isRunning && factory.createdTaps.count == 2)
         gate.release()
         try await settled { !manager._resetRecoveryScheduledForTesting }
-        #expect(manager.isRunning && factory.createdStreams.count == 2 && factory.createdStreams[1].stopCount.count == 0)
+        #expect(manager.isRunning && factory.createdTaps.count == 2 && factory.createdTaps[1].stopCount.count == 0)
         await manager.stop()
     }
 
     @Test func oldAcknowledgementCannotClearNewInterruption() async throws {
-        let factory = FakeCaptureStreamFactory(), observer = RestartObserverDouble()
+        let factory = FakeSystemAudioTapFactory(), observer = RestartObserverDouble()
         let manager = manager(factory, observer), gate = OneShotContinuationGate(), parked = LockedCounter()
-        try await manager.start(filter: SCContentFilter())
+        try await manager.start()
         manager._ackParkHookForTesting = { parked.increment(); await gate.wait() }
         manager._streamOutputForTesting?.deliverAudio(try makeSilentAudioSampleBuffer(seconds: 0.02))
         await parked.waitUntilCount(1)
         observer.callbacks.last?()
-        try await settled { factory.createdStreams.count == 2 && manager.isRunning }
+        try await settled { factory.createdTaps.count == 2 && manager.isRunning }
         gate.release(); await Task.yield()
         let replayed = LockedCounter()
         manager.setCallback(onError: { _ in replayed.increment() }) { _ in }
@@ -116,149 +120,147 @@ struct SystemAudioContinuityTests {
     }
 
     @Test func quietSuccessfulStartsCannotRenewRecoveryBudgetOrClaimLoss() async throws {
-        let factory = FakeCaptureStreamFactory(), observer = RestartObserverDouble()
+        let factory = FakeSystemAudioTapFactory(), observer = RestartObserverDouble()
         let manager = manager(factory, observer), errors = LockedCounter()
-        try await manager.start(filter: SCContentFilter())
+        try await manager.start()
         manager.setCallback(onError: { _ in errors.increment() }) { _ in }
         for _ in 0..<20 { await manager._performHealthCheckForTesting() }
-        #expect(factory.createdStreams.count == 4 && errors.count == 0)
+        #expect(factory.createdTaps.count == 4 && errors.count == 0)
         // A real external reset admits a fresh bounded recovery batch.
         observer.callbacks.last?()
-        try await settled { factory.createdStreams.count == 5 && manager.isRunning }
+        try await settled { factory.createdTaps.count == 5 && manager.isRunning }
         #expect(errors.count == 1)
         await manager.stop()
     }
 
     @Test func livenessRebuildsAnUnresolvedInterruptionOnBackoffWithoutOwnerAction() async throws {
-        let factory = FakeCaptureStreamFactory([FakeCaptureStream()] + (0..<6).map { _ in FakeCaptureStream(startError: failure) })
+        let factory = FakeSystemAudioTapFactory([FakeSystemAudioTap()] + (0..<6).map { _ in FakeSystemAudioTap(startError: failure) })
         let observer = RestartObserverDouble(), manager = manager(factory, observer), errors = LockedCounter()
         var now: TimeInterval = 1000
         let recovery = recovery { now }
-        try await manager.start(filter: SCContentFilter())
+        try await manager.start()
         manager.setCallback(onError: { _ in errors.increment() }) { _ in }
         observer.callbacks.last?()
-        // Stream construction precedes its asynchronous start failure and error
-        // callback. Wait for recovery to finish before testing the spent budget.
-        try await settled { factory.createdStreams.count == 4 && manager.needsRearm }
+        try await settled { factory.createdTaps.count == 4 && manager.needsRearm }
         // Health ticks and segment starts never renew an exhausted budget.
-        for _ in 0..<10 { await manager._performHealthCheckForTesting(); try await manager.start(filter: SCContentFilter()) }
-        #expect(factory.createdStreams.count == 4 && errors.count == 4)
+        for _ in 0..<10 { await manager._performHealthCheckForTesting(); try await manager.start() }
+        #expect(factory.createdTaps.count == 4 && errors.count == 4)
         // Liveness admits one more bounded batch, then waits out its backoff.
         rearmIfDue(manager, recovery)
-        try await settled { factory.createdStreams.count == 7 && manager.needsRearm }
+        try await settled { factory.createdTaps.count == 7 && manager.needsRearm }
         now += 59; rearmIfDue(manager, recovery); try await Task.sleep(for: .milliseconds(20))
-        #expect(factory.createdStreams.count == 7 && errors.count == 7)
+        #expect(factory.createdTaps.count == 7 && errors.count == 7)
         let next = LockedCounter(); manager.clearCallback(); manager.setCallback(onError: { _ in next.increment() }) { _ in }
         #expect(next.count == 1)
         now += 1; rearmIfDue(manager, recovery)
-        try await settled { factory.createdStreams.count == 8 && manager.isRunning }
+        try await settled { factory.createdTaps.count == 8 && manager.isRunning }
         await manager.stop()
     }
 
     @Test func captureLivenessRearmsSystemAudioOnTheRecoveryBackoff() async throws {
-        let factory = FakeCaptureStreamFactory([FakeCaptureStream()] + (0..<9).map { _ in FakeCaptureStream(startError: failure) })
+        let factory = FakeSystemAudioTapFactory([FakeSystemAudioTap()] + (0..<9).map { _ in FakeSystemAudioTap(startError: failure) })
         let observer = RestartObserverDouble(), system = manager(factory, observer)
         let root = try makeTempDirectory("system-rearm-backoff"); defer { try? FileManager.default.removeItem(at: root) }
         let capture = CaptureManager(storageManager: StorageManager(baseDirectory: root), finalizer: FakeFinalizer(),
-            microphoneDevices: { [] }, streamFactory: factory.factory,
+            microphoneDevices: { [] },
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler, systemAudioCaptureManager: system)
         var now: TimeInterval = 1000
         capture.useAudioRecoveryForTesting(recovery { now })
-        capture.seedRecordingForTesting(currentSegment: SegmentWriter(outputDirectory: root, timePrefix: "120000"), sources: .screen)
-        try await system.start(filter: SCContentFilter())
+        capture.seedRecordingForTesting(currentSegment: SegmentWriter(outputDirectory: root, timePrefix: "120000"), sources: .systemAudio)
+        try await system.start()
         observer.callbacks.last?()
-        try await settled { factory.createdStreams.count == 4 && system.needsRearm }
+        try await settled { factory.createdTaps.count == 4 && system.needsRearm }
         // The first rebuild is immediate, then each waits out its backoff.
         capture.handleLivenessTick()
-        try await settled { factory.createdStreams.count == 7 && system.needsRearm }
+        try await settled { factory.createdTaps.count == 7 && system.needsRearm }
         now += 59; capture.handleLivenessTick(); try await Task.sleep(for: .milliseconds(20))
-        #expect(factory.createdStreams.count == 7)
+        #expect(factory.createdTaps.count == 7)
         #expect(capture.currentAudioHealthNote?.text.contains(UICopy.AUDIO_SOURCE_SYSTEM) == true)
-        #expect(capture.currentAudioHealthNote?.sources == .screen)
+        #expect(capture.currentAudioHealthNote?.sources == .systemAudio)
         now += 1; capture.handleLivenessTick()
-        try await settled { factory.createdStreams.count == 10 && system.needsRearm }
+        try await settled { factory.createdTaps.count == 10 && system.needsRearm }
         now += 119; capture.handleLivenessTick(); try await Task.sleep(for: .milliseconds(20))
-        #expect(factory.createdStreams.count == 10)
+        #expect(factory.createdTaps.count == 10)
         await system.stop()
     }
 
     @Test func quietSegmentStartsDoNotRebuildWithoutAnInterruption() async throws {
-        let factory = FakeCaptureStreamFactory(), observer = RestartObserverDouble()
+        let factory = FakeSystemAudioTapFactory(), observer = RestartObserverDouble()
         let manager = manager(factory, observer), errors = LockedCounter()
-        try await manager.start(filter: SCContentFilter())
+        try await manager.start()
         manager.setCallback(onError: { _ in errors.increment() }) { _ in }
         for _ in 0..<20 { await manager._performHealthCheckForTesting() }
-        #expect(factory.createdStreams.count == 4 && manager.isRunning)
-        for _ in 0..<5 { try await manager.start(filter: SCContentFilter()) }
-        #expect(factory.createdStreams.count == 4 && errors.count == 0)
+        #expect(factory.createdTaps.count == 4 && manager.isRunning)
+        for _ in 0..<5 { try await manager.start() }
+        #expect(factory.createdTaps.count == 4 && errors.count == 0)
         await manager.stop()
     }
 
     @Test func committedStreamAfterAnInterruptionIsNotRebuiltBySegmentStarts() async throws {
-        let factory = FakeCaptureStreamFactory(), observer = RestartObserverDouble()
+        let factory = FakeSystemAudioTapFactory(), observer = RestartObserverDouble()
         let manager = manager(factory, observer), errors = LockedCounter()
-        try await manager.start(filter: SCContentFilter())
+        try await manager.start()
         manager.setCallback(onError: { _ in errors.increment() }) { _ in }
         observer.callbacks.last?()
-        try await settled { factory.createdStreams.count == 2 && manager.isRunning }
+        try await settled { factory.createdTaps.count == 2 && manager.isRunning }
         for _ in 0..<20 { await manager._performHealthCheckForTesting() }
-        #expect(factory.createdStreams.count == 4 && manager.isRunning)
-        for _ in 0..<5 { try await manager.start(filter: SCContentFilter()) }
+        #expect(factory.createdTaps.count == 4 && manager.isRunning)
+        for _ in 0..<5 { try await manager.start() }
         try await Task.sleep(for: .milliseconds(50))
-        #expect(factory.createdStreams.count == 4 && manager.isRunning && errors.count == 1)
+        #expect(factory.createdTaps.count == 4 && manager.isRunning && errors.count == 1)
         // Only liveness, on its backoff, rebuilds a started stream that never delivered.
         rearmIfDue(manager, recovery { 0 })
-        try await settled { factory.createdStreams.count == 5 }
+        try await settled { factory.createdTaps.count == 5 }
         await manager.stop()
     }
 
-    @Test(arguments: [SCStreamError.Code.userDeclined.rawValue, SCStreamError.Code.userStopped.rawValue])
-    func terminalStopSuppressesResetAndHealthBeforeCoordinatorStops(code: Int) async throws {
-        let factory = FakeCaptureStreamFactory(), observer = RestartObserverDouble(), manager = manager(factory, observer)
-        let terminals = LockedCounter()
-        manager.onTerminalStop = { terminals.increment() }
-        try await manager.start(filter: SCContentFilter())
-        await manager._handleStreamErrorForTesting(NSError(domain: SCStreamErrorDomain, code: code))
+    @Test func permissionDeniedSuppressesResetAndHealthAndNotifiesRevocation() async throws {
+        let factory = FakeSystemAudioTapFactory(), observer = RestartObserverDouble(), manager = manager(factory, observer)
+        let revocations = LockedCounter()
+        manager.onPermissionRevoked = { revocations.increment() }
+        try await manager.start()
+        await manager._handleStreamErrorForTesting(CoreAudioTapError.permissionDenied)
         for callback in observer.callbacks { callback() }
         for _ in 0..<5 { await manager._performHealthCheckForTesting() }
-        #expect(factory.createdStreams.count == 1 && !manager.isRunning)
-        #expect(terminals.count == (code == SCStreamError.Code.userStopped.rawValue ? 1 : 0))
+        #expect(factory.createdTaps.count == 1 && !manager.isRunning)
+        #expect(revocations.count == 1)
         await manager.stop()
     }
 
     @Test func failedListenerRegistrationRetainsUsableTransportAndFallback() async throws {
-        let factory = FakeCaptureStreamFactory(), observer = RestartObserverDouble(failRegistrations: [0])
+        let factory = FakeSystemAudioTapFactory(), observer = RestartObserverDouble(failRegistrations: [0])
         let manager = manager(factory, observer), errors = LockedCounter(), audio = LockedCounter()
         manager.setCallback(onError: { _ in errors.increment() }) { _ in audio.increment() }
-        try await manager.start(filter: SCContentFilter())
+        try await manager.start()
         #expect(manager.isRunning && errors.count == 1)
         manager._streamOutputForTesting?.deliverAudio(try makeSilentAudioSampleBuffer(seconds: 0.02))
         #expect(audio.count == 1)
         for _ in 0..<3 { await manager._performHealthCheckForTesting() }
-        #expect(factory.createdStreams.count == 2)
+        #expect(factory.createdTaps.count == 2)
         await manager.stop()
     }
 
     @Test func unknownCleanupBlocksReplacementUntilPositiveCleanup() async throws {
-        let old = FakeCaptureStream(stopError: failure), factory = FakeCaptureStreamFactory([old, FakeCaptureStream()])
+        let old = FakeSystemAudioTap(stopError: failure), factory = FakeSystemAudioTapFactory([old, FakeSystemAudioTap()])
         let observer = RestartObserverDouble(), manager = manager(factory, observer)
-        try await manager.start(filter: SCContentFilter())
+        try await manager.start()
         observer.callbacks.last?()
         try await settled { old.stopCount.count == 1 }
         for _ in 0..<3 { await manager._performHealthCheckForTesting() }
-        #expect(factory.createdStreams.count == 1 && !manager.isRunning)
+        #expect(factory.createdTaps.count == 1 && !manager.isRunning)
         old.stopError = nil
         observer.callbacks.last?()
-        try await settled { factory.createdStreams.count == 2 && manager.isRunning }
+        try await settled { factory.createdTaps.count == 2 && manager.isRunning }
         #expect(old.stopCount.count >= 2)
         await manager.stop()
     }
 
     @Test func resetDuringFailedCleanupAdmitsRemainingAttemptPromptly() async throws {
-        let gate = OneShotContinuationGate(), old = FakeCaptureStream(stopGates: [gate], stopError: failure)
-        let factory = FakeCaptureStreamFactory([old, FakeCaptureStream()]), observer = RestartObserverDouble()
+        let gate = OneShotContinuationGate(), old = FakeSystemAudioTap(stopGates: [gate], stopError: failure)
+        let factory = FakeSystemAudioTapFactory([old, FakeSystemAudioTap()]), observer = RestartObserverDouble()
         let manager = manager(factory, observer), cleanupFailures = LockedCounter()
-        try await manager.start(filter: SCContentFilter())
+        try await manager.start()
         manager.setCallback(onError: { error in
             if (error as NSError).domain == "ContinuityTest" { cleanupFailures.increment(); old.stopError = nil }
         }) { _ in }
@@ -266,90 +268,91 @@ struct SystemAudioContinuityTests {
         try await withTimeout(seconds: 1) { await old.stopCount.waitUntilCount(1) }
         observer.callbacks.last?() // another real reset while the old cleanup is pending
         gate.release()
-        try await settled { manager.isRunning && factory.createdStreams.count == 2 }
+        try await settled { manager.isRunning && factory.createdTaps.count == 2 }
         #expect(cleanupFailures.count == 1 && old.stopCount.count == 2)
         await Task.yield()
-        #expect(factory.createdStreams.count == 2) // coalesced reset did not cause another healthy rebuild
+        #expect(factory.createdTaps.count == 2) // coalesced reset did not cause another healthy rebuild
         await manager.stop()
     }
 
     @Test func hungOldStartCannotOverlapNewSessionAndLateStartCannotCommit() async throws {
-        let gate = OneShotContinuationGate(), old = FakeCaptureStream(startGates: [gate])
-        let factory = FakeCaptureStreamFactory([old, FakeCaptureStream()]), observer = RestartObserverDouble()
+        let gate = OneShotContinuationGate(), old = FakeSystemAudioTap(startGates: [gate])
+        let factory = FakeSystemAudioTapFactory([old, FakeSystemAudioTap()]), observer = RestartObserverDouble()
         let manager = manager(factory, observer, timeout: 0.02)
-        do { try await manager.start(filter: SCContentFilter()); Issue.record("Expected timeout") } catch is TimeoutError {}
+        do { try await manager.start(); Issue.record("Expected timeout") } catch is TimeoutError {}
         await manager.stop()
-        do { try await manager.start(filter: SCContentFilter()); Issue.record("Must retain pending native ownership") } catch {}
-        #expect(factory.createdStreams.count == 1 && !manager.isRunning)
+        do { try await manager.start(); Issue.record("Must retain pending native ownership") } catch {}
+        #expect(factory.createdTaps.count == 1 && !manager.isRunning)
         gate.release()
         try await settled { old.stopCount.count >= 3 }
         await manager.stop()
-        try await manager.start(filter: SCContentFilter())
-        #expect(factory.createdStreams.count == 2 && manager.isRunning)
+        try await manager.start()
+        #expect(factory.createdTaps.count == 2 && manager.isRunning)
         await manager.stop()
     }
 
     @Test(arguments: [false, true])
     func staleInitialFailureCannotFaultOrEndNewSession(permission: Bool) async throws {
         let stopGate = OneShotContinuationGate()
-        let error = permission ? NSError(domain: SCStreamErrorDomain, code: SCStreamError.Code.userDeclined.rawValue) : failure as NSError
-        let old = FakeCaptureStream(stopGates: [stopGate], startError: error)
-        let factory = FakeCaptureStreamFactory([old, FakeCaptureStream()]), observer = RestartObserverDouble()
+        let error: Error = permission ? CoreAudioTapError.permissionDenied : failure
+        let old = FakeSystemAudioTap(stopGates: [stopGate], startError: error)
+        let factory = FakeSystemAudioTapFactory([old, FakeSystemAudioTap()]), observer = RestartObserverDouble()
         let manager = manager(factory, observer, timeout: 0.03)
-        let original = Task { try? await manager.start(filter: SCContentFilter()) }
+        let original = Task { try? await manager.start() }
         try await withTimeout(seconds: 1) { await old.stopCount.waitUntilCount(1) }
         await manager.stop()
         let generation = manager._streamGenerationForTesting
-        let next = Task { try await manager.start(filter: SCContentFilter()) }
+        let next = Task { try await manager.start() }
         try await settled { manager._streamGenerationForTesting > generation }
         stopGate.release(); await original.value; try await next.value
         let errors = LockedCounter(); manager.setCallback(onError: { _ in errors.increment() }) { _ in }
-        #expect(manager.isRunning && factory.createdStreams.count == 2 && errors.count == 0)
+        #expect(manager.isRunning && factory.createdTaps.count == 2 && errors.count == 0)
         await manager.stop()
     }
 
     @Test func staleInitialSuccessCannotRecoverOverNewSession() async throws {
         let startGate = OneShotContinuationGate(), firstStop = OneShotContinuationGate(), lateStop = OneShotContinuationGate()
         firstStop.release()
-        let old = FakeCaptureStream(startGates: [startGate], stopGates: [firstStop, lateStop])
-        let factory = FakeCaptureStreamFactory([old, FakeCaptureStream()]), observer = RestartObserverDouble()
+        let old = FakeSystemAudioTap(startGates: [startGate], stopGates: [firstStop, lateStop])
+        let factory = FakeSystemAudioTapFactory([old, FakeSystemAudioTap()]), observer = RestartObserverDouble()
         let manager = manager(factory, observer, timeout: 1)
-        let original = Task { try? await manager.start(filter: SCContentFilter()) }
+        let original = Task { try? await manager.start() }
         try await withTimeout(seconds: 1) { await old.startCount.waitUntilCount(1) }
         await manager.stop(); startGate.release()
         try await withTimeout(seconds: 1) { await old.stopCount.waitUntilCount(2) }
         let generation = manager._streamGenerationForTesting
-        let next = Task { try await manager.start(filter: SCContentFilter()) }
+        let next = Task { try await manager.start() }
         try await settled { manager._streamGenerationForTesting > generation }
         lateStop.release(); await original.value; try await next.value
-        #expect(manager.isRunning && factory.createdStreams.count == 2)
-        #expect(factory.createdStreams[1].stopCount.count == 0)
+        #expect(manager.isRunning && factory.createdTaps.count == 2)
+        #expect(factory.createdTaps[1].stopCount.count == 0)
         await manager.stop()
     }
 
-    @Test func latestFilterFailureAndCleanupRemainBounded() async throws {
-        let startGate = OneShotContinuationGate(), pending = FakeCaptureStream(startGates: [startGate], stopError: failure, updateError: failure)
-        let factory = FakeCaptureStreamFactory([FakeCaptureStream(), pending, FakeCaptureStream()])
+    @Test func latestExclusionsFailureAndCleanupRemainBounded() async throws {
+        let startGate = OneShotContinuationGate(), pending = FakeSystemAudioTap(startGates: [startGate], stopError: failure, updateError: failure)
+        let factory = FakeSystemAudioTapFactory([FakeSystemAudioTap(), pending, FakeSystemAudioTap()])
         let observer = RestartObserverDouble(), manager = manager(factory, observer)
-        try await manager.start(filter: SCContentFilter())
+        try await manager.start()
         let task = Task { await manager._restartStreamForTesting() }
         await pending.startCount.waitUntilCount(1)
-        let latest = SCContentFilter(); try await manager.start(filter: latest)
+        let latest = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.secret"], excludedAppNames: ["SecretApp"])
+        try await manager.start(exclusions: latest)
         startGate.release(); await task.value
-        #expect(pending.updatedFilters.last === latest && !manager.isRunning && factory.createdStreams.count == 2)
+        #expect(pending.updatedExclusions.last == latest && !manager.isRunning && factory.createdTaps.count == 2)
         await manager._performHealthCheckForTesting()
-        #expect(factory.createdStreams.count == 2)
+        #expect(factory.createdTaps.count == 2)
         pending.stopError = nil
         observer.callbacks.last?()
-        try await settled { factory.createdStreams.count == 3 && manager.isRunning }
-        #expect(factory.createdFilters.last === latest)
+        try await settled { factory.createdTaps.count == 3 && manager.isRunning }
+        #expect(factory.createdTaps.last?.startedExclusions.last == latest)
         await manager.stop()
     }
 
     @Test func interruptionSpanningRealSegmentBoundarySealsBothAffectedSources() async throws {
         let root = try makeTempDirectory("system-continuity-boundary")
         defer { try? FileManager.default.removeItem(at: root) }
-        let factory = FakeCaptureStreamFactory(), observer = RestartObserverDouble(), manager = manager(factory, observer)
+        let factory = FakeSystemAudioTapFactory(), observer = RestartObserverDouble(), manager = manager(factory, observer)
         let gate = OneShotContinuationGate(), parked = LockedCounter()
         manager._restartParkHookForTesting = { parked.increment(); await gate.wait() }
         let display = DisplayInfo(displayID: 42, width: 64, height: 64, bounds: CGRect(x: 0, y: 0, width: 64, height: 64))
@@ -358,11 +361,11 @@ struct SystemAudioContinuityTests {
                 screenshotCapturerFactory: { _, _, _, _, _, _, _, _ in FakeScreenshotCapturer() })
         }
         let first = writer("120000")
-        _ = try await first.start(sources: .screen, displayInfos: [display], audioFilter: SCContentFilter(), systemAudioCaptureManager: manager)
+        _ = try await first.start(sources: [.screen, .systemAudio], displayInfos: [display], systemAudioCaptureManager: manager)
         observer.callbacks.last?(); await parked.waitUntilCount(1)
         _ = await first.finishCapture()
         let second = writer("120100")
-        _ = try await second.start(sources: .screen, displayInfos: [display], audioFilter: SCContentFilter(), systemAudioCaptureManager: manager)
+        _ = try await second.start(sources: [.screen, .systemAudio], displayInfos: [display], systemAudioCaptureManager: manager)
         _ = await second.finishCapture()
         for prefix in ["120000", "120100"] {
             let data = try Data(contentsOf: root.appendingPathComponent("\(prefix)_meta.json"))

@@ -356,8 +356,8 @@ struct SetupModelTests {
         // Returning from System Settings must add screen to the already-running microphone.
         screenGranted = true
         await model.reconcileSourcePermissions()
-        #expect(starts == [.microphone, .all])
-        #expect(state.captureManager.activeSources == .all)
+        #expect(starts == [.microphone, [.screen, .microphone]])
+        #expect(state.captureManager.activeSources == [.screen, .microphone])
         await model.notNowScreen().value
         #expect(state.captureManager.activeSources == .microphone)
         await state.stopRecording()

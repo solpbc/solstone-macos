@@ -92,9 +92,11 @@ struct DesktopShellSnapshotTests {
             deck.paired = false
             deck.markConfirmed = false
             deck.microphoneOn = false
+            deck.systemAudioOn = false
             deck.screenOn = false
             deck.activityEnabled = false
             deck.microphoneAccess = .notAsked
+            deck.systemAudioAccess = .notAsked
             deck.screenAccess = .notAsked
             deck.terminalOn = false
             deck.browserState = .notPaired
@@ -122,7 +124,9 @@ struct DesktopShellSnapshotTests {
     }
 
     private func state(_ scene: Scene) -> AppState {
-        let state = AppState.forSnapshot()
+        let state = AppState.forSnapshot(
+            systemAudioPermissionProvider: .constant(cause: scene == .fresh ? .notDetermined : .authorized)
+        )
         state.initialPermissionCheckComplete = true
         state.capture.publishScreenRecordingPermission(scene == .attn ? .notGranted : .granted)
         state.microphoneAuthorizationCause = .authorized
@@ -810,6 +814,33 @@ struct DesktopShellSnapshotTests {
         let micCompactCoord = makeHUDCoordinator(major: 27, minor: 3)
         micCompactCoord.arm(for: .microphone, appState: nil)
 
+        // 5. Healthy Audio + Screen panes, Audio pane with computer sound denied, plus .systemAudio lower-list HUDs
+        let goodPaneApp = state(.good)
+        let sysAudioDeniedApp = AppState.forSnapshot(
+            config: AppConfig(isScreenCaptureEnabled: true, isMicrophoneCaptureEnabled: true, isSystemAudioCaptureEnabled: true),
+            systemAudioPermissionProvider: .constant(cause: .denied, prompted: true)
+        )
+        sysAudioDeniedApp.initialPermissionCheckComplete = true
+        sysAudioDeniedApp.microphoneAuthorizationCause = .authorized
+        var sysAudioDeniedDeck = Self.inputs(.good).0
+        sysAudioDeniedDeck.microphoneOn = true
+        sysAudioDeniedDeck.microphoneAccess = .granted
+        sysAudioDeniedDeck.systemAudioOn = true
+        sysAudioDeniedDeck.systemAudioAccess = .denied
+        sysAudioDeniedDeck.systemAudioEverGranted = false
+        sysAudioDeniedApp.snapshotDeckInputs = sysAudioDeniedDeck
+        sysAudioDeniedApp.snapshotJournalPillInputs = Self.inputs(.good).1
+
+        let sysAudioDrag26Coord = makeHUDCoordinator(major: 26, minor: 2)
+        sysAudioDrag26Coord.arm(for: .systemAudio, appState: nil)
+
+        let sysAudioPicker273Coord = makeHUDCoordinator(major: 27, minor: 3)
+        sysAudioPicker273Coord.arm(for: .systemAudio, appState: nil)
+
+        let sysAudioAllowedCoord = makeHUDCoordinator(major: 27, minor: 3)
+        sysAudioAllowedCoord.arm(for: .systemAudio, appState: nil)
+        sysAudioAllowedCoord.updateGrantState(.granted(requiresRestart: false))
+
         for dark in [false, true] {
             try render(
                 SettingsView(
@@ -869,6 +900,52 @@ struct DesktopShellSnapshotTests {
                 to: "perm-hud-mic-compact",
                 dark: dark,
                 minBytes: 4_000
+            )
+            try render(
+                SettingsView(
+                    appState: goodPaneApp, updateController: updateController(), selectedTab: .home,
+                    initialHomePane: .source(.audio), initialStorageUsedMB: 42
+                ),
+                size: CGSize(width: 1160, height: 900),
+                to: "perm-pane-audio-good",
+                dark: dark
+            )
+            try render(
+                SettingsView(
+                    appState: goodPaneApp, updateController: updateController(), selectedTab: .home,
+                    initialHomePane: .source(.screen), initialStorageUsedMB: 42
+                ),
+                size: CGSize(width: 1160, height: 900),
+                to: "perm-pane-screen-good",
+                dark: dark
+            )
+            try render(
+                SettingsView(
+                    appState: sysAudioDeniedApp, updateController: updateController(), selectedTab: .home,
+                    initialHomePane: .source(.audio), initialStorageUsedMB: 42
+                ),
+                size: CGSize(width: 1160, height: 900),
+                to: "perm-pane-audio-sysaudio-denied",
+                dark: dark
+            )
+            try render(
+                PermissionCompanionHUDView(coordinator: sysAudioDrag26Coord).padding(12),
+                size: CGSize(width: 464, height: 170),
+                to: "perm-hud-sysaudio-drag-26",
+                dark: dark
+            )
+            try render(
+                PermissionCompanionHUDView(coordinator: sysAudioPicker273Coord).padding(12),
+                size: CGSize(width: 464, height: 162),
+                to: "perm-hud-sysaudio-picker-273",
+                dark: dark
+            )
+            try render(
+                PermissionCompanionHUDView(coordinator: sysAudioAllowedCoord).padding(12),
+                size: CGSize(width: 464, height: 132),
+                to: "perm-hud-sysaudio-allowed",
+                dark: dark,
+                minBytes: 6_000
             )
         }
     }

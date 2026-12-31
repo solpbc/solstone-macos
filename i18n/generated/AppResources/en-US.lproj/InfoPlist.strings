@@ -8,6 +8,8 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>the solstone app reads your notes from Apple Notes on this mac when you import them, and all of it goes into your journal.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>the solstone app takes in what you share with it, and all of it goes into your journal.</string>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>the solstone app takes in screenshots on Desktop when you turn screenshots on, or notes and files from folders you choose, or checks Desktop for exports when you ask, and only what you choose goes into your journal.</string>
 	<key>NSDocumentsFolderUsageDescription</key>

@@ -31,6 +31,12 @@ extension SettingsView {
                 if source == .audio, appState.config.isMicrophoneCaptureEnabled, !appState.microphoneGranted {
                     microphonePermissionCard
                 }
+                if source == .audio,
+                   appState.config.isMicrophoneCaptureEnabled,
+                   appState.config.isSystemAudioCaptureEnabled,
+                   !appState.systemAudioGranted {
+                    systemAudioPermissionCard
+                }
                 if source == .screen, appState.config.isScreenCaptureEnabled, !appState.screenRecordingGranted {
                     screenRecordingPermissionCard
                 }
@@ -122,7 +128,9 @@ extension SettingsView {
     private func permissionCardShownBelow(_ source: DeckSource) -> Bool {
         switch source {
         case .audio:
-            return appState.config.isMicrophoneCaptureEnabled && !appState.microphoneGranted
+            return appState.config.isMicrophoneCaptureEnabled
+                && (!appState.microphoneGranted
+                    || (appState.config.isSystemAudioCaptureEnabled && !appState.systemAudioGranted))
         case .screen:
             return appState.config.isScreenCaptureEnabled && !appState.screenRecordingGranted
         default:
@@ -134,6 +142,7 @@ extension SettingsView {
     private func pageReason(_ tile: DeckTile) -> some View {
         let suppressedByPermissionCard = permissionCardShownBelow(tile.source)
             && (tile.action == .openMicrophoneSettings || tile.action == .askMicrophone
+                || tile.action == .openSystemAudioSettings || tile.action == .askSystemAudio
                 || tile.action == .openScreenRecordingSettings || tile.action == .askScreenRecording
                 || tile.action == .restartApp
                 || (tile.source == .audio && appState.microphoneAuthorizationCause == .restricted))
@@ -227,20 +236,21 @@ extension SettingsView {
         switch source {
         case .audio:
             VStack(alignment: .leading, spacing: 14) {
-                audioHealthNoteView(for: .microphone)
+                audioHealthNoteView(for: .audio)
+                pageSection(MacStrings.macos_desktopsource_goesalongwithit())
+                computerSoundGroup
                 pageSection(MacStrings.macos_desktopsource_microphones())
                 microphoneTab
             }
             .overlay(alignment: .topLeading) {
                 AXStateCompanion(
                     id: AXID.Settings.Permissions.microphoneLiveState,
-                    value: appState.permissionSourceLiveState(for: .microphone).axState.axToken
+                    value: appState.permissionSourceLiveState(for: .audio).axState.axToken
                 )
             }
         case .screen:
             screenRecordingGrantWatcher(
                 VStack(alignment: .leading, spacing: 14) {
-                    audioHealthNoteView(for: .screen)
                     ForEach(appState.siteIntakeNotes, id: \.self) { note in
                         switch note {
                         case .safariKeptOut: Text(appState.siteKeptOutAccessibilityLabel).font(.caption).foregroundStyle(.secondary)
@@ -249,7 +259,6 @@ extension SettingsView {
                     }
                     pageSection(MacStrings.macos_desktopsource_goesalongwithit())
                     activityControls
-                    audioProcessingGroup
                     pageSection(MacStrings.macos_desktopsource_leftout())
                     excludedAppsGroup
                     titlePatternsGroup
@@ -303,12 +312,12 @@ extension SettingsView {
         }
     }
 
-    /// The audio health note, on the page of each source it names: a microphone on audio,
-    /// computer sound on screen, both on both.
+    /// The audio health note, on the page of each source it names (microphones and computer sound
+    /// both live under audio).
     @ViewBuilder
     private func audioHealthNoteView(for source: CaptureSources) -> some View {
         if appState.isRecording, !appState.isPaused, let note = appState.capture.audioHealthNote,
-           note.sources.contains(source) {
+           note.sources.intersects(source) {
             Text(note.text)
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -335,7 +344,10 @@ extension SettingsView {
         case .audio:
             appState.markSettingsTabVisited(.microphones)
             appState.markSettingsTabVisited(.permissions)
-            appState.refreshMicrophoneAuthorization()
+            if !appState.isSnapshot {
+                appState.refreshMicrophoneAuthorization()
+                _ = appState.refreshSystemAudioAuthorization()
+            }
             appState.syncMicrophonePriorityList()
             refreshMicrophoneEmptyState()
         case .screen:

@@ -146,7 +146,10 @@ struct LiveMicrophoneSelectionTests {
         capture.updateSelection([a])
         let audio = FakeAudioManager(behavior: .throwOnMicrophoneStart)
         let screen = ConsentScreenshot(opened: opened, entered: entered)
-        let system = SystemAudioCaptureManager(streamFactory: { _, _, _ in FakeCaptureStream() })
+        let system = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: { _, _ in FakeSystemAudioTap() }
+        )
         let writer = SegmentWriter(outputDirectory: root, timePrefix: "120000",
             screenshotCapturerFactory: { _, _, _, _, _, _, _, _ in screen }, audioManagerFactory: { _, _, _, _ in audio })
         let warnings = LockedCounter()
@@ -154,12 +157,12 @@ struct LiveMicrophoneSelectionTests {
         let operation = Task { @MainActor in
             try await writer.start(sources: .all,
                 displayInfos: [DisplayInfo(displayID: 1, width: 10, height: 10, bounds: .zero)],
-                audioFilter: SCContentFilter(), mics: [a], micCaptureManager: capture, systemAudioCaptureManager: system)
+                mics: [a], micCaptureManager: capture, systemAudioCaptureManager: system)
         }
         try await withTimeout(seconds: 5) { await entered.wait() }
         if revoked { capture.updateSelection([]) }
         opened.release()
-        #expect(try await operation.value == .screen)
+        #expect(try await operation.value == [.screen, .systemAudio])
         if !revoked { try await withTimeout(seconds: 5) { await warnings.waitUntilCount(1) } }
         _ = await writer.finishCapture()
         await Task.yield()
@@ -279,7 +282,7 @@ private final class ConsentSegment: CaptureSegmentWriting {
         outputDirectory = directory; self.gate = gate; self.entered = entered
     }
     func start(sources: CaptureSources, displayInfos: [DisplayInfo], filters: [CGDirectDisplayID: SCContentFilter],
-               audioFilter: SCContentFilter?, mics: [AudioInputDevice], micCaptureManager: MicrophoneCaptureManager?,
+               mics: [AudioInputDevice], micCaptureManager: MicrophoneCaptureManager?,
                systemAudioCaptureManager: SystemAudioCaptureManager?) async throws -> CaptureSources {
         entered?.signal(); await gate?.wait()
         var active = sources.intersection(.screen)

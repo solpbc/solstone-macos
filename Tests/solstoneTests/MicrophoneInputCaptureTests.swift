@@ -1292,7 +1292,8 @@ struct MicrophoneInputCaptureTests {
         defer { native.stopAll() }
         let manager = CaptureManager(storageManager: StorageManager(baseDirectory: root), finalizer: FakeFinalizer(),
             microphoneDevices: { [interface, sibling] }, layoutReader: { $0 == 10 ? layout : testOneChannelLayout },
-            inputDevicesQuery: { [interface, sibling] }, streamFactory: defaultCaptureStreamFactory,
+            inputDevicesQuery: { [interface, sibling] },
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler,
             microphoneCaptureManager: native, pauseForProtectedVideo: false)
         let saved = hasSavedChoice ? MicrophoneChoice(ordinal: 6, fingerprint: ten.fingerprint) : nil

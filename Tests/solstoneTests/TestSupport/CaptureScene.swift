@@ -64,7 +64,8 @@ final class CaptureScene {
     init(
         _ name: String,
         plans: [Int: Plan] = [:],
-        streams: CaptureStreamFactory? = nil,
+        sources: CaptureSources? = nil,
+        taps: SystemAudioCaptureManager.TapFactory? = nil,
         displays: (@MainActor () async throws -> SCShareableContent)? = nil
     ) throws {
         let root = try makeTempDirectory(name)
@@ -82,17 +83,20 @@ final class CaptureScene {
             microphoneDevices: { [] },
             shareableContentProvider: displays ?? { throw CaptureManager.CaptureError.noDisplaysAvailable },
             windowList: { [] },
-            streamFactory: streams ?? { _, _, _ in FakeCaptureStream() },
+            systemAudioPermissionProvider: .constant(cause: .authorized),
+            systemAudioTapFactory: taps ?? { _, _ in FakeSystemAudioTap() },
             recoveryScheduler: { [retries] delay, fire in retries.schedule(delay: delay, fire: fire) },
             isScreenLocked: { [screenLocked] in screenLocked.current ?? false },
             unlockResumeDelay: { [unlockGate] in await unlockGate.current?.wait() }
         )
+        let usesSystemAudio = plans.values.contains { $0.startsSystemAudio }
+        let sceneSources: CaptureSources = sources ?? (usesSystemAudio ? [.screen, .systemAudio] : [.screen])
         coordinator = CaptureCoordinator(
             captureManager: manager,
             pauseManager: pauses,
             audioDeviceMonitor: AudioDeviceMonitor(startListening: false),
             isTerminating: { false },
-            configProvider: { (sources: [.screen], disabled: [], enabled: []) },
+            configProvider: { (sources: sceneSources, disabled: [], enabled: []) },
             bannerSink: { _ in },
             screenPermissionProvider: ScreenRecordingPermissionProvider(
                 hasPrompted: { true },
@@ -100,9 +104,11 @@ final class CaptureScene {
                 checkScreenRecording: { true },
                 resetPromptedFlag: {}
             ),
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             permissionPollScheduler: polls.scheduler
         )
         coordinator.publishScreenRecordingPermission(.granted)
+        _ = coordinator.refreshSystemAudioAuthorization(notifyChange: false)
         coordinator.activate()
     }
 

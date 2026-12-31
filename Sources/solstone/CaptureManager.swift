@@ -16,7 +16,6 @@ public protocol CaptureSegmentWriting: AnyObject, Sendable {
         sources: CaptureSources,
         displayInfos: [DisplayInfo],
         filters: [CGDirectDisplayID: SCContentFilter],
-        audioFilter: SCContentFilter?,
         mics: [AudioInputDevice],
         micCaptureManager: MicrophoneCaptureManager?,
         systemAudioCaptureManager: SystemAudioCaptureManager?
@@ -33,6 +32,8 @@ public protocol CaptureSegmentWriting: AnyObject, Sendable {
     func cutAudio()
     func closeIntake()
     var isIntakeClosed: Bool { get }
+    var systemAudioPermissionDenied: Bool { get }
+    var hasSystemAudioCallbackAttached: Bool { get }
     func handOffAudio(to handoff: AudioRotationHandoff)
     func continueAudio(from handoff: AudioRotationHandoff)
     var onTerminalStop: (@MainActor () -> Void)? { get set }
@@ -50,6 +51,8 @@ public protocol CaptureSegmentWriting: AnyObject, Sendable {
 }
 
 public extension CaptureSegmentWriting {
+    var systemAudioPermissionDenied: Bool { false }
+    var hasSystemAudioCallbackAttached: Bool { false }
     var siteFrameGate: SiteFrameGate? {
         get { nil }
         set {}
@@ -204,7 +207,7 @@ public final class CaptureManager {
     private(set) internal var audioRecovery = AudioRecoveryManager()
     static let systemAudioSourceID = "system"
 
-    /// Persistent system audio capture manager - keeps SCStream alive across segment rotations
+    /// Persistent system audio capture manager - keeps Core Audio Process Tap alive across segment rotations
     private let systemAudioCaptureManager: SystemAudioCaptureManager
 
     /// Closure to check if music silencing is enabled
@@ -227,12 +230,12 @@ public final class CaptureManager {
         }
     }
     public var onScreenActiveSourcesChanged: (@MainActor (Bool) -> Void)?
-    private var sessionSources: CaptureSources = [] {
+    internal private(set) var sessionSources: CaptureSources = [] {
         didSet { updateSiteSamplerDemand() }
     }
     internal var sessionSourcesForTesting: CaptureSources { sessionSources }
     internal func setSessionSourcesForTesting(_ sources: CaptureSources) { sessionSources = sources }
-    internal var configuredSourcesIncludeScreen: (@MainActor () -> Bool)?
+    internal var configuredSources: (@MainActor () -> CaptureSources)?
     private let noteStore = ProtectedVideoNoteStore()
     private var clearSince: Date?
     private var resumeNotBefore: Date?
@@ -367,6 +370,10 @@ public final class CaptureManager {
 
     /// Called when an underlying stream encounters a terminal stop (e.g. macOS Stop Sharing)
     public var onTerminalStreamStop: (@MainActor () -> Void)?
+    /// Called on every liveness tick while recording so permission changes are noticed promptly.
+    public var onLivenessTick: (@MainActor () -> Void)?
+    /// Called when Core Audio reports `kTCCServiceAudioCapture` was denied or revoked mid-session.
+    public var onSystemAudioPermissionRevoked: (@MainActor () -> Void)?
     public var onAudioCaptureIssue: (@MainActor (String?) -> Void)?
     var onSegmentSetAside: (@MainActor (String) -> Void)?
     public private(set) var currentAudioCaptureIssue: String?
@@ -430,6 +437,7 @@ public final class CaptureManager {
     internal convenience init(
         storageManager: StorageManager,
         silenceMusic: @escaping @Sendable () -> Bool = { true },
+        excludedApps: [AppEntry] = [],
         excludedAppNames: [String] = [],
         excludePrivateBrowsing: Bool = true,
         excludedTitlePatterns: [String] = [],
@@ -455,7 +463,8 @@ public final class CaptureManager {
         ownPid: @escaping @MainActor () -> pid_t = { ProcessInfo.processInfo.processIdentifier },
         accessibilityTitles: any AccessibilityTitleReading = AccessibilityTitleReader(),
         workspaceNotificationCenter: NotificationCenter = NSWorkspace.shared.notificationCenter,
-        streamFactory: @escaping CaptureStreamFactory = defaultCaptureStreamFactory,
+        systemAudioPermissionProvider: SystemAudioPermissionProvider = .live,
+        systemAudioTapFactory: SystemAudioCaptureManager.TapFactory? = nil,
         recoveryScheduler: @escaping RecoveryScheduler = CaptureLifecycleManager.liveRecoveryScheduler,
         isScreenLocked: @escaping @MainActor () -> Bool = CaptureLifecycleManager.defaultIsScreenLocked,
         unlockResumeDelay: (@MainActor @Sendable () async throws -> Void)? = nil,
@@ -465,6 +474,7 @@ public final class CaptureManager {
         self.init(
             storageManager: storageManager,
             silenceMusic: silenceMusic,
+            excludedApps: excludedApps,
             excludedAppNames: excludedAppNames,
             excludePrivateBrowsing: excludePrivateBrowsing,
             excludedTitlePatterns: excludedTitlePatterns,
@@ -483,7 +493,8 @@ public final class CaptureManager {
             layoutReader: layoutReader,
             inputDevicesQuery: inputDevicesQuery,
             shareableContentProvider: shareableContentProvider,
-            streamFactory: streamFactory,
+            systemAudioPermissionProvider: systemAudioPermissionProvider,
+            systemAudioTapFactory: systemAudioTapFactory,
             recoveryScheduler: recoveryScheduler,
             isScreenLocked: isScreenLocked,
             pauseForProtectedVideo: pauseForProtectedVideo,
@@ -502,6 +513,7 @@ public final class CaptureManager {
     internal init(
         storageManager: StorageManager,
         silenceMusic: @escaping @Sendable () -> Bool = { true },
+        excludedApps: [AppEntry] = [],
         excludedAppNames: [String] = [],
         excludePrivateBrowsing: Bool = true,
         excludedTitlePatterns: [String] = [],
@@ -520,7 +532,8 @@ public final class CaptureManager {
         layoutReader: @escaping (AudioDeviceID) -> MicrophoneMonitor.MicrophoneLayoutResult = CaptureManager.defaultLayoutReader,
         inputDevicesQuery: @escaping @MainActor () -> [AudioInputDevice]? = { MicrophoneMonitor.queryInputDevices() },
         shareableContentProvider: @escaping @MainActor () async throws -> SCShareableContent = { try await SCShareableContent.current },
-        streamFactory: @escaping CaptureStreamFactory,
+        systemAudioPermissionProvider: SystemAudioPermissionProvider = .live,
+        systemAudioTapFactory: SystemAudioCaptureManager.TapFactory? = nil,
         recoveryScheduler: @escaping RecoveryScheduler,
         isScreenLocked: @escaping @MainActor () -> Bool = CaptureLifecycleManager.defaultIsScreenLocked,
         microphoneCaptureManager: MicrophoneCaptureManager? = nil,
@@ -562,7 +575,21 @@ public final class CaptureManager {
         self.inputDevicesQuery = inputDevicesQuery
         self.shareableContentProvider = shareableContentProvider
         self.micCaptureManager = microphoneCaptureManager ?? MicrophoneCaptureManager(gain: microphoneGain, verbose: verbose)
-        self.systemAudioCaptureManager = systemAudioCaptureManager ?? SystemAudioCaptureManager(streamFactory: streamFactory)
+        if let systemAudioCaptureManager {
+            self.systemAudioCaptureManager = systemAudioCaptureManager
+        } else if let systemAudioTapFactory {
+            self.systemAudioCaptureManager = SystemAudioCaptureManager(
+                verbose: verbose,
+                permissionProvider: systemAudioPermissionProvider,
+                tapFactory: systemAudioTapFactory
+            )
+        } else {
+            self.systemAudioCaptureManager = SystemAudioCaptureManager(
+                verbose: verbose,
+                permissionProvider: systemAudioPermissionProvider
+            )
+        }
+        self.systemAudioCaptureManager.seedExclusions(SystemAudioExclusionPolicy.from(excludedApps: excludedApps))
         self.pauseForProtectedVideo = pauseForProtectedVideo
         self.protectedVideoTitlePatterns = protectedVideoTitlePatterns
         self.protectedVideoTimerEnabled = protectedVideoTimerEnabled
@@ -623,8 +650,8 @@ public final class CaptureManager {
         lifecycleManager.protectedVideoOnScreen = { [weak self] in
             self?.lifecycleProtectedVideoOnScreen() ?? false
         }
-        self.systemAudioCaptureManager.onTerminalStop = { [weak self] in
-            self?.handleTerminalStreamStop()
+        self.systemAudioCaptureManager.onPermissionRevoked = { [weak self] in
+            self?.onSystemAudioPermissionRevoked?()
         }
         audioRecovery.onWake = { [weak self] in self?.reconcileAudioSources() }
         micCaptureManager.onRecoveryNeeded = { [weak self] uid in
@@ -886,6 +913,15 @@ public final class CaptureManager {
 
     internal func recentMicrophoneInputPeak() -> Float? {
         micCaptureManager.recentInputPeak()
+    }
+
+    /// Updates the excluded-app list applied natively to Core Audio Process Taps.
+    /// Synchronously records the desired policy so an immediate start sees it, and coalesces
+    /// any live fail-closed rebuild on a running tap. Private windows and website rules stay
+    /// screen-only and never call this.
+    public func updateSystemAudioExclusions(_ excludedApps: [AppEntry]) {
+        let policy = SystemAudioExclusionPolicy.from(excludedApps: excludedApps)
+        systemAudioCaptureManager.setDesiredExclusions(policy)
     }
 
     /// Update window exclusion settings (takes effect immediately)
@@ -1320,9 +1356,9 @@ public final class CaptureManager {
         guard state.isRecording || state.isPaused else { return }
 
         let hasProtectedVideoPauseReason = state.pausedReasons.contains(.protectedVideo)
-        let sessionIncludesScreen = protectedVideoIncludesScreen
+        let sessionIncludesProtectedMedia = protectedVideoApplies
 
-        if state.isRecording && (!pauseForProtectedVideo || !sessionIncludesScreen) {
+        if state.isRecording && (!pauseForProtectedVideo || !sessionIncludesProtectedMedia) {
             clearSince = nil
             return
         }
@@ -1351,7 +1387,7 @@ public final class CaptureManager {
             isRecording: state.isRecording,
             isPaused: state.isPaused,
             hasProtectedVideoPauseReason: hasProtectedVideoPauseReason,
-            sessionIncludesScreen: sessionIncludesScreen,
+            sessionIncludesScreen: sessionIncludesProtectedMedia,
             predicate: predicate,
             toggleEnabled: pauseForProtectedVideo,
             now: currentNow,
@@ -1460,7 +1496,7 @@ public final class CaptureManager {
     private var shouldMonitorProtectedVideo: Bool {
         guard protectedVideoTimerEnabled else { return false }
         if state.isRecording {
-            return pauseForProtectedVideo && protectedVideoIncludesScreen
+            return pauseForProtectedVideo && protectedVideoApplies
         }
         if state.isPaused {
             return state.pausedReasons.contains(.protectedVideo)
@@ -1589,7 +1625,7 @@ public final class CaptureManager {
         guard !lifecycleHoldIsOn else { throw CancellationError() }
         if sessionSources.contains(.screen) {
             guard allowsEmptyDisplayConfigurationForTesting || (!displays.isEmpty && !filtersByDisplayID.isEmpty)
-                || sessionSources.contains(.microphone) else {
+                || sessionSources.intersects(.audio) else {
                 throw CaptureError.notInitialized
             }
         }
@@ -1626,7 +1662,7 @@ public final class CaptureManager {
         #endif
         if sessionSources.contains(.screen) {
             guard allowsEmptyDisplayConfigurationForTesting || (!displays.isEmpty && !filtersByDisplayID.isEmpty)
-                || sessionSources.contains(.microphone) else {
+                || sessionSources.intersects(.audio) else {
                 throw CaptureError.notInitialized
             }
             if allowsEmptyDisplayConfigurationForTesting && displays.isEmpty && filtersByDisplayID.isEmpty {
@@ -1720,34 +1756,38 @@ public final class CaptureManager {
             }
             framedSinceFailure.removeAll()
             checkScreenFailureRecovery()
-        } else if !(configuredSourcesIncludeScreen?() ?? false) {
+        } else if !(configuredSources?().contains(.screen) ?? false) {
             clearScreenFailure()
-        }
-        let audioFilter = sessionSources.contains(.screen) ? displays.first.flatMap { filtersByDisplayID[$0.displayID] } : nil
-        if sessionSources.contains(.screen) && audioFilter == nil {
-            let displayID = displays.first.map { String($0.displayID) } ?? "nil"
-            let keyList = filtersByDisplayID.keys.sorted().map(String.init).joined(separator: ",")
-            Logger.capture.error("Missing audio SCContentFilter for display \(displayID, privacy: .public); available filter keys=[\(keyList, privacy: .public)]")
         }
         do {
             let startedSources = try await segment.start(
                 sources: sessionSources,
                 displayInfos: displayInfos,
                 filters: sessionSources.contains(.screen) ? screenFilters : [:],
-                audioFilter: audioFilter,
                 mics: sessionSources.contains(.microphone) ? mics : [],
                 micCaptureManager: sessionSources.contains(.microphone) ? micCaptureManager : nil,
-                systemAudioCaptureManager: sessionSources.contains(.screen) ? systemAudioCaptureManager : nil
+                systemAudioCaptureManager: sessionSources.contains(.systemAudio) ? systemAudioCaptureManager : nil
             )
             try Task.checkCancellation()
             guard generation == segmentStartGeneration else { throw CancellationError() }
-            // A microphone-only session begins even when no microphone is in yet: none
-            // selected waits for one, and a selected one that failed is retried by recovery.
-            // One closed by a hold may have none; whoever asked for it vetoes it.
-            guard !startedSources.isEmpty || sessionSources == .microphone || segment.isIntakeClosed else {
+            // An audio-only session with microphone enabled begins even when no microphone is in yet:
+            // none selected waits for one, and a selected one that failed is retried by recovery.
+            // A persistent system-audio-only session rotating while recovering or awaiting rearm
+            // also stays admitted without claiming active capture; a failed initial system-audio-only
+            // session never commits with zero started sources.
+            let allowsEmptyAudioStartup = (sessionSources.contains(.microphone) && sessionSources.isSubset(of: .audio))
+                || (sessionSources == [.systemAudio]
+                    && segment.hasSystemAudioCallbackAttached
+                    && (systemAudioCaptureManager.hasUnresolvedInterruption || systemAudioCaptureManager.isRecoveringTransport)
+                    && !systemAudioCaptureManager.hasPermissionDenial)
+            guard !startedSources.isEmpty || allowsEmptyAudioStartup || segment.isIntakeClosed else {
                 throw CaptureError.noSourcesAvailable
             }
-            self.activeSources = startedSources
+            let sysAudioDenied = segment.systemAudioPermissionDenied || systemAudioCaptureManager.hasPermissionDenial
+            if sysAudioDenied {
+                sessionSources.remove(.systemAudio)
+            }
+            self.activeSources = sysAudioDenied ? startedSources.subtracting([.systemAudio]) : startedSources
             if state.isRecording {
                 armProtectedVideoMonitoring()
             }
@@ -1850,21 +1890,36 @@ public final class CaptureManager {
                 segment.recordMicrophoneStall(deviceUID: uid)
             }
         }
-        if sessionSources.contains(.screen) {
+        if sessionSources.contains(.systemAudio) {
             if systemAudioCaptureManager.hasUnresolvedInterruption { audioRecovery.noteUnhealthy(Self.systemAudioSourceID) }
             else { audioRecovery.noteHealthy(Self.systemAudioSourceID) }
         }
         reconcileAudioSources()
+        onLivenessTick?()
     }
 
     /// Starts any selected source that isn't capturing and whose backoff allows it.
     internal func reconcileAudioSources() {
         guard state.isRecording else { return }
         if sessionSources.contains(.microphone) { reconcileMicrophoneSelection(restartFailed: true) }
-        if sessionSources.contains(.screen), systemAudioCaptureManager.needsRearm,
-           audioRecovery.canAttempt(Self.systemAudioSourceID) {
-            audioRecovery.noteAttempt(Self.systemAudioSourceID, kind: .system)
-            systemAudioCaptureManager.rearm()
+        if sessionSources.contains(.systemAudio) {
+            if systemAudioCaptureManager.needsRearm {
+                if audioRecovery.canAttempt(Self.systemAudioSourceID) {
+                    audioRecovery.noteAttempt(Self.systemAudioSourceID, kind: .system)
+                    systemAudioCaptureManager.rearm()
+                }
+            } else if systemAudioCaptureManager.isRunning,
+                      !systemAudioCaptureManager.hasUnresolvedInterruption,
+                      !systemAudioCaptureManager.isRecoveringTransport,
+                      currentSegment?.hasSystemAudioCallbackAttached == true {
+                let inserted = activeSources.insert(.systemAudio).inserted
+                if inserted {
+                    armProtectedVideoMonitoring()
+                    Task { @MainActor [weak self] in
+                        await self?.checkProtectedVideo()
+                    }
+                }
+            }
         }
         refreshAudioHealth()
     }
@@ -1874,7 +1929,7 @@ public final class CaptureManager {
     internal func refreshAudioHealth() {
         guard state.isRecording, let segment = currentSegment else { return }
         var recovering: [String] = []
-        if sessionSources.contains(.screen), systemAudioCaptureManager.hasUnresolvedInterruption { recovering.append(Self.systemAudioSourceID) }
+        if sessionSources.contains(.systemAudio), systemAudioCaptureManager.hasUnresolvedInterruption { recovering.append(Self.systemAudioSourceID) }
         var devicesByUID: [String: AudioInputDevice]?
         func lookupDevices() -> [String: AudioInputDevice] {
             if let devicesByUID { return devicesByUID }
@@ -1901,11 +1956,10 @@ public final class CaptureManager {
         let names = needsMicNames ? lookupDevices().mapValues(\.name) : [:]
         let name: (String) -> String = { $0 == Self.systemAudioSourceID ? UICopy.AUDIO_SOURCE_SYSTEM : (names[$0] ?? UICopy.AUDIO_SOURCE_MICROPHONE) }
         let message = UICopy.audioIssue(recovering: recovering.map(name), recovered: recovered.map(name))
-        // The note names `recovering` when any source is, otherwise `recovered`. Computer sound
-        // rides the screen stream on this mac, so a note naming it is about screen.
+        // The note names `recovering` when any source is, otherwise `recovered`.
         let named = recovering.isEmpty ? recovered : recovering
         var about: CaptureSources = []
-        if named.contains(Self.systemAudioSourceID) { about.insert(.screen) }
+        if named.contains(Self.systemAudioSourceID) { about.insert(.systemAudio) }
         if named.contains(where: { $0 != Self.systemAudioSourceID }) { about.insert(.microphone) }
         let note = message.map { AudioHealthNote(text: $0, sources: about) }
         if note != currentAudioHealthNote { currentAudioHealthNote = note }
@@ -2030,7 +2084,7 @@ public final class CaptureManager {
         } else if !sessionSources.isEmpty {
             resolvedSources = sessionSources
         } else {
-            resolvedSources = [.screen, .microphone]
+            resolvedSources = .all
         }
         lastErrorSources = resolvedSources
         lastOwnerErrorMessage = Self.sanitizedOwnerErrorMessage(for: error)
@@ -2043,7 +2097,12 @@ public final class CaptureManager {
     }
 
     private func transitionFailure(for error: Error) -> TransitionFailure {
-        TransitionFailure(message: error.localizedDescription, isPermissionError: isPermissionError(error))
+        let denied = permissionDeniedSources(for: error)
+        return TransitionFailure(
+            message: error.localizedDescription,
+            isPermissionError: !denied.isEmpty,
+            permissionDeniedSources: denied
+        )
     }
 
     /// Calculate seconds until the next 5-minute clock boundary
@@ -2126,8 +2185,18 @@ public final class CaptureManager {
         } catch CaptureError.noDisplaysAvailable {
             guard sessionSources.contains(.screen), !Task.isCancelled else { return }
             let error = CaptureError.noDisplaysAvailable
-            Logger.capture.error("No displays available after display change: \(error.localizedDescription, privacy: .public)")
-            await enterNoDisplayRecovery()
+            if sessionSources.intersects(.audio) {
+                Logger.capture.warning("No displays available after display change; continuing selected audio: \(error.localizedDescription, privacy: .public)")
+                isDisplayMembershipKnown = false
+                requestedDisplayIDs.removeAll()
+                displays.removeAll()
+                filtersByDisplayID.removeAll()
+                recordScreenFailure(.couldNotStart)
+                await enqueueTransition(.rotate(reason: .displayChange))
+            } else {
+                Logger.capture.error("No displays available after display change: \(error.localizedDescription, privacy: .public)")
+                await enterNoDisplayRecovery()
+            }
         } catch {
             guard sessionSources.contains(.screen), !Task.isCancelled else { return }
             Logger.capture.warning("Failed to get updated display list: \(error, privacy: .public)")
@@ -2278,8 +2347,8 @@ extension CaptureManager: CaptureLifecycleDelegate {
                     displays.removeAll()
                     filtersByDisplayID.removeAll()
                     recordScreenFailure(.couldNotStart)
-                    guard sources.contains(.microphone) else { throw error }
-                    Logger.capture.warning("Screen initialization failed; starting selected microphone: \(error, privacy: .public)")
+                    guard sources.intersects(.audio) else { throw error }
+                    Logger.capture.warning("Screen initialization failed; starting selected audio: \(error, privacy: .public)")
                 }
             }
 
@@ -2301,9 +2370,13 @@ extension CaptureManager: CaptureLifecycleDelegate {
             return startVeto
         }
 
-        // Keep requested sources across temporary loss. Active sources describe
-        // this segment; a later refresh or device change can try the request again.
-        sessionSources = activeSources.union(sources)
+        // Keep requested sources across temporary loss, except system audio when
+        // kTCCServiceAudioCapture was denied/revoked during startup (admission ended).
+        var committedSessionSources = activeSources.union(sources)
+        if currentSegment?.systemAudioPermissionDenied == true || systemAudioCaptureManager.hasPermissionDenial {
+            committedSessionSources.remove(.systemAudio)
+        }
+        sessionSources = committedSessionSources
 
         let oldState = state.label
         state = .recording
@@ -2343,7 +2416,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
 
     func lifecycleStopCapture(reason: StopReason) async {
         let shouldRecordUserStoppedFailure = reason == .userStopped
-            && (configuredSourcesIncludeScreen?() ?? sessionSources.contains(.screen))
+            && (configuredSources?().contains(.screen) ?? sessionSources.contains(.screen))
         disarmProtectedVideoMonitoring()
         dropProtectedVideoNotesIfNeeded()
         stopWindowExclusion()
@@ -2538,8 +2611,19 @@ extension CaptureManager: CaptureLifecycleDelegate {
         recoveryCoordinator.scheduleDetached(excludingActiveSegment: currentSegment?.outputDirectory.standardizedFileURL.path)
 
         if sessionSources.contains(.screen) && !allowsEmptyDisplayConfigurationForTesting {
-            try await withTimeout(seconds: 10) { @MainActor in
-                try await self.rebuildDisplaysAndFilters()
+            do {
+                try await withTimeout(seconds: 10) { @MainActor in
+                    try await self.rebuildDisplaysAndFilters()
+                }
+            } catch {
+                guard !(error is CancellationError), !lifecycleHoldIsOn else { throw error }
+                isDisplayMembershipKnown = false
+                requestedDisplayIDs.removeAll()
+                displays.removeAll()
+                filtersByDisplayID.removeAll()
+                recordScreenFailure(.couldNotStart)
+                guard sessionSources.intersects(.audio) else { throw error }
+                Logger.capture.warning("Screen resume failed; resuming selected audio: \(error, privacy: .public)")
             }
         }
 
@@ -2559,18 +2643,36 @@ extension CaptureManager: CaptureLifecycleDelegate {
         armProtectedVideoMonitoring()
     }
 
-    private var protectedVideoIncludesScreen: Bool {
-        state.isRecording ? activeSources.contains(.screen) : sessionSources.contains(.screen)
+    private var protectedVideoApplies: Bool {
+        if state.isRecording {
+            if activeSources.intersects([.screen, .systemAudio]) {
+                return true
+            }
+            // When computer sound failed transiently at start alongside microphone, its
+            // callback remains attached for recovery into this segment; keep protected-video
+            // monitoring armed so recovery cannot record through protected video before the
+            // next liveness tick.
+            return sessionSources.contains(.systemAudio) && (currentSegment?.hasSystemAudioCallbackAttached == true)
+        }
+        return sessionSources.intersects([.screen, .systemAudio])
+    }
+
+    func lifecycleProtectedVideoOnScreen(for requestedSources: CaptureSources?) -> Bool {
+        let applies: Bool
+        if let requestedSources {
+            applies = requestedSources.intersects([.screen, .systemAudio])
+        } else if state.isRecording || state.isPaused {
+            applies = protectedVideoApplies
+        } else if !sessionSources.isEmpty {
+            applies = sessionSources.intersects([.screen, .systemAudio])
+        } else {
+            applies = configuredSources?().intersects([.screen, .systemAudio]) ?? false
+        }
+        return protectedVideoOnScreen(sourcesIncludeScreen: applies)
     }
 
     func lifecycleProtectedVideoOnScreen() -> Bool {
-        let sourcesIncludeScreen: Bool
-        if state.isRecording || state.isPaused {
-            sourcesIncludeScreen = protectedVideoIncludesScreen
-        } else {
-            sourcesIncludeScreen = configuredSourcesIncludeScreen?() ?? false
-        }
-        return protectedVideoOnScreen(sourcesIncludeScreen: sourcesIncludeScreen)
+        lifecycleProtectedVideoOnScreen(for: nil)
     }
 
     func lifecycleHoldForProtectedVideo() {
@@ -2625,8 +2727,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
     }
 }
 
-/// An audio health note and the capture sources it is about: microphones, computer sound
-/// (which rides the screen stream), or both.
+/// An audio health note and the capture sources it is about: microphones, computer sound, or both.
 public struct AudioHealthNote: Equatable, Sendable {
     public let text: String
     public let sources: CaptureSources

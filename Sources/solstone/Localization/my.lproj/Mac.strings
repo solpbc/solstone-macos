@@ -47,7 +47,7 @@
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
 	<string>အီးမေးလ်နှင့် အခြား ဂျာနယ် ထပ်တူညှိမှုများ ထည့်ရန် သင့်ဂျာနယ်ကို ချိတ်ဆက်ပါ။</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f</key>
-	<string>မိုက်ခရိုဖုန်းမှ အသံ</string>
+	<string>sound from your microphones and computer sound</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
 	<string>ခွင့်ပြုထားသည့် ဝဘ်ဆိုက်များတွင် ဝင်ကြည့်သည့် စာမျက်နှာများ</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636c61756465636f6465</key>
@@ -61,7 +61,7 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e70686f746f73</key>
 	<string>သင့် Photos ဓာတ်ပုံစုမှ ဂျာနယ် ရွေးချယ်သည့် ဓာတ်ပုံများ</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e</key>
-	<string>မျက်နှာပြင်ပေါ်ရှိ အရာ၊ ကွန်ပျူတာ အသံနှင့် လုပ်ဆောင်ချက်</string>
+	<string>what's on your screen and activity</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e73686f7473</key>
 	<string>ဤ mac တွင် သိမ်းထားသည့် မျက်နှာပြင်ပုံများ</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c</key>
@@ -291,7 +291,7 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e62726f77736572732e7469746c65</key>
 	<string>set ⁨%1$@⁩ to Always</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e64657461696c</key>
-	<string>drop it in ⁨%1$@⁩ to add and turn it on.</string>
+	<string>switch on solstone if it's already in ⁨%1$@⁩, or drop it there.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e7469746c65</key>
 	<string>drag solstone into the list above</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6c65676163792e616c6c6f7765642e7469746c65</key>
@@ -333,13 +333,23 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e7469746c65</key>
 	<string>screen recording is allowed</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e64657461696c</key>
-	<string>drop it in Screen &amp; System Audio Recording to add and turn it on.</string>
+	<string>switch on solstone if it's already in Screen &amp; System Audio Recording, or drop it there.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e7469746c65</key>
 	<string>drag solstone into the upper list</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e64657461696c</key>
 	<string>use the upper + if solstone isn't listed yet.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e7469746c65</key>
 	<string>turn on solstone in the upper list</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e616c6c6f7765642e7469746c65</key>
+	<string>computer sound is allowed</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e64657461696c</key>
+	<string>switch on solstone if it's already in System Audio Recording Only, or drop it there.</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e7469746c65</key>
+	<string>drag solstone into the lower list</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e64657461696c</key>
+	<string>use the lower + if solstone isn't listed yet.</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e7469746c65</key>
+	<string>turn on solstone in the lower list</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e73616d656d6163</key>
 	<string>ဤ mac ပေါ်ရှိ ဂျာနယ်နှင့် ချိတ်ဆက်ထားသည်</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e7468726f7567686a6f75726e616c</key>
@@ -612,6 +622,8 @@
 	<string>မိုက်ခရိုဖုန်း ဖွင့်သုံး</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573637265656e7265636f7264696e67</key>
 	<string>မျက်နှာပြင်မှတ်တမ်း ဖွင့်သုံး →</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573797374656d617564696f</key>
+	<string>enable computer sound</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656e6f7472756e6e696e67</key>
 	<string>ခွင့်ပြုထားသည်၊ ယခု မဖွင့်ထားပါ</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656f666668696e74</key>
@@ -640,6 +652,10 @@
 	<string>ဖွင့်ထားပြီးပါပြီလား။ solstone ပြန်ဖွင့်ပါ</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e77616974696e67</key>
 	<string>System Settings တွင် solstone ဖွင့်ရန် စောင့်နေသည်…</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f64656e696564</key>
+	<string>computer sound is turned off in System Settings. allow solstone under System Audio Recording Only.</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f6578706c61696e6572</key>
+	<string>grant it so the sound your mac plays can go into your journal.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737072657265717065726d697373696f6e73</key>
 	<string>စနစ်ခွင့်ပြုချက်များလည်း ပေးရန် လိုသည် →</string>
 	<key>m6d61636f732e636f70792e73657474696e6773736574757067726f75707469746c65</key>
@@ -680,6 +696,10 @@
 	<string>ထပ်စမ်းနေသည်…</string>
 	<key>m6d61636f732e636f70792e736574757061636b6e6f776c656467656d656e746661696c6564</key>
 	<string>ဂျာနယ်က အဖြေကို မရခဲ့ပါ။ ထပ်စမ်းပါ။</string>
+	<key>m6d61636f732e636f70792e7365747570617564696f6578706c61696e6572</key>
+	<string>your microphones and computer sound stay off until you turn them on. what you turn on goes into your journal.</string>
+	<key>m6d61636f732e636f70792e7365747570617564696f7475726e6f6e</key>
+	<string>turn on audio</string>
 	<key>m6d61636f732e636f70792e7365747570636f6e6e65637465646578706c616e6174696f6e</key>
 	<string>ဤ mac ပေါ်ရှိ solstone အက်ပ်နှင့် ဂျာနယ် ချိတ်ဆက်ထားသည်။ ဖွင့်ထားသည့်အရာ ဂျာနယ်ထဲ ရောက်မည်။</string>
 	<key>m6d61636f732e636f70792e7365747570636f6e6e6563746a6f75726e616c63686f696365</key>
@@ -713,9 +733,9 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e616e64636f6d7075746572736f756e64</key>
 	<string>မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံ</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e6578706c61696e6572</key>
-	<string>မျက်နှာပြင်၊ ကွန်ပျူတာအသံ၊ သုံးသည့် အက်ပ်များနှင့် ၎င်းတို့၏ ဝင်းဒိုးခေါင်းစဉ်များ ဂျာနယ်ထဲ ရောက်သည်။ မဖွင့်မချင်း ပိတ်ထားသည်။</string>
+	<string>your screen goes into your journal, with the apps you use and their window titles. it stays off until you turn it on.</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e686561646c696e65</key>
-	<string>မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံ မျှဝေ</string>
+	<string>share your screen</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e6c6566746f7574</key>
 	<string>1Password၊ Bitwarden နှင့် ဆက်တင်များထဲ ဖော်ပြထားသည့် အခြား စကားဝှက် စီမံကိရိယာအက်ပ်များကို ချန်ထားသည်။ ဘရောက်ဇာထဲရှိ စကားဝှက် စီမံကိရိယာကို မချန်ထားပါ။</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e73686f777368657265</key>
@@ -729,7 +749,7 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e73746f72616765</key>
 	<string>မျှဝေသည့်အရာသည် ကိုယ်ပိုင်စက်များပေါ်ရှိ ဂျာနယ်ထဲ မရောက်မချင်း ဤ mac ပေါ်တွင်သာ ရှိသည်။ ဂျာနယ်သည် အမြဲ သီးသန့်ဖြစ်ပြီး သင်တစ်ဦးတည်းသာ ပိုင်ဆိုင်သည်။</string>
 	<key>m6d61636f732e636f70792e73657475707475726e6f6e73637265656e</key>
-	<string>မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံ ဖွင့်</string>
+	<string>turn on screen</string>
 	<key>m6d61636f732e636f70792e736574757077656c636f6d65686561646c696e65</key>
 	<string>solstone မှ ကြိုဆိုပါသည်။</string>
 	<key>m6d61636f732e636f70792e73686f72746375746572726f72636d646f726374726c</key>
@@ -1908,6 +1928,8 @@
 	<string>အပ်ဒိတ် ရှိမရှိ စစ်ဆေး…</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e63686f6f7365617661756c74746f7374617274</key>
 	<string>စတင်ရန် vault တစ်ခု ရွေးပါ။</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6d7075746572736f756e6469736f6666666f72746865736f6c73746f6e65617070</key>
+	<string>computer sound is off for the solstone app.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6e6563746564</key>
 	<string>ချိတ်ဆက်ထားသည်</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f6461667465726e6f6f6e</key>
@@ -1950,6 +1972,8 @@
 	<string>သင့်ဂျာနယ်သည် ယခု အရာအသစ်များကို လက်မခံနေပါ</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
 	<string>ထပ်တူညှိနေသည်</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e65656473636f6d7075746572736f756e64616363657373</key>
+	<string>the solstone app needs computer sound access.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
 	<string>solstone အက်ပ်အတွက် မိုက်ခရိုဖုန်း အသုံးပြုခွင့် လိုသည်။</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e6565647373637265656e7265636f7264696e67616363657373</key>
@@ -1963,9 +1987,11 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7570646174657265616479</key>
 	<string>အပ်ဒိတ် အဆင်သင့် · ပိတ်ပြီး ပြန်ဖွင့်ချိန်တွင် ထည့်သွင်းမည်</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e736f756e6466726f6d796f</key>
-	<string>ယင်းကို ဖွင့်ထားစဉ် solstone အက်ပ်က မိုက်ခရိုဖုန်းများမှ အသံကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။</string>
+	<string>while this is on, the solstone app takes in sound from your microphones and the sound your mac plays, and all of it goes into your journal.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e77686174736f6e796f7572</key>
-	<string>ယင်းကို ဖွင့်ထားစဉ် solstone အက်ပ်က မျက်နှာပြင်ပေါ်ရှိ အကြောင်းအရာ၊ mac က ဖွင့်သည့်အသံ၊ သုံးနေသည့် အက်ပ်နှင့် ဝင်းဒိုးအချက်အလက်များကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။</string>
+	<string>while this is on, the solstone app takes in what's on your screen and which apps and windows you're using, and all of it goes into your journal.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e776974686163746976697479</key>
+	<string>with activity</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64</key>
 	<string>ကွန်ပျူတာအသံ အပါအဝင်</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64616e646163746976697479</key>
@@ -1984,12 +2010,16 @@
 	<string>‹ ပင်မ</string>
 	<key>m6d61636f732e6465736b746f707368656c6c76696577732e686f6d6532</key>
 	<string>ပင်မ</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e636f6d7075746572736f756e6474616b6573696e</key>
+	<string>takes in the sound your mac plays, including calls and media, and all of it goes into your journal.</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e676f6573616c6f6e67776974686974</key>
 	<string>၎င်းနှင့်အတူ ပါဝင်သည်</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6c61737474616b656e696e</key>
 	<string>နောက်ဆုံး လက်ခံရရှိချိန်</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f7574</key>
 	<string>ချန်ထားသည်</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f75746170706c696573746f636f6d7075746572736f756e64</key>
+	<string>apps you leave out under screen stay out of computer sound too.</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6d6963726f70686f6e6573</key>
 	<string>မိုက်ခရိုဖုန်းများ</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e736f666172</key>
@@ -3008,9 +3038,9 @@ solstone အက်ပ်သည် သင်က ၎င်းနှင့် မ�
 	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
 	<string>အမှတ်တရများကို သတ်မှတ်ထားသည့် ဂျာနယ်ဆီသာ ပို့သည်။ အခြားအရာ မပို့ပါ။ အခြားနေရာကိုလည်း မပို့ပါ။</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
-	<string>ခဏရပ်ချိန်နှင့် မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံ ပိတ်ထားချိန်တွင် မျက်နှာပြင်အသုံးပြုမှု ဆက်လုပ်သည်။</string>
+	<string>activity keeps going when you pause, and when screen is off.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616464736170706e616d657377696e646f777469746c6573616e646163746976656f7269646c6574696d65746f</key>
-	<string>အက်ပ်အမည်များ၊ ဝင်းဒိုးခေါင်းစဉ်များနှင့် သုံးနေချိန် သို့မဟုတ် မသုံးဘဲနေချိန်ကို ဂျာနယ်ထဲ ထည့်သည်။ ⁨%1$@⁩ ကို ခွင့်ပြုလျှင် ဘရောက်ဇာလိပ်စာများကိုပါ ထည့်သည်။ မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံတို့နှင့်အတူ စတင်ပြီး ခဏရပ်သည်။</string>
+	<string>adds app names, window titles and active or idle time to your journal, and browser addresses if you allow ⁨%1$@⁩. it starts and pauses with screen.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616c6c6f77666f726163746976697479</key>
 	<string>မျက်နှာပြင်အသုံးပြုမှုအတွက် ⁨%1$@⁩ ကို ခွင့်ပြု</string>
 	<key>m6d61636f732e73657474696e6773766965772e6170706e616d65</key>
@@ -3393,6 +3423,8 @@ solstone အက်ပ်သည် သင်က ၎င်းနှင့် မ�
 	<string>Firefox</string>
 	<key>m6d61636f732e7569636f70792e6c6566746f75746f6673637265656e</key>
 	<string>မျက်နှာပြင်မှ ⁨%1$@⁩ ကို ချန်ထားသည် →</string>
+	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e65616e64636f6d7075746572736f756e64</key>
+	<string>microphone and computer sound</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e657065726d697373696f6e6e6f746772616e74656473637265656e616e64636f6d707574</key>
 	<string>မိုက်ခရိုဖုန်းအတွက် ခွင့်ပြုချက် မရပါ။ မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံကို သီးသန့် သုံးနိုင်သည်။</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e6573637265656e616e64636f6d7075746572736f756e64</key>
@@ -3411,10 +3443,14 @@ solstone အက်ပ်သည် သင်က ၎င်းနှင့် မ�
 	<string>မျက်နှာပြင်နှင့် အသံ မစတင်နိုင်ပါ။ ဆက်တင်များတွင် စနစ်ခွင့်ပြုချက်များကို စစ်ဆေးပြီး ထပ်စမ်းပါ။</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64617564696f73746f70706564616e64636f756c646e747374617274616761696e6f6e7468</key>
 	<string>မျက်နှာပြင်နှင့် အသံ ရပ်သွားပြီး အလိုအလျောက် ပြန်မစတင်နိုင်ပါ။</string>
+	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64</key>
+	<string>screen and computer sound</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64756e617661696c61626c656d6963726f70686f6e656973</key>
 	<string>မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံ မရပါ။ မိုက်ခရိုဖုန်း အလုပ်လုပ်နေသည်။</string>
 	<key>m6d61636f732e7569636f70792e736f6c73746f6e6563616e747265616470616765616464726573736573696e72696768746e6f77736f73746179</key>
 	<string>solstone က ယခု ⁨%1$@⁩ ထဲရှိ စာမျက်နှာလိပ်စာများကို ဖတ်မရပါ။ ထို့ကြောင့် ဖတ်နိုင်ချိန်အထိ ⁨%2$@⁩ ကို မျက်နှာပြင်မှ လက်ခံသည့် အရာများထဲမှ ချန်ထားမည်။</string>
+	<key>m6d61636f732e7569636f70792e736f75726365756e617661696c61626c65666f726d6174</key>
+	<string>⁨%1$@⁩ unavailable. ⁨%2$@⁩ running.</string>
 	<key>m6d61636f732e7569636f70792e746869736a6f75726e616c6c696e6b69736e7476616c6964</key>
 	<string>ဤဂျာနယ်လင့်ခ် မမှန်ပါ။</string>
 	<key>m6d61636f732e7569636f70792e746f636865636b736f6c73746f6e657265616473746865616464726573736f6674686570616765656163687361</key>

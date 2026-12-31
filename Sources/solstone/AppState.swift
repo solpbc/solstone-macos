@@ -462,6 +462,18 @@ public final class AppState {
         set { capture.microphoneAuthorizationCause = newValue }
     }
 
+    /// Computer sound permission (`kTCCServiceAudioCapture`) for Core Audio Process Taps.
+    public var systemAudioGranted: Bool {
+        capture.systemAudioGranted
+    }
+
+    internal var systemAudioAuthorizationCause: SystemAudioAuthorizationCause {
+        get { capture.systemAudioAuthorizationCause }
+        set { capture.systemAudioAuthorizationCause = newValue }
+    }
+
+    private var hasEvaluatedSystemAudioUpgradePrompt = false
+
     /// Set by SetupView to tell SettingsView which tab to open to
     public var pendingSettingsTab: String?
     /// Set when a surface outside SettingsView (such as JournalWindow's mark-held overlay) asks
@@ -1164,18 +1176,16 @@ public final class AppState {
 
     public var captureSourceNotice: String? {
         let selected = config.selectedSources
-        if selected.contains(.microphone), !microphoneGranted, captureManager.activeSources.contains(.screen) {
-            return UICopy.SOURCES_MIC_DENIED
+        let active = captureManager.activeSources
+        guard !active.isEmpty else { return nil }
+        let denied = selected.subtracting(capture.permittedSources)
+        if !denied.isEmpty {
+            return UICopy.sourceUnavailable(unavailable: denied, running: active)
         }
-        if selected.contains(.screen), !screenRecordingGranted, captureManager.activeSources.contains(.microphone) {
-            return UICopy.SOURCES_SCREEN_DENIED
-        }
-        if isRecording, !isPaused, !captureManager.activeSources.isEmpty {
-            if selected.contains(.microphone), !captureManager.activeSources.contains(.microphone) {
-                return UICopy.SOURCES_MIC_UNAVAILABLE
-            }
-            if selected.contains(.screen), !captureManager.activeSources.contains(.screen) {
-                return UICopy.SOURCES_SCREEN_UNAVAILABLE
+        if isRecording, !isPaused {
+            let unavailable = selected.subtracting(active)
+            if !unavailable.isEmpty {
+                return UICopy.sourceUnavailable(unavailable: unavailable, running: active)
             }
         }
         return nil
@@ -1685,6 +1695,11 @@ public final class AppState {
             )
         }
 
+        // Update Core Audio Process Tap app exclusions immediately when excludedApps changes.
+        if newConfig.excludedApps != oldConfig.excludedApps {
+            capture.captureManager.updateSystemAudioExclusions(newConfig.excludedApps)
+        }
+
         if newConfig.excludedSites != oldConfig.excludedSites {
             capture.captureManager.updateSiteRule(newConfig.excludedSites)
         }
@@ -1696,8 +1711,8 @@ public final class AppState {
                 pause: newConfig.pauseForProtectedVideo,
                 patterns: newConfig.protectedVideoTitlePatterns
             )
-            capture.captureManager.configuredSourcesIncludeScreen = { [weak self] in
-                self?.config.selectedSources.contains(.screen) ?? false
+            capture.captureManager.configuredSources = { [weak self] in
+                self?.config.selectedSources ?? []
             }
             Task { @MainActor [weak self] in
                 await self?.capture.captureManager.checkProtectedVideo()
@@ -2618,6 +2633,7 @@ public final class AppState {
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 self.refreshMicrophoneAuthorization()
+                _ = self.refreshSystemAudioAuthorization()
                 await self.refreshNotificationAuthorizationStatus()
                 self.shortcutController.handleApplicationDidBecomeActive()
                 self.ingestStep5IfNeeded()
@@ -2638,21 +2654,46 @@ public final class AppState {
         capture.refreshMicrophoneAuthorization()
     }
 
+    @discardableResult
+    internal func refreshSystemAudioAuthorization(notifyChange: Bool = true) -> Bool {
+        capture.refreshSystemAudioAuthorization(notifyChange: notifyChange)
+    }
+
+    /// Prompts once after upgrade for owners who already have audio enabled (and have completed
+    /// Setup with prior media grants), moving computer sound onto Core Audio Process Taps without
+    /// blocking startup or disturbing owners who kept audio off.
+    internal func promptSystemAudioOnUpgradeIfNeeded() async {
+        guard !isSnapshot,
+              !hasEvaluatedSystemAudioUpgradePrompt,
+              setupModel.phase == nil,
+              config.isMicrophoneCaptureEnabled,
+              config.isSystemAudioCaptureEnabled,
+              capture.screenRecordingEverGranted || capture.microphoneEverGranted,
+              !capture.systemAudioHasPrompted()
+        else { return }
+        hasEvaluatedSystemAudioUpgradePrompt = true
+        _ = capture.refreshSystemAudioAuthorization(notifyChange: false)
+        guard systemAudioAuthorizationCause == .notDetermined else { return }
+        capture.markSystemAudioPrompted()
+        let granted = await capture.requestSystemAudioAuthorization()
+        if granted && !capture.isExplicitlyStopped {
+            await applySelectedSourcesToRunningSession()
+        }
+    }
+
     /// Starts the guided microphone grant flow from Home or the audio pane.
     /// Fires the native OS dialog on first ask, or opens System Settings with the floating
     /// companion reminder when previously denied.
     internal func beginGuidedMicrophonePermission() {
-        capture.clearOwnerStop()
+        capture.clearExplicitStop()
         if !isSnapshot {
             refreshMicrophoneAuthorization()
         }
         if microphoneGranted {
             guard !isSnapshot else { return }
             Task { @MainActor [weak self] in
-                guard let self else { return }
-                if !(self.capture.isExplicitlyStopped || self.capture.isUserStopped) {
-                    await self.applySelectedSourcesToRunningSession()
-                }
+                guard let self, !self.capture.isExplicitlyStopped else { return }
+                await self.applySelectedSourcesToRunningSession()
             }
             return
         }
@@ -2663,9 +2704,8 @@ public final class AppState {
                 await PermissionChecker().requestMicrophone()
                 guard let self else { return }
                 self.refreshMicrophoneAuthorization()
-                if !(self.capture.isExplicitlyStopped || self.capture.isUserStopped) {
-                    await self.applySelectedSourcesToRunningSession()
-                }
+                guard !self.capture.isExplicitlyStopped else { return }
+                await self.applySelectedSourcesToRunningSession()
             }
         case .denied, .unknown:
             guard !isSnapshot else { return }
@@ -2675,6 +2715,92 @@ public final class AppState {
             )
         case .restricted, .authorized:
             break
+        }
+    }
+
+    /// Starts the guided computer sound (`kTCCServiceAudioCapture`) grant flow from the audio pane
+    /// or Home audio switch. Fires the native macOS System Audio dialog on first ask, or opens
+    /// System Settings with the lower-list floating companion HUD when previously denied.
+    internal func beginGuidedSystemAudioPermission() {
+        capture.clearExplicitStop()
+        if !isSnapshot {
+            _ = refreshSystemAudioAuthorization(notifyChange: false)
+        }
+        if systemAudioGranted {
+            guard !isSnapshot else { return }
+            Task { @MainActor [weak self] in
+                guard let self, !self.capture.isExplicitlyStopped else { return }
+                await self.applySelectedSourcesToRunningSession()
+            }
+            return
+        }
+        switch systemAudioAuthorizationCause {
+        case .notDetermined:
+            guard !isSnapshot else { return }
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                _ = await self.capture.requestSystemAudioAuthorization()
+                guard !self.capture.isExplicitlyStopped else { return }
+                await self.applySelectedSourcesToRunningSession()
+            }
+        case .denied, .unknown:
+            guard !isSnapshot else { return }
+            PermissionCompanionCoordinator.shared.openSystemSettings(
+                for: .systemAudio,
+                appState: self
+            )
+        case .authorized:
+            break
+        }
+    }
+
+    /// Starts the guided audio grant sequence when turning Audio ON (microphone first, then
+    /// computer sound when enabled and not yet asked).
+    internal func beginGuidedAudioPermissions() {
+        capture.clearExplicitStop()
+        if !isSnapshot {
+            refreshMicrophoneAuthorization()
+            _ = refreshSystemAudioAuthorization(notifyChange: false)
+        }
+        let wantsSystemAudio = config.selectedSources.contains(.systemAudio)
+        if microphoneGranted && (!wantsSystemAudio || systemAudioGranted) {
+            guard !isSnapshot else { return }
+            Task { @MainActor [weak self] in
+                guard let self, !self.capture.isExplicitlyStopped else { return }
+                await self.applySelectedSourcesToRunningSession()
+            }
+            return
+        }
+        guard !isSnapshot else { return }
+        if !microphoneGranted {
+            switch microphoneAuthorizationCause {
+            case .notDetermined:
+                Task { @MainActor [weak self] in
+                    await PermissionChecker().requestMicrophone()
+                    guard let self else { return }
+                    self.refreshMicrophoneAuthorization()
+                    if self.config.selectedSources.contains(.systemAudio) {
+                        _ = self.capture.refreshSystemAudioAuthorization(notifyChange: false)
+                        if self.systemAudioAuthorizationCause == .notDetermined {
+                            _ = await self.capture.requestSystemAudioAuthorization()
+                        }
+                    }
+                    guard !self.capture.isExplicitlyStopped else { return }
+                    await self.applySelectedSourcesToRunningSession()
+                }
+                return
+            case .denied, .unknown:
+                PermissionCompanionCoordinator.shared.openSystemSettings(
+                    for: .microphone,
+                    appState: self
+                )
+                return
+            case .restricted, .authorized:
+                break
+            }
+        }
+        if wantsSystemAudio && !systemAudioGranted {
+            beginGuidedSystemAudioPermission()
         }
     }
 
@@ -3314,6 +3440,7 @@ public final class AppState {
         journalURLOpener: @escaping @MainActor @Sendable (URL) -> Bool = { NSWorkspace.shared.open($0) },
         recorder: DiagnosticEvidenceRecorder = .dormant,
         screenPermissionProvider: ScreenRecordingPermissionProvider = .live,
+        systemAudioPermissionProvider: SystemAudioPermissionProvider = .live,
         logAdapter: DiagnosticEvidenceLoggingAdapter = .live
     ) {
         let pauseManager = PauseManager(defaults: .standard)
@@ -3350,6 +3477,14 @@ public final class AppState {
             continuationStore: SetupContinuationStore(),
             mailboxStore: SetupMailboxStore(),
             freshFlow: FreshJournalFlow(dependencies: .live()),
+            requestSystemAudio: { [homeBaseURLTarget] in
+                guard let state = homeBaseURLTarget.state,
+                      state.config.selectedSources.contains(.systemAudio) else { return }
+                _ = state.capture.refreshSystemAudioAuthorization(notifyChange: false)
+                if state.systemAudioAuthorizationCause == .notDetermined {
+                    _ = await state.capture.requestSystemAudioAuthorization()
+                }
+            },
             requestScreen: { [homeBaseURLTarget] in
                 guard let state = homeBaseURLTarget.state else {
                     PermissionChecker().promptScreenRecording()
@@ -3492,6 +3627,7 @@ public final class AppState {
         let captureManager = CaptureManager(
             storageManager: storageManager,
             silenceMusic: { silenceMusicHolder.value },
+            excludedApps: config.excludedApps,
             excludedAppNames: config.excludedAppNames,
             excludePrivateBrowsing: config.excludePrivateBrowsing,
             excludedTitlePatterns: config.excludedTitlePatterns,
@@ -3501,10 +3637,11 @@ public final class AppState {
             recoveryCoordinator: recoveryCoordinator,
             pauseForProtectedVideo: config.pauseForProtectedVideo,
             protectedVideoTitlePatterns: config.protectedVideoTitlePatterns,
-            protectedVideoTimerEnabled: true
+            protectedVideoTimerEnabled: true,
+            systemAudioPermissionProvider: systemAudioPermissionProvider
         )
-        captureManager.configuredSourcesIncludeScreen = { [weak captureTarget] in
-            captureTarget?.state?.config.selectedSources.contains(.screen) ?? false
+        captureManager.configuredSources = { [weak captureTarget] in
+            captureTarget?.state?.config.selectedSources ?? []
         }
         captureManager.microphoneChoiceProvider = { [weak captureTarget] uid in
             captureTarget?.state?.config.microphonePriority.first(where: { $0.uid == uid })?.choice
@@ -3558,11 +3695,34 @@ public final class AppState {
             },
             recorder: recorder,
             screenPermissionProvider: screenPermissionProvider,
+            systemAudioPermissionProvider: systemAudioPermissionProvider,
             logAdapter: logAdapter
         )
         capture.onOwnerCaptureErrorChanged = { [captureTarget] ownerError in
             captureTarget.state?.errorMessage = ownerError?.message
             captureTarget.state?.errorSources = ownerError?.sources ?? []
+        }
+        capture.onInitialPermissionCheckComplete = { [weak captureTarget] in
+            Task { @MainActor in
+                await captureTarget?.state?.promptSystemAudioOnUpgradeIfNeeded()
+            }
+        }
+        capture.onSystemAudioAuthorizationChanged = { [weak captureTarget] _, isGranted in
+            guard let state = captureTarget?.state,
+                  state.initialPermissionCheckComplete,
+                  !state.isSnapshot,
+                  !state.capture.isExplicitlyStopped
+            else { return }
+            if !isGranted && !state.isRecording && !state.pauseManager.isPaused {
+                return
+            }
+            Task { @MainActor in
+                guard !state.capture.isExplicitlyStopped else { return }
+                if !isGranted && !state.isRecording && !state.pauseManager.isPaused {
+                    return
+                }
+                await state.applySelectedSourcesToRunningSession()
+            }
         }
         self.capture = capture
 
@@ -3769,6 +3929,7 @@ public final class AppState {
         pairingSave: PairingCoordinator.SavePairing? = nil,
         recorder: DiagnosticEvidenceRecorder = .dormant,
         screenPermissionProvider: ScreenRecordingPermissionProvider = .snapshot,
+        systemAudioPermissionProvider: SystemAudioPermissionProvider = .constant(cause: .unknown),
         permissionPollScheduler: PermissionPollScheduler = .live(),
         logAdapter: DiagnosticEvidenceLoggingAdapter = .live,
         captureStartOperation: CaptureCoordinator.StartOperation? = nil,
@@ -3805,6 +3966,7 @@ public final class AppState {
             pairingSave: pairingSave,
             recorder: recorder,
             screenPermissionProvider: screenPermissionProvider,
+            systemAudioPermissionProvider: systemAudioPermissionProvider,
             permissionPollScheduler: permissionPollScheduler,
             logAdapter: logAdapter,
             captureStartOperation: captureStartOperation,
@@ -3855,6 +4017,10 @@ public final class AppState {
         pairingLoad: PairingCoordinator.LoadPairing? = nil,
         pairingSave: PairingCoordinator.SavePairing? = nil,
         recorder: DiagnosticEvidenceRecorder = .dormant,
+        screenPermissionProvider: ScreenRecordingPermissionProvider = .snapshot,
+        systemAudioPermissionProvider: SystemAudioPermissionProvider = .constant(cause: .unknown),
+        captureStartOperation: CaptureCoordinator.StartOperation? = nil,
+        setupModel: SetupModel? = nil,
         journalMarkConfirmationStore: (any JournalMarkConfirmationStoring)? = nil
     ) -> AppState {
         snapshotAudioMonitorMode = true
@@ -3864,6 +4030,7 @@ public final class AppState {
             notificationStatus: .authorized,
             isSnapshot: false,
             notifier: NoopUserNotifier(),
+            setupModel: setupModel,
             loginService: loginService,
             placementDecision: placementDecision,
             receiptStore: receiptStore,
@@ -3877,7 +4044,10 @@ public final class AppState {
             pairingRetire: pairingRetire,
             pairingLoad: pairingLoad,
             pairingSave: pairingSave,
-            recorder: recorder
+            recorder: recorder,
+            screenPermissionProvider: screenPermissionProvider,
+            systemAudioPermissionProvider: systemAudioPermissionProvider,
+            captureStartOperation: captureStartOperation
         )
     }
 
@@ -3919,6 +4089,7 @@ public final class AppState {
         pairingSave: PairingCoordinator.SavePairing? = nil,
         recorder: DiagnosticEvidenceRecorder = .dormant,
         screenPermissionProvider: ScreenRecordingPermissionProvider = .live,
+        systemAudioPermissionProvider: SystemAudioPermissionProvider = .constant(cause: .unknown),
         permissionPollScheduler: PermissionPollScheduler = .live(),
         logAdapter: DiagnosticEvidenceLoggingAdapter = .live,
         captureStartOperation: CaptureCoordinator.StartOperation? = nil,
@@ -4015,7 +4186,15 @@ public final class AppState {
         )
         self.setupModel = setupModel
         if let supportingIdentityResolver { self.supportingIdentityResolver = supportingIdentityResolver }
-        let captureManager = CaptureManager(storageManager: storageManager, isScreenLocked: { false })
+        let captureManager = CaptureManager(
+            storageManager: storageManager,
+            excludedApps: config.excludedApps,
+            systemAudioPermissionProvider: systemAudioPermissionProvider,
+            isScreenLocked: { false }
+        )
+        captureManager.configuredSources = { [weak captureTarget] in
+            captureTarget?.state?.config.selectedSources ?? []
+        }
         captureManager.accessibilityProbe = probe
         captureManager.isSnapshot = isSnapshot
         captureManager.onSiteSafariCaution = { [weak captureTarget] caution in
@@ -4046,13 +4225,32 @@ public final class AppState {
             startOperation: captureStartOperation,
             recorder: recorder,
             screenPermissionProvider: screenPermissionProvider,
+            systemAudioPermissionProvider: systemAudioPermissionProvider,
             permissionPollScheduler: permissionPollScheduler,
             logAdapter: logAdapter,
             permissionDefaults: UserDefaults(suiteName: "app.solstone.snapshot.\(UUID().uuidString)") ?? .standard
         )
+        capture.systemAudioAuthorizationCause = systemAudioPermissionProvider.readAuthorization()
         capture.onOwnerCaptureErrorChanged = { [captureTarget] ownerError in
             captureTarget.state?.errorMessage = ownerError?.message
             captureTarget.state?.errorSources = ownerError?.sources ?? []
+        }
+        capture.onSystemAudioAuthorizationChanged = { [weak captureTarget] _, isGranted in
+            guard let state = captureTarget?.state,
+                  state.initialPermissionCheckComplete,
+                  !state.isSnapshot,
+                  !state.capture.isExplicitlyStopped
+            else { return }
+            if !isGranted && !state.isRecording && !state.pauseManager.isPaused {
+                return
+            }
+            Task { @MainActor in
+                guard !state.capture.isExplicitlyStopped else { return }
+                if !isGranted && !state.isRecording && !state.pauseManager.isPaused {
+                    return
+                }
+                await state.applySelectedSourcesToRunningSession()
+            }
         }
         self.capture = capture
         let tunnelPairingLoad: @Sendable () throws -> StoredPairing?
@@ -5199,7 +5397,7 @@ public final class AppState {
         }
 
         let desired = admittedSelected
-        guard desired != captureManager.activeSources else { return }
+        guard desired != captureManager.activeSources || desired != captureManager.sessionSources else { return }
 
         await capture.stopRecording(reason: .sourcesChanged, preservingPausePolicy: wasPaused)
 

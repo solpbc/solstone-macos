@@ -1,0 +1,16 @@
+{
+  "description": "computer sound is allowed",
+  "context": "Success title in the floating companion panel once System Audio Recording Only permission is granted (no app restart required). source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 100,
+  "source_revision": "2586efda297e2ca333db15114a1682793e50350659ba30bf278bb362038696b8",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -50,6 +50,8 @@ struct ProtectedVideoGateTests {
             protectedVideoTitlePatterns: [],
             protectedVideoTimerEnabled: false,
             windowList: { windowBox.windows },
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory,
             unlockResumeDelay: {}
         )
 
@@ -66,6 +68,7 @@ struct ProtectedVideoGateTests {
                 checkScreenRecording: { true },
                 resetPromptedFlag: {}
             ),
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler
         )
 
@@ -99,6 +102,8 @@ struct ProtectedVideoGateTests {
             protectedVideoTitlePatterns: [],
             protectedVideoTimerEnabled: false,
             windowList: { windowBox.windows },
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory,
             unlockResumeDelay: {}
         )
 
@@ -115,6 +120,7 @@ struct ProtectedVideoGateTests {
                 checkScreenRecording: { true },
                 resetPromptedFlag: {}
             ),
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler
         )
 
@@ -153,6 +159,8 @@ struct ProtectedVideoGateTests {
             protectedVideoTitlePatterns: [],
             protectedVideoTimerEnabled: false,
             windowList: { windowBox.windows },
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory,
             unlockResumeDelay: {}
         )
 
@@ -164,6 +172,7 @@ struct ProtectedVideoGateTests {
             configProvider: { (sources: .all, disabled: Set<String>(), enabled: Set<String>()) },
             bannerSink: { _ in },
             screenPermissionProvider: screenPermissionProvider,
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler
         )
 
@@ -199,6 +208,8 @@ struct ProtectedVideoGateTests {
             protectedVideoTitlePatterns: [],
             protectedVideoTimerEnabled: false,
             windowList: { windowBox.windows },
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory,
             unlockResumeDelay: {}
         )
 
@@ -210,6 +221,7 @@ struct ProtectedVideoGateTests {
             configProvider: { (sources: .all, disabled: Set<String>(), enabled: Set<String>()) },
             bannerSink: { _ in },
             screenPermissionProvider: screenPermissionProvider,
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler
         )
 
@@ -241,9 +253,11 @@ struct ProtectedVideoGateTests {
             protectedVideoTitlePatterns: [],
             protectedVideoTimerEnabled: false,
             windowList: { windowBox.windows },
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory,
             unlockResumeDelay: {}
         )
-        manager.configuredSourcesIncludeScreen = { true }
+        manager.configuredSources = { .screen }
 
         // 3a. Owner-pause end
         let segment = FakeCaptureSegment(outputDirectory: root.appendingPathComponent("120000_300.incomplete"))
@@ -309,12 +323,14 @@ struct ProtectedVideoGateTests {
             protectedVideoTitlePatterns: [],
             protectedVideoTimerEnabled: false,
             windowList: { windowBox.windows },
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory,
             unlockResumeDelay: {}
         )
-        manager.configuredSourcesIncludeScreen = { true }
+        manager.configuredSources = { .screen }
 
         let segment = FakeCaptureSegment(outputDirectory: root.appendingPathComponent("120000_300.incomplete"))
-        manager.seedRecordingForTesting(currentSegment: segment)
+        manager.seedRecordingForTesting(currentSegment: segment, sources: .screen)
         _ = await manager.enqueueTransition(.pause(reason: .user, stopAudio: true))
 
         _ = await manager.enqueueTransition(.resume(reason: .user))
@@ -346,16 +362,17 @@ struct ProtectedVideoGateTests {
             protectedVideoTitlePatterns: [],
             protectedVideoTimerEnabled: false,
             windowList: { windowBox.windows },
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory,
             recoveryScheduler: { delay, fire in
                 recoveryScheduler.schedule(delay: delay, fire: fire)
             },
             unlockResumeDelay: {}
         )
-        manager.configuredSourcesIncludeScreen = { true }
+        manager.configuredSources = { .screen }
 
         let segment = FakeCaptureSegment(outputDirectory: root.appendingPathComponent("120000_300.incomplete"))
-        manager.seedRecordingForTesting(currentSegment: segment)
+        manager.seedRecordingForTesting(currentSegment: segment, sources: .screen)
 
         await manager.enterNoDisplayRecovery()
 
@@ -395,7 +412,9 @@ struct ProtectedVideoGateTests {
             pauseForProtectedVideo: true,
             protectedVideoTitlePatterns: [],
             protectedVideoTimerEnabled: false,
-            windowList: { windowBox.windows }
+            windowList: { windowBox.windows },
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory
         )
 
         let coordinator = CaptureCoordinator(
@@ -411,6 +430,7 @@ struct ProtectedVideoGateTests {
                 checkScreenRecording: { true },
                 resetPromptedFlag: {}
             ),
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler
         )
 
@@ -490,7 +510,9 @@ struct ProtectedVideoGateTests {
 
         let manager = CaptureManager(
             storageManager: StorageManager(baseDirectory: root),
-            allowsEmptyDisplayConfigurationForTesting: false
+            allowsEmptyDisplayConfigurationForTesting: false,
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory
         )
 
         let coordinator = CaptureCoordinator(
@@ -506,6 +528,7 @@ struct ProtectedVideoGateTests {
                 checkScreenRecording: { true },
                 resetPromptedFlag: {}
             ),
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler
         )
         coordinator.microphoneAuthorizationCause = .authorized
@@ -533,6 +556,8 @@ struct ProtectedVideoGateTests {
             },
             allowsEmptyDisplayConfigurationForTesting: true,
             windowList: { [] },
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory,
             unlockResumeDelay: {}
         )
 
@@ -549,6 +574,7 @@ struct ProtectedVideoGateTests {
                 checkScreenRecording: { true },
                 resetPromptedFlag: {}
             ),
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler
         )
         coordinator.microphoneAuthorizationReader = { .authorized }

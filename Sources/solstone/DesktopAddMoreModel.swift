@@ -93,8 +93,8 @@ enum AddMoreCopy {
 
     static func localSynonyms(for source: DeckSource) -> [String] {
         switch source {
-        case .audio: return ["microphone", "mic", "voice", "sound", "recordings", "ambient"]
-        case .screen: return ["display", "apps", "windows", "activity", "computer sound"]
+        case .audio: return ["microphone", "mic", "voice", "sound", "recordings", "ambient", "computer sound"]
+        case .screen: return ["display", "apps", "windows", "activity"]
         case .terminal: return ["shell", "cli", "tmux", "command line", "coding"]
         case .browsers: return ["chrome", "safari", "firefox", "edge", "arc", "brave", "web", "pages"]
         case .obsidian: return ["vault", "markdown", "notes", "md", "wiki"]

@@ -258,6 +258,18 @@ enum VetoReason: Sendable, Equatable {
 public struct TransitionFailure: Error, Sendable {
     public let message: String
     public let isPermissionError: Bool
+    /// Which source(s) refused TCC permission, or `[]` when unspecified (falls back to admission set).
+    public let permissionDeniedSources: CaptureSources
+
+    public init(
+        message: String,
+        isPermissionError: Bool,
+        permissionDeniedSources: CaptureSources = []
+    ) {
+        self.message = message
+        self.isPermissionError = isPermissionError
+        self.permissionDeniedSources = permissionDeniedSources
+    }
 }
 
 enum StartResult: Sendable {
@@ -518,7 +530,7 @@ final class CaptureExecutor {
             return .dropped
         }
 
-        if delegate.lifecycleProtectedVideoOnScreen() {
+        if delegate.lifecycleProtectedVideoOnScreen(for: sources) {
             Logger.capture.info("[Executor] start(\(reason.trigger, privacy: .public)) held for protected video")
             return .heldForProtectedVideo
         }

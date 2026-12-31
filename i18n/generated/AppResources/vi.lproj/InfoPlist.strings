@@ -8,6 +8,8 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>ứng dụng solstone đọc ghi chú của bạn từ Ghi chú của Apple trên máy mac này khi bạn nhập, và tất cả đi vào nhật ký của bạn.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>ứng dụng solstone nhận những gì bạn chia sẻ với ứng dụng, và tất cả đi vào nhật ký của bạn.</string>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>ứng dụng solstone nhận ảnh chụp màn hình trên Màn hình nền khi bạn bật ảnh chụp màn hình, hoặc ghi chú và tệp từ thư mục bạn chọn, hoặc kiểm tra Màn hình nền để tìm bản xuất khi bạn yêu cầu, và chỉ những gì bạn chọn mới đi vào nhật ký của bạn.</string>
 	<key>NSDocumentsFolderUsageDescription</key>

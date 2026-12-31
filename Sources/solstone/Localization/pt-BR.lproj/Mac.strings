@@ -47,7 +47,7 @@
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
 	<string>conecte o seu diário para adicionar e-mail e outras sincronizações do diário.</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f</key>
-	<string>som do seu microfone</string>
+	<string>sound from your microphones and computer sound</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
 	<string>páginas que você visita em sites que você permite</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636c61756465636f6465</key>
@@ -61,7 +61,7 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e70686f746f73</key>
 	<string>fotos que seu diário escolhe na sua biblioteca de fotos</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e</key>
-	<string>o que está na sua tela, o som do computador e a atividade na tela</string>
+	<string>what's on your screen and activity</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e73686f7473</key>
 	<string>capturas de tela salvas neste mac</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c</key>
@@ -291,7 +291,7 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e62726f77736572732e7469746c65</key>
 	<string>set ⁨%1$@⁩ to Always</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e64657461696c</key>
-	<string>drop it in ⁨%1$@⁩ to add and turn it on.</string>
+	<string>switch on solstone if it's already in ⁨%1$@⁩, or drop it there.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e7469746c65</key>
 	<string>drag solstone into the list above</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6c65676163792e616c6c6f7765642e7469746c65</key>
@@ -333,13 +333,23 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e7469746c65</key>
 	<string>screen recording is allowed</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e64657461696c</key>
-	<string>drop it in Screen &amp; System Audio Recording to add and turn it on.</string>
+	<string>switch on solstone if it's already in Screen &amp; System Audio Recording, or drop it there.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e7469746c65</key>
 	<string>drag solstone into the upper list</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e64657461696c</key>
 	<string>use the upper + if solstone isn't listed yet.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e7469746c65</key>
 	<string>turn on solstone in the upper list</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e616c6c6f7765642e7469746c65</key>
+	<string>computer sound is allowed</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e64657461696c</key>
+	<string>switch on solstone if it's already in System Audio Recording Only, or drop it there.</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e7469746c65</key>
+	<string>drag solstone into the lower list</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e64657461696c</key>
+	<string>use the lower + if solstone isn't listed yet.</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e7469746c65</key>
+	<string>turn on solstone in the lower list</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e73616d656d6163</key>
 	<string>conectado ao seu diário neste mac</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e7468726f7567686a6f75726e616c</key>
@@ -612,6 +622,8 @@
 	<string>ativar o microfone</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573637265656e7265636f7264696e67</key>
 	<string>ativar a gravação da tela →</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573797374656d617564696f</key>
+	<string>enable computer sound</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656e6f7472756e6e696e67</key>
 	<string>permitido, desativado agora</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656f666668696e74</key>
@@ -640,6 +652,10 @@
 	<string>já ativou? reabra o solstone</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e77616974696e67</key>
 	<string>aguardando você ativar o solstone nos Ajustes do Sistema…</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f64656e696564</key>
+	<string>computer sound is turned off in System Settings. allow solstone under System Audio Recording Only.</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f6578706c61696e6572</key>
+	<string>grant it so the sound your mac plays can go into your journal.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737072657265717065726d697373696f6e73</key>
 	<string>você também precisa permitir o acesso →</string>
 	<key>m6d61636f732e636f70792e73657474696e6773736574757067726f75707469746c65</key>
@@ -680,6 +696,10 @@
 	<string>tentando novamente…</string>
 	<key>m6d61636f732e636f70792e736574757061636b6e6f776c656467656d656e746661696c6564</key>
 	<string>o seu diário não recebeu a resposta. tente novamente.</string>
+	<key>m6d61636f732e636f70792e7365747570617564696f6578706c61696e6572</key>
+	<string>your microphones and computer sound stay off until you turn them on. what you turn on goes into your journal.</string>
+	<key>m6d61636f732e636f70792e7365747570617564696f7475726e6f6e</key>
+	<string>turn on audio</string>
 	<key>m6d61636f732e636f70792e7365747570636f6e6e65637465646578706c616e6174696f6e</key>
 	<string>o app solstone neste mac e o seu diário estão conectados. o que você ativa entra no seu diário.</string>
 	<key>m6d61636f732e636f70792e7365747570636f6e6e6563746a6f75726e616c63686f696365</key>
@@ -713,9 +733,9 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e616e64636f6d7075746572736f756e64</key>
 	<string>tela e som do computador</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e6578706c61696e6572</key>
-	<string>a sua tela e o som do computador entram no seu diário, com os apps que você usa e os títulos das janelas. eles ficam desativados até você ativar.</string>
+	<string>your screen goes into your journal, with the apps you use and their window titles. it stays off until you turn it on.</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e686561646c696e65</key>
-	<string>compartilhe a sua tela e o som do computador</string>
+	<string>share your screen</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e6c6566746f7574</key>
 	<string>1Password, Bitwarden e os outros apps gerenciadores de senhas listados nas configurações ficam de fora, mas um gerenciador de senhas dentro do navegador não fica.</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e73686f777368657265</key>
@@ -729,7 +749,7 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e73746f72616765</key>
 	<string>o que você compartilha fica neste mac até entrar no seu diário, nos seus próprios dispositivos. o seu diário continua sempre privado, e só seu.</string>
 	<key>m6d61636f732e636f70792e73657475707475726e6f6e73637265656e</key>
-	<string>ativar a tela e o som do computador</string>
+	<string>turn on screen</string>
 	<key>m6d61636f732e636f70792e736574757077656c636f6d65686561646c696e65</key>
 	<string>boas-vindas ao solstone.</string>
 	<key>m6d61636f732e636f70792e73686f72746375746572726f72636d646f726374726c</key>
@@ -1908,6 +1928,8 @@
 	<string>buscar atualizações…</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e63686f6f7365617661756c74746f7374617274</key>
 	<string>escolha um cofre para começar.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6d7075746572736f756e6469736f6666666f72746865736f6c73746f6e65617070</key>
+	<string>computer sound is off for the solstone app.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6e6563746564</key>
 	<string>conectado</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f6461667465726e6f6f6e</key>
@@ -1950,6 +1972,8 @@
 	<string>o seu diário não recebe itens novos agora</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
 	<string>sincronizando</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e65656473636f6d7075746572736f756e64616363657373</key>
+	<string>the solstone app needs computer sound access.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
 	<string>o app solstone precisa de acesso ao microfone.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e6565647373637265656e7265636f7264696e67616363657373</key>
@@ -1963,9 +1987,11 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7570646174657265616479</key>
 	<string>atualização pronta · instala quando você encerrar e reabrir</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e736f756e6466726f6d796f</key>
-	<string>enquanto isto está ativado, o app solstone recebe o som dos seus microfones, e tudo isso entra no seu diário.</string>
+	<string>while this is on, the solstone app takes in sound from your microphones and the sound your mac plays, and all of it goes into your journal.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e77686174736f6e796f7572</key>
-	<string>enquanto isto está ativado, o app solstone recebe o que está na sua tela, o som que o seu mac reproduz e quais apps e janelas você está usando, e tudo isso entra no seu diário.</string>
+	<string>while this is on, the solstone app takes in what's on your screen and which apps and windows you're using, and all of it goes into your journal.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e776974686163746976697479</key>
+	<string>with activity</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64</key>
 	<string>com som do computador</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64616e646163746976697479</key>
@@ -1984,12 +2010,16 @@
 	<string>‹ início</string>
 	<key>m6d61636f732e6465736b746f707368656c6c76696577732e686f6d6532</key>
 	<string>início</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e636f6d7075746572736f756e6474616b6573696e</key>
+	<string>takes in the sound your mac plays, including calls and media, and all of it goes into your journal.</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e676f6573616c6f6e67776974686974</key>
 	<string>vai junto</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6c61737474616b656e696e</key>
 	<string>última recepção</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f7574</key>
 	<string>de fora</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f75746170706c696573746f636f6d7075746572736f756e64</key>
+	<string>apps you leave out under screen stay out of computer sound too.</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6d6963726f70686f6e6573</key>
 	<string>microfones</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e736f666172</key>
@@ -3008,9 +3038,9 @@ código-fonte: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
 	<string>as suas lembranças são enviadas só ao diário que você configurou. nada mais, para nenhum outro lugar.</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
-	<string>a atividade na tela continua quando você pausa, e quando a tela e o som do computador estão desativados.</string>
+	<string>activity keeps going when you pause, and when screen is off.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616464736170706e616d657377696e646f777469746c6573616e646163746976656f7269646c6574696d65746f</key>
-	<string>adiciona nomes de app, títulos de janela e tempo ativo ou inativo ao seu diário, e endereços de navegador se você permitir ⁨%1$@⁩. começa e fica em pausa junto com a tela e o som do computador.</string>
+	<string>adds app names, window titles and active or idle time to your journal, and browser addresses if you allow ⁨%1$@⁩. it starts and pauses with screen.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616c6c6f77666f726163746976697479</key>
 	<string>permitir ⁨%1$@⁩ para a atividade na tela</string>
 	<key>m6d61636f732e73657474696e6773766965772e6170706e616d65</key>
@@ -3393,6 +3423,8 @@ para comandos do diário, escolha "abrir o terminal de administrador" no menu do
 	<string>Firefox</string>
 	<key>m6d61636f732e7569636f70792e6c6566746f75746f6673637265656e</key>
 	<string>⁨%1$@⁩ de fora da tela →</string>
+	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e65616e64636f6d7075746572736f756e64</key>
+	<string>microphone and computer sound</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e657065726d697373696f6e6e6f746772616e74656473637265656e616e64636f6d707574</key>
 	<string>permissão do microfone não concedida. a tela e o som do computador podem funcionar por conta própria.</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e6573637265656e616e64636f6d7075746572736f756e64</key>
@@ -3411,10 +3443,14 @@ para comandos do diário, escolha "abrir o terminal de administrador" no menu do
 	<string>não foi possível iniciar a tela e o áudio. confira as permissões nas configurações e tente novamente.</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64617564696f73746f70706564616e64636f756c646e747374617274616761696e6f6e7468</key>
 	<string>a tela e o áudio pararam e não conseguiram reiniciar por conta própria.</string>
+	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64</key>
+	<string>screen and computer sound</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64756e617661696c61626c656d6963726f70686f6e656973</key>
 	<string>tela e som do computador indisponíveis. o microfone está em execução.</string>
 	<key>m6d61636f732e7569636f70792e736f6c73746f6e6563616e747265616470616765616464726573736573696e72696768746e6f77736f73746179</key>
 	<string>o solstone não consegue ler endereços de página no ⁨%1$@⁩ agora, então o ⁨%2$@⁩ fica de fora do que ele recebe da sua tela até conseguir.</string>
+	<key>m6d61636f732e7569636f70792e736f75726365756e617661696c61626c65666f726d6174</key>
+	<string>⁨%1$@⁩ unavailable. ⁨%2$@⁩ running.</string>
 	<key>m6d61636f732e7569636f70792e746869736a6f75726e616c6c696e6b69736e7476616c6964</key>
 	<string>este link do diário não é válido.</string>
 	<key>m6d61636f732e7569636f70792e746f636865636b736f6c73746f6e657265616473746865616464726573736f6674686570616765656163687361</key>

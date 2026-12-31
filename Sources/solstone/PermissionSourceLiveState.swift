@@ -55,13 +55,13 @@ func permissionSourceLiveState(
     ownerPauseHeldIdle: Bool,
     protectedVideoHeld: Bool
 ) -> PermissionSourceLiveState {
-    if isRecording && !mediaPaused && activeSources.contains(source) {
+    if isRecording && !mediaPaused && activeSources.intersects(source) {
         return .on
     }
-    if selectedSources.contains(source) && ((mediaPaused && activeSources.contains(source)) || ownerPauseHeldIdle || protectedVideoHeld) {
+    if selectedSources.intersects(source) && ((mediaPaused && activeSources.intersects(source)) || ownerPauseHeldIdle || protectedVideoHeld) {
         return .paused(protectedVideoHeld ? .protectedVideo : .owner)
     }
-    if !selectedSources.contains(source) {
+    if !selectedSources.intersects(source) {
         return .off
     }
     return .notRunning

@@ -176,15 +176,12 @@ public enum MicrophoneMonitor {
             // Check if device has input channels
             guard hasInputChannels(deviceID: deviceID) else { return nil }
 
-            // Get device name
+            // Get device name and UID
             guard let name = getDeviceName(deviceID: deviceID) else { return nil }
-
-            // Skip aggregate devices created by voice processing
-            // These have names like "CADefaultDeviceAggregate-*"
-            if name.hasPrefix("CADefaultDeviceAggregate") { return nil }
-
-            // Get device UID
             guard let uid = getDeviceUID(deviceID: deviceID) else { return nil }
+
+            // Skip aggregate devices created by voice processing or our own Core Audio Process Tap.
+            if shouldIgnoreInputDevice(name: name, uid: uid) { return nil }
 
             // Get additional metadata
             let manufacturer = getDeviceManufacturer(deviceID: deviceID)
@@ -200,6 +197,13 @@ public enum MicrophoneMonitor {
                 transportType: transportType
             )
         }
+    }
+
+    /// Returns `true` for internal/virtual Core Audio aggregate input devices that must never
+    /// be surfaced to the owner as selectable microphones or persisted in `microphonePriority`.
+    public static func shouldIgnoreInputDevice(name: String, uid: String) -> Bool {
+        name.hasPrefix("CADefaultDeviceAggregate")
+            || uid.hasPrefix(CoreAudioProcessTapTransport.aggregateDeviceUIDPrefix)
     }
 
     /// Gets the default input device ID

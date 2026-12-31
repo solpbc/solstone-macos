@@ -1,0 +1,25 @@
+{
+  "description": "{ $unavailable } unavailable. { $running } running.",
+  "context": "Status notice when one or more selected media sources are unavailable while others keep running. unavailable and running are localized source name lists. source: Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "unavailable",
+      "type": "string"
+    },
+    {
+      "name": "running",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 160,
+  "source_revision": "9d12f581bf3e1863a99d9ed0aa1c297f9be5b87a248102dc47313af78334688c",
+  "risk": "routine",
+  "auto_merge": true
+}

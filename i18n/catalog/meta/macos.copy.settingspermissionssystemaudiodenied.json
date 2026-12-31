@@ -1,0 +1,16 @@
+{
+  "description": "computer sound is turned off in System Settings. allow solstone under System Audio Recording Only.",
+  "context": "Repair caption shown when System Audio Recording Only permission is denied in macOS System Settings. Keep System Settings and System Audio Recording Only in Apple's macOS localization. source: Sources/solstone/SettingsView.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "ce082a1b9587756aaba503e1a278ec5575a7f1029e79502664646a12c66b39ac",
+  "risk": "routine",
+  "auto_merge": true
+}

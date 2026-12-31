@@ -1,0 +1,16 @@
+{
+  "description": "switch on solstone if it's already in System Audio Recording Only, or drop it there.",
+  "context": "Instruction in the floating companion panel on macOS 15-27.2 telling the owner to switch on solstone if it is already in the lower System Audio Recording Only list or drop it there. Keep System Audio Recording Only in Apple's macOS System Settings localization. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 160,
+  "source_revision": "085d4d23a8fa3d475d6de711f6db8640271e466ab1fbc89261270d2a786ae8d1",
+  "risk": "routine",
+  "auto_merge": true
+}

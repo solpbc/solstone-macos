@@ -8,6 +8,8 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>aplikasi solstone membaca catatan Anda dari Catatan (Apple) di mac ini saat Anda mengimpornya, dan semuanya masuk ke jurnal Anda.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.</string>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>aplikasi solstone menerima tangkapan layar di Desktop saat Anda mengaktifkan tangkapan layar, atau catatan dan file dari folder yang Anda pilih, atau memeriksa Desktop untuk mencari ekspor saat Anda memintanya, dan hanya yang Anda pilih yang masuk ke jurnal Anda.</string>
 	<key>NSDocumentsFolderUsageDescription</key>

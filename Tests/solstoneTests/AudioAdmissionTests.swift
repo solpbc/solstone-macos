@@ -187,8 +187,11 @@ struct AudioAdmissionTests {
     @Test(arguments: ["startWriting", "startSession", "append"])
     func nativeHoldCannotBlockActualSystemDetachment(phase: String) async throws {
         let root = try makeTempDirectory("system-admission"); defer { try? FileManager.default.removeItem(at: root) }
-        let system = SystemAudioCaptureManager(streamFactory: { _, _, _ in FakeCaptureStream() })
-        try await system.start(filter: SCContentFilter())
+        let system = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: { _, _ in FakeSystemAudioTap() }
+        )
+        try await system.start()
         let origin = CMClockGetTime(CMClockGetHostTimeClock())
         let old = PerSourceAudioManager(outputDirectory: root, timePrefix: "old")
         old.bindSystemAudioBudget(system.mediaBudget); old.setSegmentStartTime(origin)
@@ -797,7 +800,11 @@ struct AudioAdmissionTests {
     /// next segment, with no padding at its start.
     @MainActor @Test func segmentRotationHandsSystemAudioToTheNextSegmentWriter() async throws {
         let root = try makeTempDirectory("admission-handoff-segment"); defer { try? FileManager.default.removeItem(at: root) }
-        let system = SystemAudioCaptureManager(streamFactory: FakeCaptureStreamFactory().factory, restartListenerFactory: { _ in {} })
+        let system = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: FakeSystemAudioTapFactory().factory,
+            restartListenerFactory: { _ in {} }
+        )
         let display = DisplayInfo(displayID: 42, width: 64, height: 64, bounds: CGRect(x: 0, y: 0, width: 64, height: 64))
         let managers = LockedArray<PerSourceAudioManager>([])
         func writer(_ prefix: String) -> SegmentWriter {
@@ -815,7 +822,7 @@ struct AudioAdmissionTests {
             }
         }
         let first = writer("120000")
-        _ = try await first.start(sources: .screen, displayInfos: [display], audioFilter: SCContentFilter(), systemAudioCaptureManager: system)
+        _ = try await first.start(sources: [.screen, .systemAudio], displayInfos: [display], systemAudioCaptureManager: system)
         try deliver(from: CMClockGetTime(CMClockGetHostTimeClock()), buffers: 0..<30)
         let handoff = AudioRotationHandoff()
         first.handOffAudio(to: handoff)
@@ -825,7 +832,7 @@ struct AudioAdmissionTests {
         try deliver(from: cutoff, buffers: 0..<100)                 // 1 s after the cutoff, before the next segment
         let second = writer("120005")
         second.continueAudio(from: handoff)
-        _ = try await second.start(sources: .screen, displayInfos: [display], audioFilter: SCContentFilter(), systemAudioCaptureManager: system)
+        _ = try await second.start(sources: [.screen, .systemAudio], displayInfos: [display], systemAudioCaptureManager: system)
         let manager = try #require(managers.all.last)
         let newWriter = try #require(manager._sourceWriterForTesting(AudioTrackType.systemSourceID))
         try deliver(from: cutoff, buffers: 100..<130)               // 1.0–1.3 s, forwarded
@@ -845,21 +852,25 @@ struct AudioAdmissionTests {
     /// are released.
     @MainActor @Test func aRefusedStaleHandoffNeverClearsTheNextSegmentsSystemAudio() async throws {
         let root = try makeTempDirectory("admission-handoff-stale"); defer { try? FileManager.default.removeItem(at: root) }
-        let system = SystemAudioCaptureManager(streamFactory: FakeCaptureStreamFactory().factory, restartListenerFactory: { _ in {} })
+        let system = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: FakeSystemAudioTapFactory().factory,
+            restartListenerFactory: { _ in {} }
+        )
         let display = DisplayInfo(displayID: 42, width: 64, height: 64, bounds: CGRect(x: 0, y: 0, width: 64, height: 64))
         func writer(_ prefix: String) -> SegmentWriter {
             SegmentWriter(outputDirectory: root, timePrefix: prefix,
                 screenshotCapturerFactory: { _, _, _, _, _, _, _, _ in FakeScreenshotCapturer() })
         }
         let first = writer("120000")
-        _ = try await first.start(sources: .screen, displayInfos: [display], audioFilter: SCContentFilter(), systemAudioCaptureManager: system)
+        _ = try await first.start(sources: [.screen, .systemAudio], displayInfos: [display], systemAudioCaptureManager: system)
         let handoff = AudioRotationHandoff(maximumHeldSeconds: 0.1)
         first.handOffAudio(to: handoff)
         _ = await first.finishCapture()
         try await Task.sleep(for: .milliseconds(200))
         let second = writer("120005")
         second.continueAudio(from: handoff)
-        _ = try await second.start(sources: .screen, displayInfos: [display], audioFilter: SCContentFilter(), systemAudioCaptureManager: system)
+        _ = try await second.start(sources: [.screen, .systemAudio], displayInfos: [display], systemAudioCaptureManager: system)
         handoff.discard()
         #expect(system.onAudioBuffer != nil)
         system._streamOutputForTesting?.deliverAudio(try admissionSample(try admissionPCM(frames: 4_800, frequency: 500),
@@ -954,11 +965,14 @@ struct AudioAdmissionTests {
         let dir = root.appendingPathComponent("120000.incomplete")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let manager = PerSourceAudioManager(outputDirectory: dir, timePrefix: "120000")
-        let system = SystemAudioCaptureManager(streamFactory: { _, _, _ in FakeCaptureStream() })
+        let system = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: { _, _ in FakeSystemAudioTap() }
+        )
         let segment = SegmentWriter(outputDirectory: dir, timePrefix: "120000", silenceMusic: false, audioFinishTimeoutSeconds: 0.02,
             screenshotCapturerFactory: { _, _, _, _, _, _, _, _ in FakeScreenshotCapturer() }, audioManagerFactory: { _, _, _, _ in manager })
-        try await segment.start(sources: .screen, displayInfos: [DisplayInfo(displayID: 42, width: 100, height: 100,
-            bounds: CGRect(x: 0, y: 0, width: 100, height: 100))], audioFilter: SCContentFilter(), systemAudioCaptureManager: system)
+        try await segment.start(sources: [.screen, .systemAudio], displayInfos: [DisplayInfo(displayID: 42, width: 100, height: 100,
+            bounds: CGRect(x: 0, y: 0, width: 100, height: 100))], systemAudioCaptureManager: system)
         let writer = try #require(manager._sourceWriterForTesting("system")), output = try #require(system._streamOutputForTesting)
         let origin = writer._segmentStartTimeForTesting
         for index in 0..<20 {

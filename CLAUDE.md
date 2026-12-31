@@ -67,7 +67,8 @@ The journal app for mac is not in this repository. It is built from `solstone-jo
 - **VideoWriter** - H.264 hardware encoding to .mp4
 - **SingleTrackAudioWriter** - Single-source M4A recording with timing metadata
 - **AudioRemixer** - Combines readable M4A sources into multi-track output; the finalizer disposes fully copied sources after saving their outcomes
-- **SystemAudioStreamOutput** - SCStreamOutput routing system audio to SingleTrackAudioWriter
+- **SystemAudioCaptureManager** & **CoreAudioProcessTapTransport** - Persistent Core Audio Process Tap (`AudioHardwareCreateProcessTap` + `CATapDescription`) routing computer sound to `SingleTrackAudioWriter` with native per-app exclusion parity (decoupled from Screen Recording)
+- **SystemAudioPermission** - Non-prompting `kTCCServiceAudioCapture` preflight and one-shot authorization bridge (`NSAudioCaptureUsageDescription`)
 - **ExternalMicCapture** - AUHAL native capture for all microphones
 - **MicrophoneMonitor** - CoreAudio device enumeration
 - **WindowExclusionManager** - Keeps excluded apps, title-pattern windows and private browser windows out of capture from the first frame of every segment (`ExclusionPlanner` in `WindowExclusionPlan.swift` decides; `AccessibilityTitleReader` serves the opt-in Safari, Chrome, Edge and Brave check)
@@ -125,7 +126,7 @@ Specialized knowledge packs in `skills/`, symlinked from `.claude/skills/` and `
 | Skill | When to use |
 |-------|------------|
 | `swift-concurrency` | Writing or reviewing concurrent code, resolving strict concurrency compiler errors, making isolation decisions (@MainActor vs actor vs @unchecked Sendable) |
-| `screencapturekit` | Working with SCStream, SCContentFilter, display capture, system audio capture, or frame status optimization |
+| `screencapturekit` | Working with SCStream, SCContentFilter, display capture, window exclusion, or frame status optimization |
 | `coreaudio-hal` | Working with AudioObjectPropertyAddress, device enumeration, property listeners, device pinning, or transport types |
 | `av-media-pipeline` | Working with H.264 encoding, AVAssetWriter, AVAudioEngine, audio format conversion, the remix pipeline, or SoundAnalysis |
 | `macos-app-lifecycle` | Working with MenuBarExtra, TCC permissions, login items, graceful shutdown, configuration, or DMG packaging |

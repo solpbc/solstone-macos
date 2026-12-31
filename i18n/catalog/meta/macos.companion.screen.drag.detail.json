@@ -1,6 +1,6 @@
 {
-  "description": "drop it in Screen & System Audio Recording to add and turn it on.",
-  "context": "Subtitle in the floating companion panel on macOS 15-27.2 docked beneath System Settings > Screen & System Audio Recording. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "description": "switch on solstone if it's already in Screen & System Audio Recording, or drop it there.",
+  "context": "Subtitle in the floating companion panel on macOS 15-27.2 docked beneath System Settings > Screen & System Audio Recording, covering both flipping an existing switch and dragging solstone into the list. source: Sources/solstone/PermissionCompanionPanel.swift.",
   "surfaces": [
     "settings"
   ],
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 160,
-  "source_revision": "35af85142990bd0b32e64e9b1615cf2d3b23eab144f92b21be5d8ca0280f37cb",
+  "source_revision": "87c6aef60b04a11b4f3ed42f1e5dedcb579fd790b5f085f906b08bb25e1b4afb",
   "risk": "routine",
   "auto_merge": true
 }

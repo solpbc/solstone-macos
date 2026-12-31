@@ -270,7 +270,7 @@ struct AudioTimelineTests {
             audioFinishTimeoutSeconds: 2,
             screenshotCapturerFactory: { _, _, _, _, _, _, _, _ in screenshot },
             audioManagerFactory: { _, _, _, _ in manager })
-        try await segment.start(sources: .screen, displayInfos: [DisplayInfo(displayID: 42, width: 100, height: 100,
+        try await segment.start(sources: [.screen, .systemAudio], displayInfos: [DisplayInfo(displayID: 42, width: 100, height: 100,
             bounds: CGRect(x: 0, y: 0, width: 100, height: 100))])
         let writer = try #require(manager._sourceWriterForTesting("system"))
         writer.appendPCMBuffer(try timelinePCM(frames: 4800, frequency: 220), presentationTime: CMClockGetTime(CMClockGetHostTimeClock()))

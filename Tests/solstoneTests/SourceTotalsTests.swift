@@ -475,7 +475,7 @@ struct CaptureCounterTests {
             audioManagerFactory: { _, _, _, _ in manager }
         )
         try await writer.start(
-            sources: .screen,
+            sources: [.screen, .systemAudio],
             displayInfos: [DisplayInfo(displayID: 42, width: 100, height: 100, bounds: CGRect(x: 0, y: 0, width: 100, height: 100))]
         )
         let sysWriter = try #require(manager._sourceWriterForTesting(AudioTrackType.systemSourceID))

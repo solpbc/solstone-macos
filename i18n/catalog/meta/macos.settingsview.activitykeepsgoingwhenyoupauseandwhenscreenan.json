@@ -1,5 +1,5 @@
 {
-  "description": "activity keeps going when you pause, and when screen and computer sound are off.",
+  "description": "activity keeps going when you pause, and when screen is off.",
   "context": "Shown by Sources/solstone/SettingsView.swift. Arguments preserve the existing presentation values.",
   "surfaces": [
     "native-app"
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "d4a62d9159309ab58d3a2dbd2f0c1e9b8169e93159a6ee7d55c5a03b545b46c6",
+  "source_revision": "a1824993ae28e5df634aa472695e88b523f872316860fba1e56afb09264d4ec8",
   "risk": "routine",
   "auto_merge": true
 }

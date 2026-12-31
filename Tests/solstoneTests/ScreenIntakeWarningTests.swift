@@ -59,7 +59,6 @@ struct ScreenIntakeWarningTests {
             sources: [.screen, .microphone],
             displayInfos: [dummyDisplay1],
             filters: [dummyDisplay1.displayID: SCContentFilter()],
-            audioFilter: nil,
             mics: [testMic]
         )
 
@@ -103,7 +102,6 @@ struct ScreenIntakeWarningTests {
                 dummyDisplay1.displayID: SCContentFilter(),
                 dummyDisplay2.displayID: SCContentFilter()
             ],
-            audioFilter: nil,
             mics: [testMic]
         )
 
@@ -149,7 +147,6 @@ struct ScreenIntakeWarningTests {
             filters: [
                 dummyDisplay2.displayID: SCContentFilter()
             ],
-            audioFilter: nil,
             mics: [testMic]
         )
 
@@ -188,7 +185,6 @@ struct ScreenIntakeWarningTests {
             sources: [.screen, .microphone],
             displayInfos: [dummyDisplay1, dummyDisplay2],
             filters: [:],
-            audioFilter: nil,
             mics: [testMic]
         )
 
@@ -1074,7 +1070,8 @@ struct ScreenIntakeWarningTests {
             finalizer: FakeFinalizer(),
             allowsEmptyDisplayConfigurationForTesting: true,
             microphoneDevices: { [] },
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory,
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler,
             isScreenLocked: { false },
             unlockResumeDelay: {}
@@ -1092,6 +1089,7 @@ struct ScreenIntakeWarningTests {
                 checkScreenRecording: { true },
                 resetPromptedFlag: {}
             ),
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler
         )
         coordinator.publishScreenRecordingPermission(.granted)
@@ -1157,7 +1155,8 @@ struct ScreenIntakeWarningTests {
             finalizer: FakeFinalizer(),
             allowsEmptyDisplayConfigurationForTesting: true,
             microphoneDevices: { [] },
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory,
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler,
             isScreenLocked: { false },
             unlockResumeDelay: {}
@@ -1181,6 +1180,7 @@ struct ScreenIntakeWarningTests {
                 checkScreenRecording: { true },
                 resetPromptedFlag: {}
             ),
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: scheduler.scheduler
         )
         coordinator.microphoneAuthorizationReader = { .authorized }
@@ -1280,7 +1280,8 @@ struct ScreenIntakeWarningTests {
             finalizer: FakeFinalizer(),
             allowsEmptyDisplayConfigurationForTesting: true,
             microphoneDevices: { [] },
-            streamFactory: defaultCaptureStreamFactory,
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory,
             recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler,
             isScreenLocked: { lockedState.current ?? false },
             unlockResumeDelay: {}
@@ -1307,6 +1308,7 @@ struct ScreenIntakeWarningTests {
                 checkScreenRecording: { true },
                 resetPromptedFlag: {}
             ),
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler
         )
         coordinator.publishScreenRecordingPermission(.granted)

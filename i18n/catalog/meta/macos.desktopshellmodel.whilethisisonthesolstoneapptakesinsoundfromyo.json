@@ -1,5 +1,5 @@
 {
-  "description": "while this is on, the solstone app takes in sound from your microphones, and all of it goes into your journal.",
+  "description": "while this is on, the solstone app takes in sound from your microphones and the sound your mac plays, and all of it goes into your journal.",
   "context": "Shown by Sources/solstone/DesktopShellModel.swift. Arguments preserve the existing presentation values.",
   "surfaces": [
     "native-app"
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "d57c1e09418af255326dfb02e21759838dd4b480045240165f8217b863626e25",
+  "source_revision": "5005846e927549eac2433cdfcf835d408074d24b0fec986069d41349896d2edc",
   "risk": "routine",
   "auto_merge": true
 }

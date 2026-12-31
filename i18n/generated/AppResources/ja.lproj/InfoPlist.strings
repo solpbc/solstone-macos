@@ -8,6 +8,8 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>メモをインポートするとき、solstoneアプリはこのmacにあるAppleの「メモ」アプリからメモを読み取り、そのすべてがジャーナルに入ります。</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>共有したものをsolstoneアプリが受け取り、そのすべてがジャーナルに入ります。</string>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>スクリーンショットをオンにすると、solstoneアプリはデスクトップにあるスクリーンショットを受け取ります。また、選択したフォルダからメモとファイルを受け取ります。探すよう指示すると、デスクトップにエクスポートがないかを調べます。ジャーナルに入るのは、自分で選んだものだけです。</string>
 	<key>NSDocumentsFolderUsageDescription</key>

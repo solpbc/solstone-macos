@@ -52,6 +52,20 @@ extension AppState {
         }
         i.microphoneLive = Self.deckLive(permissionSourceLiveState(for: .microphone))
 
+        i.systemAudioOn = config.isSystemAudioCaptureEnabled
+        i.systemAudioEverGranted = capture.systemAudioEverGranted
+        if !initialPermissionCheckComplete {
+            i.systemAudioAccess = .unknown
+        } else {
+            switch systemAudioAuthorizationCause {
+            case .authorized: i.systemAudioAccess = .granted
+            case .notDetermined: i.systemAudioAccess = .notAsked
+            case .denied: i.systemAudioAccess = .denied
+            case .unknown: i.systemAudioAccess = .unknown
+            }
+        }
+        i.systemAudioLive = Self.deckLive(permissionSourceLiveState(for: .systemAudio))
+
         i.screenOn = config.isScreenCaptureEnabled
         i.screenEverGranted = capture.screenRecordingEverGranted
         if !initialPermissionCheckComplete {
@@ -78,8 +92,8 @@ extension AppState {
         i.privateWindowsNeedAttention = effectivePrivateWindowsNeedAttention
         i.privateWindowsLine = UICopy.SETTINGS_ATTENTION_PRIVATE_WINDOWS
         if let error = errorMessage {
-            let sources = errorSources.isEmpty ? CaptureSources([.microphone, .screen]) : errorSources
-            if sources.contains(.microphone) { i.audioCaptureError = error }
+            let sources = errorSources.isEmpty ? CaptureSources.all : errorSources
+            if sources.intersects(.audio) { i.audioCaptureError = error }
             if sources.contains(.screen) { i.screenCaptureError = error }
         }
 
@@ -390,10 +404,12 @@ extension AppState {
         switch source {
         case .audio, .screen:
             if !on {
-                PermissionCompanionCoordinator.shared.dismissIfActive(
-                    for: source == .audio ? .microphone : .screenRecording,
-                    reason: .sourceTurnedOff
-                )
+                if source == .audio {
+                    PermissionCompanionCoordinator.shared.dismissIfActive(for: .microphone, reason: .sourceTurnedOff)
+                    PermissionCompanionCoordinator.shared.dismissIfActive(for: .systemAudio, reason: .sourceTurnedOff)
+                } else {
+                    PermissionCompanionCoordinator.shared.dismissIfActive(for: .screenRecording, reason: .sourceTurnedOff)
+                }
             }
             var next = config
             if source == .audio { next.isMicrophoneCaptureEnabled = on } else { next.isScreenCaptureEnabled = on }

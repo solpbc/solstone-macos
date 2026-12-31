@@ -8,6 +8,8 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>o app solstone lê as suas notas do app Notas neste mac quando você as importa, e tudo vai para o seu diário.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>o app solstone recebe o que você compartilha com ele, e tudo isso vai para o seu diário.</string>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>o app solstone recebe as capturas de tela na Mesa quando você ativa as capturas de tela, ou notas e arquivos das pastas que você escolhe, ou verifica a Mesa em busca de exportações quando você pede, e só o que você escolhe vai para o seu diário.</string>
 	<key>NSDocumentsFolderUsageDescription</key>

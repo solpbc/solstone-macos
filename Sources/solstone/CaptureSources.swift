@@ -13,7 +13,9 @@ public struct CaptureSources: OptionSet, Sendable, Codable, Hashable {
 
     public static let screen = CaptureSources(rawValue: 1 << 0)
     public static let microphone = CaptureSources(rawValue: 1 << 1)
-    public static let all: CaptureSources = [.screen, .microphone]
+    public static let systemAudio = CaptureSources(rawValue: 1 << 2)
+    public static let audio: CaptureSources = [.microphone, .systemAudio]
+    public static let all: CaptureSources = [.screen, .microphone, .systemAudio]
 
     public var includesScreen: Bool {
         contains(.screen)
@@ -23,16 +25,19 @@ public struct CaptureSources: OptionSet, Sendable, Codable, Hashable {
         contains(.microphone)
     }
 
+    public var includesSystemAudio: Bool {
+        contains(.systemAudio)
+    }
+
+    public func intersects(_ other: CaptureSources) -> Bool {
+        !isDisjoint(with: other)
+    }
+
     public var logDescription: String {
-        switch (contains(.screen), contains(.microphone)) {
-        case (true, true):
-            return "screen+mic"
-        case (true, false):
-            return "screen"
-        case (false, true):
-            return "mic"
-        case (false, false):
-            return "none"
-        }
+        var parts: [String] = []
+        if contains(.screen) { parts.append("screen") }
+        if contains(.microphone) { parts.append("mic") }
+        if contains(.systemAudio) { parts.append("sysaudio") }
+        return parts.isEmpty ? "none" : parts.joined(separator: "+")
     }
 }

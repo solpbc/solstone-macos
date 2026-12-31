@@ -211,6 +211,7 @@ final class FakeAudioManager: SegmentAudioManaging, @unchecked Sendable {
 
     let behavior: Behavior
     let startSystemAudioCount = LockedCounter()
+    let appendSystemAudioCount = LockedCounter()
     let addMicrophoneCount = LockedCounter()
     let finishAllCount = LockedCounter()
 
@@ -229,7 +230,9 @@ final class FakeAudioManager: SegmentAudioManaging, @unchecked Sendable {
         return "system"
     }
 
-    func appendSystemAudio(_ sampleBuffer: CMSampleBuffer) {}
+    func appendSystemAudio(_ sampleBuffer: CMSampleBuffer) {
+        appendSystemAudioCount.increment()
+    }
 
     func addMicrophone(_ device: AudioInputDevice) throws -> String {
         addMicrophoneCount.increment()
@@ -326,7 +329,6 @@ final class FakeCaptureSegment: CaptureSegmentWriting, @unchecked Sendable {
         sources: CaptureSources = .all,
         displayInfos: [DisplayInfo],
         filters: [CGDirectDisplayID: SCContentFilter],
-        audioFilter: SCContentFilter?,
         mics: [AudioInputDevice],
         micCaptureManager: MicrophoneCaptureManager?,
         systemAudioCaptureManager: SystemAudioCaptureManager?
@@ -339,11 +341,11 @@ final class FakeCaptureSegment: CaptureSegmentWriting, @unchecked Sendable {
         let startAfterGate = startsPersistentSystemAudio == .afterGate
             || startsPersistentSystemAudio == .bothSides
         if startBeforeGate {
-            try await systemAudioCaptureManager?.start(filter: SCContentFilter())
+            try await systemAudioCaptureManager?.start()
         }
         await startGate?.wait()
         if startAfterGate {
-            try await systemAudioCaptureManager?.start(filter: SCContentFilter())
+            try await systemAudioCaptureManager?.start()
         }
         if case .throwPartway = startBehavior {
             throw FakeCaptureError.startFailed

@@ -196,6 +196,7 @@ internal struct SetupSnapshotInput: Equatable, Sendable {
     let serviceIsDone: Bool
     let screenRecording: PermissionOutcome
     let microphone: PermissionOutcome
+    var systemAudio: PermissionOutcome = .notGranted
     let lastDeliveryOutcome: LastJournalDeliveryOutcome
     let now: Date
     var selectedSources: CaptureSources = .all
@@ -224,7 +225,8 @@ internal struct SetupSnapshotPresentation: Equatable, Sendable {
 internal func buildSetupSnapshot(_ input: SetupSnapshotInput) -> SetupSnapshotPresentation {
     let usableSource = !input.activeSources.isEmpty ||
         (input.selectedSources.contains(.screen) && input.screenRecording == .granted) ||
-        (input.selectedSources.contains(.microphone) && input.microphone == .granted)
+        (input.selectedSources.contains(.microphone) && input.microphone == .granted) ||
+        (input.selectedSources.contains(.systemAudio) && input.systemAudio == .granted)
 
     let localArtifactsRequired = input.serviceIsDone && input.topology == .local
 

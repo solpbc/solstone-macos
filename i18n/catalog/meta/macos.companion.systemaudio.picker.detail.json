@@ -1,0 +1,16 @@
+{
+  "description": "use the lower + if solstone isn't listed yet.",
+  "context": "Instruction in the floating companion panel on macOS 27.3+ telling the owner to use the lower + button under System Audio Recording Only if solstone is not listed yet. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 140,
+  "source_revision": "50c1d1afd916e8025b57cc79b084685101f30f099517168692d9752108bf4e09",
+  "risk": "routine",
+  "auto_merge": true
+}

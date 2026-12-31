@@ -1,0 +1,16 @@
+{
+  "description": "grant it so the sound your mac plays can go into your journal.",
+  "context": "Short explainer inside the computer sound permission repair card. source: Sources/solstone/SettingsView.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 160,
+  "source_revision": "bbeaab77afdb338c163ececd14bb0faabf2ef4dd0a5b6f21562a62b682be90e4",
+  "risk": "routine",
+  "auto_merge": true
+}

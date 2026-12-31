@@ -35,12 +35,17 @@ protocol CaptureLifecycleDelegate: AnyObject {
     func lifecycleTransitionToError(message: String, error: Error, trigger: String)
     func lifecycleProcessSegment(_ url: URL, useSleepActivity: Bool)
     func lifecycleProtectedVideoOnScreen() -> Bool
+    func lifecycleProtectedVideoOnScreen(for sources: CaptureSources?) -> Bool
     func lifecycleHoldForProtectedVideo()
 }
 
 extension CaptureLifecycleDelegate {
     func lifecyclePrepareResume(trigger: String) async throws {
         try await lifecyclePrepareResume(trigger: trigger, writeProtectedVideoNote: false)
+    }
+
+    func lifecycleProtectedVideoOnScreen(for sources: CaptureSources?) -> Bool {
+        lifecycleProtectedVideoOnScreen()
     }
 }
 

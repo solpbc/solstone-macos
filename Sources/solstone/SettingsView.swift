@@ -747,6 +747,9 @@ struct SettingsView: View {
         if source.contains(.microphone) {
             config.isMicrophoneCaptureEnabled = enabled
         }
+        if source.contains(.systemAudio) {
+            config.isSystemAudioCaptureEnabled = enabled
+        }
         if source.contains(.screen) {
             config.isScreenCaptureEnabled = enabled
         }
@@ -1074,6 +1077,7 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 20) {
             screenRecordingPermissionCard
             microphonePermissionCard
+            systemAudioPermissionCard
             permissionsReviewRow
             Spacer()
         }
@@ -1237,6 +1241,55 @@ struct SettingsView: View {
                         .accessibilityIdentifier(AXID.Settings.Permissions.microphoneGrantAccess)
                     case .unknown:
                         microphoneSettingsButton(message: UICopy.SETTINGS_SETUP_SHARED_COULD_NOT_CHECK)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    var systemAudioPermissionCard: some View {
+        PermissionRepairCardContainer {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(MacStrings.macos_uicopy_computersound())
+                    .font(.headline)
+                if appState.systemAudioGranted {
+                    permissionSourceLiveRow(source: .systemAudio)
+                } else {
+                    Text(UICopy.SETTINGS_PERMISSIONS_SYSTEM_AUDIO_EXPLAINER)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    switch appState.systemAudioAuthorizationCause {
+                    case .authorized:
+                        EmptyView()
+                    case .notDetermined:
+                        Button(UICopy.SETTINGS_PERMISSIONS_ENABLE_SYSTEM_AUDIO) {
+                            appState.beginGuidedSystemAudioPermission()
+                        }
+                        .buttonStyle(SetupPrimaryButtonStyle())
+                    case .denied:
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(UICopy.SETTINGS_PERMISSIONS_SYSTEM_AUDIO_DENIED)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Button(UICopy.SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS) {
+                                appState.beginGuidedSystemAudioPermission()
+                            }
+                            .buttonStyle(SetupPrimaryButtonStyle())
+                        }
+                    case .unknown:
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(UICopy.SETTINGS_SETUP_SHARED_COULD_NOT_CHECK)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Button(UICopy.SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS) {
+                                appState.beginGuidedSystemAudioPermission()
+                            }
+                            .buttonStyle(SetupPrimaryButtonStyle())
+                        }
                     }
                 }
             }
@@ -3156,21 +3209,32 @@ struct SettingsView: View {
         }
     }
 
-    var audioProcessingGroup: some View {
-        GroupBox(MacStrings.macos_settings_audioprocessing()) {
-            VStack(alignment: .leading, spacing: 8) {
+    var computerSoundGroup: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Toggle(MacStrings.macos_uicopy_computersound(), isOn: systemAudioCaptureBinding)
+
+            Text(MacStrings.macos_desktopsource_computersoundtakesin())
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if appState.config.isSystemAudioCaptureEnabled {
                 Toggle(MacStrings.macos_settingsview_silencemusicincomputersound(), isOn: silenceMusicBinding)
                     .help(MacStrings.macos_settings_silencesbackgroundmusicwhennobodystalking())
                     .accessibilityIdentifier(AXID.Settings.Microphones.silenceMusic)
 
                 Text(MacStrings.macos_settingsview_silencesportionsofcomputersoundwheremusicisde())
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text(MacStrings.macos_desktopsource_leftoutappliestocomputersound())
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(.vertical, 4)
         }
     }
-
 
     func refreshMicrophoneEmptyState() {
         if microphoneDisplayEntries.isEmpty && appState.audioDeviceMonitor.availableDevices.count > 0 {
@@ -3237,6 +3301,30 @@ struct SettingsView: View {
                 var config = appState.config
                 config.microphoneGain = snapGain(newValue)
                 appState.updateConfig(config)
+            }
+        )
+    }
+
+    var systemAudioCaptureBinding: Binding<Bool> {
+        Binding(
+            get: { appState.config.isSystemAudioCaptureEnabled },
+            set: { newValue in
+                if !newValue {
+                    PermissionCompanionCoordinator.shared.dismissIfActive(
+                        for: .systemAudio,
+                        reason: .sourceTurnedOff
+                    )
+                }
+                var config = appState.config
+                config.isSystemAudioCaptureEnabled = newValue
+                appState.updateConfig(config)
+                if newValue && appState.config.isMicrophoneCaptureEnabled && !appState.isSnapshot {
+                    appState.beginGuidedSystemAudioPermission()
+                } else if appState.config.isMicrophoneCaptureEnabled
+                            && (appState.isRecording || appState.pauseManager.isPaused)
+                            && !appState.isSnapshot {
+                    Task { await appState.applySelectedSourcesToRunningSession() }
+                }
             }
         )
     }
@@ -3958,6 +4046,14 @@ struct SettingsView: View {
             initialPermissionCheckComplete: appState.initialPermissionCheckComplete,
             cause: appState.microphoneAuthorizationCause
         )
+        let systemAudioOutcome: PermissionOutcome = {
+            guard appState.initialPermissionCheckComplete else { return .checking }
+            switch appState.systemAudioAuthorizationCause {
+            case .authorized: return .granted
+            case .notDetermined, .denied: return .notGranted
+            case .unknown: return .unavailable
+            }
+        }()
         return buildSetupSnapshot(SetupSnapshotInput(
             topology: setupTopology,
             solAppPlacement: setupProbeSnapshot.solAppPlacement,
@@ -3965,6 +4061,7 @@ struct SettingsView: View {
             serviceIsDone: appState.serviceIsDone,
             screenRecording: screenOutcome,
             microphone: microphoneOutcome,
+            systemAudio: systemAudioOutcome,
             lastDeliveryOutcome: primaryLastDeliveryOutcome,
             now: Date(),
             selectedSources: appState.config.selectedSources,

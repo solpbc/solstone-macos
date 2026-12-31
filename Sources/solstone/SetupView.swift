@@ -439,7 +439,7 @@ struct SetupView: View {
 
         return SetupStep(
             headline: UICopy.SETUP_MICROPHONE_HEADLINE,
-            explanations: [UICopy.SETUP_MICROPHONE_EXPLAINER]
+            explanations: [UICopy.SETUP_AUDIO_EXPLAINER]
         ) {
             SetupCard {
                 VStack(alignment: .leading, spacing: 14) {

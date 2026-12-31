@@ -125,12 +125,15 @@ final class AudioHandoffStream: @unchecked Sendable {
     private var droppedFrames = 0
     /// Audio past the cutoff has arrived, so everything before it has been routed.
     private var cutoffCovered = false
+    /// Any post-cutoff audio has been held or forwarded toward `successor`.
+    private var postCutoffAudioEmitted = false
 
     init(maximumHeldSeconds: Double) {
         self.maximumHeldSeconds = maximumHeldSeconds
     }
 
     var heldSeconds: Double { lock.withLock { heldSecondsTotal } }
+    var hasPostCutoffAudio: Bool { lock.withLock { postCutoffAudioEmitted } }
 
     /// The old writer finishes only once the buffer straddling the cutoff has
     /// arrived and given it its part, or after `timeout` for a quiet source.
@@ -167,7 +170,11 @@ final class AudioHandoffStream: @unchecked Sendable {
         lock.withLock {
             guard !closed else { return nil }
             // A buffer wholly after the cutoff goes straight on, untouched.
-            if case .some(.pcm(let forward)) = successor, let cutoff, time >= cutoff { cutoffCovered = true; return forward(buffer, time) }
+            if case .some(.pcm(let forward)) = successor, let cutoff, time >= cutoff {
+                cutoffCovered = true
+                postCutoffAudioEmitted = true
+                return forward(buffer, time)
+            }
             route(buffer, at: time)
             return nil
         }
@@ -178,7 +185,12 @@ final class AudioHandoffStream: @unchecked Sendable {
         lock.withLock {
             guard !closed else { return }
             let time = CMSampleBufferGetPresentationTimeStamp(buffer)
-            if case .some(.sample(let forward)) = successor, let cutoff, time >= cutoff { cutoffCovered = true; forward(buffer); return }
+            if case .some(.sample(let forward)) = successor, let cutoff, time >= cutoff {
+                cutoffCovered = true
+                postCutoffAudioEmitted = true
+                forward(buffer)
+                return
+            }
             guard let pcm = Self.pcm(from: buffer) else {
                 droppedFrames += CMSampleBufferGetNumSamples(buffer); return
             }
@@ -234,6 +246,7 @@ final class AudioHandoffStream: @unchecked Sendable {
             remainder = tail
             start = CMTimeAdd(time, CMTime(value: Int64(before), timescale: CMTimeScale(rate)))
         }
+        postCutoffAudioEmitted = true
         if let successor { successor.send(remainder, at: start); return }
         hold(remainder, at: start)
     }

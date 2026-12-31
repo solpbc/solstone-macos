@@ -1,0 +1,16 @@
+{
+  "description": "turn on solstone in the lower list",
+  "context": "Title in the floating companion panel on macOS 27.3+ docked beneath System Settings > Screen & System Audio Recording for the lower System Audio Recording Only list. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 100,
+  "source_revision": "0af350dd27c6444cc9e5631ad934eb54cb951271d404d260fe2641c4c03de66d",
+  "risk": "routine",
+  "auto_merge": true
+}

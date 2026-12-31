@@ -8,6 +8,7 @@ import Foundation
 /// macOS System Settings.
 enum PermissionCompanionTarget: String, Equatable, Hashable, Sendable, CaseIterable {
     case screenRecording
+    case systemAudio
     case accessibility
     case microphone
     case filesAndFolders
@@ -17,7 +18,7 @@ enum PermissionCompanionTarget: String, Equatable, Hashable, Sendable, CaseItera
     /// Preferred deep-link URLs into System Settings, tried in order.
     var systemSettingsURLs: [URL] {
         switch self {
-        case .screenRecording:
+        case .screenRecording, .systemAudio:
             return [URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!]
         case .accessibility:
             return [URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!]
@@ -38,7 +39,7 @@ enum PermissionCompanionTarget: String, Equatable, Hashable, Sendable, CaseItera
     /// Denied-recovery panes use a compact one-line docked reminder rather than a full guide.
     var isCompactReminder: Bool {
         switch self {
-        case .screenRecording, .accessibility:
+        case .screenRecording, .systemAudio, .accessibility:
             return false
         case .microphone, .filesAndFolders, .photos, .automation:
             return true
@@ -48,7 +49,7 @@ enum PermissionCompanionTarget: String, Equatable, Hashable, Sendable, CaseItera
     /// List-based Privacy panes that accept drag-and-drop of `solstone.app` on macOS 15–27.2.
     var supportsLegacyDrag: Bool {
         switch self {
-        case .screenRecording, .accessibility:
+        case .screenRecording, .systemAudio, .accessibility:
             return true
         case .microphone, .filesAndFolders, .photos, .automation:
             return false
@@ -59,7 +60,7 @@ enum PermissionCompanionTarget: String, Equatable, Hashable, Sendable, CaseItera
     /// on macOS 27.3+ (Accessibility on 27.3+ uses `+ → Recently Requested`, not a file chooser).
     var supportsCopyAppPathOn273: Bool {
         switch self {
-        case .screenRecording:
+        case .screenRecording, .systemAudio:
             return true
         case .accessibility, .microphone, .filesAndFolders, .photos, .automation:
             return false
@@ -499,6 +500,8 @@ enum HomeMediaSwitchAction: Equatable, Sendable {
     case turnOnAlreadyPermitted
     case openPaneAndRequestMicrophone
     case openPaneAndOpenMicrophoneSettings
+    case openPaneAndRequestSystemAudio
+    case openPaneAndOpenSystemAudioSettings
     case openPaneOnly
     case openPaneAndPromptScreenFirstTime
     case openPaneAndOpenScreenSettings
@@ -508,6 +511,9 @@ enum HomeMediaSwitchAction: Equatable, Sendable {
         on: Bool,
         microphoneGranted: Bool,
         microphoneCause: MicrophoneAuthorizationCause,
+        systemAudioOn: Bool = false,
+        systemAudioGranted: Bool = true,
+        systemAudioCause: SystemAudioAuthorizationCause = .authorized,
         screenGranted: Bool,
         screenNeedsRestart: Bool,
         screenHasPrompted: Bool
@@ -515,17 +521,29 @@ enum HomeMediaSwitchAction: Equatable, Sendable {
         guard on else { return .turnOff }
         switch source {
         case .audio:
-            if microphoneGranted { return .turnOnAlreadyPermitted }
-            switch microphoneCause {
-            case .notDetermined:
-                return .openPaneAndRequestMicrophone
-            case .denied, .unknown:
-                return .openPaneAndOpenMicrophoneSettings
-            case .restricted:
-                return .openPaneOnly
-            case .authorized:
-                return .turnOnAlreadyPermitted
+            if !microphoneGranted {
+                switch microphoneCause {
+                case .notDetermined:
+                    return .openPaneAndRequestMicrophone
+                case .denied, .unknown:
+                    return .openPaneAndOpenMicrophoneSettings
+                case .restricted:
+                    return .openPaneOnly
+                case .authorized:
+                    break
+                }
             }
+            if systemAudioOn && !systemAudioGranted {
+                switch systemAudioCause {
+                case .notDetermined:
+                    return .openPaneAndRequestSystemAudio
+                case .denied, .unknown:
+                    return .openPaneAndOpenSystemAudioSettings
+                case .authorized:
+                    break
+                }
+            }
+            return .turnOnAlreadyPermitted
         case .screen:
             if screenGranted { return .turnOnAlreadyPermitted }
             if screenNeedsRestart { return .openPaneOnly }

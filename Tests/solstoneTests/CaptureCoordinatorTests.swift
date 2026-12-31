@@ -868,7 +868,7 @@ struct CaptureCoordinatorTests {
     }
 
     @Test func autoRecoverySuppressesOwnerErrorScopesNoDisplaysToScreenAndSanitizesRawNSError() async throws {
-        // 1. Dual-source [.screen, .microphone] session throwing noDisplaysAvailable across every
+        // 1. Screen-only [.screen] session throwing noDisplaysAvailable across every
         // recovery attempt stays suppressed while auto-recovering and surfaces ONLY on .screen once exhausted.
         let scheduler1 = FakeRecoveryScheduler()
         let suite1 = "CaptureCoordinatorWave3.1.\(UUID().uuidString)"
@@ -880,7 +880,7 @@ struct CaptureCoordinatorTests {
             shareableContentProvider: { throw CaptureManager.CaptureError.noDisplaysAvailable }
         )
         defer { try? FileManager.default.removeItem(at: root1) }
-        coordinator1.captureManager.setSessionSourcesForTesting([.screen, .microphone])
+        coordinator1.captureManager.setSessionSourcesForTesting([.screen])
         coordinator1.activate()
 
         await coordinator1.captureManager.enterNoDisplayRecovery()
@@ -905,6 +905,39 @@ struct CaptureCoordinatorTests {
         #expect(surfaced.sources == .screen)
         #expect(surfaced.message == MacStrings.macos_capture_alldisplays())
 
+        // 1b. Multi-source [.screen, .systemAudio] session where display lookup throws noDisplaysAvailable
+        // and the fallback system-audio tap also fails to start must still scope ownerCaptureError to .screen ONLY
+        // (falsifying removal of the `.noDisplaysAvailable -> .screen` scoping clause).
+        let scheduler1b = FakeRecoveryScheduler()
+        let suite1b = "CaptureCoordinatorWave3.1b.\(UUID().uuidString)"
+        let defaults1b = try #require(UserDefaults(suiteName: suite1b))
+        defer { defaults1b.removePersistentDomain(forName: suite1b) }
+        let (coordinator1b, root1b) = try makeCoordinator(
+            recoveryScheduler: scheduler1b,
+            permissionDefaults: defaults1b,
+            shareableContentProvider: { throw CaptureManager.CaptureError.noDisplaysAvailable },
+            systemAudioTapFactory: { _, _ in
+                FakeSystemAudioTap(startError: CoreAudioTapError.createTapFailed(-1))
+            }
+        )
+        defer { try? FileManager.default.removeItem(at: root1b) }
+        coordinator1b.captureManager.setSessionSourcesForTesting([.screen, .systemAudio])
+        coordinator1b.activate()
+
+        await coordinator1b.captureManager.enterNoDisplayRecovery()
+        await coordinator1b.captureManager.lifecycleManager.noteDisplayChange()
+        #expect(coordinator1b.captureManager.lastErrorSources == .screen)
+
+        var guardTicks1b = 0
+        while coordinator1b.captureManager.isAutoRecovering && guardTicks1b < 30 {
+            await scheduler1b.fireNext()
+            guardTicks1b += 1
+        }
+        #expect(!coordinator1b.captureManager.isAutoRecovering)
+        let surfaced1b = try #require(coordinator1b.ownerCaptureError)
+        #expect(surfaced1b.sources == .screen)
+        #expect(surfaced1b.message == MacStrings.macos_capture_alldisplays())
+
         // 2. Fresh coordinator negative twin: raw NSError prose stays suppressed while recovering
         // and sanitizes to SETTINGS_OBSERVATION_RECOVERY_FALLBACK once automatic recovery exhausts.
         let rawError = NSError(
@@ -922,7 +955,7 @@ struct CaptureCoordinatorTests {
             shareableContentProvider: { throw rawError }
         )
         defer { try? FileManager.default.removeItem(at: root2) }
-        coordinator2.captureManager.setSessionSourcesForTesting([.screen, .microphone])
+        coordinator2.captureManager.setSessionSourcesForTesting([.screen])
         coordinator2.activate()
 
         coordinator2.captureManager.lifecycleTransitionToError(
@@ -950,7 +983,11 @@ struct CaptureCoordinatorTests {
         let root = try makeTempDirectory("ever-granted")
         defer { try? FileManager.default.removeItem(at: root) }
 
-        let captureManager = CaptureManager(storageManager: StorageManager(baseDirectory: root))
+        let captureManager = CaptureManager(
+            storageManager: StorageManager(baseDirectory: root),
+            systemAudioPermissionProvider: .constant(cause: .denied),
+            systemAudioTapFactory: FakeSystemAudioTapFactory().factory
+        )
         let coordinator = CaptureCoordinator(
             captureManager: captureManager,
             pauseManager: PauseManager(),
@@ -958,6 +995,7 @@ struct CaptureCoordinatorTests {
             isTerminating: { false },
             configProvider: { (.all, [], []) },
             bannerSink: { _ in },
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler,
             permissionDefaults: defaults
         )
@@ -978,6 +1016,7 @@ struct CaptureCoordinatorTests {
             isTerminating: { false },
             configProvider: { (.all, [], []) },
             bannerSink: { _ in },
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler,
             permissionDefaults: defaults
         )
@@ -997,6 +1036,7 @@ struct CaptureCoordinatorTests {
             isTerminating: { false },
             configProvider: { (.all, [], []) },
             bannerSink: { _ in },
+            systemAudioPermissionProvider: .constant(cause: .denied),
             permissionPollScheduler: PermissionPollTestScheduler().scheduler,
             permissionDefaults: defaults
         )
@@ -1018,22 +1058,29 @@ struct CaptureCoordinatorTests {
         recoveryScheduler: FakeRecoveryScheduler? = nil,
         permissionDefaults: UserDefaults? = nil,
         shareableContentProvider: (@MainActor () async throws -> SCShareableContent)? = nil,
+        systemAudioTapFactory: SystemAudioCaptureManager.TapFactory? = nil,
         classifiedLog: any ClassifiedLogSinking = LoggerClassifiedLogSink.general
     ) throws -> (CaptureCoordinator, URL) {
         let root = try makeTempDirectory("capture-coordinator")
         let storageManager = StorageManager(baseDirectory: root)
         let captureManager: CaptureManager
+        let effectiveTapFactory = systemAudioTapFactory ?? FakeSystemAudioTapFactory().factory
         if let recoveryScheduler {
             captureManager = CaptureManager(
                 storageManager: storageManager,
                 shareableContentProvider: shareableContentProvider ?? { try await SCShareableContent.current },
-                streamFactory: defaultCaptureStreamFactory,
+                systemAudioPermissionProvider: .constant(cause: .authorized),
+                systemAudioTapFactory: effectiveTapFactory,
                 recoveryScheduler: { delay, fire in
                     recoveryScheduler.schedule(delay: delay, fire: fire)
                 }
             )
         } else {
-            captureManager = CaptureManager(storageManager: storageManager)
+            captureManager = CaptureManager(
+                storageManager: storageManager,
+                systemAudioPermissionProvider: .constant(cause: .authorized),
+                systemAudioTapFactory: effectiveTapFactory
+            )
         }
         let coordinator = CaptureCoordinator(
             captureManager: captureManager,
@@ -1045,6 +1092,7 @@ struct CaptureCoordinatorTests {
             setAsideSink: setAsideSink,
             startOperation: startOperation,
             screenPermissionProvider: screenPermissionProvider,
+            systemAudioPermissionProvider: .constant(cause: .authorized),
             permissionPollScheduler: permissionPollScheduler ?? PermissionPollTestScheduler().scheduler,
             classifiedLog: classifiedLog,
             permissionDefaults: permissionDefaults ?? UserDefaults(suiteName: "CaptureCoordinatorTests.\(UUID().uuidString)")!

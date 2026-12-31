@@ -65,15 +65,21 @@ public final class CaptureCoordinator {
     private var storedScreenRecordingGranted = false
     public var screenRecordingGranted: Bool { storedScreenRecordingGranted }
     internal var microphoneAuthorizationCause: MicrophoneAuthorizationCause = .unknown
+    internal var systemAudioAuthorizationCause: SystemAudioAuthorizationCause = .unknown
     public internal(set) var initialPermissionCheckComplete = false
     public private(set) var microphoneEverGranted = false
     public private(set) var screenRecordingEverGranted = false
+    public private(set) var systemAudioEverGranted = false
     public internal(set) var captureQueuedForJournalReadiness = false
     public internal(set) var audioReconciledCount: Int = 0
     public internal(set) var isStartDeferredForProtectedVideo = false
 
     public var microphoneGranted: Bool {
         microphoneAuthorizationCause == .authorized
+    }
+
+    public var systemAudioGranted: Bool {
+        systemAudioAuthorizationCause == .authorized
     }
 
     public var permittedSources: CaptureSources {
@@ -83,6 +89,9 @@ public final class CaptureCoordinator {
         }
         if microphoneGranted {
             sources.insert(.microphone)
+        }
+        if systemAudioGranted {
+            sources.insert(.systemAudio)
         }
         return sources
     }
@@ -111,11 +120,14 @@ public final class CaptureCoordinator {
     var onCaptureStateChanged: (@MainActor (CaptureManager.State) -> Void)?
     var onOwnerCaptureErrorChanged: (@MainActor (OwnerCaptureError?) -> Void)?
     var onPauseTriggered: (@MainActor () -> Void)?
+    var onInitialPermissionCheckComplete: (@MainActor () -> Void)?
+    var onSystemAudioAuthorizationChanged: (@MainActor (_ wasGranted: Bool, _ isGranted: Bool) -> Void)?
     private let bannerSink: BannerSink
     private let setAsideSink: @MainActor (String) -> Void
     private let startOperation: StartOperation
     private let recorder: DiagnosticEvidenceRecorder
     private let screenPermissionProvider: ScreenRecordingPermissionProvider
+    private let systemAudioPermissionProvider: SystemAudioPermissionProvider
     private let permissionPollScheduler: PermissionPollScheduler
     private let logAdapter: DiagnosticEvidenceLoggingAdapter
     private let classifiedLog: any ClassifiedLogSinking
@@ -123,6 +135,7 @@ public final class CaptureCoordinator {
     private let now: @MainActor () -> Date
     private static let micEverGrantedDefaultsKey = "SolstoneMicrophoneEverGranted"
     private static let screenEverGrantedDefaultsKey = "SolstoneScreenRecordingEverGranted"
+    private static let systemAudioEverGrantedDefaultsKey = "SolstoneSystemAudioEverGranted"
     private let screenProbeFastWindow: TimeInterval
     private let screenProbeSlowInterval: TimeInterval
     private var screenProbeEpoch: Date
@@ -149,6 +162,7 @@ public final class CaptureCoordinator {
         startOperation: StartOperation? = nil,
         recorder: DiagnosticEvidenceRecorder = .dormant,
         screenPermissionProvider: ScreenRecordingPermissionProvider = .live,
+        systemAudioPermissionProvider: SystemAudioPermissionProvider = .live,
         permissionPollScheduler: PermissionPollScheduler = .live(),
         logAdapter: DiagnosticEvidenceLoggingAdapter = .live,
         classifiedLog: any ClassifiedLogSinking = LoggerClassifiedLogSink.general,
@@ -166,12 +180,14 @@ public final class CaptureCoordinator {
         self.setAsideSink = setAsideSink
         self.recorder = recorder
         self.screenPermissionProvider = screenPermissionProvider
+        self.systemAudioPermissionProvider = systemAudioPermissionProvider
         self.permissionPollScheduler = permissionPollScheduler
         self.logAdapter = logAdapter
         self.classifiedLog = classifiedLog
         self.permissionDefaults = permissionDefaults
         self.microphoneEverGranted = permissionDefaults.bool(forKey: Self.micEverGrantedDefaultsKey)
         self.screenRecordingEverGranted = permissionDefaults.bool(forKey: Self.screenEverGrantedDefaultsKey)
+        self.systemAudioEverGranted = permissionDefaults.bool(forKey: Self.systemAudioEverGrantedDefaultsKey)
         self.now = now
         self.screenProbeFastWindow = screenProbeFastWindow
         self.screenProbeSlowInterval = screenProbeSlowInterval
@@ -193,8 +209,8 @@ public final class CaptureCoordinator {
             let current = configProvider()
             return (disabled: current.disabled, enabled: current.enabled)
         }
-        self.captureManager.configuredSourcesIncludeScreen = { [configProvider] in
-            configProvider().sources.contains(.screen)
+        self.captureManager.configuredSources = { [configProvider] in
+            configProvider().sources
         }
         self.captureManager.onScreenFailureChanged = { [weak self] failure in
             self?.screenFailure = failure
@@ -203,6 +219,12 @@ public final class CaptureCoordinator {
             Task { @MainActor in
                 await self?.stopRecording(reason: .userStopped)
             }
+        }
+        self.captureManager.onLivenessTick = { [weak self] in
+            _ = self?.refreshSystemAudioAuthorization()
+        }
+        self.captureManager.onSystemAudioPermissionRevoked = { [weak self] in
+            _ = self?.refreshSystemAudioAuthorization()
         }
         self.activationObserver = NotificationCenter.default.addObserver(
             forName: NSApplication.didBecomeActiveNotification,
@@ -218,6 +240,14 @@ public final class CaptureCoordinator {
     public func protectedVideoBlocksAutomaticScreenCaptureRead() -> Bool {
         let config = configProvider()
         guard config.sources.contains(.screen) else { return false }
+        return captureManager.protectedVideoOnScreen(sourcesIncludeScreen: true)
+    }
+
+    internal func protectedVideoBlocksAutomaticCapture() -> Bool {
+        let config = configProvider()
+        let screenApplies = !isUserStopped && config.sources.contains(.screen) && screenPermissionProvider.preflight()
+        let systemAudioApplies = config.sources.contains(.systemAudio) && systemAudioGranted
+        guard screenApplies || systemAudioApplies else { return false }
         return captureManager.protectedVideoOnScreen(sourcesIncludeScreen: true)
     }
 
@@ -304,7 +334,7 @@ public final class CaptureCoordinator {
             return
         }
         if let audioIssue = captureManager.currentAudioCaptureIssue {
-            setOwnerCaptureError(OwnerCaptureError(message: audioIssue, sources: .microphone))
+            setOwnerCaptureError(OwnerCaptureError(message: audioIssue, sources: .audio))
         } else {
             setOwnerCaptureError(nil)
         }
@@ -365,10 +395,7 @@ public final class CaptureCoordinator {
         }
 
         let config = configProvider()
-        if !isUserStopped,
-           config.sources.contains(.screen),
-           screenPermissionProvider.preflight(),
-           captureManager.protectedVideoOnScreen(sourcesIncludeScreen: true) {
+        if protectedVideoBlocksAutomaticCapture() {
             isStartDeferredForProtectedVideo = true
             return
         }
@@ -421,8 +448,14 @@ public final class CaptureCoordinator {
                         publicFields: [:]
                     )
                 )
-                if admissionSet.contains(.screen) {
+                let affectedPermissionSources = failure.permissionDeniedSources.isEmpty
+                    ? admissionSet
+                    : failure.permissionDeniedSources
+                if affectedPermissionSources.contains(.screen) && admissionSet.contains(.screen) {
                     publishScreenRecordingPermission(.notGranted)
+                }
+                if affectedPermissionSources.contains(.systemAudio) && admissionSet.contains(.systemAudio) {
+                    _ = refreshSystemAudioAuthorization()
                 }
                 syncOwnerCaptureError()
             } else {
@@ -456,9 +489,9 @@ public final class CaptureCoordinator {
         let outcome = await captureManager.enqueueTransition(.stop(reason: reason))
         if reason == .userStopped {
             if case .committed = outcome {
+                let remainingSources = configProvider().sources.intersection(admittedPermittedSources)
                 if wasRecording,
-                   configProvider().sources.contains(.microphone),
-                   microphoneGranted,
+                   !remainingSources.isEmpty,
                    !isExplicitlyStopped,
                    !pauseManager.isPaused,
                    !isTerminating() {
@@ -500,6 +533,36 @@ public final class CaptureCoordinator {
             microphoneAuthorizationCause = cause
         }
         publishMicrophoneAuthorization(cause)
+    }
+
+    @discardableResult
+    internal func refreshSystemAudioAuthorization(notifyChange: Bool = true) -> Bool {
+        let wasGranted = systemAudioGranted
+        let cause = systemAudioPermissionProvider.readAuthorization()
+        if systemAudioAuthorizationCause != cause {
+            systemAudioAuthorizationCause = cause
+        }
+        publishSystemAudioAuthorization(cause)
+        let isGranted = systemAudioGranted
+        if notifyChange && wasGranted != isGranted {
+            onSystemAudioAuthorizationChanged?(wasGranted, isGranted)
+        }
+        return isGranted
+    }
+
+    internal func systemAudioHasPrompted() -> Bool {
+        systemAudioPermissionProvider.hasPrompted()
+    }
+
+    internal func markSystemAudioPrompted() {
+        systemAudioPermissionProvider.markPrompted()
+    }
+
+    @discardableResult
+    internal func requestSystemAudioAuthorization() async -> Bool {
+        systemAudioPermissionProvider.markPrompted()
+        _ = await systemAudioPermissionProvider.requestAuthorization()
+        return refreshSystemAudioAuthorization(notifyChange: false)
     }
 
     private func startPermissionPolling() {
@@ -566,6 +629,13 @@ public final class CaptureCoordinator {
         }
         publishMicrophoneAuthorization(microphoneCause)
 
+        _ = refreshSystemAudioAuthorization(notifyChange: false)
+
+        let deferredForProtectedVideo = protectedVideoBlocksAutomaticCapture()
+        if isStartDeferredForProtectedVideo != deferredForProtectedVideo {
+            isStartDeferredForProtectedVideo = deferredForProtectedVideo
+        }
+
         let admissionSet = configProvider().sources.intersection(admittedPermittedSources)
 
         // Auto-start if admitted sources exist, not explicitly stopped, not user stopped, not paused, not already recording, and recovery is not scheduled
@@ -586,6 +656,7 @@ public final class CaptureCoordinator {
 
         if !initialPermissionCheckComplete {
             initialPermissionCheckComplete = true
+            onInitialPermissionCheckComplete?()
         }
     }
 
@@ -612,6 +683,12 @@ public final class CaptureCoordinator {
         guard !screenRecordingEverGranted else { return }
         screenRecordingEverGranted = true
         permissionDefaults.set(true, forKey: Self.screenEverGrantedDefaultsKey)
+    }
+
+    private func markSystemAudioEverGranted() {
+        guard !systemAudioEverGranted else { return }
+        systemAudioEverGranted = true
+        permissionDefaults.set(true, forKey: Self.systemAudioEverGrantedDefaultsKey)
     }
 
     internal func publishScreenRecordingPermission(_ evidence: ScreenRecordingPermissionEvidence) {
@@ -659,6 +736,12 @@ public final class CaptureCoordinator {
             recorder.enqueue(.microphoneNotGranted)
         case .unavailable:
             recorder.enqueue(.microphoneUnavailable)
+        }
+    }
+
+    private func publishSystemAudioAuthorization(_ cause: SystemAudioAuthorizationCause) {
+        if cause == .authorized {
+            markSystemAudioEverGranted()
         }
     }
 

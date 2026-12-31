@@ -304,12 +304,16 @@ extension SettingsView {
         if source == .audio || source == .screen {
             if source == .audio, on, !appState.isSnapshot {
                 appState.refreshMicrophoneAuthorization()
+                _ = appState.refreshSystemAudioAuthorization(notifyChange: false)
             }
             let action = HomeMediaSwitchAction.resolve(
                 source: source,
                 on: on,
                 microphoneGranted: appState.microphoneGranted,
                 microphoneCause: appState.microphoneAuthorizationCause,
+                systemAudioOn: appState.config.isSystemAudioCaptureEnabled,
+                systemAudioGranted: appState.systemAudioGranted,
+                systemAudioCause: appState.systemAudioAuthorizationCause,
                 screenGranted: appState.screenRecordingGranted,
                 screenNeedsRestart: appState.capture.screenRecordingNeedsRestart,
                 screenHasPrompted: appState.capture.screenRecordingHasPrompted()
@@ -318,12 +322,20 @@ extension SettingsView {
             case .turnOff:
                 appState.setDeckSource(source, on: false)
             case .turnOnAlreadyPermitted:
-                appState.capture.clearOwnerStop()
+                if source == .audio {
+                    appState.capture.clearExplicitStop()
+                } else {
+                    appState.capture.clearOwnerStop()
+                }
                 appState.setDeckSource(source, on: true)
             case .openPaneAndRequestMicrophone, .openPaneAndOpenMicrophoneSettings:
                 appState.setDeckSource(.audio, on: true)
                 openPane(.source(.audio))
-                appState.beginGuidedMicrophonePermission()
+                appState.beginGuidedAudioPermissions()
+            case .openPaneAndRequestSystemAudio, .openPaneAndOpenSystemAudioSettings:
+                appState.setDeckSource(.audio, on: true)
+                openPane(.source(.audio))
+                appState.beginGuidedSystemAudioPermission()
             case .openPaneOnly:
                 appState.setDeckSource(source, on: true)
                 openPane(.source(source))

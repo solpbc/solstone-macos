@@ -190,3 +190,107 @@ final class FakeCaptureStreamFactory {
         }
     }
 }
+
+@MainActor
+final class FakeSystemAudioTap: SystemAudioTapControlling {
+    let startCount = LockedCounter()
+    let stopCount = LockedCounter()
+    let updateCount = LockedCounter()
+
+    var isDeviceRunning = false
+    private(set) var inFlightUpdates = 0
+    private(set) var maxConcurrentUpdates = 0
+    var startError: Error?
+    var stopError: Error?
+    var updateError: Error?
+    private(set) var startedExclusions: [SystemAudioExclusionPolicy] = []
+    private(set) var updatedExclusions: [SystemAudioExclusionPolicy] = []
+    private(set) var onSampleBuffer: (@Sendable (CMSampleBuffer) -> Void)?
+    private(set) var onError: (@Sendable (Error) -> Void)?
+
+    private var startGates: [OneShotContinuationGate]
+    private var stopGates: [OneShotContinuationGate]
+    private var updateGates: [OneShotContinuationGate]
+
+    init(
+        startGates: [OneShotContinuationGate] = [],
+        stopGates: [OneShotContinuationGate] = [],
+        updateGates: [OneShotContinuationGate] = [],
+        startError: Error? = nil,
+        stopError: Error? = nil,
+        updateError: Error? = nil
+    ) {
+        self.startGates = startGates
+        self.stopGates = stopGates
+        self.updateGates = updateGates
+        self.startError = startError
+        self.stopError = stopError
+        self.updateError = updateError
+    }
+
+    func startCapture(
+        exclusions: SystemAudioExclusionPolicy,
+        mediaBudget: AudioMediaBudget,
+        onSampleBuffer: @escaping @Sendable (CMSampleBuffer) -> Void,
+        onError: @escaping @Sendable (Error) -> Void
+    ) async throws {
+        startCount.increment()
+        startedExclusions.append(exclusions)
+        self.onSampleBuffer = onSampleBuffer
+        self.onError = onError
+        if !startGates.isEmpty {
+            await startGates.removeFirst().wait()
+        }
+        if let startError {
+            throw startError
+        }
+        isDeviceRunning = true
+    }
+
+    func updateExclusions(_ exclusions: SystemAudioExclusionPolicy) async throws {
+        inFlightUpdates += 1
+        maxConcurrentUpdates = max(maxConcurrentUpdates, inFlightUpdates)
+        defer { inFlightUpdates -= 1 }
+        updateCount.increment()
+        updatedExclusions.append(exclusions)
+        if !updateGates.isEmpty {
+            await updateGates.removeFirst().wait()
+        }
+        if let updateError {
+            throw updateError
+        }
+    }
+
+    func stopCapture() async throws {
+        stopCount.increment()
+        isDeviceRunning = false
+        if !stopGates.isEmpty {
+            await stopGates.removeFirst().wait()
+        }
+        if let stopError {
+            throw stopError
+        }
+    }
+}
+
+@MainActor
+final class FakeSystemAudioTapFactory {
+    private var queuedTaps: [FakeSystemAudioTap]
+    private(set) var createdTaps: [FakeSystemAudioTap] = []
+
+    init(_ taps: [FakeSystemAudioTap] = []) {
+        self.queuedTaps = taps
+    }
+
+    func enqueue(_ tap: FakeSystemAudioTap) {
+        queuedTaps.append(tap)
+    }
+
+    var factory: SystemAudioCaptureManager.TapFactory {
+        { _, _ in
+            let tap = self.queuedTaps.isEmpty ? FakeSystemAudioTap() : self.queuedTaps.removeFirst()
+            self.createdTaps.append(tap)
+            return tap
+        }
+    }
+}

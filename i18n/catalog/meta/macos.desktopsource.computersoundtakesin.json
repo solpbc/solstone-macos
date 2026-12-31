@@ -1,0 +1,16 @@
+{
+  "description": "takes in the sound your mac plays, including calls and media, and all of it goes into your journal.",
+  "context": "Caption under the computer sound toggle on the audio source page. source: Sources/solstone/SettingsView.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "a6e7c2c6cb46272310129a6b4406c5bbddd14059c1f085b3d22db293e0a08cd9",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "microphone and computer sound",
+  "context": "Combined active capture source label when microphone and computer sound are running without screen. source: Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 100,
+  "source_revision": "5564d7572f0670875f366f5ba59fb92da9d3a1ac6458ca9db5c8c7d9f58936db",
+  "risk": "routine",
+  "auto_merge": true
+}
