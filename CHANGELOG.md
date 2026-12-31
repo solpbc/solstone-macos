@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- if an app you left out started playing just as computer sound came on, its sound could get into your journal. solstone now checks again before computer sound starts. if your mac can't list the apps, computer sound waits and your microphones can keep going.
 - status and the menu bar could say "all caught up" while files, notes, photos or screenshots were still waiting on your mac for something like a journal update. now they say you're connected. open the source, or the folder, to see what it's waiting for.
 - if you started without a journal and created one later, you could be left on a settings page with setup unfinished. now the solstone app takes you through the last steps.
 

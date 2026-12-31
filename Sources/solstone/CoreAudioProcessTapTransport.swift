@@ -13,6 +13,9 @@ public enum CoreAudioTapError: Error, Equatable, Sendable {
     case permissionDenied
     case createTapFailed(OSStatus)
     case readTapPropertyFailed(OSStatus)
+    case processListFailed(stage: String, status: OSStatus)
+    case incompleteProcessList
+    case exclusionsChangedDuringSetup
     case createAggregateDeviceFailed(OSStatus)
     case createIOProcFailed(OSStatus)
     case startDeviceFailed(OSStatus)
@@ -256,24 +259,45 @@ public enum CoreAudioProcessExclusionResolver {
         return excluded.sorted()
     }
 
-    /// Reads the live Core Audio process list from `kAudioObjectSystemObject`.
-    /// Read-only HAL property query; requires zero TCC permissions.
-    public static func liveProcessSnapshots() -> [CoreAudioProcessSnapshot] {
+    /// HAL can return success with only the IDs that fit. Leave space for arrivals and
+    /// size again once if the array fills up. Even a quiet Mac should list this client.
+    static func processObjectIDs(
+        size: (inout UInt32) -> OSStatus,
+        read: (inout UInt32, UnsafeMutableRawPointer) -> OSStatus
+    ) throws -> [AudioObjectID] {
+        let stride = UInt32(MemoryLayout<AudioObjectID>.stride)
+        for attempt in 0...1 {
+            var bytes: UInt32 = 0
+            let status = size(&bytes)
+            if status == kAudioHardwareBadPropertySizeError && attempt == 0 { continue }
+            guard status == noErr else { throw CoreAudioTapError.processListFailed(stage: "size", status: status) }
+            if bytes == 0 { continue }
+            let (capacity, overflow) = bytes.addingReportingOverflow(2 * stride)
+            guard !overflow, bytes.isMultiple(of: stride) else { throw CoreAudioTapError.incompleteProcessList }
+            var ids = [AudioObjectID](repeating: kAudioObjectUnknown, count: Int(capacity / stride))
+            var used = capacity
+            let readStatus = ids.withUnsafeMutableBytes { read(&used, $0.baseAddress!) }
+            if readStatus == kAudioHardwareBadPropertySizeError && attempt == 0 { continue }
+            guard readStatus == noErr else { throw CoreAudioTapError.processListFailed(stage: "data", status: readStatus) }
+            if used == 0 || used == capacity { continue }
+            guard used < capacity, used.isMultiple(of: stride) else { throw CoreAudioTapError.incompleteProcessList }
+            ids.removeLast(Int((capacity - used) / stride))
+            return ids
+        }
+        throw CoreAudioTapError.incompleteProcessList
+    }
+
+    public static func liveProcessSnapshots() throws -> [CoreAudioProcessSnapshot] {
+        let system = AudioObjectID(kAudioObjectSystemObject)
         var addr = AudioObjectPropertyAddress(
             mSelector: kAudioHardwarePropertyProcessObjectList,
             mScope: kAudioObjectPropertyScopeGlobal,
             mElement: kAudioObjectPropertyElementMain
         )
-        var size: UInt32 = 0
-        guard AudioObjectGetPropertyDataSize(AudioObjectID(kAudioObjectSystemObject), &addr, 0, nil, &size) == noErr,
-              size > 0 else {
-            return []
-        }
-        let count = Int(size) / MemoryLayout<AudioObjectID>.size
-        var objectIDs = [AudioObjectID](repeating: kAudioObjectUnknown, count: count)
-        guard AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject), &addr, 0, nil, &size, &objectIDs) == noErr else {
-            return []
-        }
+        let objectIDs = try processObjectIDs(
+            size: { AudioObjectGetPropertyDataSize(system, &addr, 0, nil, &$0) },
+            read: { AudioObjectGetPropertyData(system, &addr, 0, nil, &$0, $1) }
+        )
 
         var result: [CoreAudioProcessSnapshot] = []
         result.reserveCapacity(objectIDs.count)
@@ -638,8 +662,13 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
 
     private let sampleQueue: DispatchQueue
     private let permissionProvider: SystemAudioPermissionProvider
-    private let processSnapshotsProvider: @Sendable () -> [CoreAudioProcessSnapshot]
+    private let processSnapshotsProvider: @Sendable () throws -> [CoreAudioProcessSnapshot]
     private let ownPID: pid_t
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+    var _listenForTesting: ((@escaping @MainActor () -> Void) -> OSStatus)?
+    var _startDeviceForTesting: (([AudioObjectID]) -> Void)?
+    var _isStartedForTesting: Bool { isStarted }
+#endif
 
     private var tapID: AudioObjectID = kAudioObjectUnknown
     private var aggregateDeviceID: AudioObjectID = kAudioObjectUnknown
@@ -667,7 +696,7 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
     public init(
         sampleQueue: DispatchQueue,
         permissionProvider: SystemAudioPermissionProvider = .live,
-        processSnapshotsProvider: @escaping @Sendable () -> [CoreAudioProcessSnapshot] = { CoreAudioProcessExclusionResolver.liveProcessSnapshots() },
+        processSnapshotsProvider: @escaping @Sendable () throws -> [CoreAudioProcessSnapshot] = { try CoreAudioProcessExclusionResolver.liveProcessSnapshots() },
         ownPID: pid_t = getpid()
     ) {
         self.sampleQueue = sampleQueue
@@ -707,11 +736,10 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
         isStarted = true
         rebuildGeneration &+= 1
         do {
+            try installHALListeners()
             try buildAndStartHardwareTap()
-            installHALListeners()
         } catch {
-            teardownHardwareTap()
-            isStarted = false
+            stopFailedTap(error)
             throw error
         }
     }
@@ -720,17 +748,23 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
         let previous = activePolicy
         activePolicy = exclusions
         guard isStarted else { return }
-        let nextObjectIDs = CoreAudioProcessExclusionResolver.excludedObjectIDs(
-            from: processSnapshotsProvider(),
-            policy: exclusions,
-            ownPID: ownPID
+        try refreshExclusions(bundleIDsChanged: previous.exactCaseExcludedBundleIDs != exclusions.exactCaseExcludedBundleIDs)
+    }
+
+    private func resolvedExclusions() throws -> [AudioObjectID] {
+        CoreAudioProcessExclusionResolver.excludedObjectIDs(
+            from: try processSnapshotsProvider(), policy: activePolicy, ownPID: ownPID
         )
-        guard previous.exactCaseExcludedBundleIDs != exclusions.exactCaseExcludedBundleIDs || nextObjectIDs != appliedExcludedObjectIDs else {
-            return
+    }
+
+    private func refreshExclusions(bundleIDsChanged: Bool) throws {
+        do {
+            if !bundleIDsChanged, try resolvedExclusions() == appliedExcludedObjectIDs { return }
+        } catch {
+            stopFailedTap(error)
+            throw error
         }
-        // Fail-closed rebuild: stop the old IOProc immediately before creating the updated tap
-        // so zero audio from a newly excluded app can leak while rebuilding (~5ms).
-        try failClosedRebuild(reason: "exclusions changed")
+        try failClosedRebuild(reason: "audio exclusions changed")
     }
 
     public func reanchorTimeline() {
@@ -766,11 +800,13 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
     // MARK: - Hardware Lifecycle
 
     private func buildAndStartHardwareTap() throws {
-        let excludedIDs = CoreAudioProcessExclusionResolver.excludedObjectIDs(
-            from: processSnapshotsProvider(),
-            policy: activePolicy,
-            ownPID: ownPID
-        )
+        let excludedIDs = try resolvedExclusions()
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let start = _startDeviceForTesting {
+            try startIfCurrent(excludedIDs) { start(excludedIDs) }
+            return
+        }
+#endif
         let description = CATapDescription(monoGlobalTapButExcludeProcesses: excludedIDs)
         description.name = "solstone system audio"
         description.isPrivate = true
@@ -869,12 +905,11 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
         // never open their physical mic input or force Bluetooth HFP downgrade.
         Self.disableNonTapInputStreams(aggregateDeviceID: createdAggID, ioProcID: validProcID, tapStreamCount: 1)
 
-        let startStatus = AudioDeviceStart(createdAggID, validProcID)
-        guard startStatus == noErr else {
-            throw CoreAudioTapError.startDeviceFailed(startStatus)
+        try startIfCurrent(excludedIDs) {
+            let startStatus = AudioDeviceStart(createdAggID, validProcID)
+            guard startStatus == noErr else { throw CoreAudioTapError.startDeviceFailed(startStatus) }
         }
 
-        appliedExcludedObjectIDs = excludedIDs
         appliedOutputDeviceUID = outputUID
         appliedAggregateSampleRate = Self.readNominalSampleRate(deviceID: createdAggID) ?? effectiveASBD.mSampleRate
         appliedTapASBD = tapASBD
@@ -1034,35 +1069,62 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
         appliedTapASBD = nil
     }
 
+    // A replacement tap already has a writer. Verify before the first possible callback.
+    private func startIfCurrent(_ ids: [AudioObjectID], start: () throws -> Void) throws {
+        guard try resolvedExclusions() == ids else { throw CoreAudioTapError.exclusionsChangedDuringSetup }
+        try start()
+        appliedExcludedObjectIDs = ids
+    }
+
+    private func stopFailedTap(_ error: Error) {
+        isStarted = false
+        teardownHardwareTap()
+        removeHALListeners()
+        Logger.audio.error("[SystemAudio] Tap stopped: \(String(describing: error), privacy: .public)")
+    }
+
     private func failClosedRebuild(reason: String) throws {
         guard isStarted else { return }
         Logger.audio.info("[SystemAudio] Fail-closed Core Audio tap rebuild: \(reason, privacy: .public)")
         teardownHardwareTap()
-        guard permissionProvider.readAuthorization() == .authorized else {
-            isStarted = false
-            throw CoreAudioTapError.permissionDenied
-        }
         do {
+            guard permissionProvider.readAuthorization() == .authorized else {
+                throw CoreAudioTapError.permissionDenied
+            }
             try buildAndStartHardwareTap()
         } catch {
-            teardownHardwareTap()
-            isStarted = false
+            stopFailedTap(error)
             throw error
         }
     }
 
     // MARK: - HAL Listeners
 
-    private func installHALListeners() {
+    private func installHALListeners() throws {
         removeHALListeners()
         let gen = rebuildGeneration
-        processListListener = HALPropertyListener(
-            objectID: AudioObjectID(kAudioObjectSystemObject),
-            selector: kAudioHardwarePropertyProcessObjectList
-        ) { [weak self] in
+        let changed: @MainActor () -> Void = { [weak self] in
             guard let self, self.isStarted, self.rebuildGeneration == gen else { return }
-            self.handleProcessListChanged()
+            do {
+                try self.refreshExclusions(bundleIDsChanged: false)
+            } catch {
+                self.activeOnError?(error)
+            }
         }
+        let status = registerListeners(generation: gen, changed: changed)
+        guard status == noErr else { throw CoreAudioTapError.processListFailed(stage: "listener", status: status) }
+    }
+
+    private func registerListeners(generation gen: UInt64, changed: @escaping @MainActor () -> Void) -> OSStatus {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let listen = _listenForTesting { return listen(changed) }
+#endif
+        let listener = HALPropertyListener(
+            objectID: AudioObjectID(kAudioObjectSystemObject),
+            selector: kAudioHardwarePropertyProcessObjectList,
+            onChange: changed
+        )
+        processListListener = listener
         defaultOutputListener = HALPropertyListener(
             objectID: AudioObjectID(kAudioObjectSystemObject),
             selector: kAudioHardwarePropertyDefaultOutputDevice
@@ -1070,6 +1132,7 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
             guard let self, self.isStarted, self.rebuildGeneration == gen else { return }
             self.handleDefaultOutputChanged()
         }
+        return listener.registrationStatus
     }
 
     private func installTapFormatListener(tapID: AudioObjectID) {
@@ -1122,20 +1185,6 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
         tapFormatListener = nil
         aggregateRateListener?.invalidate()
         aggregateRateListener = nil
-    }
-
-    private func handleProcessListChanged() {
-        let nextObjectIDs = CoreAudioProcessExclusionResolver.excludedObjectIDs(
-            from: processSnapshotsProvider(),
-            policy: activePolicy,
-            ownPID: ownPID
-        )
-        guard nextObjectIDs != appliedExcludedObjectIDs else { return }
-        do {
-            try failClosedRebuild(reason: "audio process list changed")
-        } catch {
-            activeOnError?(error)
-        }
     }
 
     private func handleDefaultOutputChanged() {
