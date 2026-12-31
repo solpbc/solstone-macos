@@ -10,6 +10,9 @@ extension Notification.Name {
     static let openAboutWindow = Notification.Name("app.solstone.observer.openAbout")
 }
 
+/// Opens the window and presses its create button for the owner.
+let createJournalRoute = "create-journal"
+
 /// Opens the window on a route: a legacy place name, or `source:<id>` for a source's page.
 @MainActor
 func openSolstoneWindow(appState: AppState, route: String?) {
@@ -41,6 +44,7 @@ struct ShellMenuContent: View {
             canResume: controls.resume,
             hasJournal: appState.deckHasJournal,
             canOpenJournal: appState.canOpenJournal,
+            offersJournal: appState.menuOffersJournal,
             update: updateController.durableUpdateStatus,
             importHasFault: appState.importHasFault,
             noDeliveryYet: appState.hasNoDeliveryYet
@@ -109,6 +113,9 @@ struct ShellMenuContent: View {
             Button(row.title) { appState.requestOpenJournal(.root) }
                 .disabled(!enabled)
                 .accessibilityIdentifier(AXID.Menubar.openJournalButton)
+        case .createJournal:
+            Button(row.title) { openSolstoneWindow(appState: appState, route: createJournalRoute) }
+                .accessibilityIdentifier(AXID.Menubar.createJournal)
         case .about:
             Button(row.title) { NotificationCenter.default.post(name: .openAboutWindow, object: nil) }
                 .accessibilityIdentifier(AXID.Menubar.aboutButton)

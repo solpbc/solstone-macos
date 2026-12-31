@@ -379,6 +379,7 @@ extension AppState {
         i.upload = deckUploadPhase(uploadCoordinator.status)
         let bySource = waitingCountsBySource
         i.waitingSources = StatusWaitingSource.allCases.filter { (bySource[$0] ?? 0) > 0 }
+        i.waitingCounts = bySource
         i.pending = bySource.values.reduce(0, +)
         i.hasInterruptedRecording = uploadCoordinator.hasInterruptedRecording
         i.waitingUnavailable = uploadCoordinator.waitingUnavailable || importSource?.snapshot.storeUnreadable == true
@@ -404,6 +405,27 @@ extension AppState {
     }
 
     var journalPill: JournalPill { deriveJournalPill(journalPillInputs) }
+
+    var homeJournalStage: HomeJournalStage? {
+        deriveHomeJournalStage(
+            isNeverPairedLocalOnly: isNeverPairedLocalOnly, pill: journalPill, firstFill: currentFirstFill != nil
+        )
+    }
+
+    /// Nil when another journal has been connected since.
+    var currentFirstFill: FirstJournalFill? {
+        firstFill.flatMap { $0.journal == tunnelLifecycleOwner.pairingIdentityRead ? $0 : nil }
+    }
+
+    /// Runs with every change to the count or the connection, whether or not Home is showing.
+    func advanceFirstFill() {
+        guard let fill = currentFirstFill else { return }
+        let next = fill.advanced(pill: journalPill, pending: journalPillInputs.pending)
+        if next != firstFill { firstFill = next }
+    }
+
+    /// Setup has its own create step while it's open, so the menu leaves it to that.
+    var menuOffersJournal: Bool { canOfferLocalJournal && setupModel.phase == nil }
 
     /// The one switch action every surface shares. Obsidian's on needs a folder, so its caller
     /// opens its page instead; this only turns it off.

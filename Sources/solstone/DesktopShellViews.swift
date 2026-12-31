@@ -7,21 +7,15 @@ import SetupChrome
 import SolstoneCore
 import SwiftUI
 
-// The window's home: the deck on the warm ground, and the pane beside it, defaulting to two-door
-// journal setup before first pairing with 0 waiting memories, and to status once memories wait or
-// a journal is connected. At phone width it becomes one column that pushes like the iPhone.
+// The window's home: the deck on the warm ground, and the pane beside it. The pane is about the
+// journal until there is one and what waited for it has gone in, then status. At phone width it
+// becomes one column that pushes like the iPhone.
 extension SettingsView {
     @ViewBuilder
     func deskHome(scrollProxy: ScrollViewProxy) -> some View {
         let visibleSources = Set(visibleDeckSources(appState.deckInputs))
-        let pillInputs = appState.journalPillInputs
-        let pane = resolveHomePane(
-            explicit: homePane,
-            visibleSources: visibleSources,
-            isNeverPairedLocalOnly: appState.isNeverPairedLocalOnly,
-            waitingPending: pillInputs.pending,
-            waitingUnavailable: pillInputs.waitingUnavailable
-        )
+        let stage = appState.homeJournalStage
+        let pane = resolveHomePane(explicit: homePane, visibleSources: visibleSources, journalStage: stage)
         Group {
             if shellLayout == .phone {
                 if phonePushed {
@@ -56,8 +50,9 @@ extension SettingsView {
                 .padding(20)
                 .frame(maxWidth: .infinity, alignment: .topLeading)
         }
-        // Each pane opens at its top, however far down the last one was scrolled.
-        .id(pane)
+        // Each pane opens at its top, however far down the last one was scrolled. The journal's
+        // pane stays put as its count changes.
+        .id(pane.scrollIdentity)
         // The pane's sheet runs to the window's top edge, like the ground beside it.
         .background(DeckPaneGround().ignoresSafeArea(edges: .top))
     }
@@ -73,6 +68,7 @@ extension SettingsView {
         if shellLayout == .phone {
             phonePushed = false
         } else {
+            if homePane == nil { appState.firstFill = nil }
             homePane = nil
         }
     }
@@ -100,6 +96,9 @@ extension SettingsView {
                     deckHeaderGreeting(size: 26)
                     HStack(spacing: 10) { deckHeaderControls(paused: paused, pane: pane) }
                 }
+            }
+            if shellLayout == .phone, case .waiting(let count) = appState.homeJournalStage {
+                JournalWaitingRow(count: count, onCreate: createJournal)
             }
             if appState.tilePins?.unpinFailed == true {
                 Text(MacStrings.macos_deck_unpinfailed())
@@ -239,13 +238,18 @@ extension SettingsView {
 
     /// Compact phone-width Home footer matching Welcome wording (`create your journal` +
     /// `i already have a journal`), kept separate from `localJournalActions` for all other callers.
+    /// While memories wait, the row above the tiles has the create button instead.
+    @ViewBuilder
     var compactLocalJournalFooter: some View {
+        let waiting = if case .waiting = appState.homeJournalStage { true } else { false }
         VStack(spacing: 6) {
-            Button(action: createJournal) {
-                Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
+            if !waiting {
+                Button(action: createJournal) {
+                    Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(SetupPrimaryButtonStyle())
+                .accessibilityIdentifier(AXID.Deck.journalPill)
             }
-            .buttonStyle(SetupPrimaryButtonStyle())
-            .accessibilityIdentifier(AXID.Deck.journalPill)
             Button {
                 showPairingFlow = true
                 navigate(.service)
@@ -463,8 +467,8 @@ extension SettingsView {
                     appState.markSettingsTabVisited(.status)
                     refreshSetupProbes()
                 }
-        case .localJournalSetup:
-            localJournalSetupPane
+        case .journal(let stage):
+            homeJournalPane(stage)
         case .importPage:
             DesktopImportPage(
                 appState: appState,
@@ -494,17 +498,24 @@ extension SettingsView {
         }
     }
 
-    private var localJournalSetupPane: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            paneHeader(MacStrings.macos_desktop_shared_copy_setupjournalcardheading(), closable: false)
-            LocalJournalTwoDoorSetup(
-                createAccessibilityID: AXID.Deck.journalPill,
-                connectAccessibilityID: nil,
+    private func homeJournalPane(_ stage: HomeJournalStage) -> some View {
+        let hasJournal = switch stage {
+        case .invite, .waiting: false
+        case .connecting, .connected, .filling: true
+        }
+        return VStack(alignment: .leading, spacing: 16) {
+            paneHeader(MacStrings.macos_desktop_shared_copy_setupjournalcardheading(), closable: hasJournal)
+            HomeJournalPane(
+                stage: stage,
+                mark: hasJournal ? appState.confirmedMark : nil,
+                waiting: appState.journalPillInputs.waitingCounts,
+                most: appState.firstFill?.most ?? 0,
                 onCreate: createJournal,
                 onConnect: {
                     showPairingFlow = true
                     navigate(.service)
-                }
+                },
+                onOpen: { appState.requestOpenJournal(.root) }
             )
         }
     }
@@ -831,8 +842,7 @@ struct DeckPaneGround: View {
     var body: some View { SetupChromeColor.sheet(for: scheme) }
 }
 
-/// Shared warm two-door journal setup used on the unpaired wide Home right pane (at 0 waiting)
-/// and in `your journal` settings when no local journal is discovered.
+/// Warm two-door journal setup in `your journal` settings when no local journal is discovered.
 struct LocalJournalTwoDoorSetup: View {
     let createAccessibilityID: String?
     let connectAccessibilityID: String?

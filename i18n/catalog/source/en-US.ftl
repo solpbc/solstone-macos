@@ -4143,6 +4143,28 @@ macos.local.tile = connect your journal to open this tile.
 
 macos.local.added = added { $time }
 
+macos.local.home = give your memories a home
+
+macos.local.homeinvite = turn on a source any time. what comes in waits on this mac until you have a journal.
+
+macos.local.homewaiting = { $count ->
+    [one] { $count } memory is waiting for your journal
+   *[other] { $count } memories are waiting for your journal
+}
+
+macos.local.homewaitingline = once your journal is connected, what's waiting goes in. a journal you create here lives on this mac.
+
+macos.local.homefilling = your memories are going in
+
+macos.local.homeconnected = your journal is connected
+
+macos.local.homeleft = { $count ->
+    [one] { $count } still to go in
+   *[other] { $count } still to go in
+}
+
+macos.local.createmenu = create your journal…
+
 macos.local.count = { $count ->
     [one] { $count } memory waiting
    *[other] { $count } memories waiting

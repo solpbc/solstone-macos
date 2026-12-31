@@ -1724,6 +1724,38 @@
 			<string>အမှတ်တရ ⁨%2$@⁩ ခု စောင့်နေသည်</string>
 		</dict>
 	</dict>
+	<key>m6d61636f732e6c6f63616c2e686f6d656c656674</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ still to go in</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ still to go in</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6c6f63616c2e686f6d6577616974696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ memory is waiting for your journal</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ memories are waiting for your journal</string>
+		</dict>
+	</dict>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b62797465636f756e74</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

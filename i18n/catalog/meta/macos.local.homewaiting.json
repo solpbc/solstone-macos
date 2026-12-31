@@ -1,0 +1,27 @@
+{
+  "description": "Heading while memories wait on this Mac and there is no journal yet.",
+  "context": "Mac app home, the pane about the journal. Heading while memories wait on this Mac and there is no journal yet.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "a803f60c892e5dc96a66f17493b3bdd3ae7f23f187bc9f0d1e16e5bbe28a3937",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

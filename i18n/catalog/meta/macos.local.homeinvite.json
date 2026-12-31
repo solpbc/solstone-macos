@@ -1,0 +1,16 @@
+{
+  "description": "turn on a source any time. what comes in waits on this mac until you have a journal.",
+  "context": "Mac app home, the pane about the journal. Under the heading \"give your memories a home\".",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "be9979f6f90d3792455671c8a46f6ecba217de9016ad9b00b88095685b7b5ede",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- while you set up your first journal, home now keeps it in view: what's waiting for it, then how many memories are still to go in. you can also create a journal from the menu bar.
 - when you connect to the journal on the same mac, the solstone app now checks that it's yours and shows "this is your journal" under its mark, instead of asking you about it. a pasted link still asks.
 - computer sound now lives under audio alongside microphones and no longer needs screen recording or reopening the solstone app. if you already have audio on when you update, macos asks once for computer sound access. apps you leave out under screen stay out of computer sound too.
 - when audio or screen doesn't have permission yet, turning it on from home now starts the macos permission step right away and opens that source's page with the permission button at the top.

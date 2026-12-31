@@ -2448,6 +2448,8 @@
 	<string>连接你的 journal</string>
 	<key>m6d61636f732e6c6f63616c2e637265617465</key>
 	<string>创建你的 journal</string>
+	<key>m6d61636f732e6c6f63616c2e6372656174656d656e75</key>
+	<string>create your journal…</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f64657669636573</key>
 	<string>设备</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b</key>
@@ -2466,6 +2468,16 @@
 	<string>我已经有 journal 了</string>
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
 	<string>在运行 journal 的电脑或任意已配对设备上打开你的 journal 仪表盘。</string>
+	<key>m6d61636f732e6c6f63616c2e686f6d65</key>
+	<string>give your memories a home</string>
+	<key>m6d61636f732e6c6f63616c2e686f6d65636f6e6e6563746564</key>
+	<string>your journal is connected</string>
+	<key>m6d61636f732e6c6f63616c2e686f6d6566696c6c696e67</key>
+	<string>your memories are going in</string>
+	<key>m6d61636f732e6c6f63616c2e686f6d65696e76697465</key>
+	<string>turn on a source any time. what comes in waits on this mac until you have a journal.</string>
+	<key>m6d61636f732e6c6f63616c2e686f6d6577616974696e676c696e65</key>
+	<string>once your journal is connected, what's waiting goes in. a journal you create here lives on this mac.</string>
 	<key>m6d61636f732e6c6f63616c2e696e6a6f75726e616c</key>
 	<string>在你的 journal 里</string>
 	<key>m6d61636f732e6c6f63616c2e6d6f7265</key>

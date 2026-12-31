@@ -612,6 +612,15 @@ struct DesktopShellModelTests {
                       hasJournal: hasJournal, canOpenJournal: canOpen, update: update)
     }
 
+    @Test func menuOffersAJournalUnderWhatIsWaitingForOne() {
+        let rows = shellMenuRows(
+            tiles: [], pill: .localWaiting(12), pausedLine: nil, canPause: true, canResume: false,
+            hasJournal: false, canOpenJournal: false, offersJournal: true
+        )
+        #expect(Array(rows.prefix(3)) == [.status("12 memories waiting"), .createJournal, .pause])
+        #expect(!menu([]).contains(.createJournal))
+    }
+
     @Test func menuLeadsWithEachSourceThatNeedsAttentionAndNamesNoOther() {
         var inputs = DeckInputs()
         inputs.screenAccess = .denied

@@ -23517,6 +23517,18 @@
       "selector": null
     },
     {
+      "id": "macos.local.createmenu",
+      "resource": "m6d61636f732e6c6f63616c2e6372656174656d656e75",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.local.demodevices",
       "resource": "m6d61636f732e6c6f63616c2e64656d6f64657669636573",
       "namespace": "macos.local",
@@ -23615,6 +23627,140 @@
     {
       "id": "macos.local.find",
       "resource": "m6d61636f732e6c6f63616c2e66696e64",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.home",
+      "resource": "m6d61636f732e6c6f63616c2e686f6d65",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.homeconnected",
+      "resource": "m6d61636f732e6c6f63616c2e686f6d65636f6e6e6563746564",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.homefilled",
+      "resource": "m6d61636f732e6c6f63616c2e686f6d6566696c6c6564",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.homefilling",
+      "resource": "m6d61636f732e6c6f63616c2e686f6d6566696c6c696e67",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.homeinvite",
+      "resource": "m6d61636f732e6c6f63616c2e686f6d65696e76697465",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.homeleft",
+      "resource": "m6d61636f732e6c6f63616c2e686f6d656c656674",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.local.homequeued",
+      "resource": "m6d61636f732e6c6f63616c2e686f6d65717565756564",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.homewaiting",
+      "resource": "m6d61636f732e6c6f63616c2e686f6d6577616974696e67",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.local.homewaitingline",
+      "resource": "m6d61636f732e6c6f63616c2e686f6d6577616974696e676c696e65",
       "namespace": "macos.local",
       "owner": "macos",
       "tombstone": false,

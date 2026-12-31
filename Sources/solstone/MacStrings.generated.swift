@@ -6776,6 +6776,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_local_createmenu() -> String {
+        render("m6d61636f732e6c6f63616c2e6372656174656d656e75", [])
+    }
+
+    @usableFromInline
     static func macos_local_demodevices() -> String {
         render("m6d61636f732e6c6f63616c2e64656d6f64657669636573", [])
     }
@@ -6818,6 +6823,41 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_local_find() -> String {
         render("m6d61636f732e6c6f63616c2e66696e64", [])
+    }
+
+    @usableFromInline
+    static func macos_local_home() -> String {
+        render("m6d61636f732e6c6f63616c2e686f6d65", [])
+    }
+
+    @usableFromInline
+    static func macos_local_homeconnected() -> String {
+        render("m6d61636f732e6c6f63616c2e686f6d65636f6e6e6563746564", [])
+    }
+
+    @usableFromInline
+    static func macos_local_homefilling() -> String {
+        render("m6d61636f732e6c6f63616c2e686f6d6566696c6c696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_local_homeinvite() -> String {
+        render("m6d61636f732e6c6f63616c2e686f6d65696e76697465", [])
+    }
+
+    @usableFromInline
+    static func macos_local_homeleft(_ count: Int) -> String {
+        render("m6d61636f732e6c6f63616c2e686f6d656c656674", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_local_homewaiting(_ count: Int) -> String {
+        render("m6d61636f732e6c6f63616c2e686f6d6577616974696e67", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_local_homewaitingline() -> String {
+        render("m6d61636f732e6c6f63616c2e686f6d6577616974696e676c696e65", [])
     }
 
     @usableFromInline

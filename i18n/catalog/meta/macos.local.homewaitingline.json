@@ -1,0 +1,16 @@
+{
+  "description": "once your journal is connected, what's waiting goes in. a journal you create here lives on this mac.",
+  "context": "Mac app home, the pane about the journal. Under the list of what is waiting, above \"create your journal\" and \"i already have a journal\". \"your journal\" is whichever journal the owner connects.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "cfe542b971eb235d414d529fe373fab91a40f73de33540424659a1545b5da75f",
+  "risk": "routine",
+  "auto_merge": true
+}

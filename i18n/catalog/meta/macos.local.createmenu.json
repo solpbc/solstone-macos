@@ -1,0 +1,16 @@
+{
+  "description": "create your journal…",
+  "context": "Mac app home, the pane about the journal. Menu bar menu item. The ellipsis says it opens the app and asks for more.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "955079ea735af7133364208541690b720967220c87a53ade85d4d482084d7f14",
+  "risk": "routine",
+  "auto_merge": true
+}

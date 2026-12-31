@@ -605,6 +605,10 @@ struct SettingsView: View {
             if pending == "dashboardLock" {
                 navigate(.service)
                 focusDashboardLock = true
+            } else if pending == createJournalRoute {
+                navigate(.home)
+                phonePushed = false
+                createJournal()
             } else if pending == "import" {
                 shelf = .home
                 homePane = .importPage

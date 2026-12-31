@@ -180,6 +180,38 @@ struct DesktopShellSnapshotTests {
         }
     }
 
+    @Test(arguments: [CGFloat(420), CGFloat(900), CGFloat(1160)])
+    func homeWhileMemoriesWait(_ width: CGFloat) throws {
+        for dark in [false, true] {
+            let app = state(.fresh)
+            app.snapshotDeckInputs?.microphoneOn = true
+            app.snapshotDeckInputs?.screenOn = true
+            app.snapshotDeckInputs?.microphoneAccess = .granted
+            app.snapshotDeckInputs?.systemAudioAccess = .granted
+            app.snapshotDeckInputs?.screenAccess = .granted
+            app.snapshotJournalPillInputs = JournalPillInputs(
+                hasJournal: false, pending: 12, waitingSources: [.screen, .audio, .import],
+                waitingCounts: [.audio: 7, .screen: 3, .import: 2]
+            )
+            try render(
+                SettingsView(appState: app, updateController: updateController(), selectedTab: .home, initialStorageUsedMB: 42),
+                size: CGSize(width: width, height: 700), to: "home-journal-waiting-\(Int(width))", dark: dark
+            )
+        }
+    }
+
+    @Test func homeWhileTheFirstMemoriesGoIn() throws {
+        for (name, stage) in [("connecting", HomeJournalStage.connecting), ("connected", .connected(left: 12)), ("filling", .filling(left: 8)), ("ready", .connected(left: 0))] {
+            for dark in [false, true] {
+                let pane = HomeJournalPane(
+                    stage: stage, mark: .uiTestSample, waiting: [:], most: 12, onCreate: {}, onConnect: {}, onOpen: {}
+                )
+                try render(pane.padding(20).frame(width: 400, height: 420, alignment: .topLeading).background(DeckPaneGround()),
+                           size: CGSize(width: 400, height: 420), to: "home-journal-\(name)", dark: dark)
+            }
+        }
+    }
+
     @Test func unpairedNormalizationSurfaces() throws {
         for dark in [false, true] {
             // Wide Home at 0 waiting defaults to two-door your journal; compact 420x640 uses clean footer

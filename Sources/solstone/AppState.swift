@@ -245,6 +245,8 @@ public final class AppState {
     @ObservationIgnored var terminalTakeoverDriver: TerminalTakeoverDriver?
     @ObservationIgnored var terminalTakeoverHost: TerminalTakeoverHost = .live()
     @ObservationIgnored private var sourceTotals: SourceTotals?
+    /// Set when this Mac's first journal connects with memories waiting for it.
+    var firstFill: FirstJournalFill?
 #if DEBUG || SOLSTONE_TEST_SUPPORT
     /// Snapshot renders set the deck's facts directly, so every state can be drawn without a session.
     var snapshotDeckInputs: DeckInputs?
@@ -2045,7 +2047,11 @@ public final class AppState {
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
         browserRepair.destinationGeneration += 1
 #endif
+        let waited = isNeverPairedLocalOnly ? journalPillInputs.pending : 0
         await tunnelLifecycleOwner.reevaluatePairing()
+        if waited > 0, !isNeverPairedLocalOnly {
+            firstFill = FirstJournalFill(journal: tunnelLifecycleOwner.pairingIdentityRead, most: waited)
+        }
         reconcileDashboardLockPairing()
         notices.routeOrPairingChanged()
         uploadCoordinator.refreshLastJournalDelivery()
@@ -4503,6 +4509,7 @@ public final class AppState {
             _ = importSource?.takeoutPhotosData
             _ = glow?.available
             _ = glow?.pending
+            _ = agentSessions
         } onChange: { [weak self] in
             Task { @MainActor in self?.observeSyncPresentation() }
         }
@@ -4543,6 +4550,7 @@ public final class AppState {
         if syncPresentationLingers != lingers {
             syncPresentationLingers = lingers
         }
+        advanceFirstFill()
         syncPresentationTimerTask?.cancel()
         syncPresentationTimerTask = nil
         let deadlines = [
@@ -5485,6 +5493,7 @@ public final class AppState {
         guard canOpenJournal, !usesLegacySameMacBrowserDoor, journalPage.fillsWindow != false,
               findJournalWindow(in: NSApp?.windows ?? [])?.attachedSheet == nil else { return }
         if openSceneIds.contains(.journal), journalOpenIntent != nil {
+            if firstFill?.emptied == true { firstFill = nil }
             NotificationCenter.default.post(name: .openJournalWindow, object: nil)
         } else {
             openJournalWindowDirectly()
@@ -5576,6 +5585,7 @@ public final class AppState {
     }
 
     private func askForJournalPage(_ destination: JournalWindowDestination) {
+        if firstFill?.emptied == true { firstFill = nil }
         nextJournalOpenIntentID += 1
         journalOpenIntent = JournalOpenIntent(
             id: nextJournalOpenIntentID,

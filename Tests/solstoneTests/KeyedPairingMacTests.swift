@@ -1293,6 +1293,51 @@ struct KeyedPairingMacTests {
     }
 
     @MainActor
+    @Test func theFirstJournalRemembersHowMuchWasWaitingForIt() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let model = SetupModel(enabled: true, mailboxDirectory: dir)
+        #expect(model.setPhase(.journal))
+        #expect(model.finishLocally())
+        let rig = try OwnJournalRig(setupModel: model)
+        rig.state.snapshotJournalPillInputs = JournalPillInputs(hasJournal: false, pending: 12)
+        #expect(rig.state.homeJournalStage == .waiting(12))
+        #expect(rig.state.menuOffersJournal)
+        rig.answers(try KeyedTestFixtures.derivedJID())
+        _ = await runOwnerSameMachineLink(appState: rig.state, journalMarkDriver: rig.driver)
+
+        #expect(rig.state.firstFill?.most == 12)
+        rig.state.snapshotJournalPillInputs = JournalPillInputs(pending: 8)
+        rig.state.refreshSyncPresentation()
+        #expect(rig.state.homeJournalStage == .connected(left: 8))
+        rig.state.snapshotJournalPillInputs?.activelyTransferring = true
+        #expect(rig.state.homeJournalStage == .filling(left: 8))
+        #expect(!rig.state.menuOffersJournal)
+        rig.state.snapshotJournalPillInputs = JournalPillInputs()
+        rig.state.refreshSyncPresentation()
+        #expect(rig.state.homeJournalStage == .connected(left: 0))
+
+        // It's about that journal only, and it ends with the next new memory even with Home closed.
+        let kept = rig.state.firstFill
+        rig.state.firstFill = FirstJournalFill(journal: .absent, most: 12)
+        #expect(rig.state.homeJournalStage == nil)
+        rig.state.firstFill = kept
+        rig.state.openJournalImportPage()
+        #expect(rig.state.firstFill == nil)
+        rig.state.firstFill = kept
+        rig.state.snapshotJournalPillInputs = JournalPillInputs(pending: 1)
+        rig.state.refreshSyncPresentation()
+        #expect(rig.state.firstFill == nil)
+        #expect(rig.state.homeJournalStage == nil)
+
+        // A create pressed as the link landed doesn't open setup over the journal it brought.
+        #expect(!model.createJournalFromApp())
+        #expect(model.phase == nil)
+        await rig.owner.stop()
+    }
+
+    @MainActor
     @Test func aPastedLinkStillAsksEvenForThisMacsJournal() async throws {
         let rig = try OwnJournalRig()
         await rig.state.pairingCoordinator.submitKeyedPairingLink(Data(KeyedTestFixtures.loopback07.utf8))

@@ -1,0 +1,16 @@
+{
+  "description": "your memories are going in",
+  "context": "Mac app home, the pane about the journal. Heading while what waited is being sent to the first journal.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "61ef6cd2e77f88af4b1a149603c55f1bcaa1776bc9b6f39bb4ac86a67edad9d9",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -275,7 +275,7 @@ struct SetupStepViewTests {
 #if DEBUG
     enum JournalOnThisMac: CaseIterable {
         case none, running, onDisk, onDiskSinceAsking
-        case handedOverMeanwhile
+        case fromTheMenu, handedOverMeanwhile
     }
 
     @Test(arguments: JournalOnThisMac.allCases)
@@ -324,7 +324,12 @@ struct SetupStepViewTests {
         }
         try await waitUntil { mounted != nil }
         let settings = try #require(mounted)
-        settings.createJournal()
+        if here == .fromTheMenu {
+            app.pendingSettingsTab = createJournalRoute
+            settings.applyPendingSettingsTab()
+        } else {
+            settings.createJournal()
+        }
         switch here {
         case .running, .onDisk:
             try await waitUntil { settings.shelf == .service }
@@ -336,6 +341,10 @@ struct SetupStepViewTests {
             #expect(model.phase == .journal)
             #expect(settings.shelf == .home)
             #expect(settings.localLinkError == nil)
+        case .fromTheMenu:
+            try await waitUntil { model.phase == .journal }
+            #expect(settings.shelf == .home)
+            #expect(app.pendingSettingsTab == nil)
         case .none, .onDiskSinceAsking:
             try await waitUntil { model.phase == .journal }
             #expect(settings.shelf == .home)

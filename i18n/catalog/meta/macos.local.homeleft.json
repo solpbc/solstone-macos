@@ -1,0 +1,27 @@
+{
+  "description": "Under \"your memories are going in\" or \"your journal is connected\": how many have not reached the journal yet.",
+  "context": "Mac app home, the pane about the journal. How many have not reached the journal yet.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "e7f8c0dbb24185d0c8aebda248047376f6e64fd58230495672b037f87112a467",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

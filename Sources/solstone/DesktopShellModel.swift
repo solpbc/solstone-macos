@@ -1271,6 +1271,8 @@ struct JournalPillInputs: Equatable, Sendable {
     var syncingLingers = false
     /// Canonical ordered sources with sealed queued items waiting to sync.
     var waitingSources: [StatusWaitingSource] = []
+    /// How many each of them has. They add up to `pending`.
+    var waitingCounts: [StatusWaitingSource: Int] = [:]
     /// Import holds take priority over review and unfinished recordings.
     var held: JournalHeld?
     /// Imports awaiting owner preview & confirmation in the journal (non-fault).
@@ -1656,6 +1658,7 @@ enum ShellMenuRow: Equatable, Sendable {
     case divider
     case openSettings
     case openJournal(enabled: Bool)
+    case createJournal
     case about
     case quit
 
@@ -1673,6 +1676,7 @@ enum ShellMenuRow: Equatable, Sendable {
         case .divider: return ""
         case .openSettings: return MacStrings.macos_desktopshellmodel_opensettings()
         case .openJournal: return MacStrings.macos_desktop_shared_copy_settingsjournalopen()
+        case .createJournal: return MacStrings.macos_local_createmenu()
         case .about: return MacStrings.macos_desktop_shared_app_aboutsolstone()
         case .quit: return MacStrings.macos_menu_quitsolstone()
         }
@@ -1691,6 +1695,7 @@ func shellMenuRows(
     canResume: Bool,
     hasJournal: Bool,
     canOpenJournal: Bool,
+    offersJournal: Bool = false,
     update: DurableUpdateStatus = .idle,
     importHasFault: Bool = false,
     noDeliveryYet: Bool = false
@@ -1700,6 +1705,7 @@ func shellMenuRows(
     let notice = ShellMenuUpdateNotice(update)
     if let notice { rows.append(.update(notice)) }
     rows.append(.status(pausedLine ?? menuStatusLine(pill, noDeliveryYet: noDeliveryYet)))
+    if offersJournal { rows.append(.createJournal) }
     if canPause { rows.append(.pause) } else if canResume { rows.append(.resume) }
     rows.append(.divider)
     rows.append(.openSettings)

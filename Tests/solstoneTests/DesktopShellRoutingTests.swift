@@ -64,66 +64,60 @@ struct DesktopShellRoutingTests {
         #expect(SettingsView.Tab.permissions.rawValue == "permissions")
     }
 
-    @Test func resolveHomePaneDistinguishesDefaultFromExplicitStatusAndWaitingStates() {
+    @Test func homeOpensOnTheJournalUntilThereIsOneAndAnExplicitChoiceWins() {
         let sources: Set<DeckSource> = [.audio, .screen]
+        let pane = { resolveHomePane(explicit: $0, visibleSources: sources, journalStage: $1) }
+        for stage in [HomeJournalStage.invite, .waiting(12), .connecting, .connected(left: 12), .filling(left: 8), .connected(left: 0)] {
+            #expect(pane(nil, stage) == .journal(stage))
+            // Status is always one press away, and an open source page stays open.
+            #expect(pane(.status, stage) == .status)
+            #expect(pane(.source(.audio), stage) == .source(.audio))
+            #expect(pane(.source(.terminal), stage) == .journal(stage))
+        }
+        #expect(pane(nil, nil) == .status)
+        #expect(pane(.source(.terminal), nil) == .status)
+    }
 
-        // Fresh never-paired with 0 waiting and readable count -> defaults to two-door your journal
-        #expect(resolveHomePane(
-            explicit: nil,
-            visibleSources: sources,
-            isNeverPairedLocalOnly: true,
-            waitingPending: 0,
-            waitingUnavailable: false
-        ) == .localJournalSetup)
+    @Test func theFirstFillEndsWithTheFirstNewMemoryAfterTheQueueEmpties() throws {
+        let start = FirstJournalFill(journal: .absent, most: 12)
+        let grown = try #require(start.advanced(pill: .syncing(14), pending: 14))
+        #expect(grown.most == 14)
+        #expect(grown.advanced(pill: .syncing(3), pending: 3) == grown)
+        // Losing the connection on the way keeps it.
+        #expect(grown.advanced(pill: .offline(waiting: 3), pending: 3) == grown)
+        let emptied = try #require(grown.advanced(pill: .connected, pending: 0))
+        #expect(emptied.emptied)
+        #expect(emptied.advanced(pill: .connecting, pending: 0) == emptied)
+        #expect(emptied.advanced(pill: .waiting(1), pending: 1) == nil)
+        // An import that's there when the queue empties belongs to status, and doesn't keep this going.
+        for pill in [JournalPill.readyToReview(1), .connectedHeld(.importsNeedYou), .connectedHeld(.unfinishedRecording)] {
+            #expect(deriveHomeJournalStage(isNeverPairedLocalOnly: false, pill: pill, firstFill: true) == nil)
+            let done = try #require(grown.advanced(pill: pill, pending: 0))
+            #expect(done.emptied)
+            #expect(done.advanced(pill: .waiting(1), pending: 1) == nil)
+        }
+    }
 
-        // Explicit `.status` ALWAYS opens Status even when never-paired with 0 waiting (automation & pill click)
-        #expect(resolveHomePane(
-            explicit: .status,
-            visibleSources: sources,
-            isNeverPairedLocalOnly: true,
-            waitingPending: 0,
-            waitingUnavailable: false
-        ) == .status)
+    @Test func theJournalsPaneFollowsWhatIsWaitingAndGivesWayToStatus() {
+        let before = { deriveHomeJournalStage(isNeverPairedLocalOnly: true, pill: $0, firstFill: false) }
+        #expect(before(.notPaired) == .invite)
+        #expect(before(.localWaiting(1)) == .waiting(1))
+        // A count that can't be read is status's to explain.
+        #expect(before(.localWaiting(nil)) == nil)
 
-        // Auto-switches to Status as soon as memories are waiting or count is unavailable
-        #expect(resolveHomePane(
-            explicit: nil,
-            visibleSources: sources,
-            isNeverPairedLocalOnly: true,
-            waitingPending: 1,
-            waitingUnavailable: false
-        ) == .status)
-        #expect(resolveHomePane(
-            explicit: nil,
-            visibleSources: sources,
-            isNeverPairedLocalOnly: true,
-            waitingPending: 0,
-            waitingUnavailable: true
-        ) == .status)
-
-        // Paired or faulted install always defaults to Status
-        #expect(resolveHomePane(
-            explicit: nil,
-            visibleSources: sources,
-            isNeverPairedLocalOnly: false,
-            waitingPending: 0,
-            waitingUnavailable: false
-        ) == .status)
-
-        // Explicit source stays open when visible; falls back to default when hidden
-        #expect(resolveHomePane(
-            explicit: .source(.audio),
-            visibleSources: sources,
-            isNeverPairedLocalOnly: true,
-            waitingPending: 0,
-            waitingUnavailable: false
-        ) == .source(.audio))
-        #expect(resolveHomePane(
-            explicit: .source(.terminal),
-            visibleSources: sources,
-            isNeverPairedLocalOnly: true,
-            waitingPending: 0,
-            waitingUnavailable: false
-        ) == .localJournalSetup)
+        let after = { deriveHomeJournalStage(isNeverPairedLocalOnly: false, pill: $0, firstFill: true) }
+        #expect(after(.connecting) == .connecting)
+        // Only a transfer under way reads as going in.
+        #expect(after(.waiting(12)) == .connected(left: 12))
+        #expect(after(.syncing(8)) == .filling(left: 8))
+        #expect(after(.connected) == .connected(left: 0))
+        // Whatever stops them going in is status's to explain too, and never reads as in.
+        for pill: JournalPill in [.confirmMark(waiting: 12), .syncPaused(waiting: 12), .pairAgain(waiting: 12),
+                                  .offline(waiting: 12), .blocked(waiting: 12), .cantCheckWaiting,
+                                  .connectedHeld(.importsNeedYou), .readyToReview(1), .needsNewLink] {
+            #expect(after(pill) == nil)
+        }
+        // An ordinary paired Mac opens on status.
+        #expect(deriveHomeJournalStage(isNeverPairedLocalOnly: false, pill: .waiting(3), firstFill: false) == nil)
     }
 }
