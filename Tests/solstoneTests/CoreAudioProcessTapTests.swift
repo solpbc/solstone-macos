@@ -756,6 +756,30 @@ struct CoreAudioProcessTapTests {
         #expect(!excluded.contains(50))
     }
 
+    @Test func leftOutAppsAlsoLeaveOutTheHelperProcessesThatPlayTheirSound() {
+        let policy = SystemAudioExclusionPolicy.from(
+            excludedApps: [
+                AppEntry(bundleID: "com.google.Chrome", name: "Google Chrome"),
+                AppEntry(bundleID: "com.apple.Safari", name: "Safari"),
+                AppEntry(bundleID: "user.excluded.mysecretapp", name: "MySecretApp"),
+            ],
+            ownBundleID: "app.solstone.observer"
+        )
+        let snapshots = [
+            CoreAudioProcessSnapshot(objectID: 1, pid: 11, bundleID: "com.google.Chrome.helper", appName: nil,
+                                     responsibleBundleID: "com.google.Chrome", responsibleAppName: "Google Chrome"),
+            CoreAudioProcessSnapshot(objectID: 2, pid: 12, bundleID: "com.apple.WebKit.GPU", appName: "Safari Graphics and Media",
+                                     responsibleBundleID: "com.apple.Safari", responsibleAppName: "Safari"),
+            CoreAudioProcessSnapshot(objectID: 3, pid: 13, bundleID: nil, appName: nil,
+                                     responsibleBundleID: "com.custom.binary", responsibleAppName: "MySecretApp"),
+            // The same kind of helper stays in when the app responsible for it was not left out.
+            CoreAudioProcessSnapshot(objectID: 4, pid: 14, bundleID: "com.apple.WebKit.GPU", appName: "Mail Graphics and Media",
+                                     responsibleBundleID: "com.apple.mail", responsibleAppName: "Mail"),
+            CoreAudioProcessSnapshot(objectID: 5, pid: 15, bundleID: "com.apple.Music", appName: "Music"),
+        ]
+        #expect(CoreAudioProcessExclusionResolver.excludedObjectIDs(from: snapshots, policy: policy, ownPID: 99) == [1, 2, 3])
+    }
+
     @Test func systemAudioExclusionUpdateFailsClosedWhenTransportUpdateThrows() async throws {
         let failingTap = FakeSystemAudioTap(updateError: CoreAudioTapError.createTapFailed(-1))
         let replacementTap = FakeSystemAudioTap()
