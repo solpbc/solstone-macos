@@ -494,7 +494,7 @@ macos.copy.setupopenthejournalapptocontinue = ဆက်လုပ်ရန် ဂ
 
 macos.copy.setupscreenandcomputersound = မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံ
 
-macos.copy.setupscreenexplainer = မျက်နှာပြင်၊ သုံးသည့် အက်ပ်များနှင့် ၎င်းတို့၏ ဝင်းဒိုးခေါင်းစဉ်များ ဂျာနယ်ထဲ ရောက်သည်။ မဖွင့်မချင်း ပိတ်ထားသည်။
+macos.copy.setupscreenexplainer = မျက်နှာပြင်၊ သုံးသည့် အက်ပ်များနှင့် ၎င်းတို့၏ ဝင်းဒိုးခေါင်းစဉ်များ သင့်ဂျာနယ်ထဲ ရောက်သည်။ မဖွင့်မချင်း ပိတ်ထားသည်။
 
 macos.copy.setupscreenheadline = မျက်နှာပြင် မျှဝေ
 
@@ -982,9 +982,9 @@ macos.desktopshellmodel.turnitonanytime = အချိန်မရွေး ဖ�
 
 macos.desktopshellmodel.updateready = အပ်ဒိတ် အဆင်သင့် · ပိတ်ပြီး ပြန်ဖွင့်ချိန်တွင် ထည့်သွင်းမည်
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = ယင်းကို ဖွင့်ထားစဉ် solstone အက်ပ်က မိုက်ခရိုဖုန်းများမှ အသံနှင့် mac က ဖွင့်သည့်အသံကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = ယင်းကို ဖွင့်ထားစဉ် solstone အက်ပ်က မိုက်ခရိုဖုန်းများမှ အသံနှင့် mac က ဖွင့်သည့်အသံကို လက်ခံသည်။ အားလုံး သင့်ဂျာနယ်ထဲ ရောက်သည်။
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = ယင်းကို ဖွင့်ထားစဉ် solstone အက်ပ်က မျက်နှာပြင်ပေါ်ရှိ အကြောင်းအရာ၊ သုံးနေသည့် အက်ပ်နှင့် ဝင်းဒိုးအချက်အလက်များကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = ယင်းကို ဖွင့်ထားစဉ် solstone အက်ပ်က မျက်နှာပြင်ပေါ်ရှိ အကြောင်းအရာ၊ သုံးနေသည့် အက်ပ်နှင့် ဝင်းဒိုးအချက်အလက်များကို လက်ခံသည်။ အားလုံး သင့်ဂျာနယ်ထဲ ရောက်သည်။
 
 macos.desktopshellmodel.withcomputersound = ကွန်ပျူတာအသံ အပါအဝင်
 
@@ -1472,7 +1472,7 @@ macos.settings.yourmemoriesaresentonlytoyour = အမှတ်တရများ
 
 macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = ခဏရပ်ချိန်နှင့် မျက်နှာပြင် ပိတ်ထားချိန်တွင် မျက်နှာပြင်အသုံးပြုမှု ဆက်လုပ်သည်။
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = အက်ပ်အမည်များ၊ ဝင်းဒိုးခေါင်းစဉ်များနှင့် သုံးနေချိန် သို့မဟုတ် မသုံးဘဲနေချိန်ကို ဂျာနယ်ထဲ ထည့်သည်။{ $slot0 }{ $value0 } ကို ခွင့်ပြုလျှင် ဘရောက်ဇာလိပ်စာများကိုပါ ထည့်သည်။ မျက်နှာပြင်နှင့်အတူ စတင်ပြီး ခဏရပ်သည်။
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = အက်ပ်အမည်များ၊ ဝင်းဒိုးခေါင်းစဉ်များနှင့် သုံးနေချိန် သို့မဟုတ် မသုံးဘဲနေချိန်ကို သင့်ဂျာနယ်ထဲ ထည့်သည်။{ $slot0 }{ $value0 } ကို ခွင့်ပြုလျှင် ဘရောက်ဇာလိပ်စာများကိုပါ ထည့်သည်။ မျက်နှာပြင်နှင့်အတူ စတင်ပြီး ခဏရပ်သည်။
 
 macos.settingsview.allowforactivity = မျက်နှာပြင်အသုံးပြုမှုအတွက်{ $slot0 }{ $value0 }{ $slot1 }ကို ခွင့်ပြု
 

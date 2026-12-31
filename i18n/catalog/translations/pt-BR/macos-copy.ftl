@@ -2292,7 +2292,7 @@ macos.companion.accessibility.drag.title = arraste o solstone para a lista acima
 
 macos.companion.accessibility.legacy.allowed.title = o acesso a { $list } está permitido
 
-macos.companion.automation.title = ative Notas em solstone
+macos.companion.automation.title = ative Notas no solstone
 
 macos.companion.back = voltar para o solstone
 
@@ -2310,7 +2310,7 @@ macos.companion.dragchip.a11y = arraste o solstone para a lista acima
 
 macos.companion.dragchip.hint = arraste para cima
 
-macos.companion.files.title = ative as pastas que você quer em solstone
+macos.companion.files.title = ative as pastas que você quer no solstone
 
 macos.companion.mic.allowed.title = o acesso ao microfone está permitido
 
@@ -2338,7 +2338,7 @@ macos.companion.screen.picker.title = ative o solstone na lista superior
 
 macos.companion.systemaudio.allowed.title = o acesso ao som do computador está permitido
 
-macos.companion.systemaudio.drag.detail = ative o solstone se ele já estiver em Somente Gravação do Áudio do Sistema, ou solte-o lá.
+macos.companion.systemaudio.drag.detail = ative o solstone se ele já estiver em Apenas Gravação do Áudio do Sistema, ou solte-o lá.
 
 macos.companion.systemaudio.drag.title = arraste o solstone para a lista inferior
 
@@ -2348,7 +2348,7 @@ macos.companion.systemaudio.picker.title = ative o solstone na lista inferior
 
 macos.copy.settingspermissionsenablesystemaudio = ativar o som do computador
 
-macos.copy.settingspermissionssystemaudiodenied = o som do computador está desativado nos Ajustes do Sistema. permita o solstone em Somente Gravação do Áudio do Sistema.
+macos.copy.settingspermissionssystemaudiodenied = o som do computador está desativado nos Ajustes do Sistema. permita o solstone em Apenas Gravação do Áudio do Sistema.
 
 macos.copy.settingspermissionssystemaudioexplainer = permita o acesso para que o som que o seu mac reproduz possa entrar no seu diário.
 

@@ -4068,7 +4068,7 @@ macos.companion.accessibility.drag.detail = schalte solstone ein, falls es schon
 
 macos.companion.accessibility.drag.title = ziehe solstone in die Liste oben
 
-macos.companion.accessibility.legacy.allowed.title = { $list } ist erlaubt
+macos.companion.accessibility.legacy.allowed.title = { $list }: erlaubt
 
 macos.companion.automation.title = schalte "Notizen" unter solstone ein
 
@@ -4116,7 +4116,7 @@ macos.companion.screen.picker.title = schalte solstone in der oberen Liste ein
 
 macos.companion.systemaudio.allowed.title = Computerton ist erlaubt
 
-macos.companion.systemaudio.drag.detail = schalte solstone ein, falls es schon unter "Nur Systemaudioaufnahme" steht, oder ziehe es dorthin.
+macos.companion.systemaudio.drag.detail = schalte solstone ein, falls es schon unter "Nur Aufnahme von Systemaudio" steht, oder ziehe es dorthin.
 
 macos.companion.systemaudio.drag.title = ziehe solstone in die untere Liste
 
@@ -4126,7 +4126,7 @@ macos.companion.systemaudio.picker.title = schalte solstone in der unteren Liste
 
 macos.copy.settingspermissionsenablesystemaudio = Computerton aktivieren
 
-macos.copy.settingspermissionssystemaudiodenied = Computerton ist in den Systemeinstellungen ausgeschaltet. erlaube solstone unter "Nur Systemaudioaufnahme".
+macos.copy.settingspermissionssystemaudiodenied = Computerton ist in den Systemeinstellungen ausgeschaltet. erlaube solstone unter "Nur Aufnahme von Systemaudio".
 
 macos.copy.settingspermissionssystemaudioexplainer = gewähre den Zugriff, damit der Ton, den dein Mac abspielt, in dein Journal gehen kann.
 

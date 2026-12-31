@@ -4231,7 +4231,7 @@ macos.companion.continue.detail = reviens dans solstone pour continuer.
 
 macos.companion.copyapppath = copier le chemin de l’app
 
-macos.companion.copyapppath.hint = dans le sélecteur d’app, appuie sur ⇧⌘G et colle.
+macos.companion.copyapppath.hint = dans la fenêtre où tu choisis l'app, appuie sur ⇧⌘G et colle.
 
 macos.companion.dragchip.a11y = fais glisser solstone dans la liste ci-dessus
 
@@ -4265,7 +4265,7 @@ macos.companion.screen.picker.title = active solstone dans la liste du haut
 
 macos.companion.systemaudio.allowed.title = le son de l’ordinateur est autorisé
 
-macos.companion.systemaudio.drag.detail = active solstone si l’app figure déjà dans Enregistrement de l’audio du système uniquement, ou dépose-la dans la liste.
+macos.companion.systemaudio.drag.detail = active solstone si l’app figure déjà dans Enregistrement des sons du système uniquement, ou dépose-la dans la liste.
 
 macos.companion.systemaudio.drag.title = fais glisser solstone dans la liste du bas
 
@@ -4275,7 +4275,7 @@ macos.companion.systemaudio.picker.title = active solstone dans la liste du bas
 
 macos.copy.settingspermissionsenablesystemaudio = activer le son de l’ordinateur
 
-macos.copy.settingspermissionssystemaudiodenied = le son de l’ordinateur est désactivé dans Réglages Système. autorise solstone sous Enregistrement de l’audio du système uniquement.
+macos.copy.settingspermissionssystemaudiodenied = le son de l’ordinateur est désactivé dans Réglages Système. autorise solstone sous Enregistrement des sons du système uniquement.
 
 macos.copy.settingspermissionssystemaudioexplainer = accorde cette autorisation pour que le son joué par ton mac puisse aller dans ton journal.
 

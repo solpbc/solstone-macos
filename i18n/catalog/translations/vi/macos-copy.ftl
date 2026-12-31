@@ -542,7 +542,7 @@ macos.copy.setupscreenstatuspaused = màn hình đã tạm dừng
 
 macos.copy.setupscreenstorage = những gì bạn chia sẻ ở lại trên máy mac này cho đến khi đi vào nhật ký trên thiết bị của bạn. nhật ký của bạn luôn riêng tư, chỉ là của bạn.
 
-macos.copy.setupturnonscreen = bật màn hình
+macos.copy.setupturnonscreen = bật nguồn màn hình
 
 macos.copy.setupwelcomeheadline = chào mừng bạn đến với solstone.
 
@@ -2188,7 +2188,7 @@ macos.companion.screen.picker.title = bật solstone trong danh sách phía trê
 
 macos.companion.systemaudio.allowed.title = đã cho phép âm thanh máy tính
 
-macos.companion.systemaudio.drag.detail = bật solstone nếu đã có trong Chỉ ghi âm thanh hệ thống, hoặc thả ứng dụng vào đó.
+macos.companion.systemaudio.drag.detail = bật solstone nếu đã có trong Chỉ bản ghi âm thanh hệ thống, hoặc thả ứng dụng vào đó.
 
 macos.companion.systemaudio.drag.title = kéo solstone vào danh sách phía dưới
 
@@ -2198,7 +2198,7 @@ macos.companion.systemaudio.picker.title = bật solstone trong danh sách phía
 
 macos.copy.settingspermissionsenablesystemaudio = bật âm thanh máy tính
 
-macos.copy.settingspermissionssystemaudiodenied = âm thanh máy tính đang tắt trong Cài đặt hệ thống. cho phép solstone bên dưới Chỉ ghi âm thanh hệ thống.
+macos.copy.settingspermissionssystemaudiodenied = âm thanh máy tính đang tắt trong Cài đặt hệ thống. cho phép solstone bên dưới Chỉ bản ghi âm thanh hệ thống.
 
 macos.copy.settingspermissionssystemaudioexplainer = cấp quyền để âm thanh máy mac phát đi vào nhật ký của bạn.
 

@@ -2145,7 +2145,7 @@ macos.settings.yourmemoriesaresentonlytoyour = ความทรงจำขอ
 
 macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = กิจกรรมบนเดสก์ท็อปจะทำงานต่อเมื่อคุณพัก และเมื่อปิดหน้าจอ
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = เพิ่มชื่อแอป ชื่อหน้าต่าง และเวลาที่ใช้งานหรือไม่ได้ใช้งานใน journal ของคุณ รวมถึงที่อยู่เบราว์เซอร์หากคุณอนุญาต{ $slot0 }{ $value0 } การทำงานจะเริ่มและพักพร้อมหน้าจอ
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = เพิ่มชื่อแอป ชื่อหน้าต่าง และเวลาที่ใช้งานหรือไม่ได้ใช้งานใน journal ของคุณ รวมถึงที่อยู่เบราว์เซอร์ หากคุณอนุญาต{ $slot0 }{ $value0 } การทำงานจะเริ่มและพักพร้อมหน้าจอ
 
 macos.settingsview.allowforactivity = อนุญาต{ $slot0 }{ $value0 }{ $slot1 }สำหรับกิจกรรมบนหน้าจอ
 
@@ -3933,7 +3933,7 @@ macos.companion.screen.drag.detail = เปิด solstone หากมีอย
 
 macos.companion.screen.drag.title = ลาก solstone ขึ้นไปวางในรายการด้านบน
 
-macos.companion.screen.picker.detail = ใช้ปุ่ม + ด้านบนหากยังไม่มี solstone ในรายการ
+macos.companion.screen.picker.detail = ใช้ปุ่ม + ด้านบน หากยังไม่มี solstone ในรายการ
 
 macos.companion.screen.picker.title = เปิด solstone ในรายการด้านบน
 
@@ -3943,7 +3943,7 @@ macos.companion.systemaudio.drag.detail = เปิด solstone หากมี�
 
 macos.companion.systemaudio.drag.title = ลาก solstone ลงไปวางในรายการด้านล่าง
 
-macos.companion.systemaudio.picker.detail = ใช้ปุ่ม + ด้านล่างหากยังไม่มี solstone ในรายการ
+macos.companion.systemaudio.picker.detail = ใช้ปุ่ม + ด้านล่าง หากยังไม่มี solstone ในรายการ
 
 macos.companion.systemaudio.picker.title = เปิด solstone ในรายการด้านล่าง
 
@@ -3985,10 +3985,10 @@ macos.local.homewaiting = { $count ->
        *[other] ความทรงจำ { $count } รายการกำลังรอ journal ของคุณ
     }
 
-macos.local.homewaitingline = เมื่อเชื่อมต่อกับ journal ของคุณแล้ว ข้อมูลที่รออยู่จะเข้าสู่ journal โดย journal ที่คุณสร้างที่นี่จะอยู่บน mac เครื่องนี้
+macos.local.homewaitingline = เมื่อเชื่อมต่อกับ journal ของคุณแล้ว ข้อมูลที่รออยู่จะเข้าสู่ journal และ journal ที่คุณสร้างที่นี่จะอยู่บน mac เครื่องนี้
 
 macos.uicopy.microphoneandcomputersound = ไมโครโฟนและเสียงจากคอมพิวเตอร์
 
 macos.uicopy.screenandcomputersound = หน้าจอและเสียงจากคอมพิวเตอร์
 
-macos.uicopy.sourceunavailableformat = { $unavailable } ใช้งานไม่ได้ { $running } กำลังทำงานอยู่
+macos.uicopy.sourceunavailableformat = { $unavailable } ใช้งานไม่ได้ { $running } กำลังทำงาน

@@ -1916,7 +1916,7 @@ macos.screenshotcopy.screenshots.plural = { $count ->
 
 macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = तुम्ही पॉज केल्यावरही, तसेच स्क्रीन बंद असतानाही ॲक्टिव्हिटी सुरू राहते.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = तुमच्या जर्नलमध्ये ॲप्सची नावे, विंडोची शीर्षके आणि वापरलेला किंवा वापरात नसलेला वेळ जोडते, आणि तुम्ही{ $slot0 }{ $value0 } ला अनुमती दिल्यास ब्राउझरचे पत्तेही जोडते. हे स्क्रीनसोबत सुरू होते आणि पॉज होते.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = तुमच्या जर्नलमध्ये ॲप्सची नावे, विंडोची शीर्षके आणि वापरलेली किंवा वापरात नसलेली वेळ जोडते, आणि तुम्ही{ $slot0 }{ $value0 } ला अनुमती दिल्यास ब्राउझरचे पत्तेही जोडते. हे स्क्रीनसोबत सुरू होते आणि पॉज होते.
 
 macos.settingsview.allowforactivity = ॲक्टिव्हिटीसाठी{ $slot0 }{ $value0 }{ $slot1 }ला अनुमती द्या
 

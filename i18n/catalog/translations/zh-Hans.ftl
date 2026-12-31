@@ -982,7 +982,7 @@ macos.desktopshellmodel.turnitonanytime = 你可以随时打开。
 
 macos.desktopshellmodel.updateready = 更新已就绪 · 退出并重新打开时会安装
 
-macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = 此项开启时，solstone 应用收下来自你麦克风的声音和你的 mac 播放的声音，全部进入你的 journal。
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = 此项开启时，solstone 应用收下你的麦克风声音和你的 mac 播放的声音，全部进入你的 journal。
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = 此项开启时，solstone 应用收下你屏幕上的内容，以及你正在使用哪些应用和窗口，全部进入你的 journal。
 

@@ -1981,9 +1981,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ still to go in</string>
+			<string>⁨%2$@⁩ geht noch ins Journal</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ still to go in</string>
+			<string>⁨%2$@⁩ gehen noch ins Journal</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6c6f63616c2e686f6d6577616974696e67</key>
@@ -1997,9 +1997,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ memory is waiting for your journal</string>
+			<string>⁨%2$@⁩ Erinnerung wartet auf dein Journal</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ memories are waiting for your journal</string>
+			<string>⁨%2$@⁩ Erinnerungen warten auf dein Journal</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b62797465636f756e74</key>

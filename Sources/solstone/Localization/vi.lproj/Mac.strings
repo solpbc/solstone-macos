@@ -45,9 +45,9 @@
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573</key>
 	<string>mở phần nguồn trong nhật ký của bạn</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
-	<string>email, AI chats and imports from other apps need a journal.</string>
+	<string>email, trò chuyện AI và bản nhập từ ứng dụng khác cần có nhật ký.</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f</key>
-	<string>sound from your microphones and computer sound</string>
+	<string>âm thanh từ micrô của bạn và âm thanh máy tính</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
 	<string>trang bạn mở trên các trang web bạn cho phép</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636c61756465636f6465</key>
@@ -61,7 +61,7 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e70686f746f73</key>
 	<string>ảnh mà nhật ký của bạn chọn từ thư viện Ảnh</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e</key>
-	<string>what's on your screen and activity</string>
+	<string>nội dung trên màn hình và hoạt động</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e73686f7473</key>
 	<string>ảnh chụp màn hình đã lưu trên máy mac này</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c</key>
@@ -281,75 +281,75 @@
 	<key>m6d61636f732e636170747572652e73637265656e73686f74</key>
 	<string>không tạo được trình chụp màn hình cho màn hình ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6164642e64657461696c</key>
-	<string>add your browsers and choose Always instead of Ask First.</string>
+	<string>thêm trình duyệt của bạn và chọn Luôn luôn thay vì Hỏi trước.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6164642e7469746c65</key>
-	<string>click +, choose solstone, then Choose Apps</string>
+	<string>nhấp +, chọn solstone, rồi chọn Chọn ứng dụng</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e616c6c6f7765642e7469746c65</key>
-	<string>browser access is allowed</string>
+	<string>đã cho phép truy cập trình duyệt</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e62726f77736572732e64657461696c</key>
-	<string>click ⓘ beside solstone, add any missing browsers, and choose Always instead of Ask First.</string>
+	<string>nhấp ⓘ bên cạnh solstone, thêm trình duyệt còn thiếu, và chọn Luôn luôn thay vì Hỏi trước.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e62726f77736572732e7469746c65</key>
-	<string>set ⁨%1$@⁩ to Always</string>
+	<string>đặt ⁨%1$@⁩ thành Luôn luôn</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e64657461696c</key>
-	<string>switch on solstone if it's already in ⁨%1$@⁩, or drop it there.</string>
+	<string>bật solstone nếu đã có trong ⁨%1$@⁩, hoặc thả ứng dụng vào đó.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e7469746c65</key>
-	<string>drag solstone into the list above</string>
+	<string>kéo solstone vào danh sách ở trên</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6c65676163792e616c6c6f7765642e7469746c65</key>
-	<string>⁨%1$@⁩ is allowed</string>
+	<string>đã cho phép ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6175746f6d6174696f6e2e7469746c65</key>
-	<string>turn on Notes under solstone</string>
+	<string>bật Ghi chú bên dưới solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6261636b</key>
-	<string>back to solstone</string>
+	<string>quay lại solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e62726f777365722e616c6c6f7765642e61313179</key>
-	<string>⁨%1$@⁩, allowed</string>
+	<string>⁨%1$@⁩, đã cho phép</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e62726f777365722e70656e64696e672e61313179</key>
-	<string>⁨%1$@⁩, not allowed yet</string>
+	<string>⁨%1$@⁩, chưa cho phép</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e636f6e74696e75652e64657461696c</key>
-	<string>return to solstone to continue.</string>
+	<string>quay lại solstone để tiếp tục.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e636f707961707070617468</key>
-	<string>copy app path</string>
+	<string>sao chép đường dẫn ứng dụng</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e636f7079617070706174682e68696e74</key>
-	<string>in the app chooser, press ⇧⌘G and paste.</string>
+	<string>trong hộp chọn ứng dụng, nhấn ⇧⌘G rồi dán.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e64726167636869702e61313179</key>
-	<string>drag solstone into the list above</string>
+	<string>kéo solstone vào danh sách ở trên</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e64726167636869702e68696e74</key>
-	<string>drag up</string>
+	<string>kéo lên</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e66696c65732e7469746c65</key>
-	<string>turn on the folders you want under solstone</string>
+	<string>bật các thư mục bạn muốn bên dưới solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6d69632e616c6c6f7765642e7469746c65</key>
-	<string>microphone is allowed</string>
+	<string>đã cho phép micrô</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6d69632e7469746c65</key>
-	<string>turn on solstone under Microphone</string>
+	<string>bật solstone bên dưới Micrô</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e70686f746f732e616c6c6f7765642e7469746c65</key>
-	<string>photo access is allowed</string>
+	<string>đã cho phép truy cập ảnh</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e70686f746f732e7469746c65</key>
-	<string>allow Full Access for solstone under Photos</string>
+	<string>cho phép Truy cập đầy đủ cho solstone bên dưới Ảnh</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e72656f70656e736f6c73746f6e65</key>
-	<string>reopen solstone</string>
+	<string>mở lại solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e72657475726e746f736f6c73746f6e65</key>
-	<string>return to solstone</string>
+	<string>quay lại solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e64657461696c</key>
-	<string>reopen solstone so what's on your screen can go into your journal.</string>
+	<string>mở lại solstone để nội dung trên màn hình đi vào nhật ký của bạn.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e7469746c65</key>
-	<string>screen recording is allowed</string>
+	<string>đã cho phép ghi màn hình</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e64657461696c</key>
-	<string>switch on solstone if it's already in Screen &amp; System Audio Recording, or drop it there.</string>
+	<string>bật solstone nếu đã có trong Bản ghi âm thanh hệ thống &amp; màn hình, hoặc thả ứng dụng vào đó.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e7469746c65</key>
-	<string>drag solstone into the upper list</string>
+	<string>kéo solstone vào danh sách phía trên</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e64657461696c</key>
-	<string>use the upper + if solstone isn't listed yet.</string>
+	<string>dùng nút + phía trên nếu solstone chưa có trong danh sách.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e7469746c65</key>
-	<string>turn on solstone in the upper list</string>
+	<string>bật solstone trong danh sách phía trên</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e616c6c6f7765642e7469746c65</key>
-	<string>computer sound is allowed</string>
+	<string>đã cho phép âm thanh máy tính</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e64657461696c</key>
-	<string>switch on solstone if it's already in System Audio Recording Only, or drop it there.</string>
+	<string>bật solstone nếu đã có trong Chỉ bản ghi âm thanh hệ thống, hoặc thả ứng dụng vào đó.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e7469746c65</key>
-	<string>drag solstone into the lower list</string>
+	<string>kéo solstone vào danh sách phía dưới</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e64657461696c</key>
-	<string>use the lower + if solstone isn't listed yet.</string>
+	<string>dùng nút + phía dưới nếu solstone chưa có trong danh sách.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e7469746c65</key>
-	<string>turn on solstone in the lower list</string>
+	<string>bật solstone trong danh sách phía dưới</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e73616d656d6163</key>
 	<string>đã kết nối tới nhật ký của bạn trên máy mac này</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e7468726f7567686a6f75726e616c</key>
@@ -623,7 +623,7 @@
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573637265656e7265636f7264696e67</key>
 	<string>bật ghi màn hình →</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573797374656d617564696f</key>
-	<string>enable computer sound</string>
+	<string>bật âm thanh máy tính</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656e6f7472756e6e696e67</key>
 	<string>đã cấp quyền, hiện chưa bật</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656f666668696e74</key>
@@ -653,9 +653,9 @@
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e77616974696e67</key>
 	<string>đang chờ bạn bật solstone trong Cài đặt hệ thống…</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f64656e696564</key>
-	<string>computer sound is turned off in System Settings. allow solstone under System Audio Recording Only.</string>
+	<string>âm thanh máy tính đang tắt trong Cài đặt hệ thống. cho phép solstone bên dưới Chỉ bản ghi âm thanh hệ thống.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f6578706c61696e6572</key>
-	<string>grant it so the sound your mac plays can go into your journal.</string>
+	<string>cấp quyền để âm thanh máy mac phát đi vào nhật ký của bạn.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737072657265717065726d697373696f6e73</key>
 	<string>bạn cũng cần cấp quyền →</string>
 	<key>m6d61636f732e636f70792e73657474696e6773736574757067726f75707469746c65</key>
@@ -697,9 +697,9 @@
 	<key>m6d61636f732e636f70792e736574757061636b6e6f776c656467656d656e746661696c6564</key>
 	<string>nhật ký của bạn chưa nhận được phản hồi. thử lại.</string>
 	<key>m6d61636f732e636f70792e7365747570617564696f6578706c61696e6572</key>
-	<string>your microphones and computer sound stay off until you turn them on. what you turn on goes into your journal.</string>
+	<string>micrô và âm thanh máy tính vẫn tắt cho đến khi bạn bật. những gì bạn bật sẽ đi vào nhật ký của bạn.</string>
 	<key>m6d61636f732e636f70792e7365747570617564696f7475726e6f6e</key>
-	<string>turn on audio</string>
+	<string>bật âm thanh</string>
 	<key>m6d61636f732e636f70792e7365747570636f6e6e65637465646578706c616e6174696f6e</key>
 	<string>ứng dụng solstone trên máy mac này và nhật ký của bạn đã kết nối. những gì bạn bật sẽ đi vào nhật ký của bạn.</string>
 	<key>m6d61636f732e636f70792e7365747570636f6e6e6563746a6f75726e616c63686f696365</key>
@@ -733,9 +733,9 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e616e64636f6d7075746572736f756e64</key>
 	<string>màn hình và âm thanh máy tính</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e6578706c61696e6572</key>
-	<string>your screen goes into your journal, with the apps you use and their window titles. it stays off until you turn it on.</string>
+	<string>màn hình đi vào nhật ký của bạn, kèm ứng dụng bạn dùng và tiêu đề cửa sổ. mục này vẫn tắt cho đến khi bạn bật.</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e686561646c696e65</key>
-	<string>share your screen</string>
+	<string>chia sẻ màn hình</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e6c6566746f7574</key>
 	<string>1Password, Bitwarden và các ứng dụng quản lý mật khẩu khác trong cài đặt được bỏ qua, nhưng trình quản lý mật khẩu trong trình duyệt thì không bị bỏ qua.</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e73686f777368657265</key>
@@ -749,7 +749,7 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e73746f72616765</key>
 	<string>những gì bạn chia sẻ ở lại trên máy mac này cho đến khi đi vào nhật ký trên thiết bị của bạn. nhật ký của bạn luôn riêng tư, chỉ là của bạn.</string>
 	<key>m6d61636f732e636f70792e73657475707475726e6f6e73637265656e</key>
-	<string>turn on screen</string>
+	<string>bật nguồn màn hình</string>
 	<key>m6d61636f732e636f70792e736574757077656c636f6d65686561646c696e65</key>
 	<string>chào mừng bạn đến với solstone.</string>
 	<key>m6d61636f732e636f70792e73686f72746375746572726f72636d646f726374726c</key>
@@ -1929,7 +1929,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e63686f6f7365617661756c74746f7374617274</key>
 	<string>chọn một vault để bắt đầu.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6d7075746572736f756e6469736f6666666f72746865736f6c73746f6e65617070</key>
-	<string>computer sound is off for the solstone app.</string>
+	<string>âm thanh máy tính đang tắt cho ứng dụng solstone.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6e6563746564</key>
 	<string>đã kết nối</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f6461667465726e6f6f6e</key>
@@ -1973,7 +1973,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
 	<string>đang đồng bộ</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e65656473636f6d7075746572736f756e64616363657373</key>
-	<string>the solstone app needs computer sound access.</string>
+	<string>ứng dụng solstone cần quyền truy cập âm thanh máy tính.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
 	<string>ứng dụng solstone cần quyền truy cập micrô.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e6565647373637265656e7265636f7264696e67616363657373</key>
@@ -1987,11 +1987,11 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7570646174657265616479</key>
 	<string>có bản cập nhật sẵn sàng · cài khi bạn thoát rồi mở lại</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e736f756e6466726f6d796f</key>
-	<string>while this is on, the solstone app takes in sound from your microphones and the sound your mac plays, and all of it goes into your journal.</string>
+	<string>khi mục này đang bật, ứng dụng solstone nhận âm thanh từ micrô của bạn và âm thanh máy mac phát, và tất cả đi vào nhật ký của bạn.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e77686174736f6e796f7572</key>
-	<string>while this is on, the solstone app takes in what's on your screen and which apps and windows you're using, and all of it goes into your journal.</string>
+	<string>khi mục này đang bật, ứng dụng solstone nhận nội dung trên màn hình cùng ứng dụng và cửa sổ bạn đang dùng, và tất cả đi vào nhật ký của bạn.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e776974686163746976697479</key>
-	<string>with activity</string>
+	<string>kèm hoạt động</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64</key>
 	<string>kèm âm thanh máy tính</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64616e646163746976697479</key>
@@ -2011,7 +2011,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c76696577732e686f6d6532</key>
 	<string>trang chính</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e636f6d7075746572736f756e6474616b6573696e</key>
-	<string>takes in the sound your mac plays, including calls and media, and all of it goes into your journal.</string>
+	<string>nhận âm thanh máy mac phát, gồm cuộc gọi và tệp phương tiện, và tất cả đi vào nhật ký của bạn.</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e676f6573616c6f6e67776974686974</key>
 	<string>đi kèm</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6c61737474616b656e696e</key>
@@ -2019,7 +2019,7 @@
 	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f7574</key>
 	<string>không đưa vào</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f75746170706c696573746f636f6d7075746572736f756e64</key>
-	<string>apps you leave out under screen stay out of computer sound too.</string>
+	<string>ứng dụng bạn không đưa vào ở mục màn hình cũng không được đưa vào âm thanh máy tính.</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6d6963726f70686f6e6573</key>
 	<string>micrô</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e736f666172</key>
@@ -2449,7 +2449,7 @@
 	<key>m6d61636f732e6c6f63616c2e637265617465</key>
 	<string>tạo nhật ký của bạn</string>
 	<key>m6d61636f732e6c6f63616c2e6372656174656d656e75</key>
-	<string>create your journal…</string>
+	<string>tạo nhật ký của bạn…</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f64657669636573</key>
 	<string>thiết bị</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b</key>
@@ -2469,15 +2469,15 @@
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
 	<string>mở trang tổng quan của nhật ký trên máy tính đang chạy nhật ký hoặc trên thiết bị khác đã ghép nối.</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d65</key>
-	<string>give your memories a home</string>
+	<string>cho ký ức của bạn một mái nhà</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d65636f6e6e6563746564</key>
-	<string>your journal is connected</string>
+	<string>nhật ký của bạn đã kết nối</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d6566696c6c696e67</key>
-	<string>your memories are going in</string>
+	<string>ký ức của bạn đang vào nhật ký</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d65696e76697465</key>
-	<string>turn on a source any time. what comes in waits on this mac until you have a journal.</string>
+	<string>bật nguồn lúc nào cũng được. những gì đi vào sẽ chờ trên máy mac này cho đến khi bạn có nhật ký.</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d6577616974696e676c696e65</key>
-	<string>once your journal is connected, what's waiting goes in. a journal you create here lives on this mac.</string>
+	<string>khi nhật ký của bạn đã kết nối, những gì đang chờ sẽ đi vào. nhật ký bạn tạo tại đây sẽ nằm trên máy mac này.</string>
 	<key>m6d61636f732e6c6f63616c2e696e6a6f75726e616c</key>
 	<string>trong nhật ký của bạn</string>
 	<key>m6d61636f732e6c6f63616c2e6d6f7265</key>
@@ -3050,9 +3050,9 @@ mã nguồn: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
 	<string>ký ức của bạn chỉ được gửi tới nhật ký đã cấu hình. không gì khác, không đi đâu khác.</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
-	<string>activity keeps going when you pause, and when screen is off.</string>
+	<string>hoạt động vẫn tiếp tục khi bạn tạm dừng, và khi nguồn màn hình đang tắt.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616464736170706e616d657377696e646f777469746c6573616e646163746976656f7269646c6574696d65746f</key>
-	<string>adds app names, window titles and active or idle time to your journal, and browser addresses if you allow ⁨%1$@⁩. it starts and pauses with screen.</string>
+	<string>thêm tên ứng dụng, tiêu đề cửa sổ và thời gian hoạt động hay rảnh vào nhật ký của bạn, cùng địa chỉ trình duyệt nếu bạn cho phép ⁨%1$@⁩. mục này bắt đầu và tạm dừng cùng nguồn màn hình.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616c6c6f77666f726163746976697479</key>
 	<string>cho phép ⁨%1$@⁩ cho hoạt động</string>
 	<key>m6d61636f732e73657474696e6773766965772e6170706e616d65</key>
@@ -3436,7 +3436,7 @@ mã nguồn: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e7569636f70792e6c6566746f75746f6673637265656e</key>
 	<string>⁨%1$@⁩ không đưa vào màn hình →</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e65616e64636f6d7075746572736f756e64</key>
-	<string>microphone and computer sound</string>
+	<string>micrô và âm thanh máy tính</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e657065726d697373696f6e6e6f746772616e74656473637265656e616e64636f6d707574</key>
 	<string>chưa cấp quyền micrô. màn hình và âm thanh máy tính có thể chạy riêng.</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e6573637265656e616e64636f6d7075746572736f756e64</key>
@@ -3456,13 +3456,13 @@ mã nguồn: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64617564696f73746f70706564616e64636f756c646e747374617274616761696e6f6e7468</key>
 	<string>màn hình và âm thanh đã dừng và không tự khởi động lại được.</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64</key>
-	<string>screen and computer sound</string>
+	<string>màn hình và âm thanh máy tính</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64756e617661696c61626c656d6963726f70686f6e656973</key>
 	<string>màn hình và âm thanh máy tính không có sẵn. micrô đang chạy.</string>
 	<key>m6d61636f732e7569636f70792e736f6c73746f6e6563616e747265616470616765616464726573736573696e72696768746e6f77736f73746179</key>
 	<string>solstone không đọc được địa chỉ trang trong ⁨%1$@⁩ lúc này, nên ⁨%2$@⁩ sẽ nằm ngoài phần ứng dụng nhận từ màn hình của bạn cho đến khi đọc được.</string>
 	<key>m6d61636f732e7569636f70792e736f75726365756e617661696c61626c65666f726d6174</key>
-	<string>⁨%1$@⁩ unavailable. ⁨%2$@⁩ running.</string>
+	<string>⁨%1$@⁩ không có sẵn. ⁨%2$@⁩ đang chạy.</string>
 	<key>m6d61636f732e7569636f70792e746869736a6f75726e616c6c696e6b69736e7476616c6964</key>
 	<string>liên kết nhật ký này không hợp lệ.</string>
 	<key>m6d61636f732e7569636f70792e746f636865636b736f6c73746f6e657265616473746865616464726573736f6674686570616765656163687361</key>

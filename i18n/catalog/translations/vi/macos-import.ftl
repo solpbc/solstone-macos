@@ -1838,7 +1838,7 @@ macos.screenshotcopy.screenshots.plural = { $count ->
 
 macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = hoạt động vẫn tiếp tục khi bạn tạm dừng, và khi nguồn màn hình đang tắt.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = thêm tên ứng dụng, tiêu đề cửa sổ và thời gian hoạt động hay rảnh vào nhật ký của bạn, cùng địa chỉ trình duyệt nếu bạn cho phép{ $slot0 }{ $value0 }. mục này bắt đầu và tạm dừng cùng màn hình.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = thêm tên ứng dụng, tiêu đề cửa sổ và thời gian hoạt động hay rảnh vào nhật ký của bạn, cùng địa chỉ trình duyệt nếu bạn cho phép{ $slot0 }{ $value0 }. mục này bắt đầu và tạm dừng cùng nguồn màn hình.
 
 macos.settingsview.allowforactivity = cho phép{ $slot0 }{ $value0 }{ $slot1 }cho hoạt động
 

@@ -4071,7 +4071,7 @@ macos.companion.dragchip.a11y = solstone को ऊपर वाली सूच
 
 macos.companion.dragchip.hint = ऊपर खींचें
 
-macos.companion.files.title = solstone के नीचे वे फ़ोल्डर चालू करें जिन्हें जोड़ना है
+macos.companion.files.title = solstone के नीचे जो फ़ोल्डर चाहिए, उन्हें चालू करें
 
 macos.companion.mic.allowed.title = माइक्रोफ़ोन की अनुमति है
 
@@ -4135,7 +4135,7 @@ macos.local.homeconnected = आपका जर्नल कनेक्ट ह�
 
 macos.local.homefilling = आपकी यादें जर्नल में जा रही हैं
 
-macos.local.homeinvite = किसी भी समय कोई डेटा स्रोत चालू करें। जो कुछ आता है, वह आपके जर्नल बनने तक इस Mac पर प्रतीक्षा करता है।
+macos.local.homeinvite = किसी भी समय कोई डेटा स्रोत चालू करें। जो कुछ आता है, वह इस mac पर तब तक प्रतीक्षा करता है जब तक आपका जर्नल न हो।
 
 macos.local.homeleft = { $count ->
     [one] { $count } अभी जाना बाकी है

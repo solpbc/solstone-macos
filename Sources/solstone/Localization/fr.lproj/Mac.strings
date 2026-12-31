@@ -45,9 +45,9 @@
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573</key>
 	<string>ouvrir les sources dans ton journal</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
-	<string>email, AI chats and imports from other apps need a journal.</string>
+	<string>les e-mails, les discussions avec une IA et les importations d’autres apps nécessitent un journal.</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f</key>
-	<string>sound from your microphones and computer sound</string>
+	<string>son de tes microphones et son de l’ordinateur</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
 	<string>pages que tu visites sur les sites que tu autorises</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636c61756465636f6465</key>
@@ -61,7 +61,7 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e70686f746f73</key>
 	<string>photos que ton journal choisit dans ta photothèque Photos</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e</key>
-	<string>what's on your screen and activity</string>
+	<string>contenu de ton écran et activité</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e73686f7473</key>
 	<string>captures d’écran enregistrées sur ce mac</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c</key>
@@ -281,75 +281,75 @@
 	<key>m6d61636f732e636170747572652e73637265656e73686f74</key>
 	<string>Impossible de créer le module de capture d’écran pour l’écran ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6164642e64657461696c</key>
-	<string>add your browsers and choose Always instead of Ask First.</string>
+	<string>ajoute tes navigateurs et choisis "Toujours" au lieu de "Demander d’abord".</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6164642e7469746c65</key>
-	<string>click +, choose solstone, then Choose Apps</string>
+	<string>clique sur +, choisis solstone, puis "Choisir des apps"</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e616c6c6f7765642e7469746c65</key>
-	<string>browser access is allowed</string>
+	<string>l’accès aux navigateurs est autorisé</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e62726f77736572732e64657461696c</key>
-	<string>click ⓘ beside solstone, add any missing browsers, and choose Always instead of Ask First.</string>
+	<string>clique sur ⓘ à côté de solstone, ajoute les navigateurs manquants et choisis "Toujours" au lieu de "Demander d’abord".</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e62726f77736572732e7469746c65</key>
-	<string>set ⁨%1$@⁩ to Always</string>
+	<string>règle ⁨%1$@⁩ sur "Toujours"</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e64657461696c</key>
-	<string>switch on solstone if it's already in ⁨%1$@⁩, or drop it there.</string>
+	<string>active solstone si l’app figure déjà dans ⁨%1$@⁩, ou dépose-la dans la liste.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e647261672e7469746c65</key>
-	<string>drag solstone into the list above</string>
+	<string>fais glisser solstone dans la liste ci-dessus</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6163636573736962696c6974792e6c65676163792e616c6c6f7765642e7469746c65</key>
-	<string>⁨%1$@⁩ is allowed</string>
+	<string>autorisation accordée pour ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6175746f6d6174696f6e2e7469746c65</key>
-	<string>turn on Notes under solstone</string>
+	<string>active Notes sous solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6261636b</key>
-	<string>back to solstone</string>
+	<string>retour à solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e62726f777365722e616c6c6f7765642e61313179</key>
-	<string>⁨%1$@⁩, allowed</string>
+	<string>⁨%1$@⁩, autorisé</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e62726f777365722e70656e64696e672e61313179</key>
-	<string>⁨%1$@⁩, not allowed yet</string>
+	<string>⁨%1$@⁩, pas encore autorisé</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e636f6e74696e75652e64657461696c</key>
-	<string>return to solstone to continue.</string>
+	<string>reviens dans solstone pour continuer.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e636f707961707070617468</key>
-	<string>copy app path</string>
+	<string>copier le chemin de l’app</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e636f7079617070706174682e68696e74</key>
-	<string>in the app chooser, press ⇧⌘G and paste.</string>
+	<string>dans la fenêtre où tu choisis l'app, appuie sur ⇧⌘G et colle.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e64726167636869702e61313179</key>
-	<string>drag solstone into the list above</string>
+	<string>fais glisser solstone dans la liste ci-dessus</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e64726167636869702e68696e74</key>
-	<string>drag up</string>
+	<string>glisser vers le haut</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e66696c65732e7469746c65</key>
-	<string>turn on the folders you want under solstone</string>
+	<string>active les dossiers que tu veux sous solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6d69632e616c6c6f7765642e7469746c65</key>
-	<string>microphone is allowed</string>
+	<string>le microphone est autorisé</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e6d69632e7469746c65</key>
-	<string>turn on solstone under Microphone</string>
+	<string>active solstone sous Microphone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e70686f746f732e616c6c6f7765642e7469746c65</key>
-	<string>photo access is allowed</string>
+	<string>l’accès aux photos est autorisé</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e70686f746f732e7469746c65</key>
-	<string>allow Full Access for solstone under Photos</string>
+	<string>autorise "Accès complet" pour solstone sous Photos</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e72656f70656e736f6c73746f6e65</key>
-	<string>reopen solstone</string>
+	<string>rouvrir solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e72657475726e746f736f6c73746f6e65</key>
-	<string>return to solstone</string>
+	<string>revenir dans solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e64657461696c</key>
-	<string>reopen solstone so what's on your screen can go into your journal.</string>
+	<string>rouvre solstone pour que le contenu de ton écran puisse aller dans ton journal.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e7469746c65</key>
-	<string>screen recording is allowed</string>
+	<string>l’enregistrement de l’écran est autorisé</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e64657461696c</key>
-	<string>switch on solstone if it's already in Screen &amp; System Audio Recording, or drop it there.</string>
+	<string>active solstone si l’app figure déjà dans Enregistrement de l’écran et des sons du système, ou dépose-la dans la liste.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e7469746c65</key>
-	<string>drag solstone into the upper list</string>
+	<string>fais glisser solstone dans la liste du haut</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e64657461696c</key>
-	<string>use the upper + if solstone isn't listed yet.</string>
+	<string>utilise le bouton + du haut si solstone n’est pas encore dans la liste.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e7069636b65722e7469746c65</key>
-	<string>turn on solstone in the upper list</string>
+	<string>active solstone dans la liste du haut</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e616c6c6f7765642e7469746c65</key>
-	<string>computer sound is allowed</string>
+	<string>le son de l’ordinateur est autorisé</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e64657461696c</key>
-	<string>switch on solstone if it's already in System Audio Recording Only, or drop it there.</string>
+	<string>active solstone si l’app figure déjà dans Enregistrement des sons du système uniquement, ou dépose-la dans la liste.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e647261672e7469746c65</key>
-	<string>drag solstone into the lower list</string>
+	<string>fais glisser solstone dans la liste du bas</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e64657461696c</key>
-	<string>use the lower + if solstone isn't listed yet.</string>
+	<string>utilise le bouton + du bas si solstone n’est pas encore dans la liste.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73797374656d617564696f2e7069636b65722e7469746c65</key>
-	<string>turn on solstone in the lower list</string>
+	<string>active solstone dans la liste du bas</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e73616d656d6163</key>
 	<string>connecté à ton journal sur ce mac</string>
 	<key>m6d61636f732e636f6e6e656374696f6e2e7468726f7567686a6f75726e616c</key>
@@ -623,7 +623,7 @@
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573637265656e7265636f7264696e67</key>
 	<string>activer l’enregistrement de l’écran →</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573797374656d617564696f</key>
-	<string>enable computer sound</string>
+	<string>activer le son de l’ordinateur</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656e6f7472756e6e696e67</key>
 	<string>autorisation accordée, désactivé pour l’instant</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656f666668696e74</key>
@@ -653,9 +653,9 @@
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e77616974696e67</key>
 	<string>en attendant que tu actives solstone dans Réglages Système…</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f64656e696564</key>
-	<string>computer sound is turned off in System Settings. allow solstone under System Audio Recording Only.</string>
+	<string>le son de l’ordinateur est désactivé dans Réglages Système. autorise solstone sous Enregistrement des sons du système uniquement.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373797374656d617564696f6578706c61696e6572</key>
-	<string>grant it so the sound your mac plays can go into your journal.</string>
+	<string>accorde cette autorisation pour que le son joué par ton mac puisse aller dans ton journal.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737072657265717065726d697373696f6e73</key>
 	<string>tu devras aussi accorder les autorisations →</string>
 	<key>m6d61636f732e636f70792e73657474696e6773736574757067726f75707469746c65</key>
@@ -697,9 +697,9 @@
 	<key>m6d61636f732e636f70792e736574757061636b6e6f776c656467656d656e746661696c6564</key>
 	<string>ton journal n’a pas reçu la réponse. réessaie.</string>
 	<key>m6d61636f732e636f70792e7365747570617564696f6578706c61696e6572</key>
-	<string>your microphones and computer sound stay off until you turn them on. what you turn on goes into your journal.</string>
+	<string>tes microphones et le son de ton ordinateur restent désactivés jusqu’à ce que tu les actives. ce que tu actives va dans ton journal.</string>
 	<key>m6d61636f732e636f70792e7365747570617564696f7475726e6f6e</key>
-	<string>turn on audio</string>
+	<string>activer l’audio</string>
 	<key>m6d61636f732e636f70792e7365747570636f6e6e65637465646578706c616e6174696f6e</key>
 	<string>l’app solstone sur ce mac est connectée à ton journal. ce que tu actives va dans ton journal.</string>
 	<key>m6d61636f732e636f70792e7365747570636f6e6e6563746a6f75726e616c63686f696365</key>
@@ -733,9 +733,9 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e616e64636f6d7075746572736f756e64</key>
 	<string>écran et son de l’ordinateur</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e6578706c61696e6572</key>
-	<string>your screen goes into your journal, with the apps you use and their window titles. it stays off until you turn it on.</string>
+	<string>ton écran va dans ton journal, avec les apps que tu utilises et les titres de leurs fenêtres. il reste désactivé jusqu’à ce que tu l’actives.</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e686561646c696e65</key>
-	<string>share your screen</string>
+	<string>partage ton écran</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e6c6566746f7574</key>
 	<string>1Password, Bitwarden et les autres gestionnaires de mots de passe listés dans les paramètres sont exclus. un gestionnaire de mots de passe dans ton navigateur ne l’est pas.</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e73686f777368657265</key>
@@ -749,7 +749,7 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e73746f72616765</key>
 	<string>ce que tu partages reste sur ce mac jusqu’à son arrivée dans ton journal sur tes propres appareils. ton journal est toujours privé, rien qu’à toi.</string>
 	<key>m6d61636f732e636f70792e73657475707475726e6f6e73637265656e</key>
-	<string>turn on screen</string>
+	<string>activer l’écran</string>
 	<key>m6d61636f732e636f70792e736574757077656c636f6d65686561646c696e65</key>
 	<string>bienvenue dans solstone.</string>
 	<key>m6d61636f732e636f70792e73686f72746375746572726f72636d646f726374726c</key>
@@ -1929,7 +1929,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e63686f6f7365617661756c74746f7374617274</key>
 	<string>choisis un coffre pour commencer.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6d7075746572736f756e6469736f6666666f72746865736f6c73746f6e65617070</key>
-	<string>computer sound is off for the solstone app.</string>
+	<string>le son de l’ordinateur est désactivé pour l’app solstone.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6e6563746564</key>
 	<string>connecté</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f6461667465726e6f6f6e</key>
@@ -1973,7 +1973,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
 	<string>synchronisation en cours</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e65656473636f6d7075746572736f756e64616363657373</key>
-	<string>the solstone app needs computer sound access.</string>
+	<string>l’app solstone a besoin d’accéder au son de l’ordinateur.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
 	<string>l’app solstone a besoin d’accéder au microphone.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e6565647373637265656e7265636f7264696e67616363657373</key>
@@ -1987,11 +1987,11 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7570646174657265616479</key>
 	<string>mise à jour prête · s’installe quand tu quittes et rouvres l’app</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e736f756e6466726f6d796f</key>
-	<string>while this is on, the solstone app takes in sound from your microphones and the sound your mac plays, and all of it goes into your journal.</string>
+	<string>tant que cette source est activée, l’app solstone reçoit le son de tes microphones et le son joué par ton mac, et tout va dans ton journal.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e77686174736f6e796f7572</key>
-	<string>while this is on, the solstone app takes in what's on your screen and which apps and windows you're using, and all of it goes into your journal.</string>
+	<string>tant que cette source est activée, l’app solstone reçoit le contenu de ton écran et les apps et fenêtres que tu utilises. tout va dans ton journal.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e776974686163746976697479</key>
-	<string>with activity</string>
+	<string>avec l’activité</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64</key>
 	<string>avec le son de l’ordinateur</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64616e646163746976697479</key>
@@ -2011,7 +2011,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c76696577732e686f6d6532</key>
 	<string>accueil</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e636f6d7075746572736f756e6474616b6573696e</key>
-	<string>takes in the sound your mac plays, including calls and media, and all of it goes into your journal.</string>
+	<string>l’app reçoit le son joué par ton mac, y compris les appels et les médias, et tout va dans ton journal.</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e676f6573616c6f6e67776974686974</key>
 	<string>l’accompagne</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6c61737474616b656e696e</key>
@@ -2019,7 +2019,7 @@
 	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f7574</key>
 	<string>exclu</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f75746170706c696573746f636f6d7075746572736f756e64</key>
-	<string>apps you leave out under screen stay out of computer sound too.</string>
+	<string>les apps que tu exclus sous écran restent aussi exclues du son de l’ordinateur.</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e6d6963726f70686f6e6573</key>
 	<string>microphones</string>
 	<key>m6d61636f732e6465736b746f70736f757263652e736f666172</key>
@@ -2449,7 +2449,7 @@
 	<key>m6d61636f732e6c6f63616c2e637265617465</key>
 	<string>créer ton journal</string>
 	<key>m6d61636f732e6c6f63616c2e6372656174656d656e75</key>
-	<string>create your journal…</string>
+	<string>créer ton journal…</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f64657669636573</key>
 	<string>appareils</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b</key>
@@ -2469,15 +2469,15 @@
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
 	<string>ouvre le tableau de bord de ton journal sur l’ordinateur où il s’exécute ou sur tout appareil déjà associé.</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d65</key>
-	<string>give your memories a home</string>
+	<string>donne un foyer à tes souvenirs</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d65636f6e6e6563746564</key>
-	<string>your journal is connected</string>
+	<string>ton journal est connecté</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d6566696c6c696e67</key>
-	<string>your memories are going in</string>
+	<string>tes souvenirs entrent dans ton journal</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d65696e76697465</key>
-	<string>turn on a source any time. what comes in waits on this mac until you have a journal.</string>
+	<string>active une source à tout moment. ce qui arrive attend sur ce mac jusqu’à ce que tu aies un journal.</string>
 	<key>m6d61636f732e6c6f63616c2e686f6d6577616974696e676c696e65</key>
-	<string>once your journal is connected, what's waiting goes in. a journal you create here lives on this mac.</string>
+	<string>une fois ton journal connecté, ce qui attend y entre. un journal créé ici se trouve sur ce mac.</string>
 	<key>m6d61636f732e6c6f63616c2e696e6a6f75726e616c</key>
 	<string>dans ton journal</string>
 	<key>m6d61636f732e6c6f63616c2e6d6f7265</key>
@@ -3050,9 +3050,9 @@ source : https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
 	<string>tes souvenirs sont envoyés uniquement au journal que tu as configuré. rien d’autre ne part, et rien ne va ailleurs.</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
-	<string>activity keeps going when you pause, and when screen is off.</string>
+	<string>l’activité continue pendant la pause et quand l’écran est désactivé.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616464736170706e616d657377696e646f777469746c6573616e646163746976656f7269646c6574696d65746f</key>
-	<string>adds app names, window titles and active or idle time to your journal, and browser addresses if you allow ⁨%1$@⁩. it starts and pauses with screen.</string>
+	<string>l’app ajoute à ton journal les noms des apps, les titres des fenêtres et les durées d’activité ou d’inactivité, ainsi que les adresses du navigateur si tu autorises ⁨%1$@⁩. cette source démarre et se met en pause avec l’écran.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616c6c6f77666f726163746976697479</key>
 	<string>autoriser ⁨%1$@⁩ pour l’activité</string>
 	<key>m6d61636f732e73657474696e6773766965772e6170706e616d65</key>
@@ -3436,7 +3436,7 @@ pour les commandes du journal, choisis "ouvrir le terminal d’administration" d
 	<key>m6d61636f732e7569636f70792e6c6566746f75746f6673637265656e</key>
 	<string>⁨%1$@⁩ exclu de l’écran →</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e65616e64636f6d7075746572736f756e64</key>
-	<string>microphone and computer sound</string>
+	<string>microphone et son de l’ordinateur</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e657065726d697373696f6e6e6f746772616e74656473637265656e616e64636f6d707574</key>
 	<string>autorisation du microphone non accordée. l’écran et le son de l’ordinateur peuvent fonctionner seuls.</string>
 	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e6573637265656e616e64636f6d7075746572736f756e64</key>
@@ -3456,13 +3456,13 @@ pour les commandes du journal, choisis "ouvrir le terminal d’administration" d
 	<key>m6d61636f732e7569636f70792e73637265656e616e64617564696f73746f70706564616e64636f756c646e747374617274616761696e6f6e7468</key>
 	<string>l’écran et le son se sont arrêtés et n’ont pas pu redémarrer tout seuls.</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64</key>
-	<string>screen and computer sound</string>
+	<string>écran et son de l’ordinateur</string>
 	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64756e617661696c61626c656d6963726f70686f6e656973</key>
 	<string>écran et son de l’ordinateur indisponibles. le microphone est actif.</string>
 	<key>m6d61636f732e7569636f70792e736f6c73746f6e6563616e747265616470616765616464726573736573696e72696768746e6f77736f73746179</key>
 	<string>solstone ne peut pas lire les adresses des pages dans ⁨%1$@⁩ pour l’instant. ⁨%2$@⁩ reste donc exclu des images de ton écran qu’elle reçoit jusqu’à ce que la lecture soit possible.</string>
 	<key>m6d61636f732e7569636f70792e736f75726365756e617661696c61626c65666f726d6174</key>
-	<string>⁨%1$@⁩ unavailable. ⁨%2$@⁩ running.</string>
+	<string>⁨%1$@⁩ : indisponible. ⁨%2$@⁩ : en cours.</string>
 	<key>m6d61636f732e7569636f70792e746869736a6f75726e616c6c696e6b69736e7476616c6964</key>
 	<string>ce lien vers le journal est invalide.</string>
 	<key>m6d61636f732e7569636f70792e746f636865636b736f6c73746f6e657265616473746865616464726573736f6674686570616765656163687361</key>

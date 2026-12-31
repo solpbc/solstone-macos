@@ -4258,7 +4258,7 @@ macos.companion.screen.picker.title = activa solstone en la lista superior
 
 macos.companion.systemaudio.allowed.title = el sonido de la computadora está permitido
 
-macos.companion.systemaudio.drag.detail = activa solstone si ya está en "Solo grabación de audio del sistema" o arrastra la app ahí.
+macos.companion.systemaudio.drag.detail = activa solstone si ya está en "Sólo grabación de audio del sistema" o arrastra la app ahí.
 
 macos.companion.systemaudio.drag.title = arrastra solstone a la lista inferior
 
@@ -4268,7 +4268,7 @@ macos.companion.systemaudio.picker.title = activa solstone en la lista inferior
 
 macos.copy.settingspermissionsenablesystemaudio = activar el sonido de la computadora
 
-macos.copy.settingspermissionssystemaudiodenied = el sonido de la computadora está desactivado en Configuración del Sistema. permite solstone en "Solo grabación de audio del sistema".
+macos.copy.settingspermissionssystemaudiodenied = el sonido de la computadora está desactivado en Configuración del Sistema. permite solstone en "Sólo grabación de audio del sistema".
 
 macos.copy.settingspermissionssystemaudioexplainer = concédelo para que el sonido que reproduce tu mac pueda entrar a tu diario.
 

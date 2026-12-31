@@ -2294,7 +2294,7 @@ macos.local.homeconnected = तुमचे जर्नल कनेक्ट �
 
 macos.local.homefilling = तुमच्या आठवणी जर्नलमध्ये जात आहेत
 
-macos.local.homeinvite = कोणताही स्रोत कधीही चालू करा. जर्नल तयार होईपर्यंत जे येईल ते या mac वर प्रतीक्षेत राहते.
+macos.local.homeinvite = कोणताही स्रोत कधीही चालू करा. जोपर्यंत तुमचे जर्नल नाही, तोपर्यंत जे येईल ते या mac वर प्रतीक्षेत राहते.
 
 macos.local.homeleft = { $count ->
     [one] अजून जर्नलमध्ये जायचे बाकी: { $count }
