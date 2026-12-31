@@ -425,10 +425,8 @@ struct JournalHandoffTests {
         let world = installedWorld()
         let flow = freshFlow(world: world)
 
-        flow.start()
-        try await waitUntil("fresh flow waiting for installed journal") {
-            flow.state == .waitingForJournal
-        }
+        try await flow.launchTrustedJournal(at: flow.resolveTrustedJournal())
+        #expect(flow.state == .waitingForJournal)
 
         #expect(world.trustVerifier.calls == [(url: world.installedJournalURL, variant: .installed)])
         #expect(world.appcast.requestedURLs.isEmpty)
@@ -441,10 +439,8 @@ struct JournalHandoffTests {
         let world = signedWorld()
         let flow = freshFlow(world: world)
 
-        flow.start()
-        try await waitUntil("fresh flow waiting after acquire") {
-            flow.state == .waitingForJournal
-        }
+        try await flow.launchTrustedJournal(at: flow.resolveTrustedJournal())
+        #expect(flow.state == .waitingForJournal)
 
         #expect(world.appcast.requestedURLs == [JournalHandoffConstants.appcastURL])
         #expect(world.downloader.calls.count == 1)
@@ -468,10 +464,8 @@ struct JournalHandoffTests {
         let world = signedWorld()
         let flow = freshFlow(world: world)
 
-        flow.start()
-        try await waitUntil("fresh flow waiting after acquire with no staging litter") {
-            flow.state == .waitingForJournal
-        }
+        try await flow.launchTrustedJournal(at: flow.resolveTrustedJournal())
+        #expect(flow.state == .waitingForJournal)
 
         let names = try FileManager.default.contentsOfDirectory(atPath: world.dependencies.applicationsURL.path)
         #expect(names == ["journal.app"])
@@ -509,34 +503,14 @@ struct JournalHandoffTests {
         )
     }
 
-    @Test func freshFlowDoubleStartWhileInFlightIsNoOp() async throws {
-        let world = signedWorld()
-        world.appcast.beforeReturn = {
-            try? await Task.sleep(for: .milliseconds(25))
-        }
-        let flow = freshFlow(world: world)
-
-        flow.start()
-        flow.start()
-        try await waitUntil("fresh flow waiting after double start") {
-            flow.state == .waitingForJournal
-        }
-
-        #expect(world.appcast.requestedURLs.count == 1)
-        #expect(world.downloader.calls.count == 1)
-        #expect(world.runningJournal.activatingLaunches == 1)
-    }
-
     @Test func freshFlowUsesSelectedFeedResolver() async throws {
         // The staging feed is its own origin, so its enclosure must sit on that origin too.
         let staging = signedWorld(host: "staging-updates.solstone.app")
         staging.selectFeed(stagingFeedSelection)
         let stagingFlow = freshFlow(world: staging)
 
-        stagingFlow.start()
-        try await waitUntil("fresh flow staging acquire") {
-            stagingFlow.state == .waitingForJournal
-        }
+        try await stagingFlow.launchTrustedJournal(at: stagingFlow.resolveTrustedJournal())
+        #expect(stagingFlow.state == .waitingForJournal)
 
         #expect(staging.appcast.requestedURLs == [JournalHandoffConstants.stagingAppcastURL])
         #expect(staging.feedResolver.calls == 1)
@@ -545,10 +519,8 @@ struct JournalHandoffTests {
         rejected.selectFeed(rejectedFeedSelection)
         let rejectedFlow = freshFlow(world: rejected)
 
-        rejectedFlow.start()
-        try await waitUntil("fresh flow rejected override acquire") {
-            rejectedFlow.state == .waitingForJournal
-        }
+        try await rejectedFlow.launchTrustedJournal(at: rejectedFlow.resolveTrustedJournal())
+        #expect(rejectedFlow.state == .waitingForJournal)
 
         #expect(rejected.appcast.requestedURLs == [JournalHandoffConstants.appcastURL])
         #expect(rejected.feedResolver.calls == 1)
@@ -769,83 +741,6 @@ struct JournalHandoffTests {
         #expect(journalBuild(at: world.installedJournalURL) == 9)
         let names = try FileManager.default.contentsOfDirectory(atPath: world.dependencies.applicationsURL.path)
         #expect(names == ["journal.app"])
-    }
-
-    @Test func freshFlowWaitingProbeStoresDiscoveredMarkAndStops() async throws {
-        let world = installedWorld()
-        var calls = 0
-        let flow = freshFlow(
-            world: world,
-            fetchIdentity: { _ in
-                calls += 1
-                return calls == 1 ? .absent : .mark(.uiTestSample, instanceID: "inst")
-            },
-            sleep: { _ in }
-        )
-
-        flow.start()
-        try await waitUntil("fresh flow waiting before probe") {
-            flow.state == .waitingForJournal
-        }
-        flow.armWaitingProbe()
-        try await waitUntil("fresh flow discovered journal mark") {
-            flow.discoveredJournalMark == .uiTestSample
-        }
-        await Task.yield()
-
-        #expect(calls == 2)
-    }
-
-    @Test func freshFlowWaitingProbeKeepsPollingThroughAJournalInItsFirstRun() async throws {
-        let world = installedWorld()
-        var calls = 0
-        let flow = freshFlow(
-            world: world,
-            fetchIdentity: { _ in
-                calls += 1
-                return calls < 3 ? .failed(.httpStatus(302)) : .mark(.uiTestSample, instanceID: "inst")
-            },
-            sleep: { _ in }
-        )
-
-        flow.start()
-        try await waitUntil("fresh flow waiting before probe") {
-            flow.state == .waitingForJournal
-        }
-        flow.armWaitingProbe()
-        try await waitUntil("fresh flow discovered journal mark") {
-            flow.discoveredJournalMark == .uiTestSample
-        }
-        await Task.yield()
-
-        #expect(calls == 3)
-    }
-
-    @Test func freshFlowCancelWaitingProbeStopsProbing() async throws {
-        let world = installedWorld()
-        var calls = 0
-        let flow = freshFlow(
-            world: world,
-            fetchIdentity: { _ in
-                calls += 1
-                return .absent
-            },
-            waitingPollInterval: .milliseconds(5)
-        )
-
-        flow.start()
-        try await waitUntil("fresh flow waiting before cancel probe") {
-            flow.state == .waitingForJournal
-        }
-        flow.armWaitingProbe()
-        try await waitUntil("fresh flow probe made first call") {
-            calls > 0
-        }
-        flow.cancelWaitingProbe()
-        let callsAfterCancel = calls
-        try await Task.sleep(for: .milliseconds(20))
-
-        #expect(calls == callsAfterCancel)
     }
 
     @Test func acquireFailureBranchesLeaveNoTemporaryDebris() async throws {
@@ -1170,21 +1065,11 @@ struct JournalHandoffTests {
         return world
     }
 
-    private func freshFlow(
-        world: TestWorld,
-        fetchIdentity: @escaping @MainActor @Sendable (String) async -> JournalIdentityResolution = { _ in .absent },
-        waitingPollInterval: Duration = .milliseconds(1),
-        sleep: @escaping @MainActor @Sendable (Duration) async throws -> Void = { duration in
-            try await Task.sleep(for: duration)
-        }
-    ) -> FreshJournalFlow {
+    private func freshFlow(world: TestWorld) -> FreshJournalFlow {
         FreshJournalFlow(dependencies: FreshJournalFlowDependencies(
             acquirer: world.dependencies.makeAcquirer(),
             runningJournal: world.runningJournal,
-            trustVerifier: world.trustVerifier,
-            fetchIdentity: fetchIdentity,
-            waitingPollInterval: waitingPollInterval,
-            sleep: sleep
+            trustVerifier: world.trustVerifier
         ))
     }
 
@@ -1224,15 +1109,9 @@ struct JournalHandoffTests {
     ) async throws {
         let flow = freshFlow(world: world)
 
-        flow.start()
-        try await waitUntil("fresh flow failure") {
-            if case .failed = flow.state {
-                return true
-            }
-            return false
+        await #expect(throws: expectedFailure) {
+            try await flow.launchTrustedJournal(at: flow.resolveTrustedJournal())
         }
-
-        #expect(flow.state == .failed(expectedFailure))
         #expect(!FileManager.default.fileExists(atPath: world.installedJournalURL.path))
         #expect(world.runningJournal.activatingLaunches == 0)
     }

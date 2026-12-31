@@ -70,7 +70,6 @@ struct JournalClientBehaviorTests {
             hasPersistedPairing: Bool = false,
             runningJournalFound: Bool = false,
             localLinkInProgress: Bool = false,
-            freshJournalWaiting: Bool = false,
             discoveryInFlight: Bool = false,
             lastProbeFinishedAt: Date? = nil,
             now: Date
@@ -80,7 +79,6 @@ struct JournalClientBehaviorTests {
                 hasPersistedPairing: hasPersistedPairing,
                 runningJournalFound: runningJournalFound,
                 localLinkInProgress: localLinkInProgress,
-                freshJournalWaiting: freshJournalWaiting,
                 discoveryInFlight: discoveryInFlight,
                 lastProbeFinishedAt: lastProbeFinishedAt,
                 now: now
@@ -91,7 +89,6 @@ struct JournalClientBehaviorTests {
         #expect(!shouldReprobe(hasPersistedPairing: true, now: now))
         #expect(!shouldReprobe(runningJournalFound: true, now: now))
         #expect(!shouldReprobe(localLinkInProgress: true, now: now))
-        #expect(!shouldReprobe(freshJournalWaiting: true, now: now))
         #expect(!shouldReprobe(discoveryInFlight: true, now: now))
         #expect(shouldReprobe(now: now))
 

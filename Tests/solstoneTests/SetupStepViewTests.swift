@@ -308,7 +308,6 @@ struct SetupStepViewTests {
             initialStorageUsedMB: 0,
             // Journal settings had already looked, before there was a journal to find.
             initialLocalDiscoveryCompleted: here != .none,
-            freshFlow: FreshJournalFlow(dependencies: .inert()),
             localIdentityFetch: { _ in
                 if here == .handedOverMeanwhile { await MainActor.run { _ = model.setPhase(.journal) } }
                 return here == .running ? .mark(.uiTestSample, instanceID: "fixture") : .absent

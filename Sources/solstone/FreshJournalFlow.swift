@@ -2,7 +2,6 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
-import JournalMarkKit
 import Observation
 import SolstoneCore
 
@@ -85,9 +84,6 @@ struct FreshJournalFlowDependencies {
     var acquirer: JournalAppAcquirer?
     var runningJournal: any RunningJournalController
     var trustVerifier: any TrustVerifier
-    var fetchIdentity: @MainActor @Sendable (String) async -> JournalIdentityResolution
-    var waitingPollInterval: Duration
-    var sleep: @MainActor @Sendable (Duration) async throws -> Void
 
     @MainActor
     static func live(defaults: UserDefaults = .standard) -> FreshJournalFlowDependencies {
@@ -96,12 +92,7 @@ struct FreshJournalFlowDependencies {
         return FreshJournalFlowDependencies(
             acquirer: .live(defaults: defaults, trustVerifier: trustVerifier, runningJournal: runningJournal),
             runningJournal: runningJournal,
-            trustVerifier: trustVerifier,
-            fetchIdentity: { _ in await OwnJournalAccess.resolveIdentity() },
-            waitingPollInterval: .seconds(3),
-            sleep: { duration in
-                try await Task.sleep(for: duration)
-            }
+            trustVerifier: trustVerifier
         )
     }
 
@@ -109,8 +100,7 @@ struct FreshJournalFlowDependencies {
     static func inert(
         installedURL: URL? = nil,
         runningJournal: any RunningJournalController = InertRunningJournalController(),
-        trustVerifier: any TrustVerifier = InertTrustVerifier(),
-        fetchIdentity: @escaping @MainActor @Sendable (String) async -> JournalIdentityResolution = { _ in .absent }
+        trustVerifier: any TrustVerifier = InertTrustVerifier()
     ) -> FreshJournalFlowDependencies {
         let runner = (installedURL != nil && runningJournal is InertRunningJournalController)
             ? InertRunningJournalController(installed: installedURL)
@@ -118,10 +108,7 @@ struct FreshJournalFlowDependencies {
         return FreshJournalFlowDependencies(
             acquirer: nil,
             runningJournal: runner,
-            trustVerifier: trustVerifier,
-            fetchIdentity: fetchIdentity,
-            waitingPollInterval: .milliseconds(10),
-            sleep: { _ in }
+            trustVerifier: trustVerifier
         )
     }
 
@@ -129,17 +116,11 @@ struct FreshJournalFlowDependencies {
     init(
         acquirer: JournalAppAcquirer? = nil,
         runningJournal: any RunningJournalController,
-        trustVerifier: any TrustVerifier,
-        fetchIdentity: @escaping @MainActor @Sendable (String) async -> JournalIdentityResolution = { _ in .absent },
-        waitingPollInterval: Duration = .seconds(3),
-        sleep: @escaping @MainActor @Sendable (Duration) async throws -> Void = { _ in }
+        trustVerifier: any TrustVerifier
     ) {
         self.acquirer = acquirer
         self.runningJournal = runningJournal
         self.trustVerifier = trustVerifier
-        self.fetchIdentity = fetchIdentity
-        self.waitingPollInterval = waitingPollInterval
-        self.sleep = sleep
     }
 }
 
@@ -147,12 +128,7 @@ struct FreshJournalFlowDependencies {
 @Observable
 final class FreshJournalFlow {
     private(set) var state: FreshJournalState = .idle
-    private(set) var discoveredJournalMark: JournalMark?
 
-    @ObservationIgnored
-    private var task: Task<Void, Never>?
-    @ObservationIgnored
-    private var waitingProbeTask: Task<Void, Never>?
     @ObservationIgnored
     private let dependencies: FreshJournalFlowDependencies
     @ObservationIgnored
@@ -164,54 +140,6 @@ final class FreshJournalFlow {
     ) {
         self.dependencies = dependencies
         self.resolveTrustedJournalOverride = resolveTrustedJournalOverride
-    }
-
-    func start() {
-        guard task == nil else { return }
-
-        task = Task { @MainActor [weak self] in
-            guard let self else { return }
-            defer {
-                self.task = nil
-            }
-            await self.runStart()
-        }
-    }
-
-    func armWaitingProbe() {
-        guard state == .waitingForJournal,
-              waitingProbeTask == nil,
-              discoveredJournalMark == nil
-        else {
-            return
-        }
-
-        waitingProbeTask = Task { @MainActor [weak self] in
-            guard let self else { return }
-            defer {
-                self.waitingProbeTask = nil
-            }
-
-            while !Task.isCancelled {
-                let result = await discoverLocalJournal(fetchIdentity: self.dependencies.fetchIdentity)
-                guard !Task.isCancelled else { return }
-                if case .found(let mark) = result {
-                    self.discoveredJournalMark = mark
-                    return
-                }
-
-                do {
-                    try await self.dependencies.sleep(self.dependencies.waitingPollInterval)
-                } catch {
-                    return
-                }
-            }
-        }
-    }
-
-    func cancelWaitingProbe() {
-        waitingProbeTask?.cancel()
-        waitingProbeTask = nil
     }
 
     func trustedInstalledJournalURL() async -> URL? {
@@ -242,21 +170,5 @@ final class FreshJournalFlow {
         state = .launching
         try dependencies.runningJournal.launchJournalActivating(at: trustedURL)
         state = .waitingForJournal
-    }
-
-    private func runStart() async {
-        cancelWaitingProbe()
-        discoveredJournalMark = nil
-
-        do {
-            let trustedURL = try await resolveTrustedJournal()
-            try await launchTrustedJournal(at: trustedURL)
-        } catch is CancellationError {
-            state = .idle
-        } catch let failure as JournalHandoffFailure {
-            state = .failed(failure)
-        } catch {
-            state = .failed(.appcastUnavailable(String(describing: error)))
-        }
     }
 }

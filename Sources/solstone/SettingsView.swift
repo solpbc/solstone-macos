@@ -228,7 +228,6 @@ struct SettingsView: View {
     @State var focusDashboardLock = false
     @State var journalMarkDriver = JournalMarkConfirmationDriver()
     @State var journalHandoffOrchestrator: JournalHandoffOrchestrator
-    @State var freshFlow: FreshJournalFlow
     @State var onDiskJournalAdoptionFlow: OnDiskJournalAdoptionFlow
     @State var pairingMismatch = false
     @State var journalMarkRederiveEligible = false
@@ -279,7 +278,6 @@ struct SettingsView: View {
         initialLocalDiscoveryCompleted: Bool = false,
         initialShowPairingFlow: Bool = false,
         journalHandoffOrchestrator: JournalHandoffOrchestrator = JournalHandoffOrchestrator(),
-        freshFlow: FreshJournalFlow = FreshJournalFlow(dependencies: .live()),
         onDiskJournalAdoptionFlow: OnDiskJournalAdoptionFlow = OnDiskJournalAdoptionFlow(),
         localIdentityFetch: @escaping @MainActor @Sendable (String) async -> JournalIdentityResolution = { _ in
             await OwnJournalAccess.resolveIdentity()
@@ -333,7 +331,6 @@ struct SettingsView: View {
         self._diagnosticsExpanded = State(initialValue: initialDiagnosticsExpanded)
         self._diagnosticReport = State(initialValue: initialDiagnosticReport)
         self._journalHandoffOrchestrator = State(initialValue: journalHandoffOrchestrator)
-        self._freshFlow = State(initialValue: freshFlow)
         self._onDiskJournalAdoptionFlow = State(initialValue: onDiskJournalAdoptionFlow)
         self._localJournalDiscoveryPanelModel = State(initialValue:
             initialLocalJournalMark.map(LocalJournalDiscoveryPanelModel.foundRunning)
@@ -459,23 +456,6 @@ struct SettingsView: View {
                 }
                 journalMarkDriver.startIfUnconfirmed(appState: appState)
             }
-            if !appState.deckHasJournal && !appState.showsConfiguredJournal {
-                freshFlow.armWaitingProbe()
-                if let mark = freshFlow.discoveredJournalMark {
-                    applyDiscoveredFreshJournalMark(mark)
-                }
-            }
-        }
-        .onChange(of: freshFlow.state) { _, newState in
-            if newState == .waitingForJournal, !appState.deckHasJournal && !appState.showsConfiguredJournal {
-                freshFlow.armWaitingProbe()
-            } else {
-                freshFlow.cancelWaitingProbe()
-            }
-        }
-        .onChange(of: freshFlow.discoveredJournalMark) { _, mark in
-            guard let mark else { return }
-            applyDiscoveredFreshJournalMark(mark)
         }
         .onChange(of: appState.pairingCoordinator.state) { _, newValue in
             handlePairingStateChange(newValue)
@@ -565,7 +545,6 @@ struct SettingsView: View {
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
             appState.browserPendingDiscard.closeSettings()
 #endif
-            freshFlow.cancelWaitingProbe()
             journalMarkDriver.closeQuestion(appState: appState)
             appState.pairingCoordinator.clearSwitchDeclined()
             journalMarkRederiveTask?.cancel()
@@ -581,25 +560,6 @@ struct SettingsView: View {
             } else {
                 dismiss()
             }
-        }
-    }
-
-    private func applyDiscoveredFreshJournalMark(_ mark: JournalMark) {
-        guard !appState.deckHasJournal,
-              !appState.showsConfiguredJournal,
-              !appState.tunnelLifecycleOwner.hasPersistedPairing
-        else {
-            freshFlow.cancelWaitingProbe()
-            return
-        }
-        // A lookup begun before setup finished must not replace this mark.
-        localDiscoveryTask?.cancel()
-        localDiscoveryTask = nil
-        localDiscoveryInFlight = false
-        localJournalDiscoveryPanelModel = .foundRunning(mark)
-        localDiscoveryCompleted = true
-        if shelf == .home {
-            navigate(.service)
         }
     }
 
@@ -686,7 +646,6 @@ struct SettingsView: View {
         }
         switch state {
         case .paired, .alreadyConnected, .switched:
-            freshFlow.cancelWaitingProbe()
             showPairingFlow = false
             relinkNeedsPairingLink = false
             pairingLink = ""
@@ -1961,13 +1920,7 @@ struct SettingsView: View {
                     id: AXID.Settings.Service.localJournalDiscoveryPathState,
                     value: ""
                 )
-                AXStateCompanion(
-                    id: AXID.Settings.Service.createJournalState,
-                    value: freshFlow.state.axState.axToken
-                )
                 LocalJournalTwoDoorSetup(
-                    freshFlowState: freshFlow.state,
-                    freshStatusColor: freshJournalStatusColor(for: freshFlow.state),
                     createAccessibilityID: AXID.Settings.Service.createJournalThisMac,
                     connectAccessibilityID: AXID.Settings.Service.pairJournalAnotherDevice,
                     onCreate: createJournal,
@@ -3053,7 +3006,6 @@ struct SettingsView: View {
             hasPersistedPairing: appState.tunnelLifecycleOwner.hasPersistedPairing,
             runningJournalFound: runningJournalFound,
             localLinkInProgress: localLinkInProgress,
-            freshJournalWaiting: freshFlow.state == .waitingForJournal,
             discoveryInFlight: localDiscoveryInFlight,
             lastProbeFinishedAt: lastProbeFinishedAt,
             now: Date()

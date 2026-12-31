@@ -58,11 +58,9 @@ struct JournalUpdateAuthTests {
                 runningJournal: runner,
                 trustVerifier: InertTrustVerifier()
             ))
-            fresh.start()
-            try await waitShort { !fresh.state.isBusy && fresh.state != .idle }
-            #expect(fresh.state == .failed(.unsupportedArchitecture))
-            #expect(!fresh.state.isBusy)
-            #expect(!fresh.state.offersJournalAppDownload)
+            await #expect(throws: JournalHandoffFailure.unsupportedArchitecture) {
+                _ = try await fresh.resolveTrustedJournal()
+            }
 
             // OnDiskJournalAdoptionFlow
             let adopt = OnDiskJournalAdoptionFlow(dependencies: OnDiskJournalAdoptionFlowDependencies(

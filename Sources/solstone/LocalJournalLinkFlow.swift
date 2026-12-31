@@ -70,7 +70,6 @@ func shouldReprobeLocalJournalOnReturn(
     hasPersistedPairing: Bool,
     runningJournalFound: Bool,
     localLinkInProgress: Bool,
-    freshJournalWaiting: Bool,
     discoveryInFlight: Bool,
     lastProbeFinishedAt: Date?,
     now: Date
@@ -79,7 +78,6 @@ func shouldReprobeLocalJournalOnReturn(
           !hasPersistedPairing,
           !runningJournalFound,
           !localLinkInProgress,
-          !freshJournalWaiting,
           !discoveryInFlight
     else {
         return false

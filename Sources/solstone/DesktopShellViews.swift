@@ -498,8 +498,6 @@ extension SettingsView {
         VStack(alignment: .leading, spacing: 16) {
             paneHeader(MacStrings.macos_desktop_shared_copy_setupjournalcardheading(), closable: false)
             LocalJournalTwoDoorSetup(
-                freshFlowState: freshFlow.state,
-                freshStatusColor: freshJournalStatusColor(for: freshFlow.state),
                 createAccessibilityID: AXID.Deck.journalPill,
                 connectAccessibilityID: nil,
                 onCreate: createJournal,
@@ -836,8 +834,6 @@ struct DeckPaneGround: View {
 /// Shared warm two-door journal setup used on the unpaired wide Home right pane (at 0 waiting)
 /// and in `your journal` settings when no local journal is discovered.
 struct LocalJournalTwoDoorSetup: View {
-    let freshFlowState: FreshJournalState
-    let freshStatusColor: Color
     let createAccessibilityID: String?
     let connectAccessibilityID: String?
     let onCreate: () -> Void
@@ -860,16 +856,6 @@ struct LocalJournalTwoDoorSetup: View {
                     .foregroundStyle(SetupChromeColor.ink(for: scheme))
 
                 createButton
-
-                if freshFlowState != .idle {
-                    Text(freshFlowState.ownerStatusMessage)
-                        .font(.caption)
-                        .foregroundStyle(freshStatusColor)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if freshFlowState.offersJournalAppDownload {
-                        JournalAppDownloadLink()
-                    }
-                }
             }
 
             doorCard {
@@ -894,7 +880,6 @@ struct LocalJournalTwoDoorSetup: View {
             Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
         }
         .buttonStyle(SetupPrimaryButtonStyle())
-        .disabled(freshFlowState.isBusy)
 
         if let id = createAccessibilityID {
             button.accessibilityIdentifier(id)
