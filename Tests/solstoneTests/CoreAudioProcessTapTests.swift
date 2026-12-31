@@ -780,6 +780,21 @@ struct CoreAudioProcessTapTests {
         #expect(CoreAudioProcessExclusionResolver.excludedObjectIDs(from: snapshots, policy: policy, ownPID: 99) == [1, 2, 3])
     }
 
+    @Test func leavingOutFaceTimeOrPhoneAlsoLeavesOutTheirCallSound() {
+        let daemon = CoreAudioProcessSnapshot(objectID: 7, pid: 70, bundleID: "com.apple.avconferenced", appName: nil)
+        func excluded(_ app: AppEntry) -> [AudioObjectID] {
+            CoreAudioProcessExclusionResolver.excludedObjectIDs(
+                from: [daemon],
+                policy: SystemAudioExclusionPolicy.from(excludedApps: [app], ownBundleID: "app.solstone.observer"),
+                ownPID: 99
+            )
+        }
+        #expect(excluded(AppEntry(bundleID: "com.apple.FaceTime", name: "FaceTime")) == [7])
+        #expect(excluded(AppEntry(bundleID: "com.apple.mobilephone", name: "Phone")) == [7])
+        #expect(excluded(AppEntry(bundleID: "user.excluded.facetime", name: "FaceTime")) == [7])
+        #expect(excluded(AppEntry(bundleID: "com.apple.Music", name: "Music")).isEmpty)
+    }
+
     @Test func systemAudioExclusionUpdateFailsClosedWhenTransportUpdateThrows() async throws {
         let failingTap = FakeSystemAudioTap(updateError: CoreAudioTapError.createTapFailed(-1))
         let replacementTap = FakeSystemAudioTap()

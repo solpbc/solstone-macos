@@ -86,8 +86,18 @@ public struct SystemAudioExclusionPolicy: Equatable, Sendable {
                 names.insert(trimmedName.lowercased())
             }
         }
+        // FaceTime and Phone play call sound through a system service that no app is responsible for.
+        // They share it, so leaving out either one leaves out the call sound of both.
+        if bundleIDs.contains(where: { callAppBundleIDs.contains($0.lowercased()) })
+            || !names.isDisjoint(with: callAppNames) {
+            bundleIDs.insert(callAudioServiceBundleID)
+        }
         return SystemAudioExclusionPolicy(excludedBundleIDs: bundleIDs, excludedAppNames: names)
     }
+
+    private static let callAppBundleIDs: Set<String> = ["com.apple.facetime", "com.apple.mobilephone"]
+    private static let callAppNames: Set<String> = ["facetime", "phone"]
+    private static let callAudioServiceBundleID = "com.apple.avconferenced"
 }
 
 /// Pure helpers for RT IOProc timestamp safety and multi-buffer `AudioBufferList` slicing
@@ -191,10 +201,17 @@ public struct CoreAudioProcessSnapshot: Equatable, Sendable {
 enum ResponsibleProcess {
     private typealias LookupFn = @convention(c) (pid_t) -> pid_t
 
-    private static let lookup: LookupFn? = dlsym(
-        UnsafeMutableRawPointer(bitPattern: -2), // RTLD_DEFAULT
-        "responsibility_get_pid_responsible_for_pid"
-    ).map { unsafeBitCast($0, to: LookupFn.self) }
+    private static let lookup: LookupFn? = {
+        let symbol = dlsym(
+            UnsafeMutableRawPointer(bitPattern: -2), // RTLD_DEFAULT
+            "responsibility_get_pid_responsible_for_pid"
+        )
+        guard let symbol else {
+            Logger.audio.warning("[SystemAudio] responsible-process lookup unavailable; left-out apps' helpers cannot be matched")
+            return nil
+        }
+        return unsafeBitCast(symbol, to: LookupFn.self)
+    }()
 
     /// The responsible process, or nil when it is the process itself or cannot be read.
     static func pid(for pid: pid_t) -> pid_t? {
