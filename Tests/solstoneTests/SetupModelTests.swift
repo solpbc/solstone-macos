@@ -2027,6 +2027,184 @@ struct SetupModelTests {
         #expect(appcastClient.calls == 0)
     }
 
+    /// The journal app as an owner leaves it: installed, still in its own first steps.
+    private func startedFirst(in dir: URL, bundle: URL, controller: TestRunningJournalController,
+                              app: AppState = .forSnapshot()) throws -> (model: SetupModel, app: AppState) {
+        app.snapshotJournalPillInputs = JournalPillInputs(hasJournal: false)
+        let model = SetupModel(
+            enabled: true, mailboxDirectory: dir,
+            freshFlow: FreshJournalFlow(dependencies: .inert(runningJournal: controller),
+                                        resolveTrustedJournalOverride: { bundle }),
+            resolveIdentity: { _, _ in .uncommitted(instanceID: "fixture-instance") },
+            sleepDuration: .milliseconds(10), appState: app
+        )
+        #expect(model.setPhase(.journal))
+        #expect(model.finishLocally())
+        return (model, app)
+    }
+
+    private func finishedJournal() -> SetupHandoff {
+        SetupHandoff(handoffID: UUID(), stepIndex: 5, journalRootPath: "/fixture/journal",
+                     expectedInstanceID: "fixture-instance", expectedCAFingerprint: sampleFingerprint)
+    }
+
+    @Test func creatingAJournalFromTheAppGoesOnToTheLastSteps() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let bundle = try createMockBundle(capabilities: ["setup-sequence-v1"])
+        defer { try? FileManager.default.removeItem(at: bundle.deletingLastPathComponent()) }
+        let controller = TestRunningJournalController()
+        let (model, _) = try startedFirst(in: dir, bundle: bundle, controller: controller)
+        defer { model.stopJournalPolling() }
+
+        #expect(model.createJournalFromApp())
+        #expect(model.phase == .journal)
+        // The step opens on its progress. Without this it would flash the welcome screen.
+        #expect(model.journalPollingText == UICopy.SETUP_OPENING_YOUR_JOURNAL)
+        #expect(!model.createJournalFromApp())
+        try await waitUntil { controller.launchCount == 1 }
+        let asked = try #require(model.continuation?.pendingOutboundStep1ID)
+        guard case .ready(let request) = model.mailboxStore.loadStep1() else {
+            Issue.record("the journal app was not asked")
+            return
+        }
+        #expect(request.handoffID == asked)
+
+        try model.mailboxStore.writeStep5(finishedJournal())
+        try await waitUntil { model.phase == .microphone }
+        #expect(model.isPeerSupportingSetup)
+        #expect(!model.canReturnToApp)
+    }
+
+    @Test func goingBackKeepsTheRequestAndTheFinishedJournalStillArrives() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let bundle = try createMockBundle(capabilities: ["setup-sequence-v1"])
+        defer { try? FileManager.default.removeItem(at: bundle.deletingLastPathComponent()) }
+        let controller = TestRunningJournalController()
+        let (model, app) = try startedFirst(in: dir, bundle: bundle, controller: controller)
+        defer { model.stopJournalPolling() }
+        #expect(!model.hasUnansweredCreate)
+        #expect(model.createJournalFromApp())
+        try await waitUntil { controller.launchCount == 1 }
+        let asked = try #require(model.continuation?.pendingOutboundStep1ID)
+
+        #expect(model.canReturnToApp)
+        model.returnToApp()
+        #expect(model.phase == nil)
+        #expect(model.hasUnansweredCreate)
+        #expect(model.createJournalFromApp())
+        try await waitUntil { controller.launchCount == 2 }
+        #expect(model.continuation?.pendingOutboundStep1ID == asked)
+
+        // Once the journal app has read the request, another press has to ask again. A journal that
+        // finished in between would otherwise never hand back.
+        _ = try model.mailboxStore.commitStep1(loadedID: asked, alreadyAccepted: false,
+                                               refuseNewAcceptance: false, storeProgress: {})
+        try await waitUntil { model.continuation?.mode == .supporting }
+        model.returnToApp()
+        #expect(model.hasUnansweredCreate)
+        #expect(model.createJournalFromApp())
+        try await waitUntil { controller.launchCount == 3 }
+        let askedAgain = try #require(model.continuation?.pendingOutboundStep1ID)
+        #expect(askedAgain != asked)
+        guard case .ready(let request) = model.mailboxStore.loadStep1() else {
+            Issue.record("the journal app was not asked again")
+            return
+        }
+        #expect(request.handoffID == askedAgain)
+
+        // A link tried and given up on doesn't turn the finished journal away.
+        #expect(model.switchToOwnerComparison())
+        #expect(model.canReturnToApp)
+        model.returnToApp()
+
+        // A relaunch in between must still know where to go, even from a pairing the last journal ended.
+        app.snapshotJournalPillInputs = JournalPillInputs(hasJournal: false, pairingEnded: true)
+        #expect(!app.canOfferLocalJournal)
+        let relaunched = SetupModel(enabled: true, mailboxDirectory: dir, appState: app)
+        relaunched.activate()
+        #expect(relaunched.phase == nil)
+        try relaunched.mailboxStore.writeStep5(finishedJournal())
+        relaunched.ingestStep5IfNeeded()
+        #expect(relaunched.phase == .microphone)
+        #expect(relaunched.isPeerSupportingSetup)
+        #expect(relaunched.continuation?.completed == false)
+    }
+
+    @Test(arguments: [true, false])
+    func aJournalMadeWithoutAskingIsTakenOnlyWhileNoneIsConnected(connected: Bool) throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let controller = TestRunningJournalController()
+        let (model, app) = try startedFirst(in: dir, bundle: dir, controller: controller)
+        if connected { app.snapshotJournalPillInputs = JournalPillInputs(hasJournal: true) }
+        try model.mailboxStore.writeStep5(finishedJournal())
+        model.ingestStep5IfNeeded()
+        #expect(model.phase == (connected ? nil : .microphone))
+        #expect(model.continuation?.completed == connected)
+        #expect(controller.launchCount == 0)
+    }
+
+    @Test func aLinkStillConnectingDecidesBeforeAFinishedJournal() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let gate = OneShotContinuationGate()
+        defer { gate.release() }
+        let (model, app) = try startedFirst(
+            in: dir, bundle: dir, controller: TestRunningJournalController(),
+            app: .forSnapshot(pairingOperation: { _, _, _ in
+                await gate.wait()
+                throw CocoaError(.fileNoSuchFile)
+            })
+        )
+        let link = Task { await app.submitPairingInput("solstone://pair#0R0J6HB7H6NWVVR1VTPVXVYAZTXBW0938NKRKAYDXW00") }
+        try await waitUntil { app.pairingCoordinator.state == .pairing }
+
+        #expect(!model.createJournalFromApp())
+        #expect(model.phase == nil)
+        let handoff = finishedJournal()
+        try model.mailboxStore.writeStep5(handoff)
+        model.ingestStep5IfNeeded()
+        #expect(model.phase == nil)
+        #expect(model.mailboxStore.loadStep5() == .ready(handoff))
+
+        gate.release()
+        _ = await link.value
+        #expect(!model.pairingIsInFlight)
+        model.ingestStep5IfNeeded()
+        #expect(model.phase == .microphone)
+    }
+
+    @Test func creatingAnotherJournalStartsOverFromTheOneThatWasConnected() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let bundle = try createMockBundle(capabilities: ["setup-sequence-v1"])
+        defer { try? FileManager.default.removeItem(at: bundle.deletingLastPathComponent()) }
+        try SetupContinuationStore(directory: dir).save(SetupContinuation(
+            accepted: SetupAcceptedStep5Snapshot(
+                handoffID: UUID(), journalRootPath: "/fixture/earlier",
+                expectedInstanceID: "earlier-instance", expectedCAFingerprint: sampleFingerprint),
+            mode: .supporting, completed: true
+        ))
+        let app = AppState.forSnapshot()
+        app.snapshotJournalPillInputs = JournalPillInputs(hasJournal: false)
+        let model = SetupModel(
+            enabled: true, mailboxDirectory: dir,
+            freshFlow: FreshJournalFlow(dependencies: .inert(), resolveTrustedJournalOverride: { bundle }),
+            resolveIdentity: { _, _ in .uncommitted(instanceID: "fixture-instance") },
+            sleepDuration: .milliseconds(10), appState: app
+        )
+        defer { model.stopJournalPolling() }
+        #expect(!model.hasUnansweredCreate)
+        #expect(model.createJournalFromApp())
+        #expect(model.continuation?.accepted == nil)
+        let handoff = finishedJournal()
+        try model.mailboxStore.writeStep5(handoff)
+        try await waitUntil { model.phase == .microphone }
+        #expect(model.continuation?.accepted?.handoffID == handoff.handoffID)
+    }
+
     @Test func explicitJournalPhaseLaunchReflectsOpeningYourJournalCaption() async throws {
         let dir = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: dir) }

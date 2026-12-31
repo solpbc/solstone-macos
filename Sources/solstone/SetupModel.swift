@@ -328,6 +328,10 @@ final class SetupModel {
             }
 
             let pairingBlocks = !alreadyAccepted && (held != .noneHeld)
+            // An owner who started without a journal and has now made one goes on to the last steps.
+            // A link still connecting decides first; the handoff waits for the next look.
+            let finishesLocalStart = currentPhase == nil && checkedContinuation?.completed == true
+                && !pairingIsInFlight && (hasUnansweredCreate || appState?.canOfferLocalJournal == true)
 
             let handoffID = handoff.handoffID
             let rootPath = handoff.journalRootPath ?? ""
@@ -343,7 +347,8 @@ final class SetupModel {
                     storeProgress: { [weak self] in
                         guard let self else { throw SetupMailboxError.continuationInProgress }
                         guard admissionStateKnown else { throw SetupMailboxError.malformedPayload }
-                        if currentMode == .ownerComparison {
+                        // Outside setup this only says how an earlier link was tried.
+                        if currentMode == .ownerComparison, currentPhase != nil {
                             throw SetupMailboxError.continuationInProgress
                         }
                         if currentPhase == .microphone || currentPhase == .screen || currentPhase == .connection {
@@ -356,7 +361,8 @@ final class SetupModel {
                         if let snap = currentSnapshot, snap.handoffID != handoffID {
                             throw SetupMailboxError.continuationInProgress
                         }
-                        guard alreadyAccepted || (currentPhase == .journal && held == .noneHeld && currentSnapshot == nil) else {
+                        guard alreadyAccepted || ((currentPhase == .journal || finishesLocalStart)
+                                                  && held == .noneHeld && currentSnapshot == nil) else {
                             throw SetupMailboxError.continuationInProgress
                         }
                         let snapshot = SetupAcceptedStep5Snapshot(
@@ -373,6 +379,7 @@ final class SetupModel {
                         cont.mode = .supporting
                         if cont.phase == nil || cont.phase == .journal {
                             cont.phase = .microphone
+                            cont.completed = false
                         }
                         try self.continuationStore.save(cont)
                     }
@@ -387,33 +394,26 @@ final class SetupModel {
                     return
                 }
                 try requireAcknowledged(result)
-                if let loaded = self.continuationStore.load() {
-                    self.continuation = loaded
-                    self.isPeerSupportingSetup = Self.isSupporting(continuation: loaded)
-                    if self.phase == .journal && loaded.phase != .journal {
-                        self.phase = loaded.phase
-                        stopJournalPolling()
-                        NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
-                        bringSolstoneToFront()
-                        bringFrontAfterSupportingConnection = true
-                    }
-                }
+                adoptStoredHandoff()
             } catch {
                 self.acknowledgementError = UICopy.SETUP_ACKNOWLEDGEMENT_FAILED
-                if let loaded = self.continuationStore.load() {
-                    self.continuation = loaded
-                    self.isPeerSupportingSetup = Self.isSupporting(continuation: loaded)
-                    if self.phase == .journal && loaded.phase != .journal {
-                        self.phase = loaded.phase
-                        stopJournalPolling()
-                        NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
-                        bringSolstoneToFront()
-                        bringFrontAfterSupportingConnection = true
-                    }
-                }
+                adoptStoredHandoff()
             }
         }
         reconcileSupportingTasks()
+    }
+
+    /// A handoff that was just accepted moves setup on from the journal step, or opens it.
+    private func adoptStoredHandoff() {
+        guard let loaded = continuationStore.load() else { return }
+        continuation = loaded
+        isPeerSupportingSetup = Self.isSupporting(continuation: loaded)
+        guard phase == nil || phase == .journal, loaded.phase != phase else { return }
+        phase = loaded.phase
+        stopJournalPolling()
+        NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
+        bringSolstoneToFront()
+        bringFrontAfterSupportingConnection = true
     }
 
     private func requireAcknowledged(_ result: SetupCommitResult) throws {
@@ -864,6 +864,57 @@ final class SetupModel {
     func finishLocally() -> Bool {
         guard canChooseLocalSetup else { return false }
         return setPhase(nil)
+    }
+
+    /// Creates a journal for an owner already using the app, through the same steps as setup's own
+    /// button. Each press asks the journal app again, even if it answered an earlier one: a journal
+    /// that has finished since then has nothing else to tell it to hand back.
+    func createJournalFromApp() -> Bool {
+        guard enabled, phase == nil, !pairingIsInFlight, !holdsPairing else { return false }
+        try? acknowledgeStep1IfNeeded()
+        let unread = continuation?.accepted == nil ? continuation?.pendingOutboundStep1ID : nil
+        let next = SetupContinuation(phase: .journal, pendingOutboundStep1ID: unread, startedFromApp: true)
+        do { try continuationStore.save(next) } catch { return false }
+        continuation = next
+        isPeerSupportingSetup = false
+        olderDiscoveredMark = nil
+        ownerPairingError = nil
+        setJournalPairingLinkHeld(false)
+        // Set before the step shows, so it opens on its progress rather than on welcome.
+        journalPollingError = nil
+        journalPollingText = UICopy.SETUP_OPENING_YOUR_JOURNAL
+        phase = .journal
+        retryJournalPhase()
+        return true
+    }
+
+    var hasUnansweredCreate: Bool {
+        guard let continuation, continuation.startedFromApp == true, continuation.accepted == nil else { return false }
+        return continuation.pendingOutboundStep1ID != nil || continuation.mode == .supporting
+    }
+
+    var canReturnToApp: Bool {
+        phase == .journal && continuation?.startedFromApp == true && continuation?.accepted == nil
+            && !pairingIsInFlight
+    }
+
+    /// The request stands. When the journal is ready, setup goes on from there.
+    func returnToApp() {
+        guard canReturnToApp else { return }
+        setPhase(nil)
+    }
+
+    /// This Mac already has a pairing, or can't tell whether it does.
+    var holdsPairing: Bool {
+        appState.map { $0.tunnelLifecycleOwner.sameMachineStoredPairingState != .noneHeld } ?? false
+    }
+
+    /// A link is being tried, or waits on the owner's answer about it.
+    var pairingIsInFlight: Bool {
+        switch appState?.pairingCoordinator.state {
+        case .pairing, .switchConfirmPending, .switchMarkPending: return true
+        default: return false
+        }
     }
 
     func chooseCreate() {

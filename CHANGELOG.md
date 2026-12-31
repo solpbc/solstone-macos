@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- when you connect to the journal on the same mac, the solstone app now checks that it's yours and shows "this is your journal" under its mark, instead of asking you about it. a pasted link still asks.
 - computer sound now lives under audio alongside microphones and no longer needs screen recording or reopening the solstone app. if you already have audio on when you update, macos asks once for computer sound access. apps you leave out under screen stay out of computer sound too.
 - when audio or screen doesn't have permission yet, turning it on from home now starts the macos permission step right away and opens that source's page with the permission button at the top.
 - when the solstone app sends you to System Settings for privacy access, a small companion card docks under System Settings with what to do next and a button to return to or reopen the solstone app.
@@ -20,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - clicking a source in the status list did nothing. now it opens that source's page. thanks @dvanduzer.
 - right after you connected a journal, status said "all caught up" and "everything is in your journal" before anything had gone in. now it says you're connected, with nothing waiting to sync.
 - browsers looked turned on before you'd set one up. now the browsers source says "ready to set up" until a browser connects.
+- if you started without a journal and created one later, you could be left on a settings page with setup unfinished. now the solstone app takes you through the last steps.
 - searching "add more" for email or AI chats without a journal said "no matching sources". now it says those need a journal, and you can create or connect one from there.
 
 ## [2.0.113] - 2026-12-30

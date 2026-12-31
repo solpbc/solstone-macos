@@ -50,18 +50,23 @@ public struct SetupContinuation: Codable, Sendable, Equatable {
     public var accepted: SetupAcceptedStep5Snapshot?
     public var mode: SetupMode?
     public var completed: Bool
+    /// The owner was already using the app when they asked to create a journal, so the journal
+    /// step has somewhere to go back to. Missing in records saved by earlier versions.
+    public var startedFromApp: Bool?
 
     public init(
         phase: SetupPhase? = nil,
         pendingOutboundStep1ID: UUID? = nil,
         accepted: SetupAcceptedStep5Snapshot? = nil,
         mode: SetupMode? = nil,
-        completed: Bool = false
+        completed: Bool = false,
+        startedFromApp: Bool? = nil
     ) {
         self.phase = phase
         self.pendingOutboundStep1ID = pendingOutboundStep1ID
         self.accepted = accepted
         self.mode = mode
         self.completed = completed
+        self.startedFromApp = startedFromApp
     }
 }

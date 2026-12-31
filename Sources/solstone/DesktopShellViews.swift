@@ -241,10 +241,7 @@ extension SettingsView {
     /// `i already have a journal`), kept separate from `localJournalActions` for all other callers.
     var compactLocalJournalFooter: some View {
         VStack(spacing: 6) {
-            Button {
-                showPairingFlow = false
-                navigate(.service)
-            } label: {
+            Button(action: createJournal) {
                 Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
             }
             .buttonStyle(SetupPrimaryButtonStyle())
@@ -260,13 +257,9 @@ extension SettingsView {
         .frame(maxWidth: 320, alignment: .leading)
     }
 
-    /// Journal settings checks for an existing journal before offering to create one.
     var localJournalActions: some View {
         VStack(spacing: 6) {
-            Button {
-                showPairingFlow = false
-                navigate(.service)
-            } label: {
+            Button(action: createJournal) {
                 Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
             }
             .buttonStyle(SetupPrimaryButtonStyle())
@@ -509,7 +502,7 @@ extension SettingsView {
                 freshStatusColor: freshJournalStatusColor(for: freshFlow.state),
                 createAccessibilityID: AXID.Deck.journalPill,
                 connectAccessibilityID: nil,
-                onCreate: { freshFlow.start() },
+                onCreate: createJournal,
                 onConnect: {
                     showPairingFlow = true
                     navigate(.service)

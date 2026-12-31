@@ -1463,6 +1463,23 @@ struct SnapshotTests {
             try renderOnboarding(model: model, state: state, to: "journal-activity")
         }
 
+        // 3b. The same step for an owner who came from the app, waiting and then stopped.
+        do {
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("setup-render-\(UUID().uuidString)")
+            defer { try? FileManager.default.removeItem(at: dir) }
+            try SetupContinuationStore(directory: dir).save(SetupContinuation(phase: .journal, startedFromApp: true))
+            let model = SetupModel(enabled: true, mailboxDirectory: dir)
+            let state = AppState.forSnapshot(
+                config: AppConfig(isScreenCaptureEnabled: false, isMicrophoneCaptureEnabled: false),
+                setupModel: model
+            )
+            model.journalPollingText = UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP
+            try renderOnboarding(model: model, state: state, to: "journal-activity-from-app")
+            model.journalPollingText = nil
+            model.journalPollingError = UICopy.SETUP_COULDNT_REACH_YOUR_JOURNAL
+            try renderOnboarding(model: model, state: state, to: "journal-failure-from-app")
+        }
+
         // 4. journal-open-app
         do {
             let dir = FileManager.default.temporaryDirectory.appendingPathComponent("setup-render-\(UUID().uuidString)")

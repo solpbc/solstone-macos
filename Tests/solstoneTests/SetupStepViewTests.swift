@@ -238,7 +238,6 @@ struct SetupStepViewTests {
         }
         var settings = SettingsView(
             appState: app, updateController: updates, initialStorageUsedMB: 0,
-            freshFlow: FreshJournalFlow(dependencies: .inert()),
             localIdentityFetch: { _ in
                 probes += 1
                 return running ? .mark(.uiTestSample, instanceID: "fixture") : .absent
@@ -274,47 +273,77 @@ struct SetupStepViewTests {
     }
 
 #if DEBUG
-    @Test(arguments: [false, true])
-    func freshMarkSupersedesIncompleteDiscovery(delayed: Bool) async throws {
-        let app = AppState.forSnapshot()
+    enum JournalOnThisMac: CaseIterable {
+        case none, running, onDisk, onDiskSinceAsking
+        case handedOverMeanwhile
+    }
+
+    @Test(arguments: JournalOnThisMac.allCases)
+    func createFromASourcePageStartsSetupAndComesBack(_ here: JournalOnThisMac) async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        if here == .onDiskSinceAsking {
+            try SetupContinuationStore(directory: dir).save(SetupContinuation(
+                phase: .journal, pendingOutboundStep1ID: UUID(), startedFromApp: true
+            ))
+        }
+        let model = SetupModel(
+            enabled: true, mailboxDirectory: dir,
+            freshFlow: FreshJournalFlow(dependencies: .inert(), resolveTrustedJournalOverride: { dir })
+        )
+        let app = AppState.forSnapshot(setupModel: model)
+        if here == .onDiskSinceAsking {
+            model.returnToApp()
+            #expect(model.hasUnansweredCreate)
+        } else {
+            try #require(model.setPhase(.journal))
+            try #require(model.finishLocally())
+        }
+        try #require(model.phase == nil)
         let updates = UpdateController(feedURL: nil, publicKey: nil, log: .setup,
                                        errorDomain: "test", defaults: .standard) { _, _ in nil }
-        let flow = FreshJournalFlow(dependencies: .inert(fetchIdentity: { _ in
-            .mark(.uiTestSample, instanceID: "fixture")
-        }))
-        var pending: CheckedContinuation<JournalIdentityResolution, Never>?
         var mounted: SettingsView?
         var view = SettingsView(
-            appState: app, updateController: updates, selectedTab: .service, initialStorageUsedMB: 0,
-            freshFlow: flow, localIdentityFetch: { _ in
-                if delayed { return await withCheckedContinuation { pending = $0 } }
-                return .uncommitted(instanceID: "fixture")
-            }, onDiskJournalDiscovery: { .none }
+            appState: app, updateController: updates, initialHomePane: .source(.photos),
+            initialStorageUsedMB: 0,
+            // Journal settings had already looked, before there was a journal to find.
+            initialLocalDiscoveryCompleted: here != .none,
+            freshFlow: FreshJournalFlow(dependencies: .inert()),
+            localIdentityFetch: { _ in
+                if here == .handedOverMeanwhile { await MainActor.run { _ = model.setPhase(.journal) } }
+                return here == .running ? .mark(.uiTestSample, instanceID: "fixture") : .absent
+            },
+            onDiskJournalDiscovery: {
+                here == .onDisk || here == .onDiskSinceAsking ? .found(path: "/fixture/journal") : .none
+            }
         )
         view.onSettingsAppear = { mounted = $0 }
         let host = hostInWindow(view)
         defer {
-            pending?.resume(returning: .absent)
             mounted = nil
             host.window.close()
         }
-        try await waitUntil { mounted != nil && (delayed ? pending != nil : mounted?.localDiscoveryCompleted == true) }
+        try await waitUntil { mounted != nil }
         let settings = try #require(mounted)
-        let lookup = settings.localDiscoveryTask
-        if delayed {
-            settings.localLinkNotice = "other notice"
-        } else {
-            #expect(settings.localJournalDiscoveryPanelModel == .uncommitted)
+        settings.createJournal()
+        switch here {
+        case .running, .onDisk:
+            try await waitUntil { settings.shelf == .service }
+            #expect(settings.localJournalDiscoveryPanelModel
+                == (here == .running ? .foundRunning(.uiTestSample) : .foundOnDisk(path: "/fixture/journal")))
+            #expect(model.phase == nil)
+        case .handedOverMeanwhile:
+            try await waitUntil { settings.createJournalTask == nil }
+            #expect(model.phase == .journal)
+            #expect(settings.shelf == .home)
+            #expect(settings.localLinkError == nil)
+        case .none, .onDiskSinceAsking:
+            try await waitUntil { model.phase == .journal }
+            #expect(settings.shelf == .home)
+            model.returnToApp()
+            #expect(model.phase == nil)
+            #expect(settings.homePane == .source(.photos))
         }
-        try await flow.launchTrustedJournal(at: URL(fileURLWithPath: "/fixture"))
-        try await waitUntil { settings.localJournalDiscoveryPanelModel == .foundRunning(.uiTestSample) }
-        pending?.resume(returning: .uncommitted(instanceID: "fixture"))
-        pending = nil
-        await lookup?.value
-        #expect(settings.localJournalDiscoveryPanelModel == .foundRunning(.uiTestSample))
-        #expect(settings.localLinkNotice == (delayed ? "other notice" : nil))
-        #expect(!settings.localDiscoveryInFlight)
-        #expect(!app.tunnelLifecycleOwner.hasPersistedPairing)
     }
 
     @Test(.enabled(if: NativeJournalFixture.isEnabled))
@@ -340,7 +369,6 @@ struct SetupStepViewTests {
         var expected: String?
         var view = SettingsView(
             appState: app, updateController: updates, selectedTab: .service, initialStorageUsedMB: 0,
-            freshFlow: FreshJournalFlow(dependencies: .inert()),
             localIdentityFetch: { _ in
                 await JournalIdentityFetcher().resolveIdentity(baseURL: base, expectedInstanceID: expected)
             }, onDiskJournalDiscovery: { .none }
@@ -383,7 +411,6 @@ struct SetupStepViewTests {
         var reads: [CheckedContinuation<DiagnosticReport, Never>] = []
         var view = SettingsView(
             appState: AppState.forSnapshot(), updateController: updates, initialStorageUsedMB: 0,
-            freshFlow: FreshJournalFlow(dependencies: .inert()),
             localIdentityFetch: { _ in .absent }, onDiskJournalDiscovery: { .none },
             diagnosticClipboardWrite: { _ in copies += 1; return true }
         )

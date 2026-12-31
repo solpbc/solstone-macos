@@ -242,6 +242,7 @@ struct SettingsView: View {
     @State var localJournalDiscoveryPanelModel: LocalJournalDiscoveryPanelModel
     @State var localOnDiskAdoptionAction: OnDiskJournalAdoptionAction = .install
     @State var localDiscoveryCompleted = false
+    @State var createJournalTask: Task<Void, Never>?
     @State var localDiscoveryTask: Task<Void, Never>?
     @State var localDiscoveryInFlight = false
     @State var lastProbeFinishedAt: Date?
@@ -1969,7 +1970,7 @@ struct SettingsView: View {
                     freshStatusColor: freshJournalStatusColor(for: freshFlow.state),
                     createAccessibilityID: AXID.Settings.Service.createJournalThisMac,
                     connectAccessibilityID: AXID.Settings.Service.pairJournalAnotherDevice,
-                    onCreate: { freshFlow.start() },
+                    onCreate: createJournal,
                     onConnect: { showPairingFlow = true }
                 )
 
@@ -3012,6 +3013,39 @@ struct SettingsView: View {
         probeLocalJournal(onReturn: false)
     }
 
+    /// Every `create your journal` outside setup. A journal already on this Mac is offered in
+    /// journal settings instead of making a second one; otherwise setup's own steps take over.
+    func createJournal() {
+        guard createJournalTask == nil else { return }
+        createJournalTask = Task { @MainActor in
+            defer { createJournalTask = nil }
+            let found = await discoverLocalJournalPanelModel(
+                fetchIdentity: localIdentityFetch,
+                onDiskDiscovery: onDiskJournalDiscovery
+            )
+            let setup = appState.setupModel
+            // The journal app may have handed one over during the lookup.
+            guard setup.phase == nil else { return }
+            // A link that's connecting, or just did, decides first, where the owner can see it.
+            showPairingFlow = setup.pairingIsInFlight
+            if showPairingFlow || setup.holdsPairing {
+                navigate(.service)
+                return
+            }
+            let createsOne = switch found {
+            case .none, .uncommitted: true
+            // The half-made journal an earlier press left behind isn't one to stop at.
+            case .foundOnDisk: setup.hasUnansweredCreate
+            case .foundRunning, .notOwnJournal: false
+            }
+            if createsOne, setup.createJournalFromApp() { return }
+            localDiscoveryTask?.cancel()
+            await showLocalJournal(found)
+            localLinkError = createsOne ? MacStrings.macos_local_save() : nil
+            navigate(.service)
+        }
+    }
+
     func reprobeLocalJournalOnReturn() {
         let runningJournalFound = if case .foundRunning = localJournalDiscoveryPanelModel { true } else { false }
         guard shouldReprobeLocalJournalOnReturn(
@@ -3043,18 +3077,21 @@ struct SettingsView: View {
             let nextModel = onReturn
                 ? reprobedLocalJournalPanelModel(current: localJournalDiscoveryPanelModel, probeResult: probeResult)
                 : probeResult
-            if case .foundOnDisk = nextModel {
-                let action = await onDiskJournalAdoptionFlow.resolveOfferAction()
-                guard !Task.isCancelled else { return }
-                localOnDiskAdoptionAction = action
-            } else {
-                localOnDiskAdoptionAction = .install
-            }
-            localJournalDiscoveryPanelModel = nextModel
-            localDiscoveryCompleted = true
-            localDiscoveryInFlight = false
-            lastProbeFinishedAt = Date()
+            await showLocalJournal(nextModel)
         }
+    }
+
+    private func showLocalJournal(_ model: LocalJournalDiscoveryPanelModel) async {
+        var action = OnDiskJournalAdoptionAction.install
+        if case .foundOnDisk = model {
+            action = await onDiskJournalAdoptionFlow.resolveOfferAction()
+            guard !Task.isCancelled else { return }
+        }
+        localOnDiskAdoptionAction = action
+        localJournalDiscoveryPanelModel = model
+        localDiscoveryCompleted = true
+        localDiscoveryInFlight = false
+        lastProbeFinishedAt = Date()
     }
 
     func relinkJournal() {

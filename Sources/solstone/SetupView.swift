@@ -136,6 +136,25 @@ struct SetupView: View {
 
     // MARK: - Footer Helper
 
+    private func backButton(action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 4) {
+                Image(systemName: "chevron.left")
+                Text(UICopy.SETUP_BACK)
+            }
+        }
+        .buttonStyle(SetupTextButtonStyle())
+    }
+
+    /// The journal step is unnumbered: no progress and no primary, so there's a footer bar only
+    /// for an owner who has an app to go back to.
+    @ViewBuilder
+    private var journalStepFooter: some View {
+        if model.canReturnToApp {
+            SetupFooter(back: { backButton { model.returnToApp() } })
+        }
+    }
+
     @ViewBuilder
     private func stepFooter(phase: SetupPhase, @ViewBuilder primary: () -> some View = { EmptyView() }) -> some View {
         let progressVal = SetupStepProgress.value(phase: phase)
@@ -146,17 +165,7 @@ struct SetupView: View {
 
         SetupFooter(
             back: {
-                if let dest {
-                    Button {
-                        model.setPhase(dest)
-                    } label: {
-                        HStack(spacing: 4) {
-                            Image(systemName: "chevron.left")
-                            Text(UICopy.SETUP_BACK)
-                        }
-                    }
-                    .buttonStyle(SetupTextButtonStyle())
-                }
+                if let dest { backButton { model.setPhase(dest) } }
             },
             progress: {
                 if let progressVal {
@@ -279,7 +288,7 @@ struct SetupView: View {
                 SetupCard {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(UICopy.SETUP_CONNECT_TO_YOUR_JOURNAL).font(.headline)
-                        if model.canChooseLocalSetup { startLocallyButton }
+                        if model.canChooseLocalSetup && !model.canReturnToApp { startLocallyButton }
                         if model.canChooseCreate { createButton }
                         if showPairingBlock {
                             Divider()
@@ -288,8 +297,7 @@ struct SetupView: View {
                     }
                 }
             } footer: {
-                // Unnumbered: no progress and no primary, so no footer bar at all.
-                EmptyView()
+                journalStepFooter
             }
 
         case .peerSupporting:
@@ -324,8 +332,7 @@ struct SetupView: View {
                     }
                 }
             } footer: {
-                // Unnumbered: no progress and no primary, so no footer bar at all.
-                EmptyView()
+                journalStepFooter
             }
 
         case .mark:
@@ -362,8 +369,7 @@ struct SetupView: View {
                     }
                 }
             } footer: {
-                // Unnumbered: no progress and no primary, so no footer bar at all.
-                EmptyView()
+                journalStepFooter
             }
 
         case .failure:
@@ -386,7 +392,7 @@ struct SetupView: View {
                         .buttonStyle(SetupPrimaryButtonStyle())
                         .accessibilityIdentifier(AXID.Settings.Setup.Journal.retry)
 
-                        if model.canChooseLocalSetup { startLocallyButton }
+                        if model.canChooseLocalSetup && !model.canReturnToApp { startLocallyButton }
                         if showPairingBlock {
                             Divider()
                             pairingLinkBlock
@@ -394,8 +400,7 @@ struct SetupView: View {
                     }
                 }
             } footer: {
-                // Unnumbered: no progress and no primary, so no footer bar at all.
-                EmptyView()
+                journalStepFooter
             }
 
         case .activity:
@@ -421,8 +426,7 @@ struct SetupView: View {
                     }
                 }
             } footer: {
-                // Unnumbered: no progress and no primary, so no footer bar at all.
-                EmptyView()
+                journalStepFooter
             }
         }
     }
