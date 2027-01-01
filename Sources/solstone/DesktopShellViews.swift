@@ -498,7 +498,7 @@ extension SettingsView {
         }
     }
 
-    private func homeJournalPane(_ stage: HomeJournalStage) -> some View {
+    func homeJournalPane(_ stage: HomeJournalStage) -> some View {
         let hasJournal = switch stage {
         case .invite, .waiting: false
         case .connecting, .connected, .filling: true
@@ -508,6 +508,7 @@ extension SettingsView {
             HomeJournalPane(
                 stage: stage,
                 mark: hasJournal ? appState.confirmedMark : nil,
+                isCompared: appState.isJournalMarkCompared,
                 waiting: appState.journalPillInputs.waitingCounts,
                 most: appState.firstFill?.most ?? 0,
                 onCreate: createJournal,

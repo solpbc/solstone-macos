@@ -10,6 +10,8 @@ struct HomeJournalPane: View {
     let stage: HomeJournalStage
     /// Nil draws the stand-in: before there's a journal, or until its own mark is known.
     let mark: JournalMark?
+    /// Only a matched mark lets the pane say this is their journal.
+    let isCompared: Bool
     let waiting: [StatusWaitingSource: Int]
     /// The most that has been waiting since the journal connected, for the bar to measure against.
     let most: Int
@@ -20,7 +22,7 @@ struct HomeJournalPane: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            JournalMarkView(mark: mark, isConfirmed: mark != nil)
+            JournalMarkView(mark: mark, isConfirmed: isCompared)
             DeckStyle.title(heading, 22)
                 .accessibilityAddTraits(.isHeader)
             switch stage {

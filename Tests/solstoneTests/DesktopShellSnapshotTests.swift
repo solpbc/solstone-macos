@@ -204,7 +204,7 @@ struct DesktopShellSnapshotTests {
         for (name, stage) in [("connecting", HomeJournalStage.connecting), ("connected", .connected(left: 12)), ("filling", .filling(left: 8)), ("ready", .connected(left: 0))] {
             for dark in [false, true] {
                 let pane = HomeJournalPane(
-                    stage: stage, mark: .uiTestSample, waiting: [:], most: 12, onCreate: {}, onConnect: {}, onOpen: {}
+                    stage: stage, mark: .uiTestSample, isCompared: true, waiting: [:], most: 12, onCreate: {}, onConnect: {}, onOpen: {}
                 )
                 try render(pane.padding(20).frame(width: 400, height: 420, alignment: .topLeading).background(DeckPaneGround()),
                            size: CGSize(width: 400, height: 420), to: "home-journal-\(name)", dark: dark)

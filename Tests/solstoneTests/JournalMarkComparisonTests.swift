@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import AppKit
 import Foundation
 import JournalMarkKit
 import ServiceManagement
 import SolstoneCore
 import SolstoneSPL
+import SwiftUI
 import Testing
+import UpdateKit
+import os
 @testable import solstone
 
 /// "this is your journal" is only for an answer that came from matching a mark.
@@ -97,6 +101,26 @@ struct JournalMarkComparisonTests {
         #expect(UserDefaultsJournalMarkConfirmationStore(defaults: defaults).uncomparedJournal == nil)
         let afterMatch = makeState(store: store, answers: relaunched)
         #expect(afterMatch.isJournalMarkCompared)
+    }
+
+    /// The line is all that differs between the two panes, so the one that says it is taller.
+    @Test func homeSaysSoOnlyAfterAComparison() {
+        _ = NSApplication.shared
+        func paneHeight(_ answers: InMemoryJournalMarkConfirmationStore) -> CGFloat {
+            let state = makeState(store: PairingStore(pairing: stored), answers: answers)
+            state.setConfirmedMark(.uiTestSample)
+            let updates = UpdateController(feedURL: nil, publicKey: nil, log: .setup,
+                                           errorDomain: "test", defaults: .standard) { _, _ in nil }
+            let home = SettingsView(appState: state, updateController: updates, initialStorageUsedMB: 0)
+            return NSHostingView(rootView: home.homeJournalPane(.connected(left: 0)).frame(width: 400)).fittingSize.height
+        }
+        let journal = journalMarkConfirmationIdentity(for: stored)
+        let continued = InMemoryJournalMarkConfirmationStore()
+        continued.confirmWithoutComparison(journal)
+
+        let afterContinue = paneHeight(continued)
+        let afterMatch = paneHeight(InMemoryJournalMarkConfirmationStore(confirmedJournal: journal))
+        #expect(afterMatch > afterContinue, "\(afterMatch) after a match, \(afterContinue) after continuing")
     }
 
     @Test func clearingEndsTheUncomparedAnswerToo() throws {
