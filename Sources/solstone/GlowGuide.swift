@@ -71,6 +71,43 @@ enum GlowGuideScene: Int, CaseIterable, Identifiable, Sendable {
     }
 }
 
+// A day sky means the microphone is taking in.
+enum GlowGuideSky: Equatable, Sendable {
+    case day
+    case night
+}
+
+extension GlowGuideScene {
+    // The sky of the drawn glow screen. The renderer paints through this, so a refused
+    // microphone never reaches the day sky.
+    func sky(t: Double, isStatic: Bool, microphoneDenied: Bool) -> GlowGuideSky {
+        if microphoneDenied { return .night }
+        switch self {
+        case .open, .finish:
+            return .day
+        case .typeInstead:
+            return isStatic || isTyping(t: t) ? .night : .day
+        case .returnToVoice:
+            return !isStatic && hasAskedForVoice(t: t) ? .day : .night
+        }
+    }
+
+    // Scene clocks: the click into typing, and the click back towards voice.
+    func isTyping(t: Double) -> Bool {
+        t >= 0.28 && GlowGuideEasing.easeInOut(GlowGuideEasing.inv(t, 0.80, 0.92)) < 0.5
+    }
+
+    func hasAskedForVoice(t: Double) -> Bool {
+        t >= 0.34 && GlowGuideEasing.easeInOut(GlowGuideEasing.inv(t, 0.80, 0.92)) < 0.5
+    }
+
+    // With the microphone refused, asking for voice shows a notice and stays in typing.
+    // It rests in the still frame, and in motion it follows the click.
+    func showsAccessNotice(t: Double, isStatic: Bool, microphoneDenied: Bool) -> Bool {
+        microphoneDenied && self == .returnToVoice && (isStatic || (t >= 0.38 && t < 0.80))
+    }
+}
+
 enum GlowGuideCopy {
     static var title: String { MacStrings.macos_glow_guide_desktop_title() }
     static func body(microphoneDenied: Bool) -> String {
@@ -440,6 +477,7 @@ private enum GlowGuideRenderer {
         size: CGSize,
         t: Double,
         isStatic: Bool,
+        microphoneDenied: Bool,
         dark: Bool
     ) {
         guard size.width > 0, size.height > 0 else { return }
@@ -456,13 +494,13 @@ private enum GlowGuideRenderer {
 
         switch scene {
         case .open:
-            drawOpenMac(in: &ctx, p: p, t: clampedT, isStatic: isStatic)
+            drawOpenMac(in: &ctx, p: p, t: clampedT, isStatic: isStatic, microphoneDenied: microphoneDenied)
         case .typeInstead:
-            drawModeTypeDesktop(in: &ctx, p: p, t: clampedT, isStatic: isStatic)
+            drawModeTypeDesktop(in: &ctx, p: p, t: clampedT, isStatic: isStatic, microphoneDenied: microphoneDenied)
         case .returnToVoice:
-            drawModeVoiceDesktop(in: &ctx, p: p, t: clampedT, isStatic: isStatic)
+            drawModeVoiceDesktop(in: &ctx, p: p, t: clampedT, isStatic: isStatic, microphoneDenied: microphoneDenied)
         case .finish:
-            drawCloseDesktop(in: &ctx, p: p, t: clampedT, isStatic: isStatic)
+            drawCloseDesktop(in: &ctx, p: p, t: clampedT, isStatic: isStatic, microphoneDenied: microphoneDenied)
         }
     }
 
@@ -506,6 +544,42 @@ private enum GlowGuideRenderer {
         g.fill(sunBeamsPath, with: .color(fill))
         let ring = Path(ellipseIn: CGRect(x: 16 - 6.5, y: 16 - 6.5, width: 13, height: 13))
         g.stroke(ring, with: .color(fill), lineWidth: 2.0)
+    }
+
+    private static func drawGlowSky(
+        in ctx: inout GraphicsContext,
+        _ sky: GlowGuideSky,
+        rect: CGRect,
+        p: GlowGuideSchematicPalette,
+        ripplePhase: Double,
+        maxRadius: Double
+    ) {
+        switch sky {
+        case .day: drawGlowDaySky(in: &ctx, rect: rect, p: p, ripplePhase: ripplePhase, maxRadius: maxRadius)
+        case .night: drawGlowNightSky(in: &ctx, rect: rect, p: p)
+        }
+    }
+
+    // A text-free notice: a long bar for the message and a short one for the way out.
+    private static func drawAccessNotice(in ctx: inout GraphicsContext, rect: CGRect, opacity: Double) {
+        drawLayer(in: &ctx, opacity: opacity) { notice in
+            let c = GlowPalette.color
+            let pill = Path(roundedRect: rect, cornerRadius: 4)
+            notice.fill(pill, with: .color(c(0x1E1916).opacity(0.92)))
+            notice.stroke(pill, with: .color(c(0x514840)), lineWidth: 0.9)
+            let inner = rect.width - 10
+            let actionWidth = max(inner * 0.30, 8)
+            let textWidth = max(inner - actionWidth - 4.5, 8)
+            let barY = rect.midY - 1.2
+            notice.fill(
+                Path(roundedRect: CGRect(x: rect.minX + 5, y: barY, width: textWidth, height: 2.4), cornerRadius: 1.2),
+                with: .color(c(0xFCF3E4).opacity(0.85))
+            )
+            notice.fill(
+                Path(roundedRect: CGRect(x: rect.minX + 5 + textWidth + 4.5, y: barY, width: actionWidth, height: 2.4), cornerRadius: 1.2),
+                with: .color(c(0xF2A451).opacity(0.95))
+            )
+        }
     }
 
     private static func drawGlowDaySky(
@@ -714,7 +788,7 @@ private enum GlowGuideRenderer {
     }
 
     // Scene 1: macOS menu-bar sun icon -> dropdown -> full-screen day glow.
-    private static func drawOpenMac(in ctx: inout GraphicsContext, p: GlowGuideSchematicPalette, t: Double, isStatic: Bool) {
+    private static func drawOpenMac(in ctx: inout GraphicsContext, p: GlowGuideSchematicPalette, t: Double, isStatic: Bool, microphoneDenied: Bool) {
         let rect = shellRect()
         let barHeight: CGFloat = 14
         let sunX = Double(rect.maxX - 18)
@@ -811,7 +885,8 @@ private enum GlowGuideRenderer {
             }
 
             drawLayer(in: &screen, opacity: glowOpacity) { glow in
-                drawGlowDaySky(in: &glow, rect: sh, p: p, ripplePhase: ripplePhase, maxRadius: 54)
+                let sky = GlowGuideScene.open.sky(t: t, isStatic: isStatic, microphoneDenied: microphoneDenied)
+                drawGlowSky(in: &glow, sky, rect: sh, p: p, ripplePhase: ripplePhase, maxRadius: 54)
             }
         }
 
@@ -820,7 +895,7 @@ private enum GlowGuideRenderer {
     }
 
     // Scene 2: voice (day) -> click middle or type -> typing (night) with muted external mic pip.
-    private static func drawModeTypeDesktop(in ctx: inout GraphicsContext, p: GlowGuideSchematicPalette, t: Double, isStatic: Bool) {
+    private static func drawModeTypeDesktop(in ctx: inout GraphicsContext, p: GlowGuideSchematicPalette, t: Double, isStatic: Bool, microphoneDenied: Bool) {
         let nightOpacity: Double
         let isMuted: Bool
         let dayRipplePhase: Double
@@ -868,10 +943,9 @@ private enum GlowGuideRenderer {
             cursorRipple = 0
             cursorOnNight = true
         } else {
-            let reset = GlowGuideEasing.easeInOut(GlowGuideEasing.inv(t, 0.80, 0.92))
-            let isNight = t >= 0.28 && reset < 0.5
+            let isNight = GlowGuideScene.typeInstead.isTyping(t: t)
             nightOpacity = isNight ? (1 - GlowGuideEasing.inv(t, 0.80, 0.86)) : 0
-            isMuted = isNight
+            isMuted = isNight || microphoneDenied
             if !isNight {
                 dayRipplePhase = GlowGuideEasing.inv(t, 0.0, 0.28)
                 line1X = 120
@@ -917,11 +991,13 @@ private enum GlowGuideRenderer {
                 * (1 - GlowGuideEasing.easeOut(GlowGuideEasing.inv(t, 0.32, 0.40)))
             cursorScale = (click > 0 && click < 0.45) ? 0.88 : 1
             cursorRipple = click
-            cursorOnNight = isNight
+            cursorOnNight = isNight || microphoneDenied
         }
 
         drawDesktopShell(in: &ctx, p: p) { screen, sh in
-            drawGlowDaySky(in: &screen, rect: sh, p: p, ripplePhase: dayRipplePhase, maxRadius: 52)
+            // Voice, or a night already there when the microphone is refused.
+            let base: GlowGuideSky = microphoneDenied ? .night : .day
+            drawGlowSky(in: &screen, base, rect: sh, p: p, ripplePhase: dayRipplePhase, maxRadius: 52)
             drawLayer(in: &screen, opacity: nightOpacity) { night in
                 drawGlowNightSky(in: &night, rect: sh, p: p)
                 if nightRippleOpacity > 0.001 {
@@ -949,7 +1025,7 @@ private enum GlowGuideRenderer {
     }
 
     // Scene 3: typing (night) -> click edge or ⌘⇧M -> voice (day) with active external mic pip.
-    private static func drawModeVoiceDesktop(in ctx: inout GraphicsContext, p: GlowGuideSchematicPalette, t: Double, isStatic: Bool) {
+    private static func drawModeVoiceDesktop(in ctx: inout GraphicsContext, p: GlowGuideSchematicPalette, t: Double, isStatic: Bool, microphoneDenied: Bool) {
         let rect = shellRect()
         let nightOpacity: Double
         let edgeOpacity: Double
@@ -965,7 +1041,7 @@ private enum GlowGuideRenderer {
         if isStatic {
             nightOpacity = 1
             edgeOpacity = 0.78
-            isMuted = false
+            isMuted = microphoneDenied
             dayRipplePhase = 0
             cursorX = Double(rect.minX + 11)
             cursorY = Double(rect.minY + rect.height * 0.48)
@@ -974,11 +1050,13 @@ private enum GlowGuideRenderer {
             cursorRipple = 0.35
             cursorOnNight = true
         } else {
-            let reset = GlowGuideEasing.easeInOut(GlowGuideEasing.inv(t, 0.80, 0.92))
-            let isDay = t >= 0.34 && reset < 0.5
+            let sky = GlowGuideScene.returnToVoice.sky(t: t, isStatic: false, microphoneDenied: microphoneDenied)
+            let isDay = sky == .day
             nightOpacity = isDay ? 0 : 1
             isMuted = !isDay
-            let edgeGlow = GlowGuideEasing.easeOut(GlowGuideEasing.inv(t, 0.14, 0.24)) * (isDay ? 0 : 1)
+            // Refused, the edge cue answers the click and gives way to the notice.
+            let edgeFade = microphoneDenied ? 1 - GlowGuideEasing.easeOut(GlowGuideEasing.inv(t, 0.38, 0.46)) : (isDay ? 0 : 1)
+            let edgeGlow = GlowGuideEasing.easeOut(GlowGuideEasing.inv(t, 0.14, 0.24)) * edgeFade
             edgeOpacity = edgeGlow * 0.82
             dayRipplePhase = isDay ? GlowGuideEasing.inv(t, 0.35, 0.78) : 0
 
@@ -994,7 +1072,8 @@ private enum GlowGuideRenderer {
         }
 
         drawDesktopShell(in: &ctx, p: p) { screen, sh in
-            drawGlowDaySky(in: &screen, rect: sh, p: p, ripplePhase: dayRipplePhase, maxRadius: 54)
+            let base: GlowGuideSky = microphoneDenied ? .night : .day
+            drawGlowSky(in: &screen, base, rect: sh, p: p, ripplePhase: dayRipplePhase, maxRadius: 54)
             drawLayer(in: &screen, opacity: nightOpacity) { night in
                 drawGlowNightSky(in: &night, rect: sh, p: p)
                 night.fill(Path(roundedRect: CGRect(x: 90, y: 66, width: 60, height: 4), cornerRadius: 2), with: .color(p.nightText.opacity(0.85)))
@@ -1004,6 +1083,11 @@ private enum GlowGuideRenderer {
                     night.stroke(Path(roundedRect: edgeRect, cornerRadius: 4), with: .color(p.edgeGlow.opacity(edgeOpacity)), lineWidth: 16)
                 }
             }
+            if GlowGuideScene.returnToVoice.showsAccessNotice(t: t, isStatic: isStatic, microphoneDenied: microphoneDenied) {
+                let opacity = isStatic ? 1 : GlowGuideEasing.easeOut(GlowGuideEasing.inv(t, 0.38, 0.46))
+                    * (1 - GlowGuideEasing.easeOut(GlowGuideEasing.inv(t, 0.72, 0.80)))
+                drawAccessNotice(in: &screen, rect: CGRect(x: sh.midX - 36, y: sh.minY + 8, width: 72, height: 14), opacity: opacity)
+            }
         }
 
         drawKeycapRow(in: &ctx, centerX: 108, y: 148, labels: ["⌘", "⇧", "M"], pressed: 0, p: p)
@@ -1012,7 +1096,7 @@ private enum GlowGuideRenderer {
     }
 
     // Scene 4: hover top-right close control (or esc / ⌘W) -> dismiss back to desktop.
-    private static func drawCloseDesktop(in ctx: inout GraphicsContext, p: GlowGuideSchematicPalette, t: Double, isStatic: Bool) {
+    private static func drawCloseDesktop(in ctx: inout GraphicsContext, p: GlowGuideSchematicPalette, t: Double, isStatic: Bool, microphoneDenied: Bool) {
         let rect = shellRect()
         let buttonX = Double(rect.maxX - 13)
         let buttonY = Double(rect.minY + 13)
@@ -1061,7 +1145,8 @@ private enum GlowGuideRenderer {
             screen.fill(Path(roundedRect: CGRect(x: sh.minX + 36, y: sh.minY + 34, width: 34, height: 4), cornerRadius: 2), with: .color(p.homeTile))
 
             drawLayer(in: &screen, opacity: glowOpacity) { glow in
-                drawGlowDaySky(in: &glow, rect: sh, p: p, ripplePhase: dayRipplePhase, maxRadius: 48)
+                let sky = GlowGuideScene.finish.sky(t: t, isStatic: isStatic, microphoneDenied: microphoneDenied)
+                drawGlowSky(in: &glow, sky, rect: sh, p: p, ripplePhase: dayRipplePhase, maxRadius: 48)
                 drawLayer(in: &glow, opacity: closeOpacity) { btn in
                     let circle = Path(ellipseIn: CGRect(x: buttonX - 7.5, y: buttonY - 7.5, width: 15, height: 15))
                     btn.fill(circle, with: .color(GlowPalette.color(0xFEFCF7)))
@@ -1076,7 +1161,8 @@ private enum GlowGuideRenderer {
             }
         }
 
-        drawCursor(in: &ctx, x: cursorX, y: cursorY, opacity: cursorOpacity, scale: cursorScale, ripplePhase: cursorRipple, onNight: false, p: p)
+        let onNight = microphoneDenied && glowOpacity > 0.5
+        drawCursor(in: &ctx, x: cursorX, y: cursorY, opacity: cursorOpacity, scale: cursorScale, ripplePhase: cursorRipple, onNight: onNight, p: p)
         drawKeycapRow(in: &ctx, centerX: 120, y: 148, labels: ["esc", "⌘W"], pressed: 0, p: p)
     }
 }
@@ -1404,7 +1490,7 @@ struct GlowGuide: View {
         let ticking = playback.isTicking(reduceMotion: reduceMotion)
         if isStatic {
             Canvas { context, size in
-                GlowGuideRenderer.draw(scene, in: &context, size: size, t: 0, isStatic: true, dark: dark)
+                GlowGuideRenderer.draw(scene, in: &context, size: size, t: 0, isStatic: true, microphoneDenied: microphoneDenied, dark: dark)
             }
             .frame(maxWidth: .infinity)
             .frame(height: GlowGuideLayout.stageHeight)
@@ -1413,7 +1499,7 @@ struct GlowGuide: View {
             TimelineView(.animation(paused: !ticking)) { timeline in
                 let t = playback.normalizedTime(at: timeline.date, reduceMotion: reduceMotion)
                 Canvas { context, size in
-                    GlowGuideRenderer.draw(scene, in: &context, size: size, t: t, isStatic: false, dark: dark)
+                    GlowGuideRenderer.draw(scene, in: &context, size: size, t: t, isStatic: false, microphoneDenied: microphoneDenied, dark: dark)
                 }
             }
             .frame(maxWidth: .infinity)

@@ -310,6 +310,34 @@ struct GlowGuideTests {
         }
     }
 
+    @Test func aRefusedMicrophoneNeverPaintsADaySky() {
+        let times = stride(from: 0.0, through: 1.0, by: 0.01).map { $0 } + [0.28, 0.34, 0.83]
+        for scene in GlowGuideScene.allCases {
+            for isStatic in [true, false] {
+                for t in times {
+                    #expect(scene.sky(t: t, isStatic: isStatic, microphoneDenied: true) == .night)
+                }
+            }
+        }
+        #expect(GlowGuideScene.open.sky(t: 0.5, isStatic: false, microphoneDenied: false) == .day)
+        #expect(GlowGuideScene.finish.sky(t: 0, isStatic: true, microphoneDenied: false) == .day)
+        #expect(GlowGuideScene.typeInstead.sky(t: 0.1, isStatic: false, microphoneDenied: false) == .day)
+        #expect(GlowGuideScene.typeInstead.sky(t: 0.5, isStatic: false, microphoneDenied: false) == .night)
+        #expect(GlowGuideScene.returnToVoice.sky(t: 0.1, isStatic: false, microphoneDenied: false) == .night)
+        #expect(GlowGuideScene.returnToVoice.sky(t: 0.5, isStatic: false, microphoneDenied: false) == .day)
+    }
+
+    @Test func aRefusedVoiceClickShowsTheNoticeAfterItAndInTheStillFrame() {
+        let voice = GlowGuideScene.returnToVoice
+        #expect(voice.showsAccessNotice(t: 0, isStatic: true, microphoneDenied: true))
+        #expect(!voice.showsAccessNotice(t: 0.20, isStatic: false, microphoneDenied: true))
+        #expect(voice.showsAccessNotice(t: 0.50, isStatic: false, microphoneDenied: true))
+        for scene in GlowGuideScene.allCases {
+            #expect(!scene.showsAccessNotice(t: 0.5, isStatic: false, microphoneDenied: false))
+            #expect(!scene.showsAccessNotice(t: 0, isStatic: true, microphoneDenied: false))
+        }
+    }
+
     @Test func microphoneCountsAsOffOnlyOnceRefused() {
         #expect(GlowMicrophoneAccess.isOff(.denied))
         #expect(GlowMicrophoneAccess.isOff(.restricted))
