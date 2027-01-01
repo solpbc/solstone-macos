@@ -2321,7 +2321,7 @@
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479</key>
 	<string>ในโหมดเสียง ไมโครโฟนจะเปิดอยู่ และสิ่งที่คุณแชร์จะเข้า journal ของคุณโดยตรง glow ยังช่วยสอนให้ journal รู้จักเสียงของคุณด้วย</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f64792e6d696364656e696564</key>
-	<string>microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal.</string>
+	<string>ปิดสิทธิ์เข้าถึงไมโครโฟนอยู่ glow จึงเปิดในโหมดพิมพ์ สิ่งที่คุณพิมพ์จะเข้า journal ของคุณโดยตรง</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e637461</key>
 	<string>เข้าใจแล้ว</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>

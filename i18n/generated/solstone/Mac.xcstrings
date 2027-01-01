@@ -168855,7 +168855,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "Mikrofonzugriff ist aus, daher öffnet sich ein Glow im Tippmodus. was du tippst, geht direkt in dein Journal."
           }
         },
         "en-US": {
@@ -168867,31 +168867,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "el acceso al micrófono está desactivado, así que un glow se abre en modo de escritura. lo que escribes va directo a tu diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "l’accès au microphone est désactivé, donc une lueur s’ouvre en mode saisie. ce que tu écris va directement dans ton journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "माइक्रोफ़ोन की अनुमति बंद है, इसलिए ग्लो टाइपिंग मोड में खुलता है। आप जो टाइप करें, वह सीधे आपके जर्नल में जाता है।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "akses mikrofon nonaktif, sehingga glow terbuka dalam mode mengetik. apa yang Anda ketik langsung masuk ke jurnal Anda."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "l'accesso al microfono è disattivato, quindi un glow si apre in modalità scrittura. ciò che scrivi va direttamente nel tuo diario."
           }
         },
         "ja": {
@@ -168909,43 +168909,43 @@
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "मायक्रोफोनचा ॲक्सेस बंद आहे, त्यामुळे ग्लो टाइपिंग मोडमध्ये उघडतो. तुम्ही जे टाइप करता ते थेट तुमच्या जर्नलमध्ये जाते."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "မိုက်ခရိုဖုန်း ဝင်ရောက်အသုံးပြုခွင့် ပိတ်ထားသဖြင့် glow စာရိုက်မုဒ်ဖြင့် ပွင့်သည်။ ရိုက်သည့်စာ သင့်ဂျာနယ်သို့ တိုက်ရိုက် ရောက်သည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "o acesso ao microfone está desativado, então um glow abre no modo de digitação. o que você digita vai direto para o seu diário."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "మైక్రోఫోన్ యాక్సెస్ ఆఫ్‌లో ఉంది, కాబట్టి గ్లో టైపింగ్ మోడ్‌లో తెరుచుకుంటుంది. మీరు టైప్ చేసేది నేరుగా మీ జర్నల్‌కు వెళ్తుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "ปิดสิทธิ์เข้าถึงไมโครโฟนอยู่ glow จึงเปิดในโหมดพิมพ์ สิ่งที่คุณพิมพ์จะเข้า journal ของคุณโดยตรง"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "quyền truy cập micrô đang tắt nên glow mở ở chế độ gõ. những gì bạn gõ đi trực tiếp vào nhật ký của bạn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "麦克风权限已关闭，因此 glow 会以打字模式打开。你输入的内容会直接进入你的 journal。"
           }
         }
       }
