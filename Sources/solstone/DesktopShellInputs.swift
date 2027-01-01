@@ -257,7 +257,9 @@ extension AppState {
     /// Nothing has been delivered to the connected journal yet, so status can't say it's caught up.
     /// Notes and coding-agent sessions don't record a delivery; what status says instead is true of
     /// them too.
-    var hasNoDeliveryYet: Bool { uploadCoordinator.lastJournalDeliveryOutcome == .noDeliveryYet }
+    var showsNothingWaiting: Bool {
+        uploadCoordinator.lastJournalDeliveryOutcome == .noDeliveryYet || folderSource?.snapshot.hasRefusedPhoto == true
+    }
 
     /// What each source has taken in on this install, or nil when the record can't be read.
     var sourceTotalsView: SourceTotals.View? {

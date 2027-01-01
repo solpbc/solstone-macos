@@ -47,7 +47,7 @@ struct ShellMenuContent: View {
             offersJournal: appState.menuOffersJournal,
             update: updateController.durableUpdateStatus,
             importHasFault: appState.importHasFault,
-            caughtUpUnknown: appState.hasNoDeliveryYet || appState.holdsUncountedMemories
+            caughtUpUnknown: appState.showsNothingWaiting || appState.holdsUncountedMemories
         )
     }
 

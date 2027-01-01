@@ -1553,6 +1553,7 @@ struct FolderPhotosTests {
                 ]
             ),
         ]
+        let reoffer = transport.wantedQueue
         await restartedSource.tick()
         #expect(transport.uploadedPixels.count == 1)
         // Use a copy so the same wanted photo is present in both modes.
@@ -1586,6 +1587,18 @@ struct FolderPhotosTests {
         transport.journalPaused = false
         await restartedSource.tick()
         #expect(transport.uploadedPixels.count == 2, "Resumed folder must deliver retained wanted lease")
+
+        transport.pixelUploadResultOverride = .permanentFailure(statusCode: 400, reasonCode: "file_metadata_invalid")
+        transport.wantedQueue = reoffer
+        await restartedSource.tick()
+        #expect(transport.uploadedPixels.count == 3)
+        let afterRefusal = FolderSourceEngine(directory: storeDir)
+        await afterRefusal.setFolderPhotosCapabilityListed(true)
+        let quiet = await afterRefusal.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: .distantPast)
+        #expect(quiet.sealedWaiting == 0)
+        #expect(!quiet.holdsUncounted)
+        #expect(quiet.hasRefusedPhoto)
+        #expect(menuStatusLine(.connected, caughtUpUnknown: quiet.hasRefusedPhoto) == JournalPill.connected.text)
     }
 
     @Test

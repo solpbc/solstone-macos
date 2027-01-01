@@ -540,6 +540,7 @@ struct FolderSummary: Identifiable, Equatable, Sendable {
     var olderPhotoHistoryScanned: Bool = false
     var recognizedExport: RecognizedExportHint? = nil
     var photoStatus: FolderPhotoStatusSummary? = nil
+    var hasRefusedPhoto = false
     var includeSoftwarePackages: Bool = false
     var excludedPackages: [String] = []
     var softwarePackagesRechecking: Bool = false
@@ -573,6 +574,7 @@ struct FoldersSnapshot: Equatable, Sendable {
     static let empty = FoldersSnapshot()
 
     var holdsUncounted: Bool { folders.contains(where: \.holdsBack) }
+    var hasRefusedPhoto: Bool { folders.contains(where: \.hasRefusedPhoto) }
 
     var hasRunningOrPaused: Bool {
         folders.contains { $0.mode == .on || $0.mode == .paused }

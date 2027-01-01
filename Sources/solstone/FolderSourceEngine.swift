@@ -4618,6 +4618,8 @@ actor FolderSourceEngine {
                 olderPhotoHistoryScanned: pState?.olderPhotoHistoryScanned ?? false,
                 recognizedExport: pState?.lastStatus?.recognizedExport ?? pState?.recognizedExport,
                 photoStatus: pState?.statusSummary,
+                hasRefusedPhoto: f.mode != .off && f.sharedPhotoPathActive && pState?.lastStatus?.state != "off"
+                    && (pState.map { $0.eligibleWantedCount < $0.pendingWanted.count } ?? false),
                 includeSoftwarePackages: f.includesSoftwarePackages,
                 excludedPackages: f.excludedPackagesList,
                 softwarePackagesRechecking: softwarePackagesRechecking.contains(f.id)
