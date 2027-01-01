@@ -168897,7 +168897,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+            "value": "マイクへのアクセスがオフのため、glowは文字入力モードで開きます。入力した内容は直接ジャーナルに入ります。"
           }
         },
         "ko": {

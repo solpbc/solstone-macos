@@ -127702,6 +127702,12 @@
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
         {
+          "locale": "ja",
+          "source": "0cc16d417e3e3443c1083314047b37e716e74361c24f8cb599173a347e76993e",
+          "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
           "locale": "ko",
           "source": "0cc16d417e3e3443c1083314047b37e716e74361c24f8cb599173a347e76993e",
           "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
