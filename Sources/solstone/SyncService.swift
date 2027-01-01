@@ -38,11 +38,19 @@ public struct SegmentWaitingSnapshot: Equatable, Sendable {
     public var unavailable: Bool
     /// Unfinished material is never part of the sealed queue or its source totals.
     public var hasInterruptedRecording = false
+    /// At least one discovered sealed segment on this Mac was refused or blocked for the active journal.
+    public var hasRefusedSegments = false
 
-    public init(total: Int = 0, primaryCounts: [SegmentPrimarySource: Int] = [:], unavailable: Bool = false) {
+    public init(
+        total: Int = 0,
+        primaryCounts: [SegmentPrimarySource: Int] = [:],
+        unavailable: Bool = false,
+        hasRefusedSegments: Bool = false
+    ) {
         self.unavailable = unavailable
         self.total = total
         self.primaryCounts = primaryCounts
+        self.hasRefusedSegments = hasRefusedSegments
     }
 }
 
@@ -133,12 +141,19 @@ public actor SyncService {
         var hasInterruptedRecording = false
 
         // Keep the discovery result through every update, including the last upload.
-        func waitingSnapshot(from queued: [UnwrittenSegment: SegmentPrimarySource]) -> SegmentWaitingSnapshot {
+        func waitingSnapshot(
+            from queued: [UnwrittenSegment: SegmentPrimarySource],
+            hasRefusedSegments: Bool = false
+        ) -> SegmentWaitingSnapshot {
             var primaryCounts: [SegmentPrimarySource: Int] = [:]
             for primary in queued.values {
                 primaryCounts[primary, default: 0] += 1
             }
-            var result = SegmentWaitingSnapshot(total: queued.count, primaryCounts: primaryCounts)
+            var result = SegmentWaitingSnapshot(
+                total: queued.count,
+                primaryCounts: primaryCounts,
+                hasRefusedSegments: hasRefusedSegments
+            )
             result.hasInterruptedRecording = hasInterruptedRecording || failure != nil
             return result
         }
@@ -461,6 +476,28 @@ public actor SyncService {
         }
     }
 
+    private func hasRefusedDiscoveredSegments(
+        in candidatesByDay: [String: [DiscoveredCandidate]],
+        settledKeys: Set<UnwrittenSegment>,
+        context: JournalUploadContext
+    ) -> Bool {
+        for (day, candidates) in candidatesByDay {
+            for candidate in candidates {
+                let segment = convertSegmentPath(candidate.segmentURL).segment
+                let key = UnwrittenSegment(day: day, segment: segment)
+                guard !settledKeys.contains(key) else { continue }
+                if held[key] != nil {
+                    return true
+                }
+                let address = SegmentAddress(fingerprint: context.fingerprint.value, day: day, segment: segment)
+                if blockedSegments.contains(address) || isNonRetryableRefusalBound(for: address) {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
     private func computeWaitingSnapshot(
         candidatesByDay: [String: [DiscoveredCandidate]],
         settledKeys: Set<UnwrittenSegment>,
@@ -469,14 +506,20 @@ public actor SyncService {
     ) -> SegmentWaitingSnapshot {
         var total = 0
         var unavailable = false
+        var hasRefusedSegments = false
         var primaryCounts: [SegmentPrimarySource: Int] = [:]
         for (day, candidates) in candidatesByDay {
             for candidate in candidates {
                 let segment = convertSegmentPath(candidate.segmentURL).segment
                 let key = UnwrittenSegment(day: day, segment: segment)
                 guard !settledKeys.contains(key),
-                      !unprovableKeys.contains(key),
-                      held[key] == nil else {
+                      !unprovableKeys.contains(key) else {
+                    continue
+                }
+                if held[key] != nil {
+                    if let context, heldFingerprint == nil || heldFingerprint == context.fingerprint.value {
+                        hasRefusedSegments = true
+                    }
                     continue
                 }
                 guard let primary = SegmentPrimarySource.primary(forMediaURLs: candidate.media) else {
@@ -490,6 +533,7 @@ public actor SyncService {
                 if let context {
                     let address = SegmentAddress(fingerprint: context.fingerprint.value, day: day, segment: segment)
                     if blockedSegments.contains(address) || isNonRetryableRefusalBound(for: address) {
+                        hasRefusedSegments = true
                         continue
                     }
                     if !segmentNeedsUpload(
@@ -508,7 +552,12 @@ public actor SyncService {
                 primaryCounts[primary, default: 0] += 1
             }
         }
-        return SegmentWaitingSnapshot(total: total, primaryCounts: primaryCounts, unavailable: unavailable)
+        return SegmentWaitingSnapshot(
+            total: total,
+            primaryCounts: primaryCounts,
+            unavailable: unavailable,
+            hasRefusedSegments: hasRefusedSegments
+        )
     }
 
     /// Check if sync has a coherent journal upload context
@@ -836,7 +885,18 @@ public actor SyncService {
                 }
             }
         }
-        emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
+        var settledKeys = Set<UnwrittenSegment>()
+        func currentWaitingSnapshot() -> SegmentWaitingSnapshot {
+            snapshot.waitingSnapshot(
+                from: queuedPrimaryByKey,
+                hasRefusedSegments: hasRefusedDiscoveredSegments(
+                    in: candidatesByDay,
+                    settledKeys: settledKeys,
+                    context: context
+                )
+            )
+        }
+        emitProgress(.waitingSnapshot(currentWaitingSnapshot()))
         let totalSegments = candidatesByDay.values.reduce(0) { $0 + $1.count } - skipHeld.count
 
         if let failure = snapshot.failure, totalSegments == 0 {
@@ -879,7 +939,7 @@ public actor SyncService {
             switch probeResult {
             case .success:
                 emitProgress(.journalContactSucceeded(context: context))
-                let waiting = snapshot.waitingSnapshot(from: queuedPrimaryByKey)
+                let waiting = currentWaitingSnapshot()
                 emitProgress(.waitingSnapshot(waiting))
                 emitProgress(.syncComplete(context: context, remaining: waiting.total, unwritten: unwrittenList()))
             case .failure(let classification):
@@ -914,7 +974,7 @@ public actor SyncService {
                     queuedPrimaryByKey.removeValue(forKey: heldKey)
                     emitProgress(.segmentUnprovable(segment: segment))
                     checked += 1
-                    emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
+                    emitProgress(.waitingSnapshot(currentWaitingSnapshot()))
                     emitProgress(.syncProgress(checked: checked, total: totalSegments))
                     continue
                 }
@@ -924,7 +984,7 @@ public actor SyncService {
                     queuedPrimaryByKey.removeValue(forKey: heldKey)
                     emitProgress(.segmentUnprovable(segment: segment))
                     checked += 1
-                    emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
+                    emitProgress(.waitingSnapshot(currentWaitingSnapshot()))
                     emitProgress(.syncProgress(checked: checked, total: totalSegments))
                     continue
                 }
@@ -940,16 +1000,18 @@ public actor SyncService {
 
                 if !needsUpload {
                     settled += 1
+                    settledKeys.insert(heldKey)
                     queuedPrimaryByKey.removeValue(forKey: heldKey)
                     held.removeValue(forKey: heldKey)
                     blockedSegments.remove(address)
+                    self.segmentBounds.removeValue(forKey: address)
                 }
 
                 if needsUpload {
                     if let bound = self.segmentBounds[address], bound.quietUntil > self.now() {
                         Logger.upload.info("Segment \(segment, privacy: .public): skipped (bound active)")
                         checked += 1
-                        emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
+                        emitProgress(.waitingSnapshot(currentWaitingSnapshot()))
                         emitProgress(.syncProgress(checked: checked, total: totalSegments))
                         continue
                     }
@@ -978,6 +1040,7 @@ public actor SyncService {
                         }
                     case .succeeded:
                         settled += 1
+                        settledKeys.insert(heldKey)
                         queuedPrimaryByKey.removeValue(forKey: heldKey)
                         held.removeValue(forKey: heldKey)
                         blockedSegments.remove(address)
@@ -999,7 +1062,7 @@ public actor SyncService {
                         }
 
                     case .held:
-                        emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
+                        emitProgress(.waitingSnapshot(currentWaitingSnapshot()))
                         emitProgress(.awaitingTunnel)
                         return
 
@@ -1025,7 +1088,7 @@ public actor SyncService {
                         } else {
                             self.deviceQuietUntil = self.now().addingTimeInterval(3600)
                         }
-                        emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
+                        emitProgress(.waitingSnapshot(currentWaitingSnapshot()))
                         emitProgress(.offline(
                             error: error.localizedDescription,
                             healthReason: healthReason,
@@ -1040,6 +1103,7 @@ public actor SyncService {
                         switch scope {
                         case .segmentRemoved:
                             settled += 1
+                            settledKeys.insert(heldKey)
                             queuedPrimaryByKey.removeValue(forKey: heldKey)
                             held.removeValue(forKey: heldKey)
                             blockedSegments.remove(address)
@@ -1124,7 +1188,7 @@ public actor SyncService {
                                 hasYieldedContact = true
                             }
                         case .failure(let classification):
-                            emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
+                            emitProgress(.waitingSnapshot(currentWaitingSnapshot()))
                             handleProbeFailure(classification: classification, day: today, fallbackError: error)
                             return
                         }
@@ -1132,7 +1196,7 @@ public actor SyncService {
                 }
 
                 checked += 1
-                emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
+                emitProgress(.waitingSnapshot(currentWaitingSnapshot()))
                 emitProgress(.syncProgress(checked: checked, total: totalSegments))
             }
         }
@@ -1145,14 +1209,14 @@ public actor SyncService {
             case .success:
                 emitProgress(.journalContactSucceeded(context: context))
             case .failure(let classification):
-                emitProgress(.waitingSnapshot(snapshot.waitingSnapshot(from: queuedPrimaryByKey)))
+                emitProgress(.waitingSnapshot(currentWaitingSnapshot()))
                 handleProbeFailure(classification: classification, day: today)
                 return
             }
         }
 
         countedSegments = Set(queuedPrimaryByKey.keys)
-        let finalWaiting = snapshot.waitingSnapshot(from: queuedPrimaryByKey)
+        let finalWaiting = currentWaitingSnapshot()
         emitProgress(.waitingSnapshot(finalWaiting))
 
         // Discovery failure after walk

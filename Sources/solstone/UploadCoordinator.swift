@@ -106,6 +106,8 @@ public final class UploadCoordinator {
     public internal(set) var pendingCount: Int = 0
     private(set) var waitingUnavailable = false
     private(set) var hasInterruptedRecording = false
+    /// At least one sealed segment on this Mac was refused or blocked for the active journal.
+    public internal(set) var hasRefusedSegments: Bool = false
     /// Primary-origin counts for sealed segments genuinely queued to sync.
     public internal(set) var waitingPrimaryCounts: [SegmentPrimarySource: Int] = [:]
     /// Segments the journal answered it would not write. They wait on the owner, so they
@@ -361,10 +363,13 @@ public final class UploadCoordinator {
     private func noteJournalFingerprintPush() {
         guard let value = pushedJournalFingerprint?.value else { return }
         let changed = unwrittenJournalFingerprint != nil && unwrittenJournalFingerprint != value
-        if changed, !unwrittenSegments.isEmpty {
-            pendingCount += unwrittenSegments.count
-            unwrittenSegments = []
-            waitingPrimaryCounts = [:]
+        if changed {
+            if !unwrittenSegments.isEmpty {
+                pendingCount += unwrittenSegments.count
+                unwrittenSegments = []
+                waitingPrimaryCounts = [:]
+            }
+            hasRefusedSegments = false
         }
         unwrittenJournalFingerprint = value
     }
@@ -408,6 +413,7 @@ public final class UploadCoordinator {
         waitingUnavailable = snapshot.unavailable
         pendingCount = snapshot.total
         waitingPrimaryCounts = snapshot.primaryCounts
+        hasRefusedSegments = snapshot.hasRefusedSegments
     }
 
     /// Removes a declined segment from this mac, at the owner's request.
@@ -415,6 +421,8 @@ public final class UploadCoordinator {
         let result = await syncService.removeHeld(day: segment.day, segment: segment.segment)
         if result == .removed {
             unwrittenSegments.removeAll { $0 == segment }
+            let snapshot = await syncService.scanWaitingSnapshot()
+            hasRefusedSegments = snapshot.unavailable ? !unwrittenSegments.isEmpty : snapshot.hasRefusedSegments
         }
         return result
     }
@@ -611,6 +619,9 @@ public final class UploadCoordinator {
                 }
             }
             unwrittenSegments = unwritten
+            if !unwritten.isEmpty {
+                hasRefusedSegments = true
+            }
             recentErrorCount = 0
             clearIngestFailure()
 

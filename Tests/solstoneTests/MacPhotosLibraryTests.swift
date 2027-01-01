@@ -2917,7 +2917,7 @@ struct MacPhotosLibraryTests {
         let paired = OSAllocatedUnfairLock<String?>(initialState: Self.journalA)
         let outbox = Self.makeQueue(dir, server) { paired.withLock { $0 } }
         let waiting = OSAllocatedUnfairLock<Int?>(initialState: nil)
-        await outbox.setOnWaitingChanged { count in waiting.withLock { $0 = count } }
+        await outbox.setOnWaitingChanged { count, _ in waiting.withLock { $0 = count } }
         #expect(await outbox.awaitSpoolLoaded())
         let drain = Task { await outbox.kick() }
         for _ in 0..<400 where !entered.withLock({ $0 }) {

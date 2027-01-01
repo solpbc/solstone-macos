@@ -541,6 +541,8 @@ struct FolderSummary: Identifiable, Equatable, Sendable {
     var recognizedExport: RecognizedExportHint? = nil
     var photoStatus: FolderPhotoStatusSummary? = nil
     var hasRefusedPhoto = false
+    /// At least one photo or non-photo item in this active folder was refused or unreadable.
+    var hasRefusedItem = false
     var includeSoftwarePackages: Bool = false
     var excludedPackages: [String] = []
     var softwarePackagesRechecking: Bool = false
@@ -575,6 +577,7 @@ struct FoldersSnapshot: Equatable, Sendable {
 
     var holdsUncounted: Bool { folders.contains(where: \.holdsBack) }
     var hasRefusedPhoto: Bool { folders.contains(where: \.hasRefusedPhoto) }
+    var hasRefusedItem: Bool { folders.contains(where: \.hasRefusedItem) }
 
     var hasRunningOrPaused: Bool {
         folders.contains { $0.mode == .on || $0.mode == .paused }

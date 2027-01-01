@@ -352,6 +352,7 @@ final class ImportSource {
 
     /// For renders: show this snapshot instead of the engine's.
     func showForSnapshot(_ snapshot: ImportSnapshot) { self.snapshot = snapshot }
+    func setTakeoutPhotosDataForTesting(_ data: Data) { self.takeoutPhotosData = data }
 #endif
 
     func shutdown() {

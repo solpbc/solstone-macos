@@ -760,7 +760,7 @@ actor MacPhotosOutbox: PhotosOutbox {
     private let now: @Sendable () -> Date
     private let onOutcome: @MainActor @Sendable (String, PhotosOutboxDeliveryOutcome) -> Void
     private let onAttention: @MainActor @Sendable (String) -> Void
-    private var onWaitingChanged: (@MainActor @Sendable (Int) -> Void)?
+    private var onWaitingChanged: (@MainActor @Sendable (Int, Bool) -> Void)?
 
     private var entries: [UUID: QueuedEntry] = [:]
     private var queue: Queue?
@@ -787,7 +787,7 @@ actor MacPhotosOutbox: PhotosOutbox {
         now: @escaping @Sendable () -> Date = Date.init,
         onOutcome: @escaping @MainActor @Sendable (String, PhotosOutboxDeliveryOutcome) -> Void,
         onAttention: @escaping @MainActor @Sendable (String) -> Void,
-        onWaitingChanged: (@MainActor @Sendable (Int) -> Void)? = nil
+        onWaitingChanged: (@MainActor @Sendable (Int, Bool) -> Void)? = nil
     ) {
         self.directory = directory
         self.journal = journal
@@ -801,7 +801,7 @@ actor MacPhotosOutbox: PhotosOutbox {
         self.onWaitingChanged = onWaitingChanged
     }
 
-    func setOnWaitingChanged(_ handler: (@MainActor @Sendable (Int) -> Void)?) {
+    func setOnWaitingChanged(_ handler: (@MainActor @Sendable (Int, Bool) -> Void)?) {
         self.onWaitingChanged = handler
         if queue != nil {
             notifyWaitingChanged()
@@ -811,7 +811,8 @@ actor MacPhotosOutbox: PhotosOutbox {
     private func notifyWaitingChanged() {
         guard let onWaitingChanged else { return }
         let count = entries.values.filter { !$0.refusalPaced }.count
-        Task { @MainActor in onWaitingChanged(count) }
+        let hasRefused = entries.values.contains(where: \.refusalPaced)
+        Task { @MainActor in onWaitingChanged(count, hasRefused) }
     }
 
     static func queuesFolder(in directory: URL) -> URL {
@@ -925,6 +926,10 @@ actor MacPhotosOutbox: PhotosOutbox {
 
     func depth() async -> Int {
         entries.values.filter { !$0.refusalPaced }.count
+    }
+
+    func hasRefusedCopy() async -> Bool {
+        entries.values.contains(where: \.refusalPaced)
     }
 
     func refusedItemIDs() async -> Set<UUID> {
@@ -1225,6 +1230,7 @@ final class MacPhotosLibrarySource {
     private(set) var snapshot = MacPhotosSnapshot.notSetUp
     private(set) var availability: PhotosLibraryAvailabilityState = .available
     private var outboxWaitingCount: Int = 0
+    private var outboxHasRefusedCopy: Bool = false
 
     private let engine: PhotosLibraryEngine
     private let media: MacPhotosMediaAdapter
@@ -1432,9 +1438,13 @@ final class MacPhotosLibrarySource {
             }
             _ = await outbox.awaitSpoolLoaded()
             outboxWaitingCount = await outbox.depth()
-            await outbox.setOnWaitingChanged { [weak self] count in
-                guard let self, self.outboxWaitingCount != count else { return }
+            outboxHasRefusedCopy = await outbox.hasRefusedCopy()
+            await outbox.setOnWaitingChanged { [weak self] count, hasRefused in
+                guard let self,
+                      self.outboxWaitingCount != count || self.outboxHasRefusedCopy != hasRefused
+                else { return }
                 self.outboxWaitingCount = count
+                self.outboxHasRefusedCopy = hasRefused
                 self.publishSnapshot()
             }
         }
@@ -2025,6 +2035,7 @@ final class MacPhotosLibrarySource {
             ownerPaused: ownerPaused(),
             switchingLibraryGuard: media.isSwitchGuardActive,
             outboxWaitingCount: outboxWaitingCount,
+            outboxHasRefusedCopy: outboxHasRefusedCopy,
             libraryHoldsMore: engine.holdsUncounted
         )
         if next != snapshot {

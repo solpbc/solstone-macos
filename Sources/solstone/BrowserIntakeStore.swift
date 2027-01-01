@@ -1596,6 +1596,33 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         }
     }
 
+    /// True when the browser spool holds refused or failed-for-good custody that
+    /// `finalizedWaitingCount()` excludes.
+    public func hasRefusedPeriods() -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        guard !deliveryStopped else { return false }
+        if isStoreFailed {
+            return heldPayloadBytes > 0
+        }
+        guard let failure = deliveryFailure else { return false }
+        if failure == "unaccepted_lost" {
+            return true
+        }
+        guard ["journal_rejected", "age_policy", "local_io"].contains(failure) else {
+            return false
+        }
+        do {
+            let count = try query("SELECT COUNT(*) FROM periods WHERE state = 'finalized' AND committed_length > 0") { stmt in
+                guard try stepChecked(stmt) == SQLITE_ROW else { return 0 }
+                return Int(sqlite3_column_int64(stmt, 0))
+            }
+            return count > 0
+        } catch {
+            return heldPayloadBytes > 0
+        }
+    }
+
     public func getDestinationGeneration() -> String? {
         lock.withLock { destinationGeneration }
     }

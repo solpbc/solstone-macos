@@ -96,6 +96,8 @@ public struct BrowserHostSnapshotValue: Sendable, Equatable {
     public var lastPageMs: [BrowserBrand: UInt64] = [:]
     /// Sealed finalized non-empty periods queued to sync.
     public var finalizedWaitingCount: Int = 0
+    /// True when the browser spool holds refused or failed-for-good custody.
+    public var hasRefusedPeriods: Bool = false
 
     public init(
         intakeEnabled: Bool = true,
@@ -110,7 +112,8 @@ public struct BrowserHostSnapshotValue: Sendable, Equatable {
         listener: BrowserHostListenerState = .unavailable,
         shutdown: Bool = false,
         quiescence: Bool = false,
-        finalizedWaitingCount: Int = 0
+        finalizedWaitingCount: Int = 0,
+        hasRefusedPeriods: Bool = false
     ) {
         self.intakeEnabled = intakeEnabled
         self.capture = capture
@@ -125,6 +128,7 @@ public struct BrowserHostSnapshotValue: Sendable, Equatable {
         self.shutdown = shutdown
         self.quiescence = quiescence
         self.finalizedWaitingCount = finalizedWaitingCount
+        self.hasRefusedPeriods = hasRefusedPeriods
     }
 }
 
@@ -139,8 +143,14 @@ public struct BrowserHostOwnerFacts: Sendable {
     public var destinationGeneration: String?
     public var periodId: String?
     public var finalizedWaitingCount: Int
+    public var hasRefusedPeriods: Bool
 
-    public init(status: [String: Any], intakeEnabled: Bool, finalizedWaitingCount: Int = 0) {
+    public init(
+        status: [String: Any],
+        intakeEnabled: Bool,
+        finalizedWaitingCount: Int = 0,
+        hasRefusedPeriods: Bool = false
+    ) {
         let custody = status["custody"] as? [String: Any]
         self.intakeEnabled = intakeEnabled
         capture = status["capture"] as? String ?? "unavailable"
@@ -152,6 +162,7 @@ public struct BrowserHostOwnerFacts: Sendable {
         destinationGeneration = status["destination_generation"] as? String
         periodId = status["period_id"] as? String
         self.finalizedWaitingCount = finalizedWaitingCount
+        self.hasRefusedPeriods = hasRefusedPeriods
     }
 }
 

@@ -1629,7 +1629,7 @@ struct SyncStatusUnificationTests {
         )
         let seen = OSAllocatedUnfairLock(initialState: [Int]())
         // Register before load: must not emit spurious 0 while !loaded.
-        await outbox.setOnWaitingChanged { count in
+        await outbox.setOnWaitingChanged { count, _ in
             seen.withLock { $0.append(count) }
         }
         _ = await outbox.awaitSpoolLoaded()

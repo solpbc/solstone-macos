@@ -54,6 +54,7 @@ actor TerminalUploadPlanner {
     private var refusedUntil: [String: Date] = [:]
     private let reportUnsendable: @Sendable (Int) async -> Void
     private let reportWaiting: @Sendable (Int) async -> Void
+    private let reportRefused: @Sendable (Bool) async -> Void
     private let sourceTotals: SourceTotals?
     private var unsendable: Set<String> = []
     private var running = false
@@ -72,6 +73,7 @@ actor TerminalUploadPlanner {
         listLegacy: (@Sendable () async -> TerminalLegacyListing)? = nil,
         reportUnsendable: @escaping @Sendable (Int) async -> Void = { _ in },
         reportWaiting: @escaping @Sendable (Int) async -> Void = { _ in },
+        reportRefused: @escaping @Sendable (Bool) async -> Void = { _ in },
         sourceTotals: SourceTotals? = nil
     ) {
         self.root = root
@@ -85,6 +87,7 @@ actor TerminalUploadPlanner {
         self.listLegacy = listLegacy
         self.reportUnsendable = reportUnsendable
         self.reportWaiting = reportWaiting
+        self.reportRefused = reportRefused
         self.sourceTotals = sourceTotals
     }
 
@@ -95,6 +98,13 @@ actor TerminalUploadPlanner {
             FileManager.default.fileExists(atPath: $0.directory.path) && !existingPaths.contains($0.directory.path)
         }
         let all = currentSegments + liveLegacy
+        let livePaths = Set(all.map(\.directory.path))
+        refusedUntil = refusedUntil.filter { livePaths.contains($0.key) }
+        let previousUnsendableCount = unsendable.count
+        unsendable = unsendable.filter { livePaths.contains($0) }
+        if unsendable.count != previousUnsendableCount {
+            await reportUnsendable(unsendable.count)
+        }
         let count = all.filter { segment in
             let path = segment.directory.path
             if unsendable.contains(path) { return false }
@@ -102,6 +112,13 @@ actor TerminalUploadPlanner {
             return true
         }.count
         await reportWaiting(count)
+        await reportRefused(!refusedUntil.isEmpty || !unsendable.isEmpty)
+    }
+
+    /// A new journal pairing may accept spool segments the previous journal refused.
+    func resetRefusalsForPairingChange() async {
+        refusedUntil.removeAll()
+        await refreshWaitingCount()
     }
 
     /// True if any finished spool segment (including refused or unsendable entries) or

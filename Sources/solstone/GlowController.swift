@@ -191,6 +191,7 @@ final class GlowController {
         identity = nil
         route = nil
         cache = nil
+        recount()
         do { try FileManager.default.removeItem(at: cacheURL) }
         catch CocoaError.fileNoSuchFile {}
         catch { storageUnavailable() }

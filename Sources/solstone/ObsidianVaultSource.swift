@@ -158,6 +158,11 @@ final class ObsidianVaultSource {
 
     var isOn: Bool { active }
     var vaultConfirmed: Bool { active && alreadySynced == nil && !restartOwed && snapshot.state.firstSendCleared }
+    /// True when a previously confirmed vault is re-confirming for a new pairing.
+    var isReturningSetup: Bool {
+        snapshot.state.returningSetup == true
+            || (restartOwed && (snapshot.state.firstSendCleared || snapshot.state.firstScanDone))
+    }
     /// True once the owner has configured a vault on this Mac, even after turning Obsidian off.
     var hasEverBeenConfigured: Bool { snapshot.state.vaultPath != nil }
 #if DEBUG || SOLSTONE_TEST_SUPPORT

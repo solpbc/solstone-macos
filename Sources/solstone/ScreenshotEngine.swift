@@ -63,6 +63,9 @@ struct ScreenshotLedger: Codable, Equatable, Sendable {
     var enabled = false
     var confirmed = false
     var wasOn = false
+    /// True while re-confirming screenshots after turning back on or switching pairings.
+    /// Optional so ledgers written by earlier versions decode cleanly as nil.
+    var returningSetup: Bool? = nil
     var path: String?
     var folderName = "Desktop"
     var isDesktop = true
@@ -199,6 +202,7 @@ actor ScreenshotEngine {
         ledger.consented = true
         ledger.enabled = true
         ledger.confirmed = false
+        ledger.returningSetup = nil
         ledger.ownerChose = false
         ledger.path = system.path
         ledger.folderName = system.name
@@ -233,6 +237,7 @@ actor ScreenshotEngine {
         setupGeneration += 1
         ledger.enabled = false
         ledger.confirmed = false
+        ledger.returningSetup = nil
         ledger.items.removeAll { $0.inFrozen && ($0.outcome == .pending || $0.outcome == .held) }
         ledger.pauseWindows.removeAll()
         ledger.seenCandidates.removeAll()
@@ -253,6 +258,7 @@ actor ScreenshotEngine {
         setupGeneration += 1
         ledger.enabled = true
         ledger.confirmed = false
+        ledger.returningSetup = ledger.wasOn ? true : nil
         ledger.access = ledger.access == .moved ? .moved : .ok
         scan(now: now)
         saveChoice()
@@ -265,10 +271,17 @@ actor ScreenshotEngine {
     func restartFirstSetup(now: Date) {
         setupGeneration += 1
         capability.reset()
+        let wasActive = ledger.confirmed || ledger.wasOn
         ledger.confirmed = false
         ledger.wasOn = false
+        ledger.returningSetup = wasActive ? true : nil
         ledger.liveFrom = nil
-        ledger.items.removeAll { $0.outcome == .delivered || ($0.inFrozen && ($0.outcome == .pending || $0.outcome == .held)) }
+        ledger.items.removeAll {
+            $0.outcome == .delivered
+                || $0.outcome == .refused
+                || $0.outcome == .unreadable
+                || ($0.inFrozen && ($0.outcome == .pending || $0.outcome == .held))
+        }
         for index in ledger.items.indices { ledger.items[index].inFrozen = false }
         ledger.seenCandidates.removeAll()
         scan(now: now)
@@ -321,6 +334,7 @@ actor ScreenshotEngine {
         ledger.liveFrom = start
         ledger.confirmed = true
         ledger.wasOn = true
+        ledger.returningSetup = nil
         saveChoice()
     }
 
@@ -443,6 +457,60 @@ actor ScreenshotEngine {
         }
         for index in ledger.items.indices {
             let item = ledger.items[index]
+            if item.outcome == .refused {
+                if let hash = item.hash, let match = byHash[hash] {
+                    if match.stable { ledger.items[index].path = match.path }
+                    continue
+                }
+                guard let file = byPath[item.path] else {
+                    ledger.items[index].outcome = .deleted
+                    continue
+                }
+                // Cloud-evicted, unreadable, or still-writing files are omitted from `byHash`;
+                // keep the refusal until the file leaves or is replaced by different readable bytes.
+                if file.cloudOnly || file.unreadable || !file.stable {
+                    continue
+                }
+                if let itemHash = item.hash {
+                    if file.sha256 != itemHash {
+                        ledger.items[index].outcome = .deleted
+                    }
+                } else if item.isSameFile(as: file) == false {
+                    ledger.items[index].outcome = .deleted
+                }
+                continue
+            }
+            if item.outcome == .unreadable {
+                guard let file = byPath[item.path] else {
+                    ledger.items[index].outcome = .deleted
+                    continue
+                }
+                let same = item.isSameFile(as: file)
+                if same == false {
+                    if !file.unreadable {
+                        ledger.items[index].outcome = .deleted
+                    }
+                    continue
+                }
+                guard same == true else { continue }
+                if file.stable && !file.unreadable && !file.cloudOnly {
+                    if item.cloudSlot == true, item.cloudHash == nil {
+                        if let resolved = makeItem(file, spanStart: .distantPast, delivered: [], frozen: item.inFrozen) {
+                            ledger.items[index] = resolved
+                            ledger.items[index].id = item.id
+                            ledger.items[index].cloudSlot = true
+                            ledger.items[index].cloudHash = resolved.hash
+                        }
+                    } else if let replacement = makeItem(file, spanStart: .distantPast, delivered: [], frozen: item.inFrozen),
+                              replacement.id != item.id {
+                        ledger.items[index].outcome = .deleted
+                        if !ledger.items.contains(where: { $0.id == replacement.id }) {
+                            ledger.items.append(replacement)
+                        }
+                    }
+                }
+                continue
+            }
             guard item.outcome == .pending || item.outcome == .held else { continue }
             if item.hash == nil, item.cloudSlot != true, let file = byPath[item.path] {
                 // Another file can take the path of a screenshot that was never read. It comes in
@@ -819,6 +887,7 @@ actor ScreenshotEngine {
             waiting: waiting,
             lastChecked: ledger.lastChecked,
             showReturnNote: ledger.wasOn && ledger.enabled && !ledger.confirmed,
+            returningSetup: ledger.returningSetup == true,
             movedName: ledger.movedName
         )
     }

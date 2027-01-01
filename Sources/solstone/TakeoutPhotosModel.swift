@@ -227,6 +227,16 @@ public enum TakeoutPhotosPhase: Sendable, Equatable {
         importID: String?,
         canRetry: Bool
     )
+
+    /// True when an interrupted transfer requires manual resume and still has remaining photos.
+    public var holdsBack: Bool {
+        guard case let .interrupted(_, _, _, stage, _, _, chosenTotal, receipts, remainingCount, autoResumes, _, _) = self else {
+            return false
+        }
+        guard stage == .transferring, !autoResumes else { return false }
+        let remaining = remainingCount ?? max(0, (chosenTotal ?? 0) - receipts.doneTotal)
+        return remaining > 0
+    }
 }
 
 public struct TakeoutPhotosDocument: Sendable, Equatable {
@@ -270,6 +280,13 @@ public struct TakeoutPhotosDocument: Sendable, Equatable {
         case .idle, .preparing, .scanning, .readyToReview, .cancelled, .completed, .failed:
             return 0
         }
+    }
+
+    /// True when a Takeout Photos transfer is interrupted without auto-resume and still has
+    /// remaining photos not counted in `waitingCount`.
+    public var holdsBack: Bool {
+        guard serviceAvailable, availability == .ready else { return false }
+        return phase.holdsBack
     }
 
     public static let failClosed = TakeoutPhotosDocument(

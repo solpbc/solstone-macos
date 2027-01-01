@@ -34,6 +34,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
     var photosWaiting: Int = 0
     /// Copies are here that `photosWaiting` leaves out, because they can't go in yet.
     var holdsUncounted = false
+    /// At least one local photo copy in the outbox was refused by the journal while Photos is active.
+    var hasRefusedCopy = false
     /// True when the source page should offer confirmed turn off photos.
     var showsTurnOff: Bool = false
     /// True once Photos has ever been enabled on this Mac.
@@ -71,6 +73,7 @@ struct MacPhotosSnapshot: Equatable, Sendable {
         ownerPaused: Bool,
         switchingLibraryGuard: Bool = false,
         outboxWaitingCount: Int = 0,
+        outboxHasRefusedCopy: Bool = false,
         libraryHoldsMore: Bool = false,
         vocabulary: any PhotosLibraryVocabulary = MacPhotosCopy.shared,
         locale: Locale = .current,
@@ -83,6 +86,7 @@ struct MacPhotosSnapshot: Equatable, Sendable {
         let journalTooOld = paired && capability == .notListed
         let busy = isScanning || isSyncingCopies
         let kept = document.enabled && !turnedOffInJournal && (outboxWaitingCount > 0 || libraryHoldsMore)
+        let hasRefused = paired && document.enabled && !turnedOffInJournal && outboxHasRefusedCopy
 
         // Base resolution delegates to the shared cross-platform resolver.
         let base = PhotosLibraryViewState.resolve(
@@ -139,7 +143,7 @@ struct MacPhotosSnapshot: Equatable, Sendable {
                             showsTurnOff: true,
                             everEnabled: true
                         ),
-                        ownerPaused: ownerPaused, kept: kept
+                        ownerPaused: ownerPaused, kept: kept, hasRefusedCopy: hasRefused
                     )
                 }
             case .switchingSystemLibrary:
@@ -160,7 +164,7 @@ struct MacPhotosSnapshot: Equatable, Sendable {
                         showsTurnOff: true,
                         everEnabled: true
                     ),
-                    ownerPaused: ownerPaused, kept: kept
+                    ownerPaused: ownerPaused, kept: kept, hasRefusedCopy: hasRefused
                 )
             case .volumeOffline:
                 // 3114: calm `on` line, no menu dot, no journal attention.
@@ -180,7 +184,7 @@ struct MacPhotosSnapshot: Equatable, Sendable {
                         showsTurnOff: true,
                         everEnabled: true
                     ),
-                    ownerPaused: ownerPaused, kept: kept
+                    ownerPaused: ownerPaused, kept: kept, hasRefusedCopy: hasRefused
                 )
             case .relinquishingBundle, .inFileProviderSyncRoot, .unavailable:
                 // 3142, 5423, or no System Photo Library: calm `on` line, no menu dot.
@@ -200,7 +204,7 @@ struct MacPhotosSnapshot: Equatable, Sendable {
                         showsTurnOff: true,
                         everEnabled: true
                     ),
-                    ownerPaused: ownerPaused, kept: kept
+                    ownerPaused: ownerPaused, kept: kept, hasRefusedCopy: hasRefused
                 )
             }
         }
@@ -308,16 +312,18 @@ struct MacPhotosSnapshot: Equatable, Sendable {
             showsTurnOff: state != .readyToSetUp && base.showsTurnOff,
             everEnabled: document.everEnabled || document.enabled
         )
-        return applyWholeComputerPause(resolved, ownerPaused: ownerPaused, kept: kept)
+        return applyWholeComputerPause(resolved, ownerPaused: ownerPaused, kept: kept, hasRefusedCopy: hasRefused)
     }
 
     private static func applyWholeComputerPause(
         _ snapshot: MacPhotosSnapshot,
         ownerPaused: Bool,
-        kept: Bool
+        kept: Bool,
+        hasRefusedCopy: Bool
     ) -> MacPhotosSnapshot {
         var copy = snapshot
         copy.holdsUncounted = kept && snapshot.photosWaiting == 0
+        copy.hasRefusedCopy = hasRefusedCopy
         guard ownerPaused, snapshot.state == .on || snapshot.state == .settingUp else {
             return copy
         }

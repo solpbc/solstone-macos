@@ -126,6 +126,9 @@ struct ObsidianSourceState: Codable, Equatable, Sendable {
     var baselinePendingDirs: [String]?
     /// What each other vault this device has used remembers, by its folder's path.
     var knownVaults: [String: ObsidianVaultMemo]?
+    /// True while re-confirming for a new pairing after a vault was previously cleared/scanned.
+    /// Nil in older state files; decodes cleanly as nil.
+    var returningSetup: Bool? = nil
 }
 
 /// The parts of the source's state that belong to one vault, kept while another is in use.
@@ -483,7 +486,8 @@ actor ObsidianEngine {
     }
 
     private func makeSnapshot(sealedOutbox: Int) -> ObsidianEngineSnapshot {
-        ObsidianEngineSnapshot(
+        setAsideCount = Self.fileCount(under: asideRoot)
+        return ObsidianEngineSnapshot(
             state: state, lastCheckedMs: lastCheckedMs, lastWalkSeconds: lastWalkSeconds, vaultUnreadable: vaultUnreadable, partUnreadable: partUnreadable,
             waiting: pendingCount + outboxLines, sealedOutboxFiles: sealedOutbox, notOnDevice: notOnDevice,
             tooLarge: tooLarge, setAside: setAsideCount
@@ -500,11 +504,11 @@ actor ObsidianEngine {
         // A vault that was declined goes first, or what it has waiting would go with this one's.
         if unsavedChoice == .decline, !discardUnsentVault() { return false }
         let previous = state
-        if setAsideCount > 0 {
+        if Self.fileCount(under: asideRoot) > 0 {
             returnSetAsideFiles()
             outboxLines = Self.outboxLineTotal(outboxRoot)
-            setAsideCount = Self.fileCount(under: asideRoot)
         }
+        setAsideCount = Self.fileCount(under: asideRoot)
         if state.vaultPath != root.path {
             // Each vault keeps its own table, so one turned back on still finds what changed.
             var known = state.knownVaults ?? [:]
@@ -527,6 +531,10 @@ actor ObsidianEngine {
             state.lastScanMs = memo?.lastScanMs
             state.baselineSeeded = memo?.baselineSeeded
             state.baselinePendingDirs = memo?.baselinePendingDirs
+            state.returningSetup = nil
+        }
+        if state.firstSendCleared {
+            state.returningSetup = nil
         }
         state.vaultName = name
         state.enabled = true
@@ -564,6 +572,7 @@ actor ObsidianEngine {
     func setFirstSendCleared(byOwner: Bool = false) -> Bool {
         guard ensureRecovered() else { return false }
         state.firstSendCleared = true
+        state.returningSetup = nil
         if !saveState(), byOwner { unsavedChoice = .goAhead }
         return true
     }
@@ -576,13 +585,27 @@ actor ObsidianEngine {
     func restartFirstSetup() -> Bool {
         guard ensureRecovered() else { return false }
         let previous = state
-        state = ObsidianSourceState(enabled: state.enabled, vaultPath: state.vaultPath, vaultName: state.vaultName)
+        let wasConfirmed = state.firstSendCleared
+            || state.firstScanDone
+            || state.returningSetup == true
+            || (state.knownVaults?.values.contains { $0.firstSendCleared || $0.firstScanDone } ?? false)
+        state = ObsidianSourceState(
+            enabled: state.enabled,
+            vaultPath: state.vaultPath,
+            vaultName: state.vaultName,
+            returningSetup: wasConfirmed ? true : nil
+        )
         guard saveState() else {
             state = previous
             return false
         }
         // The owner went ahead for the journal paired before.
         if unsavedChoice == .goAhead { unsavedChoice = nil }
+        if Self.fileCount(under: asideRoot) > 0 {
+            returnSetAsideFiles()
+            outboxLines = Self.outboxLineTotal(outboxRoot)
+        }
+        setAsideCount = Self.fileCount(under: asideRoot)
         table = [:]
         try? fileManager.removeItem(at: tablesRoot)
         try? fileManager.createDirectory(at: tablesRoot, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])

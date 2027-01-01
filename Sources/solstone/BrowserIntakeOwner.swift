@@ -435,14 +435,25 @@ public actor BrowserIntakeOwner {
     public func currentHostProjection() -> (facts: BrowserHostOwnerFacts, state: Data?) {
         let status = projectedStatus()
         let waiting = store.finalizedWaitingCount()
-        let facts = BrowserHostOwnerFacts(status: status, intakeEnabled: intakeEnabled, finalizedWaitingCount: waiting)
+        let hasRefused = store.hasRefusedPeriods()
+        let facts = BrowserHostOwnerFacts(
+            status: status,
+            intakeEnabled: intakeEnabled,
+            finalizedWaitingCount: waiting,
+            hasRefusedPeriods: hasRefused
+        )
         let state = (try? BrowserPayloadDecoder.validatedHostMessage(status, projection: authority.projection))
             .map { BrowserPayloadDecoder.encodeHostToExtension($0) }
         return (facts, state)
     }
 
     public func currentFacts() -> BrowserHostOwnerFacts {
-        BrowserHostOwnerFacts(status: projectedStatus(), intakeEnabled: intakeEnabled, finalizedWaitingCount: store.finalizedWaitingCount())
+        BrowserHostOwnerFacts(
+            status: projectedStatus(),
+            intakeEnabled: intakeEnabled,
+            finalizedWaitingCount: store.finalizedWaitingCount(),
+            hasRefusedPeriods: store.hasRefusedPeriods()
+        )
     }
 
     private func routeChanged(from _: BrowserIntakeRouteCapability?, to _: BrowserIntakeRouteCapability?) {

@@ -44,14 +44,27 @@ struct AgentSessionsStatus: Decodable, Equatable, Hashable, Sendable {
     init(
         terminalAvailable: Bool = false,
         claudeCode: AgentSessionSourceStatus = .empty,
-        codex: AgentSessionSourceStatus = .empty
+        codex: AgentSessionSourceStatus = .empty,
+        finals: Bool? = nil,
+        once: Bool? = nil
     ) {
         self.terminalAvailable = terminalAvailable
         self.claudeCode = claudeCode
         self.codex = codex
+        self.finals = finals
+        self.once = once
     }
 
     static let empty = AgentSessionsStatus()
+
+    /// True when an enabled or one-shot coding-agent source is in an error state with nothing
+    /// counted as waiting (`pending == 0`).
+    var hasUnqueuedFailure: Bool {
+        let onceActive = once == true
+        let claudeFailed = claudeCode.pending == 0 && claudeCode.error && (claudeCode.enabled || onceActive)
+        let codexFailed = codex.pending == 0 && codex.error && (codex.enabled || onceActive)
+        return claudeFailed || codexFailed
+    }
 
     func status(for source: DeckSource) -> AgentSessionSourceStatus {
         switch source {

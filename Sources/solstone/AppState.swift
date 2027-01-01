@@ -3338,6 +3338,7 @@ public final class AppState {
         await screenshotSource?.restartFirstSetup()
         await photosSource?.restartFirstSetup()
         await folderSource?.restartFirstSetup()
+        await terminalSource?.restartFirstSetup()
         importSource?.nudge()
         nudgeSessionWorker()
     }
@@ -5253,6 +5254,9 @@ public final class AppState {
             },
             reportWaiting: { [weak self] count in
                 await MainActor.run { self?.terminalSource?.setWaitingCount(count) }
+            },
+            reportRefused: { [weak self] hasRefused in
+                await MainActor.run { self?.terminalSource?.setHasRefused(hasRefused) }
             },
             sourceTotals: sourceTotals ?? openSourceTotals(appSupport: appSupport)
         )

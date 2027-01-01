@@ -10,14 +10,42 @@ import SwiftUI
 /// Structural status-lead presentation derived from `JournalPill`, separated from view rendering
 /// so unit tests can assert behavioral invariants without pinning localized copy strings.
 struct DesktopStatusLeadPresentation: Equatable, Sendable {
+    enum ConnectedLane: Equatable, Sendable {
+        case caughtUp
+        case nothingWaiting
+        case holdsUncounted
+    }
+
     var showsCount: Bool = false
     var count: Int = 0
     var showsWaitingCaption: Bool = false
     var showsConnectedLine: Bool = false
     var pulses: Bool = false
+    var connectedLane: ConnectedLane? = nil
 
-    static func resolve(_ pill: JournalPill) -> DesktopStatusLeadPresentation {
+    var showsCaughtUpPillDot: Bool {
+        connectedLane == .caughtUp || connectedLane == .nothingWaiting
+    }
+
+    var menuCaughtUpUnknown: Bool {
+        connectedLane == .holdsUncounted || connectedLane == .nothingWaiting
+    }
+
+    static func resolve(
+        _ pill: JournalPill,
+        holdsUncountedMemories: Bool = false,
+        showsNothingWaiting: Bool = false
+    ) -> DesktopStatusLeadPresentation {
         switch pill {
+        case .connected:
+            let lane: ConnectedLane = if holdsUncountedMemories {
+                .holdsUncounted
+            } else if showsNothingWaiting {
+                .nothingWaiting
+            } else {
+                .caughtUp
+            }
+            return DesktopStatusLeadPresentation(connectedLane: lane)
         case .syncing(let n):
             return DesktopStatusLeadPresentation(
                 showsCount: n > 0,
@@ -289,20 +317,27 @@ extension SettingsView {
 
     @ViewBuilder
     private func statusLead(_ pill: JournalPill) -> some View {
-        let lead = DesktopStatusLeadPresentation.resolve(pill)
+        let lead = DesktopStatusLeadPresentation.resolve(
+            pill,
+            holdsUncountedMemories: appState.holdsUncountedMemories,
+            showsNothingWaiting: appState.showsNothingWaiting
+        )
         VStack(alignment: .leading, spacing: 4) {
             if lead.showsCount {
                 Text(MacStrings.number(lead.count)).font(DeckStyle.name(34))
             }
             switch pill {
-            case .connected where appState.holdsUncountedMemories:
-                DeckStyle.title(pill.text, 26)
-            case .connected where appState.showsNothingWaiting:
-                DeckStyle.title(pill.text, 26)
-                Text(MacStrings.macos_desktopstatuspane_nothingwaitingtosync()).foregroundStyle(.secondary)
             case .connected:
-                DeckStyle.title(MacStrings.macos_desktopstatuspane_allcaughtup(), 26)
-                Text(MacStrings.macos_desktopstatuspane_everythingisinyour()).foregroundStyle(.secondary)
+                switch lead.connectedLane {
+                case .holdsUncounted:
+                    DeckStyle.title(pill.text, 26)
+                case .nothingWaiting:
+                    DeckStyle.title(pill.text, 26)
+                    Text(MacStrings.macos_desktopstatuspane_nothingwaitingtosync()).foregroundStyle(.secondary)
+                case .caughtUp, nil:
+                    DeckStyle.title(MacStrings.macos_desktopstatuspane_allcaughtup(), 26)
+                    Text(MacStrings.macos_desktopstatuspane_everythingisinyour()).foregroundStyle(.secondary)
+                }
             case .syncing:
                 DesktopStatusActiveLine(syncing: lead.pulses, headlineSize: !lead.showsCount)
             case .waiting:

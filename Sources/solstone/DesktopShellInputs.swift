@@ -254,11 +254,44 @@ extension AppState {
         return deriveDeck(inputs, sources: visibleDeckSources(inputs))
     }
 
-    /// Nothing has been delivered to the connected journal yet, so status can't say it's caught up.
-    /// Notes and coding-agent sessions don't record a delivery; what status says instead is true of
-    /// them too.
+    /// Nothing is counted as waiting to sync, yet status cannot claim everything is in the journal:
+    /// either nothing has been delivered yet, or an active source still holds refused or failed items
+    /// on this Mac.
     var showsNothingWaiting: Bool {
-        uploadCoordinator.lastJournalDeliveryOutcome == .noDeliveryYet || folderSource?.snapshot.hasRefusedPhoto == true
+        if uploadCoordinator.lastJournalDeliveryOutcome == .noDeliveryYet {
+            return true
+        }
+        if uploadCoordinator.hasRefusedSegments {
+            return true
+        }
+        if folderSource?.snapshot.hasRefusedItem == true {
+            return true
+        }
+        if photosSource?.snapshot.hasRefusedCopy == true {
+            return true
+        }
+        if screenshotSource?.snapshot.hasRefused == true {
+            return true
+        }
+        if let obsidianSource, obsidianSource.isOn,
+           obsidianSource.snapshot.setAside > 0 || obsidianSource.snapshot.tooLarge > 0 {
+            return true
+        }
+        if terminalSource?.hasRefused == true {
+            return true
+        }
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+        if browserHostSnapshot.value.hasRefusedPeriods {
+            return true
+        }
+#endif
+        if glow?.conflict == true {
+            return true
+        }
+        if agentSessions.hasUnqueuedFailure {
+            return true
+        }
+        return false
     }
 
     /// What each source has taken in on this install, or nil when the record can't be read.
@@ -427,14 +460,41 @@ extension AppState {
     }
 
     /// Memories this Mac still has that the waiting counts leave out, such as notes the journal is
-    /// too old to take. While there are any, nothing may say everything is in.
+    /// too old to take, returning setup, opted-in cloud downloads, held Glows, or a manual-resume
+    /// Takeout Photos run. While there are any, nothing may say everything is in.
     var holdsUncountedMemories: Bool {
-        if let obsidianSource, obsidianSource.isOn, obsidianSource.snapshot.sealedOutboxFiles > 0,
-           obsidianSource.phase == .needsConfirmation || obsidianSource.phase == .waitingForJournalUpdate {
+        if let obsidianSource, obsidianSource.isOn {
+            let obsidianHoldsPending = obsidianSource.snapshot.sealedOutboxFiles > 0 || obsidianSource.snapshot.waiting > 0
+            switch obsidianSource.phase {
+            case .needsConfirmation, .settingUp:
+                if obsidianHoldsPending || obsidianSource.isReturningSetup {
+                    return true
+                }
+            case .waitingForJournalUpdate:
+                if obsidianHoldsPending {
+                    return true
+                }
+            case .off, .on, .paused, .needsAttention:
+                break
+            }
+        }
+        if folderSource?.snapshot.holdsUncounted == true {
             return true
         }
-        return folderSource?.snapshot.holdsUncounted == true || screenshotSource?.snapshot.holdsUncounted == true
-            || photosSource?.snapshot.holdsUncounted == true
+        if screenshotSource?.snapshot.holdsUncounted == true {
+            return true
+        }
+        if photosSource?.snapshot.holdsUncounted == true {
+            return true
+        }
+        if let glow, !glow.available, glow.pending > 0 {
+            return true
+        }
+        if let data = importSource?.takeoutPhotosData, !data.isEmpty,
+           TakeoutPhotosModel.decode(data).holdsBack {
+            return true
+        }
+        return false
     }
 
     /// Setup has its own create step while it's open, so the menu leaves it to that.

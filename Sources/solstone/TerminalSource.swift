@@ -55,6 +55,8 @@ final class TerminalSource {
     private(set) var unsendableCount = 0
     /// Finished sealed terminal segments genuinely queued to sync (excluding refused/unsendable).
     private(set) var waitingCount = 0
+    /// At least one live finished spool segment was refused or could not be prepared to send.
+    private(set) var hasRefused = false
 
     @ObservationIgnored private let helperURL: URL
     @ObservationIgnored private let spool: URL
@@ -315,6 +317,20 @@ final class TerminalSource {
     func setWaitingCount(_ count: Int) {
         if waitingCount != count {
             waitingCount = count
+        }
+    }
+
+    func setHasRefused(_ value: Bool) {
+        if hasRefused != value {
+            hasRefused = value
+        }
+    }
+
+    /// A new pairing: clear journal-scoped refusal pacing so spool segments can try the new journal.
+    func restartFirstSetup() async {
+        await planner.resetRefusalsForPairingChange()
+        if !shuttingDown {
+            worker.wake()
         }
     }
 

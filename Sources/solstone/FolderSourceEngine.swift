@@ -244,6 +244,9 @@ actor FolderSourceEngine {
         /// True when a previously delivered file fell under a retired software-package prefix.
         /// Omitted from disk when false/nil.
         var excludedSoftwarePackage: Bool? = nil
+        /// True when the journal rejected a batch containing this file as permanently invalid.
+        /// Omitted from disk when false/nil so legacy ledgers decode cleanly.
+        var refusedInvalid: Bool? = nil
 
         var isExcludedSoftwarePackage: Bool { excludedSoftwarePackage == true }
     }
@@ -272,6 +275,12 @@ actor FolderSourceEngine {
                 details.contentHash = nil
                 details.inlineNoteText = nil
                 return details
+            }
+            for key in files.keys {
+                if let tracked = files[key], !selected.includes(tracked.kind) {
+                    files[key]?.refusedContentHash = nil
+                    files[key]?.refusedInvalid = nil
+                }
             }
         }
 
@@ -1288,6 +1297,7 @@ actor FolderSourceEngine {
         ledger.folders[idx].pending.removeAll()
         ledger.folders[idx].backfillDone = 0
         ledger.folders[idx].attention = nil
+        ledger.folders[idx].cantRead = 0
         ledger.folders[idx].cloudRequested = nil
         ledger.folders[idx].cloudWaiting = nil
         ledger.folders[idx].cloudWaitingBytes = nil
@@ -1296,6 +1306,8 @@ actor FolderSourceEngine {
         softwarePackagesRechecking.remove(id)
         for key in ledger.folders[idx].files.keys {
             ledger.folders[idx].files[key]?.fetchedFromCloud = nil
+            ledger.folders[idx].files[key]?.refusedContentHash = nil
+            ledger.folders[idx].files[key]?.refusedInvalid = nil
             if ledger.folders[idx].files[key]?.deliveredToJournal == false {
                 ledger.folders[idx].files[key]?.pendingRevisionSaveMs = nil
                 ledger.folders[idx].files[key]?.pendingRevisionHash = nil
@@ -1388,6 +1400,7 @@ actor FolderSourceEngine {
             }
             ledger.folders[idx].backfillDone = 0
             ledger.folders[idx].deliveredTotal = 0
+            ledger.folders[idx].cantRead = 0
             ledger.folders[idx].spanFromMs = nil
             ledger.folders[idx].inventory = nil
             ledger.folders[idx].cloudWaiting = nil
@@ -1409,6 +1422,7 @@ actor FolderSourceEngine {
                     ledger.folders[idx].files[key]?.pendingRevisionHash = nil
                 }
                 ledger.folders[idx].files[key]?.refusedContentHash = nil
+                ledger.folders[idx].files[key]?.refusedInvalid = nil
                 ledger.folders[idx].files[key]?.cloudEvaluatedUnwanted = nil
                 ledger.folders[idx].files[key]?.excludedSoftwarePackage = nil
             }
@@ -3381,6 +3395,14 @@ actor FolderSourceEngine {
                         ledger.folders[idx].files[file.relativePath]?.modifiedMs = 0
                     }
                 }
+                if let tracked = ledger.folders[idx].files[file.relativePath],
+                   tracked.sizeBytes != file.sizeBytes || tracked.modifiedMs != file.modifiedMs {
+                    if tracked.refusedContentHash != nil || tracked.refusedInvalid != nil {
+                        ledger.folders[idx].files[file.relativePath]?.refusedContentHash = nil
+                        ledger.folders[idx].files[file.relativePath]?.refusedInvalid = nil
+                        changed = true
+                    }
+                }
                 // A copy the app downloaded keeps its time, or it would be downloaded again.
                 if arrivedFromCloud.contains(file.relativePath),
                    var tracked = ledger.folders[idx].files[file.relativePath] {
@@ -3439,7 +3461,15 @@ actor FolderSourceEngine {
                 delivery = rawDelivery
                 if let newHash, tracked.refusedContentHash != newHash {
                     tracked.refusedContentHash = nil
+                } else if rawDelivery != .content {
+                    tracked.refusedContentHash = nil
                 }
+            }
+            let sameBytesNoOp = newHash != nil
+                && newHash == tracked.contentHash
+                && (tracked.deliveredToJournal || ledger.folders[idx].pending.contains { $0.relPath == file.relativePath })
+            if !isUntouched && !sameBytesNoOp {
+                tracked.refusedInvalid = nil
             }
             if delivery == .ignore {
                 if arrivedFromCloud.contains(file.relativePath) {
@@ -4370,10 +4400,16 @@ actor FolderSourceEngine {
 
         case .invalid:
             ledger.folders[idx].pending.removeAll { uploadedIDs.contains($0.id) }
+            let nonRemovedPaths = Set(matching.filter { $0.verb != .removed }.map(\.path))
             for relPath in uploadedPaths {
-                if var tracked = ledger.folders[idx].files[relPath], !tracked.deliveredToJournal {
-                    // Prevent permanently invalid items from re-downloading in a loop unless modified.
-                    tracked.cloudEvaluatedUnwanted = true
+                if var tracked = ledger.folders[idx].files[relPath] {
+                    if nonRemovedPaths.contains(relPath) {
+                        tracked.refusedInvalid = true
+                    }
+                    if !tracked.deliveredToJournal {
+                        // Prevent permanently invalid items from re-downloading in a loop unless modified.
+                        tracked.cloudEvaluatedUnwanted = true
+                    }
                     ledger.folders[idx].files[relPath] = tracked
                 }
             }
@@ -4463,6 +4499,11 @@ actor FolderSourceEngine {
                     ledger.folders[idx].files[ev.relPath]?.refusedContentHash = badHash
                 }
                 ledger.folders[idx].fallbackToDetails += 1
+            } else if ev.verb != .removed {
+                ledger.folders[idx].files[ev.relPath]?.refusedInvalid = nil
+                if ev.delivery == .content {
+                    ledger.folders[idx].files[ev.relPath]?.refusedContentHash = nil
+                }
             }
 
             delivered.append(ev)
@@ -4581,6 +4622,16 @@ actor FolderSourceEngine {
             let holdsCopies = eligiblePhotos > sealedPhotoWaiting && folderPhotosCapabilityListed != false
             let photosHeld = holdsPhotos(f) ? photosWaitingForAnswer[f.id] ?? 0 : 0
             let waiting = f.pending.count + photosHeld
+            let awaitingReturningSetup = f.mode == .settingUp && f.returning
+                && sealedPending == 0 && sealedPhotoWaiting == 0
+            let cloudWaitingToFetch = f.mode != .settingUp && f.mode != .off
+                && f.downloadsFromCloudOn && cloudWaiting > 0
+            let hasRefusedPhoto = activePhotos && eligiblePhotos < (pState?.pendingWanted.count ?? 0)
+            let hasRefusedItem = f.mode != .off && (
+                hasRefusedPhoto
+                    || f.cantRead > 0
+                    || f.files.values.contains { $0.refusedContentHash != nil || $0.refusedInvalid == true }
+            )
             return FolderSummary(
                 id: f.id,
                 name: f.name,
@@ -4600,7 +4651,13 @@ actor FolderSourceEngine {
                 backfillTotal: backfillRemaining > 0 ? f.backfillDone + backfillRemaining : nil,
                 waiting: waiting,
                 sealedWaiting: sealedPending + sealedPhotoWaiting,
-                holdsBack: f.mode != .off && (holdsCopies || photosHeld > 0 || (!folderDeliverable && waiting > 0)),
+                holdsBack: f.mode != .off && (
+                    holdsCopies
+                        || photosHeld > 0
+                        || (!folderDeliverable && waiting > 0)
+                        || awaitingReturningSetup
+                        || cloudWaitingToFetch
+                ),
                 deliveredTotal: f.deliveredTotal,
                 lastAddedAt: f.lastAddedMs.map { Date(timeIntervalSince1970: Double($0) / 1000.0) },
                 lastCheckedAt: f.lastCheckedMs.map { Date(timeIntervalSince1970: Double($0) / 1000.0) },
@@ -4620,7 +4677,8 @@ actor FolderSourceEngine {
                 olderPhotoHistoryScanned: pState?.olderPhotoHistoryScanned ?? false,
                 recognizedExport: pState?.lastStatus?.recognizedExport ?? pState?.recognizedExport,
                 photoStatus: pState?.statusSummary,
-                hasRefusedPhoto: activePhotos && eligiblePhotos < (pState?.pendingWanted.count ?? 0),
+                hasRefusedPhoto: hasRefusedPhoto,
+                hasRefusedItem: hasRefusedItem,
                 includeSoftwarePackages: f.includesSoftwarePackages,
                 excludedPackages: f.excludedPackagesList,
                 softwarePackagesRechecking: softwarePackagesRechecking.contains(f.id)

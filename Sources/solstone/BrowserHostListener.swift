@@ -1379,7 +1379,8 @@ public actor BrowserHostListener {
             listener: listenerState,
             shutdown: lifecycle.shutdown,
             quiescence: lifecycle.quiescence,
-            finalizedWaitingCount: currentSnapshot.finalizedWaitingCount
+            finalizedWaitingCount: currentSnapshot.finalizedWaitingCount,
+            hasRefusedPeriods: currentSnapshot.hasRefusedPeriods
         )
         currentSnapshot.lastPageMs = lastPageMs
         let value = currentSnapshot
@@ -1423,7 +1424,8 @@ public actor BrowserHostListener {
             failureCode: facts.failureCode, custodyFull: facts.custodyFull, custodyStale: facts.custodyStale,
             custodyPresent: facts.custodyPresent, profiles: profileGroups(), registration: registration,
             listener: currentSnapshot.listener, shutdown: lifecycle.shutdown, quiescence: lifecycle.quiescence,
-            finalizedWaitingCount: facts.finalizedWaitingCount
+            finalizedWaitingCount: facts.finalizedWaitingCount,
+            hasRefusedPeriods: facts.hasRefusedPeriods
         )
         currentSnapshot.lastPageMs = lastPageMs
         let value = currentSnapshot
