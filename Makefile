@@ -374,17 +374,39 @@ TERMINAL_CRATE_REV := c8496e21957745c9d0058cc7b9d4e547b3df495c
 TERMINAL_RUST_TOOLCHAIN := 1.97.1
 TERMINAL_HELPER_DIR := .build/terminal-helper
 
-.PHONY: terminal-helper
+.PHONY: terminal-helper verify-terminal-dsym
 terminal-helper:
 	@rustup target add --toolchain $(TERMINAL_RUST_TOOLCHAIN) aarch64-apple-darwin x86_64-apple-darwin
 	@for target in aarch64-apple-darwin x86_64-apple-darwin; do \
-		RUSTUP_TOOLCHAIN=$(TERMINAL_RUST_TOOLCHAIN) SOLSTONE_TERMINAL_SOURCE_COMMIT=$(TERMINAL_CRATE_REV) \
+		RUSTUP_TOOLCHAIN=$(TERMINAL_RUST_TOOLCHAIN) \
+		SOLSTONE_TERMINAL_SOURCE_COMMIT=$(TERMINAL_CRATE_REV) \
+		CARGO_PROFILE_RELEASE_DEBUG=2 \
+		CARGO_PROFILE_RELEASE_STRIP=none \
+		CARGO_PROFILE_RELEASE_SPLIT_DEBUGINFO=unpacked \
+		CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_DEBUG=0 \
+		CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_STRIP=false \
 			cargo install --locked --force --git https://github.com/solpbc/solstone-linux --rev $(TERMINAL_CRATE_REV) \
-			--bin solstone-terminal --target $$target --root $(TERMINAL_HELPER_DIR)/$$target solstone-terminal || exit 1; \
+			--bin solstone-terminal --target $$target \
+			--target-dir "$(CURDIR)/$(TERMINAL_HELPER_DIR)/target" \
+			--root "$(CURDIR)/$(TERMINAL_HELPER_DIR)/$$target" solstone-terminal || exit 1; \
 	done
-	@lipo -create -output $(TERMINAL_HELPER_DIR)/solstone-terminal \
-		$(TERMINAL_HELPER_DIR)/aarch64-apple-darwin/bin/solstone-terminal \
-		$(TERMINAL_HELPER_DIR)/x86_64-apple-darwin/bin/solstone-terminal
+	@lipo -create -output "$(TERMINAL_HELPER_DIR)/solstone-terminal" \
+		"$(TERMINAL_HELPER_DIR)/aarch64-apple-darwin/bin/solstone-terminal" \
+		"$(TERMINAL_HELPER_DIR)/x86_64-apple-darwin/bin/solstone-terminal"
+	@rm -rf "$(TERMINAL_HELPER_DIR)/solstone-terminal.dSYM"
+	@dsymutil "$(TERMINAL_HELPER_DIR)/solstone-terminal" -o "$(TERMINAL_HELPER_DIR)/solstone-terminal.dSYM"
+	@strip "$(TERMINAL_HELPER_DIR)/solstone-terminal"
+	@python3 scripts/verify_dsym.py --require-arch arm64 --require-arch x86_64 \
+		"$(TERMINAL_HELPER_DIR)/solstone-terminal" "$(TERMINAL_HELPER_DIR)/solstone-terminal.dSYM"
+
+verify-terminal-dsym:
+	@products="$(SWIFT_PRODUCTS_DIR)"; \
+		if [ -z "$$products" ]; then \
+			products=$$(swift build -c $(BUNDLE_SWIFT_CONFIGURATION) --arch arm64 --arch x86_64 $(SWIFT_BUILD_FLAGS) --show-bin-path) || exit 1; \
+		fi; \
+		test -n "$$products" && test -d "$$products" || { echo "error: Swift build products directory is missing" >&2; exit 1; }; \
+		python3 scripts/verify_dsym.py --require-arch arm64 --require-arch x86_64 \
+			solstone.app/Contents/MacOS/solstone-terminal "$$products/solstone-terminal.dSYM"
 
 # Compile the layered app icon. The result is built, not committed: actool's output is not
 # byte-stable. AppIcon.icns stays the fallback and the About window's artwork.
@@ -409,6 +431,8 @@ assemble-dist-bundle: terminal-helper app-icon
 	@cp "$(SWIFT_PRODUCTS_DIR)/solstone" solstone.app/Contents/MacOS/
 	@cp "$(SWIFT_PRODUCTS_DIR)/solstone-watchdog" solstone.app/Contents/MacOS/
 	@cp "$(TERMINAL_HELPER_DIR)/solstone-terminal" solstone.app/Contents/MacOS/
+	@rm -rf "$(SWIFT_PRODUCTS_DIR)/solstone-terminal.dSYM" && \
+		cp -R "$(TERMINAL_HELPER_DIR)/solstone-terminal.dSYM" "$(SWIFT_PRODUCTS_DIR)/solstone-terminal.dSYM"
 	@cp Sources/solstone/Info.plist solstone.app/Contents/
 	@# Embedded Developer ID provisioning profile authorizes the keychain-access-groups
 	@# entitlement (Data Protection keychain for the SPL pairing bundle). Must be in place
@@ -500,6 +524,7 @@ endif
 		[ -z "$$BAD" ] || { echo "error: solstone.app must not ship the journal runtime plane (found: $$BAD)"; exit 1; }
 	@$(MAKE) --no-print-directory check-app-notices
 	@scripts/strip-build-rpaths.sh check solstone.app
+	@$(MAKE) --no-print-directory verify-terminal-dsym SWIFT_PRODUCTS_DIR="$(SWIFT_PRODUCTS_DIR)"
 	@echo "✓ Signed: solstone.app (keychain-access-group + embedded profile verified)"
 
 # Debug-only app bundle for the live v3 fixture probe. It intentionally keeps
@@ -533,6 +558,8 @@ assemble-adhoc-bundle: terminal-helper app-icon
 	@cp "$(SWIFT_PRODUCTS_DIR)/solstone" solstone.app/Contents/MacOS/
 	@cp "$(SWIFT_PRODUCTS_DIR)/solstone-watchdog" solstone.app/Contents/MacOS/
 	@cp "$(TERMINAL_HELPER_DIR)/solstone-terminal" solstone.app/Contents/MacOS/
+	@rm -rf "$(SWIFT_PRODUCTS_DIR)/solstone-terminal.dSYM" && \
+		cp -R "$(TERMINAL_HELPER_DIR)/solstone-terminal.dSYM" "$(SWIFT_PRODUCTS_DIR)/solstone-terminal.dSYM"
 	@cp Sources/solstone/Info.plist solstone.app/Contents/
 	@cp Sources/solstone/Resources/AppIcon.icns solstone.app/Contents/Resources/
 	@cp "$(APP_ICON_BUILD)/Assets.car" solstone.app/Contents/Resources/
@@ -604,6 +631,7 @@ endif
 	@codesign --verify --strict --deep --verbose=2 solstone.app
 	@$(MAKE) --no-print-directory check-app-notices
 	@scripts/strip-build-rpaths.sh check solstone.app
+	@$(MAKE) --no-print-directory verify-terminal-dsym SWIFT_PRODUCTS_DIR="$(SWIFT_PRODUCTS_DIR)"
 	@echo "✓ Signed: solstone.app (local ad-hoc signing)"
 
 # Local ad-hoc debug bundle only; never shipped, never update-served, never production.
@@ -720,6 +748,7 @@ verify-notarization:
 		{ echo "terminal helper missing arm64 slice"; exit 1; }
 	@lipo -archs solstone.app/Contents/MacOS/solstone-terminal | grep -q 'x86_64' || \
 		{ echo "terminal helper missing x86_64 slice"; exit 1; }
+	@$(MAKE) --no-print-directory verify-terminal-dsym
 	@BAD="$$(find solstone.app -path '*uv*' -o -path '*/python' -o -path '*python3.13*' -o -path '*wheelhouse*' 2>/dev/null | head -1)"; \
 		[ -z "$$BAD" ] || { echo "error: solstone.app must not ship the journal runtime plane (found: $$BAD)"; exit 1; }
 	@echo "✓ $(DMG_NAME) notarized + stapled"

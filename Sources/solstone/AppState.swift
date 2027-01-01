@@ -3236,7 +3236,7 @@ public final class AppState {
             return
         }
         if await confirmKeyedPairing(questionKey: key, mark: mark) {
-            Logger.journalMark.info("journal-mark approved: this account's own journal named itself over its socket")
+            Logger.journalMark.notice("journal-mark approved: this account's own journal named itself over its socket")
         }
     }
 
