@@ -759,7 +759,7 @@ actor MacPhotosOutbox: PhotosOutbox {
     private let pairedJournal: @Sendable () async -> String?
     private let now: @Sendable () -> Date
     private let onOutcome: @MainActor @Sendable (String, PhotosOutboxDeliveryOutcome) -> Void
-    private let onAttention: @MainActor @Sendable () -> Void
+    private let onAttention: @MainActor @Sendable (String) -> Void
     private var onWaitingChanged: (@MainActor @Sendable (Int) -> Void)?
 
     private var entries: [UUID: QueuedEntry] = [:]
@@ -786,7 +786,7 @@ actor MacPhotosOutbox: PhotosOutbox {
         pairedJournal: @escaping @Sendable () async -> String?,
         now: @escaping @Sendable () -> Date = Date.init,
         onOutcome: @escaping @MainActor @Sendable (String, PhotosOutboxDeliveryOutcome) -> Void,
-        onAttention: @escaping @MainActor @Sendable () -> Void,
+        onAttention: @escaping @MainActor @Sendable (String) -> Void,
         onWaitingChanged: (@MainActor @Sendable (Int) -> Void)? = nil
     ) {
         self.directory = directory
@@ -925,6 +925,10 @@ actor MacPhotosOutbox: PhotosOutbox {
 
     func depth() async -> Int {
         entries.values.filter { !$0.refusalPaced }.count
+    }
+
+    func refusedItemIDs() async -> Set<UUID> {
+        Set(entries.values.filter(\.refusalPaced).map(\.itemID))
     }
 
     func holds(assetID: String) async -> Bool {
@@ -1120,7 +1124,7 @@ actor MacPhotosOutbox: PhotosOutbox {
                 }
             } else {
                 paceRefusal(entry.itemID, now: doneAt)
-                await onAttention()
+                await onAttention(entry.assetID)
             }
         }
     }
@@ -1358,8 +1362,8 @@ final class MacPhotosLibrarySource {
             onOutcome: { assetID, outcome in
                 engineBox.engine?.noteOutboxDelivered(assetID: assetID, outcome: outcome)
             },
-            onAttention: {
-                engineBox.engine?.noteOutboxAttention()
+            onAttention: { assetID in
+                engineBox.engine?.noteOutboxAttention(assetID: assetID)
             }
         )
 
@@ -2020,7 +2024,8 @@ final class MacPhotosLibrarySource {
             lastPromptResult: engine.lastPromptResult,
             ownerPaused: ownerPaused(),
             switchingLibraryGuard: media.isSwitchGuardActive,
-            outboxWaitingCount: outboxWaitingCount
+            outboxWaitingCount: outboxWaitingCount,
+            libraryHoldsMore: engine.holdsUncounted
         )
         if next != snapshot {
             snapshot = next

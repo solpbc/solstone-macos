@@ -71,6 +71,7 @@ struct MacPhotosSnapshot: Equatable, Sendable {
         ownerPaused: Bool,
         switchingLibraryGuard: Bool = false,
         outboxWaitingCount: Int = 0,
+        libraryHoldsMore: Bool = false,
         vocabulary: any PhotosLibraryVocabulary = MacPhotosCopy.shared,
         locale: Locale = .current,
         now: Date = Date(),
@@ -81,7 +82,7 @@ struct MacPhotosSnapshot: Equatable, Sendable {
         let turnedOffInJournal = journal?.state == "off" || document.pendingJournalTurnOff
         let journalTooOld = paired && capability == .notListed
         let busy = isScanning || isSyncingCopies
-        let kept = document.enabled && !turnedOffInJournal ? outboxWaitingCount : 0
+        let kept = document.enabled && !turnedOffInJournal && (outboxWaitingCount > 0 || libraryHoldsMore)
 
         // Base resolution delegates to the shared cross-platform resolver.
         let base = PhotosLibraryViewState.resolve(
@@ -313,10 +314,10 @@ struct MacPhotosSnapshot: Equatable, Sendable {
     private static func applyWholeComputerPause(
         _ snapshot: MacPhotosSnapshot,
         ownerPaused: Bool,
-        kept: Int
+        kept: Bool
     ) -> MacPhotosSnapshot {
         var copy = snapshot
-        copy.holdsUncounted = kept > 0 && snapshot.photosWaiting == 0
+        copy.holdsUncounted = kept && snapshot.photosWaiting == 0
         guard ownerPaused, snapshot.state == .on || snapshot.state == .settingUp else {
             return copy
         }

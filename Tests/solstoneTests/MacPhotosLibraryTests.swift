@@ -1012,7 +1012,7 @@ struct MacPhotosLibraryTests {
                 capabilityCheck: { nil },
                 pairedJournal: { Self.journalA },
                 onOutcome: { _, _ in },
-                onAttention: {}
+                onAttention: { _ in }
             )
         }
         let first = makeOutbox()
@@ -1933,7 +1933,7 @@ struct MacPhotosLibraryTests {
                 onOutcome: { assetID, _ in
                     outcomes.withLock { $0.append(assetID) }
                 },
-                onAttention: {
+                onAttention: { _ in
                     attentionCount.withLock { $0 += 1 }
                 }
             )
@@ -2015,7 +2015,7 @@ struct MacPhotosLibraryTests {
                 capabilityCheck: { nil },
                 pairedJournal: { Self.journalA },
                 onOutcome: { _, _ in },
-                onAttention: {}
+                onAttention: { _ in }
             )
             #expect(await outbox.awaitSpoolLoaded())
             try await outbox.stage(PhotosOutboxCopy(
@@ -2692,7 +2692,7 @@ struct MacPhotosLibraryTests {
                 },
                 now: now,
                 onOutcome: { _, _ in },
-                onAttention: {}
+                onAttention: { _ in }
             )
             engine = PhotosLibraryEngine(
                 media: adapter,
@@ -2759,7 +2759,7 @@ struct MacPhotosLibraryTests {
             capabilityCheck: { [PhotosLibraryWire.macCapability, PhotosOutboxWire.capability] },
             pairedJournal: journal,
             onOutcome: { _, _ in },
-            onAttention: {}
+            onAttention: { _ in }
         )
     }
 

@@ -741,8 +741,12 @@ struct FolderLiveTransport: FolderSourceTransport {
             return .retryable(statusCode: nil, retryAfterMs: nil)
         }
 
-        if let ack = try? FolderPhotoIngestAckParser.parsePixelReceiptAck(from: reply.data) {
-            return .ack(ack)
+        do {
+            if let ack = try FolderPhotoHTTPClassifier.pixelAck(statusCode: reply.statusCode, body: reply.data) {
+                return .ack(ack)
+            }
+        } catch {
+            return .retryable(statusCode: reply.statusCode, retryAfterMs: nil)
         }
         struct EmptyAck: Decodable, Sendable {}
         switch FolderPhotoHTTPClassifier.classify(

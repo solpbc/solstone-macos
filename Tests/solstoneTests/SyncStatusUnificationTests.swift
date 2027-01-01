@@ -716,6 +716,17 @@ struct SyncStatusUnificationTests {
         #expect(active.photosWaiting == 5)
         #expect(!active.holdsUncounted)
 
+        var paused = enabledDoc
+        paused.paused = true
+        let unstaged = MacPhotosSnapshot.resolve(
+            paired: true, access: .full, capability: .listed, availability: .available,
+            document: paused, isScanning: false, isSyncingCopies: false, scanChecked: 0,
+            scanTotal: 0, journal: nil, lastPromptResult: nil, ownerPaused: false,
+            outboxWaitingCount: 0, libraryHoldsMore: true
+        )
+        #expect(unstaged.photosWaiting == 0)
+        #expect(unstaged.holdsUncounted)
+
         // Global owner pause still preserves sealed queued waiting items.
         let globalPaused = MacPhotosSnapshot.resolve(
             paired: true,
@@ -1614,7 +1625,7 @@ struct SyncStatusUnificationTests {
             capabilityCheck: { nil },
             pairedJournal: { "journal-a" },
             onOutcome: { _, _ in },
-            onAttention: {}
+            onAttention: { _ in }
         )
         let seen = OSAllocatedUnfairLock(initialState: [Int]())
         // Register before load: must not emit spurious 0 while !loaded.

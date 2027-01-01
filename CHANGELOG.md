@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- status could say "all caught up" while photos from your library were still waiting on this device. it now says "connected" while they wait, even if you pause photos.
+- a folder photo your journal couldn't take could still count as waiting. the app now sets that copy aside.
 - the glow guide said your microphone was on even when microphone access was off. now it says a glow opens in typing mode, and VoiceOver no longer reads "microphone on" when access is off.
 
 ## [2.0.115] - 2027-01-01

@@ -4575,7 +4575,7 @@ actor FolderSourceEngine {
                 ? f.pending.count(where: { $0.windowEndMs <= nowMs })
                 : 0
             let sealedPhotoWaiting = (folderDeliverable && f.mode == .on && folderPhotosCapabilityListed == true)
-                ? (pState?.pendingWanted.count ?? 0)
+                ? (pState?.eligibleWantedCount ?? 0)
                 : 0
             let photosHeld = holdsPhotos(f) ? photosWaitingForAnswer[f.id] ?? 0 : 0
             let waiting = f.pending.count + photosHeld
@@ -4617,7 +4617,7 @@ actor FolderSourceEngine {
                 hasHeldOutPhotoHistory: pState?.hasHeldOutPhotoHistory == true || f.photoInventoryOwed == true,
                 olderPhotoHistoryScanned: pState?.olderPhotoHistoryScanned ?? false,
                 recognizedExport: pState?.lastStatus?.recognizedExport ?? pState?.recognizedExport,
-                photoStatus: pState?.lastStatus.map(FolderPhotoStatusSummary.init(status:)),
+                photoStatus: pState?.statusSummary,
                 includeSoftwarePackages: f.includesSoftwarePackages,
                 excludedPackages: f.excludedPackagesList,
                 softwarePackagesRechecking: softwarePackagesRechecking.contains(f.id)
