@@ -2147,3 +2147,5 @@ macos.version.unknown = 알 수 없음
 macos.screenshot.tileprogress = { $count ->
    *[other] { $total }장 중 { $done }장 처리 완료
 }
+
+macos.glow.guide.desktop.body.micdenied = 마이크 접근이 꺼져 있어 glow가 입력 모드로 열립니다. 입력하는 내용은 곧바로 내 저널에 들어갑니다.
