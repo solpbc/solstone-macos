@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import AVFoundation
 import Foundation
 import Testing
 @testable import solstone
@@ -246,7 +247,8 @@ struct GlowGuideTests {
 
     @Test func copyKeyWiringMatchesGeneratedCatalogAndResolves() {
         #expect(GlowGuideCopy.title == MacStrings.macos_glow_guide_desktop_title())
-        #expect(GlowGuideCopy.body == MacStrings.macos_glow_guide_desktop_body())
+        #expect(GlowGuideCopy.body(microphoneDenied: false) == MacStrings.macos_glow_guide_desktop_body())
+        #expect(GlowGuideCopy.body(microphoneDenied: true) == MacStrings.macos_glow_guide_desktop_body_micdenied())
         #expect(GlowGuideCopy.cta == MacStrings.macos_glow_guide_desktop_cta())
         #expect(GlowGuideCopy.pauseAccessibility == MacStrings.macos_glow_guide_motion_pause_a11y())
         #expect(GlowGuideCopy.playAccessibility == MacStrings.macos_glow_guide_motion_play_a11y())
@@ -258,7 +260,8 @@ struct GlowGuideTests {
 
         let chrome = [
             GlowGuideCopy.title,
-            GlowGuideCopy.body,
+            GlowGuideCopy.body(microphoneDenied: false),
+            GlowGuideCopy.body(microphoneDenied: true),
             GlowGuideCopy.cta,
             GlowGuideCopy.pauseAccessibility,
             GlowGuideCopy.playAccessibility,
@@ -290,10 +293,14 @@ struct GlowGuideTests {
         #expect(Set(titles).count == 4)
         #expect(Set(captions).count == 4)
 
-        #expect(GlowGuideScene.open.micAccessibilityValue == nil)
-        #expect(GlowGuideScene.finish.micAccessibilityValue == nil)
-        let muted = GlowGuideScene.typeInstead.micAccessibilityValue
-        let on = GlowGuideScene.returnToVoice.micAccessibilityValue
+        for denied in [false, true] {
+            #expect(GlowGuideScene.open.micAccessibilityValue(microphoneDenied: denied) == nil)
+            #expect(GlowGuideScene.finish.micAccessibilityValue(microphoneDenied: denied) == nil)
+        }
+        #expect(GlowGuideScene.returnToVoice.micAccessibilityValue(microphoneDenied: true) == nil)
+        #expect(GlowGuideScene.typeInstead.micAccessibilityValue(microphoneDenied: true) == MacStrings.macos_glow_guide_mic_muted_a11y())
+        let muted = GlowGuideScene.typeInstead.micAccessibilityValue(microphoneDenied: false)
+        let on = GlowGuideScene.returnToVoice.micAccessibilityValue(microphoneDenied: false)
         #expect(muted == MacStrings.macos_glow_guide_mic_muted_a11y())
         #expect(on == MacStrings.macos_glow_guide_mic_on_a11y())
         if let muted, let on {
@@ -301,5 +308,12 @@ struct GlowGuideTests {
             expectResolved(on)
             #expect(muted != on)
         }
+    }
+
+    @Test func microphoneCountsAsOffOnlyOnceRefused() {
+        #expect(GlowMicrophoneAccess.isOff(.denied))
+        #expect(GlowMicrophoneAccess.isOff(.restricted))
+        #expect(!GlowMicrophoneAccess.isOff(.notDetermined))
+        #expect(!GlowMicrophoneAccess.isOff(.authorized))
     }
 }

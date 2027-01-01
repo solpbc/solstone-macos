@@ -22284,6 +22284,18 @@
       "selector": null
     },
     {
+      "id": "macos.glow.guide.desktop.body.micdenied",
+      "resource": "m6d61636f732e676c6f772e67756964652e6465736b746f702e626f64792e6d696364656e696564",
+      "namespace": "macos.glow.guide.desktop.body",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.glow.guide.desktop.cta",
       "resource": "m6d61636f732e676c6f772e67756964652e6465736b746f702e637461",
       "namespace": "macos.glow",

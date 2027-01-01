@@ -3956,6 +3956,8 @@ macos.glow.guide.desktop.title = how glow works
 
 macos.glow.guide.desktop.body = in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice.
 
+macos.glow.guide.desktop.body.micdenied = microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal.
+
 macos.glow.guide.desktop.cta = got it
 
 macos.glow.guide.motion.pause.a11y = pause animations

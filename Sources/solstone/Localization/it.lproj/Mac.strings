@@ -2320,6 +2320,8 @@
 	<string>pensiero scritto</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479</key>
 	<string>in modalità voce, il microfono è attivo e ciò che condividi va direttamente nel tuo diario. i glow insegnano anche al tuo diario la tua voce.</string>
+	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f64792e6d696364656e696564</key>
+	<string>microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal.</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e637461</key>
 	<string>ho capito</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>

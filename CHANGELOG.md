@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - status and the menu bar could say "all caught up" while files, notes, photos or screenshots were still waiting on your mac for something like a journal update. now they say you're connected. open the source, or the folder, to see what it's waiting for.
 - if you started without a journal and created one later, you could be left on a settings page with setup unfinished. now the solstone app takes you through the last steps.
+- the glow guide said your microphone was on even when microphone access was off. now it says a glow opens in typing mode, and VoiceOver no longer reads "microphone on" when access is off.
 
 ## [2.0.114] - 2026-12-31
 

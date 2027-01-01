@@ -2320,6 +2320,8 @@
 	<string>typed thought</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479</key>
 	<string>in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice.</string>
+	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f64792e6d696364656e696564</key>
+	<string>microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal.</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e637461</key>
 	<string>got it</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>

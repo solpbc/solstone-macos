@@ -168850,6 +168850,106 @@
         }
       }
     },
+    "m6d61636f732e676c6f772e67756964652e6465736b746f702e626f64792e6d696364656e696564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal."
+          }
+        }
+      }
+    },
     "m6d61636f732e676c6f772e67756964652e6465736b746f702e637461": {
       "localizations": {
         "de": {

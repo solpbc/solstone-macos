@@ -2320,6 +2320,8 @@
 	<string>입력한 생각</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479</key>
 	<string>음성 모드에서는 마이크가 켜져 있으며, 공유하는 내용은 곧바로 내 저널에 들어갑니다. glow는 내 저널에 내 목소리를 알려 주기도 합니다.</string>
+	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f64792e6d696364656e696564</key>
+	<string>microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal.</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e637461</key>
 	<string>확인</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>

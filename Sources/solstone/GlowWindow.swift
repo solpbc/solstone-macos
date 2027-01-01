@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import AppKit
+import AVFoundation
 import SwiftUI
 enum GlowPalette {
     static func nsColor(_ rgb: Int) -> NSColor {
@@ -280,7 +281,8 @@ final class GlowWindow: NSWindow {
 
     func guide(_ proceed: @escaping () -> Bool) {
         guard let contentView else { return }
-        let view = NSHostingView(rootView: GlowGuide(context: .firstUse) { [weak self] in
+        let microphoneDenied = GlowMicrophoneAccess.isOff(AVCaptureDevice.authorizationStatus(for: .audio))
+        let view = NSHostingView(rootView: GlowGuide(context: .firstUse, microphoneDenied: microphoneDenied) { [weak self] in
             guard proceed() else { return false }
             self?.card?.removeFromSuperview()
             self?.card = nil

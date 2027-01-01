@@ -2320,6 +2320,8 @@
 	<string>టైప్ చేసిన ఆలోచన</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479</key>
 	<string>వాయిస్ మోడ్‌లో మీ మైక్రోఫోన్ ఆన్‌లో ఉంటుంది, మీరు పంచుకునేది నేరుగా మీ జర్నల్‌కు వెళ్తుంది. గ్లోలు మీ జర్నల్‌కు మీ సొంత గొంతును కూడా నేర్పుతాయి.</string>
+	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f64792e6d696364656e696564</key>
+	<string>microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal.</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e637461</key>
 	<string>అర్థమైంది</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>

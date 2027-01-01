@@ -1,0 +1,16 @@
+{
+  "description": "Glow guide lead paragraph when microphone access is off.",
+  "context": "the solstone app on macOS, in glow. glow.guide.desktop.body.micdenied",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 133,
+  "source_revision": "0cc16d417e3e3443c1083314047b37e716e74361c24f8cb599173a347e76993e",
+  "risk": "routine",
+  "auto_merge": true
+}

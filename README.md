@@ -44,7 +44,7 @@ These Make targets build a local test app. They do not build or bundle the journ
 
 ## Permissions
 
-mac presents permission prompts for what you choose to share. The relevant settings include Screen & System Audio Recording and Microphone.
+mac presents permission prompts for what you choose to share. The relevant settings include Microphone, System Audio Recording Only and Screen & System Audio Recording.
 
 The app can also take in your tmux sessions, if you turn on terminal in Settings > Sources, and all of it goes into your journal. It needs tmux on this Mac and works in any terminal session, including when you SSH into this Mac.
 

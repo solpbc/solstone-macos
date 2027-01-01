@@ -6451,6 +6451,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_glow_guide_desktop_body_micdenied() -> String {
+        render("m6d61636f732e676c6f772e67756964652e6465736b746f702e626f64792e6d696364656e696564", [])
+    }
+
+    @usableFromInline
     static func macos_glow_guide_desktop_cta() -> String {
         render("m6d61636f732e676c6f772e67756964652e6465736b746f702e637461", [])
     }

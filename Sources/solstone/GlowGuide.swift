@@ -61,18 +61,23 @@ enum GlowGuideScene: Int, CaseIterable, Identifiable, Sendable {
     }
 
     // Static target mic state matching the resting diagram; avoids per-frame accessibility churn.
-    var micAccessibilityValue: String? {
+    // With microphone access off, nothing says the microphone is on.
+    func micAccessibilityValue(microphoneDenied: Bool) -> String? {
         switch self {
         case .open, .finish: nil
         case .typeInstead: MacStrings.macos_glow_guide_mic_muted_a11y()
-        case .returnToVoice: MacStrings.macos_glow_guide_mic_on_a11y()
+        case .returnToVoice: microphoneDenied ? nil : MacStrings.macos_glow_guide_mic_on_a11y()
         }
     }
 }
 
 enum GlowGuideCopy {
     static var title: String { MacStrings.macos_glow_guide_desktop_title() }
-    static var body: String { MacStrings.macos_glow_guide_desktop_body() }
+    static func body(microphoneDenied: Bool) -> String {
+        microphoneDenied
+            ? MacStrings.macos_glow_guide_desktop_body_micdenied()
+            : MacStrings.macos_glow_guide_desktop_body()
+    }
     static var cta: String { MacStrings.macos_glow_guide_desktop_cta() }
     static var pauseAccessibility: String { MacStrings.macos_glow_guide_motion_pause_a11y() }
     static var playAccessibility: String { MacStrings.macos_glow_guide_motion_play_a11y() }
@@ -1175,10 +1180,12 @@ struct GlowGuide: View {
     @State private var failed = false
     @FocusState private var focused: FocusField?
 
+    let microphoneDenied: Bool
     let proceed: () -> Bool
 
-    init(context: GlowGuideContext, proceed: @escaping () -> Bool) {
+    init(context: GlowGuideContext, microphoneDenied: Bool, proceed: @escaping () -> Bool) {
         self._playback = State(initialValue: GlowGuidePlayback(context: context))
+        self.microphoneDenied = microphoneDenied
         self.proceed = proceed
     }
 
@@ -1301,7 +1308,7 @@ struct GlowGuide: View {
 
     private var bodyContent: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(GlowGuideCopy.body)
+            Text(GlowGuideCopy.body(microphoneDenied: microphoneDenied))
                 .font(.system(size: 13.5))
                 .lineSpacing(3)
                 .foregroundStyle(theme.soft)
@@ -1387,7 +1394,7 @@ struct GlowGuide: View {
                 }
             }
             .accessibilityAddTraits(isActive ? .isSelected : [])
-            .accessibilityValue(scene.micAccessibilityValue ?? "")
+            .accessibilityValue(scene.micAccessibilityValue(microphoneDenied: microphoneDenied) ?? "")
         }
     }
 

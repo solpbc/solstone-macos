@@ -2320,6 +2320,8 @@
 	<string>键入的想法</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479</key>
 	<string>语音模式下麦克风会开启，你分享的内容会直接进入你的 journal。glow 也会教你的 journal 识别你自己的声音。</string>
+	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f64792e6d696364656e696564</key>
+	<string>microphone access is off, so a glow opens in typing mode. what you type goes straight to your journal.</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e637461</key>
 	<string>知道了</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>

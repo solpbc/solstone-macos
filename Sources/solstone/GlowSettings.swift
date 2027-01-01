@@ -6,6 +6,13 @@ import SetupChrome
 import SolstoneCore
 import SwiftUI
 
+/// Off only once the owner or a policy has refused it, never before macOS has asked.
+enum GlowMicrophoneAccess {
+    static func isOff(_ status: AVAuthorizationStatus) -> Bool {
+        status == .denied || status == .restricted
+    }
+}
+
 struct GlowSettings: View {
     @Environment(\.colorScheme) private var scheme
     @State private var replay = false
@@ -13,7 +20,7 @@ struct GlowSettings: View {
     @Bindable var controller: GlowController
     let permissions: () -> Void
     var queryDevices: () -> [AudioInputDevice]? = { MicrophoneMonitor.queryInputDevices() }
-    var isMicrophoneDenied: () -> Bool = { [.denied, .restricted].contains(AVCaptureDevice.authorizationStatus(for: .audio)) }
+    var isMicrophoneDenied: () -> Bool = { GlowMicrophoneAccess.isOff(AVCaptureDevice.authorizationStatus(for: .audio)) }
     @State private var mics = [AudioInputDevice]()
     @State private var denied = false
 
@@ -66,7 +73,7 @@ struct GlowSettings: View {
             }
             Button(MacStrings.macos_glow_settings_guide_button()) { replay = true }
                 .sheet(isPresented: $replay) {
-                    GlowGuide(context: .replay) { replay = false; return true }
+                    GlowGuide(context: .replay, microphoneDenied: denied) { replay = false; return true }
                         .onExitCommand { replay = false }
                         .allowsAppQuitWhilePresented()
                         .presentationBackground(.clear)
