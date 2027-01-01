@@ -18601,7 +18601,7 @@
       "resource": "m6d61636f732e6465736b746f70736f757263652e6c6566746f75746170706c696573746f636f6d7075746572736f756e64",
       "namespace": "macos.desktopsource",
       "owner": "macos",
-      "tombstone": false,
+      "tombstone": true,
       "replacement": null,
       "format_intent": "text",
       "arguments": [],

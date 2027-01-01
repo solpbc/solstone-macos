@@ -4142,8 +4142,6 @@ macos.desktopshellmodel.withactivity = mit Bildschirmaktivität
 
 macos.desktopsource.computersoundtakesin = nimmt den Ton entgegen, den dein Mac abspielt, einschließlich Anrufen und Medien, und all das geht in dein Journal.
 
-macos.desktopsource.leftoutappliestocomputersound = Apps, die du unter Bildschirm auslässt, werden auch beim Computerton ausgelassen.
-
 macos.local.createmenu = dein Journal erstellen…
 
 macos.local.home = gib deinen Erinnerungen ein Zuhause

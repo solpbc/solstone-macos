@@ -3965,8 +3965,6 @@ macos.desktopshellmodel.withactivity = 含屏幕活动
 
 macos.desktopsource.computersoundtakesin = 收下你的 mac 播放的声音，包括通话和媒体，全部进入你的 journal。
 
-macos.desktopsource.leftoutappliestocomputersound = 在“屏幕”下排除的应用，也会排除在电脑声音之外。
-
 macos.local.createmenu = 创建你的 journal…
 
 macos.local.home = 为你的记忆安个家

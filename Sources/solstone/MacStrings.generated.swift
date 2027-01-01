@@ -5516,11 +5516,6 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_desktopsource_leftoutappliestocomputersound() -> String {
-        render("m6d61636f732e6465736b746f70736f757263652e6c6566746f75746170706c696573746f636f6d7075746572736f756e64", [])
-    }
-
-    @usableFromInline
     static func macos_desktopsource_microphones() -> String {
         render("m6d61636f732e6465736b746f70736f757263652e6d6963726f70686f6e6573", [])
     }

@@ -2139,8 +2139,6 @@ macos.screenshot.tileprogress = { $count ->
 
 macos.desktopsource.computersoundtakesin = aplikasi menerima suara yang diputar mac Anda, termasuk panggilan dan media, dan semuanya masuk ke jurnal Anda.
 
-macos.desktopsource.leftoutappliestocomputersound = aplikasi yang Anda kecualikan di bagian layar juga tidak disertakan dalam suara komputer.
-
 macos.uicopy.microphoneandcomputersound = mikrofon dan suara komputer
 
 macos.uicopy.screenandcomputersound = layar dan suara komputer

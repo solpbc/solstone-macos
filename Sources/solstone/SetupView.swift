@@ -563,6 +563,60 @@ struct SetupView: View {
         }
     }
 
+    private var showsConnectionPairingBlock: Bool {
+        SetupPairingLinkOffer.isVisible(
+            phase: .connection,
+            isPeerSupportingSetup: model.isPeerSupportingSetup,
+            hasPendingPairing: hasPendingPairing,
+            setupWindowPairingSucceeded: setupWindowPairingSucceeded
+        )
+    }
+
+    @ViewBuilder
+    internal var connectionMarkSlot: some View {
+        let showPairingBlock = showsConnectionPairingBlock
+        if showKeyedComparisonAction {
+            heldComparison
+        } else if pairingEnded {
+            if !showPairingBlock { pairingLinkBlock }
+        } else if model.isPeerSupportingSetup {
+            switch model.connectionStepState {
+            case .connecting, .idle:
+                HStack(spacing: 8) {
+                    ProgressView()
+                        .controlSize(.small)
+                    Text(UICopy.SETUP_CONNECTING_TO_YOUR_JOURNAL)
+                        .font(.caption)
+                        .foregroundStyle(SetupChromeColor.softInk(for: colorScheme))
+                }
+            case .failed(let msg):
+                SetupMarkSlot.afterFailedConnection(message: msg, isConfirmed: appState.isJournalMarkConfirmed)
+                SetupErrorText(msg)
+                Button(UICopy.SETUP_TRY_AGAIN) {
+                    model.retryConnection()
+                }
+                .buttonStyle(SetupPrimaryButtonStyle())
+                .accessibilityIdentifier(AXID.Settings.Setup.Connection.retry)
+                if !showPairingBlock && !appState.cachedHasDurablePairing {
+                    pairingLinkBlock
+                }
+            case .connected(let mark):
+                JournalMarkView(mark: mark, isConfirmed: appState.isJournalMarkCompared)
+            }
+        } else {
+            if let mark = appState.confirmedMark {
+                JournalMarkView(mark: mark, isConfirmed: appState.isJournalMarkCompared)
+            } else {
+                SetupMarkSlot.withoutMark(isConfirmed: appState.isJournalMarkConfirmed)
+                Button(UICopy.SETUP_TRY_AGAIN) {
+                    pairOnThisMac()
+                }
+                .buttonStyle(SetupPrimaryButtonStyle())
+                .accessibilityIdentifier(AXID.Settings.Setup.Connection.retry)
+            }
+        }
+    }
+
     private var connectionStepView: some View {
         let tunnelConnected: Bool = {
             if case .connected = appState.pairingCoordinator.tunnelState { return true }
@@ -574,12 +628,7 @@ struct SetupView: View {
             tunnelConnected: tunnelConnected && appState.isJournalMarkConfirmed,
             ownerMarkWords: appState.confirmedMark?.words
         )
-        let showPairingBlock = SetupPairingLinkOffer.isVisible(
-            phase: .connection,
-            isPeerSupportingSetup: model.isPeerSupportingSetup,
-            hasPendingPairing: hasPendingPairing,
-            setupWindowPairingSucceeded: setupWindowPairingSucceeded
-        )
+        let showPairingBlock = showsConnectionPairingBlock
         let explanations: [String] = {
             if heading.headline != UICopy.SETUP_CONNECT_TO_YOUR_JOURNAL {
                 return [UICopy.SETUP_CONNECTED_EXPLANATION]
@@ -593,46 +642,7 @@ struct SetupView: View {
         ) {
             SetupCard {
                 VStack(alignment: .leading, spacing: 14) {
-                    if showKeyedComparisonAction {
-                        heldComparison
-                    } else if pairingEnded {
-                        if !showPairingBlock { pairingLinkBlock }
-                    } else if model.isPeerSupportingSetup {
-                        switch model.connectionStepState {
-                        case .connecting, .idle:
-                            HStack(spacing: 8) {
-                                ProgressView()
-                                    .controlSize(.small)
-                                Text(UICopy.SETUP_CONNECTING_TO_YOUR_JOURNAL)
-                                    .font(.caption)
-                                    .foregroundStyle(SetupChromeColor.softInk(for: colorScheme))
-                            }
-                        case .failed(let msg):
-                            SetupMarkSlot.afterFailedConnection(message: msg, isConfirmed: appState.isJournalMarkConfirmed)
-                            SetupErrorText(msg)
-                            Button(UICopy.SETUP_TRY_AGAIN) {
-                                model.retryConnection()
-                            }
-                            .buttonStyle(SetupPrimaryButtonStyle())
-                            .accessibilityIdentifier(AXID.Settings.Setup.Connection.retry)
-                            if !showPairingBlock && !appState.cachedHasDurablePairing {
-                                pairingLinkBlock
-                            }
-                        case .connected(let mark):
-                            JournalMarkView(mark: mark, isConfirmed: true)
-                        }
-                    } else {
-                        if let mark = appState.confirmedMark {
-                            JournalMarkView(mark: mark, isConfirmed: appState.isJournalMarkCompared)
-                        } else {
-                            SetupMarkSlot.withoutMark(isConfirmed: appState.isJournalMarkConfirmed)
-                            Button(UICopy.SETUP_TRY_AGAIN) {
-                                pairOnThisMac()
-                            }
-                            .buttonStyle(SetupPrimaryButtonStyle())
-                            .accessibilityIdentifier(AXID.Settings.Setup.Connection.retry)
-                        }
-                    }
+                    connectionMarkSlot
 
                     Divider()
 

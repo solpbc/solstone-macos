@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import AppKit
 import Foundation
+import SwiftUI
 import Testing
 @testable import JournalMarkKit
 
@@ -87,7 +89,54 @@ struct JournalMarkAccessibilityTests {
         #expect(JournalMarkUnavailable.accessibleName == "your journal's mark, unavailable right now")
     }
 
-    private static func mark(color1: String?, color2: String?) -> JournalMark {
+    @Test func spokenLabelAppliesOnlyToConfirmedTwoWordMarks() {
+        #expect(JournalMarkAccessibility.spokenLabel(mark: .uiTestSample, isConfirmed: true) == UICopy.JOURNAL_MARK_CONFIRMED_LINE)
+        #expect(JournalMarkAccessibility.spokenLabel(mark: .uiTestSample, isConfirmed: false) == nil)
+        #expect(JournalMarkAccessibility.spokenLabel(mark: nil, isConfirmed: false) == nil)
+        #expect(JournalMarkAccessibility.spokenLabel(mark: nil, isConfirmed: true) == nil)
+        let shortMark = Self.mark(color1: "amber", color2: "lime", words: ["afoot"])
+        #expect(JournalMarkAccessibility.spokenLabel(mark: shortMark, isConfirmed: true) == nil)
+        let emptyMark = Self.mark(color1: "amber", color2: "lime", words: [])
+        #expect(JournalMarkAccessibility.spokenLabel(mark: emptyMark, isConfirmed: true) == nil)
+    }
+
+    @MainActor
+    @Test func journalMarkViewWiresSpokenValueAndConfirmedLabel() throws {
+        _ = NSApplication.shared
+
+        // Visual height check: confirmed real marks show the confirmation line; generic marks never do,
+        // even when a caller passes `isConfirmed: true`.
+        func cardHeight(_ view: JournalMarkView) -> CGFloat {
+            NSHostingView(rootView: view.frame(width: 260)).fittingSize.height
+        }
+        let confirmedHeight = cardHeight(JournalMarkView(mark: .uiTestSample, isConfirmed: true))
+        let unconfirmedHeight = cardHeight(JournalMarkView(mark: .uiTestSample, isConfirmed: false))
+        let genericConfirmedHeight = cardHeight(JournalMarkView(mark: nil, isConfirmed: true))
+        let genericUnconfirmedHeight = cardHeight(JournalMarkView(mark: nil, isConfirmed: false))
+        #expect(confirmedHeight > unconfirmedHeight)
+        #expect(genericConfirmedHeight == genericUnconfirmedHeight)
+
+        // Headless swiftpm-testing-helper does not materialize SwiftUI AX children via NSHostingView,
+        // so guard the accessibility modifier order on JournalMarkView.body directly.
+        let sourceURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/JournalMarkKit/JournalMark.swift")
+        let source = try String(contentsOf: sourceURL, encoding: .utf8)
+        let ignoreRange = try #require(source.range(of: ".accessibilityElement(children: .ignore)"))
+        let valueRange = try #require(
+            source.range(of: ".accessibilityValue(JournalMarkAccessibility.spokenValue(mark: self.mark, isReadPending: self.isReadPending))")
+        )
+        let labelRange = try #require(
+            source.range(of: ".accessibilityOptionalLabel(JournalMarkAccessibility.spokenLabel(mark: self.mark, isConfirmed: self.isConfirmed))")
+        )
+        let traitRange = try #require(source.range(of: ".accessibilityAddTraits(.isStaticText)"))
+        #expect(ignoreRange.upperBound < valueRange.lowerBound)
+        #expect(ignoreRange.upperBound < labelRange.lowerBound)
+        #expect(ignoreRange.upperBound < traitRange.lowerBound)
+        #expect(source.contains(".accessibilityLabel(Text(verbatim: label))"))
+    }
+
+    private static func mark(color1: String?, color2: String?, words: [String] = ["afoot", "unfixed"]) -> JournalMark {
         JournalMark(
             icon1: JournalMark.Icon(
                 name: "bug",
@@ -101,7 +150,7 @@ struct JournalMarkAccessibilityTests {
                 rot: 45,
                 svg: #"<path d="M0 0" />"#
             ),
-            words: ["afoot", "unfixed"]
+            words: words
         )
     }
 }

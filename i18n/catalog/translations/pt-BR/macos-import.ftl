@@ -2309,8 +2309,6 @@ macos.screenshot.tileprogress = { $count ->
 
 macos.desktopsource.computersoundtakesin = recebe o som que o seu mac reproduz, incluindo chamadas e mídia, e tudo isso entra no seu diário.
 
-macos.desktopsource.leftoutappliestocomputersound = os apps que você deixa de fora na tela também ficam de fora do som do computador.
-
 macos.uicopy.microphoneandcomputersound = microfone e som do computador
 
 macos.uicopy.screenandcomputersound = tela e som do computador

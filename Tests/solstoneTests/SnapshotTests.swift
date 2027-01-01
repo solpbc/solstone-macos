@@ -1650,15 +1650,24 @@ struct SnapshotTests {
             try renderOnboarding(model: model, state: state, to: "connection-connecting")
         }
 
-        // 2. connection-connected-mark
-        do {
+        // 2. connection-connected-mark (confirmed and compared) & connection-connected-mark-uncompared
+        for (compared, name) in [(true, "connection-connected-mark"), (false, "connection-connected-mark-uncompared")] {
             let dir = FileManager.default.temporaryDirectory.appendingPathComponent("setup-render-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: dir) }
+            let paired = pairing(instanceID: "11111111-1111-1111-1111-111111111111", caChainPEM: testCACertPEM)
+            let journal = journalMarkConfirmationIdentity(for: paired)
+            let answers = InMemoryJournalMarkConfirmationStore()
+            if compared {
+                answers.confirm(journal)
+            } else {
+                answers.confirmWithoutComparison(journal)
+            }
+            let pairingStore = PairingStore(pairing: paired)
             let store = SetupContinuationStore(directory: dir)
             let accepted = SetupAcceptedStep5Snapshot(
                 handoffID: UUID(),
                 journalRootPath: "/fixture/journal",
-                expectedInstanceID: "fixture-instance",
+                expectedInstanceID: paired.instanceID,
                 expectedCAFingerprint: String(repeating: "a", count: 64)
             )
             try store.save(SetupContinuation(phase: .connection, accepted: accepted, mode: .supporting))
@@ -1666,11 +1675,64 @@ struct SnapshotTests {
             model.activate()
             #expect(model.isPeerSupportingSetup)
             model.publishConnectionStepState(.connected(.uiTestSample))
-            let state = AppState.forSnapshot(
+            let state = AppState.forLoginItemTest(
                 config: AppConfig(isScreenCaptureEnabled: true, isMicrophoneCaptureEnabled: true),
+                loginService: SnapshotLoginItems(),
+                pairingStoring: pairingStore,
+                pairingLoad: { try pairingStore.load() },
+                setupModel: model,
+                journalMarkConfirmationStore: answers
+            )
+            state.setConfirmedMark(.uiTestSample)
+            state.tunnelLifecycleOwner.state = .connected(localPort: 54321, via: .lan)
+            #expect(state.isJournalMarkCompared == compared)
+            try renderOnboarding(model: model, state: state, to: name)
+        }
+
+        // 2b. connection-unconfirmed (keyed pairing waiting on mark confirmation)
+        do {
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("setup-render-\(UUID().uuidString)")
+            defer { try? FileManager.default.removeItem(at: dir) }
+            let unconfirmedPairing = StoredPairing(
+                instanceID: "11111111-1111-1111-1111-111111111111",
+                homeLabel: "fixture-home",
+                relayEndpoint: "",
+                fingerprint: "fixture-fingerprint",
+                clientCertPEM: "",
+                clientKeyPEM: "",
+                caChainPEM: testCACertPEM,
+                relayEnrollment: .unavailable,
+                localEndpoints: [],
+                pairedAt: Date(),
+                keyed: KeyedPairingInfo(
+                    handle: Data([1, 2, 3, 4]),
+                    revision: UUID(),
+                    phase: .unconfirmed,
+                    isRelay: false
+                )
+            )
+            let pairingStore = PairingStore(pairing: unconfirmedPairing)
+            let store = SetupContinuationStore(directory: dir)
+            let accepted = SetupAcceptedStep5Snapshot(
+                handoffID: UUID(),
+                journalRootPath: "/fixture/journal",
+                expectedInstanceID: unconfirmedPairing.instanceID,
+                expectedCAFingerprint: String(repeating: "a", count: 64)
+            )
+            try store.save(SetupContinuation(phase: .connection, accepted: accepted, mode: .supporting))
+            let model = SetupModel(enabled: true, mailboxDirectory: dir)
+            model.activate()
+            #expect(model.isPeerSupportingSetup)
+            let state = AppState.forLoginItemTest(
+                config: AppConfig(isScreenCaptureEnabled: true, isMicrophoneCaptureEnabled: true),
+                loginService: SnapshotLoginItems(),
+                pairingStoring: pairingStore,
+                pairingLoad: { try pairingStore.load() },
                 setupModel: model
             )
-            try renderOnboarding(model: model, state: state, to: "connection-connected-mark")
+            #expect(state.canResumeKeyedComparison)
+            #expect(!state.isJournalMarkConfirmed)
+            try renderOnboarding(model: model, state: state, to: "connection-unconfirmed")
         }
 
         // 3. connection-connected-nomark

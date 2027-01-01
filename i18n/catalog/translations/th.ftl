@@ -3965,8 +3965,6 @@ macos.desktopshellmodel.withactivity = พร้อมกิจกรรมบ�
 
 macos.desktopsource.computersoundtakesin = รับเสียงที่ mac เล่น รวมถึงการโทรและสื่อ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
 
-macos.desktopsource.leftoutappliestocomputersound = แอปที่คุณเว้นไว้ใต้หน้าจอจะเว้นไว้จากเสียงจากคอมพิวเตอร์ด้วย
-
 macos.local.createmenu = สร้าง journal ของคุณ…
 
 macos.local.home = มอบบ้านให้ความทรงจำของคุณ

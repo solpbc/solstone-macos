@@ -2225,8 +2225,6 @@ macos.version.unknown = अज्ञात
 
 macos.desktopsource.computersoundtakesin = तुमचा mac वाजवत असलेला आवाज घेते, ज्यात कॉल आणि मीडिया समाविष्ट आहेत, आणि तो सर्व तुमच्या जर्नलमध्ये जातो.
 
-macos.desktopsource.leftoutappliestocomputersound = स्क्रीन विभागात तुम्ही वगळलेली ॲप्स कॉम्प्युटरच्या आवाजातूनही वगळली जातात.
-
 macos.uicopy.microphoneandcomputersound = मायक्रोफोन आणि कॉम्प्युटरचा आवाज
 
 macos.uicopy.screenandcomputersound = स्क्रीन आणि कॉम्प्युटरचा आवाज

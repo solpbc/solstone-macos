@@ -4277,8 +4277,6 @@ macos.desktopshellmodel.withactivity = with activity
 
 macos.desktopsource.computersoundtakesin = takes in the sound your mac plays, including calls and media, and all of it goes into your journal.
 
-macos.desktopsource.leftoutappliestocomputersound = apps you leave out under screen stay out of computer sound too.
-
 macos.uicopy.microphoneandcomputersound = microphone and computer sound
 
 macos.uicopy.screenandcomputersound = screen and computer sound

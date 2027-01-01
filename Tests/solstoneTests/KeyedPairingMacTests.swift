@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import AppKit
 import CryptoKit
 import Darwin
 import Foundation
@@ -13,6 +14,7 @@ import os
 import Security
 import SolstoneCore
 @testable import SolstoneSPL
+import SwiftUI
 import Testing
 @testable import solstone
 
@@ -1280,8 +1282,20 @@ struct KeyedPairingMacTests {
         }
         #expect(model.keyedComparisonRequest == nil)
         if matches {
-            #expect(model.connectionStepState == .connected(try #require(rig.state.confirmedMark)))
+            let approvedMark = try #require(rig.state.confirmedMark)
+            #expect(model.connectionStepState == .connected(approvedMark))
             try await rig.expectVerifiedWithoutAsking()
+            _ = NSApplication.shared
+            let setup = SetupView(model: model, appState: rig.state, journalMarkDriver: rig.driver)
+            let slotHeight = NSHostingView(rootView: setup.connectionMarkSlot.frame(width: 400)).fittingSize.height
+            let confirmedHeight = NSHostingView(
+                rootView: JournalMarkView(mark: approvedMark, isConfirmed: true).frame(width: 400)
+            ).fittingSize.height
+            let unconfirmedHeight = NSHostingView(
+                rootView: JournalMarkView(mark: approvedMark, isConfirmed: false).frame(width: 400)
+            ).fittingSize.height
+            #expect(confirmedHeight > unconfirmedHeight)
+            #expect(slotHeight == confirmedHeight)
         } else {
             guard case .failed = model.connectionStepState else {
                 Issue.record("expected the step to fail, got \(model.connectionStepState)")

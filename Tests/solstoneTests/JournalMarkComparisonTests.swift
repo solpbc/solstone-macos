@@ -190,4 +190,57 @@ struct JournalMarkComparisonTests {
         #expect(answers.uncomparedJournal == nil)
         #expect(state.isJournalMarkCompared)
     }
+
+    @Test func supportingSetupConnectionSaysSoOnlyWhenCompared() throws {
+        _ = NSApplication.shared
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("setup-mark-compare-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let accepted = SetupAcceptedStep5Snapshot(
+            handoffID: UUID(),
+            journalRootPath: dir.path,
+            expectedInstanceID: stored.instanceID,
+            expectedCAFingerprint: String(repeating: "a", count: 64)
+        )
+        try SetupContinuationStore(directory: dir).save(
+            SetupContinuation(phase: .connection, accepted: accepted, mode: .supporting)
+        )
+
+        func slotHeight(_ answers: InMemoryJournalMarkConfirmationStore) -> CGFloat {
+            let model = SetupModel(enabled: true, mailboxDirectory: dir)
+            model.activate()
+            #expect(model.isPeerSupportingSetup)
+            model.publishConnectionStepState(.connected(.uiTestSample))
+            let store = PairingStore(pairing: stored)
+            let state = AppState.forLoginItemTest(
+                loginService: LoginItems(),
+                pairingStoring: store,
+                pairingLoad: { try store.load() },
+                pairingSave: { try store.save($0) },
+                setupModel: model,
+                journalMarkConfirmationStore: answers
+            )
+            state.setConfirmedMark(.uiTestSample)
+            let setup = SetupView(model: model, appState: state, journalMarkDriver: JournalMarkConfirmationDriver())
+            return NSHostingView(rootView: setup.connectionMarkSlot.frame(width: 400)).fittingSize.height
+        }
+
+        let journal = journalMarkConfirmationIdentity(for: stored)
+        let continued = InMemoryJournalMarkConfirmationStore()
+        continued.confirmWithoutComparison(journal)
+
+        let unconfirmedCardHeight = NSHostingView(
+            rootView: JournalMarkView(mark: .uiTestSample, isConfirmed: false).frame(width: 400)
+        ).fittingSize.height
+        let confirmedCardHeight = NSHostingView(
+            rootView: JournalMarkView(mark: .uiTestSample, isConfirmed: true).frame(width: 400)
+        ).fittingSize.height
+
+        let afterContinue = slotHeight(continued)
+        let afterMatch = slotHeight(InMemoryJournalMarkConfirmationStore(confirmedJournal: journal))
+        #expect(confirmedCardHeight > unconfirmedCardHeight)
+        #expect(afterMatch > afterContinue, "\(afterMatch) after a match, \(afterContinue) after continuing")
+        #expect(afterContinue == unconfirmedCardHeight)
+        #expect(afterMatch == confirmedCardHeight)
+    }
 }

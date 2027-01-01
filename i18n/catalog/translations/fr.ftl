@@ -4291,8 +4291,6 @@ macos.desktopshellmodel.withactivity = avec l’activité
 
 macos.desktopsource.computersoundtakesin = l’app reçoit le son joué par ton mac, y compris les appels et les médias, et tout va dans ton journal.
 
-macos.desktopsource.leftoutappliestocomputersound = les apps que tu exclus sous écran restent aussi exclues du son de l’ordinateur.
-
 macos.local.createmenu = créer ton journal…
 
 macos.local.home = donne un foyer à tes souvenirs

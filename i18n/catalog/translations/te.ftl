@@ -4160,8 +4160,6 @@ macos.desktopshellmodel.withactivity = స్క్రీన్ కార్య�
 
 macos.desktopsource.computersoundtakesin = కాల్స్, మీడియాతో సహా మీ mac వినిపించే ధ్వనిని స్వీకరిస్తుంది; అంతా మీ జర్నల్‌లోకి వెళుతుంది.
 
-macos.desktopsource.leftoutappliestocomputersound = స్క్రీన్ కింద మీరు మినహాయించిన యాప్‌లు కంప్యూటర్ ధ్వనిలో కూడా చేరవు.
-
 macos.local.createmenu = మీ జర్నల్‌ను సృష్టించండి…
 
 macos.local.home = మీ జ్ఞాపకాలకు ఒక ఇల్లు ఇవ్వండి

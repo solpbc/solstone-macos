@@ -1664,8 +1664,6 @@ macos.journalauth.callback.rejected = 이 페이지에서 로그인을 완료하
 
 macos.desktopsource.computersoundtakesin = 통화와 미디어를 포함해 mac에서 재생되는 소리를 받으며, 그 모두가 내 저널에 들어갑니다.
 
-macos.desktopsource.leftoutappliestocomputersound = 화면 소스에서 제외한 앱은 컴퓨터 소리에서도 제외됩니다.
-
 macos.uicopy.microphoneandcomputersound = 마이크와 컴퓨터 소리
 
 macos.uicopy.screenandcomputersound = 화면과 컴퓨터 소리

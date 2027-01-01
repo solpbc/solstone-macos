@@ -164,10 +164,24 @@ public struct JournalMarkView: View {
         }
         // .ignore + an explicit accessibilityValue is load-bearing: journal-mark.md section 2.3
         // requires one fixed-order element (chip-1 tint, chip-2 tint, word-1, word-2), never
-        // children announced separately via .combine.
+        // children announced separately via .combine. A confirmed mark carries its confirmation
+        // line on accessibilityLabel of the same static-text element so VoiceOver speaks the
+        // four tokens followed by "this is your journal" while keeping one value-bearing node.
         .accessibilityElement(children: .ignore)
         .accessibilityValue(JournalMarkAccessibility.spokenValue(mark: self.mark, isReadPending: self.isReadPending))
+        .accessibilityOptionalLabel(JournalMarkAccessibility.spokenLabel(mark: self.mark, isConfirmed: self.isConfirmed))
         .accessibilityAddTraits(.isStaticText)
+    }
+}
+
+private extension View {
+    @ViewBuilder
+    func accessibilityOptionalLabel(_ label: String?) -> some View {
+        if let label {
+            self.accessibilityLabel(Text(verbatim: label))
+        } else {
+            self
+        }
     }
 }
 

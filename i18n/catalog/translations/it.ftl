@@ -4293,8 +4293,6 @@ macos.desktopshellmodel.withactivity = con attività
 
 macos.desktopsource.computersoundtakesin = prende il suono che il tuo mac riproduce, tra cui chiamate e contenuti multimediali, e tutto va nel tuo diario.
 
-macos.desktopsource.leftoutappliestocomputersound = le app che lasci fuori dallo schermo restano fuori anche dall'audio del computer.
-
 macos.local.createmenu = crea il tuo diario…
 
 macos.local.home = dai una casa ai tuoi ricordi

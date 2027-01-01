@@ -2140,8 +2140,6 @@ macos.version.unknown = không rõ
 
 macos.desktopsource.computersoundtakesin = nhận âm thanh máy mac phát, gồm cuộc gọi và tệp phương tiện, và tất cả đi vào nhật ký của bạn.
 
-macos.desktopsource.leftoutappliestocomputersound = ứng dụng bạn không đưa vào ở mục màn hình cũng không được đưa vào âm thanh máy tính.
-
 macos.uicopy.microphoneandcomputersound = micrô và âm thanh máy tính
 
 macos.uicopy.screenandcomputersound = màn hình và âm thanh máy tính

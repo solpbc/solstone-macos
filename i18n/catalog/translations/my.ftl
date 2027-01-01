@@ -4035,8 +4035,6 @@ macos.desktopshellmodel.withactivity = မျက်နှာပြင်အသ�
 
 macos.desktopsource.computersoundtakesin = ဖုန်းခေါ်ဆိုမှုများနှင့် မီဒီယာအပါအဝင် mac က ဖွင့်သည့်အသံကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်သည်။
 
-macos.desktopsource.leftoutappliestocomputersound = မျက်နှာပြင်အောက်တွင် ချန်ထားသည့် အက်ပ်များကို ကွန်ပျူတာအသံတွင်လည်း ချန်ထားသည်။
-
 macos.local.createmenu = သင့်ဂျာနယ် ဖန်တီး…
 
 macos.local.home = သင့်အမှတ်တရများအတွက် နေရာတစ်ခု ပေးပါ

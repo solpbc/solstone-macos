@@ -1518,8 +1518,6 @@ macos.desktopsource.lasttakenin = 最終受け取り
 
 macos.desktopsource.leftout = 含めないもの
 
-macos.desktopsource.leftoutappliestocomputersound = 画面で除外したアプリは、コンピューターの音からも除外されます。
-
 macos.desktopsource.microphones = マイク
 
 macos.desktopsource.sofar = これまで

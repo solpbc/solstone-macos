@@ -4125,8 +4125,6 @@ macos.desktopshellmodel.withactivity = स्क्रीन गतिविध�
 
 macos.desktopsource.computersoundtakesin = आपके Mac पर चलने वाली आवाज़ लेता है, जिसमें कॉल और मीडिया भी शामिल हैं, और वह सब आपके जर्नल में जाता है।
 
-macos.desktopsource.leftoutappliestocomputersound = स्क्रीन के नीचे आप जिन ऐप को शामिल नहीं करते, वे कंप्यूटर की आवाज़ में भी शामिल नहीं होते।
-
 macos.local.createmenu = अपना जर्नल बनाएँ…
 
 macos.local.home = अपनी यादों को एक घर दें

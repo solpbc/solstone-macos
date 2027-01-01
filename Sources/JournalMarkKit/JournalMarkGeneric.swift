@@ -127,6 +127,11 @@ nonisolated enum JournalMarkAccessibility {
         }
         return "\(mark.words[0]), \(mark.words[1])"
     }
+
+    static func spokenLabel(mark: JournalMark?, isConfirmed: Bool) -> String? {
+        guard let mark, mark.words.count >= 2, isConfirmed else { return nil }
+        return UICopy.JOURNAL_MARK_CONFIRMED_LINE
+    }
 }
 
 /// The no-identity-yet chip: same tile, dashed border, no glyph.
