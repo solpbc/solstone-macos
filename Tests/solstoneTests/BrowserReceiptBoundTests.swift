@@ -224,8 +224,8 @@ struct BrowserReceiptBoundTests {
             let (authority, generation) = try pair(store, at: Self.start.addingTimeInterval(-86_400))
             #expect(try offer(1, to: authority, generation: generation, at: Self.startMs - Self.day) == "accepted")
             discarded = try finalize(store)
-            guard case .present(let token) = store.pendingDiscardInventory() else { Issue.record("nothing to discard"); return }
-            #expect(store.discardPendingPages(token).durablyCompleted)
+            store.markRefused([discarded])
+            #expect(store.discardOffered() == .removed)
             #expect(try offer(2, to: authority, generation: generation, at: Self.startMs - Self.day) == "accepted")
             waiting = try finalize(store)
             #expect(try offer(3, to: authority, generation: generation, at: Self.startMs - Self.day) == "accepted")
@@ -288,14 +288,21 @@ struct BrowserReceiptBoundTests {
         #expect(!store.storeIsFailed())
     }
 
-    @Test func aPeriodEmptiedByItsOwnerLetsItsReceiptsAndItsRowGo() throws {
+    @Test func aPeriodAnEarlierVersionEmptiedLetsItsReceiptsAndItsRowGo() throws {
         let root = newRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let store = try openStore(root)
         let (authority, generation) = try pair(store)
         #expect(try offer(1, to: authority, generation: generation) == "accepted")
-        guard case .present(let token) = store.pendingDiscardInventory() else { Issue.record("nothing to discard"); return }
-        #expect(store.discardPendingPages(token).durablyCompleted)
+        let open = try #require(store.getOpenPeriodId())
+        try Data().write(to: store.periodFileURL(for: open))
+        try database(root) { try run($0, """
+            BEGIN;
+            UPDATE periods SET committed_length = 0, size = 0, file_sha256 = NULL WHERE period_id = '\(open)';
+            UPDATE receipts SET size_bytes = 0 WHERE period_id = '\(open)';
+            DELETE FROM period_contexts WHERE period_id = '\(open)';
+            COMMIT;
+            """) }
         let emptied = try finalize(store)
         #expect(store.getPeriod(periodId: emptied)?.state == "discarded")
         #expect(try offer(1, to: authority, generation: generation) == "duplicate")

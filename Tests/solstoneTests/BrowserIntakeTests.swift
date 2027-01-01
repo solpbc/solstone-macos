@@ -113,6 +113,28 @@ func browserTestDeliveryBinding(_ ack: BrowserIngestAck) -> BrowserDeliveryBindi
 }
 
 extension BrowserIntakeStore {
+    /// As if the paired journal had just refused these batches for what they contain.
+    func markRefused(_ ids: [String]) {
+        for id in ids {
+            finishDeliveryAttempt(periodId: id, refused: true, identity: getActiveIdentityToken() ?? "", generation: getDestinationGeneration())
+        }
+    }
+
+    /// The batches settings would offer to discard, or nil when that can't be told.
+    func offeredForDiscard() -> [String]? {
+        switch pendingDiscardInventory() {
+        case .unavailable: nil
+        case .empty: []
+        case .present(let token): token.finalizedPeriodIds
+        }
+    }
+
+    /// Discards what settings would offer. Returns nil when it offers nothing.
+    func discardOffered() -> BrowserPendingDiscardResult? {
+        guard case .present(let token) = pendingDiscardInventory() else { return nil }
+        return discardPendingPages(token).result
+    }
+
     func registerStagingDirectory(_ url: URL, reservedBytes: Int) throws {
         let periodID = getOpenPeriodId() ?? getAllFinalizedPeriods().first?.periodId ?? "test-staging-period"
         try registerStagingDirectory(url, reservedBytes: reservedBytes, periodId: periodID)
@@ -862,10 +884,8 @@ struct BrowserIntakeAdmissionTests {
         let payloadURL = store.periodFileURL(for: periodID)
         try store.finalizePeriod(periodId: periodID, reason: "test", civilDate: clock.now, timeZone: TimeZone(identifier: "UTC")!, openReplacement: false)
         #expect(!(try Data(contentsOf: payloadURL)).isEmpty)
-        let token: BrowserPendingDiscardToken
-        if case .present(let captured) = store.pendingDiscardInventory() { token = captured }
-        else { Issue.record("Finalized pending bytes should produce a discard token"); return }
-        #expect(store.discardPendingPages(token).durablyCompleted)
+        store.markRefused([periodID])
+        #expect(store.discardOffered() == .removed)
         #expect(!FileManager.default.fileExists(atPath: payloadURL.path))
         #expect(store.getPeriod(periodId: periodID)?.state == "discarded")
         #expect(try store.lookupReceipt(generation: generationA, inst: "discard-instance", batchId: batchID)?.result == "accepted")
@@ -1925,20 +1945,10 @@ struct BrowserIntakeAdmissionTests {
         defer { Task { await listingGate.resume() } }
         await listingGate.waitUntilEntered()
 
-        guard case .present(let currentToken) = store.pendingDiscardInventory() else {
-            await listingGate.resume()
-            await secondPlan.value
-            Issue.record("Open pending bytes should produce a discard token")
-            return
-        }
-        #expect(currentToken.openPeriodId == openPeriodID)
-        #expect(!currentToken.finalizedPeriodIds.contains(periodID))
-        let discardToken = BrowserPendingDiscardToken(
-            storeIncarnation: currentToken.storeIncarnation,
-            openPeriodId: currentToken.openPeriodId,
-            finalizedPeriodIds: [periodID]
-        )
-        #expect(store.discardPendingPages(discardToken).durablyCompleted)
+        // Only the finalized batch is offered, and not while it is being checked against the journal.
+        store.markRefused([periodID, openPeriodID])
+        #expect(store.offeredForDiscard() == [periodID])
+        #expect(store.discardOffered() == .notFinished)
         #expect(FileManager.default.fileExists(atPath: payloadURL.path))
         #expect(store.getPeriod(periodId: periodID)?.state == "finalized")
         #expect(!store.storeIsFailed())
@@ -2365,74 +2375,55 @@ struct BrowserIntakeAdmissionTests {
             return periodID
         }
 
-        let reservedAfterCapture = try addFinalized(101)
-        let captured = try #require({
+        let reserved = try addFinalized(101)
+        store.markRefused([reserved])
+        let staging = store.stagingRootURL().appendingPathComponent("browser-upload-\(UUID().uuidString)")
+        try store.registerStagingDirectory(staging, reservedBytes: 0, periodId: reserved)
+        #expect(store.offeredForDiscard() == [reserved])
+        #expect(store.discardOffered() == .notFinished)
+        #expect(FileManager.default.fileExists(atPath: store.periodFileURL(for: reserved).path))
+        #expect(store.offeredForDiscard() == [reserved])
+        try store.releaseStagingDirectory(staging)
+        #expect(store.discardOffered() == .removed)
+        #expect(!FileManager.default.fileExists(atPath: store.periodFileURL(for: reserved).path))
+
+        // What was confirmed stays what is removed, whatever is refused or opened meanwhile.
+        let confirmed = try addFinalized(102)
+        store.markRefused([confirmed])
+        let token = try #require({
             if case .present(let token) = store.pendingDiscardInventory() { return token }
             return nil
         }())
-        let stagingA = store.stagingRootURL().appendingPathComponent("browser-upload-\(UUID().uuidString)")
-        try store.registerStagingDirectory(stagingA, reservedBytes: 0, periodId: reservedAfterCapture)
-        #expect(store.discardPendingPages(captured).durablyCompleted)
-        #expect(FileManager.default.fileExists(atPath: store.periodFileURL(for: reservedAfterCapture).path))
-        try store.releaseStagingDirectory(stagingA)
-        #expect(store.discardPendingPages(captured).durablyCompleted)
-        #expect(!FileManager.default.fileExists(atPath: store.periodFileURL(for: reservedAfterCapture).path))
-
-        let waiting = try addFinalized(102)
-        let reservedAtCapture = try addFinalized(103)
-        let stagingB = store.stagingRootURL().appendingPathComponent("browser-upload-\(UUID().uuidString)")
-        try store.registerStagingDirectory(stagingB, reservedBytes: 0, periodId: reservedAtCapture)
-        let capturedWithoutReserved = try #require({
-            if case .present(let token) = store.pendingDiscardInventory() { return token }
-            return nil
-        }())
-        try store.releaseStagingDirectory(stagingB)
-        #expect(store.discardPendingPages(capturedWithoutReserved).durablyCompleted)
-        #expect(!FileManager.default.fileExists(atPath: store.periodFileURL(for: waiting).path))
-        #expect(FileManager.default.fileExists(atPath: store.periodFileURL(for: reservedAtCapture).path))
-
-        let rotates = try #require(try authority.accept(bytes: snapshot(generation: generation, id: 104, now: store.getFloorMs()), direction: "extension_to_host")["period_id"] as? String)
-        let rotateToken = try #require({
-            if case .present(let token) = store.pendingDiscardInventory() { return token }
-            return nil
-        }())
-        clock.advance(by: 130)
-        authority.poll(now: clock.now)
-        let newOpen = try #require(store.getOpenPeriodId())
-        #expect(newOpen != rotates)
-        let newBytes = try authority.accept(bytes: snapshot(generation: generation, id: 105, now: store.getFloorMs()), direction: "extension_to_host")
-        #expect(newBytes["period_id"] as? String == newOpen)
-        #expect(store.discardPendingPages(rotateToken).durablyCompleted)
-        #expect(!FileManager.default.fileExists(atPath: store.periodFileURL(for: rotates).path))
-        #expect(FileManager.default.fileExists(atPath: store.periodFileURL(for: newOpen).path))
-
-        if case .present(let remaining) = store.pendingDiscardInventory() {
-            #expect(store.discardPendingPages(remaining).durablyCompleted)
-        }
+        let refusedLater = try addFinalized(103)
+        store.markRefused([refusedLater])
+        let open = try #require(try authority.accept(bytes: snapshot(generation: generation, id: 104, now: store.getFloorMs()), direction: "extension_to_host")["period_id"] as? String)
+        #expect(store.discardPendingPages(token).result == .removed)
+        #expect(!FileManager.default.fileExists(atPath: store.periodFileURL(for: confirmed).path))
+        #expect(FileManager.default.fileExists(atPath: store.periodFileURL(for: refusedLater).path))
+        #expect(store.getPeriod(periodId: open)?.state == "open")
+        #expect(store.offeredForDiscard() == [refusedLater])
+        #expect(store.discardPendingPages(token).result == .nothingToRemove)
+        #expect(store.discardOffered() == .removed)
 
         let retryID = try addFinalized(106)
-        let retryToken = try #require({
-            if case .present(let token) = store.pendingDiscardInventory() { return token }
-            return nil
-        }())
+        store.markRefused([retryID])
         let writes = BrowserTestInjectedSize()
         injector.setFailure { point in
             guard point == .write else { return }
             writes.value += 1
             if writes.value == 2 { throw BrowserIntakeStoreError.localIO }
         }
-        let failed = store.discardPendingPages(retryToken)
+        #expect(store.discardOffered() == .notFinished)
         injector.setFailure(nil)
-        #expect(!failed.durablyCompleted)
         #expect(store.getPeriod(periodId: retryID)?.state == "finalized")
         #expect(FileManager.default.fileExists(atPath: store.periodFileURL(for: retryID).path))
         #expect(!store.storeIsFailed())
-        #expect(store.discardPendingPages(retryToken).durablyCompleted)
+        #expect(store.discardOffered() == .removed)
         #expect(!FileManager.default.fileExists(atPath: store.periodFileURL(for: retryID).path))
     }
 
     @Test func pendingDiscardInteractionKeepsConfirmCancelAndFailureStates() {
-        let token = BrowserPendingDiscardToken(storeIncarnation: UUID(), openPeriodId: "open", finalizedPeriodIds: ["finalized"])
+        let token = BrowserPendingDiscardToken(storeIncarnation: UUID(), finalizedPeriodIds: ["confirmed"])
         var interaction = BrowserPendingDiscardInteraction<BrowserPendingDiscardToken>()
         interaction.openSettings()
         interaction.observe(.present(token))
@@ -2442,17 +2433,57 @@ struct BrowserIntakeAdmissionTests {
         #expect(interaction.confirmation == nil)
         interaction.requestDiscard()
         interaction.observe(.present(BrowserPendingDiscardToken(
-            storeIncarnation: token.storeIncarnation, openPeriodId: "rotated-open", finalizedPeriodIds: ["later-finalized"]
+            storeIncarnation: token.storeIncarnation, finalizedPeriodIds: ["refused-later"]
         )))
         let request = interaction.beginDiscard()
         #expect(request != nil)
         if let request {
             #expect(request.scope == token)
-            interaction.finishDiscard(request, durablyCompleted: false, inventory: .present(token))
+            interaction.finishDiscard(request, result: .notFinished, inventory: .present(token))
         }
         #expect(interaction.showsFailure)
         #expect(!interaction.showsDiscarded)
         #expect(!interaction.isDiscarding)
+        #expect(interaction.canRequestDiscard)
+    }
+
+    @Test(arguments: [BrowserPendingDiscardResult.removed, .notFinished, .nothingToRemove])
+    func onlyAFinishedRemovalIsShownAsDiscarded(result: BrowserPendingDiscardResult) throws {
+        let token = BrowserPendingDiscardToken(storeIncarnation: UUID(), finalizedPeriodIds: ["refused"])
+        // Afterwards the batch is still offered, no longer offered, or can't be told.
+        for after in [BrowserPendingMaterial.present(token), .empty, .unknown] {
+            var interaction = BrowserPendingDiscardInteraction<BrowserPendingDiscardToken>()
+            interaction.openSettings()
+            interaction.observe(.present(token))
+            interaction.requestDiscard()
+            let begun = interaction.beginDiscard()
+            let request = try #require(begun)
+            interaction.finishDiscard(request, result: result, inventory: after)
+            #expect(interaction.showsDiscarded == (result == .removed))
+            #expect(interaction.showsFailure == (result == .notFinished && after != .empty))
+        }
+    }
+
+    @Test func aBatchNoLongerRefusedTakesItsQuestionAndItsFailureWithIt() throws {
+        let token = BrowserPendingDiscardToken(storeIncarnation: UUID(), finalizedPeriodIds: ["refused"])
+        var interaction = BrowserPendingDiscardInteraction<BrowserPendingDiscardToken>()
+        interaction.openSettings()
+        interaction.observe(.present(token))
+        interaction.requestDiscard()
+        let begun = interaction.beginDiscard()
+        let request = try #require(begun)
+        interaction.finishDiscard(request, result: .notFinished, inventory: .present(token))
+        #expect(interaction.showsFailure)
+        interaction.observe(.empty)
+        #expect(!interaction.showsFailure)
+        #expect(!interaction.showsNotice)
+
+        interaction.observe(.present(token))
+        interaction.requestDiscard()
+        #expect(interaction.confirmation == token)
+        interaction.observe(.empty)
+        #expect(interaction.confirmation == nil)
+        #expect(interaction.beginDiscard() == nil)
     }
 
     @Test func versionOneReopenKeepsPeriodIDsAndBytes() throws {

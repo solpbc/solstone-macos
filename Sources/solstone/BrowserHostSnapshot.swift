@@ -198,11 +198,14 @@ public enum BrowserHostSnapshotProjection {
 @MainActor
 public final class BrowserHostSnapshot {
     public private(set) var value = BrowserHostSnapshotValue()
+    /// Counts publications. Which pages the journal refused can change while `value` stays the same.
+    public private(set) var publications = 0
 
     public init() {}
 
     public func publish(_ value: BrowserHostSnapshotValue) {
         self.value = value
+        publications += 1
     }
 }
 

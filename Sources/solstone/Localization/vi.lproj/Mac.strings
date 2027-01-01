@@ -1045,11 +1045,11 @@
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f77736572636f6e6e65637465646e6f77</key>
 	<string>hiện đã kết nối</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264</key>
-	<string>bỏ các trang trình duyệt đang chờ</string>
+	<string>discard pages that won't go into your journal</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264636f6d6d6974</key>
 	<string>bỏ các trang</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264636f6e6669726d</key>
-	<string>các trang trình duyệt vẫn đang chờ đưa vào nhật ký của bạn sẽ bị xóa khỏi thiết bị này.</string>
+	<string>browser pages that won't go into your journal, even when it's connected, will be deleted from this device.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657268656c64</key>
 	<string>hiện không nhận trang trình duyệt mới.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f777365727061676573</key>

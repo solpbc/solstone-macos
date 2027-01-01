@@ -54,6 +54,17 @@ extension UploadClient: BrowserUploadTransport {
     }
 }
 
+/// Whether the journal refused a batch of pages for what it contains, so it can never go in. Narrower
+/// than `classifyUpload`'s segment scope, which also covers answers about the journal as a whole.
+func journalRefusedBrowserPages(_ error: Error) -> Bool {
+    guard case .serverError(let answer)? = error as? UploadError else { return false }
+    switch answer.statusCode {
+    case 413: return true
+    case 400: return ["browser_record_invalid", "multipart_part_too_large"].contains(answer.reasonCode)
+    default: return false
+    }
+}
+
 extension IngestV3UploadIOHooks {
     static func browser(using injector: BrowserIntakeIOInjector) -> IngestV3UploadIOHooks {
         IngestV3UploadIOHooks(
@@ -138,7 +149,10 @@ public final class BrowserUploadPlanner: @unchecked Sendable {
         guard !Task.isCancelled, isCarriedPairingAdmissionOpen(), await !syncPausedProvider() else { return false }
         guard let serverURL = await serverURLProvider(), let permit = gate.currentPermit(),
               let route = routeState.snapshot(for: permit),
-              BrowserOpaqueString.equals(route.serverURL, serverURL) else { return false }
+              BrowserOpaqueString.equals(route.serverURL, serverURL) else {
+            // No journal can answer, or its mark isn't confirmed, so every batch is waiting.
+            return store.forgetRefusedPeriods()
+        }
         let capturedFingerprint = await journalFingerprint()
         let capture = DeliveryCapture(
             permit: permit,
@@ -185,6 +199,24 @@ public final class BrowserUploadPlanner: @unchecked Sendable {
         let fileURL = store.periodFileURL(for: period.periodId)
         let ackURL = BrowserIngestAckStore.ackURL(periodDirectory: fileURL.deletingLastPathComponent())
 
+        var stagingDirectory: URL?
+        defer {
+            if let stagingDirectory {
+                do {
+                    try store.releaseStagingDirectory(stagingDirectory)
+                } catch {
+                    Logger.storage.error("Browser upload staging cleanup failed for period \(period.periodId, privacy: .public): \(error.localizedDescription, privacy: .public)")
+                }
+            }
+        }
+        // Runs before the reservation above is released, so a discard never meets an idle batch that
+        // still carries its previous answer.
+        var refused = false
+        defer {
+            store.finishDeliveryAttempt(periodId: period.periodId, refused: refused,
+                identity: capture.permit.identityToken, generation: capture.destinationGeneration)
+        }
+
         var binding: BrowserDeliveryBinding?
         do {
             guard try store.validateFinalizedPayload(period) else {
@@ -215,14 +247,15 @@ public final class BrowserUploadPlanner: @unchecked Sendable {
             return
         }
 
-        let stagingDirectory = store.stagingRootURL()
+        let staging = store.stagingRootURL()
             .appendingPathComponent("browser-upload-\(UUID().uuidString)", isDirectory: true)
         let reservation = sourceSize + 64 * 1024
         do {
-            guard try store.registerStagingDirectory(stagingDirectory, reservedBytes: reservation, periodId: period.periodId) else {
+            guard try store.registerStagingDirectory(staging, reservedBytes: reservation, periodId: period.periodId) else {
                 Logger.upload.notice("Browser period \(period.periodId, privacy: .public) has nothing left to send")
                 return
             }
+            stagingDirectory = staging
         } catch let error as BrowserIntakeStoreError {
             Logger.storage.error("Browser staging reservation failed: \(error.localizedDescription, privacy: .public)")
             recordDeliveryFailure(error == .resourceExhausted ? "resource_exhausted" : "local_io", period: period, capture: capture, lease: lease)
@@ -231,13 +264,6 @@ public final class BrowserUploadPlanner: @unchecked Sendable {
             Logger.storage.error("Browser staging reservation failed: \(error.localizedDescription, privacy: .public)")
             recordDeliveryFailure("local_io", period: period, capture: capture, lease: lease)
             return
-        }
-        defer {
-            do {
-                try store.releaseStagingDirectory(stagingDirectory)
-            } catch {
-                Logger.storage.error("Browser upload staging cleanup failed for period \(period.periodId, privacy: .public): \(error.localizedDescription, privacy: .public)")
-            }
         }
 
         guard isCarriedPairingAdmissionOpen() else { return }
@@ -282,9 +308,9 @@ public final class BrowserUploadPlanner: @unchecked Sendable {
         }
 
         guard isCarriedPairingAdmissionOpen(), lease.isValid() else { return }
-        let multipartURL = stagingDirectory.appendingPathComponent("multipart.body")
+        let multipartURL = staging.appendingPathComponent("multipart.body")
         do {
-            try store.validateMutationPath(stagingDirectory)
+            try store.validateMutationPath(staging)
             try store.validateMutationPath(multipartURL)
             let prepared = try capture.client.prepareUpload(
                 serverURL: capture.serverURL,
@@ -389,6 +415,7 @@ public final class BrowserUploadPlanner: @unchecked Sendable {
                 }
                 let failure = classifyUpload(error)
                 Logger.upload.error("Browser upload failed for period \(period.periodId, privacy: .public): \(error.localizedDescription, privacy: .public)")
+                refused = journalRefusedBrowserPages(error) && isCurrent(period: period, capture: capture, lease: lease)
                 recordDeliveryFailure(failureCode(for: failure), period: period, capture: capture, lease: lease)
             }
         } catch {

@@ -45,7 +45,7 @@ struct QuietConnectedStatusTests {
     /// Creates a snapshot `AppState` whose baseline delivery outcome is `.delivered` so
     /// `showsNothingWaiting` starts `false` and each source signal can be verified in isolation.
     @MainActor
-    private func makeDeliveredAppState() -> (appState: AppState, pairing: StoredPairing, fingerprint: JournalConnectionFingerprint) {
+    func makeDeliveredAppState() -> (appState: AppState, pairing: StoredPairing, fingerprint: JournalConnectionFingerprint) {
         let stored = pairing()
         let identity = TunnelPairingIdentity(instanceID: stored.instanceID, fingerprint: stored.fingerprint)
         let fp = tunnelJournalConnectionFingerprint(for: identity)
@@ -1340,15 +1340,22 @@ struct QuietConnectedStatusTests {
         #expect(owner.store.finalizedWaitingCount() == 1)
         #expect(!owner.store.hasRefusedPeriods())
 
-        // Each refusal failure code drops finalizedWaitingCount to 0 and sets hasRefusedPeriods == true.
-        for code in ["journal_rejected", "age_policy", "local_io"] {
+        // Each local failure code drops finalizedWaitingCount to 0 and sets hasRefusedPeriods == true.
+        for code in ["age_policy", "local_io"] {
             owner.store.setDeliveryFailure(code)
             #expect(owner.store.finalizedWaitingCount() == 0)
             #expect(owner.store.hasRefusedPeriods())
         }
+        // `journal_rejected` covers answers about the journal as a whole too, so only the batches it
+        // refused stop counting as waiting.
+        owner.store.setDeliveryFailure("journal_rejected")
+        #expect(owner.store.finalizedWaitingCount() == 1)
+        #expect(!owner.store.hasRefusedPeriods())
+        owner.store.markRefused([openPid])
+        #expect(owner.store.finalizedWaitingCount() == 0)
+        #expect(owner.store.hasRefusedPeriods())
 
         // Propagates through Owner -> Listener rebuild site #2 (`publishCurrentStatus` via `refreshSnapshot`) -> BrowserHostSnapshot -> AppState.
-        owner.store.setDeliveryFailure("journal_rejected")
         #expect(await owner.currentFacts().hasRefusedPeriods)
         #expect(await owner.currentHostProjection().facts.hasRefusedPeriods)
         await listener.refreshSnapshot()

@@ -1048,11 +1048,8 @@ struct SyncStatusUnificationTests {
         )
         #expect(store.finalizedWaitingCount() == 1)
 
-        if case .present(let token) = store.pendingDiscardInventory() {
-            _ = store.discardPendingPages(token)
-        } else {
-            Issue.record("expected pending discard inventory")
-        }
+        store.markRefused([openPid])
+        #expect(store.discardOffered() == .removed)
         #expect(store.finalizedWaitingCount() == 0)
     }
 #endif

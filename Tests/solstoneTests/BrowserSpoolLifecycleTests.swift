@@ -425,50 +425,94 @@ struct BrowserSpoolLifecycleTests {
     }
 
 #if DEBUG || SOLSTONE_TEST_SUPPORT
-    @Test func pendingDiscardTokenSurvivesOpenGrowthAndClearsContext() async throws {
+    @Test func discardingARefusedBatchLeavesTheOpenOneAndItsAge() async throws {
         let fixture = try fixture(syncPaused: { true })
         defer { fixture.owner.stop(); try? FileManager.default.removeItem(at: fixture.root) }
+        let store = fixture.owner.store
         await fixture.owner.start()
-        let generation = try #require(fixture.owner.store.getDestinationGeneration())
+        let generation = try #require(store.getDestinationGeneration())
         let first = try reply(await fixture.owner.accept(bytes: batch(generation, id: "85858585858585858585858585858585", queuedAtMs: 1_700_000_100_000), direction: "extension_to_host"))
-        let openID = try #require(first["period_id"] as? String)
-        let originalAge = fixture.owner.store.getEarliestHeldMs()
-        #expect(originalAge > 0)
-        let token: BrowserPendingDiscardToken
-        if case .present(let captured) = fixture.owner.pendingDiscardInventory() { token = captured }
-        else { Issue.record("Open waiting bytes should produce a discard token"); return }
-        let originalLength = fixture.owner.store.getPeriod(periodId: openID)?.committedLength ?? 0
-        _ = try await fixture.owner.accept(bytes: batch(generation, id: "86868686868686868686868686868686", queuedAtMs: 1_700_000_100_001, text: "appended after confirmation"), direction: "extension_to_host")
-        #expect((fixture.owner.store.getPeriod(periodId: openID)?.committedLength ?? 0) > originalLength)
+        let refusedID = try #require(first["period_id"] as? String)
+        try store.finalizePeriod(periodId: refusedID, reason: "test", civilDate: fixture.clock.wallNow(), timeZone: fixture.clock.timeZone())
+        fixture.clock.advance(seconds: 2)
+        let second = try reply(await fixture.owner.accept(bytes: batch(generation, id: "86868686868686868686868686868686", queuedAtMs: 1_700_000_100_001), direction: "extension_to_host"))
+        let openID = try #require(second["period_id"] as? String)
+        try #require(openID != refusedID)
+        let openBytes = try Data(contentsOf: store.periodFileURL(for: openID))
+        let refusedAge = store.getEarliestHeldMs()
+        #expect(refusedAge > 0)
+
+        store.markRefused([refusedID, openID])
+        #expect(store.offeredForDiscard() == [refusedID])
         fixture.injector.setFailure { point in
             if point == .sync { throw BrowserIntakeStoreError.localIO }
         }
-        #expect(!fixture.owner.store.discardPendingPages(token).durablyCompleted)
+        #expect(store.discardOffered() == .notFinished)
         fixture.injector.setFailure(nil)
-        #expect(fixture.owner.store.getEarliestHeldMs() == originalAge)
-        let result = fixture.owner.store.discardPendingPages(token)
-        #expect(result.durablyCompleted)
-        #expect(try Data(contentsOf: fixture.owner.store.periodFileURL(for: openID)).isEmpty)
-        #expect(fixture.owner.store.getEarliestHeldMs() == 0)
-        fixture.clock.advance(seconds: 2)
+        #expect(store.getEarliestHeldMs() == refusedAge)
+        #expect(store.discardOffered() == .removed)
+        #expect(!FileManager.default.fileExists(atPath: store.periodFileURL(for: refusedID).path))
+        #expect(store.getPeriod(periodId: openID)?.state == "open")
+        #expect(try Data(contentsOf: store.periodFileURL(for: openID)) == openBytes)
+        #expect(store.getEarliestHeldMs() > refusedAge)
         let repeated = try reply(await fixture.owner.accept(bytes: batch(generation, id: "85858585858585858585858585858585", queuedAtMs: 1_700_000_100_000), direction: "extension_to_host"))
-        #expect(repeated["period_id"] as? String == openID)
-        #expect(fixture.owner.store.getEarliestHeldMs() == 0)
-        let delta = Data("""
-        {"type":"batch","destination_generation":"\(generation)","inst":"instance-one","batch_id":"87878787878787878787878787878787","queued_at_ms":1700000100002,"records":[{"t":"delta","ts":1700000100002,"ctx":"context-one","op":"add","block":{"id":"b","text":"delta"}}]}
-        """.utf8)
-        #expect(try reply(await fixture.owner.accept(bytes: delta, direction: "extension_to_host"))["reason"] as? String == "snapshot_required")
-        let snapshotReply = try reply(await fixture.owner.accept(bytes: batch(generation, id: "88888888888888888888888888888888", queuedAtMs: 1_700_000_100_003), direction: "extension_to_host"))
-        #expect(snapshotReply["result"] as? String == "accepted")
-        let replacementAge = fixture.owner.store.getEarliestHeldMs()
-        #expect(replacementAge > originalAge)
-        await fixture.owner.stopAndDrain()
-        let reopened = try self.fixture(date: fixture.clock.wallNow(), syncPaused: { true }, existingRoot: fixture.root)
-        defer { reopened.owner.stop() }
-        await reopened.owner.start()
-        #expect(reopened.owner.store.getEarliestHeldMs() == replacementAge)
-        let custody = try #require(reopened.owner.authority.status()["custody"] as? [String: Bool])
-        #expect(custody["stale"] == false)
+        #expect(repeated["result"] as? String == "duplicate")
+    }
+
+    @Test func losingTheJournalStopsOfferingRefusedPagesAtOnce() async throws {
+        // Sync is paused, so no delivery pass runs to notice.
+        let fixture = try fixture(syncPaused: { true })
+        defer { fixture.owner.stop(); try? FileManager.default.removeItem(at: fixture.root) }
+        await fixture.owner.start()
+        await fixture.updateRoute(.url("http://127.0.0.1"))
+        let store = fixture.owner.store
+        let generation = try #require(store.getDestinationGeneration())
+        let accepted = try reply(await fixture.owner.accept(bytes: batch(generation, id: "87878787878787878787878787878787", queuedAtMs: 1_700_000_100_000), direction: "extension_to_host"))
+        let id = try #require(accepted["period_id"] as? String)
+        try store.finalizePeriod(periodId: id, reason: "test", civilDate: fixture.clock.wallNow(), timeZone: fixture.clock.timeZone())
+        store.markRefused([id])
+        #expect(store.offeredForDiscard() == [id])
+        await fixture.updateRoute(.held)
+        try await waitUntil { store.offeredForDiscard() == [] }
+        #expect(store.getPeriod(periodId: id)?.state == "finalized")
+    }
+
+    @Test @MainActor func aConfirmedDiscardReachesSettingsAndTheStatusSnapshot() async throws {
+        let paired = pairing(instanceID: "browser-discard-test")
+        let credentials = PairingCredentialStore(store: PairingStore(pairing: paired))
+        _ = try credentials.load()
+        let fixture = try fixture(token: PairingCredentialStore.identityToken(for: paired),
+            pairingGeneration: credentials.pairingGeneration, syncPaused: { true })
+        defer { fixture.owner.stop(); try? FileManager.default.removeItem(at: fixture.root) }
+        let state = AppState.forSnapshot()
+        await state.configureBrowserIntake(owner: fixture.owner, credentialStore: credentials)
+        await fixture.owner.start()
+        let listener = BrowserHostListener(limits: BrowserHostLimits(projection: fixture.projection),
+            snapshot: state.browserHostSnapshot, updateGate: BrowserHostUpdateGate(checkForUpdates: {}))
+        let socketRoot = URL(fileURLWithPath: "/private/var/tmp/sbd-\(UUID().uuidString.prefix(8))", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: socketRoot) }
+        await listener.start(rootURL: socketRoot, owner: fixture.owner, projection: fixture.projection,
+            registration: BrowserHostRegistrationReport(outcomes: [:], changedAny: false), generation: 1)
+        state.browserHostListener = listener
+
+        let store = fixture.owner.store
+        let generation = try #require(store.getDestinationGeneration())
+        let accepted = try reply(await fixture.owner.accept(bytes: batch(generation, id: "88888888888888888888888888888888", queuedAtMs: 1_700_000_100_000), direction: "extension_to_host"))
+        let id = try #require(accepted["period_id"] as? String)
+        try store.finalizePeriod(periodId: id, reason: "test", civilDate: fixture.clock.wallNow(), timeZone: fixture.clock.timeZone())
+        store.markRefused([id])
+        await listener.refreshSnapshot()
+        #expect(state.browserHostSnapshot.value.hasRefusedPeriods)
+
+        state.browserPendingDiscard.openSettings()
+        state.refreshBrowserPendingDiscard()
+        try await waitUntil { state.browserPendingDiscard.canRequestDiscard }
+        state.browserPendingDiscard.requestDiscard()
+        state.confirmBrowserPendingDiscard()
+        try await waitUntil { state.browserPendingDiscard.showsDiscarded }
+        #expect(store.getPeriod(periodId: id)?.state == "discarded")
+        try await waitUntil { !state.browserHostSnapshot.value.hasRefusedPeriods }
+        await listener.close(reason: .ordinaryQuit, generation: 2)
     }
 #endif
 
@@ -1958,10 +2002,7 @@ struct BrowserSpoolLifecycleTests {
         #expect(period.state == "finalized")
         #expect(period.ackDurable)
         #expect(try Data(contentsOf: payloadURL) == payload)
-        guard case .present = fixture.owner.store.pendingDiscardInventory() else {
-            Issue.record("Unreleased browser custody should remain in the pending inventory")
-            return
-        }
+        #expect(fixture.owner.store.offeredForDiscard() == [])
     }
 
     @Test func equalByteCollisionTwinsRemainAmbiguousAndUnmatchedListingPosts() async throws {
@@ -2860,7 +2901,7 @@ struct BrowserSpoolLifecycleTests {
         #expect(accepted["period_id"] as? String == advertisedPeriod)
 
         // 3. Unpairing while holding data keeps boundary waiter armed to finalize locally without replacement,
-        // and parks cleanly after owner discards pending pages and crosses the next boundary pass.
+        // and parks cleanly once the held pages are gone and the next boundary pass is crossed.
         try pairFixture.owner.credentialWillChange()
         try pairFixture.owner.credentialDidChange(identityToken: nil)
         pairFixture.clock.advance(seconds: 301)
@@ -2868,15 +2909,19 @@ struct BrowserSpoolLifecycleTests {
         #expect(pairFixture.owner.store.getOpenPeriodId() == nil)
         #expect(await pairFixture.clock.waitForSleepCount(2))
 
-        guard case .present(let token) = pairFixture.owner.pendingDiscardInventory() else {
-            Issue.record("Expected pending finalized custody after unpair")
-            return
-        }
-        #expect(pairFixture.owner.store.discardPendingPages(token).durablyCompleted)
+        let pairStore = pairFixture.owner.store
+        #expect(pairStore.offeredForDiscard() == [])
+        let held = try #require(pairStore.getPeriod(periodId: advertisedPeriod))
+        let proof = BrowserIngestAck(generation: generation, periodId: advertisedPeriod,
+            sha256: try #require(held.fileSha256), size: UInt64(held.committedLength), metadata: nil,
+            requestedDay: try #require(held.requestedDay), requestedSegment: try #require(held.requestedSegment),
+            canonicalKey: held.requestedSegment, status: .ok)
+        try pairStore.publishDeliveryAck(proof)
+        try pairStore.releaseProven(periodId: advertisedPeriod, binding: proof, nowMs: pairStore.getFloorMs())
         let sleepsBeforeFinalBoundary = pairFixture.clock.sleepCount()
         pairFixture.clock.advance(seconds: 301)
         try await Task.sleep(for: .milliseconds(50))
-        // After the boundary pass GCs the removed/discarded work, no further sleeps register.
+        // After the boundary pass GCs the delivered work, no further sleeps register.
         let sleepsAfterPark = pairFixture.clock.sleepCount()
         #expect(sleepsAfterPark <= sleepsBeforeFinalBoundary + 1)
         pairFixture.clock.advance(seconds: 600)
@@ -2885,7 +2930,7 @@ struct BrowserSpoolLifecycleTests {
     }
 
     @Test func ownerDiscardFailedStoreAndCrashRestartOffBehaveDurably() async throws {
-        // 1. Owner-discarded open period while OFF does not spin forever and keeps duplicate receipt.
+        // 1. Owner-discarded period while OFF does not spin forever and keeps duplicate receipt.
         let discardFixture = try fixture(syncPaused: { true }, intakeEnabled: true)
         defer { discardFixture.owner.stop(); try? FileManager.default.removeItem(at: discardFixture.root) }
         await discardFixture.owner.start()
@@ -2894,21 +2939,20 @@ struct BrowserSpoolLifecycleTests {
         let firstBytes = batch(gen, id: "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4", queuedAtMs: 1_700_000_100_000)
         let firstReply = try reply(await discardFixture.owner.accept(bytes: firstBytes, direction: "extension_to_host"))
         let discardedID = try #require(firstReply["period_id"] as? String)
-        guard case .present(let token) = discardFixture.owner.pendingDiscardInventory() else {
-            Issue.record("Expected discard token for open period")
-            return
-        }
-        #expect(discardFixture.owner.store.discardPendingPages(token).durablyCompleted)
         await discardFixture.owner.setIntakeEnabled(false)
         discardFixture.clock.advance(seconds: 301)
-        #expect(await waitForPeriodState(discardFixture, periodId: discardedID, state: "discarded"))
+        #expect(await waitForPeriodState(discardFixture, periodId: discardedID, state: "finalized"))
+        #expect(await discardFixture.clock.waitForSleepCount(2))
+        discardFixture.owner.store.markRefused([discardedID])
+        #expect(discardFixture.owner.store.discardOffered() == .removed)
+        discardFixture.clock.advance(seconds: 301)
         try await Task.sleep(for: .milliseconds(40))
-        #expect(discardFixture.clock.sleepCount() == 1)
+        #expect(discardFixture.clock.sleepCount() == 2)
         let replay = try reply(await discardFixture.owner.accept(bytes: firstBytes, direction: "extension_to_host"))
         #expect(replay["result"] as? String == "duplicate")
         discardFixture.clock.advance(seconds: 600)
         try await Task.sleep(for: .milliseconds(40))
-        #expect(discardFixture.clock.sleepCount() == 1)
+        #expect(discardFixture.clock.sleepCount() == 2)
 
         // 2. Failed store parks boundary waiter AND runDelivery propagates getAllFinalizedPeriods() failure via statusChangeHandler.
         let failedFixture = try fixture(intakeEnabled: false)

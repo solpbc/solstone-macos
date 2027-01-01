@@ -57315,97 +57315,97 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "wartende Browserseiten verwerfen"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard waiting browser pages"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "descartar las páginas del navegador en espera"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "supprimer les pages web en attente"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "भेजने की प्रतीक्षा वाले ब्राउज़र पेज हटाएँ"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "buang halaman browser yang menunggu"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scarta le pagine del browser in attesa"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "待機中のブラウザのページを破棄"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "대기 중인 브라우저 페이지 버리기"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "प्रतीक्षेतील ब्राउझर पेज टाकून द्या"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ပို့ရန် စောင့်နေသည့် ဘရောက်ဇာစာမျက်နှာများ ဖယ်ပစ်"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "descartar páginas do navegador em espera"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "వేచి ఉన్న బ్రౌజర్ పేజీలను వదలండి"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ละทิ้งหน้าเว็บที่รอส่ง"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "bỏ các trang trình duyệt đang chờ"
+            "value": "discard pages that won't go into your journal"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "丢弃等待中的浏览器页面"
+            "value": "discard pages that won't go into your journal"
           }
         }
       }
@@ -57515,97 +57515,97 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Browserseiten, die noch darauf warten, in dein Journal zu gehen, werden von diesem Gerät gelöscht."
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages still waiting to go into your journal will be deleted from this device."
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "las páginas del navegador que todavía esperan entrar en tu diario se eliminarán de este dispositivo."
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "les pages de navigateur encore en attente d’entrer dans ton journal seront supprimées de cet appareil."
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके जर्नल में जाने की प्रतीक्षा कर रहे ब्राउज़र पेज इस डिवाइस से मिटा दिए जाएँगे।"
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "halaman browser yang masih menunggu masuk ke jurnal Anda akan dihapus dari perangkat ini."
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "le pagine del browser ancora in attesa di entrare nel tuo diario saranno eliminate da questo dispositivo."
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "まだジャーナルに入るのを待っているブラウザのページは、このデバイスから削除されます。"
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "아직 내 저널로 전송 대기 중인 브라우저 페이지가 이 기기에서 삭제됩니다."
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "तुमच्या जर्नलमध्ये जाण्याच्या प्रतीक्षेत असलेली ब्राउझर पेज या डिव्हाइसवरून हटवली जातील."
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "သင့်ဂျာနယ်ထဲသို့ ဝင်ရန် စောင့်နေဆဲ ဘရောက်ဇာစာမျက်နှာများကို ဤစက်မှ ဖျက်မည်။"
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "as páginas do navegador que ainda aguardam ir para o seu diário serão excluídas deste dispositivo."
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ జర్నల్‌లోకి వెళ్ళడానికి ఇంకా వేచి ఉన్న బ్రౌజర్ పేజీలు ఈ పరికరం నుండి తొలగించబడతాయి."
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "หน้าจากเบราว์เซอร์ที่ยังรอเข้า journal ของคุณจะถูกลบออกจากอุปกรณ์นี้"
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "các trang trình duyệt vẫn đang chờ đưa vào nhật ký của bạn sẽ bị xóa khỏi thiết bị này."
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仍在等待进入你的 journal 的浏览器页面会从这台设备删除。"
+            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
           }
         }
       }

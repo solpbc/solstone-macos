@@ -464,7 +464,7 @@ struct SettingsView: View {
 #endif
         }
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        .onChange(of: appState.browserHostSnapshot.value) { _, _ in
+        .onChange(of: appState.browserHostSnapshot.publications) { _, _ in
             appState.refreshBrowserPendingDiscard()
         }
 #endif

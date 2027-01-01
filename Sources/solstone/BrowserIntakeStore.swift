@@ -50,9 +50,9 @@ enum BrowserIntakeIOPoint: Sendable, Equatable {
     case ownerFailurePublication
 }
 
+/// Batches the journal refused for what they contain. Pages that are only waiting are never in one.
 public struct BrowserPendingDiscardToken: Sendable, Equatable {
     let storeIncarnation: UUID
-    let openPeriodId: String?
     let finalizedPeriodIds: [String]
 }
 
@@ -62,8 +62,19 @@ public enum BrowserPendingDiscardInventory: Sendable, Equatable {
     case present(BrowserPendingDiscardToken)
 }
 
+/// How a discard ended. Only `removed` may be shown as discarded.
+enum BrowserPendingDiscardResult: Sendable, Equatable {
+    /// Something was deleted, and no batch asked for is still refused. One that had stopped being
+    /// refused by then was left alone.
+    case removed
+    /// A batch is being sent, or a step failed. It is still offered.
+    case notFinished
+    /// No batch asked for is refused any more. Nothing was deleted.
+    case nothingToRemove
+}
+
 struct BrowserPendingDiscardObservation: Sendable {
-    let durablyCompleted: Bool
+    let result: BrowserPendingDiscardResult
     let inventory: BrowserPendingDiscardInventory
 }
 
@@ -154,6 +165,9 @@ public final class BrowserIntakeStore: @unchecked Sendable {
 
     public var crashPoint: BrowserIntakeCrashPoint = .none
     private var deliveryFailure: String?
+    /// Batches whose last finished attempt the paired journal refused for what they contain. Kept in
+    /// memory only: after a restart the next pass finds them again.
+    private var refusedPeriodIDs: Set<String> = []
     private var _isPaused: Bool = false
     public var isPaused: Bool {
         lock.withLock { _isPaused }
@@ -350,6 +364,29 @@ public final class BrowserIntakeStore: @unchecked Sendable {
 
     func setDeliveryFailure(_ failure: String?) {
         lock.withLock { deliveryFailure = failure }
+    }
+
+    /// Records how an attempt to deliver a batch ended. Anything but a refusal from the journal that
+    /// is still paired leaves the batch waiting. A reload can change the identity and keep the
+    /// generation, so both have to match.
+    func finishDeliveryAttempt(periodId: String, refused: Bool, identity: String, generation: String?) {
+        lock.withLock {
+            if refused, generation != nil, BrowserOpaqueString.equals(destinationGeneration, generation),
+               BrowserOpaqueString.equals(activeIdentityToken, identity) {
+                refusedPeriodIDs.insert(periodId)
+            } else {
+                refusedPeriodIDs.remove(periodId)
+            }
+        }
+    }
+
+    /// For when no journal can answer. Returns whether any batch counted as refused.
+    @discardableResult
+    func forgetRefusedPeriods() -> Bool {
+        lock.withLock {
+            defer { refusedPeriodIDs.removeAll() }
+            return !refusedPeriodIDs.isEmpty
+        }
     }
 
     func validateMutationPath(_ url: URL) throws {
@@ -954,6 +991,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         recalculateCounters(clearStalenessWhenEmpty: true)
     }
 
+    /// Earlier versions wrote these while discarding an open period.
     private static func isDiscardTempName(_ name: String) -> Bool {
         let prefix = ".browser_pages.jsonl."
         let suffix = ".discard.tmp"
@@ -967,11 +1005,12 @@ public final class BrowserIntakeStore: @unchecked Sendable {
     /// What a discard copy is for, beside a period that still holds pages. The file stands whenever
     /// it has the bytes its row names. The copy comes back only for a file that lost them to a
     /// discard that never committed. When neither one fits, both stay as they are.
+    /// An open period's copy is from an earlier version, which could discard one.
     private func discardCopyUse(state: String?, committed: Int, sha256: String?, payload: URL, copy: URL) throws -> DiscardCopyUse {
         if state == "open" || state == "finalizing" {
             let held = try Self.fileByteCount(payload) ?? 0
             if held >= committed { return .drop }
-            // A discard empties the file only while the period is open.
+            // That discard emptied the file only while the period was open.
             return try state == "open" && held == 0 && Self.fileByteCount(copy) == committed ? .restore : .leave
         }
         guard let sha256 else { return .leave }
@@ -1537,6 +1576,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         guard !isStoreFailed, !deliveryStopped else { throw BrowserIntakeStoreError.localIO }
 
         guard let token, !token.isEmpty else {
+            refusedPeriodIDs.removeAll()
             if destinationGeneration != nil {
                 try execute("INSERT OR REPLACE INTO connection (id, destination_generation) VALUES (1, NULL);")
             }
@@ -1548,6 +1588,10 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         }
 
         let digest = Self.identityDigest(of: token)
+        // Before anything here can fail: another journal may take what the last one refused.
+        if mode == .replace || !BrowserOpaqueString.equals(activeIdentityToken, digest) {
+            refusedPeriodIDs.removeAll()
+        }
         let durableNowMs = try updateFloorMsLocked(wallNowMs: max(storedFloorMs, nowMs))
         let shouldMint: Bool
         switch mode {
@@ -1576,21 +1620,22 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         return destinationGeneration
     }
 
-    /// Count of finalized non-empty periods queued to deliver (excluding open periods and
-    /// non-deliverable/refused failure states). Fail-closed `0` on store/SQLite errors.
+    /// Count of finalized non-empty periods queued to deliver (excluding open periods, periods the
+    /// journal refused and local failure states). Fail-closed `0` on store/SQLite errors.
     public func finalizedWaitingCount() -> Int {
         lock.lock()
         defer { lock.unlock() }
         guard !isStoreFailed, !deliveryStopped else { return 0 }
         if let failure = deliveryFailure,
-           ["journal_rejected", "age_policy", "local_io", "unaccepted_lost"].contains(failure) {
+           ["age_policy", "local_io", "unaccepted_lost"].contains(failure) {
             return 0
         }
         do {
-            return try query("SELECT COUNT(*) FROM periods WHERE state = 'finalized' AND committed_length > 0") { stmt in
+            let held = try query("SELECT COUNT(*) FROM periods WHERE state = 'finalized' AND committed_length > 0") { stmt in
                 guard try stepChecked(stmt) == SQLITE_ROW else { return 0 }
                 return Int(sqlite3_column_int64(stmt, 0))
             }
+            return try max(0, held - refusedFinalizedIDsLocked().count)
         } catch {
             return 0
         }
@@ -1605,14 +1650,14 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         if isStoreFailed {
             return heldPayloadBytes > 0
         }
-        guard let failure = deliveryFailure else { return false }
-        if failure == "unaccepted_lost" {
+        if deliveryFailure == "unaccepted_lost" {
             return true
         }
-        guard ["journal_rejected", "age_policy", "local_io"].contains(failure) else {
-            return false
-        }
         do {
+            if try !refusedFinalizedIDsLocked().isEmpty { return true }
+            guard let failure = deliveryFailure, ["age_policy", "local_io"].contains(failure) else {
+                return false
+            }
             let count = try query("SELECT COUNT(*) FROM periods WHERE state = 'finalized' AND committed_length > 0") { stmt in
                 guard try stepChecked(stmt) == SQLITE_ROW else { return 0 }
                 return Int(sqlite3_column_int64(stmt, 0))
@@ -1627,33 +1672,33 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         lock.withLock { destinationGeneration }
     }
 
+    /// The refused batches still held here, oldest first.
+    private func refusedFinalizedIDsLocked() throws -> [String] {
+        guard !refusedPeriodIDs.isEmpty else { return [] }
+        return try query("SELECT period_id FROM periods WHERE state = 'finalized' AND committed_length > 0 ORDER BY created_at_ms") { stmt in
+            var ids: [String] = []
+            while true {
+                let rc = try stepChecked(stmt)
+                if rc == SQLITE_DONE { return ids }
+                guard rc == SQLITE_ROW, let id = Self.readText(stmt, 0) else { throw BrowserIntakeStoreError.localIO }
+                if refusedPeriodIDs.contains(id) { ids.append(id) }
+            }
+        }
+    }
+
+    /// What settings may offer to discard. A batch stays in it while it is being sent again.
     public func pendingDiscardInventory() -> BrowserPendingDiscardInventory {
         lock.lock()
         defer { lock.unlock() }
+        return pendingDiscardInventoryLocked()
+    }
+
+    private func pendingDiscardInventoryLocked() -> BrowserPendingDiscardInventory {
         guard !isStoreFailed else { return .unavailable }
         do {
-            let open = try query("SELECT period_id, committed_length FROM periods WHERE state = 'open' ORDER BY created_at_ms DESC LIMIT 1") { stmt -> (String, Int)? in
-                guard try stepChecked(stmt) == SQLITE_ROW,
-                      let id = Self.readText(stmt, 0) else { return nil }
-                return (id, Int(sqlite3_column_int64(stmt, 1)))
-            }
-            let reserved = Set(stagingPeriodIDs.values)
-            let finalized = try query("SELECT period_id FROM periods WHERE state IN ('finalized', 'delivered', 'removed') AND cleanup_durable = 0 AND committed_length > 0 ORDER BY created_at_ms") { stmt in
-                var ids: [String] = []
-                while true {
-                    let rc = try stepChecked(stmt)
-                    if rc == SQLITE_DONE { return ids }
-                    guard rc == SQLITE_ROW, let id = Self.readText(stmt, 0) else { throw BrowserIntakeStoreError.localIO }
-                    if !reserved.contains(id) { ids.append(id) }
-                }
-            }
-            let hasOpenBytes = (open?.1 ?? 0) > 0
-            guard hasOpenBytes || !finalized.isEmpty else { return .empty }
-            return .present(BrowserPendingDiscardToken(
-                storeIncarnation: storeIncarnation,
-                openPeriodId: open?.0,
-                finalizedPeriodIds: finalized
-            ))
+            let ids = try refusedFinalizedIDsLocked()
+            guard !ids.isEmpty else { return .empty }
+            return .present(BrowserPendingDiscardToken(storeIncarnation: storeIncarnation, finalizedPeriodIds: ids))
         } catch {
             return .unavailable
         }
@@ -1663,59 +1708,44 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         guard token.storeIncarnation == storeIncarnation, !isStoreFailed else {
-            return BrowserPendingDiscardObservation(durablyCompleted: false, inventory: .unavailable)
+            return BrowserPendingDiscardObservation(result: .notFinished, inventory: .unavailable)
         }
 
-        let ids = Array(Set(token.finalizedPeriodIds + (token.openPeriodId.map { [$0] } ?? []))).sorted()
-        var failed = false
-        for id in ids {
-            if stagingPeriodIDs.values.contains(id) { continue }
+        var removed = false
+        var unfinished = false
+        for id in token.finalizedPeriodIds where refusedPeriodIDs.contains(id) {
+            if stagingPeriodIDs.values.contains(id) {
+                unfinished = true
+                continue
+            }
+            let stored = getPeriodLocked(periodId: id)
+            // A row that can't be read fails the store. It doesn't mean the batch is gone.
+            guard !isStoreFailed else {
+                unfinished = true
+                break
+            }
+            guard let period = stored, period.state == "finalized" else {
+                refusedPeriodIDs.remove(id)
+                continue
+            }
             do {
-                guard let period = getPeriodLocked(periodId: id) else { continue }
-                if period.state == "discarded" || (period.cleanupDurable && !FileManager.default.fileExists(atPath: periodFileURL(for: id).path)) {
-                    continue
-                }
-                if id == token.openPeriodId && period.state == "open" {
-                    try emptyOpenPeriodForDiscardLocked(period)
-                } else if period.state == "finalized" || period.state == "delivered" || period.state == "removed" {
-                    try removeFinalizedPeriodForDiscardLocked(period)
-                }
+                try removeFinalizedPeriodForDiscardLocked(period)
+                refusedPeriodIDs.remove(id)
+                removed = true
             } catch {
-                failed = true
-                Logger.storage.error("Browser waiting-page discard failed for period \(id, privacy: .public): \(error.localizedDescription, privacy: .public)")
+                unfinished = true
+                Logger.storage.error("Browser refused-page discard failed for period \(id, privacy: .public): \(error.localizedDescription, privacy: .public)")
             }
         }
         recalculateCounters()
-        return BrowserPendingDiscardObservation(durablyCompleted: !failed, inventory: pendingDiscardInventoryLocked())
-    }
-
-    private func pendingDiscardInventoryLocked() -> BrowserPendingDiscardInventory {
-        guard !isStoreFailed else { return .unavailable }
-        do {
-            let open = try query("SELECT period_id, committed_length FROM periods WHERE state = 'open' ORDER BY created_at_ms DESC LIMIT 1") { stmt -> (String, Int)? in
-                guard try stepChecked(stmt) == SQLITE_ROW,
-                      let id = Self.readText(stmt, 0) else { return nil }
-                return (id, Int(sqlite3_column_int64(stmt, 1)))
-            }
-            let reserved = Set(stagingPeriodIDs.values)
-            let finalized = try query("SELECT period_id FROM periods WHERE state IN ('finalized', 'delivered', 'removed') AND cleanup_durable = 0 AND committed_length > 0 ORDER BY created_at_ms") { stmt in
-                var ids: [String] = []
-                while true {
-                    let rc = try stepChecked(stmt)
-                    if rc == SQLITE_DONE { return ids }
-                    guard rc == SQLITE_ROW, let id = Self.readText(stmt, 0) else { throw BrowserIntakeStoreError.localIO }
-                    if !reserved.contains(id) { ids.append(id) }
-                }
-            }
-            guard (open?.1 ?? 0) > 0 || !finalized.isEmpty else { return .empty }
-            return .present(BrowserPendingDiscardToken(
-                storeIncarnation: storeIncarnation,
-                openPeriodId: open?.0,
-                finalizedPeriodIds: finalized
-            ))
-        } catch {
-            return .unavailable
+        let inventory = pendingDiscardInventoryLocked()
+        if removed, inventory == .empty, deliveryFailure == "journal_rejected" {
+            deliveryFailure = nil
         }
+        return BrowserPendingDiscardObservation(
+            result: unfinished ? .notFinished : removed ? .removed : .nothingToRemove,
+            inventory: inventory
+        )
     }
 
     private func discardBackupURL(for payloadURL: URL) -> URL {
@@ -1771,49 +1801,6 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         }
     }
 
-    private func emptyOpenPeriodForDiscardLocked(_ period: BrowserStoredPeriod) throws {
-        let payload = periodFileURL(for: period.periodId)
-        // With nothing committed, any copy here is from a discard that finished.
-        if period.committedLength == 0 { try removeDiscardBackupLocked(discardBackupURL(for: payload)) }
-        let backup = try makeDiscardBackupLocked(for: payload)
-        let temp = payload.deletingLastPathComponent().appendingPathComponent(".browser_pages.jsonl.\(UUID().uuidString).discard.tmp")
-        do {
-            try ioInjector.check(.write)
-            guard FileManager.default.createFile(atPath: temp.path, contents: Data()) else { throw BrowserIntakeStoreError.localIO }
-            try Self.chmodPath(temp, 0o600)
-            let handle = try FileHandle(forWritingTo: temp)
-            defer { try? handle.close() }
-            try ioInjector.check(.sync)
-            try Self.fullSync(handle)
-            try ioInjector.check(.write)
-            guard Darwin.rename(temp.path, payload.path) == 0 else { throw BrowserIntakeStoreError.localIO }
-            try fsyncParentChecked(of: payload)
-            try execute("BEGIN IMMEDIATE;")
-            try query("UPDATE periods SET committed_length = 0, size = 0, file_sha256 = NULL WHERE period_id = ? AND state = 'open'") { stmt in
-                try bindTextChecked(stmt, 1, period.periodId)
-                guard try stepChecked(stmt) == SQLITE_DONE, sqlite3_changes(db) == 1 else { throw BrowserIntakeStoreError.localIO }
-            }
-            // Keep the receipt for duplicate replies, but no waiting bytes
-            // remain from it when this open period starts filling again.
-            try query("UPDATE receipts SET size_bytes = 0 WHERE period_id = ?") { stmt in
-                try bindTextChecked(stmt, 1, period.periodId)
-                guard try stepChecked(stmt) == SQLITE_DONE else { throw BrowserIntakeStoreError.localIO }
-            }
-            try query("DELETE FROM period_contexts WHERE period_id = ?") { stmt in
-                try bindTextChecked(stmt, 1, period.periodId)
-                guard try stepChecked(stmt) == SQLITE_DONE else { throw BrowserIntakeStoreError.localIO }
-            }
-            try execute("COMMIT;")
-        } catch {
-            try? rollbackIfActiveLocked()
-            try? FileManager.default.removeItem(at: temp)
-            do { try restoreDiscardBackupLocked(backup, to: payload) }
-            catch { isStoreFailed = true }
-            throw error
-        }
-        removeDiscardBackupBestEffort(backup)
-    }
-
     private func removeFinalizedPeriodForDiscardLocked(_ period: BrowserStoredPeriod) throws {
         let payload = periodFileURL(for: period.periodId)
         guard let digest = period.fileSha256 else { throw BrowserIntakeStoreError.localIO }
@@ -1824,7 +1811,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             try FileManager.default.removeItem(at: payload)
             try fsyncParentChecked(of: payload)
             try execute("BEGIN IMMEDIATE;")
-            try query("UPDATE periods SET state = 'discarded', cleanup_durable = 1 WHERE period_id = ? AND state IN ('finalized', 'delivered', 'removed')") { stmt in
+            try query("UPDATE periods SET state = 'discarded', cleanup_durable = 1 WHERE period_id = ? AND state = 'finalized'") { stmt in
                 try bindTextChecked(stmt, 1, period.periodId)
                 guard try stepChecked(stmt) == SQLITE_DONE, sqlite3_changes(db) == 1 else { throw BrowserIntakeStoreError.localIO }
             }
@@ -2189,17 +2176,6 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             try fsyncParentChecked(of: finalFileURL)
         } else {
             try Self.assertRegularFile(finalFileURL)
-        }
-
-        // With nothing committed, any copy here is from a discard that finished. It goes before the
-        // file takes new bytes, and the page is offered again if it can't.
-        if currentCommittedLen == 0 {
-            do {
-                try removeDiscardBackupLocked(discardBackupURL(for: finalFileURL))
-            } catch {
-                Logger.storage.error("Browser page waits for period \(pid, privacy: .public): an earlier discard's copy could not be cleared: \(error.localizedDescription, privacy: .public)")
-                throw BrowserIntakeStoreError.localIO
-            }
         }
 
         try Self.assertNoSymlinkAncestors(finalFileURL)

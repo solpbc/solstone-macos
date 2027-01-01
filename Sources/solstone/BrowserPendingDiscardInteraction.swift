@@ -56,7 +56,10 @@ struct BrowserPendingDiscardInteraction<Scope: Equatable & Sendable>: Sendable {
             // Losing a measurement proves neither removal nor a new scope.
             showsDiscarded = false
         case .empty:
+            // Nothing is offered any more, so neither the question nor "what's left" still holds.
             lastKnownScope = nil
+            if !isDiscarding { confirmation = nil }
+            showsFailure = false
         case .present(let scope):
             lastKnownScope = scope
             showsDiscarded = false
@@ -86,7 +89,7 @@ struct BrowserPendingDiscardInteraction<Scope: Equatable & Sendable>: Sendable {
 
     mutating func finishDiscard(
         _ request: DiscardRequest,
-        durablyCompleted: Bool,
+        result: BrowserPendingDiscardResult,
         inventory measured: BrowserPendingMaterial<Scope>
     ) {
         guard operation == request else { return }
@@ -94,8 +97,8 @@ struct BrowserPendingDiscardInteraction<Scope: Equatable & Sendable>: Sendable {
         confirmation = nil
         guard settingsOpen, request.window == window else { return }
         observe(measured)
-        showsDiscarded = durablyCompleted
-        showsFailure = !showsDiscarded
+        showsDiscarded = result == .removed
+        showsFailure = result == .notFinished && measured != .empty
     }
 
     private mutating func clearResultAndConfirmation() {

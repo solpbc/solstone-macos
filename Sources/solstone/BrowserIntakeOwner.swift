@@ -458,6 +458,7 @@ public actor BrowserIntakeOwner {
 
     private func routeChanged(from _: BrowserIntakeRouteCapability?, to _: BrowserIntakeRouteCapability?) {
         reconcileAboutRoute()
+        if routeState.currentRoute() == nil { store.forgetRefusedPeriods() }
         notifyStatusChanged()
     }
 

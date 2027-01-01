@@ -284,7 +284,7 @@ public final class AppState {
     }
 
     @ObservationIgnored private var browserIntakeOwner: BrowserIntakeOwner?
-    @ObservationIgnored private var browserHostListener: BrowserHostListener?
+    @ObservationIgnored var browserHostListener: BrowserHostListener?
     @ObservationIgnored private var runningApplicationsObserver: RunningApplicationsObserver?
     @ObservationIgnored private var browserIntakeStartupScheduled = false
     @ObservationIgnored private weak var lastBrowserUpdateController: UpdateController?
@@ -299,7 +299,7 @@ public final class AppState {
     @ObservationIgnored private var browserPendingDiscardRefreshRunning = false
     @ObservationIgnored private var browserPendingDiscardCompletion:
         (request: BrowserPendingDiscardInteraction<BrowserPendingDiscardToken>.DiscardRequest,
-         store: BrowserIntakeStore, durablyCompleted: Bool)?
+         store: BrowserIntakeStore, result: BrowserPendingDiscardResult)?
 #if DEBUG || SOLSTONE_TEST_SUPPORT
     @ObservationIgnored var browserPendingDiscardResultBarrier: @Sendable () async -> Void = {}
 #endif
@@ -1832,7 +1832,7 @@ public final class AppState {
                     if let completion = self.browserPendingDiscardCompletion, completion.store === store {
                         self.browserPendingDiscardCompletion = nil
                         self.browserPendingDiscard.finishDiscard(completion.request,
-                            durablyCompleted: completion.durablyCompleted,
+                            result: completion.result,
                             inventory: Self.browserPendingMaterial(inventory))
                     }
                 }
@@ -1862,11 +1862,13 @@ public final class AppState {
 #if DEBUG || SOLSTONE_TEST_SUPPORT
             await resultBarrier()
 #endif
-            await MainActor.run {
-                guard let self, self.browserIntakeStore === store else { return }
-                self.browserPendingDiscardCompletion = (request, store, observation.durablyCompleted)
+            let listener = await MainActor.run { () -> BrowserHostListener? in
+                guard let self, self.browserIntakeStore === store else { return nil }
+                self.browserPendingDiscardCompletion = (request, store, observation.result)
                 self.refreshBrowserPendingDiscard()
+                return self.browserHostListener
             }
+            await listener?.refreshSnapshot()
         }
     }
 

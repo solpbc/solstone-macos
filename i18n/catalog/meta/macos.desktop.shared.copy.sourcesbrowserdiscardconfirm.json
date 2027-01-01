@@ -1,6 +1,6 @@
 {
-  "description": "browser pages still waiting to go into your journal will be deleted from this device.",
-  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift. Sibling on Windows: windows.desktop.shared.copy.sourcesbrowserdiscardconfirm, Linux: linux.window.browserdiscardconfirm.",
+  "description": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift. Asks before deleting the pages the journal refused. Pages that are waiting stay. Sibling on Windows: windows.desktop.shared.copy.sourcesbrowserdiscardconfirm.",
   "surfaces": [
     "copy"
   ],
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 136,
-  "source_revision": "1c0f594b4c165a2aeb2c75de520a9dd473b485c1817f6edc3f86c452f431e28e",
+  "source_revision": "39884ca0e322cbce40ae688b9e895ec16033bca59f8b6b2d2a00af5a7e897808",
   "risk": "routine",
   "auto_merge": true
 }

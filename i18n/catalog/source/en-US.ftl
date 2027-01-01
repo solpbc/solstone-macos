@@ -811,11 +811,11 @@ macos.desktop.shared.copy.setupwindowtitle = set up solstone
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = connected now
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = discard waiting browser pages
+macos.desktop.shared.copy.sourcesbrowserdiscard = discard pages that won't go into your journal
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = discard pages
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = browser pages still waiting to go into your journal will be deleted from this device.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = browser pages that won't go into your journal, even when it's connected, will be deleted from this device.
 
 macos.desktop.shared.copy.sourcesbrowserheld = new browser pages aren't being taken in right now.
 
