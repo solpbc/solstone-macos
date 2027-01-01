@@ -10,12 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - apps you leave out under screen no longer stay out of computer sound, including apps already on your list. turn off computer sound under audio when you want it off.
-- while you set up your first journal, home now keeps it in view: what's waiting for it, then how many memories are still to go in. you can also create a journal from the menu bar.
-- when you connect to the journal on the same mac, the solstone app now checks that it's yours and shows "this is your journal" under its mark, instead of asking you about it. a pasted link still asks.
+- home no longer switches to status when something is waiting for your first journal, and you can create one from the menu bar. once your first journal connects, home shows how many memories are still to go in.
+- when you connect to the journal on this mac, the solstone app now checks that it's yours and shows "this is your journal" under its mark, instead of asking you to confirm the mark. with a pasted link, it still asks you to.
 
 ### Fixed
 
-- status and the menu bar could say "all caught up" while files, notes, photos or screenshots were still waiting on your mac for something like a journal update. now they say you're connected. open the source, or the folder, to see what it's waiting for.
+- status and the menu bar could say "all caught up" while files, notes, photos or screenshots were still waiting on your mac, such as for a journal update. now they say you're connected. open a source's or folder's page to see what it's waiting for.
 - if you started without a journal and created one later, you could be left on a settings page with setup unfinished. now the solstone app takes you through the last steps.
 
 ## [2.0.114] - 2026-12-31
