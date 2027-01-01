@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.115] - 2027-01-01
+
 ### Changed
 
 - apps you leave out under screen no longer stay out of computer sound, including apps already on your list. turn off computer sound under audio when you want it off.
