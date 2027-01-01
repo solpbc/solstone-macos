@@ -4322,3 +4322,5 @@ macos.uicopy.microphoneandcomputersound = microphone et son de l’ordinateur
 macos.uicopy.screenandcomputersound = écran et son de l’ordinateur
 
 macos.uicopy.sourceunavailableformat = { $unavailable } : indisponible. { $running } : en cours.
+
+macos.glow.guide.desktop.body.micdenied = l’accès au microphone est désactivé, donc une lueur s’ouvre en mode saisie. ce que tu écris va directement dans ton journal.

@@ -2147,3 +2147,5 @@ macos.uicopy.microphoneandcomputersound = micrô và âm thanh máy tính
 macos.uicopy.screenandcomputersound = màn hình và âm thanh máy tính
 
 macos.uicopy.sourceunavailableformat = { $unavailable } không có sẵn. { $running } đang chạy.
+
+macos.glow.guide.desktop.body.micdenied = quyền truy cập micrô đang tắt nên glow mở ở chế độ gõ. những gì bạn gõ đi trực tiếp vào nhật ký của bạn.

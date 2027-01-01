@@ -3992,3 +3992,5 @@ macos.uicopy.microphoneandcomputersound = ไมโครโฟนและเ�
 macos.uicopy.screenandcomputersound = หน้าจอและเสียงจากคอมพิวเตอร์
 
 macos.uicopy.sourceunavailableformat = { $unavailable } ใช้งานไม่ได้ { $running } กำลังทำงาน
+
+macos.glow.guide.desktop.body.micdenied = ปิดสิทธิ์เข้าถึงไมโครโฟนอยู่ glow จึงเปิดในโหมดพิมพ์ สิ่งที่คุณพิมพ์จะเข้า journal ของคุณโดยตรง

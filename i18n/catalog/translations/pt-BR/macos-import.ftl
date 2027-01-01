@@ -2316,3 +2316,5 @@ macos.uicopy.microphoneandcomputersound = microfone e som do computador
 macos.uicopy.screenandcomputersound = tela e som do computador
 
 macos.uicopy.sourceunavailableformat = indisponível: { $unavailable }. em execução: { $running }.
+
+macos.glow.guide.desktop.body.micdenied = o acesso ao microfone está desativado, então um glow abre no modo de digitação. o que você digita vai direto para o seu diário.

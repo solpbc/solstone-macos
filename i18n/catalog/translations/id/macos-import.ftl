@@ -2146,3 +2146,5 @@ macos.uicopy.microphoneandcomputersound = mikrofon dan suara komputer
 macos.uicopy.screenandcomputersound = layar dan suara komputer
 
 macos.uicopy.sourceunavailableformat = { $unavailable } tidak tersedia. { $running } berjalan.
+
+macos.glow.guide.desktop.body.micdenied = akses mikrofon nonaktif, sehingga glow terbuka dalam mode mengetik. apa yang Anda ketik langsung masuk ke jurnal Anda.

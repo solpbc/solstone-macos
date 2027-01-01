@@ -4324,3 +4324,5 @@ macos.uicopy.microphoneandcomputersound = microfono e audio del computer
 macos.uicopy.screenandcomputersound = schermo e audio del computer
 
 macos.uicopy.sourceunavailableformat = fonti non disponibili: { $unavailable }. in esecuzione: { $running }.
+
+macos.glow.guide.desktop.body.micdenied = l'accesso al microfono è disattivato, quindi un glow si apre in modalità scrittura. ciò che scrivi va direttamente nel tuo diario.

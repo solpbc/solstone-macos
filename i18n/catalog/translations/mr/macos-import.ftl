@@ -2232,3 +2232,5 @@ macos.uicopy.microphoneandcomputersound = मायक्रोफोन आण�
 macos.uicopy.screenandcomputersound = स्क्रीन आणि कॉम्प्युटरचा आवाज
 
 macos.uicopy.sourceunavailableformat = उपलब्ध नाही: { $unavailable }. सुरू: { $running }.
+
+macos.glow.guide.desktop.body.micdenied = मायक्रोफोनचा ॲक्सेस बंद आहे, त्यामुळे ग्लो टाइपिंग मोडमध्ये उघडतो. तुम्ही जे टाइप करता ते थेट तुमच्या जर्नलमध्ये जाते.

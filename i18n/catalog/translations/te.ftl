@@ -4189,3 +4189,5 @@ macos.uicopy.microphoneandcomputersound = మైక్రోఫోన్, కం
 macos.uicopy.screenandcomputersound = స్క్రీన్, కంప్యూటర్ ధ్వని
 
 macos.uicopy.sourceunavailableformat = { $unavailable }: అందుబాటులో లేదు. { $running }: నడుస్తోంది.
+
+macos.glow.guide.desktop.body.micdenied = మైక్రోఫోన్ యాక్సెస్ ఆఫ్‌లో ఉంది, కాబట్టి గ్లో టైపింగ్ మోడ్‌లో తెరుచుకుంటుంది. మీరు టైప్ చేసేది నేరుగా మీ జర్నల్‌కు వెళ్తుంది.

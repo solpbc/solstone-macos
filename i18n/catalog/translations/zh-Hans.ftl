@@ -3992,3 +3992,5 @@ macos.uicopy.microphoneandcomputersound = 麦克风和电脑声音
 macos.uicopy.screenandcomputersound = 屏幕和电脑声音
 
 macos.uicopy.sourceunavailableformat = { $unavailable }不可用。{ $running }正在运行。
+
+macos.glow.guide.desktop.body.micdenied = 麦克风权限已关闭，因此 glow 会以打字模式打开。你输入的内容会直接进入你的 journal。

@@ -4062,3 +4062,5 @@ macos.uicopy.microphoneandcomputersound = မိုက်ခရိုဖုန�
 macos.uicopy.screenandcomputersound = မျက်နှာပြင်နှင့် ကွန်ပျူတာအသံ
 
 macos.uicopy.sourceunavailableformat = { $unavailable } မရနိုင်ပါ။ { $running } လည်ပတ်နေသည်။
+
+macos.glow.guide.desktop.body.micdenied = မိုက်ခရိုဖုန်း ဝင်ရောက်အသုံးပြုခွင့် ပိတ်ထားသဖြင့် glow စာရိုက်မုဒ်ဖြင့် ပွင့်သည်။ ရိုက်သည့်စာ သင့်ဂျာနယ်သို့ တိုက်ရိုက် ရောက်သည်။

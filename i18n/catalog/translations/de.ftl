@@ -4171,3 +4171,5 @@ macos.uicopy.microphoneandcomputersound = Mikrofon und Computerton
 macos.uicopy.screenandcomputersound = Bildschirm und Computerton
 
 macos.uicopy.sourceunavailableformat = { $unavailable } nicht verfügbar. { $running } aktiv.
+
+macos.glow.guide.desktop.body.micdenied = Mikrofonzugriff ist aus, daher öffnet sich ein Glow im Tippmodus. was du tippst, geht direkt in dein Journal.
