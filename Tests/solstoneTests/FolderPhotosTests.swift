@@ -1599,6 +1599,27 @@ struct FolderPhotosTests {
         #expect(!quiet.holdsUncounted)
         #expect(quiet.hasRefusedPhoto)
         #expect(menuStatusLine(.connected, caughtUpUnknown: quiet.hasRefusedPhoto) == JournalPill.connected.text)
+
+        // The refusal must not conceal another copy that can still go on resume.
+        var mixed = try #require(await afterRefusal.readPhotoSyncState(folderID: fid))
+        mixed.applyWantedResponse(FolderPhotoWantedResponse(
+            collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
+            wanted: [PhotoWantedContractItem(
+                candidateID: "other", capturedAt: "2026-07-14T10:00:00Z", reasonKind: "initial_range",
+                deliveryMode: "preview_512", maxEdge: 512, maxBytes: 262_144,
+                selectionRevision: "srev-2", wantedRevision: "w-other", canReportGone: true
+            )]
+        ))
+        records[0]["mode"] = FolderMode.paused.rawValue
+        raw["folders"] = records
+        try JSONSerialization.data(withJSONObject: raw).write(to: ledger, options: .atomic)
+        let stopped = FolderSourceEngine(directory: copy)
+        await stopped.setFolderPhotosCapabilityListed(true)
+        await stopped.writePhotoSyncState(mixed, folderID: fid)
+        let held = await stopped.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: .distantPast)
+        #expect(held.sealedWaiting == 0)
+        #expect(held.hasRefusedPhoto)
+        #expect(held.holdsUncounted)
     }
 
     @Test

@@ -4574,9 +4574,11 @@ actor FolderSourceEngine {
             let sealedPending = folderDeliverable
                 ? f.pending.count(where: { $0.windowEndMs <= nowMs })
                 : 0
-            let sealedPhotoWaiting = (folderDeliverable && f.mode == .on && folderPhotosCapabilityListed == true)
-                ? (pState?.eligibleWantedCount ?? 0)
-                : 0
+            let activePhotos = f.mode != .off && f.sharedPhotoPathActive && pState?.lastStatus?.state != "off"
+            let eligiblePhotos = activePhotos ? (pState?.eligibleWantedCount ?? 0) : 0
+            let sealedPhotoWaiting = (folderDeliverable && f.mode == .on && folderPhotosCapabilityListed == true
+                && pState?.lastStatus?.state != "paused") ? eligiblePhotos : 0
+            let holdsCopies = eligiblePhotos > sealedPhotoWaiting && folderPhotosCapabilityListed != false
             let photosHeld = holdsPhotos(f) ? photosWaitingForAnswer[f.id] ?? 0 : 0
             let waiting = f.pending.count + photosHeld
             return FolderSummary(
@@ -4598,7 +4600,7 @@ actor FolderSourceEngine {
                 backfillTotal: backfillRemaining > 0 ? f.backfillDone + backfillRemaining : nil,
                 waiting: waiting,
                 sealedWaiting: sealedPending + sealedPhotoWaiting,
-                holdsBack: f.mode != .off && (photosHeld > 0 || (!folderDeliverable && waiting > 0)),
+                holdsBack: f.mode != .off && (holdsCopies || photosHeld > 0 || (!folderDeliverable && waiting > 0)),
                 deliveredTotal: f.deliveredTotal,
                 lastAddedAt: f.lastAddedMs.map { Date(timeIntervalSince1970: Double($0) / 1000.0) },
                 lastCheckedAt: f.lastCheckedMs.map { Date(timeIntervalSince1970: Double($0) / 1000.0) },
@@ -4618,8 +4620,7 @@ actor FolderSourceEngine {
                 olderPhotoHistoryScanned: pState?.olderPhotoHistoryScanned ?? false,
                 recognizedExport: pState?.lastStatus?.recognizedExport ?? pState?.recognizedExport,
                 photoStatus: pState?.statusSummary,
-                hasRefusedPhoto: f.mode != .off && f.sharedPhotoPathActive && pState?.lastStatus?.state != "off"
-                    && (pState.map { $0.eligibleWantedCount < $0.pendingWanted.count } ?? false),
+                hasRefusedPhoto: activePhotos && eligiblePhotos < (pState?.pendingWanted.count ?? 0),
                 includeSoftwarePackages: f.includesSoftwarePackages,
                 excludedPackages: f.excludedPackagesList,
                 softwarePackagesRechecking: softwarePackagesRechecking.contains(f.id)
