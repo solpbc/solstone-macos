@@ -567,15 +567,111 @@ struct QuietConnectedStatusTests {
         #expect(returningSnap.holdsUncounted)
         #expect(!returningSnap.hasRefusedItem)
 
-        // Verify legacy ledger.json without `refusedInvalid` decodes cleanly.
-        let ledgerURL = stateDir.appendingPathComponent("ledger.json")
-        let ledgerData = try Data(contentsOf: ledgerURL)
-        let rawObj = try #require(try JSONSerialization.jsonObject(with: ledgerData) as? [String: Any])
-        let legacyEngine = FolderSourceEngine(directory: stateDir, timeZone: { TimeZone(secondsFromGMT: 0)! })
+        // Verify an independently authored pre-change ledger.json omitting `refusedInvalid` decodes cleanly,
+        // and that excluded software packages with stale refusal flags are ignored by `hasRefusedItem`.
+        let legacyStateDir = base.appendingPathComponent("state-legacy", isDirectory: true)
+        try FileManager.default.createDirectory(at: legacyStateDir, withIntermediateDirectories: true)
+        let preChangeLedgerJSON = """
+        {
+          "v": 1,
+          "folders": [
+            {
+              "id": "legacy-folder-1",
+              "path": "\(folder.path)",
+              "name": "Docs",
+              "mode": "on",
+              "files": {
+                "legacy.md": {
+                  "relPath": "legacy.md",
+                  "device": 1,
+                  "inode": 42,
+                  "sizeBytes": 12,
+                  "modifiedMs": 1765630000000,
+                  "fileExtension": "md",
+                  "kind": "notes",
+                  "delivery": "content",
+                  "deliveredToJournal": true,
+                  "excludedBeforeSpan": false
+                },
+                "pkg/excluded.md": {
+                  "relPath": "pkg/excluded.md",
+                  "device": 1,
+                  "inode": 43,
+                  "sizeBytes": 16,
+                  "modifiedMs": 1765630000000,
+                  "fileExtension": "md",
+                  "kind": "notes",
+                  "delivery": "content",
+                  "deliveredToJournal": true,
+                  "excludedBeforeSpan": false,
+                  "refusedContentHash": "stale-hash",
+                  "excludedSoftwarePackage": true
+                }
+              },
+              "pending": []
+            }
+          ]
+        }
+        """
+        try Data(preChangeLedgerJSON.utf8).write(to: legacyStateDir.appendingPathComponent("ledger.json"))
+        let legacyEngine = FolderSourceEngine(directory: legacyStateDir, timeZone: { TimeZone(secondsFromGMT: 0)! })
         let legacySnap = await legacyEngine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: tClosed6)
-        #expect(rawObj["folders"] != nil)
         #expect(legacySnap.folders.count == 1)
         #expect(!legacySnap.hasRefusedItem)
+
+        // Verify a refused edit inside a software package clears when the package is retired.
+        let pkgFolder = base.appendingPathComponent("PkgRetire", isDirectory: true)
+        let pkgStateDir = base.appendingPathComponent("state-pkg-retire", isDirectory: true)
+        try FileManager.default.createDirectory(at: pkgFolder.appendingPathComponent("pkg/cores", isDirectory: true), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: pkgFolder.appendingPathComponent("pkg/variants", isDirectory: true), withIntermediateDirectories: true)
+        let pkgReadme = pkgFolder.appendingPathComponent("pkg/readme.md")
+        for (rel, body) in [
+            ("owner.md", "# owner\n"),
+            ("pkg/boards.txt", "b"),
+            ("pkg/platform.txt", "p"),
+            ("pkg/cores/a.c", "c"),
+            ("pkg/variants/b.h", "h"),
+            ("pkg/readme.md", "# pkg v1\n"),
+        ] {
+            let fileURL = pkgFolder.appendingPathComponent(rel)
+            try Data(body.utf8).write(to: fileURL)
+            try FileManager.default.setAttributes([.modificationDate: t0], ofItemAtPath: fileURL.path)
+        }
+        let pkgEngine = FolderSourceEngine(directory: pkgStateDir, timeZone: { TimeZone(secondsFromGMT: 0)! })
+        guard case .added(let pkgID) = await pkgEngine.checkAndAddFolder(rawPath: pkgFolder.path, overlapContext: .init()) else {
+            Issue.record("expected software-package folder added")
+            return
+        }
+        #expect(await pkgEngine.setIncludeSoftwarePackages(id: pkgID, on: true))
+        _ = await pkgEngine.selectSpan(id: pkgID, span: .allOfIt)
+        #expect(await pkgEngine.confirmFolder(id: pkgID, now: t0))
+        _ = await pkgEngine.scanAll(now: t0)
+        while let upload = await pkgEngine.nextDelivery(now: tClosed1, ownerPaused: false) {
+            await pkgEngine.recordAnswer(.delivered(), for: upload, now: tClosed1)
+        }
+        #expect(!(await pkgEngine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: tClosed1).hasRefusedItem))
+
+        // Edit pkg/readme.md and refuse it via .invalid.
+        try Data("# pkg v2 refused\n".utf8).write(to: pkgReadme)
+        try FileManager.default.setAttributes([.modificationDate: tEdit1], ofItemAtPath: pkgReadme.path)
+        _ = await pkgEngine.scanAll(now: tEdit1.addingTimeInterval(5))
+        let pkgBadUpload = try #require(await pkgEngine.nextDelivery(now: tClosed2, ownerPaused: false))
+        await pkgEngine.recordAnswer(.invalid, for: pkgBadUpload, now: tClosed2)
+        #expect(await pkgEngine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: tClosed2).hasRefusedItem)
+
+        // Turning software packages off retires pkg/ and clears refusedInvalid + hasRefusedItem.
+        #expect(await pkgEngine.setIncludeSoftwarePackages(id: pkgID, on: false))
+        _ = await pkgEngine.scanAll(now: tClosed2.addingTimeInterval(5))
+        let afterPkgRetire = await pkgEngine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready, now: tClosed2.addingTimeInterval(5))
+        #expect(!afterPkgRetire.hasRefusedItem)
+        let pkgLedgerData = try Data(contentsOf: pkgStateDir.appendingPathComponent("ledger.json"))
+        let pkgLedgerObj = try #require(try JSONSerialization.jsonObject(with: pkgLedgerData) as? [String: Any])
+        let pkgFolders = try #require(pkgLedgerObj["folders"] as? [[String: Any]])
+        let pkgFiles = try #require(pkgFolders.first?["files"] as? [String: [String: Any]])
+        let retiredReadme = try #require(pkgFiles["pkg/readme.md"])
+        #expect(retiredReadme["excludedSoftwarePackage"] as? Bool == true)
+        #expect(retiredReadme["refusedInvalid"] == nil)
+        #expect(retiredReadme["refusedContentHash"] == nil)
 
         // Verify cantRead triggers hasRefusedItem and resets on restartFirstSetup (alongside returning holdsBack).
         let cantReadFolder = base.appendingPathComponent("CantRead", isDirectory: true)
@@ -647,10 +743,17 @@ struct QuietConnectedStatusTests {
             get { lock.withLock { _files } }
             set { lock.withLock { _files = newValue } }
         }
+        private var _onDownload: (@Sendable (ScreenshotCandidate) -> Void)?
+        var onDownload: (@Sendable (ScreenshotCandidate) -> Void)? {
+            get { lock.withLock { _onDownload } }
+            set { lock.withLock { _onDownload = newValue } }
+        }
         func systemFolder() -> ScreenshotFolder { folder }
         func homePath() -> String { "/Users/test" }
         func list(_ folder: ScreenshotFolder, now: Date) -> ScreenshotList { .files(files) }
-        func startDownload(_ file: ScreenshotCandidate) throws {}
+        func startDownload(_ file: ScreenshotCandidate) throws {
+            onDownload?(file)
+        }
     }
 
     private final class StubShotTransport: ScreenshotTransport, @unchecked Sendable {
@@ -738,6 +841,13 @@ struct QuietConnectedStatusTests {
         #expect(afterRestart.holdsUncounted)
         #expect(!afterRestart.showReturnNote)
 
+        // A second re-pair before confirming must preserve returningSetup and holdsUncounted.
+        await engine.restartFirstSetup(now: t0.addingTimeInterval(65))
+        let afterSecondRestart = await engine.snapshot(now: t0.addingTimeInterval(65), pause: .running, paired: true)
+        #expect(!afterSecondRestart.hasRefused)
+        #expect(afterSecondRestart.holdsUncounted)
+        #expect(!afterSecondRestart.showReturnNote)
+
         // Confirming clears returningSetup and holdsUncounted.
         await engine.confirm(now: t0.addingTimeInterval(70))
         transport.answers = [.delivered]
@@ -756,15 +866,79 @@ struct QuietConnectedStatusTests {
         #expect(turnedBackOn.holdsUncounted)
         #expect(!turnedBackOn.hasRefused)
 
-        // Legacy ledger.json without `returningSetup` decodes cleanly.
+        // Replaced cloud-slot .unreadable screenshot must clear to .deleted rather than staying stuck.
+        let cloudSlotDir = try makeTempDir("screenshots-cloud-slot-replaced")
+        defer { try? FileManager.default.removeItem(at: cloudSlotDir) }
+        let cloudReader = StubShotReader()
+        let cloudTransport = StubShotTransport()
+        let (downloadEvents, downloadContinuation) = AsyncStream.makeStream(of: String.self)
+        defer { downloadContinuation.finish() }
+        cloudReader.onDownload = { downloadContinuation.yield($0.path) }
+        let cloudPath = "/Users/test/Desktop/cloud-shot.png"
+        cloudReader.files = [
+            ScreenshotCandidate(
+                path: cloudPath, marked: true, platformDate: t0, fileDate: t0,
+                byteCount: 64, stable: true, header: Data(), sha256: nil, pixelCount: nil,
+                unreadable: false, fileExtension: "png", cloudOnly: true, fileID: nil
+            )
+        ]
+        let cloudEngine = ScreenshotEngine(
+            directory: cloudSlotDir,
+            reader: cloudReader,
+            transport: cloudTransport,
+            timeZone: { TimeZone(secondsFromGMT: 0)! },
+            downloadTimeout: 10
+        )
+        _ = await cloudEngine.allow(now: t0, pause: .running, paired: true)
+        await cloudEngine.confirm(now: t0)
+        _ = await cloudEngine.tick(now: t0, pause: .running, serverURL: "http://127.0.0.1:9", paired: true, syncPaused: false)
+        var downloadIter = downloadEvents.makeAsyncIterator()
+        #expect(await downloadIter.next() == cloudPath)
+        let cloudTimedOut = await cloudEngine.tick(now: t0.addingTimeInterval(15), pause: .running, serverURL: "http://127.0.0.1:9", paired: true, syncPaused: false)
+        #expect(cloudTimedOut.hasRefused)
+        #expect(cloudTimedOut.unreadableLine != nil)
+
+        // Replace at the same path with a different stable readable screenshot -> clears .unreadable and delivers replacement.
+        cloudReader.files = [
+            ScreenshotCandidate(
+                path: cloudPath, marked: true, platformDate: t0.addingTimeInterval(20), fileDate: t0.addingTimeInterval(20),
+                byteCount: 128, stable: true, header: ScreenshotBytes.pngHeader(width: 8, height: 8),
+                sha256: "replacement-hash", pixelCount: 64, unreadable: false, fileExtension: "png",
+                cloudOnly: false, fileID: nil
+            )
+        ]
+        cloudTransport.answers = [.delivered]
+        let afterCloudReplace = await cloudEngine.tick(now: t0.addingTimeInterval(25), pause: .running, serverURL: "http://127.0.0.1:9", paired: true, syncPaused: false)
+        #expect(!afterCloudReplace.hasRefused)
+        #expect(afterCloudReplace.unreadableLine == nil)
+        #expect(afterCloudReplace.waiting == 0)
+
+        // Legacy ledger.json without `returningSetup` (and with a fileID-less .unreadable row replaced by a stable readable file) decodes and clears cleanly.
         let legacyDir = try makeTempDir("screenshots-legacy")
         defer { try? FileManager.default.removeItem(at: legacyDir) }
-        let legacyJSON = #"{"version":1,"consented":true,"enabled":true,"confirmed":false,"wasOn":false,"path":"/Users/test/Desktop","folderName":"Desktop","isDesktop":true,"ownerChose":false,"systemPathAtConsent":"/Users/test/Desktop","access":"ok","movedName":"Desktop","span":"last30Days","items":[],"pauseWindows":[],"seenCandidates":[]}"#
+        let legacyPath = "/Users/test/Desktop/legacy-unr.png"
+        let legacyJSON = """
+        {"version":1,"consented":true,"enabled":true,"confirmed":true,"wasOn":true,"path":"/Users/test/Desktop","folderName":"Desktop","isDesktop":true,"ownerChose":false,"systemPathAtConsent":"/Users/test/Desktop","access":"ok","movedName":"Desktop","span":"last30Days","items":[{"id":"path:\(legacyPath)","path":"\(legacyPath)","outcome":"unreadable","capturedAt":\(t0.timeIntervalSinceReferenceDate),"byteCount":32,"inFrozen":true,"fileExtension":"png"}],"pauseWindows":[],"seenCandidates":[]}
+        """
         try legacyJSON.write(to: legacyDir.appendingPathComponent("ledger.json"), atomically: true, encoding: .utf8)
-        let legacyEngine = ScreenshotEngine(directory: legacyDir, reader: StubShotReader(), transport: StubShotTransport())
-        let legacySnap = await legacyEngine.snapshot(now: t0, pause: .running, paired: true)
-        #expect(!legacySnap.holdsUncounted)
-        #expect(!legacySnap.hasRefused)
+        let legacyReader = StubShotReader()
+        let legacyTransport = StubShotTransport()
+        legacyReader.files = [
+            ScreenshotCandidate(
+                path: legacyPath, marked: true, platformDate: t0.addingTimeInterval(40), fileDate: t0.addingTimeInterval(40),
+                byteCount: 96, stable: true, header: ScreenshotBytes.pngHeader(width: 6, height: 6),
+                sha256: "legacy-replacement", pixelCount: 36, unreadable: false, fileExtension: "png",
+                cloudOnly: false, fileID: nil
+            )
+        ]
+        legacyTransport.answers = [.delivered]
+        let legacyEngine = ScreenshotEngine(directory: legacyDir, reader: legacyReader, transport: legacyTransport)
+        let legacyBeforeTick = await legacyEngine.snapshot(now: t0, pause: .running, paired: true)
+        #expect(!legacyBeforeTick.holdsUncounted)
+        #expect(legacyBeforeTick.hasRefused)
+        let legacyAfterReplace = await legacyEngine.tick(now: t0.addingTimeInterval(45), pause: .running, serverURL: "http://127.0.0.1:9", paired: true, syncPaused: false)
+        #expect(!legacyAfterReplace.hasRefused)
+        #expect(legacyAfterReplace.unreadableLine == nil)
     }
 
     // MARK: - 6. Obsidian (First setup vs returning setup, waitingForJournalUpdate, notOnDevice, setAside, tooLarge)
@@ -880,7 +1054,18 @@ struct QuietConnectedStatusTests {
         await source.tick()
         #expect(source.phase == .on)
         #expect(!source.isReturningSetup)
+        #expect(source.snapshot.sealedOutboxFiles == 0)
+        #expect(source.snapshot.waiting == 0)
         #expect(!appState.holdsUncountedMemories)
+        #expect(!appState.showsNothingWaiting)
+
+        // restartFirstSetup from a clean state (sealedOutboxFiles == 0 && waiting == 0) must still hold via isReturningSetup alone.
+        await source.restartFirstSetup()
+        #expect(source.phase == .settingUp)
+        #expect(source.isReturningSetup)
+        #expect(source.snapshot.sealedOutboxFiles == 0)
+        #expect(source.snapshot.waiting == 0)
+        #expect(appState.holdsUncountedMemories)
         #expect(!appState.showsNothingWaiting)
 
         // Older journal (.waitingForJournalUpdate) with pending notes MUST hold.
@@ -1248,12 +1433,26 @@ struct QuietConnectedStatusTests {
         appState.glow = nil
 
         // --- Coding-Agent Sessions ---
-        // Off source with error (neither enabled nor once) must NOT trigger showsNothingWaiting.
+        // Clean / off source without error does NOT trigger showsNothingWaiting.
+        appState.applyAgentSessionsStatus(AgentSessionsStatus(
+            claudeCode: AgentSessionSourceStatus(detected: true, enabled: false, pending: 0, busy: false, error: false),
+            codex: AgentSessionSourceStatus(detected: true, enabled: false, pending: 0, busy: false, error: false),
+            once: false
+        ))
+        #expect(!appState.showsNothingWaiting)
+
+        // Finished failed one-shot scan (`once: false, enabled: false, pending: 0, error: true`) -> showsNothingWaiting == true.
         appState.applyAgentSessionsStatus(AgentSessionsStatus(
             claudeCode: AgentSessionSourceStatus(detected: true, enabled: false, pending: 0, busy: false, error: true),
             once: false
         ))
-        #expect(!appState.showsNothingWaiting)
+        #expect(appState.showsNothingWaiting)
+
+        appState.applyAgentSessionsStatus(AgentSessionsStatus(
+            codex: AgentSessionSourceStatus(detected: true, enabled: false, pending: 0, busy: false, error: true),
+            once: false
+        ))
+        #expect(appState.showsNothingWaiting)
 
         // Enabled Claude Code error with pending == 0 -> showsNothingWaiting == true.
         appState.applyAgentSessionsStatus(AgentSessionsStatus(
@@ -1269,7 +1468,7 @@ struct QuietConnectedStatusTests {
         ))
         #expect(appState.showsNothingWaiting)
 
-        // One-shot (`once == true`) error with enabled == false and pending == 0 -> showsNothingWaiting == true.
+        // Active one-shot (`once == true`) error with enabled == false and pending == 0 -> showsNothingWaiting == true.
         appState.applyAgentSessionsStatus(AgentSessionsStatus(
             claudeCode: AgentSessionSourceStatus(detected: true, enabled: false, pending: 0, busy: false, error: true),
             once: true

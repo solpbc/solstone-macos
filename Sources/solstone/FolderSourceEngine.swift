@@ -2606,12 +2606,16 @@ actor FolderSourceEngine {
                     && tracked.pendingRevisionHash == nil
                     && tracked.fetchedFromCloud == nil
                     && tracked.cloudEvaluatedUnwanted == nil
+                    && tracked.refusedContentHash == nil
+                    && tracked.refusedInvalid == nil
                 if !wasMarked {
                     tracked.excludedSoftwarePackage = true
                     tracked.pendingRevisionSaveMs = nil
                     tracked.pendingRevisionHash = nil
                     tracked.fetchedFromCloud = nil
                     tracked.cloudEvaluatedUnwanted = nil
+                    tracked.refusedContentHash = nil
+                    tracked.refusedInvalid = nil
                     ledger.folders[idx].files[key] = tracked
                     changed = true
                 }
@@ -4630,7 +4634,7 @@ actor FolderSourceEngine {
             let hasRefusedItem = f.mode != .off && (
                 hasRefusedPhoto
                     || f.cantRead > 0
-                    || f.files.values.contains { $0.refusedContentHash != nil || $0.refusedInvalid == true }
+                    || f.files.values.contains { !$0.isExcludedSoftwarePackage && ($0.refusedContentHash != nil || $0.refusedInvalid == true) }
             )
             return FolderSummary(
                 id: f.id,

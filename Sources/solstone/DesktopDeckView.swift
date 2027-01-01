@@ -218,9 +218,13 @@ struct JournalPillButton: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
+        let lead = DesktopStatusLeadPresentation.resolve(
+            pill,
+            holdsUncountedMemories: holdsUncounted
+        )
         Button(action: action) {
             HStack(spacing: 6) {
-                if pill.isCaughtUp && !holdsUncounted {
+                if lead.showsCaughtUpPillDot {
                     Circle().fill(SetupChromeColor.successDot(for: scheme)).frame(width: 7, height: 7)
                 } else if pill.shouldPulse {
                     SyncingPulseDot()

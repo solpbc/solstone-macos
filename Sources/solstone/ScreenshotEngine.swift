@@ -271,7 +271,7 @@ actor ScreenshotEngine {
     func restartFirstSetup(now: Date) {
         setupGeneration += 1
         capability.reset()
-        let wasActive = ledger.confirmed || ledger.wasOn
+        let wasActive = ledger.confirmed || ledger.wasOn || ledger.returningSetup == true
         ledger.confirmed = false
         ledger.wasOn = false
         ledger.returningSetup = wasActive ? true : nil
@@ -485,6 +485,20 @@ actor ScreenshotEngine {
                     ledger.items[index].outcome = .deleted
                     continue
                 }
+                if item.cloudSlot == true, item.cloudHash == nil {
+                    if file.stable && !file.unreadable {
+                        if !item.matchesMetadata(of: file) {
+                            ledger.items[index].outcome = .deleted
+                        } else if !file.cloudOnly,
+                                  let resolved = makeItem(file, spanStart: .distantPast, delivered: [], frozen: item.inFrozen) {
+                            ledger.items[index] = resolved
+                            ledger.items[index].id = item.id
+                            ledger.items[index].cloudSlot = true
+                            ledger.items[index].cloudHash = resolved.hash
+                        }
+                    }
+                    continue
+                }
                 let same = item.isSameFile(as: file)
                 if same == false {
                     if !file.unreadable {
@@ -492,17 +506,15 @@ actor ScreenshotEngine {
                     }
                     continue
                 }
-                guard same == true else { continue }
+                if same == nil {
+                    if file.stable && !file.unreadable && !file.cloudOnly {
+                        ledger.items[index].outcome = .deleted
+                    }
+                    continue
+                }
                 if file.stable && !file.unreadable && !file.cloudOnly {
-                    if item.cloudSlot == true, item.cloudHash == nil {
-                        if let resolved = makeItem(file, spanStart: .distantPast, delivered: [], frozen: item.inFrozen) {
-                            ledger.items[index] = resolved
-                            ledger.items[index].id = item.id
-                            ledger.items[index].cloudSlot = true
-                            ledger.items[index].cloudHash = resolved.hash
-                        }
-                    } else if let replacement = makeItem(file, spanStart: .distantPast, delivered: [], frozen: item.inFrozen),
-                              replacement.id != item.id {
+                    if let replacement = makeItem(file, spanStart: .distantPast, delivered: [], frozen: item.inFrozen),
+                       replacement.id != item.id {
                         ledger.items[index].outcome = .deleted
                         if !ledger.items.contains(where: { $0.id == replacement.id }) {
                             ledger.items.append(replacement)

@@ -36,9 +36,15 @@ struct ShellMenuContent: View {
         let _ = appState.pauseManager.refreshTick
         let pause = appState.pauseManager.pauseState
         let controls = appState.deckPauseControls
+        let pill = appState.journalPill
+        let lead = DesktopStatusLeadPresentation.resolve(
+            pill,
+            holdsUncountedMemories: appState.holdsUncountedMemories,
+            showsNothingWaiting: appState.showsNothingWaiting
+        )
         return shellMenuRows(
             tiles: appState.deckTiles,
-            pill: appState.journalPill,
+            pill: pill,
             pausedLine: pausedTimeLeftLine(isPaused: pause.isPaused, remaining: pause.timeRemaining(at: Date())),
             canPause: controls.pause,
             canResume: controls.resume,
@@ -47,7 +53,7 @@ struct ShellMenuContent: View {
             offersJournal: appState.menuOffersJournal,
             update: updateController.durableUpdateStatus,
             importHasFault: appState.importHasFault,
-            caughtUpUnknown: appState.showsNothingWaiting || appState.holdsUncountedMemories
+            caughtUpUnknown: lead.menuCaughtUpUnknown
         )
     }
 
