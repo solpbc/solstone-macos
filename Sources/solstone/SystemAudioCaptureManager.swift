@@ -34,10 +34,6 @@ public final class SystemAudioCaptureManager {
 
     private var transport: (any SystemAudioTapControlling)?
     private var streamOutput: SystemAudioStreamOutput?
-    private var currentExclusions: SystemAudioExclusionPolicy = .empty
-    private var appliedTransportExclusions: SystemAudioExclusionPolicy?
-    private var exclusionSyncTask: Task<Void, Error>?
-    private var exclusionSyncRevision: UInt64 = 0
     private var streamGeneration: Int = 0
     private var activeStreamID: UUID?
     private var isRecovering = false
@@ -66,7 +62,6 @@ public final class SystemAudioCaptureManager {
     internal var _resetAdmissionParkHookForTesting: (@MainActor () async -> Void)?
     internal var _resetRecoveryScheduledForTesting: Bool { resetRecoveryScheduled }
     internal var _streamGenerationForTesting: Int { streamGeneration }
-    internal var _currentExclusionsForTesting: SystemAudioExclusionPolicy { currentExclusions }
 #endif
 
     /// Health check timer - monitors for missing audio buffers or mid-session permission revocation.
@@ -180,10 +175,6 @@ public final class SystemAudioCaptureManager {
     }
 
     private func retireCurrentTransport() {
-        exclusionSyncRevision &+= 1
-        exclusionSyncTask?.cancel()
-        exclusionSyncTask = nil
-        appliedTransportExclusions = nil
         streamOutput?.onAudioBuffer = nil
         if let transport, let activeStreamID { retiringTransports[activeStreamID] = transport }
         transport = nil; streamOutput = nil; activeStreamID = nil
@@ -213,13 +204,11 @@ public final class SystemAudioCaptureManager {
     private func startNativeTransport(
         _ transport: any SystemAudioTapControlling,
         id: UUID,
-        exclusions: SystemAudioExclusionPolicy,
         output: SystemAudioStreamOutput
     ) async throws {
         pendingNativeOperations[id, default: 0] += 1
         defer { endNativeOperation(id) }
         try await transport.startCapture(
-            exclusions: exclusions,
             mediaBudget: mediaBudget,
             onSampleBuffer: { [weak output] sampleBuffer in
                 output?.deliverAudio(sampleBuffer)
@@ -257,27 +246,19 @@ public final class SystemAudioCaptureManager {
     }
 
     /// Start the persistent Core Audio Process Tap system audio stream.
-    public func start(exclusions: SystemAudioExclusionPolicy? = nil) async throws {
+    public func start() async throws {
         if sessionRequested {
             if isRecovering || resetRecoveryScheduled {
-                if let exclusions { currentExclusions = exclusions }
                 return
             }
             if transport != nil {
-                if let exclusions {
-                    try await updateExclusions(exclusions)
-                }
                 return
             }
-            if let exclusions { currentExclusions = exclusions }
             await restartStream()
             if hasPermissionDenial {
                 throw CoreAudioTapError.permissionDenied
             }
             return
-        }
-        if let exclusions {
-            currentExclusions = exclusions
         }
         streamGeneration += 1
         let gen = streamGeneration
@@ -290,7 +271,7 @@ public final class SystemAudioCaptureManager {
         startHealthCheck()
         do {
             try await cleanupRetiredTransport()
-            let started = try await startStream(exclusions: currentExclusions, gen: gen, traceProceed: false)
+            let started = try await startStream(gen: gen, traceProceed: false)
             if !started, sessionRequested, streamGeneration == gen {
                 await restartStream()
                 if hasPermissionDenial {
@@ -310,7 +291,7 @@ public final class SystemAudioCaptureManager {
     }
 
     /// Internal transport start - used for initial start and restarts.
-    private func startStream(exclusions: SystemAudioExclusionPolicy, gen: Int, traceProceed: Bool) async throws -> Bool {
+    private func startStream(gen: Int, traceProceed: Bool) async throws -> Bool {
         Logger.audio.info("[SystemAudio] Starting persistent Core Audio process tap...")
 
         let streamID = UUID()
@@ -334,20 +315,9 @@ public final class SystemAudioCaptureManager {
 
         activeStreamID = streamID
         retiringTransports[streamID] = newTransport
-        let appliedExclusions: SystemAudioExclusionPolicy
         do {
             try await withTimeout(seconds: operationTimeoutSeconds) {
-                try await self.startNativeTransport(newTransport, id: streamID, exclusions: exclusions, output: output)
-            }
-            guard sessionRequested, streamGeneration == gen, activeStreamID == streamID,
-                  interruptionRevision == revision else {
-                appendRestartSuppressedTraceForTesting()
-                retiringTransports[streamID] = newTransport
-                try await cleanupRetiredTransport(only: streamID)
-                return false
-            }
-            appliedExclusions = try await withTimeout(seconds: operationTimeoutSeconds) {
-                try await self.applyLatestExclusions(to: newTransport, id: streamID, initial: exclusions, generation: gen, revision: revision)
+                try await self.startNativeTransport(newTransport, id: streamID, output: output)
             }
         } catch {
             if activeStreamID == streamID { activeStreamID = nil }
@@ -367,37 +337,12 @@ public final class SystemAudioCaptureManager {
         self.streamOutput = output
         output.onAudioBuffer = desiredAudioCallback
         self.transport = newTransport
-        self.appliedTransportExclusions = appliedExclusions
         pendingServiceReset = false
         retiringTransports.removeValue(forKey: streamID)
         consecutiveEmptyChecks = 0
-        if currentExclusions != appliedExclusions {
-            _ = ensureExclusionSyncTask()
-        }
 
         Logger.audio.info("[SystemAudio] Started persistent Core Audio system audio capture successfully")
         return true
-    }
-
-    private func applyLatestExclusions(
-        to transport: any SystemAudioTapControlling,
-        id: UUID,
-        initial: SystemAudioExclusionPolicy,
-        generation: Int,
-        revision: UInt64
-    ) async throws -> SystemAudioExclusionPolicy {
-        pendingNativeOperations[id, default: 0] += 1
-        defer { endNativeOperation(id) }
-        var applied = initial
-        while currentExclusions != applied {
-            let desired = currentExclusions
-            try Task.checkCancellation()
-            guard sessionRequested, streamGeneration == generation, interruptionRevision == revision else { throw CancellationError() }
-            try await transport.updateExclusions(desired)
-            applied = desired
-        }
-        try Task.checkCancellation()
-        return applied
     }
 
     public func stop() async {
@@ -422,94 +367,10 @@ public final class SystemAudioCaptureManager {
         }
     }
 
-    /// Seeds initial excluded-app policy before capture starts (e.g. during `CaptureManager.init`).
-    public func seedExclusions(_ exclusions: SystemAudioExclusionPolicy) {
-        currentExclusions = exclusions
-    }
-
     /// True when the latest unresolved interruption was a TCC permission denial/revocation
     /// that ended session admission (`kTCCServiceAudioCapture`). Cleared on the next `start()`.
     public var hasPermissionDenial: Bool {
         !sessionRequested && unresolvedInterruption.map(isPermissionError) == true
-    }
-
-    /// Synchronously updates the desired excluded-app policy (so any immediate `start()` reads it
-    /// with zero Task-ordering race) and coalesces any live fail-closed rebuild on a running tap.
-    public func setDesiredExclusions(_ exclusions: SystemAudioExclusionPolicy) {
-        currentExclusions = exclusions
-        guard transport != nil, currentExclusions != appliedTransportExclusions else { return }
-        _ = ensureExclusionSyncTask()
-    }
-
-    @discardableResult
-    private func ensureExclusionSyncTask() -> Task<Void, Error> {
-        if let existing = exclusionSyncTask {
-            return existing
-        }
-        exclusionSyncRevision &+= 1
-        let revision = exclusionSyncRevision
-        let task = Task { @MainActor [weak self] in
-            defer {
-                if let self, self.exclusionSyncRevision == revision {
-                    self.exclusionSyncTask = nil
-                }
-            }
-            while let self, !Task.isCancelled {
-                guard let transport = self.transport, let id = self.activeStreamID else { break }
-                let target = self.currentExclusions
-                guard target != self.appliedTransportExclusions else { break }
-                do {
-                    try await withTimeout(seconds: self.operationTimeoutSeconds) {
-                        try await self.updateNativeExclusions(transport, id: id, exclusions: target)
-                    }
-                    if self.activeStreamID == id {
-                        self.appliedTransportExclusions = target
-                    }
-                } catch {
-                    // Fail closed: detach exclusionSyncTask before handleStreamError calls
-                    // retireCurrentTransport() so retiring the failed tap does not cancel
-                    // this task's own recovery restart.
-                    if self.exclusionSyncRevision == revision {
-                        self.exclusionSyncTask = nil
-                    }
-                    if self.activeStreamID == id {
-                        await self.handleStreamError(error, streamID: id)
-                    }
-                    throw error
-                }
-            }
-        }
-        exclusionSyncTask = task
-        return task
-    }
-
-    /// Updates the excluded-app policy (from `AppConfig.excludedApps`).
-    /// Remembered even when stopped or recovering so the next start inherits it immediately.
-    /// Serializes with any in-flight coalesced `setDesiredExclusions` task on the same transport.
-    public func updateExclusions(_ exclusions: SystemAudioExclusionPolicy) async throws {
-        currentExclusions = exclusions
-        guard transport != nil else { return }
-        while transport != nil {
-            if exclusionSyncTask == nil, currentExclusions == appliedTransportExclusions {
-                return
-            }
-            let task = ensureExclusionSyncTask()
-            try await task.value
-            if currentExclusions == appliedTransportExclusions {
-                return
-            }
-        }
-    }
-
-    private func updateNativeExclusions(
-        _ transport: any SystemAudioTapControlling,
-        id: UUID,
-        exclusions: SystemAudioExclusionPolicy
-    ) async throws {
-        pendingNativeOperations[id, default: 0] += 1
-        defer { endNativeOperation(id) }
-        try await transport.updateExclusions(exclusions)
-        try Task.checkCancellation()
     }
 
     /// Clear the audio callback (called during segment rotation).
@@ -670,7 +531,7 @@ public final class SystemAudioCaptureManager {
                 guard sessionRequested, streamGeneration == gen else {
                     appendRestartSuppressedTraceForTesting(); return
                 }
-                if try await startStream(exclusions: currentExclusions, gen: gen, traceProceed: true) { return }
+                if try await startStream(gen: gen, traceProceed: true) { return }
             } catch {
                 guard sessionRequested, streamGeneration == gen else { appendRestartSuppressedTraceForTesting(); return }
                 recordInterruption(error)

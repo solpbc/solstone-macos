@@ -222,7 +222,7 @@ struct ScreenshotCapturerStreamGenerationFenceTests {
         #expect(followupTap.startCount.count == 1)
     }
 
-    @Test func repeatedSegmentStartKeepsRecoveryGenerationAndLatestExclusions() async throws {
+    @Test func repeatedSegmentStartKeepsRecoveryGeneration() async throws {
         let factory = FakeSystemAudioTapFactory([FakeSystemAudioTap(), FakeSystemAudioTap()])
         let manager = SystemAudioCaptureManager(
             permissionProvider: .constant(cause: .authorized),
@@ -234,43 +234,11 @@ struct ScreenshotCapturerStreamGenerationFenceTests {
         manager._restartParkHookForTesting = { parked.increment(); await gate.wait() }
         let recovery = Task { await manager._restartStreamForTesting() }
         await parked.waitUntilCount(1)
-        let latest = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.vault"], excludedAppNames: ["Vault"])
-        try await manager.start(exclusions: latest)
+        try await manager.start()
         #expect(manager._streamGenerationForTesting == generation && factory.createdTaps.count == 1)
         gate.release(); await recovery.value
         #expect(manager.isRunning && factory.createdTaps.count == 2)
-        #expect(factory.createdTaps.last?.startedExclusions.last == latest)
         await manager.stop()
-    }
-
-    @Test func systemAudioRestartUsesLiveExclusionsOnProceed() async throws {
-        let restartStopGate = OneShotContinuationGate()
-        let oldTap = FakeSystemAudioTap(stopGates: [restartStopGate])
-        let restartedTap = FakeSystemAudioTap()
-        let factory = FakeSystemAudioTapFactory([oldTap, restartedTap])
-        let manager = SystemAudioCaptureManager(
-            permissionProvider: .constant(cause: .authorized),
-            tapFactory: factory.factory
-        )
-        let oldPolicy = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.old"], excludedAppNames: ["Old"])
-        let newPolicy = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.new"], excludedAppNames: ["New"])
-        try await manager.start(exclusions: oldPolicy)
-        manager._restartParkHookForTesting = {}
-
-        let restartTask = Task { @MainActor in
-            await manager._restartStreamForTesting()
-        }
-        await oldTap.stopCount.waitUntilCount(1)
-
-        try await manager.updateExclusions(newPolicy)
-        restartStopGate.release()
-        await restartTask.value
-
-        #expect(factory.createdTaps.count == 2)
-        #expect(factory.createdTaps[0].startedExclusions.first == oldPolicy)
-        #expect(factory.createdTaps[1].startedExclusions.first == newPolicy)
-        #expect(manager._restartDecisionTraceForTesting.contains(proceedingTrace))
-        #expect(!manager._restartDecisionTraceForTesting.contains(suppressedTrace))
     }
 
     @Test func systemAudioErrorRestartSuppressedAfterStop() async throws {

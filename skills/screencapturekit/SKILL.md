@@ -50,7 +50,7 @@ This implementation adds outputs before starting. The delegate is supplied at cr
 
 **Every segment starts excluded.** Video streams are per segment, so `CaptureManager` asks `filtersForNewSegment` for the start filter. ⛔ Never start a segment's stream with the nothing-excluded base filter and update it afterwards: the first frame lands before any update, and it kept excluded apps and private windows.
 
-**Dynamic updates:** a 1 s tick (`tolerance = 0.25`), plus app launch, activate and deactivate notifications. `updateContentFilter` runs only when the plan changes. **Video-only SCContentFilter:** private windows and website rules stay screen-only; apps in the owner's left-out list are excluded natively from computer sound via `CATapDescription` in `CoreAudioProcessTapTransport`.
+**Dynamic updates:** a 1 s tick (`tolerance = 0.25`), plus app launch, activate and deactivate notifications. `updateContentFilter` runs only when the plan changes. **Video-only SCContentFilter:** excluded apps, private windows and website rules are all screen-only; computer sound is system-wide (excluding only solstone itself in `CoreAudioProcessTapTransport`).
 
 **500ms stabilization delay**: after `startCapture()`, `isStreamReady` is false for 500ms, and every filter *update* checks this flag. Without it, updates during startup fail silently or drop frames. The start filter is not an update, so a segment is excluded from its first frame regardless.
 

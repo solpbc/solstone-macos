@@ -329,26 +329,6 @@ struct SystemAudioContinuityTests {
         await manager.stop()
     }
 
-    @Test func latestExclusionsFailureAndCleanupRemainBounded() async throws {
-        let startGate = OneShotContinuationGate(), pending = FakeSystemAudioTap(startGates: [startGate], stopError: failure, updateError: failure)
-        let factory = FakeSystemAudioTapFactory([FakeSystemAudioTap(), pending, FakeSystemAudioTap()])
-        let observer = RestartObserverDouble(), manager = manager(factory, observer)
-        try await manager.start()
-        let task = Task { await manager._restartStreamForTesting() }
-        await pending.startCount.waitUntilCount(1)
-        let latest = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.secret"], excludedAppNames: ["SecretApp"])
-        try await manager.start(exclusions: latest)
-        startGate.release(); await task.value
-        #expect(pending.updatedExclusions.last == latest && !manager.isRunning && factory.createdTaps.count == 2)
-        await manager._performHealthCheckForTesting()
-        #expect(factory.createdTaps.count == 2)
-        pending.stopError = nil
-        observer.callbacks.last?()
-        try await settled { factory.createdTaps.count == 3 && manager.isRunning }
-        #expect(factory.createdTaps.last?.startedExclusions.last == latest)
-        await manager.stop()
-    }
-
     @Test func interruptionSpanningRealSegmentBoundarySealsBothAffectedSources() async throws {
         let root = try makeTempDirectory("system-continuity-boundary")
         defer { try? FileManager.default.removeItem(at: root) }

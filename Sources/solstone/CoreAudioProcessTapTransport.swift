@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
-import AppKit
 @preconcurrency import AVFAudio
 import CoreAudio
 import CoreMedia
@@ -13,106 +12,12 @@ public enum CoreAudioTapError: Error, Equatable, Sendable {
     case permissionDenied
     case createTapFailed(OSStatus)
     case readTapPropertyFailed(OSStatus)
-    case processListFailed(stage: String, status: OSStatus)
-    case incompleteProcessList
-    case exclusionsChangedDuringSetup
     case createAggregateDeviceFailed(OSStatus)
     case createIOProcFailed(OSStatus)
     case startDeviceFailed(OSStatus)
     case unsupportedFormat(sampleRate: Double, channels: UInt32)
     case invalidTimestamp
     case mediaBudgetExhausted
-}
-
-/// Explicitly excluded apps for system audio capture. Driven ONLY by `AppConfig.excludedApps`
-/// (plus solstone itself), never by transient browser private-window or website filters.
-public struct SystemAudioExclusionPolicy: Equatable, Sendable {
-    public let excludedBundleIDs: Set<String>
-    /// Original-cased bundle identifiers preserved for case-sensitive `CATapDescription.bundleIDs`
-    /// on macOS 26+ (e.g. `com.apple.Passwords`, `com.google.Chrome`).
-    public let exactCaseExcludedBundleIDs: [String]
-    public let excludedAppNames: Set<String>
-
-    public init(excludedBundleIDs: Set<String> = [], excludedAppNames: Set<String> = []) {
-        var seenLower: Set<String> = []
-        var exactCase: [String] = []
-        for raw in excludedBundleIDs.sorted() {
-            let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !trimmed.isEmpty else { continue }
-            let lowered = trimmed.lowercased()
-            if seenLower.insert(lowered).inserted {
-                exactCase.append(trimmed)
-            }
-        }
-        self.excludedBundleIDs = seenLower
-        self.exactCaseExcludedBundleIDs = exactCase.sorted()
-        self.excludedAppNames = Set(excludedAppNames.map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }.filter { !$0.isEmpty })
-    }
-
-    public static let empty = SystemAudioExclusionPolicy()
-
-    /// Whether an app with this bundle identifier or name is one the owner left out.
-    func leavesOut(bundleID: String?, appName: String?) -> Bool {
-        if let bid = bundleID?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
-           !bid.isEmpty, excludedBundleIDs.contains(bid) {
-            return true
-        }
-        if let name = appName?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
-           !name.isEmpty, excludedAppNames.contains(name) {
-            return true
-        }
-        return false
-    }
-
-    /// Builds a system-audio exclusion policy from `AppConfig.excludedApps`.
-    /// Omits synthetic `"user.excluded.*"` placeholder bundle IDs (kept in `excludedAppNames` only)
-    /// and always includes solstone's own bundle identifier so solstone never feeds back its own audio.
-    public static func from(
-        excludedApps: [AppEntry],
-        ownBundleID: String? = Bundle.main.bundleIdentifier,
-        localCallAppNames: Set<String>? = nil
-    ) -> SystemAudioExclusionPolicy {
-        var bundleIDs: Set<String> = []
-        var names: Set<String> = []
-        if let ownBundleID {
-            let trimmedOwn = ownBundleID.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !trimmedOwn.isEmpty {
-                bundleIDs.insert(trimmedOwn)
-            }
-        }
-        for app in excludedApps {
-            let trimmedID = app.bundleID.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !trimmedID.isEmpty, !trimmedID.lowercased().hasPrefix("user.excluded.") {
-                bundleIDs.insert(trimmedID)
-            }
-            let trimmedName = app.name.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !trimmedName.isEmpty {
-                names.insert(trimmedName.lowercased())
-            }
-        }
-        // FaceTime and Phone play call sound through a system service that no app is responsible for.
-        // They share it, so leaving out either one leaves out the call sound of both.
-        // An app the owner added carries only the name this Mac shows for it, which may be translated.
-        let localNames = (localCallAppNames ?? installedCallAppNames()).map { $0.lowercased() }
-        if bundleIDs.contains(where: { callAppBundleIDs.contains($0.lowercased()) })
-            || !names.isDisjoint(with: callAppNames.union(localNames)) {
-            bundleIDs.insert(callAudioServiceBundleID)
-        }
-        return SystemAudioExclusionPolicy(excludedBundleIDs: bundleIDs, excludedAppNames: names)
-    }
-
-    private static let callAppBundleIDs: Set<String> = ["com.apple.facetime", "com.apple.mobilephone"]
-    private static let callAppNames: Set<String> = ["facetime", "phone"]
-    private static let callAudioServiceBundleID = "com.apple.avconferenced"
-
-    /// The names this Mac shows for FaceTime and Phone, in the owner's language.
-    private static func installedCallAppNames() -> Set<String> {
-        Set(["com.apple.FaceTime", "com.apple.mobilephone"].compactMap { bundleID in
-            guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) else { return nil }
-            let name = FileManager.default.displayName(atPath: url.path)
-            return name.hasSuffix(".app") ? String(name.dropLast(4)) : name
-        })
-    }
 }
 
 /// Pure helpers for RT IOProc timestamp safety and multi-buffer `AudioBufferList` slicing
@@ -188,26 +93,20 @@ public struct CoreAudioProcessSnapshot: Equatable, Sendable {
     public let objectID: AudioObjectID
     public let pid: pid_t
     public let bundleID: String?
-    public let appName: String?
-    /// The app macOS holds responsible for this process, when that is a different process.
-    /// Browsers and many other apps play sound from a helper with its own bundle identifier.
-    public let responsibleBundleID: String?
-    public let responsibleAppName: String?
+    /// The process macOS holds responsible for this client when that is a different process
+    /// (for example, a WebKit audio helper spawned by the app's own journal window).
+    public let responsiblePID: pid_t?
 
     public init(
         objectID: AudioObjectID,
         pid: pid_t,
-        bundleID: String?,
-        appName: String?,
-        responsibleBundleID: String? = nil,
-        responsibleAppName: String? = nil
+        bundleID: String? = nil,
+        responsiblePID: pid_t? = nil
     ) {
         self.objectID = objectID
         self.pid = pid
         self.bundleID = bundleID
-        self.appName = appName
-        self.responsibleBundleID = responsibleBundleID
-        self.responsibleAppName = responsibleAppName
+        self.responsiblePID = responsiblePID
     }
 }
 
@@ -222,7 +121,7 @@ enum ResponsibleProcess {
             "responsibility_get_pid_responsible_for_pid"
         )
         guard let symbol else {
-            Logger.audio.warning("[SystemAudio] responsible-process lookup unavailable; left-out apps' helpers cannot be matched")
+            Logger.audio.warning("[SystemAudio] responsible-process lookup unavailable; own helper processes cannot be matched")
             return nil
         }
         return unsafeBitCast(symbol, to: LookupFn.self)
@@ -236,68 +135,105 @@ enum ResponsibleProcess {
     }
 }
 
-/// Resolves excluded Core Audio process object IDs from a `SystemAudioExclusionPolicy`.
-public enum CoreAudioProcessExclusionResolver {
-    /// Returns sorted `AudioObjectID`s to exclude from the global mono process tap.
-    /// Always excludes `ownPID` so solstone never captures its own sounds.
+/// Best-effort self-exclusion for the global system-audio process tap.
+/// Excludes only this app (and its own attributed child helpers) so playback inside the app
+/// never feeds back into computer sound; all other apps remain audible system-wide.
+public enum CoreAudioSelfExclusion {
+    static func normalizedBundleID(_ raw: String?) -> String? {
+        guard let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else {
+            return nil
+        }
+        return trimmed
+    }
+
+    /// Returns sorted `AudioObjectID`s belonging to this app (`ownPID`, helpers attributed to
+    /// `ownPID`, or processes carrying `ownBundleID`). Never excludes any other app.
     public static func excludedObjectIDs(
         from processes: [CoreAudioProcessSnapshot],
-        policy: SystemAudioExclusionPolicy,
-        ownPID: pid_t = getpid()
+        ownPID: pid_t = getpid(),
+        ownBundleID: String? = Bundle.main.bundleIdentifier
     ) -> [AudioObjectID] {
+        let ownBundleLower = normalizedBundleID(ownBundleID)?.lowercased()
         var excluded: [AudioObjectID] = []
         for process in processes {
-            if process.pid == ownPID {
+            if process.pid == ownPID || process.responsiblePID == ownPID {
                 excluded.append(process.objectID)
                 continue
             }
-            if policy.leavesOut(bundleID: process.bundleID, appName: process.appName)
-                || policy.leavesOut(bundleID: process.responsibleBundleID, appName: process.responsibleAppName) {
+            if let ownBundleLower,
+               let bid = process.bundleID?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+               !bid.isEmpty,
+               bid == ownBundleLower {
                 excluded.append(process.objectID)
             }
         }
         return excluded.sorted()
     }
 
-    /// HAL can return success with only the IDs that fit. Leave space for arrivals and
-    /// size again once if the array fills up. Even a quiet Mac should list this client.
+    /// Builds a global mono `CATapDescription` excluding only `excludedIDs` (and `ownBundleID`
+    /// on macOS 26+ when non-empty).
+    public static func makeTapDescription(
+        excludedIDs: [AudioObjectID],
+        ownBundleID: String? = Bundle.main.bundleIdentifier
+    ) -> CATapDescription {
+        let description = CATapDescription(monoGlobalTapButExcludeProcesses: excludedIDs)
+        description.name = "solstone system audio"
+        description.isPrivate = true
+        description.muteBehavior = .unmuted
+        if #available(macOS 26.0, *) {
+            if let bundleID = normalizedBundleID(ownBundleID) {
+                description.bundleIDs = [bundleID]
+                description.isProcessRestoreEnabled = true
+            } else {
+                description.bundleIDs = []
+                description.isProcessRestoreEnabled = false
+            }
+        }
+        return description
+    }
+
+    /// Reads the HAL process-object array with spare capacity for concurrent arrivals.
+    /// Returns `[]` on a valid 0-byte quiet-Mac list, and `nil` on HAL errors or persistent
+    /// ambiguity so callers can distinguish lookup failures from an empty list.
     static func processObjectIDs(
         size: (inout UInt32) -> OSStatus,
         read: (inout UInt32, UnsafeMutableRawPointer) -> OSStatus
-    ) throws -> [AudioObjectID] {
+    ) -> [AudioObjectID]? {
         let stride = UInt32(MemoryLayout<AudioObjectID>.stride)
         for attempt in 0...1 {
             var bytes: UInt32 = 0
             let status = size(&bytes)
             if status == kAudioHardwareBadPropertySizeError && attempt == 0 { continue }
-            guard status == noErr else { throw CoreAudioTapError.processListFailed(stage: "size", status: status) }
-            if bytes == 0 { continue }
+            guard status == noErr else { return nil }
+            if bytes == 0 { return [] }
             let (capacity, overflow) = bytes.addingReportingOverflow(2 * stride)
-            guard !overflow, bytes.isMultiple(of: stride) else { throw CoreAudioTapError.incompleteProcessList }
+            guard !overflow, bytes.isMultiple(of: stride) else { return nil }
             var ids = [AudioObjectID](repeating: kAudioObjectUnknown, count: Int(capacity / stride))
             var used = capacity
             let readStatus = ids.withUnsafeMutableBytes { read(&used, $0.baseAddress!) }
             if readStatus == kAudioHardwareBadPropertySizeError && attempt == 0 { continue }
-            guard readStatus == noErr else { throw CoreAudioTapError.processListFailed(stage: "data", status: readStatus) }
+            guard readStatus == noErr else { return nil }
             if used == 0 || used == capacity { continue }
-            guard used < capacity, used.isMultiple(of: stride) else { throw CoreAudioTapError.incompleteProcessList }
+            guard used < capacity, used.isMultiple(of: stride) else { return nil }
             ids.removeLast(Int((capacity - used) / stride))
             return ids
         }
-        throw CoreAudioTapError.incompleteProcessList
+        return nil
     }
 
-    public static func liveProcessSnapshots() throws -> [CoreAudioProcessSnapshot] {
+    public static func liveProcessSnapshots() -> [CoreAudioProcessSnapshot]? {
         let system = AudioObjectID(kAudioObjectSystemObject)
         var addr = AudioObjectPropertyAddress(
             mSelector: kAudioHardwarePropertyProcessObjectList,
             mScope: kAudioObjectPropertyScopeGlobal,
             mElement: kAudioObjectPropertyElementMain
         )
-        let objectIDs = try processObjectIDs(
+        guard let objectIDs = processObjectIDs(
             size: { AudioObjectGetPropertyDataSize(system, &addr, 0, nil, &$0) },
             read: { AudioObjectGetPropertyData(system, &addr, 0, nil, &$0, $1) }
-        )
+        ) else {
+            return nil
+        }
 
         var result: [CoreAudioProcessSnapshot] = []
         result.reserveCapacity(objectIDs.count)
@@ -329,18 +265,11 @@ public enum CoreAudioProcessExclusionResolver {
                 bundleID = nil
             }
 
-            let runningApp = NSRunningApplication(processIdentifier: pid)
-            let effectiveBundleID = bundleID ?? runningApp?.bundleIdentifier
-            let appName = runningApp?.localizedName
-            let responsibleApp = ResponsibleProcess.pid(for: pid)
-                .flatMap { NSRunningApplication(processIdentifier: $0) }
             result.append(CoreAudioProcessSnapshot(
                 objectID: objectID,
                 pid: pid,
-                bundleID: effectiveBundleID,
-                appName: appName,
-                responsibleBundleID: responsibleApp?.bundleIdentifier,
-                responsibleAppName: responsibleApp?.localizedName
+                bundleID: bundleID,
+                responsiblePID: ResponsibleProcess.pid(for: pid)
             ))
         }
         return result
@@ -632,12 +561,10 @@ internal final class CoreAudioTapSampleConverter: @unchecked Sendable {
 public protocol SystemAudioTapControlling: AnyObject, Sendable {
     var isDeviceRunning: Bool { get }
     func startCapture(
-        exclusions: SystemAudioExclusionPolicy,
         mediaBudget: AudioMediaBudget,
         onSampleBuffer: @escaping @Sendable (CMSampleBuffer) -> Void,
         onError: @escaping @Sendable (Error) -> Void
     ) async throws
-    func updateExclusions(_ exclusions: SystemAudioExclusionPolicy) async throws
     func stopCapture() async throws
     /// Re-anchors the sample converter's timeline origin cleanly when no segment writer is open.
     func reanchorTimeline()
@@ -662,10 +589,11 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
 
     private let sampleQueue: DispatchQueue
     private let permissionProvider: SystemAudioPermissionProvider
-    private let processSnapshotsProvider: @Sendable () throws -> [CoreAudioProcessSnapshot]
+    private let processSnapshotsProvider: @Sendable () -> [CoreAudioProcessSnapshot]?
     private let ownPID: pid_t
+    private let ownBundleID: String?
 #if DEBUG || SOLSTONE_TEST_SUPPORT
-    var _listenForTesting: ((@escaping @MainActor () -> Void) -> OSStatus)?
+    var _listenForTesting: ((AudioObjectPropertySelector, @escaping @MainActor () -> Void) -> OSStatus)?
     var _startDeviceForTesting: (([AudioObjectID]) -> Void)?
     var _isStartedForTesting: Bool { isStarted }
 #endif
@@ -678,7 +606,6 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
     private var tapFormatListener: HALPropertyListener?
     private var aggregateRateListener: HALPropertyListener?
 
-    private var activePolicy: SystemAudioExclusionPolicy = .empty
     private var appliedExcludedObjectIDs: [AudioObjectID] = []
     private var appliedOutputDeviceUID: String?
     private var appliedAggregateSampleRate: Double?
@@ -696,13 +623,15 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
     public init(
         sampleQueue: DispatchQueue,
         permissionProvider: SystemAudioPermissionProvider = .live,
-        processSnapshotsProvider: @escaping @Sendable () throws -> [CoreAudioProcessSnapshot] = { try CoreAudioProcessExclusionResolver.liveProcessSnapshots() },
-        ownPID: pid_t = getpid()
+        processSnapshotsProvider: @escaping @Sendable () -> [CoreAudioProcessSnapshot]? = { CoreAudioSelfExclusion.liveProcessSnapshots() },
+        ownPID: pid_t = getpid(),
+        ownBundleID: String? = Bundle.main.bundleIdentifier
     ) {
         self.sampleQueue = sampleQueue
         self.permissionProvider = permissionProvider
         self.processSnapshotsProvider = processSnapshotsProvider
         self.ownPID = ownPID
+        self.ownBundleID = ownBundleID
     }
 
     public var isDeviceRunning: Bool {
@@ -721,7 +650,6 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
     }
 
     public func startCapture(
-        exclusions: SystemAudioExclusionPolicy,
         mediaBudget: AudioMediaBudget,
         onSampleBuffer: @escaping @Sendable (CMSampleBuffer) -> Void,
         onError: @escaping @Sendable (Error) -> Void
@@ -729,14 +657,13 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
         guard permissionProvider.readAuthorization() == .authorized else {
             throw CoreAudioTapError.permissionDenied
         }
-        activePolicy = exclusions
         activeMediaBudget = mediaBudget
         activeOnSampleBuffer = onSampleBuffer
         activeOnError = onError
         isStarted = true
         rebuildGeneration &+= 1
         do {
-            try installHALListeners()
+            installHALListeners()
             try buildAndStartHardwareTap()
         } catch {
             stopFailedTap(error)
@@ -744,27 +671,24 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
         }
     }
 
-    public func updateExclusions(_ exclusions: SystemAudioExclusionPolicy) async throws {
-        let previous = activePolicy
-        activePolicy = exclusions
-        guard isStarted else { return }
-        try refreshExclusions(bundleIDsChanged: previous.exactCaseExcludedBundleIDs != exclusions.exactCaseExcludedBundleIDs)
-    }
-
-    private func resolvedExclusions() throws -> [AudioObjectID] {
-        CoreAudioProcessExclusionResolver.excludedObjectIDs(
-            from: try processSnapshotsProvider(), policy: activePolicy, ownPID: ownPID
+    private func resolveOwnExcludedIDs() -> [AudioObjectID]? {
+        guard let snapshots = processSnapshotsProvider() else { return nil }
+        return CoreAudioSelfExclusion.excludedObjectIDs(
+            from: snapshots, ownPID: ownPID, ownBundleID: ownBundleID
         )
     }
 
-    private func refreshExclusions(bundleIDsChanged: Bool) throws {
-        do {
-            if !bundleIDsChanged, try resolvedExclusions() == appliedExcludedObjectIDs { return }
-        } catch {
-            stopFailedTap(error)
-            throw error
+    private func refreshSelfExclusion() {
+        guard let ownIDs = resolveOwnExcludedIDs() else {
+            Logger.audio.warning("[SystemAudio] Process list unavailable during change event; keeping active tap")
+            return
         }
-        try failClosedRebuild(reason: "audio exclusions changed")
+        guard ownIDs != appliedExcludedObjectIDs else { return }
+        do {
+            try failClosedRebuild(reason: "own audio process changed")
+        } catch {
+            activeOnError?(error)
+        }
     }
 
     public func reanchorTimeline() {
@@ -800,21 +724,21 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
     // MARK: - Hardware Lifecycle
 
     private func buildAndStartHardwareTap() throws {
-        let excludedIDs = try resolvedExclusions()
+        let excludedIDs: [AudioObjectID]
+        if let resolved = resolveOwnExcludedIDs() {
+            excludedIDs = resolved
+        } else {
+            Logger.audio.warning("[SystemAudio] Process list unavailable at tap start; proceeding without PID self-exclusion")
+            excludedIDs = []
+        }
 #if DEBUG || SOLSTONE_TEST_SUPPORT
         if let start = _startDeviceForTesting {
-            try startIfCurrent(excludedIDs) { start(excludedIDs) }
+            start(excludedIDs)
+            appliedExcludedObjectIDs = excludedIDs
             return
         }
 #endif
-        let description = CATapDescription(monoGlobalTapButExcludeProcesses: excludedIDs)
-        description.name = "solstone system audio"
-        description.isPrivate = true
-        description.muteBehavior = .unmuted
-        if #available(macOS 26.0, *) {
-            description.bundleIDs = activePolicy.exactCaseExcludedBundleIDs
-            description.isProcessRestoreEnabled = true
-        }
+        let description = CoreAudioSelfExclusion.makeTapDescription(excludedIDs: excludedIDs, ownBundleID: ownBundleID)
 
         var createdTapID: AudioObjectID = kAudioObjectUnknown
         let tapStatus = AudioHardwareCreateProcessTap(description, &createdTapID)
@@ -905,10 +829,9 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
         // never open their physical mic input or force Bluetooth HFP downgrade.
         Self.disableNonTapInputStreams(aggregateDeviceID: createdAggID, ioProcID: validProcID, tapStreamCount: 1)
 
-        try startIfCurrent(excludedIDs) {
-            let startStatus = AudioDeviceStart(createdAggID, validProcID)
-            guard startStatus == noErr else { throw CoreAudioTapError.startDeviceFailed(startStatus) }
-        }
+        let startStatus = AudioDeviceStart(createdAggID, validProcID)
+        guard startStatus == noErr else { throw CoreAudioTapError.startDeviceFailed(startStatus) }
+        appliedExcludedObjectIDs = excludedIDs
 
         appliedOutputDeviceUID = outputUID
         appliedAggregateSampleRate = Self.readNominalSampleRate(deviceID: createdAggID) ?? effectiveASBD.mSampleRate
@@ -1069,13 +992,6 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
         appliedTapASBD = nil
     }
 
-    // A replacement tap already has a writer. Verify before the first possible callback.
-    private func startIfCurrent(_ ids: [AudioObjectID], start: () throws -> Void) throws {
-        guard try resolvedExclusions() == ids else { throw CoreAudioTapError.exclusionsChangedDuringSetup }
-        try start()
-        appliedExcludedObjectIDs = ids
-    }
-
     private func stopFailedTap(_ error: Error) {
         isStarted = false
         teardownHardwareTap()
@@ -1100,39 +1016,43 @@ public final class CoreAudioProcessTapTransport: SystemAudioTapControlling {
 
     // MARK: - HAL Listeners
 
-    private func installHALListeners() throws {
+    private func installHALListeners() {
         removeHALListeners()
         let gen = rebuildGeneration
-        let changed: @MainActor () -> Void = { [weak self] in
-            guard let self, self.isStarted, self.rebuildGeneration == gen else { return }
-            do {
-                try self.refreshExclusions(bundleIDsChanged: false)
-            } catch {
-                self.activeOnError?(error)
-            }
-        }
-        let status = registerListeners(generation: gen, changed: changed)
-        guard status == noErr else { throw CoreAudioTapError.processListFailed(stage: "listener", status: status) }
-    }
-
-    private func registerListeners(generation gen: UInt64, changed: @escaping @MainActor () -> Void) -> OSStatus {
-#if DEBUG || SOLSTONE_TEST_SUPPORT
-        if let listen = _listenForTesting { return listen(changed) }
-#endif
-        let listener = HALPropertyListener(
-            objectID: AudioObjectID(kAudioObjectSystemObject),
-            selector: kAudioHardwarePropertyProcessObjectList,
-            onChange: changed
-        )
-        processListListener = listener
-        defaultOutputListener = HALPropertyListener(
-            objectID: AudioObjectID(kAudioObjectSystemObject),
-            selector: kAudioHardwarePropertyDefaultOutputDevice
-        ) { [weak self] in
+        let defaultOutputChanged: @MainActor () -> Void = { [weak self] in
             guard let self, self.isStarted, self.rebuildGeneration == gen else { return }
             self.handleDefaultOutputChanged()
         }
-        return listener.registrationStatus
+        let processListChanged: @MainActor () -> Void = { [weak self] in
+            guard let self, self.isStarted, self.rebuildGeneration == gen else { return }
+            self.refreshSelfExclusion()
+        }
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let listen = _listenForTesting {
+            _ = listen(kAudioHardwarePropertyDefaultOutputDevice, defaultOutputChanged)
+            let status = listen(kAudioHardwarePropertyProcessObjectList, processListChanged)
+            if status != noErr {
+                Logger.audio.warning("[SystemAudio] Process-list listener unavailable (OSStatus \(status, privacy: .public)); continuing without dynamic self-exclusion")
+            }
+            return
+        }
+#endif
+        defaultOutputListener = HALPropertyListener(
+            objectID: AudioObjectID(kAudioObjectSystemObject),
+            selector: kAudioHardwarePropertyDefaultOutputDevice,
+            onChange: defaultOutputChanged
+        )
+        let listener = HALPropertyListener(
+            objectID: AudioObjectID(kAudioObjectSystemObject),
+            selector: kAudioHardwarePropertyProcessObjectList,
+            onChange: processListChanged
+        )
+        if listener.registrationStatus == noErr {
+            processListListener = listener
+        } else {
+            listener.invalidate()
+            Logger.audio.warning("[SystemAudio] Process-list listener unavailable (OSStatus \(listener.registrationStatus, privacy: .public)); continuing without dynamic self-exclusion")
+        }
     }
 
     private func installTapFormatListener(tapID: AudioObjectID) {

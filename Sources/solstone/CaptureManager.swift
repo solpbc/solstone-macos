@@ -437,7 +437,6 @@ public final class CaptureManager {
     internal convenience init(
         storageManager: StorageManager,
         silenceMusic: @escaping @Sendable () -> Bool = { true },
-        excludedApps: [AppEntry] = [],
         excludedAppNames: [String] = [],
         excludePrivateBrowsing: Bool = true,
         excludedTitlePatterns: [String] = [],
@@ -474,7 +473,6 @@ public final class CaptureManager {
         self.init(
             storageManager: storageManager,
             silenceMusic: silenceMusic,
-            excludedApps: excludedApps,
             excludedAppNames: excludedAppNames,
             excludePrivateBrowsing: excludePrivateBrowsing,
             excludedTitlePatterns: excludedTitlePatterns,
@@ -513,7 +511,6 @@ public final class CaptureManager {
     internal init(
         storageManager: StorageManager,
         silenceMusic: @escaping @Sendable () -> Bool = { true },
-        excludedApps: [AppEntry] = [],
         excludedAppNames: [String] = [],
         excludePrivateBrowsing: Bool = true,
         excludedTitlePatterns: [String] = [],
@@ -589,7 +586,6 @@ public final class CaptureManager {
                 permissionProvider: systemAudioPermissionProvider
             )
         }
-        self.systemAudioCaptureManager.seedExclusions(SystemAudioExclusionPolicy.from(excludedApps: excludedApps))
         self.pauseForProtectedVideo = pauseForProtectedVideo
         self.protectedVideoTitlePatterns = protectedVideoTitlePatterns
         self.protectedVideoTimerEnabled = protectedVideoTimerEnabled
@@ -913,15 +909,6 @@ public final class CaptureManager {
 
     internal func recentMicrophoneInputPeak() -> Float? {
         micCaptureManager.recentInputPeak()
-    }
-
-    /// Updates the excluded-app list applied natively to Core Audio Process Taps.
-    /// Synchronously records the desired policy so an immediate start sees it, and coalesces
-    /// any live fail-closed rebuild on a running tap. Private windows and website rules stay
-    /// screen-only and never call this.
-    public func updateSystemAudioExclusions(_ excludedApps: [AppEntry]) {
-        let policy = SystemAudioExclusionPolicy.from(excludedApps: excludedApps)
-        systemAudioCaptureManager.setDesiredExclusions(policy)
     }
 
     /// Update window exclusion settings (takes effect immediately)

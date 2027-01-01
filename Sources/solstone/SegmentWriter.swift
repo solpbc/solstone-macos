@@ -721,7 +721,7 @@ public final class SegmentWriter {
     }
 
     /// Updates the content filter for window exclusion (video only)
-    /// Note: System audio filter is managed by CaptureManager via SystemAudioCaptureManager
+    /// Note: Computer sound is system-wide (self-exclusion only in CoreAudioProcessTapTransport)
     /// - Parameter filters: New content filters keyed by display ID
     public func updateContentFilter(_ filters: [CGDirectDisplayID: SCContentFilter]) async throws {
         try await Self.applyContentFilters(filters, to: screenshotCapturers)

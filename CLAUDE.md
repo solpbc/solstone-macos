@@ -67,7 +67,7 @@ The journal app for mac is not in this repository. It is built from `solstone-jo
 - **VideoWriter** - H.264 hardware encoding to .mp4
 - **SingleTrackAudioWriter** - Single-source M4A recording with timing metadata
 - **AudioRemixer** - Combines readable M4A sources into multi-track output; the finalizer disposes fully copied sources after saving their outcomes
-- **SystemAudioCaptureManager** & **CoreAudioProcessTapTransport** - Persistent Core Audio Process Tap (`AudioHardwareCreateProcessTap` + `CATapDescription`) routing computer sound to `SingleTrackAudioWriter` with native per-app exclusion parity (decoupled from Screen Recording)
+- **SystemAudioCaptureManager** & **CoreAudioProcessTapTransport** - Persistent Core Audio Process Tap (`AudioHardwareCreateProcessTap` + `CATapDescription`) routing computer sound system-wide to `SingleTrackAudioWriter` with self-exclusion only (decoupled from Screen Recording and screen app exclusions)
 - **SystemAudioPermission** - Non-prompting `kTCCServiceAudioCapture` preflight and one-shot authorization bridge (`NSAudioCaptureUsageDescription`)
 - **ExternalMicCapture** - AUHAL native capture for all microphones
 - **MicrophoneMonitor** - CoreAudio device enumeration

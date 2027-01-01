@@ -1697,11 +1697,6 @@ public final class AppState {
             )
         }
 
-        // Update Core Audio Process Tap app exclusions immediately when excludedApps changes.
-        if newConfig.excludedApps != oldConfig.excludedApps {
-            capture.captureManager.updateSystemAudioExclusions(newConfig.excludedApps)
-        }
-
         if newConfig.excludedSites != oldConfig.excludedSites {
             capture.captureManager.updateSiteRule(newConfig.excludedSites)
         }
@@ -3657,7 +3652,6 @@ public final class AppState {
         let captureManager = CaptureManager(
             storageManager: storageManager,
             silenceMusic: { silenceMusicHolder.value },
-            excludedApps: config.excludedApps,
             excludedAppNames: config.excludedAppNames,
             excludePrivateBrowsing: config.excludePrivateBrowsing,
             excludedTitlePatterns: config.excludedTitlePatterns,
@@ -4049,6 +4043,7 @@ public final class AppState {
         recorder: DiagnosticEvidenceRecorder = .dormant,
         screenPermissionProvider: ScreenRecordingPermissionProvider = .snapshot,
         systemAudioPermissionProvider: SystemAudioPermissionProvider = .constant(cause: .unknown),
+        systemAudioCaptureManager: SystemAudioCaptureManager? = nil,
         captureStartOperation: CaptureCoordinator.StartOperation? = nil,
         setupModel: SetupModel? = nil,
         journalMarkConfirmationStore: (any JournalMarkConfirmationStoring)? = nil
@@ -4077,6 +4072,7 @@ public final class AppState {
             recorder: recorder,
             screenPermissionProvider: screenPermissionProvider,
             systemAudioPermissionProvider: systemAudioPermissionProvider,
+            systemAudioCaptureManager: systemAudioCaptureManager,
             captureStartOperation: captureStartOperation
         )
     }
@@ -4120,6 +4116,7 @@ public final class AppState {
         recorder: DiagnosticEvidenceRecorder = .dormant,
         screenPermissionProvider: ScreenRecordingPermissionProvider = .live,
         systemAudioPermissionProvider: SystemAudioPermissionProvider = .constant(cause: .unknown),
+        systemAudioCaptureManager: SystemAudioCaptureManager? = nil,
         permissionPollScheduler: PermissionPollScheduler = .live(),
         logAdapter: DiagnosticEvidenceLoggingAdapter = .live,
         captureStartOperation: CaptureCoordinator.StartOperation? = nil,
@@ -4218,9 +4215,10 @@ public final class AppState {
         if let supportingIdentityResolver { self.supportingIdentityResolver = supportingIdentityResolver }
         let captureManager = CaptureManager(
             storageManager: storageManager,
-            excludedApps: config.excludedApps,
             systemAudioPermissionProvider: systemAudioPermissionProvider,
-            isScreenLocked: { false }
+            recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler,
+            isScreenLocked: { false },
+            systemAudioCaptureManager: systemAudioCaptureManager
         )
         captureManager.configuredSources = { [weak captureTarget] in
             captureTarget?.state?.config.selectedSources ?? []

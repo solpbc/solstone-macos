@@ -195,47 +195,34 @@ final class FakeCaptureStreamFactory {
 final class FakeSystemAudioTap: SystemAudioTapControlling {
     let startCount = LockedCounter()
     let stopCount = LockedCounter()
-    let updateCount = LockedCounter()
 
     var isDeviceRunning = false
-    private(set) var inFlightUpdates = 0
-    private(set) var maxConcurrentUpdates = 0
     var startError: Error?
     var stopError: Error?
-    var updateError: Error?
-    private(set) var startedExclusions: [SystemAudioExclusionPolicy] = []
-    private(set) var updatedExclusions: [SystemAudioExclusionPolicy] = []
     private(set) var onSampleBuffer: (@Sendable (CMSampleBuffer) -> Void)?
     private(set) var onError: (@Sendable (Error) -> Void)?
 
     private var startGates: [OneShotContinuationGate]
     private var stopGates: [OneShotContinuationGate]
-    private var updateGates: [OneShotContinuationGate]
 
     init(
         startGates: [OneShotContinuationGate] = [],
         stopGates: [OneShotContinuationGate] = [],
-        updateGates: [OneShotContinuationGate] = [],
         startError: Error? = nil,
-        stopError: Error? = nil,
-        updateError: Error? = nil
+        stopError: Error? = nil
     ) {
         self.startGates = startGates
         self.stopGates = stopGates
-        self.updateGates = updateGates
         self.startError = startError
         self.stopError = stopError
-        self.updateError = updateError
     }
 
     func startCapture(
-        exclusions: SystemAudioExclusionPolicy,
         mediaBudget: AudioMediaBudget,
         onSampleBuffer: @escaping @Sendable (CMSampleBuffer) -> Void,
         onError: @escaping @Sendable (Error) -> Void
     ) async throws {
         startCount.increment()
-        startedExclusions.append(exclusions)
         self.onSampleBuffer = onSampleBuffer
         self.onError = onError
         if !startGates.isEmpty {
@@ -245,20 +232,6 @@ final class FakeSystemAudioTap: SystemAudioTapControlling {
             throw startError
         }
         isDeviceRunning = true
-    }
-
-    func updateExclusions(_ exclusions: SystemAudioExclusionPolicy) async throws {
-        inFlightUpdates += 1
-        maxConcurrentUpdates = max(maxConcurrentUpdates, inFlightUpdates)
-        defer { inFlightUpdates -= 1 }
-        updateCount.increment()
-        updatedExclusions.append(exclusions)
-        if !updateGates.isEmpty {
-            await updateGates.removeFirst().wait()
-        }
-        if let updateError {
-            throw updateError
-        }
     }
 
     func stopCapture() async throws {

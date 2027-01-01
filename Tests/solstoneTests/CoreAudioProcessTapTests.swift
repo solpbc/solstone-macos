@@ -721,152 +721,251 @@ struct CoreAudioProcessTapTests {
         #expect(!coordinator.isStartDeferredForProtectedVideo)
     }
 
-    // MARK: - AC5: Per-app exclusion parity (fail-closed) without private-window bleed
+    // MARK: - Self-only system-audio exclusion (third-party apps stay audible system-wide)
 
-    @Test func exclusionPolicyResolvesRealBundleIDsSkipsSyntheticIDsAndExcludesOwnPID() {
-        let excludedApps = [
-            AppEntry(bundleID: "com.1password.1password", name: "1Password"),
-            AppEntry(bundleID: "user.excluded.mysecretapp", name: "MySecretApp"),
-        ]
-        let policy = SystemAudioExclusionPolicy.from(
-            excludedApps: excludedApps,
-            ownBundleID: "app.solstone.observer"
-        )
-        #expect(policy.excludedBundleIDs.contains("app.solstone.observer"))
-        #expect(policy.excludedBundleIDs.contains("com.1password.1password"))
-        // Synthetic placeholder IDs MUST NOT pollute Core Audio bundleIDs; they match by appName only.
-        #expect(!policy.excludedBundleIDs.contains("user.excluded.mysecretapp"))
-        #expect(policy.excludedAppNames.contains("1password"))
-        #expect(policy.excludedAppNames.contains("mysecretapp"))
-
+    @Test func selfExclusionExcludesOnlyOwnProcessHelpersAndBundleID() {
         let snapshots = [
-            CoreAudioProcessSnapshot(objectID: 10, pid: 100, bundleID: "app.solstone.observer", appName: "solstone"),
-            CoreAudioProcessSnapshot(objectID: 20, pid: 200, bundleID: "com.1password.1password", appName: "1Password"),
-            CoreAudioProcessSnapshot(objectID: 30, pid: 300, bundleID: "com.custom.binary", appName: "MySecretApp"),
-            CoreAudioProcessSnapshot(objectID: 40, pid: 400, bundleID: "com.apple.Music", appName: "Music"),
-            CoreAudioProcessSnapshot(objectID: 50, pid: 500, bundleID: "com.apple.Safari", appName: "Safari"),
+            CoreAudioProcessSnapshot(objectID: 10, pid: 100, bundleID: "app.solstone.observer"),
+            CoreAudioProcessSnapshot(objectID: 11, pid: 101, bundleID: "com.apple.WebKit.GPU", responsiblePID: 100),
+            CoreAudioProcessSnapshot(objectID: 12, pid: 102, bundleID: "APP.SOLSTONE.OBSERVER"),
+            CoreAudioProcessSnapshot(objectID: 20, pid: 200, bundleID: "com.1password.1password"),
+            CoreAudioProcessSnapshot(objectID: 30, pid: 300, bundleID: "com.apple.Safari"),
+            CoreAudioProcessSnapshot(objectID: 31, pid: 301, bundleID: "com.apple.WebKit.GPU", responsiblePID: 300),
+            CoreAudioProcessSnapshot(objectID: 40, pid: 400, bundleID: "com.apple.FaceTime"),
+            CoreAudioProcessSnapshot(objectID: 41, pid: 401, bundleID: "com.apple.avconferenced"),
+            CoreAudioProcessSnapshot(objectID: 50, pid: 500, bundleID: "com.google.Chrome.helper", responsiblePID: 499),
         ]
-        let excluded = CoreAudioProcessExclusionResolver.excludedObjectIDs(
+        let excluded = CoreAudioSelfExclusion.excludedObjectIDs(
             from: snapshots,
-            policy: policy,
-            ownPID: 100
-        )
-        #expect(excluded == [10, 20, 30])
-        #expect(!excluded.contains(40))
-        #expect(!excluded.contains(50))
-    }
-
-    @Test func leftOutAppsAlsoLeaveOutTheHelperProcessesThatPlayTheirSound() {
-        let policy = SystemAudioExclusionPolicy.from(
-            excludedApps: [
-                AppEntry(bundleID: "com.google.Chrome", name: "Google Chrome"),
-                AppEntry(bundleID: "com.apple.Safari", name: "Safari"),
-                AppEntry(bundleID: "user.excluded.mysecretapp", name: "MySecretApp"),
-            ],
+            ownPID: 100,
             ownBundleID: "app.solstone.observer"
         )
-        let snapshots = [
-            CoreAudioProcessSnapshot(objectID: 1, pid: 11, bundleID: "com.google.Chrome.helper", appName: nil,
-                                     responsibleBundleID: "com.google.Chrome", responsibleAppName: "Google Chrome"),
-            CoreAudioProcessSnapshot(objectID: 2, pid: 12, bundleID: "com.apple.WebKit.GPU", appName: "Safari Graphics and Media",
-                                     responsibleBundleID: "com.apple.Safari", responsibleAppName: "Safari"),
-            CoreAudioProcessSnapshot(objectID: 3, pid: 13, bundleID: nil, appName: nil,
-                                     responsibleBundleID: "com.custom.binary", responsibleAppName: "MySecretApp"),
-            // The same kind of helper stays in when the app responsible for it was not left out.
-            CoreAudioProcessSnapshot(objectID: 4, pid: 14, bundleID: "com.apple.WebKit.GPU", appName: "Mail Graphics and Media",
-                                     responsibleBundleID: "com.apple.mail", responsibleAppName: "Mail"),
-            CoreAudioProcessSnapshot(objectID: 5, pid: 15, bundleID: "com.apple.Music", appName: "Music"),
-        ]
-        #expect(CoreAudioProcessExclusionResolver.excludedObjectIDs(from: snapshots, policy: policy, ownPID: 99) == [1, 2, 3])
+        #expect(excluded == [10, 11, 12])
     }
 
-    @Test func leavingOutFaceTimeOrPhoneAlsoLeavesOutTheirCallSound() {
-        let daemon = CoreAudioProcessSnapshot(objectID: 7, pid: 70, bundleID: "com.apple.avconferenced", appName: nil)
-        func excluded(_ app: AppEntry) -> [AudioObjectID] {
-            CoreAudioProcessExclusionResolver.excludedObjectIDs(
-                from: [daemon],
-                policy: SystemAudioExclusionPolicy.from(excludedApps: [app], ownBundleID: "app.solstone.observer"),
-                ownPID: 99
-            )
+    @Test func tapDescriptionSetsOwnBundleIDOnlyOnMacOS26Plus() {
+        let withBundle = CoreAudioSelfExclusion.makeTapDescription(
+            excludedIDs: [10],
+            ownBundleID: "app.solstone.observer"
+        )
+        #expect(withBundle.name == "solstone system audio")
+        #expect(withBundle.isPrivate)
+        #expect(withBundle.muteBehavior == .unmuted)
+        if #available(macOS 26.0, *) {
+            #expect(withBundle.bundleIDs == ["app.solstone.observer"])
+            #expect(withBundle.isProcessRestoreEnabled)
         }
-        #expect(excluded(AppEntry(bundleID: "com.apple.FaceTime", name: "FaceTime")) == [7])
-        #expect(excluded(AppEntry(bundleID: "com.apple.mobilephone", name: "Phone")) == [7])
-        #expect(excluded(AppEntry(bundleID: "user.excluded.facetime", name: "FaceTime")) == [7])
-        #expect(excluded(AppEntry(bundleID: "com.apple.Music", name: "Music")).isEmpty)
 
-        // On a German Mac an added Phone app is recorded only as "Telefon".
-        let telefon = [AppEntry(bundleID: "user.excluded.telefon", name: "Telefon")]
-        let german = SystemAudioExclusionPolicy.from(
-            excludedApps: telefon, ownBundleID: "app.solstone.observer", localCallAppNames: ["FaceTime", "Telefon"])
-        #expect(CoreAudioProcessExclusionResolver.excludedObjectIDs(from: [daemon], policy: german, ownPID: 99) == [7])
-        let english = SystemAudioExclusionPolicy.from(
-            excludedApps: telefon, ownBundleID: "app.solstone.observer", localCallAppNames: ["FaceTime", "Phone"])
-        #expect(CoreAudioProcessExclusionResolver.excludedObjectIDs(from: [daemon], policy: english, ownPID: 99).isEmpty)
+        for empty in [nil, "", "   "] as [String?] {
+            let withoutBundle = CoreAudioSelfExclusion.makeTapDescription(
+                excludedIDs: [],
+                ownBundleID: empty
+            )
+            if #available(macOS 26.0, *) {
+                #expect(withoutBundle.bundleIDs.isEmpty)
+                #expect(!withoutBundle.isProcessRestoreEnabled)
+            }
+        }
     }
 
-    @Test func systemAudioExclusionUpdateFailsClosedWhenTransportUpdateThrows() async throws {
-        let failingTap = FakeSystemAudioTap(updateError: CoreAudioTapError.createTapFailed(-1))
-        let replacementTap = FakeSystemAudioTap()
-        let factory = FakeSystemAudioTapFactory([failingTap, replacementTap])
-        let manager = SystemAudioCaptureManager(
-            permissionProvider: .constant(cause: .authorized),
-            tapFactory: factory.factory,
-            restartListenerFactory: { _ in {} }
+    @Test func processObjectIDsDistinguishesQuietEmptyFromErrorsAndRetriesGrowthOnce() {
+        // Quiet Mac: status == noErr with 0 bytes is a valid empty list, not a failure.
+        let quiet = CoreAudioSelfExclusion.processObjectIDs(
+            size: { $0 = 0; return noErr },
+            read: { _, _ in Issue.record("read should not run for 0-byte list"); return noErr }
         )
-        manager._restartParkHookForTesting = {}
+        #expect(quiet == [])
 
-        try await manager.start()
-        let newPolicy = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.private"], excludedAppNames: ["Private"])
-        do {
-            try await manager.updateExclusions(newPolicy)
-            Issue.record("Expected updateExclusions to propagate failure")
-        } catch {}
+        // HAL errors return nil so callers can distinguish failure from quiet empty.
+        #expect(CoreAudioSelfExclusion.processObjectIDs(size: { _ in -42 }, read: { _, _ in noErr }) == nil)
+        #expect(CoreAudioSelfExclusion.processObjectIDs(size: { $0 = 4; return noErr }, read: { _, _ in -42 }) == nil)
 
-        // Fail-closed: old tap was stopped immediately, and recovery started replacement with new policy.
-        #expect(failingTap.stopCount.count >= 1)
-        #expect(manager._currentExclusionsForTesting == newPolicy)
-        #expect(replacementTap.startedExclusions.last == newPolicy)
-        await manager.stop()
+        // Buffer growth retry succeeds on the second attempt.
+        var sizeCalls = 0
+        let grown = CoreAudioSelfExclusion.processObjectIDs(
+            size: { bytes in
+                sizeCalls += 1
+                bytes = 4
+                return noErr
+            },
+            read: { bytes, data in
+                if sizeCalls == 1 { return kAudioHardwareBadPropertySizeError }
+                data.storeBytes(of: UInt32(7), as: UInt32.self)
+                data.storeBytes(of: UInt32(8), toByteOffset: 4, as: UInt32.self)
+                bytes = 8
+                return noErr
+            }
+        )
+        #expect(grown == [7, 8])
+        #expect(sizeCalls == 2)
+
+        // Persistent ambiguity (full buffer on both attempts) returns nil.
+        var fullCalls = 0
+        let ambiguous = CoreAudioSelfExclusion.processObjectIDs(
+            size: { fullCalls += 1; $0 = 4; return noErr },
+            read: { _, _ in noErr }
+        )
+        #expect(ambiguous == nil)
+        #expect(fullCalls == 2)
     }
 
-    @Test func exclusionPolicyPreservesExactCaseBundleIDsForNativeMacOS26Exclusion() {
-        let excludedApps = [
-            AppEntry(bundleID: "com.apple.Passwords", name: "Passwords"),
-            AppEntry(bundleID: "com.google.Chrome", name: "Google Chrome"),
-            AppEntry(bundleID: "user.excluded.custom", name: "CustomSecret"),
-        ]
-        let policy = SystemAudioExclusionPolicy.from(
-            excludedApps: excludedApps,
+    @Test func failOpenStartupAndListenerKeepComputerSoundAndDefaultOutputMonitoringRunning() async throws {
+        let tap = CoreAudioProcessTapTransport(
+            sampleQueue: DispatchQueue(label: "test.audio.failopen"),
+            permissionProvider: .constant(cause: .authorized),
+            processSnapshotsProvider: { nil },
+            ownPID: 100,
             ownBundleID: "app.solstone.observer"
         )
-        #expect(policy.exactCaseExcludedBundleIDs == [
-            "app.solstone.observer",
-            "com.apple.Passwords",
-            "com.google.Chrome",
+        var registeredSelectors: [AudioObjectPropertySelector] = []
+        tap._listenForTesting = { selector, _ in
+            registeredSelectors.append(selector)
+            return selector == kAudioHardwarePropertyProcessObjectList ? -43 : noErr
+        }
+        var starts: [[AudioObjectID]] = []
+        tap._startDeviceForTesting = { starts.append($0) }
+        let errors = LockedArray<Error>([])
+
+        try await tap.startCapture(
+            mediaBudget: AudioMediaBudget(),
+            onSampleBuffer: { _ in },
+            onError: { errors.append($0) }
+        )
+        #expect(tap._isStartedForTesting)
+        #expect(starts == [[]])
+        #expect(errors.all.isEmpty)
+        #expect(registeredSelectors == [
+            kAudioHardwarePropertyDefaultOutputDevice,
+            kAudioHardwarePropertyProcessObjectList,
         ])
-        // Lowercased set still matches case-insensitively in resolver.
-        let snapshots = [
-            CoreAudioProcessSnapshot(objectID: 1, pid: 10, bundleID: "COM.APPLE.PASSWORDS", appName: "Passwords"),
-        ]
-        #expect(CoreAudioProcessExclusionResolver.excludedObjectIDs(from: snapshots, policy: policy, ownPID: 99) == [1])
+        try await tap.stopCapture()
     }
 
-    @Test func startWithNewExclusionsUpdatesAlreadyRunningTapLive() async throws {
-        let tap = FakeSystemAudioTap()
-        let factory = FakeSystemAudioTapFactory([tap])
-        let manager = SystemAudioCaptureManager(
+    @Test func liveLookupFailurePreservesActiveSelfExclusionAndUnrelatedAppsNeverRebuild() async throws {
+        let own = CoreAudioProcessSnapshot(objectID: 10, pid: 100, bundleID: "app.solstone.observer")
+        let ownHelper = CoreAudioProcessSnapshot(objectID: 11, pid: 101, bundleID: "com.apple.WebKit.GPU", responsiblePID: 100)
+        let safari = CoreAudioProcessSnapshot(objectID: 20, pid: 200, bundleID: "com.apple.Safari")
+        let currentSnapshots = OSAllocatedUnfairLock<[CoreAudioProcessSnapshot]?>(initialState: [own])
+
+        let tap = CoreAudioProcessTapTransport(
+            sampleQueue: DispatchQueue(label: "test.audio.live"),
             permissionProvider: .constant(cause: .authorized),
-            tapFactory: factory.factory,
+            processSnapshotsProvider: { currentSnapshots.withLock { $0 } },
+            ownPID: 100,
+            ownBundleID: "app.solstone.observer"
+        )
+        var notify: (@MainActor () -> Void)?
+        tap._listenForTesting = { selector, callback in
+            if selector == kAudioHardwarePropertyProcessObjectList {
+                notify = callback
+            }
+            return noErr
+        }
+        var starts: [[AudioObjectID]] = []
+        tap._startDeviceForTesting = { starts.append($0) }
+        let errors = LockedArray<Error>([])
+
+        try await tap.startCapture(
+            mediaBudget: AudioMediaBudget(),
+            onSampleBuffer: { _ in },
+            onError: { errors.append($0) }
+        )
+        #expect(starts == [[10]])
+
+        // 1. Live lookup failure (nil) must NOT rebuild or clobber applied [10] to [].
+        currentSnapshots.withLock { $0 = nil }
+        notify?()
+        #expect(starts == [[10]])
+        #expect(tap._isStartedForTesting)
+        #expect(errors.all.isEmpty)
+
+        // 2. Subsequent valid read with same [10] still triggers zero rebuilds (proves [10] stayed intact).
+        currentSnapshots.withLock { $0 = [own] }
+        notify?()
+        #expect(starts == [[10]])
+
+        // 3. Unrelated third-party app joining or leaving triggers zero rebuilds.
+        currentSnapshots.withLock { $0 = [own, safari] }
+        notify?()
+        currentSnapshots.withLock { $0 = [own] }
+        notify?()
+        #expect(starts == [[10]])
+
+        // 4. Own WebKit audio helper arriving rebuilds once with both own IDs excluded.
+        currentSnapshots.withLock { $0 = [own, ownHelper, safari] }
+        notify?()
+        #expect(starts == [[10], [10, 11]])
+        #expect(errors.all.isEmpty)
+
+        try await tap.stopCapture()
+    }
+
+    @Test func screenExcludedAppsEditDoesNotDisturbRunningSystemAudioTap() async throws {
+        let own = CoreAudioProcessSnapshot(objectID: 10, pid: 100, bundleID: "app.solstone.observer")
+        let safari = CoreAudioProcessSnapshot(objectID: 20, pid: 200, bundleID: "com.apple.Safari")
+        let facetime = CoreAudioProcessSnapshot(objectID: 30, pid: 300, bundleID: "com.apple.FaceTime")
+
+        let tap = CoreAudioProcessTapTransport(
+            sampleQueue: DispatchQueue(label: "test.audio.screen-excl"),
+            permissionProvider: .constant(cause: .authorized),
+            processSnapshotsProvider: { [own, safari, facetime] },
+            ownPID: 100,
+            ownBundleID: "app.solstone.observer"
+        )
+        tap._listenForTesting = { _, _ in noErr }
+        var starts: [[AudioObjectID]] = []
+        tap._startDeviceForTesting = { starts.append($0) }
+        let errors = LockedArray<Error>([])
+
+        let sysAudio = SystemAudioCaptureManager(
+            permissionProvider: .constant(cause: .authorized),
+            tapFactory: { _, _ in tap },
             restartListenerFactory: { _ in {} }
         )
-        try await manager.start(exclusions: .empty)
-        #expect(tap.updateCount.count == 0)
+        sysAudio.setCallback(onError: { errors.append($0) }) { _ in }
+        try await sysAudio.start()
+        #expect(starts == [[10]])
 
-        let updated = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.apple.Passwords"], excludedAppNames: ["Passwords"])
-        try await manager.start(exclusions: updated)
-        #expect(tap.updateCount.count == 1)
-        #expect(tap.updatedExclusions.last == updated)
-        await manager.stop()
+        let state = AppState.forLoginItemTest(
+            config: AppConfig(excludedApps: []),
+            loginService: FakeLoginItemService(watchdogStatus: .notRegistered, mainAppStatus: .notRegistered),
+            systemAudioPermissionProvider: .constant(cause: .authorized),
+            systemAudioCaptureManager: sysAudio
+        )
+        state.configSaver = { _ in }
+
+        var updated = state.config
+        updated.excludedApps = [
+            AppEntry(bundleID: "com.apple.Safari", name: "Safari"),
+            AppEntry(bundleID: "com.apple.FaceTime", name: "FaceTime"),
+        ]
+        state.updateConfig(updated)
+        await Task.yield()
+
+        // Screen exclusion list updated through AppState.updateConfig -> CaptureManager.
+        #expect(state.captureManager.exclusionNamesForTesting == [
+            "safari",
+            "com.apple.safari",
+            "facetime",
+            "com.apple.facetime",
+        ])
+        // Running computer-sound tap stayed on self-exclusion only with zero rebuilds or errors.
+        #expect(sysAudio.isRunning)
+        #expect(tap._isStartedForTesting)
+        #expect(starts == [[10]])
+        #expect(errors.all.isEmpty)
+        #expect(!sysAudio.hasUnresolvedInterruption)
+
+        updated.excludedApps = []
+        state.updateConfig(updated)
+        await Task.yield()
+
+        #expect(state.captureManager.exclusionNamesForTesting.isEmpty)
+        #expect(sysAudio.isRunning)
+        #expect(tap._isStartedForTesting)
+        #expect(starts == [[10]])
+        #expect(errors.all.isEmpty)
+        await sysAudio.stop()
     }
 
     @Test func mediaBudgetExhaustedReportsCaptureDiagnosticWithoutTearingDownTap() async throws {
@@ -1184,39 +1283,6 @@ struct CoreAudioProcessTapTests {
         #expect(manager.state.isRecording)
     }
 
-    @Test func synchronousExclusionUpdatesTakeEffectBeforeStartAndCoalesceRapidEdits() async throws {
-        let gate = OneShotContinuationGate()
-        let tap = FakeSystemAudioTap(updateGates: [gate])
-        let factory = FakeSystemAudioTapFactory([tap])
-        let manager = SystemAudioCaptureManager(
-            permissionProvider: .constant(cause: .authorized),
-            tapFactory: factory.factory,
-            restartListenerFactory: { _ in {} }
-        )
-
-        // 1. Synchronous update while idle is seen immediately by the very next start() with zero race.
-        let p1 = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.1password.1password"], excludedAppNames: ["1Password"])
-        manager.setDesiredExclusions(p1)
-        try await manager.start()
-        #expect(tap.startedExclusions.last == p1)
-
-        // 2. Rapid back-to-back updates while running coalesce so the newest policy ALWAYS wins last.
-        let p2 = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.apple.Passwords"], excludedAppNames: ["Passwords"])
-        let p3 = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.apple.Passwords", "com.bitwarden.desktop"], excludedAppNames: ["Passwords", "Bitwarden"])
-        manager.setDesiredExclusions(p2)
-        await tap.updateCount.waitUntilCount(1)
-        manager.setDesiredExclusions(p3)
-        gate.release()
-        try await withTimeout(seconds: 2) {
-            while await MainActor.run(body: { tap.updatedExclusions.last != p3 }) {
-                try await Task.sleep(for: .milliseconds(5))
-            }
-        }
-        #expect(tap.updatedExclusions == [p2, p3])
-        #expect(manager._currentExclusionsForTesting == p3)
-        await manager.stop()
-    }
-
     @Test func systemAudioPermissionDeniedDuringMultiSourceStartDoesNotStrandInSessionSources() async throws {
         final class GatedScreenshotCapturer: SegmentScreenshotCapturing, @unchecked Sendable {
             let gate: OneShotContinuationGate
@@ -1430,79 +1496,6 @@ struct CoreAudioProcessTapTests {
         #expect(manager.state.pausedReasons == [.protectedVideo])
 
         _ = await manager.enqueueTransition(.stop(reason: .user))
-    }
-
-    @Test func exclusionSyncRevisionPreventsStaleDeferClearAndSerializesDirectUpdateExclusions() async throws {
-        // 1. A failing setDesiredExclusions update fails closed, recovers onto tap2 without
-        // self-cancelling restartStream(), and its unwinding defer never clobbers a newer sync task.
-        let tap1 = FakeSystemAudioTap(updateError: CoreAudioTapError.createTapFailed(-1))
-        let tap2Gate1 = OneShotContinuationGate()
-        let tap2Gate2 = OneShotContinuationGate()
-        let tap2 = FakeSystemAudioTap(updateGates: [tap2Gate1, tap2Gate2])
-        let factory = FakeSystemAudioTapFactory([tap1, tap2])
-        let manager = SystemAudioCaptureManager(
-            permissionProvider: .constant(cause: .authorized),
-            tapFactory: factory.factory,
-            restartListenerFactory: { _ in {} }
-        )
-        manager._restartParkHookForTesting = {}
-
-        let p1 = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.one"], excludedAppNames: ["One"])
-        let p2 = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.two"], excludedAppNames: ["Two"])
-        let p3 = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.three"], excludedAppNames: ["Three"])
-        let p4 = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.four"], excludedAppNames: ["Four"])
-        let p5 = SystemAudioExclusionPolicy(excludedBundleIDs: ["com.example.five"], excludedAppNames: ["Five"])
-
-        try await manager.start()
-        manager.setDesiredExclusions(p1)
-        try await withTimeout(seconds: 2) {
-            while await MainActor.run(body: { factory.createdTaps.count < 2 || !manager.isRunning }) {
-                try await Task.sleep(for: .milliseconds(5))
-            }
-        }
-        #expect(tap2.startedExclusions.last == p1)
-
-        // Start exclusion sync task #2 on tap2 (parked at tap2Gate1), queue p3, verify zero overlap.
-        manager.setDesiredExclusions(p2)
-        await tap2.updateCount.waitUntilCount(1)
-        manager.setDesiredExclusions(p3)
-        try await Task.sleep(for: .milliseconds(20))
-        #expect(tap2.inFlightUpdates == 1)
-        #expect(tap2.maxConcurrentUpdates == 1)
-
-        tap2Gate1.release()
-        await tap2.updateCount.waitUntilCount(2)
-        #expect(tap2.maxConcurrentUpdates == 1)
-        tap2Gate2.release()
-        try await withTimeout(seconds: 2) {
-            while await MainActor.run(body: { tap2.updatedExclusions != [p2, p3] }) {
-                try await Task.sleep(for: .milliseconds(5))
-            }
-        }
-        #expect(tap2.updatedExclusions == [p2, p3])
-
-        // 2. Direct updateExclusions(_:) while setDesiredExclusions is in flight serializes behind it.
-        let tap3Gate = OneShotContinuationGate()
-        let tap3 = FakeSystemAudioTap(updateGates: [tap3Gate])
-        factory.enqueue(tap3)
-        await manager.stop()
-        try await manager.start(exclusions: .empty)
-
-        manager.setDesiredExclusions(p4)
-        await tap3.updateCount.waitUntilCount(1)
-
-        let directTask = Task { @MainActor in
-            try await manager.updateExclusions(p5)
-        }
-        try await Task.sleep(for: .milliseconds(20))
-        #expect(tap3.inFlightUpdates == 1)
-        #expect(tap3.maxConcurrentUpdates == 1)
-
-        tap3Gate.release()
-        try await directTask.value
-        #expect(tap3.maxConcurrentUpdates == 1)
-        #expect(tap3.updatedExclusions == [p4, p5])
-        await manager.stop()
     }
 
     @Test func reconcileAudioSourcesRequiresAttachedSegmentCallbackBeforeMarkingSystemAudioActive() async throws {
