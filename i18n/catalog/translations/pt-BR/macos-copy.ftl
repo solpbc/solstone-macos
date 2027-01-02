@@ -2385,3 +2385,5 @@ macos.local.homewaiting = { $count ->
 }
 
 macos.local.homewaitingline = assim que seu diário estiver conectado, o que está aguardando entra. um diário que você criar aqui fica neste mac.
+
+macos.companion.screen.allowed.detail.screenoff = reabra o solstone para que ele também possa pausar para sites de streaming. ele não vai começar a receber sua tela.

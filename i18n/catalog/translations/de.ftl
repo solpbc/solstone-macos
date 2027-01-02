@@ -940,11 +940,11 @@ macos.desktop.shared.copy.setupwindowtitle = solstone einrichten
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = jetzt verbunden
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = wartende Browserseiten verwerfen
+macos.desktop.shared.copy.sourcesbrowserdiscard = Seiten verwerfen, die nicht ins Journal gehen
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = Seiten verwerfen
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = Browserseiten, die noch darauf warten, in dein Journal zu gehen, werden von diesem Gerät gelöscht.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = Browserseiten, die nicht in dein Journal gehen, auch wenn es verbunden ist, werden von diesem Gerät gelöscht.
 
 macos.desktop.shared.copy.sourcesbrowserheld = neue Browserseiten werden gerade nicht entgegengenommen.
 
@@ -4171,3 +4171,7 @@ macos.uicopy.screenandcomputersound = Bildschirm und Computerton
 macos.uicopy.sourceunavailableformat = { $unavailable } nicht verfügbar. { $running } aktiv.
 
 macos.glow.guide.desktop.body.micdenied = Mikrofonzugriff ist aus, daher öffnet sich ein Glow im Tippmodus. was du tippst, geht direkt in dein Journal.
+
+macos.companion.screen.allowed.detail.screenoff = öffne solstone neu, damit es auch bei Streaming-Websites pausieren kann. es beginnt nicht, deinen Bildschirm entgegenzunehmen.
+
+macos.settingsview.protectedvideoneedsscreenrecording = derzeit pausiert solstone nur bei den Apps Apple TV und Prime Video. um bei Streaming-Websites und bei Namen zu pausieren, die du unten hinzufügst, braucht es Zugriff auf die Bildschirmaufnahme, damit es Fenstertitel lesen kann. wenn du das erlaubst, beginnt es nicht, deinen Bildschirm entgegenzunehmen.

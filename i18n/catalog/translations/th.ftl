@@ -935,11 +935,11 @@ macos.desktop.shared.copy.setupwindowtitle = ตั้งค่า solstone
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = เชื่อมต่ออยู่ตอนนี้
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = ละทิ้งหน้าเว็บที่รอส่ง
+macos.desktop.shared.copy.sourcesbrowserdiscard = ละทิ้งหน้าเว็บที่เข้า journal ไม่ได้
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = ละทิ้งหน้าเว็บ
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = หน้าจากเบราว์เซอร์ที่ยังรอเข้า journal ของคุณจะถูกลบออกจากอุปกรณ์นี้
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = หน้าจากเบราว์เซอร์ที่เข้า journal ของคุณไม่ได้ แม้เชื่อมต่ออยู่ จะถูกลบออกจากอุปกรณ์นี้
 
 macos.desktop.shared.copy.sourcesbrowserheld = ตอนนี้ไม่ได้รับหน้าเว็บใหม่
 
@@ -3992,3 +3992,7 @@ macos.uicopy.screenandcomputersound = หน้าจอและเสียง
 macos.uicopy.sourceunavailableformat = { $unavailable } ใช้งานไม่ได้ { $running } กำลังทำงาน
 
 macos.glow.guide.desktop.body.micdenied = ปิดสิทธิ์เข้าถึงไมโครโฟนอยู่ glow จึงเปิดในโหมดพิมพ์ สิ่งที่คุณพิมพ์จะเข้า journal ของคุณโดยตรง
+
+macos.companion.screen.allowed.detail.screenoff = เปิด solstone อีกครั้งเพื่อให้พักสำหรับเว็บไซต์สตรีมมิงได้ด้วย โดยจะไม่เริ่มรับข้อมูลหน้าจอของคุณ
+
+macos.settingsview.protectedvideoneedsscreenrecording = ตอนนี้ solstone พักเฉพาะแอป Apple TV และ Prime Video หากต้องการให้พักสำหรับเว็บไซต์สตรีมมิงและชื่อที่คุณเพิ่มด้านล่าง solstone ต้องใช้สิทธิ์การบันทึกหน้าจอเพื่ออ่านชื่อหน้าต่าง การอนุญาตนี้จะไม่เริ่มรับข้อมูลหน้าจอของคุณ

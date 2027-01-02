@@ -826,11 +826,11 @@ macos.desktop.shared.copy.setupwindowtitle = configura solstone
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = connesso ora
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = scarta le pagine del browser in attesa
+macos.desktop.shared.copy.sourcesbrowserdiscard = scarta pagine che non entrano nel tuo diario
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = scarta le pagine
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = le pagine del browser ancora in attesa di entrare nel tuo diario saranno eliminate da questo dispositivo.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = le pagine del browser che non entrano nel tuo diario, anche quando è connesso, saranno eliminate da questo dispositivo.
 
 macos.desktop.shared.copy.sourcesbrowserheld = non si stanno prendendo nuove pagine del browser ora.
 
@@ -4324,3 +4324,7 @@ macos.uicopy.screenandcomputersound = schermo e audio del computer
 macos.uicopy.sourceunavailableformat = fonti non disponibili: { $unavailable }. in esecuzione: { $running }.
 
 macos.glow.guide.desktop.body.micdenied = l'accesso al microfono è disattivato, quindi un glow si apre in modalità scrittura. ciò che scrivi va direttamente nel tuo diario.
+
+macos.companion.screen.allowed.detail.screenoff = riapri solstone in modo che possa mettersi in pausa anche per i siti di streaming. non inizierà a prendere il tuo schermo.
+
+macos.settingsview.protectedvideoneedsscreenrecording = al momento solstone si mette in pausa solo per le app Apple TV e Prime Video. per mettersi in pausa con i siti di streaming e con i nomi che aggiungi sotto, ha bisogno dell'accesso alla registrazione dello schermo per poter leggere i titoli delle finestre. consentire questo accesso non avvia la ricezione del tuo schermo.

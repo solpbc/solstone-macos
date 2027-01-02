@@ -732,11 +732,11 @@ macos.desktop.shared.copy.setupwindowtitle = solstone సెటప్ చేయ�
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = ఇప్పుడు కనెక్ట్ అయి ఉంది
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = వేచి ఉన్న బ్రౌజర్ పేజీలను వదలండి
+macos.desktop.shared.copy.sourcesbrowserdiscard = మీ జర్నల్‌కు వెళ్ళలేని పేజీలను వదలండి
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = పేజీలను వదలండి
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = మీ జర్నల్‌లోకి వెళ్ళడానికి ఇంకా వేచి ఉన్న బ్రౌజర్ పేజీలు ఈ పరికరం నుండి తొలగించబడతాయి.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = మీ జర్నల్ కనెక్ట్ అయి ఉన్నప్పుడు కూడా అందులోకి వెళ్ళలేని బ్రౌజర్ పేజీలు ఈ పరికరం నుండి తొలగించబడతాయి.
 
 macos.desktop.shared.copy.sourcesbrowserheld = కొత్త బ్రౌజర్ పేజీలు ఇప్పుడు స్వీకరించబడడం లేదు.
 
@@ -4189,3 +4189,7 @@ macos.uicopy.screenandcomputersound = స్క్రీన్, కంప్య�
 macos.uicopy.sourceunavailableformat = { $unavailable }: అందుబాటులో లేదు. { $running }: నడుస్తోంది.
 
 macos.glow.guide.desktop.body.micdenied = మైక్రోఫోన్ యాక్సెస్ ఆఫ్‌లో ఉంది, కాబట్టి గ్లో టైపింగ్ మోడ్‌లో తెరుచుకుంటుంది. మీరు టైప్ చేసేది నేరుగా మీ జర్నల్‌కు వెళ్తుంది.
+
+macos.companion.screen.allowed.detail.screenoff = స్ట్రీమింగ్ వెబ్‌సైట్‌ల కోసం కూడా పాజ్ చేయడానికి solstone ను మళ్ళీ తెరవండి. ఇది మీ స్క్రీన్‌ను స్వీకరించడం మొదలుపెట్టదు.
+
+macos.settingsview.protectedvideoneedsscreenrecording = ప్రస్తుతం solstone కేవలం Apple TV, Prime Video యాప్‌లకు మాత్రమే పాజ్ చేస్తుంది. స్ట్రీమింగ్ వెబ్‌సైట్‌లకు, మీరు కింద చేర్చే పేర్లకు కూడా పాజ్ చేయాలంటే, విండో టైటిల్‌లను చదవడానికి దానికి స్క్రీన్ రికార్డింగ్ యాక్సెస్ అవసరం. దీన్ని అనుమతించినంత మాత్రాన మీ స్క్రీన్‌ను స్వీకరించడం మొదలుపెట్టదు.

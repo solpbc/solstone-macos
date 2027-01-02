@@ -732,11 +732,11 @@ macos.desktop.shared.copy.setupwindowtitle = 设置 solstone
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = 当前已连接
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = 丢弃等待中的浏览器页面
+macos.desktop.shared.copy.sourcesbrowserdiscard = 丢弃无法进入你的 journal 的页面
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = 丢弃页面
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = 仍在等待进入你的 journal 的浏览器页面会从这台设备删除。
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = 即使已连接，仍无法进入你的 journal 的浏览器页面会从这台设备删除。
 
 macos.desktop.shared.copy.sourcesbrowserheld = 现在不会收下新的浏览器页面。
 
@@ -3992,3 +3992,7 @@ macos.uicopy.screenandcomputersound = 屏幕和电脑声音
 macos.uicopy.sourceunavailableformat = { $unavailable }不可用。{ $running }正在运行。
 
 macos.glow.guide.desktop.body.micdenied = 麦克风权限已关闭，因此 glow 会以打字模式打开。你输入的内容会直接进入你的 journal。
+
+macos.companion.screen.allowed.detail.screenoff = 重新打开 solstone，让它也能在显示流媒体网站时暂停。它不会开始收下你的屏幕内容。
+
+macos.settingsview.protectedvideoneedsscreenrecording = 目前 solstone 仅对 Apple TV 和 Prime Video 应用暂停。如果还要对流媒体网站和你下方添加的名称暂停，需要屏幕录制权限来读取窗口标题。允许这项权限不会开始收下你的屏幕内容。

@@ -2307,3 +2307,5 @@ macos.local.homewaiting = { $count ->
 }
 
 macos.local.homewaitingline = तुमचे जर्नल कनेक्ट होताच, प्रतीक्षेत असलेले सर्व जर्नलमध्ये जाईल. तुम्ही येथे तयार केलेले जर्नल या mac वर राहते.
+
+macos.companion.screen.allowed.detail.screenoff = स्ट्रीमिंग वेबसाइटसाठीही पॉज करता यावे यासाठी solstone पुन्हा उघडा. ते तुमची स्क्रीन घेण्यास सुरुवात करणार नाही.

@@ -2233,3 +2233,5 @@ macos.local.homewaiting = { $count ->
     }
 
 macos.local.homewaitingline = setelah jurnal Anda terhubung, apa yang menunggu akan masuk ke jurnal. jurnal yang Anda buat di sini tersimpan di mac ini.
+
+macos.companion.screen.allowed.detail.screenoff = buka ulang solstone agar solstone juga dapat menjeda untuk situs web streaming. solstone tidak akan mulai menerima layar Anda.

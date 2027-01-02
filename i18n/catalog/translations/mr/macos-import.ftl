@@ -374,11 +374,11 @@ macos.desktop.shared.copy.setupwindowtitle = solstone सेट अप करा
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = आत्ता कनेक्ट आहे
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = प्रतीक्षेतील ब्राउझर पेज टाकून द्या
+macos.desktop.shared.copy.sourcesbrowserdiscard = तुमच्या जर्नलमध्ये न जाणारी पेज टाकून द्या
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = पेज टाकून द्या
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = तुमच्या जर्नलमध्ये जाण्याच्या प्रतीक्षेत असलेली ब्राउझर पेज या डिव्हाइसवरून हटवली जातील.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = तुमचे जर्नल कनेक्ट असले तरीही त्यात न जाणारी ब्राउझर पेज या डिव्हाइसवरून हटवली जातील.
 
 macos.desktop.shared.copy.sourcesbrowserheld = नवीन ब्राउझर पेज आत्ता घेतली जात नाहीत.
 
@@ -2232,3 +2232,5 @@ macos.uicopy.screenandcomputersound = स्क्रीन आणि कॉम�
 macos.uicopy.sourceunavailableformat = उपलब्ध नाही: { $unavailable }. सुरू: { $running }.
 
 macos.glow.guide.desktop.body.micdenied = मायक्रोफोनचा ॲक्सेस बंद आहे, त्यामुळे ग्लो टाइपिंग मोडमध्ये उघडतो. तुम्ही जे टाइप करता ते थेट तुमच्या जर्नलमध्ये जाते.
+
+macos.settingsview.protectedvideoneedsscreenrecording = सध्या solstone फक्त Apple TV आणि Prime Video ॲप्ससाठी पॉज होते. स्ट्रीमिंग वेबसाइटसाठी आणि तुम्ही खाली जोडलेल्या नावांसाठी पॉज होण्यासाठी, विंडोची शीर्षके वाचता यावीत म्हणून त्याला स्क्रीन रेकॉर्डिंग ॲक्सेस आवश्यक आहे. ही अनुमती दिल्याने ते तुमची स्क्रीन घेण्यास सुरुवात करत नाही.

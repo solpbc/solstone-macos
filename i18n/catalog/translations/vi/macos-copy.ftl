@@ -2231,3 +2231,5 @@ macos.local.homewaiting = { $count ->
 }
 
 macos.local.homewaitingline = khi nhật ký của bạn đã kết nối, những gì đang chờ sẽ đi vào. nhật ký bạn tạo tại đây sẽ nằm trên máy mac này.
+
+macos.companion.screen.allowed.detail.screenoff = mở lại solstone để ứng dụng có thể tạm dừng cho cả trang web phát trực tuyến. ứng dụng sẽ không bắt đầu nhận nội dung màn hình của bạn.

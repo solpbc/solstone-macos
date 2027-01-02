@@ -374,11 +374,11 @@ macos.desktop.shared.copy.setupwindowtitle = configurar o solstone
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = conectado agora
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = descartar páginas do navegador em espera
+macos.desktop.shared.copy.sourcesbrowserdiscard = descartar páginas que não vão entrar no seu diário
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = descartar páginas
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = as páginas do navegador que ainda aguardam ir para o seu diário serão excluídas deste dispositivo.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = as páginas do navegador que não vão entrar no seu diário, mesmo quando ele está conectado, serão excluídas deste dispositivo.
 
 macos.desktop.shared.copy.sourcesbrowserheld = páginas novas do navegador não estão sendo recebidas agora.
 
@@ -2316,3 +2316,5 @@ macos.uicopy.screenandcomputersound = tela e som do computador
 macos.uicopy.sourceunavailableformat = indisponível: { $unavailable }. em execução: { $running }.
 
 macos.glow.guide.desktop.body.micdenied = o acesso ao microfone está desativado, então um glow abre no modo de digitação. o que você digita vai direto para o seu diário.
+
+macos.settingsview.protectedvideoneedsscreenrecording = no momento, o solstone pausa apenas para os apps Apple TV e Prime Video. para pausar para sites de streaming e para nomes que você adicionar abaixo, ele precisa de acesso à gravação de tela para poder ler os títulos das janelas. permitir esse acesso não faz o solstone começar a receber sua tela.

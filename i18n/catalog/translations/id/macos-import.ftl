@@ -368,11 +368,11 @@ macos.desktop.shared.copy.setupwindowtitle = siapkan solstone
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = terhubung sekarang
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = buang halaman browser yang menunggu
+macos.desktop.shared.copy.sourcesbrowserdiscard = buang halaman yang tidak dapat masuk ke jurnal
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = buang halaman
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = halaman browser yang masih menunggu masuk ke jurnal Anda akan dihapus dari perangkat ini.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = halaman browser yang tidak dapat masuk ke jurnal Anda, bahkan saat jurnal terhubung, akan dihapus dari perangkat ini.
 
 macos.desktop.shared.copy.sourcesbrowserheld = saat ini halaman browser baru tidak diterima.
 
@@ -2146,3 +2146,5 @@ macos.uicopy.screenandcomputersound = layar dan suara komputer
 macos.uicopy.sourceunavailableformat = { $unavailable } tidak tersedia. { $running } berjalan.
 
 macos.glow.guide.desktop.body.micdenied = akses mikrofon nonaktif, sehingga glow terbuka dalam mode mengetik. apa yang Anda ketik langsung masuk ke jurnal Anda.
+
+macos.settingsview.protectedvideoneedsscreenrecording = saat ini solstone hanya menjeda untuk aplikasi Apple TV dan Prime Video. untuk menjeda situs web streaming dan nama yang Anda tambahkan di bawah, solstone memerlukan akses Perekaman Layar agar dapat membaca judul jendela. mengizinkannya tidak akan mulai menerima layar Anda.

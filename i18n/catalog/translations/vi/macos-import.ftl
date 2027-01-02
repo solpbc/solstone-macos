@@ -368,11 +368,11 @@ macos.desktop.shared.copy.setupwindowtitle = thiết lập solstone
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = hiện đã kết nối
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = bỏ các trang trình duyệt đang chờ
+macos.desktop.shared.copy.sourcesbrowserdiscard = bỏ các trang không vào được nhật ký của bạn
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = bỏ các trang
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = các trang trình duyệt vẫn đang chờ đưa vào nhật ký của bạn sẽ bị xóa khỏi thiết bị này.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = các trang trình duyệt không vào được nhật ký của bạn, kể cả khi đã kết nối, sẽ bị xóa khỏi thiết bị này.
 
 macos.desktop.shared.copy.sourcesbrowserheld = hiện không nhận trang trình duyệt mới.
 
@@ -2147,3 +2147,5 @@ macos.uicopy.screenandcomputersound = màn hình và âm thanh máy tính
 macos.uicopy.sourceunavailableformat = { $unavailable } không có sẵn. { $running } đang chạy.
 
 macos.glow.guide.desktop.body.micdenied = quyền truy cập micrô đang tắt nên glow mở ở chế độ gõ. những gì bạn gõ đi trực tiếp vào nhật ký của bạn.
+
+macos.settingsview.protectedvideoneedsscreenrecording = hiện tại, solstone chỉ tạm dừng cho ứng dụng Apple TV và Prime Video. để tạm dừng cho các trang web phát trực tuyến và những tên bạn thêm bên dưới, ứng dụng cần quyền truy cập Ghi màn hình để đọc tiêu đề cửa sổ. cho phép quyền này không bắt đầu nhận nội dung màn hình của bạn.

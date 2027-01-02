@@ -732,11 +732,11 @@ macos.desktop.shared.copy.setupwindowtitle = solstone सेट अप करे
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = अभी कनेक्शन है
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = भेजने की प्रतीक्षा वाले ब्राउज़र पेज हटाएँ
+macos.desktop.shared.copy.sourcesbrowserdiscard = आपके जर्नल में न जा सकने वाले पेज हटाएँ
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = पेज हटाएँ
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = आपके जर्नल में जाने की प्रतीक्षा कर रहे ब्राउज़र पेज इस डिवाइस से मिटा दिए जाएँगे।
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = आपके जर्नल से कनेक्शन होने पर भी, जो ब्राउज़र पेज उसमें नहीं जा सकते, वे इस डिवाइस से मिटा दिए जाएँगे।
 
 macos.desktop.shared.copy.sourcesbrowserheld = अभी नए ब्राउज़र पेज नहीं लिए जा रहे हैं।
 
@@ -4154,3 +4154,7 @@ macos.uicopy.screenandcomputersound = स्क्रीन और कंप्�
 macos.uicopy.sourceunavailableformat = { $unavailable } उपलब्ध नहीं। चालू: { $running }।
 
 macos.glow.guide.desktop.body.micdenied = माइक्रोफ़ोन की अनुमति बंद है, इसलिए ग्लो टाइपिंग मोड में खुलता है। आप जो टाइप करें, वह सीधे आपके जर्नल में जाता है।
+
+macos.companion.screen.allowed.detail.screenoff = solstone फिर खोलें ताकि यह स्ट्रीमिंग वेबसाइटों के लिए भी रुक सके। यह आपकी स्क्रीन से डेटा लेना शुरू नहीं करेगा।
+
+macos.settingsview.protectedvideoneedsscreenrecording = अभी solstone सिर्फ़ Apple TV और Prime Video ऐप के लिए रुकता है। स्ट्रीमिंग वेबसाइटों और नीचे आपके जोड़े गए नामों के लिए भी इसे रोकना हो, तो स्क्रीन रिकॉर्डिंग की अनुमति चाहिए ताकि यह विंडो के शीर्षक पढ़ सके। इसकी अनुमति देने से आपकी स्क्रीन से डेटा लेना शुरू नहीं होता।

@@ -732,11 +732,11 @@ macos.desktop.shared.copy.setupwindowtitle = solstone ကို ကနဦး စ
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = ယခု ချိတ်ဆက်ထားသည်
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = ပို့ရန် စောင့်နေသည့် ဘရောက်ဇာစာမျက်နှာများ ဖယ်ပစ်
+macos.desktop.shared.copy.sourcesbrowserdiscard = သင့်ဂျာနယ်ထဲ မဝင်သည့် စာမျက်နှာများ ဖယ်ပစ်
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = စာမျက်နှာများ ဖယ်ပစ်
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = သင့်ဂျာနယ်ထဲသို့ ဝင်ရန် စောင့်နေဆဲ ဘရောက်ဇာစာမျက်နှာများကို ဤစက်မှ ဖျက်မည်။
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = ချိတ်ဆက်ထားချိန်တွင်ပင် သင့်ဂျာနယ်ထဲ မဝင်သည့် ဘရောက်ဇာစာမျက်နှာများကို ဤစက်မှ ဖျက်မည်။
 
 macos.desktop.shared.copy.sourcesbrowserheld = ဘရောက်ဇာစာမျက်နှာ အသစ်များကို ယခု လက်မခံပါ။
 
@@ -4062,3 +4062,7 @@ macos.uicopy.screenandcomputersound = မျက်နှာပြင်နှင
 macos.uicopy.sourceunavailableformat = { $unavailable } မရနိုင်ပါ။ { $running } လည်ပတ်နေသည်။
 
 macos.glow.guide.desktop.body.micdenied = မိုက်ခရိုဖုန်း ဝင်ရောက်အသုံးပြုခွင့် ပိတ်ထားသဖြင့် glow စာရိုက်မုဒ်ဖြင့် ပွင့်သည်။ ရိုက်သည့်စာ သင့်ဂျာနယ်သို့ တိုက်ရိုက် ရောက်သည်။
+
+macos.companion.screen.allowed.detail.screenoff = streaming ဝဘ်ဆိုက်များအတွက်ပါ ခဏရပ်နိုင်ရန် solstone ကို ပြန်ဖွင့်ပါ။ ယင်းသည် သင့်မျက်နှာပြင်ကို စတင်လက်ခံမည် မဟုတ်ပါ။
+
+macos.settingsview.protectedvideoneedsscreenrecording = လက်ရှိတွင် solstone သည် Apple TV နှင့် Prime Video အက်ပ်များအတွက်သာ ခဏရပ်သည်။ streaming ဝဘ်ဆိုက်များနှင့် အောက်တွင် သင်ထည့်သွင်းသည့် အမည်များအတွက်ပါ ခဏရပ်ရန် ဝင်းဒိုးခေါင်းစဉ်များကို ဖတ်နိုင်စေရန် မျက်နှာပြင်မှတ်တမ်း ဝင်ရောက်အသုံးပြုခွင့် လိုအပ်သည်။ ယင်းကို ခွင့်ပြုခြင်းဖြင့် သင့်မျက်နှာပြင်ကို စတင်လက်ခံမည် မဟုတ်ပါ။

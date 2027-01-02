@@ -732,11 +732,11 @@ macos.desktop.shared.copy.setupwindowtitle = configurer solstone
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = connexion active
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = supprimer les pages web en attente
+macos.desktop.shared.copy.sourcesbrowserdiscard = abandonner les pages qui n’iront pas dans ton journal
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = supprimer les pages
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = les pages de navigateur encore en attente d’entrer dans ton journal seront supprimées de cet appareil.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = les pages de navigateur qui n’iront pas dans ton journal, même quand il est connecté, seront supprimées de cet appareil.
 
 macos.desktop.shared.copy.sourcesbrowserheld = l’app ne reçoit pas de nouvelles pages web pour l’instant.
 
@@ -4322,3 +4322,7 @@ macos.uicopy.screenandcomputersound = écran et son de l’ordinateur
 macos.uicopy.sourceunavailableformat = { $unavailable } : indisponible. { $running } : en cours.
 
 macos.glow.guide.desktop.body.micdenied = l’accès au microphone est désactivé, donc une lueur s’ouvre en mode saisie. ce que tu écris va directement dans ton journal.
+
+macos.companion.screen.allowed.detail.screenoff = rouvre solstone pour que l’app puisse aussi se mettre en pause pour les sites de streaming. elle ne commencera pas à recevoir ton écran.
+
+macos.settingsview.protectedvideoneedsscreenrecording = pour l’instant, solstone se met en pause uniquement pour les apps Apple TV et Prime Video. pour faire de même avec les sites de streaming et les noms que tu ajoutes ci-dessous, l’app a besoin de l’accès à l’enregistrement de l’écran pour lire les titres des fenêtres. autoriser cet accès ne lance pas la réception de ton écran.
