@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- with computer sound on and screen turned off in solstone, settings didn't say that pausing for streaming websites or names you add needs screen recording access. the protected video setting now says so and takes you to System Settings to allow it.
+- with computer sound on and screen turned off in solstone, settings didn't say that pausing computer sound for streaming websites, or for names you add under protected video, needs screen recording access. without it, computer sound doesn't pause for them and goes into your journal. that setting now says so and takes you to System Settings to allow it.
 - if you pressed cancel when macOS asked whether to open the journal app, setup kept saying "opening your journal…" and never stopped. now it says it couldn't reach your journal, with a button to try again.
 
 ## [2.0.116] - 2027-01-01
