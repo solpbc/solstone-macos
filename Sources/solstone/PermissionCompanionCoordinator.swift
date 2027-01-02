@@ -267,6 +267,11 @@ final class PermissionCompanionCoordinator {
         }
     }
 
+    /// The grant was asked for with screen off, as the protected video setting does.
+    var screenSourceIsOff: Bool {
+        boundAppState.map { !$0.config.isScreenCaptureEnabled } ?? false
+    }
+
     func triggerReopenSolstone() {
         let reopen = onReopenScreen
         let state = boundAppState ?? AppState.shared

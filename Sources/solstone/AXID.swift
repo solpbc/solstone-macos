@@ -477,6 +477,9 @@ enum AXID {
             static let protectedVideoPatternsList = "settings.privacy.protectedVideo.patterns.list"
             static let protectedVideoPatternField = "settings.privacy.protectedVideo.patterns.field"
             static let protectedVideoPatternAdd = "settings.privacy.protectedVideo.patterns.add"
+            static let protectedVideoCaution = "settings.privacy.protectedVideo.screenRecordingCaution"
+            static let protectedVideoOpenSettings = "settings.privacy.protectedVideo.openSettings"
+            static let protectedVideoReopen = "settings.privacy.protectedVideo.reopen"
 
             static let websitesList = "settings.privacy.websites.list"
             static let websiteField = "settings.privacy.websites.field"

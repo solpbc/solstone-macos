@@ -1,0 +1,16 @@
+{
+  "description": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen.",
+  "context": "Subtitle in the floating companion panel once Screen Recording is allowed and solstone needs to reopen, for an owner whose screen source is off. source: Sources/solstone/PermissionCompanionPanel.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 160,
+  "source_revision": "56b7c3984173d45b6c60ec39800bc1f92ff9597ed1a68e8aa45c7163fc8d0688",
+  "risk": "routine",
+  "auto_merge": true
+}

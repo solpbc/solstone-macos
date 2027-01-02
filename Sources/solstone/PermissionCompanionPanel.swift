@@ -609,9 +609,10 @@ struct PermissionCompanionHUDView: View {
         case .granted(let requiresRestart):
             switch target {
             case .screenRecording:
-                return requiresRestart
-                    ? MacStrings.macos_companion_screen_allowed_detail()
-                    : MacStrings.macos_companion_continue_detail()
+                guard requiresRestart else { return MacStrings.macos_companion_continue_detail() }
+                return coordinator.screenSourceIsOff
+                    ? MacStrings.macos_companion_screen_allowed_detail_screenoff()
+                    : MacStrings.macos_companion_screen_allowed_detail()
             case .systemAudio, .accessibility:
                 return MacStrings.macos_companion_continue_detail()
             case .microphone, .photos, .filesAndFolders, .automation:

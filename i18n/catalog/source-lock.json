@@ -17446,6 +17446,13 @@
       ]
     },
     {
+      "id": "macos.companion.screen.allowed.detail.screenoff",
+      "source": "56b7c3984173d45b6c60ec39800bc1f92ff9597ed1a68e8aa45c7163fc8d0688",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.companion.screen.allowed.title",
       "source": "9f58532a3f8e3ceacb5bd290fc11272b7cfa4d537a8c1b9423f8856fd6bc5f46",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -168168,6 +168175,13 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.settingsview.protectedvideoneedsscreenrecording",
+      "source": "aa0ae1c8179b6cfd91ae4ed721990a73f35bb8d5565ec00ed2cf8dc1a35f3a1a",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.settingsview.silencemusicincomputersound",

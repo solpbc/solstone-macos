@@ -901,6 +901,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_companion_screen_allowed_detail_screenoff() -> String {
+        render("m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e64657461696c2e73637265656e6f6666", [])
+    }
+
+    @usableFromInline
     static func macos_companion_screen_allowed_title() -> String {
         render("m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e7469746c65", [])
     }
@@ -8398,6 +8403,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_settingsview_pausesscreenandaudiowhilesupportedstreamingvi() -> String {
         render("m6d61636f732e73657474696e6773766965772e70617573657373637265656e616e64617564696f7768696c65737570706f7274656473747265616d696e677669", [])
+    }
+
+    @usableFromInline
+    static func macos_settingsview_protectedvideoneedsscreenrecording() -> String {
+        render("m6d61636f732e73657474696e6773766965772e70726f746563746564766964656f6e6565647373637265656e7265636f7264696e67", [])
     }
 
     @usableFromInline

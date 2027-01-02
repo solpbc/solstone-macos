@@ -330,6 +330,8 @@
 	<string>torna a solstone</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e64657461696c</key>
 	<string>riapri solstone così ciò che c'è sul tuo schermo può andare nel tuo diario.</string>
+	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e64657461696c2e73637265656e6f6666</key>
+	<string>reopen solstone so it can pause for streaming websites too. it won't start taking in your screen.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e7469746c65</key>
 	<string>la registrazione dello schermo è consentita</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e64657461696c</key>
@@ -3069,6 +3071,8 @@ fonte: https://github.com/solpbc/solstone-macos</string>
 	<string>metti in pausa lo schermo e l'audio mentre un video protetto è sullo schermo</string>
 	<key>m6d61636f732e73657474696e6773766965772e70617573657373637265656e616e64617564696f7768696c65737570706f7274656473747265616d696e677669</key>
 	<string>mette in pausa lo schermo e l'audio mentre sono visibili app o siti compatibili di video in streaming, così il video non diventa nero. nel tuo diario arriva una breve nota con il servizio e il titolo della finestra.</string>
+	<key>m6d61636f732e73657474696e6773766965772e70726f746563746564766964656f6e6565647373637265656e7265636f7264696e67</key>
+	<string>right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen.</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e63656d75736963696e636f6d7075746572736f756e64</key>
 	<string>silenzia la musica nell'audio del computer</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e636573706f7274696f6e736f66636f6d7075746572736f756e6477686572656d7573696369736465</key>

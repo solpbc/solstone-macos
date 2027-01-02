@@ -3647,6 +3647,10 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
+                if appState.protectedVideoNeedsScreenRecording {
+                    protectedVideoScreenRecordingCaution
+                }
+
                 if appState.config.protectedVideoTitlePatterns.isEmpty {
                     Text(MacStrings.macos_settings_nopatternsadded())
                         .foregroundStyle(.secondary)
@@ -3686,6 +3690,33 @@ struct SettingsView: View {
             }
             .padding(.vertical, 4)
         }
+    }
+
+    private var protectedVideoScreenRecordingCaution: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(MacStrings.macos_settingsview_protectedvideoneedsscreenrecording())
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Button(UICopy.Websites.OPEN_SYSTEM_SETTINGS) {
+                screenRecordingPrompted = true
+                // Reopen through the plain restart: the setup path would turn screen on.
+                appState.beginGuidedScreenRecordingPermission(
+                    clearingOwnerStop: false,
+                    onReopenScreen: { relaunchToScreen() }
+                )
+            }
+            .accessibilityIdentifier(AXID.Settings.Privacy.protectedVideoOpenSettings)
+            if screenRecordingWaiting {
+                Button(UICopy.SETTINGS_PERMISSIONS_SCREEN_REOPEN) { relaunchToScreen() }
+                    .buttonStyle(.plain)
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(SetupChromeColor.orangeText(for: colorScheme))
+                    .accessibilityIdentifier(AXID.Settings.Privacy.protectedVideoReopen)
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(AXID.Settings.Privacy.protectedVideoCaution)
     }
 
     func privateBrowsingGroup(scrollProxy: ScrollViewProxy) -> some View {

@@ -454,6 +454,17 @@ public final class AppState {
     /// Screen recording permission — polled periodically via SCShareableContent.
     public var screenRecordingGranted: Bool { capture.screenRecordingGranted }
 
+    /// Websites and added names are matched by window title, so without screen recording they
+    /// can't pause computer sound. The TV and Prime Video apps are matched by name and still do.
+    /// With screen on, the screen page's repair card already asks for the grant.
+    internal var protectedVideoNeedsScreenRecording: Bool {
+        config.pauseForProtectedVideo
+            && !config.isScreenCaptureEnabled
+            && config.selectedSources.contains(.systemAudio)
+            && systemAudioGranted
+            && !capture.windowTitlesReadable
+    }
+
     /// Microphone permission — derived from the current authorization cause.
     public var microphoneGranted: Bool {
         capture.microphoneGranted
@@ -2826,9 +2837,11 @@ public final class AppState {
     /// Screen & System Audio Recording directly with the docked companion HUD.
     internal func beginGuidedScreenRecordingPermission(
         openSettingsImmediately: Bool = false,
+        clearingOwnerStop: Bool = true,
         onReopenScreen: (@MainActor () -> Void)? = nil
     ) {
-        capture.clearOwnerStop()
+        // Asking with screen off isn't asking to start anything, so a stop stays a stop.
+        if clearingOwnerStop { capture.clearOwnerStop() }
         capture.noteApplicationDidBecomeActive()
         guard !screenRecordingGranted else { return }
         guard !isSnapshot else { return }

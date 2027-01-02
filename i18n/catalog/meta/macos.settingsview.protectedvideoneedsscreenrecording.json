@@ -1,0 +1,16 @@
+{
+  "description": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen.",
+  "context": "Shown by Sources/solstone/SettingsView.swift in the protected video group on the screen page, under the sentence about pausing for streaming video. Only when computer sound is on, the screen source is off and macOS screen recording is not allowed. 'screen recording' is the macOS permission (upper list), not the computer sound one. 'Apple TV' and 'Prime Video' are app names. 'names you add' are video site or app names typed into the field below.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "aa0ae1c8179b6cfd91ae4ed721990a73f35bb8d5565ec00ed2cf8dc1a35f3a1a",
+  "risk": "routine",
+  "auto_merge": true
+}

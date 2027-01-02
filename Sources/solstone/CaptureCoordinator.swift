@@ -64,6 +64,11 @@ public final class CaptureCoordinator {
     internal var screenRecordingNeedsRestart = false
     private var storedScreenRecordingGranted = false
     public var screenRecordingGranted: Bool { storedScreenRecordingGranted }
+    /// Other apps' window titles are readable only with screen recording. Preflight also covers a
+    /// grant the owner made in System Settings before the app ever asked for it.
+    internal var windowTitlesReadable: Bool {
+        screenRecordingGranted || screenPermissionProvider.preflight()
+    }
     internal var microphoneAuthorizationCause: MicrophoneAuthorizationCause = .unknown
     internal var systemAudioAuthorizationCause: SystemAudioAuthorizationCause = .unknown
     public internal(set) var initialPermissionCheckComplete = false

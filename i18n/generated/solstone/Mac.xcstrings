@@ -19440,6 +19440,106 @@
         }
       }
     },
+    "m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e64657461696c2e73637265656e6f6666": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+          }
+        }
+      }
+    },
     "m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e7469746c65": {
       "localizations": {
         "de": {
@@ -214526,6 +214626,106 @@
           "stringUnit": {
             "state": "translated",
             "value": "在受支持的流媒体视频应用或网站可见时会暂停屏幕和音频，这样视频不会变黑。一条含有服务和窗口标题的短笔记会进入你的 journal。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e6773766965772e70726f746563746564766964656f6e6565647373637265656e7265636f7264696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
           }
         }
       }

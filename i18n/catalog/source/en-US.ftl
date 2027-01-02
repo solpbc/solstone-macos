@@ -183,6 +183,8 @@ macos.companion.returntosolstone = return to solstone
 
 macos.companion.screen.allowed.detail = reopen solstone so what's on your screen can go into your journal.
 
+macos.companion.screen.allowed.detail.screenoff = reopen solstone so it can pause for streaming websites too. it won't start taking in your screen.
+
 macos.companion.screen.allowed.title = screen recording is allowed
 
 macos.companion.screen.drag.detail = switch on solstone if it's already in Screen & System Audio Recording, or drop it there.
@@ -1650,6 +1652,8 @@ macos.settingsview.disablemicrophone = disable microphone
 macos.settingsview.pausescreenandaudiowhileprotectedvideoisonscr = pause screen and audio while protected video is on screen
 
 macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = pauses screen and audio while supported streaming video apps or websites are visible, so the video doesn't go black. a short note of the service and window title goes into your journal.
+
+macos.settingsview.protectedvideoneedsscreenrecording = right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen.
 
 macos.settingsview.silencemusicincomputersound = silence music in computer sound
 

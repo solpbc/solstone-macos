@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- with computer sound on and screen turned off in solstone, settings didn't say that pausing for streaming websites or names you add needs screen recording access. the protected video setting now says so and takes you to System Settings to allow it.
 - status and the menu bar could say "all caught up" while items your journal couldn't take were still on your mac, or while a source was waiting to finish setup again or downloading from cloud storage, or a paused photo import or a glow was still waiting to go in. now they show "connected" instead, with "nothing waiting to sync" in status when only items your journal couldn't take remain.
 - status could say "all caught up" while photos from your library were still waiting on this device. it now says "connected" while they wait, even if you pause photos.
 - if your journal couldn't take browser pages yet, status and the menu bar could say "all caught up" while pages were still waiting on your mac. those pages now count as waiting.
