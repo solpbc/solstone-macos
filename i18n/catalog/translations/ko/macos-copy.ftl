@@ -2184,6 +2184,8 @@ macos.desktopstatuspane.delete = 삭제
 
 macos.accessibility.deleteitem = { $name } 삭제
 
+macos.companion.screen.allowed.detail.screenoff = 스트리밍 웹사이트에서도 일시 중지할 수 있도록 solstone을 다시 여세요. 화면을 받기 시작하지는 않습니다.
+
 macos.desktopshellmodel.goodlateafternoon = 안녕하세요
 
 macos.folders.software.confirmaction = 가져오기

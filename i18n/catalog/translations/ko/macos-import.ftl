@@ -368,11 +368,11 @@ macos.desktop.shared.copy.setupwindowtitle = solstone 초기 설정
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = 지금 연결됨
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = 대기 중인 브라우저 페이지 버리기
+macos.desktop.shared.copy.sourcesbrowserdiscard = 내 저널에 들어가지 않을 페이지 버리기
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = 페이지 버리기
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = 아직 내 저널로 전송 대기 중인 브라우저 페이지가 이 기기에서 삭제됩니다.
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = 내 저널이 연결되어 있어도 내 저널에 들어가지 않을 브라우저 페이지가 이 기기에서 삭제됩니다.
 
 macos.desktop.shared.copy.sourcesbrowserheld = 지금은 새 브라우저 페이지를 받지 않습니다.
 
@@ -2147,3 +2147,5 @@ macos.screenshot.tileprogress = { $count ->
 }
 
 macos.glow.guide.desktop.body.micdenied = 마이크 접근이 꺼져 있어 glow가 입력 모드로 열립니다. 입력하는 내용은 곧바로 내 저널에 들어갑니다.
+
+macos.settingsview.protectedvideoneedsscreenrecording = 지금은 solstone이 Apple TV 앱과 Prime Video 앱에 대해서만 일시 중지합니다. 스트리밍 웹사이트와 아래에 추가하는 이름에 대해서도 일시 중지하려면, 창 제목을 읽을 수 있도록 화면 기록 권한이 필요합니다. 권한을 허용해도 화면을 받기 시작하지는 않습니다.
