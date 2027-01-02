@@ -368,11 +368,11 @@ macos.desktop.shared.copy.setupwindowtitle = solstoneのセットアップ
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = 現在接続中
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = 待機中のブラウザのページを破棄
+macos.desktop.shared.copy.sourcesbrowserdiscard = ジャーナルに入らないページを破棄
 
 macos.desktop.shared.copy.sourcesbrowserdiscardcommit = ページを破棄
 
-macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = まだジャーナルに入るのを待っているブラウザのページは、このデバイスから削除されます。
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = ジャーナルに接続していてもジャーナルに入らないブラウザのページは、このデバイスから削除されます。
 
 macos.desktop.shared.copy.sourcesbrowserheld = 現在、ブラウザの新しいページは受け取っていません。
 
@@ -1855,6 +1855,8 @@ macos.settingsview.disablemicrophone = マイクをオフにする
 macos.settingsview.pausescreenandaudiowhileprotectedvideoisonscr = 保護された動画が画面に表示されている間は、画面と音声を一時停止
 
 macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = 対応している動画配信のアプリまたはウェブサイトが表示されている間、画面と音声を一時停止して、動画が真っ黒にならないようにします。サービス名とウィンドウのタイトルを示した短いメモがジャーナルに入ります。
+
+macos.settingsview.protectedvideoneedsscreenrecording = 現在、solstoneが一時停止するのはApple TVとPrime Videoのアプリだけです。動画配信のウェブサイトと、下に追加した名前でも一時停止するには、ウィンドウのタイトルを読み取れるように「画面収録」へのアクセスが必要です。許可しても、画面の受け取りは始まりません。
 
 macos.settingsview.silencemusicincomputersound = コンピューターの音に含まれる音楽を無音にする
 

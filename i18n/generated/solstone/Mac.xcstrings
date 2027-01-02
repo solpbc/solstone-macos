@@ -19487,7 +19487,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "動画配信のウェブサイトでも一時停止できるように、solstoneを開き直してください。画面の受け取りは始まりません。"
           }
         },
         "ko": {
@@ -57457,7 +57457,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "ジャーナルに入らないページを破棄"
           }
         },
         "ko": {
@@ -57657,7 +57657,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "ジャーナルに接続していてもジャーナルに入らないブラウザのページは、このデバイスから削除されます。"
           }
         },
         "ko": {
@@ -214677,7 +214677,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "現在、solstoneが一時停止するのはApple TVとPrime Videoのアプリだけです。動画配信のウェブサイトと、下に追加した名前でも一時停止するには、ウィンドウのタイトルを読み取れるように「画面収録」へのアクセスが必要です。許可しても、画面の受け取りは始まりません。"
           }
         },
         "ko": {

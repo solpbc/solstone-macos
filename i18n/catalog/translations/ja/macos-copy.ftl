@@ -192,6 +192,8 @@ macos.companion.returntosolstone = solstoneに戻る
 
 macos.companion.screen.allowed.detail = 画面に表示されているものがジャーナルに入るように、solstoneを開き直してください。
 
+macos.companion.screen.allowed.detail.screenoff = 動画配信のウェブサイトでも一時停止できるように、solstoneを開き直してください。画面の受け取りは始まりません。
+
 macos.companion.screen.allowed.title = 画面収録は許可されています
 
 macos.companion.screen.drag.detail = solstoneがすでに「画面収録とシステムオーディオ録音」にある場合はオンにし、ない場合はそこにドロップしてください。
