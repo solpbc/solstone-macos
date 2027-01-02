@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.116] - 2027-01-01
+
 ### Changed
 
 - settings no longer offers to discard browser pages that are waiting to go into your journal. once they're in your journal, you can delete them there. if some pages won't go in, settings offers to discard only those.
@@ -15,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - status and the menu bar could say "all caught up" while items your journal couldn't take were still on your mac, or while a source was waiting to finish setup again or downloading from cloud storage, or a paused photo import or a glow was still waiting to go in. now they show "connected" instead, with "nothing waiting to sync" in status when only items your journal couldn't take remain.
-- status could say "all caught up" while photos from your library were still waiting on this device. it now says "connected" while they wait, even if you pause photos.
+- status could say "all caught up" while photos from your library were still waiting on this device. it now says "connected" while they wait.
 - if your journal couldn't take browser pages yet, status and the menu bar could say "all caught up" while pages were still waiting on your mac. those pages now count as waiting.
 - a folder photo your journal couldn't take could still count as waiting. the app now sets that copy aside.
 - the glow guide said and showed that your microphone was on even when microphone access was off. now it says and shows that a glow opens in typing mode, and VoiceOver no longer reads "microphone on" when access is off.
