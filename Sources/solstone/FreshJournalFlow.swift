@@ -168,7 +168,12 @@ final class FreshJournalFlow {
 
     func launchTrustedJournal(at trustedURL: URL) async throws {
         state = .launching
-        try dependencies.runningJournal.launchJournalActivating(at: trustedURL)
+        do {
+            try await dependencies.runningJournal.launchJournalActivating(at: trustedURL)
+        } catch {
+            state = .idle
+            throw error
+        }
         state = .waitingForJournal
     }
 }

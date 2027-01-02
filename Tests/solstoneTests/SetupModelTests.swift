@@ -1187,7 +1187,9 @@ struct SetupModelTests {
             if shouldThrow { struct LaunchError: Error {}; throw LaunchError() }
             launched = true
         }
-        func launchJournalActivating(at url: URL) throws {
+        var answer: (() async -> Void)?
+        func launchJournalActivating(at url: URL) async throws {
+            await answer?()
             if shouldThrow { struct LaunchError: Error {}; throw LaunchError() }
             launched = true
         }
@@ -1314,6 +1316,31 @@ struct SetupModelTests {
         #expect(modelLaunch.phase == SetupPhase.journal)
         #expect(modelLaunch.journalPollingError == UICopy.SETUP_COULDNT_REACH_YOUR_JOURNAL)
         #expect(!modelLaunch.journalPollingOffersJournalAppDownload)
+        #expect(modelLaunch.journalPollingText == nil)
+        #expect(flowLaunchThrow.state == .idle)
+    }
+
+    /// macOS asks before it opens a downloaded app, and the owner can go back while it waits.
+    @Test func journalOpenRefusedAfterGoingBackLeavesSetupAlone() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let bundle = try createMockBundle(capabilities: ["setup-sequence-v1"])
+        let runner = MockThrowingRunningJournal()
+        runner.shouldThrow = true
+        let model = SetupModel(
+            enabled: true,
+            mailboxDirectory: dir,
+            freshFlow: FreshJournalFlow(
+                dependencies: FreshJournalFlowDependencies.inert(runningJournal: runner),
+                resolveTrustedJournalOverride: { bundle }
+            )
+        )
+        _ = model.setPhase(.journal)
+        model.stopJournalPolling()
+        runner.answer = { @MainActor in _ = model.setPhase(nil) }
+        await model.runJournalPhase()
+        #expect(model.phase == nil)
+        #expect(model.journalPollingError == nil)
     }
 
     @Test func journalPhaseUnwritableApplicationsDirectorySurfacesInstallError() async throws {

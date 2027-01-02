@@ -1040,10 +1040,13 @@ final class SetupModel {
             }
             try await freshFlow.launchTrustedJournal(at: journalURL)
         } catch {
+            // macOS can hold its question open while the owner goes back or tries a link instead.
+            guard !Task.isCancelled, canRunJournalPhase else { return }
             journalPollingText = nil
-            journalPollingError = UICopy.SETUP_COULDNT_REACH_YOUR_JOURNAL
+            journalPollingError = blocksOnPairingLink ? nil : UICopy.SETUP_COULDNT_REACH_YOUR_JOURNAL
             return
         }
+        guard !Task.isCancelled, canRunJournalPhase else { return }
 
         journalPollingText = UICopy.SETUP_OPENING_YOUR_JOURNAL
         journalPollingError = nil

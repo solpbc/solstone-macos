@@ -118,7 +118,7 @@ final class OnDiskJournalAdoptionFlow {
 
             state = .launching
             try await writeDiscoveryHandoff(discoveredPath: discoveredPath, observerName: observerName)
-            try dependencies.runningJournal.launchJournalActivating(at: trustedURL)
+            try await dependencies.runningJournal.launchJournalActivating(at: trustedURL)
             state = .waitingForJournal
         } catch is CancellationError {
             state = .idle

@@ -308,7 +308,9 @@ protocol RunningJournalController: AnyObject {
     func runningPID() -> pid_t?
     func terminateRunningJournal() -> Bool
     func launchJournal(at url: URL) throws
-    func launchJournalActivating(at url: URL) throws
+    /// Returns once the journal app is open, and throws when it isn't, such as when the owner
+    /// presses Cancel on macOS's "downloaded from the Internet" question.
+    func launchJournalActivating(at url: URL) async throws
 }
 
 @MainActor
@@ -1582,10 +1584,10 @@ final class LiveRunningJournalController: RunningJournalController {
         workspace.openApplication(at: url, configuration: configuration)
     }
 
-    func launchJournalActivating(at url: URL) throws {
+    func launchJournalActivating(at url: URL) async throws {
         let configuration = NSWorkspace.OpenConfiguration()
         configuration.activates = true
-        workspace.openApplication(at: url, configuration: configuration)
+        _ = try await workspace.openApplication(at: url, configuration: configuration)
     }
 }
 
