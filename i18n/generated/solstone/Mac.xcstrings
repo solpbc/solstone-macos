@@ -19445,7 +19445,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "öffne solstone neu, damit es auch bei Streaming-Websites pausieren kann. es beginnt nicht, deinen Bildschirm entgegenzunehmen."
           }
         },
         "en-US": {
@@ -19457,31 +19457,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "vuelve a abrir solstone para que también pueda ponerse en pausa en sitios web de streaming. no empezará a recibir tu pantalla."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "rouvre solstone pour que l’app puisse aussi se mettre en pause pour les sites de streaming. elle ne commencera pas à recevoir ton écran."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "solstone फिर खोलें ताकि यह स्ट्रीमिंग वेबसाइटों के लिए भी रुक सके। यह आपकी स्क्रीन से डेटा लेना शुरू नहीं करेगा।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "buka ulang solstone agar solstone juga dapat menjeda untuk situs web streaming. solstone tidak akan mulai menerima layar Anda."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "riapri solstone in modo che possa mettersi in pausa anche per i siti di streaming. non inizierà a prendere il tuo schermo."
           }
         },
         "ja": {
@@ -19499,43 +19499,43 @@
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "स्ट्रीमिंग वेबसाइटसाठीही पॉज करता यावे यासाठी solstone पुन्हा उघडा. ते तुमची स्क्रीन घेण्यास सुरुवात करणार नाही."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "တိုက်ရိုက်ဗီဒီယို ဝဘ်ဆိုက်များအတွက်ပါ ခဏရပ်နိုင်ရန် solstone ကို ပြန်ဖွင့်ပါ။ ယင်းသည် သင့်မျက်နှာပြင်ကို စတင်လက်ခံမည် မဟုတ်ပါ။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "reabra o solstone para que ele também possa pausar para sites de streaming. ele não vai começar a receber sua tela."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "స్ట్రీమింగ్ వెబ్‌సైట్‌ల కోసం కూడా పాజ్ చేయడానికి solstone ను మళ్ళీ తెరవండి. ఇది మీ స్క్రీన్‌ను స్వీకరించడం మొదలుపెట్టదు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "เปิด solstone อีกครั้งเพื่อให้พักสำหรับเว็บไซต์สตรีมมิงได้ด้วย โดยจะไม่เริ่มรับข้อมูลหน้าจอของคุณ"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "mở lại solstone để ứng dụng có thể tạm dừng cho cả trang web phát trực tuyến. ứng dụng sẽ không bắt đầu nhận nội dung màn hình của bạn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "reopen solstone so it can pause for streaming websites too. it won't start taking in your screen."
+            "value": "重新打开 solstone，让它也能在显示流媒体网站时暂停。它不会开始收下你的屏幕内容。"
           }
         }
       }
@@ -57415,7 +57415,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "Seiten verwerfen, die nicht ins Journal gehen"
           }
         },
         "en-US": {
@@ -57427,31 +57427,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "descartar páginas que no entrarán a tu diario"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "abandonner les pages qui n’iront pas dans ton journal"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "आपके जर्नल में न जा सकने वाले पेज हटाएँ"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "buang halaman yang tidak dapat masuk ke jurnal"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "scarta pagine che non entrano nel tuo diario"
           }
         },
         "ja": {
@@ -57469,43 +57469,43 @@
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "तुमच्या जर्नलमध्ये न जाणारी पेज टाकून द्या"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "သင့်ဂျာနယ်ထဲ မဝင်သည့် စာမျက်နှာများ ဖယ်ပစ်"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "descartar páginas que não vão entrar no seu diário"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "మీ జర్నల్‌కు వెళ్ళలేని పేజీలను వదలండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "ละทิ้งหน้าเว็บที่เข้า journal ไม่ได้"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "bỏ các trang không vào được nhật ký của bạn"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "discard pages that won't go into your journal"
+            "value": "丢弃无法进入你的 journal 的页面"
           }
         }
       }
@@ -57615,7 +57615,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "Browserseiten, die nicht in dein Journal gehen, auch wenn es verbunden ist, werden von diesem Gerät gelöscht."
           }
         },
         "en-US": {
@@ -57627,31 +57627,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "las páginas del navegador que no entrarán a tu diario, incluso cuando esté conectado, se eliminarán de este dispositivo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "les pages de navigateur qui n’iront pas dans ton journal, même quand il est connecté, seront supprimées de cet appareil."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "आपके जर्नल से कनेक्शन होने पर भी, जो ब्राउज़र पेज उसमें नहीं जा सकते, वे इस डिवाइस से मिटा दिए जाएँगे।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "halaman browser yang tidak dapat masuk ke jurnal Anda, bahkan saat jurnal terhubung, akan dihapus dari perangkat ini."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "le pagine del browser che non entrano nel tuo diario, anche quando è connesso, saranno eliminate da questo dispositivo."
           }
         },
         "ja": {
@@ -57669,43 +57669,43 @@
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "तुमचे जर्नल कनेक्ट असले तरीही त्यात न जाणारी ब्राउझर पेज या डिव्हाइसवरून हटवली जातील."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "ချိတ်ဆက်ထားချိန်တွင်ပင် သင့်ဂျာနယ်ထဲ မဝင်သည့် ဘရောက်ဇာစာမျက်နှာများကို ဤစက်မှ ဖျက်မည်။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "as páginas do navegador que não vão entrar no seu diário, mesmo quando ele está conectado, serão excluídas deste dispositivo."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "మీ జర్నల్ కనెక్ట్ అయి ఉన్నప్పుడు కూడా అందులోకి వెళ్ళలేని బ్రౌజర్ పేజీలు ఈ పరికరం నుండి తొలగించబడతాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "หน้าจากเบราว์เซอร์ที่เข้า journal ของคุณไม่ได้ แม้เชื่อมต่ออยู่ จะถูกลบออกจากอุปกรณ์นี้"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "các trang trình duyệt không vào được nhật ký của bạn, kể cả khi đã kết nối, sẽ bị xóa khỏi thiết bị này."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "browser pages that won't go into your journal, even when it's connected, will be deleted from this device."
+            "value": "即使已连接，仍无法进入你的 journal 的浏览器页面会从这台设备删除。"
           }
         }
       }
@@ -214635,7 +214635,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "derzeit pausiert solstone nur bei den Apps Apple TV und Prime Video. um bei Streaming-Websites und bei Namen zu pausieren, die du unten hinzufügst, braucht es Zugriff auf die Bildschirmaufnahme, damit es Fenstertitel lesen kann. wenn du das erlaubst, beginnt es nicht, deinen Bildschirm entgegenzunehmen."
           }
         },
         "en-US": {
@@ -214647,31 +214647,31 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "en este momento solstone solo se pone en pausa para las apps Apple TV y Prime Video. para ponerse en pausa para los sitios web de streaming y los nombres que agregues abajo, necesita acceso a grabación de pantalla, así puede leer los títulos de las ventanas. permitir este acceso no hace que solstone empiece a recibir tu pantalla."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "pour l’instant, solstone se met en pause uniquement pour les apps Apple TV et Prime Video. pour faire de même avec les sites de streaming et les noms que tu ajoutes ci-dessous, l’app a besoin de l’accès à l’enregistrement de l’écran pour lire les titres des fenêtres. autoriser cet accès ne lance pas la réception de ton écran."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "अभी solstone सिर्फ़ Apple TV और Prime Video ऐप के लिए रुकता है। स्ट्रीमिंग वेबसाइटों और नीचे आपके जोड़े गए नामों के लिए भी इसे रोकना हो, तो स्क्रीन रिकॉर्डिंग की अनुमति चाहिए ताकि यह विंडो के शीर्षक पढ़ सके। इसकी अनुमति देने से आपकी स्क्रीन से डेटा लेना शुरू नहीं होता।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "saat ini solstone hanya menjeda untuk aplikasi Apple TV dan Prime Video. untuk menjeda situs web streaming dan nama yang Anda tambahkan di bawah, solstone memerlukan akses Perekaman Layar agar dapat membaca judul jendela. mengizinkannya tidak akan mulai menerima layar Anda."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "al momento solstone si mette in pausa solo per le app Apple TV e Prime Video. per mettersi in pausa con i siti di streaming e con i nomi che aggiungi sotto, ha bisogno dell'accesso alla registrazione dello schermo per poter leggere i titoli delle finestre. consentire questo accesso non avvia la ricezione del tuo schermo."
           }
         },
         "ja": {
@@ -214689,43 +214689,43 @@
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "सध्या solstone फक्त Apple TV आणि Prime Video ॲप्ससाठी पॉज होते. स्ट्रीमिंग वेबसाइटसाठी आणि तुम्ही खाली जोडलेल्या नावांसाठी पॉज होण्यासाठी, विंडोची शीर्षके वाचता यावीत म्हणून त्याला स्क्रीन रेकॉर्डिंग ॲक्सेस आवश्यक आहे. ही अनुमती दिल्याने ते तुमची स्क्रीन घेण्यास सुरुवात करत नाही."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "လက်ရှိတွင် solstone သည် Apple TV နှင့် Prime Video အက်ပ်များအတွက်သာ ခဏရပ်သည်။ တိုက်ရိုက်ဗီဒီယို ဝဘ်ဆိုက်များနှင့် အောက်တွင် သင်ထည့်သွင်းသည့် အမည်များအတွက်ပါ ခဏရပ်ရန် ဝင်းဒိုးခေါင်းစဉ်များကို ဖတ်နိုင်စေရန် မျက်နှာပြင်မှတ်တမ်း ဝင်ရောက်အသုံးပြုခွင့် လိုအပ်သည်။ ယင်းကို ခွင့်ပြုခြင်းဖြင့် သင့်မျက်နှာပြင်ကို စတင်လက်ခံမည် မဟုတ်ပါ။"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "no momento, o solstone pausa apenas para os apps Apple TV e Prime Video. para pausar para sites de streaming e para nomes que você adicionar abaixo, ele precisa de acesso à gravação da tela para poder ler os títulos das janelas. permitir esse acesso não faz o solstone começar a receber sua tela."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "ప్రస్తుతం solstone కేవలం Apple TV, Prime Video యాప్‌లకు మాత్రమే పాజ్ చేస్తుంది. స్ట్రీమింగ్ వెబ్‌సైట్‌లకు, మీరు కింద చేర్చే పేర్లకు కూడా పాజ్ చేయాలంటే, విండో టైటిల్‌లను చదవడానికి దానికి స్క్రీన్ రికార్డింగ్ యాక్సెస్ అవసరం. దీన్ని అనుమతించినంత మాత్రాన మీ స్క్రీన్‌ను స్వీకరించడం మొదలుపెట్టదు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "ตอนนี้ solstone พักเฉพาะแอป Apple TV และ Prime Video หากต้องการให้พักสำหรับเว็บไซต์สตรีมมิงและชื่อที่คุณเพิ่มด้านล่าง solstone ต้องใช้สิทธิ์การบันทึกหน้าจอเพื่ออ่านชื่อหน้าต่าง การอนุญาตนี้จะไม่เริ่มรับข้อมูลหน้าจอของคุณ"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "hiện tại, solstone chỉ tạm dừng cho ứng dụng Apple TV và Prime Video. để tạm dừng cho các trang web phát trực tuyến và những tên bạn thêm bên dưới, ứng dụng cần quyền truy cập Ghi màn hình để đọc tiêu đề cửa sổ. cho phép quyền này không bắt đầu nhận nội dung màn hình của bạn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen."
+            "value": "目前 solstone 仅对 Apple TV 和 Prime Video 应用暂停。如果还要对流媒体网站和你下方添加的名称暂停，需要屏幕录制权限来读取窗口标题。允许这项权限不会开始收下你的屏幕内容。"
           }
         }
       }

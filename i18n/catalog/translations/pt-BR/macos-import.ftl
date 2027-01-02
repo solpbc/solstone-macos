@@ -2317,4 +2317,4 @@ macos.uicopy.sourceunavailableformat = indisponível: { $unavailable }. em execu
 
 macos.glow.guide.desktop.body.micdenied = o acesso ao microfone está desativado, então um glow abre no modo de digitação. o que você digita vai direto para o seu diário.
 
-macos.settingsview.protectedvideoneedsscreenrecording = no momento, o solstone pausa apenas para os apps Apple TV e Prime Video. para pausar para sites de streaming e para nomes que você adicionar abaixo, ele precisa de acesso à gravação de tela para poder ler os títulos das janelas. permitir esse acesso não faz o solstone começar a receber sua tela.
+macos.settingsview.protectedvideoneedsscreenrecording = no momento, o solstone pausa apenas para os apps Apple TV e Prime Video. para pausar para sites de streaming e para nomes que você adicionar abaixo, ele precisa de acesso à gravação da tela para poder ler os títulos das janelas. permitir esse acesso não faz o solstone começar a receber sua tela.

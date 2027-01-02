@@ -4318,4 +4318,4 @@ macos.glow.guide.desktop.body.micdenied = el acceso al micrófono está desactiv
 
 macos.companion.screen.allowed.detail.screenoff = vuelve a abrir solstone para que también pueda ponerse en pausa en sitios web de streaming. no empezará a recibir tu pantalla.
 
-macos.settingsview.protectedvideoneedsscreenrecording = en este momento solstone solo se pone en pausa para las apps Apple TV y Prime Video. para ponerse en pausa en sitios web de streaming y para los nombres que agregues abajo, necesita acceso a grabación de pantalla, así puede leer los títulos de las ventanas. permitir este acceso no hace que solstone empiece a recibir tu pantalla.
+macos.settingsview.protectedvideoneedsscreenrecording = en este momento solstone solo se pone en pausa para las apps Apple TV y Prime Video. para ponerse en pausa para los sitios web de streaming y los nombres que agregues abajo, necesita acceso a grabación de pantalla, así puede leer los títulos de las ventanas. permitir este acceso no hace que solstone empiece a recibir tu pantalla.

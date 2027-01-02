@@ -331,7 +331,7 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e64657461696c</key>
 	<string>solstone फिर खोलें ताकि आपकी स्क्रीन पर दिख रही चीज़ें आपके जर्नल में जा सकें।</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e64657461696c2e73637265656e6f6666</key>
-	<string>reopen solstone so it can pause for streaming websites too. it won't start taking in your screen.</string>
+	<string>solstone फिर खोलें ताकि यह स्ट्रीमिंग वेबसाइटों के लिए भी रुक सके। यह आपकी स्क्रीन से डेटा लेना शुरू नहीं करेगा।</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e7469746c65</key>
 	<string>स्क्रीन रिकॉर्डिंग की अनुमति है</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e64657461696c</key>
@@ -1047,11 +1047,11 @@
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f77736572636f6e6e65637465646e6f77</key>
 	<string>अभी कनेक्शन है</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264</key>
-	<string>discard pages that won't go into your journal</string>
+	<string>आपके जर्नल में न जा सकने वाले पेज हटाएँ</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264636f6d6d6974</key>
 	<string>पेज हटाएँ</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264636f6e6669726d</key>
-	<string>browser pages that won't go into your journal, even when it's connected, will be deleted from this device.</string>
+	<string>आपके जर्नल से कनेक्शन होने पर भी, जो ब्राउज़र पेज उसमें नहीं जा सकते, वे इस डिवाइस से मिटा दिए जाएँगे।</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657268656c64</key>
 	<string>अभी नए ब्राउज़र पेज नहीं लिए जा रहे हैं।</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f777365727061676573</key>
@@ -3072,7 +3072,7 @@
 	<key>m6d61636f732e73657474696e6773766965772e70617573657373637265656e616e64617564696f7768696c65737570706f7274656473747265616d696e677669</key>
 	<string>समर्थित स्ट्रीमिंग वीडियो ऐप या वेबसाइट दिखने पर स्क्रीन और ऑडियो रोकता है ताकि वीडियो काला न हो। सेवा और विंडो के शीर्षक का छोटा नोट आपके जर्नल में जाता है।</string>
 	<key>m6d61636f732e73657474696e6773766965772e70726f746563746564766964656f6e6565647373637265656e7265636f7264696e67</key>
-	<string>right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen.</string>
+	<string>अभी solstone सिर्फ़ Apple TV और Prime Video ऐप के लिए रुकता है। स्ट्रीमिंग वेबसाइटों और नीचे आपके जोड़े गए नामों के लिए भी इसे रोकना हो, तो स्क्रीन रिकॉर्डिंग की अनुमति चाहिए ताकि यह विंडो के शीर्षक पढ़ सके। इसकी अनुमति देने से आपकी स्क्रीन से डेटा लेना शुरू नहीं होता।</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e63656d75736963696e636f6d7075746572736f756e64</key>
 	<string>कंप्यूटर की आवाज़ में संगीत बंद करें</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e636573706f7274696f6e736f66636f6d7075746572736f756e6477686572656d7573696369736465</key>

@@ -331,7 +331,7 @@
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e64657461696c</key>
 	<string>mở lại solstone để nội dung trên màn hình đi vào nhật ký của bạn.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e64657461696c2e73637265656e6f6666</key>
-	<string>reopen solstone so it can pause for streaming websites too. it won't start taking in your screen.</string>
+	<string>mở lại solstone để ứng dụng có thể tạm dừng cho cả trang web phát trực tuyến. ứng dụng sẽ không bắt đầu nhận nội dung màn hình của bạn.</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e616c6c6f7765642e7469746c65</key>
 	<string>đã cho phép ghi màn hình</string>
 	<key>m6d61636f732e636f6d70616e696f6e2e73637265656e2e647261672e64657461696c</key>
@@ -1047,11 +1047,11 @@
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f77736572636f6e6e65637465646e6f77</key>
 	<string>hiện đã kết nối</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264</key>
-	<string>discard pages that won't go into your journal</string>
+	<string>bỏ các trang không vào được nhật ký của bạn</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264636f6d6d6974</key>
 	<string>bỏ các trang</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264636f6e6669726d</key>
-	<string>browser pages that won't go into your journal, even when it's connected, will be deleted from this device.</string>
+	<string>các trang trình duyệt không vào được nhật ký của bạn, kể cả khi đã kết nối, sẽ bị xóa khỏi thiết bị này.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657268656c64</key>
 	<string>hiện không nhận trang trình duyệt mới.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f777365727061676573</key>
@@ -3072,7 +3072,7 @@ mã nguồn: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e6773766965772e70617573657373637265656e616e64617564696f7768696c65737570706f7274656473747265616d696e677669</key>
 	<string>tạm dừng màn hình và âm thanh khi ứng dụng hoặc trang web phát video được hỗ trợ đang hiện, để video không bị đen. ghi chú ngắn về dịch vụ và tiêu đề cửa sổ sẽ đi vào nhật ký của bạn.</string>
 	<key>m6d61636f732e73657474696e6773766965772e70726f746563746564766964656f6e6565647373637265656e7265636f7264696e67</key>
-	<string>right now solstone pauses only for the Apple TV and Prime Video apps. to pause for streaming websites, and for names you add below, it needs screen recording access so it can read window titles. allowing it doesn't start taking in your screen.</string>
+	<string>hiện tại, solstone chỉ tạm dừng cho ứng dụng Apple TV và Prime Video. để tạm dừng cho các trang web phát trực tuyến và những tên bạn thêm bên dưới, ứng dụng cần quyền truy cập Ghi màn hình để đọc tiêu đề cửa sổ. cho phép quyền này không bắt đầu nhận nội dung màn hình của bạn.</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e63656d75736963696e636f6d7075746572736f756e64</key>
 	<string>tắt tiếng nhạc trong âm thanh máy tính</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e636573706f7274696f6e736f66636f6d7075746572736f756e6477686572656d7573696369736465</key>
